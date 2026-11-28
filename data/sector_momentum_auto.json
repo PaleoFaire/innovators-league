@@ -1,21 +1,55 @@
 [
   {
     "sector": "Defense & Security",
-    "momentum": 58,
+    "momentum": 61,
     "trend": "steady",
     "catalysts": [
-      "Defense Business Brief: Vantor\u2019s Raptor; Hadrian\u2019s foundry,",
-      "Spending Isn\u2019t Deterrence: Fixing Germany\u2019s Procurement Mach",
-      "Air Force bets on hybrid-electric aircraft for transport"
+      "Sakana AI&#8217;s CEO says its homegrown models are about mo",
+      "Harbinger scores $340M in latest funding rounds [update]",
+      "Defense Business Brief: Vantor\u2019s Raptor; Hadrian\u2019s foundry,"
     ],
     "fundingQ": "$4.1B",
     "components": {
       "funding": 100,
-      "news": 15,
+      "news": 25,
       "hiring": 0,
-      "market": 94
+      "market": 100
     },
-    "lastUpdated": "2026-11-27"
+    "lastUpdated": "2026-11-28"
+  },
+  {
+    "sector": "Transportation",
+    "momentum": 53,
+    "trend": "steady",
+    "catalysts": [
+      "Active transportation ecosystem"
+    ],
+    "fundingQ": "$3.0B",
+    "components": {
+      "funding": 100,
+      "news": 0,
+      "hiring": 0,
+      "market": 89
+    },
+    "lastUpdated": "2026-11-28"
+  },
+  {
+    "sector": "Robotics & Manufacturing",
+    "momentum": 51,
+    "trend": "steady",
+    "catalysts": [
+      "Sakana AI&#8217;s CEO says its homegrown models are about mo",
+      "Denver man traps Waymo robotaxis with cones, eggs them at le",
+      "How Vention is cutting factory programming from weeks to min"
+    ],
+    "fundingQ": "$7.0B",
+    "components": {
+      "funding": 100,
+      "news": 25,
+      "hiring": 0,
+      "market": 50
+    },
+    "lastUpdated": "2026-11-28"
   },
   {
     "sector": "AI & Software",
@@ -33,45 +67,11 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-11-27"
-  },
-  {
-    "sector": "Robotics & Manufacturing",
-    "momentum": 50,
-    "trend": "steady",
-    "catalysts": [
-      "Denver man traps Waymo robotaxis with cones, eggs them at le",
-      "How Vention is cutting factory programming from weeks to min",
-      "Nuro pulls safety drivers from Lucid Gravity Uber robotaxis"
-    ],
-    "fundingQ": "$7.0B",
-    "components": {
-      "funding": 100,
-      "news": 20,
-      "hiring": 0,
-      "market": 50
-    },
-    "lastUpdated": "2026-11-27"
-  },
-  {
-    "sector": "Transportation",
-    "momentum": 36,
-    "trend": "steady",
-    "catalysts": [
-      "Active transportation ecosystem"
-    ],
-    "fundingQ": "$3.0B",
-    "components": {
-      "funding": 100,
-      "news": 0,
-      "hiring": 0,
-      "market": 5
-    },
-    "lastUpdated": "2026-11-27"
+    "lastUpdated": "2026-11-28"
   },
   {
     "sector": "Space & Aerospace",
-    "momentum": 28,
+    "momentum": 40,
     "trend": "steady",
     "catalysts": [
       "AI Is About to Get 1000x Cheaper \u2014 And SpaceX Just Got Appro",
@@ -83,13 +83,13 @@
       "funding": 51,
       "news": 40,
       "hiring": 0,
-      "market": 0
+      "market": 59
     },
-    "lastUpdated": "2026-11-27"
+    "lastUpdated": "2026-11-28"
   },
   {
     "sector": "Nuclear Energy",
-    "momentum": 25,
+    "momentum": 26,
     "trend": "rising",
     "catalysts": [
       "Proxima Fusion CEO calls out \u2018short-termism\u2019 amid AI boom"
@@ -99,13 +99,13 @@
       "funding": 67,
       "news": 5,
       "hiring": 0,
-      "market": 0
+      "market": 7
     },
-    "lastUpdated": "2026-11-27"
+    "lastUpdated": "2026-11-28"
   },
   {
     "sector": "Climate & Energy",
-    "momentum": 16,
+    "momentum": 23,
     "trend": "declining",
     "catalysts": [
       "Active climate & energy ecosystem"
@@ -115,9 +115,25 @@
       "funding": 46,
       "news": 0,
       "hiring": 0,
-      "market": 0
+      "market": 34
     },
-    "lastUpdated": "2026-11-27"
+    "lastUpdated": "2026-11-28"
+  },
+  {
+    "sector": "Quantum Computing",
+    "momentum": 20,
+    "trend": "declining",
+    "catalysts": [
+      "Active quantum computing ecosystem"
+    ],
+    "fundingQ": "$0M",
+    "components": {
+      "funding": 0,
+      "news": 0,
+      "hiring": 0,
+      "market": 100
+    },
+    "lastUpdated": "2026-11-28"
   },
   {
     "sector": "Consumer Tech",
@@ -135,7 +151,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-11-27"
+    "lastUpdated": "2026-11-28"
   },
   {
     "sector": "Supersonic & Hypersonic",
@@ -151,7 +167,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-11-27"
+    "lastUpdated": "2026-11-28"
   },
   {
     "sector": "Housing & Construction",
@@ -167,7 +183,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-11-27"
+    "lastUpdated": "2026-11-28"
   },
   {
     "sector": "Drones & Autonomous",
@@ -183,7 +199,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-11-27"
+    "lastUpdated": "2026-11-28"
   },
   {
     "sector": "Ocean & Maritime",
@@ -199,7 +215,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-11-27"
+    "lastUpdated": "2026-11-28"
   },
   {
     "sector": "Infrastructure & Logistics",
@@ -215,27 +231,11 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-11-27"
-  },
-  {
-    "sector": "Chips & Semiconductors",
-    "momentum": 0,
-    "trend": "declining",
-    "catalysts": [
-      "Active chips & semiconductors ecosystem"
-    ],
-    "fundingQ": "$0M",
-    "components": {
-      "funding": 0,
-      "news": 0,
-      "hiring": 0,
-      "market": 0
-    },
-    "lastUpdated": "2026-11-27"
+    "lastUpdated": "2026-11-28"
   },
   {
     "sector": "Biotech & Health",
-    "momentum": 0,
+    "momentum": 3,
     "trend": "declining",
     "catalysts": [
       "Active biotech & health ecosystem"
@@ -245,24 +245,24 @@
       "funding": 0,
       "news": 0,
       "hiring": 0,
-      "market": 0
+      "market": 17
     },
-    "lastUpdated": "2026-11-27"
+    "lastUpdated": "2026-11-28"
   },
   {
-    "sector": "Quantum Computing",
-    "momentum": 0,
+    "sector": "Chips & Semiconductors",
+    "momentum": 2,
     "trend": "declining",
     "catalysts": [
-      "Active quantum computing ecosystem"
+      "Active chips & semiconductors ecosystem"
     ],
     "fundingQ": "$0M",
     "components": {
       "funding": 0,
       "news": 0,
       "hiring": 0,
-      "market": 2
+      "market": 9
     },
-    "lastUpdated": "2026-11-27"
+    "lastUpdated": "2026-11-28"
   }
 ]
