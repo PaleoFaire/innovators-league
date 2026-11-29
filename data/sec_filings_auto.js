@@ -1,5 +1,5 @@
 // Auto-updated SEC filings from EDGAR
-// Last updated: 2026-11-28 15:16:17 UTC
+// Last updated: 2026-11-29 15:17:47 UTC
 const SEC_FILINGS_LIVE = [
   { company: "Rocket Lab", form: "4", date: "2026-11-27", description: "xslF345X06/edgardoc.xml", isIPO: false, ticker: "RKLB" },
   { company: "Rocket Lab", form: "4", date: "2026-11-27", description: "xslF345X06/edgardoc.xml", isIPO: false, ticker: "RKLB" },

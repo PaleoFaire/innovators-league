@@ -15,7 +15,7 @@
       "hiring": 0,
       "market": 100
     },
-    "lastUpdated": "2026-11-28"
+    "lastUpdated": "2026-11-29"
   },
   {
     "sector": "Transportation",
@@ -31,7 +31,25 @@
       "hiring": 0,
       "market": 89
     },
-    "lastUpdated": "2026-11-28"
+    "lastUpdated": "2026-11-29"
+  },
+  {
+    "sector": "AI & Software",
+    "momentum": 51,
+    "trend": "steady",
+    "catalysts": [
+      "OpenAI\u2019s new countersuit accuses Apple of \u2018unlawfully pressu",
+      "AI Is About to Get 1000x Cheaper \u2014 And SpaceX Just Got Appro",
+      "OpenAI says heavy ChatGPT users may hit limits sooner as it"
+    ],
+    "fundingQ": "$12.1B",
+    "components": {
+      "funding": 100,
+      "news": 25,
+      "hiring": 0,
+      "market": 50
+    },
+    "lastUpdated": "2026-11-29"
   },
   {
     "sector": "Robotics & Manufacturing",
@@ -49,43 +67,25 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-11-28"
-  },
-  {
-    "sector": "AI & Software",
-    "momentum": 50,
-    "trend": "steady",
-    "catalysts": [
-      "AI Is About to Get 1000x Cheaper \u2014 And SpaceX Just Got Appro",
-      "OpenAI says heavy ChatGPT users may hit limits sooner as it",
-      "Anthropic\u2019s Dario Amodei calls accusations of surrendering h"
-    ],
-    "fundingQ": "$12.1B",
-    "components": {
-      "funding": 100,
-      "news": 20,
-      "hiring": 0,
-      "market": 50
-    },
-    "lastUpdated": "2026-11-28"
+    "lastUpdated": "2026-11-29"
   },
   {
     "sector": "Space & Aerospace",
-    "momentum": 40,
+    "momentum": 41,
     "trend": "steady",
     "catalysts": [
+      "Yann LeCun WRONG: His SpaceX Space AI Take is Filled With Er",
       "AI Is About to Get 1000x Cheaper \u2014 And SpaceX Just Got Appro",
-      "FCC approves SpaceX plan to put AI data centers in space",
-      "Tesla &#038; SpaceX Merger Nears With Big Moves From The Boa"
+      "FCC approves SpaceX plan to put AI data centers in space"
     ],
     "fundingQ": "$1.2B",
     "components": {
       "funding": 51,
-      "news": 40,
+      "news": 45,
       "hiring": 0,
       "market": 59
     },
-    "lastUpdated": "2026-11-28"
+    "lastUpdated": "2026-11-29"
   },
   {
     "sector": "Nuclear Energy",
@@ -101,7 +101,7 @@
       "hiring": 0,
       "market": 7
     },
-    "lastUpdated": "2026-11-28"
+    "lastUpdated": "2026-11-29"
   },
   {
     "sector": "Climate & Energy",
@@ -117,7 +117,7 @@
       "hiring": 0,
       "market": 34
     },
-    "lastUpdated": "2026-11-28"
+    "lastUpdated": "2026-11-29"
   },
   {
     "sector": "Quantum Computing",
@@ -133,25 +133,25 @@
       "hiring": 0,
       "market": 100
     },
-    "lastUpdated": "2026-11-28"
+    "lastUpdated": "2026-11-29"
   },
   {
     "sector": "Consumer Tech",
-    "momentum": 15,
+    "momentum": 16,
     "trend": "declining",
     "catalysts": [
+      "OpenAI\u2019s new countersuit accuses Apple of \u2018unlawfully pressu",
       "AI Is About to Get 1000x Cheaper \u2014 And SpaceX Just Got Appro",
-      "FCC approves SpaceX plan to put AI data centers in space",
-      "How Vention is cutting factory programming from weeks to min"
+      "FCC approves SpaceX plan to put AI data centers in space"
     ],
     "fundingQ": "$0M",
     "components": {
       "funding": 0,
-      "news": 20,
+      "news": 25,
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-11-28"
+    "lastUpdated": "2026-11-29"
   },
   {
     "sector": "Supersonic & Hypersonic",
@@ -167,7 +167,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-11-28"
+    "lastUpdated": "2026-11-29"
   },
   {
     "sector": "Housing & Construction",
@@ -183,7 +183,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-11-28"
+    "lastUpdated": "2026-11-29"
   },
   {
     "sector": "Drones & Autonomous",
@@ -199,7 +199,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-11-28"
+    "lastUpdated": "2026-11-29"
   },
   {
     "sector": "Ocean & Maritime",
@@ -215,7 +215,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-11-28"
+    "lastUpdated": "2026-11-29"
   },
   {
     "sector": "Infrastructure & Logistics",
@@ -231,7 +231,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-11-28"
+    "lastUpdated": "2026-11-29"
   },
   {
     "sector": "Biotech & Health",
@@ -247,7 +247,7 @@
       "hiring": 0,
       "market": 17
     },
-    "lastUpdated": "2026-11-28"
+    "lastUpdated": "2026-11-29"
   },
   {
     "sector": "Chips & Semiconductors",
@@ -263,6 +263,6 @@
       "hiring": 0,
       "market": 9
     },
-    "lastUpdated": "2026-11-28"
+    "lastUpdated": "2026-11-29"
   }
 ]
