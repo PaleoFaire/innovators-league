@@ -1,5 +1,32 @@
 [
   {
+    "name": "Rune",
+    "domain": "runetech.co",
+    "website": "https://www.runetech.co/",
+    "tagline": "Rune builds TyrOS, sustainment mission command technology for military logistics. Edge-first, AI-powered platform designed for jammed, degraded networks.",
+    "founders": "",
+    "founded": "",
+    "city": "",
+    "funds": [
+      {
+        "fund": "Pax Ventures",
+        "first_funded": "",
+        "focus": "",
+        "source_url": "https://www.pax.vc/",
+        "new_this_run": false
+      }
+    ],
+    "fund_overlap": 0.692,
+    "needs_check": false,
+    "software_for_hard_tech": false,
+    "possible_match": [],
+    "listed_by": 1,
+    "since": "2026-11-30",
+    "detected_at": "2026-11-30T20:30:02.253717+00:00",
+    "status": "pending",
+    "source_list": "vc-portfolio-watcher"
+  },
+  {
     "name": "The Lumber Manufactory",
     "domain": "lumbermanufactory.com",
     "website": "https://lumbermanufactory.com",
@@ -212,63 +239,6 @@
     "source_list": "vc-portfolio-watcher"
   },
   {
-    "name": "프레이저테라퓨틱스",
-    "domain": "prazertx.com",
-    "website": "https://prazertx.com/",
-    "tagline": "PRAZER THERAPEUTICS",
-    "founders": "",
-    "founded": "",
-    "city": "",
-    "funds": [
-      {
-        "fund": "Playground",
-        "first_funded": "",
-        "focus": "",
-        "source_url": "https://playground.global/portfolio/",
-        "new_this_run": true
-      }
-    ],
-    "fund_overlap": 0.566,
-    "needs_check": false,
-    "software_for_hard_tech": false,
-    "possible_match": [],
-    "listed_by": 1,
-    "since": "2026-11-23",
-    "detected_at": "2026-11-23T19:28:21.619425+00:00",
-    "status": "rejected",
-    "source_list": "vc-portfolio-watcher",
-    "reviewed": "2026-11-24",
-    "review_note": "screen: therapeutics developer (Prazer Therapeutics), not hard tech"
-  },
-  {
-    "name": "Aptamino",
-    "domain": "",
-    "website": "",
-    "tagline": "",
-    "founders": "",
-    "founded": "",
-    "city": "",
-    "funds": [
-      {
-        "fund": "Harpoon",
-        "first_funded": "",
-        "focus": "",
-        "source_url": "https://harpoon.vc/portfolio/aptamino",
-        "new_this_run": true
-      }
-    ],
-    "fund_overlap": 0.306,
-    "needs_check": true,
-    "possible_match": [],
-    "listed_by": 1,
-    "since": "2026-11-09",
-    "detected_at": "2026-11-09T17:48:00.317824+00:00",
-    "status": "rejected",
-    "source_list": "vc-portfolio-watcher",
-    "reviewed": "2026-11-24",
-    "review_note": "third look: site still password-protected ($8.0M Form D exists)"
-  },
-  {
     "name": "Chaos",
     "domain": "",
     "website": "",
@@ -322,120 +292,31 @@
     "source_list": "vc-portfolio-watcher"
   },
   {
-    "name": "Mosaic Intelligence Labs",
-    "domain": "mosaicintelligence.xyz",
-    "website": "https://mosaicintelligence.xyz",
-    "tagline": "The future of surgery starts with perception.\r\n\r\nMosaic Intelligence Labs builds embodied intelligence and robotics to push the frontiers of surgery. Our mission is to expand the success, scope and scalability of surgery, starting from what can be treated from inside the vascular system.",
+    "name": "Amply Power",
+    "domain": "",
+    "website": "",
+    "tagline": "",
     "founders": "",
     "founded": "",
-    "city": "San Francisco, CA, USA",
-    "funds": [
-      {
-        "fund": "8VC",
-        "first_funded": "",
-        "focus": "",
-        "source_url": "https://jobs.8vc.com/companies/mosaic-intelligence-labs-2",
-        "new_this_run": true
-      }
-    ],
-    "fund_overlap": 0.127,
-    "needs_check": false,
-    "software_for_hard_tech": false,
-    "possible_match": [],
-    "listed_by": 1,
-    "since": "2026-11-23",
-    "detected_at": "2026-11-23T19:28:21.619425+00:00",
-    "status": "added",
-    "source_list": "vc-portfolio-watcher",
-    "reviewed": "2026-11-24",
-    "review_note": "added as Mosaic Intelligence Labs"
-  },
-  {
-    "name": "Somana",
-    "domain": "somana.tech",
-    "website": "https://somana.tech",
-    "tagline": "We develop generative robotics technology and physical AI infrastructure for industrial applications. Our platform combines specialised computing hardware, software, sensors and robotic systems to improve manufacturing capacity, production throughput, yield and quality. We build systems that collect",
-    "founders": "",
-    "founded": "",
-    "city": "San Francisco, CA, USA",
-    "funds": [
-      {
-        "fund": "8VC",
-        "first_funded": "",
-        "focus": "",
-        "source_url": "https://jobs.8vc.com/companies/somana-2-73342af2-c606-45b1-baab-188b5654d491",
-        "new_this_run": true
-      }
-    ],
-    "fund_overlap": 0.127,
-    "needs_check": false,
-    "software_for_hard_tech": false,
-    "possible_match": [],
-    "listed_by": 1,
-    "since": "2026-11-23",
-    "detected_at": "2026-11-23T19:28:21.619425+00:00",
-    "status": "rejected",
-    "source_list": "vc-portfolio-watcher",
-    "reviewed": "2026-11-24",
-    "review_note": "holding page only; no confirmed funding"
-  },
-  {
-    "name": "Kaizen",
-    "domain": "kaizenlabs.co",
-    "website": "https://kaizenlabs.co",
-    "tagline": "Kaizen builds and runs the application layer for America's mission-critical services, helping federal agencies replace legacy systems with AI-native applications that warfighters, public servants, Veterans, and citizens rely on to complete essential work.",
-    "founders": "",
-    "founded": "",
-    "city": "New York, United States",
-    "funds": [
-      {
-        "fund": "a16z",
-        "first_funded": "",
-        "focus": "American Dynamism",
-        "source_url": "https://jobs.a16z.com/companies",
-        "new_this_run": false
-      }
-    ],
-    "fund_overlap": 0.077,
-    "needs_check": false,
-    "software_for_hard_tech": false,
-    "possible_match": [],
-    "listed_by": 1,
-    "since": "2026-11-23",
-    "detected_at": "2026-11-23T19:28:21.619425+00:00",
-    "status": "rejected",
-    "source_list": "vc-portfolio-watcher",
-    "reviewed": "2026-11-24",
-    "review_note": "general federal IT modernisation (Army workflow-app platform, up to $49M); not defence-operations software"
-  },
-  {
-    "name": "Kaizen",
-    "domain": "kaizenlabs.com",
-    "website": "https://www.kaizenlabs.com/",
-    "tagline": "Kaizen builds and runs the application layer for America's mission-critical services, helping federal agencies replace legacy systems with AI-native applications that warfighters, public servants, Veterans, and citizens rely on to complete essential work. ",
-    "founders": "Nikhil Reddy, KJ Shah",
-    "founded": "2022",
     "city": "",
     "funds": [
       {
-        "fund": "a16z",
-        "first_funded": "2023-11-15",
-        "focus": "American Dynamism",
-        "source_url": "https://a16z.com/companies/kaizen-labs/",
+        "fund": "Congruent",
+        "first_funded": "",
+        "focus": "",
+        "source_url": "https://www.congruentvc.com/portfolio/amply-power",
         "new_this_run": true
       }
     ],
-    "fund_overlap": 0.077,
-    "needs_check": false,
+    "fund_overlap": 0.161,
+    "needs_check": true,
     "software_for_hard_tech": false,
     "possible_match": [],
     "listed_by": 1,
-    "since": "2023-11-15",
-    "detected_at": "2026-11-23T19:28:21.619425+00:00",
-    "status": "rejected",
-    "source_list": "vc-portfolio-watcher",
-    "reviewed": "2026-11-24",
-    "review_note": "general federal IT modernisation (Army workflow-app platform, up to $49M); not defence-operations software"
+    "since": "2026-11-30",
+    "detected_at": "2026-11-30T20:30:02.253717+00:00",
+    "status": "pending",
+    "source_list": "vc-portfolio-watcher"
   },
   {
     "name": "Valkryn",
@@ -3315,6 +3196,35 @@
     "matched_record": "Vinci",
     "reviewed_at": "2026-09-25",
     "review_note": "Same company as the tracked record: the fund links an older or alternate domain that redirects to, or belongs to, ours."
+  },
+  {
+    "name": "프레이저테라퓨틱스",
+    "domain": "prazertx.com",
+    "website": "https://prazertx.com/",
+    "tagline": "PRAZER THERAPEUTICS",
+    "founders": "",
+    "founded": "",
+    "city": "",
+    "funds": [
+      {
+        "fund": "Playground",
+        "first_funded": "",
+        "focus": "",
+        "source_url": "https://playground.global/portfolio/",
+        "new_this_run": true
+      }
+    ],
+    "fund_overlap": 0.566,
+    "needs_check": false,
+    "software_for_hard_tech": false,
+    "possible_match": [],
+    "listed_by": 1,
+    "since": "2026-11-23",
+    "detected_at": "2026-11-23T19:28:21.619425+00:00",
+    "status": "rejected",
+    "source_list": "vc-portfolio-watcher",
+    "reviewed": "2026-11-24",
+    "review_note": "screen: therapeutics developer (Prazer Therapeutics), not hard tech"
   },
   {
     "name": "Mesa Quantum",
@@ -7917,6 +7827,34 @@
     "source_list": "vc-portfolio-watcher",
     "reviewed": "2026-11-06",
     "review_note": "screen: software / services / consumer / therapeutics-only / acquired, public-and-not-hard-tech or defunct / not a company"
+  },
+  {
+    "name": "Aptamino",
+    "domain": "",
+    "website": "",
+    "tagline": "",
+    "founders": "",
+    "founded": "",
+    "city": "",
+    "funds": [
+      {
+        "fund": "Harpoon",
+        "first_funded": "",
+        "focus": "",
+        "source_url": "https://harpoon.vc/portfolio/aptamino",
+        "new_this_run": true
+      }
+    ],
+    "fund_overlap": 0.306,
+    "needs_check": true,
+    "possible_match": [],
+    "listed_by": 1,
+    "since": "2026-11-09",
+    "detected_at": "2026-11-09T17:48:00.317824+00:00",
+    "status": "rejected",
+    "source_list": "vc-portfolio-watcher",
+    "reviewed": "2026-11-24",
+    "review_note": "third look: site still password-protected ($8.0M Form D exists)"
   },
   {
     "name": "Chiral Systems",
@@ -12856,7 +12794,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "software_for_hard_tech": true,
     "possible_match": [],
@@ -12885,7 +12823,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "software_for_hard_tech": true,
     "possible_match": [],
@@ -12914,7 +12852,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -12942,7 +12880,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -12970,7 +12908,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -12998,7 +12936,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "software_for_hard_tech": true,
     "possible_match": [],
@@ -13027,7 +12965,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -13055,7 +12993,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "software_for_hard_tech": true,
     "possible_match": [],
@@ -13084,7 +13022,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -13112,7 +13050,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -13140,7 +13078,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -13168,7 +13106,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -13196,7 +13134,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -13224,7 +13162,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "software_for_hard_tech": true,
     "possible_match": [],
@@ -13253,7 +13191,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "software_for_hard_tech": true,
     "possible_match": [],
@@ -13282,7 +13220,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -13310,7 +13248,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -13338,7 +13276,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -13366,7 +13304,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -13394,7 +13332,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -13422,7 +13360,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -13450,7 +13388,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "software_for_hard_tech": true,
     "possible_match": [],
@@ -13479,7 +13417,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -13507,7 +13445,7 @@
         "new_this_run": true
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -13535,7 +13473,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -13563,7 +13501,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -13591,7 +13529,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -13619,7 +13557,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": true,
     "possible_match": [],
     "listed_by": 1,
@@ -13647,7 +13585,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "software_for_hard_tech": true,
     "possible_match": [],
@@ -13676,7 +13614,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -13704,7 +13642,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -13732,7 +13670,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -13760,7 +13698,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -13788,7 +13726,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -13816,7 +13754,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -13844,7 +13782,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -13872,7 +13810,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -13900,7 +13838,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -13928,7 +13866,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -13956,7 +13894,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -13984,7 +13922,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -14012,7 +13950,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "software_for_hard_tech": true,
     "possible_match": [],
@@ -14041,7 +13979,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -14069,7 +14007,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -14097,7 +14035,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "software_for_hard_tech": true,
     "possible_match": [],
@@ -14126,7 +14064,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -14154,7 +14092,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -14182,7 +14120,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -14210,7 +14148,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -14238,7 +14176,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -14248,6 +14186,35 @@
     "source_list": "vc-portfolio-watcher",
     "reviewed": "2026-11-06",
     "review_note": "screen: software / services / consumer / therapeutics-only / acquired, public-and-not-hard-tech or defunct / not a company"
+  },
+  {
+    "name": "Somana",
+    "domain": "somana.tech",
+    "website": "https://somana.tech",
+    "tagline": "We develop generative robotics technology and physical AI infrastructure for industrial applications. Our platform combines specialised computing hardware, software, sensors and robotic systems to improve manufacturing capacity, production throughput, yield and quality. We build systems that collect",
+    "founders": "",
+    "founded": "",
+    "city": "San Francisco, CA, USA",
+    "funds": [
+      {
+        "fund": "8VC",
+        "first_funded": "",
+        "focus": "",
+        "source_url": "https://jobs.8vc.com/companies/somana-2-73342af2-c606-45b1-baab-188b5654d491",
+        "new_this_run": true
+      }
+    ],
+    "fund_overlap": 0.129,
+    "needs_check": false,
+    "software_for_hard_tech": false,
+    "possible_match": [],
+    "listed_by": 1,
+    "since": "2026-11-23",
+    "detected_at": "2026-11-23T19:28:21.619425+00:00",
+    "status": "rejected",
+    "source_list": "vc-portfolio-watcher",
+    "reviewed": "2026-11-24",
+    "review_note": "holding page only; no confirmed funding"
   },
   {
     "name": "Superpower",
@@ -14266,7 +14233,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "software_for_hard_tech": true,
     "possible_match": [],
@@ -14295,7 +14262,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -14323,7 +14290,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -14351,7 +14318,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -14379,7 +14346,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -14407,7 +14374,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -14435,7 +14402,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "software_for_hard_tech": true,
     "possible_match": [],
@@ -14464,7 +14431,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "software_for_hard_tech": true,
     "possible_match": [],
@@ -14493,7 +14460,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.127,
+    "fund_overlap": 0.129,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -14503,6 +14470,35 @@
     "source_list": "vc-portfolio-watcher",
     "reviewed": "2026-11-06",
     "review_note": "screen: software / services / consumer / therapeutics-only / acquired, public-and-not-hard-tech or defunct / not a company"
+  },
+  {
+    "name": "Mosaic Intelligence Labs",
+    "domain": "mosaicintelligence.xyz",
+    "website": "https://mosaicintelligence.xyz",
+    "tagline": "The future of surgery starts with perception.\r\n\r\nMosaic Intelligence Labs builds embodied intelligence and robotics to push the frontiers of surgery. Our mission is to expand the success, scope and scalability of surgery, starting from what can be treated from inside the vascular system.",
+    "founders": "",
+    "founded": "",
+    "city": "San Francisco, CA, USA",
+    "funds": [
+      {
+        "fund": "8VC",
+        "first_funded": "",
+        "focus": "",
+        "source_url": "https://jobs.8vc.com/companies/mosaic-intelligence-labs-2",
+        "new_this_run": true
+      }
+    ],
+    "fund_overlap": 0.127,
+    "needs_check": false,
+    "software_for_hard_tech": false,
+    "possible_match": [],
+    "listed_by": 1,
+    "since": "2026-11-23",
+    "detected_at": "2026-11-23T19:28:21.619425+00:00",
+    "status": "added",
+    "source_list": "vc-portfolio-watcher",
+    "reviewed": "2026-11-24",
+    "review_note": "added as Mosaic Intelligence Labs"
   },
   {
     "name": "Coherence Neuro",
@@ -15041,6 +15037,64 @@
     "source_list": "vc-portfolio-watcher",
     "reviewed": "2026-11-06",
     "review_note": "already in the database as Zipline"
+  },
+  {
+    "name": "Kaizen",
+    "domain": "kaizenlabs.co",
+    "website": "https://kaizenlabs.co",
+    "tagline": "Kaizen builds and runs the application layer for America's mission-critical services, helping federal agencies replace legacy systems with AI-native applications that warfighters, public servants, Veterans, and citizens rely on to complete essential work.",
+    "founders": "",
+    "founded": "",
+    "city": "New York, United States",
+    "funds": [
+      {
+        "fund": "a16z",
+        "first_funded": "",
+        "focus": "American Dynamism",
+        "source_url": "https://jobs.a16z.com/companies",
+        "new_this_run": false
+      }
+    ],
+    "fund_overlap": 0.077,
+    "needs_check": false,
+    "software_for_hard_tech": false,
+    "possible_match": [],
+    "listed_by": 1,
+    "since": "2026-11-23",
+    "detected_at": "2026-11-23T19:28:21.619425+00:00",
+    "status": "rejected",
+    "source_list": "vc-portfolio-watcher",
+    "reviewed": "2026-11-24",
+    "review_note": "general federal IT modernisation (Army workflow-app platform, up to $49M); not defence-operations software"
+  },
+  {
+    "name": "Kaizen",
+    "domain": "kaizenlabs.com",
+    "website": "https://www.kaizenlabs.com/",
+    "tagline": "Kaizen builds and runs the application layer for America's mission-critical services, helping federal agencies replace legacy systems with AI-native applications that warfighters, public servants, Veterans, and citizens rely on to complete essential work. ",
+    "founders": "Nikhil Reddy, KJ Shah",
+    "founded": "2022",
+    "city": "",
+    "funds": [
+      {
+        "fund": "a16z",
+        "first_funded": "2023-11-15",
+        "focus": "American Dynamism",
+        "source_url": "https://a16z.com/companies/kaizen-labs/",
+        "new_this_run": true
+      }
+    ],
+    "fund_overlap": 0.077,
+    "needs_check": false,
+    "software_for_hard_tech": false,
+    "possible_match": [],
+    "listed_by": 1,
+    "since": "2023-11-15",
+    "detected_at": "2026-11-23T19:28:21.619425+00:00",
+    "status": "rejected",
+    "source_list": "vc-portfolio-watcher",
+    "reviewed": "2026-11-24",
+    "review_note": "general federal IT modernisation (Army workflow-app platform, up to $49M); not defence-operations software"
   },
   {
     "name": "Sharp Performance",
