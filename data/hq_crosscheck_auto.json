@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-11-23T20:13:35.612321+00:00",
+  "generated_at": "2026-11-30T21:25:22.557121+00:00",
   "source": "buildlist",
   "source_url": "https://buildlist.xyz/companies",
   "note": "Report only, never applied to data.js. COMPANIES records whose state, country or city disagrees with BuildList's location_city. BuildList can be the stale side; check the company's own site before editing data.js.",
-  "compared": 480,
+  "compared": 471,
   "matched_by": {
     "domain": 0,
-    "name": 480
+    "name": 471
   },
   "ignored": [
     "Hermeus",
@@ -14,10 +14,10 @@
     "Moment Energy",
     "SpaceX"
   ],
-  "count": 103,
+  "count": 102,
   "by_kind": {
     "country": 6,
-    "state": 20,
+    "state": 19,
     "city": 77
   },
   "items": [
