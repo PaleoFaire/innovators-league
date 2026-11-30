@@ -11,13 +11,13 @@
     "space": {
       "gainers": 3,
       "losers": 4,
-      "avg_change": -0.87,
+      "avg_change": -0.55,
       "count": 7
     },
     "autonomous": {
       "gainers": 7,
       "losers": 0,
-      "avg_change": 9.66,
+      "avg_change": 11.92,
       "count": 7
     },
     "nuclear": {
@@ -41,7 +41,7 @@
     "biotech": {
       "gainers": 1,
       "losers": 2,
-      "avg_change": -0.8,
+      "avg_change": -1.62,
       "count": 3
     },
     "transportation": {
@@ -61,12 +61,12 @@
     [
       "277810.KQ",
       "Rainbow Robotics",
-      30.15
+      42.54
     ],
     [
       "IDEAFORGE.NS",
       "ideaForge",
-      14.01
+      17.44
     ],
     [
       "PLTR",
@@ -111,5 +111,5 @@
       -13.22
     ]
   ],
-  "lastUpdated": "2026-11-29 21:21:18"
+  "lastUpdated": "2026-11-30 09:57:58"
 }
