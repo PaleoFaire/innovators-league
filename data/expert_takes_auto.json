@@ -1,10 +1,31 @@
 {
-  "generated_at": "2026-11-29T15:34:19.994308Z",
-  "takes": [],
+  "generated_at": "2026-11-30T19:01:30.663849Z",
+  "takes": [
+    {
+      "author": "Sifted",
+      "role": "Industry signal",
+      "company": "Riverlane",
+      "text": "Nvidia and AMD back quantum startup Riverlane in $140m Series D",
+      "date": "Mon, 30 No",
+      "source": "news",
+      "source_url": "https://sifted.eu/articles/riverlane-series-d-nvidia-amd/",
+      "signal_type": "funding"
+    },
+    {
+      "author": "TechCrunch",
+      "role": "Industry signal",
+      "company": "SpaceX",
+      "text": "India&#8217;s Astrobase raises $75M to build SpaceX-style reusable rockets",
+      "date": "Mon, 30 No",
+      "source": "news",
+      "source_url": "https://techcrunch.com/2026/11/29/indias-astrobase-raises-75m-to-build-spacex-style-reusable-rockets/",
+      "signal_type": "funding"
+    }
+  ],
   "insights": [],
   "counts": {
     "from_earnings": 0,
-    "from_news": 0,
+    "from_news": 2,
     "from_press": 0
   }
 }

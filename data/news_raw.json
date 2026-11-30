@@ -1,5 +1,201 @@
 [
   {
+    "title": "Relax, Anthropic Probably Didn’t Break Encryption. But It Could Pose a Post-Quantum Threat",
+    "link": "https://www.wired.com/story/anthropic-lattice-post-quantum-encryption-research/",
+    "description": "Despite doomsday rumors, Anthropic’s forthcoming research appears to affect the systems that could power post-quantum cryptography—not the encryption that’s widely used today.",
+    "pubDate": "Mon, 30 Nov 2026 18:02:03 +0000",
+    "category": "Security",
+    "source": "Wired",
+    "feedCategory": "tech",
+    "matchedCompany": "Anthropic",
+    "matchedCompanies": [
+      "Anthropic"
+    ],
+    "sectors": [
+      "ai"
+    ],
+    "type": "news",
+    "impact": "low",
+    "time": "Just now"
+  },
+  {
+    "title": "Anthropic delays its next AI model as Amodei calls for laws to slow the frontier",
+    "link": "https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/",
+    "description": "Anthropic has delayed pretraining its next model six weeks, but critics say the company's lobbying and leaked draft bill tell a different story.",
+    "pubDate": "Mon, 30 Nov 2026 15:59:45 +0000",
+    "category": "AI",
+    "source": "TechCrunch",
+    "feedCategory": "tech",
+    "matchedCompany": "Anthropic",
+    "matchedCompanies": [
+      "Anthropic"
+    ],
+    "sectors": [
+      "ai"
+    ],
+    "type": "news",
+    "impact": "low",
+    "time": "2h ago"
+  },
+  {
+    "title": "Tesla (TSLA) jumps 16% as SpaceX merger rushes toward January",
+    "link": "https://electrek.co/2026/11/30/tesla-tsla-stock-spacex-merger-january-rush/",
+    "description": "Tesla (TSLA) stock gained 15.7% last week, its best week in 18 months, and the SpaceX merger is the reason. Shares went from $345.82 at the November 20 close to $400 on Friday.\n\n\n\nThe special committees negotiating an all-stock combination are now reportedly aiming for a deal by year-end or shortly ",
+    "pubDate": "Mon, 30 Nov 2026 14:42:41 +0000",
+    "category": "News",
+    "source": "Electrek",
+    "feedCategory": "autonomous",
+    "matchedCompany": "SpaceX",
+    "matchedCompanies": [
+      "SpaceX"
+    ],
+    "sectors": [
+      "space"
+    ],
+    "type": "ipo",
+    "impact": "low",
+    "time": "4h ago"
+  },
+  {
+    "title": "Next-gen CPU startup Nuvacore hits $2.2B valuation",
+    "link": "https://techcrunch.com/2026/11/30/next-gen-cpu-startup-nuvacore-hits-2-2b-valuation/",
+    "description": "The eight-month-old startup raised a $200 million Series A led by Coatue.",
+    "pubDate": "Mon, 30 Nov 2026 14:11:43 +0000",
+    "category": "AI",
+    "source": "TechCrunch",
+    "feedCategory": "tech",
+    "matchedCompany": "Nuvacore",
+    "matchedCompanies": [
+      "Nuvacore"
+    ],
+    "sectors": [
+      "chips"
+    ],
+    "type": "funding",
+    "impact": "low",
+    "time": "4h ago"
+  },
+  {
+    "title": "OSSIE: From In-House Technology to Orbital Operations. UARX Space Validates Ten In-House Technologies on Its Maiden Flight",
+    "link": "https://spacenews.com/ossie-from-in-house-technology-to-orbital-operations-uarx-space-validates-ten-homegrown-technologies-on-its-maiden-flight/",
+    "description": "\nThe Spanish company&#8217;s orbital transfer vehicle has reached a major operational and technological milestone: ten internally developed components and systems have been validated in orbit, while the platform has successfully [&#8230;]\nThe post OSSIE: From In-House Technology to Orbital Operation",
+    "pubDate": "Mon, 30 Nov 2026 14:00:00 +0000",
+    "category": "Sponsored",
+    "source": "SpaceNews",
+    "feedCategory": "space",
+    "matchedCompany": "Orbital Operations",
+    "matchedCompanies": [
+      "Orbital Operations",
+      "Impulse Space",
+      "H Company"
+    ],
+    "sectors": [
+      "space",
+      "ai"
+    ],
+    "type": "ipo",
+    "impact": "low",
+    "time": "4h ago"
+  },
+  {
+    "title": "SpaceX Colossus 2 Gets Another Gigawatt from TVA",
+    "link": "https://www.nextbigfuture.com/2026/11/spacex-colossus-2-gets-another-gigawatt-from-tva.html",
+    "description": "SpaceX gets a gigawatt of power from Tennessee. This is enough to power two minihard data centers. 440,000 to 500,000 Blackwell GPUs. Enough for $50-60 billion per year of leased AI compute. Connecting @SpaceX Colossus 2 to TVA at half a megavolt! ⚡️ This will provide almost a gigawatt of additional",
+    "pubDate": "Mon, 30 Nov 2026 09:14:26 +0000",
+    "category": "Artificial intelligence",
+    "source": "Next Big Future",
+    "feedCategory": "tech",
+    "matchedCompany": "SpaceX",
+    "matchedCompanies": [
+      "SpaceX",
+      "xAI"
+    ],
+    "sectors": [
+      "space",
+      "ai"
+    ],
+    "type": "ipo",
+    "impact": "low",
+    "time": "9h ago"
+  },
+  {
+    "title": "Anthropic Major Breakthrough in Codebreaking, RSA ? Lattices? Bitcoin",
+    "link": "https://www.nextbigfuture.com/2026/11/anthropic-major-breakthrough-in-codebreaking-rsa-lattices-bitcoin.html",
+    "description": "Anthropic has made a major breakthrough in theoretical cryptanalysis. The results were presented less than two weeks ago, on November 17th, at an invitation-only gathering called the Lattice Frontier Workshop &#8211; convened behind closed doors at MIT CSAIL, with NIST’s post-quantum standards speci",
+    "pubDate": "Mon, 30 Nov 2026 09:11:06 +0000",
+    "category": "Artificial intelligence",
+    "source": "Next Big Future",
+    "feedCategory": "tech",
+    "matchedCompany": "Anthropic",
+    "matchedCompanies": [
+      "Anthropic"
+    ],
+    "sectors": [
+      "ai"
+    ],
+    "type": "news",
+    "impact": "low",
+    "time": "9h ago"
+  },
+  {
+    "title": "Nvidia and AMD back quantum startup Riverlane in $140m Series D",
+    "link": "https://sifted.eu/articles/riverlane-series-d-nvidia-amd/",
+    "description": "",
+    "pubDate": "Mon, 30 Nov 2026 09:00:15 GMT",
+    "category": "",
+    "source": "Sifted",
+    "feedCategory": "startups",
+    "matchedCompany": "Riverlane",
+    "matchedCompanies": [
+      "Riverlane"
+    ],
+    "sectors": [
+      "quantum"
+    ],
+    "type": "funding",
+    "impact": "high",
+    "time": "9h ago"
+  },
+  {
+    "title": "India&#8217;s Astrobase raises $75M to build SpaceX-style reusable rockets",
+    "link": "https://techcrunch.com/2026/11/29/indias-astrobase-raises-75m-to-build-spacex-style-reusable-rockets/",
+    "description": "The Bengaluru-based startup is targeting its first orbital launch in 2029 with a rocket powered by an engine using the same combustion cycle as SpaceX's Raptor.",
+    "pubDate": "Mon, 30 Nov 2026 00:00:00 +0000",
+    "category": "Space",
+    "source": "TechCrunch",
+    "feedCategory": "tech",
+    "matchedCompany": "SpaceX",
+    "matchedCompanies": [
+      "SpaceX",
+      "Dawn Aerospace"
+    ],
+    "sectors": [
+      "space"
+    ],
+    "type": "funding",
+    "impact": "high",
+    "time": "18h ago"
+  },
+  {
+    "title": "SpaceX denies that Starlink was used by Iranian military against U.S.",
+    "link": "https://techcrunch.com/2026/11/29/iran-reportedly-used-starlink-in-military-operations-against-u-s/",
+    "description": "Sounds like SpaceX CEO Elon Musk was not happy when he found out.",
+    "pubDate": "Sun, 29 Nov 2026 19:46:59 +0000",
+    "category": "Government & Policy",
+    "source": "TechCrunch",
+    "feedCategory": "tech",
+    "matchedCompany": "SpaceX",
+    "matchedCompanies": [
+      "SpaceX"
+    ],
+    "sectors": [
+      "space"
+    ],
+    "type": "hire",
+    "impact": "low",
+    "time": "22h ago"
+  },
+  {
     "title": "Yann LeCun WRONG: His SpaceX Space AI Take is Filled With Errors",
     "link": "https://www.nextbigfuture.com/2026/11/yann-lecun-wrong-his-spacex-space-ai-take-is-filled-with-errors.html",
     "description": "AI Expert, Yann LeCun, does not use AI to check a ~215 word post on Linkedin filled with about ten errors. A few of his numbers are right but overall his post and arguments are an embarrassment and riddled with mistakes. He ignores 80% of the satellites in space and thinks he knows more than ... Rea",
@@ -15,55 +211,6 @@
       "space"
     ],
     "type": "ipo",
-    "impact": "low",
-    "time": "10h ago"
-  },
-  {
-    "title": "OpenAI’s new countersuit accuses Apple of ‘unlawfully pressuring vendors’",
-    "link": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/",
-    "description": "After Apple sued OpenAI this summer, OpenAI has fired back with a countersuit of its own.",
-    "pubDate": "Sat, 28 Nov 2026 17:46:47 +0000",
-    "category": "AI",
-    "source": "TechCrunch",
-    "feedCategory": "tech",
-    "matchedCompany": "OpenAI",
-    "matchedCompanies": [
-      "OpenAI"
-    ],
-    "sectors": [
-      "ai"
-    ],
-    "type": "news",
-    "impact": "low",
-    "time": "21h ago"
-  },
-  {
-    "title": "Sakana AI&#8217;s CEO says its homegrown models are about more than Japan&#8217;s national security",
-    "link": "https://techcrunch.com/2026/11/28/sakana-ais-ceo-says-its-homegrown-models-are-about-more-than-japans-national-security/",
-    "description": "Sakana AI aims to strengthen Japan’s industrial competitiveness with homegrown AI models.",
-    "pubDate": "Sat, 28 Nov 2026 14:00:00 +0000",
-    "category": "Startups",
-    "source": "TechCrunch",
-    "feedCategory": "tech",
-    "matchedCompany": "Sakana AI",
-    "matchedCompanies": [
-      "Sakana AI",
-      "Karman Industries",
-      "Solugen",
-      "Cape",
-      "Gecko Robotics",
-      "Teralta",
-      "Percepto",
-      "ideaForge"
-    ],
-    "sectors": [
-      "ai",
-      "climate",
-      "robotics",
-      "infrastructure",
-      "autonomous"
-    ],
-    "type": "hire",
     "impact": "low",
     "time": "1d ago"
   },
@@ -84,7 +231,7 @@
     ],
     "type": "funding",
     "impact": "medium",
-    "time": "1d ago"
+    "time": "2d ago"
   },
   {
     "title": "Denver man traps Waymo robotaxis with cones, eggs them at least 30 times",
@@ -105,7 +252,7 @@
     ],
     "type": "news",
     "impact": "low",
-    "time": "3d ago"
+    "time": "4d ago"
   },
   {
     "title": "Proxima Fusion CEO calls out ‘short-termism’ amid AI boom",
@@ -124,91 +271,7 @@
     ],
     "type": "hire",
     "impact": "low",
-    "time": "3d ago"
-  },
-  {
-    "title": "AI Is About to Get 1000x Cheaper — And SpaceX Just Got Approval for 1 Million AI Satellites",
-    "link": "https://www.nextbigfuture.com/2026/11/ai-is-about-to-get-1000x-cheaper-and-spacex-just-got-approval-for-1-million-ai-satellites.html",
-    "description": "Two AI stories matter more than anything else right now, and most coverage is missing both. The first is a compute efficiency shock: useful AI inference per watt is on track to improve 10x by late 2027, 100x by 2029 and about 1,000x by 2031. The second is a pretraining avalanche: OpenAI&#8217;s own ",
-    "pubDate": "Thu, 26 Nov 2026 00:38:55 +0000",
-    "category": "Artificial intelligence",
-    "source": "Next Big Future",
-    "feedCategory": "tech",
-    "matchedCompany": "SpaceX",
-    "matchedCompanies": [
-      "SpaceX",
-      "Avalanche Energy",
-      "OpenAI",
-      "d-Matrix"
-    ],
-    "sectors": [
-      "space",
-      "climate",
-      "ai",
-      "chips"
-    ],
-    "type": "ipo",
-    "impact": "medium",
-    "time": "3d ago"
-  },
-  {
-    "title": "FCC approves SpaceX plan to put AI data centers in space",
-    "link": "https://techcrunch.com/2026/11/25/fcc-approves-spacex-plan-to-put-ai-data-centers-in-space/",
-    "description": "The FCC dismissed some of the key concerns raised by opponents, including potential threats to scientific research, because the agency determined they fell outside its regulatory authority.",
-    "pubDate": "Wed, 25 Nov 2026 20:56:44 +0000",
-    "category": "Space",
-    "source": "TechCrunch",
-    "feedCategory": "tech",
-    "matchedCompany": "SpaceX",
-    "matchedCompanies": [
-      "SpaceX",
-      "Crusoe Energy"
-    ],
-    "sectors": [
-      "space",
-      "ai"
-    ],
-    "type": "funding",
-    "impact": "low",
-    "time": "3d ago"
-  },
-  {
-    "title": "OpenAI says heavy ChatGPT users may hit limits sooner as it merges Chat and Work",
-    "link": "https://techcrunch.com/2026/11/25/openai-says-heavy-chatgpt-users-may-hit-limits-sooner-as-it-merges-chat-and-work/",
-    "description": "OpenAI will introduce a single usage meter across ChatGPT as it combines the Chat and Work experiences.",
-    "pubDate": "Wed, 25 Nov 2026 20:03:27 +0000",
-    "category": "AI",
-    "source": "TechCrunch",
-    "feedCategory": "tech",
-    "matchedCompany": "OpenAI",
-    "matchedCompanies": [
-      "OpenAI"
-    ],
-    "sectors": [
-      "ai"
-    ],
-    "type": "news",
-    "impact": "low",
-    "time": "3d ago"
-  },
-  {
-    "title": "Anthropic’s Dario Amodei calls accusations of surrendering human control to AI ‘absurd’",
-    "link": "https://techcrunch.com/2026/11/25/anthropics-dario-amodei-calls-accusations-of-surrendering-human-control-to-ai-absurd/",
-    "description": "Anthropic CEO Dario Amodei pushes back against rivals’ accusations that he favors surrendering human agency to AI, even as leading AI companies increasingly automate their own research and model development.",
-    "pubDate": "Wed, 25 Nov 2026 19:44:24 +0000",
-    "category": "AI",
-    "source": "TechCrunch",
-    "feedCategory": "tech",
-    "matchedCompany": "Anthropic",
-    "matchedCompanies": [
-      "Anthropic"
-    ],
-    "sectors": [
-      "ai"
-    ],
-    "type": "hire",
-    "impact": "low",
-    "time": "3d ago"
+    "time": "4d ago"
   },
   {
     "title": "How Vention is cutting factory programming from weeks to minutes",
@@ -234,7 +297,7 @@
     ],
     "type": "hire",
     "impact": "low",
-    "time": "3d ago"
+    "time": "5d ago"
   },
   {
     "title": "Tesla &#038; SpaceX Merger Nears With Big Moves From The Boards",
@@ -253,7 +316,7 @@
     ],
     "type": "ipo",
     "impact": "low",
-    "time": "4d ago"
+    "time": "5d ago"
   },
   {
     "title": "Nuro pulls safety drivers from Lucid Gravity Uber robotaxis in Bay Area",
@@ -272,7 +335,7 @@
     ],
     "type": "ipo",
     "impact": "low",
-    "time": "4d ago"
+    "time": "6d ago"
   },
   {
     "title": "Simera Sense, Spacemanic, Zaitra and World from Space Join Forces on an End-to-End Dual-Use Mission Solution",
@@ -293,7 +356,7 @@
     ],
     "type": "ipo",
     "impact": "low",
-    "time": "4d ago"
+    "time": "6d ago"
   },
   {
     "title": "Tesla (TSLA), SpaceX race for year-end merger deal before new Congress",
@@ -312,47 +375,7 @@
     ],
     "type": "ipo",
     "impact": "low",
-    "time": "5d ago"
-  },
-  {
-    "title": "Defense Business Brief: Vantor’s Raptor; Hadrian’s foundry, and more",
-    "link": "https://www.defenseone.com/business/2026/11/defense-business-brief-vantors-raptor-hadrians-foundry-and-more/417327/",
-    "description": "",
-    "pubDate": "Thu, 19 Nov 2026 09:00:00 -0500",
-    "category": "Business",
-    "source": "Defense One",
-    "feedCategory": "defense",
-    "matchedCompany": "Hadrian",
-    "matchedCompanies": [
-      "Hadrian"
-    ],
-    "sectors": [
-      "robotics"
-    ],
-    "type": "news",
-    "impact": "low",
-    "time": "11/19/2026"
-  },
-  {
-    "title": "OpenAI gives NATO access to most advanced cybersecurity AI",
-    "link": "https://www.defenseone.com/technology/2026/11/openai-gives-nato-access-most-advanced-cybersecurity-ai/417296/",
-    "description": "NATO operators this month built and deployed AI agents in an exercise, with help from OpenAI.",
-    "pubDate": "Tue, 17 Nov 2026 19:39:24 -0500",
-    "category": "Science &amp; Tech",
-    "source": "Defense One",
-    "feedCategory": "defense",
-    "matchedCompany": "OpenAI",
-    "matchedCompanies": [
-      "OpenAI",
-      "Galvanick"
-    ],
-    "sectors": [
-      "ai",
-      "defense"
-    ],
-    "type": "news",
-    "impact": "low",
-    "time": "11/18/2026"
+    "time": "6d ago"
   },
   {
     "title": "Spending Isn’t Deterrence: Fixing Germany’s Procurement Machine",
@@ -396,25 +419,6 @@
     "type": "hire",
     "impact": "low",
     "time": "11/17/2026"
-  },
-  {
-    "title": "Air Force bets on hybrid-electric aircraft for transport",
-    "link": "https://www.defenseone.com/business/2026/11/air-force-bets-hybrid-electric-aircraft-transport/417268/",
-    "description": "Electra Defense’s nine-seat aircraft builds on existing development and aims to take on special operations missions.",
-    "pubDate": "Mon, 16 Nov 2026 18:33:40 -0500",
-    "category": "Business",
-    "source": "Defense One",
-    "feedCategory": "defense",
-    "matchedCompany": "AIR",
-    "matchedCompanies": [
-      "AIR"
-    ],
-    "sectors": [
-      "autonomous"
-    ],
-    "type": "news",
-    "impact": "low",
-    "time": "11/16/2026"
   },
   {
     "title": "Vulcan rocket fails during launch, dealing major blow to SpaceX competitors",

@@ -1,6 +1,7 @@
 // Auto-updated SEC filings from EDGAR
-// Last updated: 2026-11-29 15:17:47 UTC
+// Last updated: 2026-11-30 18:45:55 UTC
 const SEC_FILINGS_LIVE = [
+  { company: "Rigetti Computing", form: "8-K", date: "2026-11-30", description: "tm2630817d1_8k.htm", isIPO: false, ticker: "RGTI" },
   { company: "Rocket Lab", form: "4", date: "2026-11-27", description: "xslF345X06/edgardoc.xml", isIPO: false, ticker: "RKLB" },
   { company: "Rocket Lab", form: "4", date: "2026-11-27", description: "xslF345X06/edgardoc.xml", isIPO: false, ticker: "RKLB" },
   { company: "Aurora Innovation", form: "4", date: "2026-11-27", description: "xslF345X06/wk-form4_1795818623.xml", isIPO: false, ticker: "AUR" },
@@ -50,5 +51,4 @@ const SEC_FILINGS_LIVE = [
   { company: "AST SpaceMobile", form: "4", date: "2026-11-19", description: "xslF345X06/ownership.xml", isIPO: false, ticker: "ASTS" },
   { company: "Oklo", form: "4", date: "2026-11-19", description: "xslF345X06/wk-form4_1795123188.xml", isIPO: false, ticker: "OKLO" },
   { company: "LanzaTech", form: "4", date: "2026-11-19", description: "xslF345X06/wk-form4_1795124401.xml", isIPO: false, ticker: "LNZA" },
-  { company: "LanzaTech", form: "4", date: "2026-11-19", description: "xslF345X06/wk-form4_1795124348.xml", isIPO: false, ticker: "LNZA" },
 ];

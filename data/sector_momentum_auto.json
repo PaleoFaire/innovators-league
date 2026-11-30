@@ -1,23 +1,5 @@
 [
   {
-    "sector": "Defense & Security",
-    "momentum": 61,
-    "trend": "steady",
-    "catalysts": [
-      "Sakana AI&#8217;s CEO says its homegrown models are about mo",
-      "Harbinger scores $340M in latest funding rounds [update]",
-      "Defense Business Brief: Vantor\u2019s Raptor; Hadrian\u2019s foundry,"
-    ],
-    "fundingQ": "$4.1B",
-    "components": {
-      "funding": 100,
-      "news": 25,
-      "hiring": 0,
-      "market": 100
-    },
-    "lastUpdated": "2026-11-29"
-  },
-  {
     "sector": "Transportation",
     "momentum": 53,
     "trend": "steady",
@@ -31,61 +13,79 @@
       "hiring": 0,
       "market": 89
     },
-    "lastUpdated": "2026-11-29"
+    "lastUpdated": "2026-11-30"
   },
   {
     "sector": "AI & Software",
-    "momentum": 51,
+    "momentum": 50,
     "trend": "steady",
     "catalysts": [
-      "OpenAI\u2019s new countersuit accuses Apple of \u2018unlawfully pressu",
-      "AI Is About to Get 1000x Cheaper \u2014 And SpaceX Just Got Appro",
-      "OpenAI says heavy ChatGPT users may hit limits sooner as it"
+      "Relax, Anthropic Probably Didn\u2019t Break Encryption. But It Co",
+      "Anthropic delays its next AI model as Amodei calls for laws",
+      "SpaceX Colossus 2 Gets Another Gigawatt from TVA"
     ],
-    "fundingQ": "$12.1B",
+    "fundingQ": "$11.0B",
     "components": {
       "funding": 100,
-      "news": 25,
+      "news": 20,
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-11-29"
+    "lastUpdated": "2026-11-30"
   },
   {
     "sector": "Robotics & Manufacturing",
-    "momentum": 51,
+    "momentum": 49,
     "trend": "steady",
     "catalysts": [
-      "Sakana AI&#8217;s CEO says its homegrown models are about mo",
       "Denver man traps Waymo robotaxis with cones, eggs them at le",
-      "How Vention is cutting factory programming from weeks to min"
+      "How Vention is cutting factory programming from weeks to min",
+      "Nuro pulls safety drivers from Lucid Gravity Uber robotaxis"
     ],
-    "fundingQ": "$7.0B",
+    "fundingQ": "$5.6B",
     "components": {
       "funding": 100,
-      "news": 25,
+      "news": 15,
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-11-29"
+    "lastUpdated": "2026-11-30"
   },
   {
     "sector": "Space & Aerospace",
-    "momentum": 41,
+    "momentum": 45,
     "trend": "steady",
     "catalysts": [
-      "Yann LeCun WRONG: His SpaceX Space AI Take is Filled With Er",
-      "AI Is About to Get 1000x Cheaper \u2014 And SpaceX Just Got Appro",
-      "FCC approves SpaceX plan to put AI data centers in space"
+      "Tesla (TSLA) jumps 16% as SpaceX merger rushes toward Januar",
+      "OSSIE: From In-House Technology to Orbital Operations. UARX",
+      "SpaceX Colossus 2 Gets Another Gigawatt from TVA"
     ],
     "fundingQ": "$1.2B",
     "components": {
       "funding": 51,
-      "news": 45,
+      "news": 60,
       "hiring": 0,
       "market": 59
     },
-    "lastUpdated": "2026-11-29"
+    "lastUpdated": "2026-11-30"
+  },
+  {
+    "sector": "Defense & Security",
+    "momentum": 30,
+    "trend": "declining",
+    "catalysts": [
+      "SpaceX denies that Starlink was used by Iranian military aga",
+      "Harbinger scores $340M in latest funding rounds [update]",
+      "Spending Isn\u2019t Deterrence: Fixing Germany\u2019s Procurement Mach"
+    ],
+    "fundingQ": "$600M",
+    "components": {
+      "funding": 18,
+      "news": 15,
+      "hiring": 0,
+      "market": 100
+    },
+    "lastUpdated": "2026-11-30"
   },
   {
     "sector": "Nuclear Energy",
@@ -101,57 +101,59 @@
       "hiring": 0,
       "market": 7
     },
-    "lastUpdated": "2026-11-29"
+    "lastUpdated": "2026-11-30"
+  },
+  {
+    "sector": "Quantum Computing",
+    "momentum": 24,
+    "trend": "declining",
+    "catalysts": [
+      "Relax, Anthropic Probably Didn\u2019t Break Encryption. But It Co",
+      "Anthropic Major Breakthrough in Codebreaking, RSA ? Lattices",
+      "Nvidia and AMD back quantum startup Riverlane in $140m Serie"
+    ],
+    "fundingQ": "$0M",
+    "components": {
+      "funding": 0,
+      "news": 15,
+      "hiring": 0,
+      "market": 100
+    },
+    "lastUpdated": "2026-11-30"
   },
   {
     "sector": "Climate & Energy",
-    "momentum": 23,
+    "momentum": 18,
     "trend": "declining",
     "catalysts": [
       "Active climate & energy ecosystem"
     ],
-    "fundingQ": "$550M",
+    "fundingQ": "$370M",
     "components": {
-      "funding": 46,
+      "funding": 32,
       "news": 0,
       "hiring": 0,
       "market": 34
     },
-    "lastUpdated": "2026-11-29"
-  },
-  {
-    "sector": "Quantum Computing",
-    "momentum": 20,
-    "trend": "declining",
-    "catalysts": [
-      "Active quantum computing ecosystem"
-    ],
-    "fundingQ": "$0M",
-    "components": {
-      "funding": 0,
-      "news": 0,
-      "hiring": 0,
-      "market": 100
-    },
-    "lastUpdated": "2026-11-29"
+    "lastUpdated": "2026-11-30"
   },
   {
     "sector": "Consumer Tech",
-    "momentum": 16,
+    "momentum": 15,
     "trend": "declining",
     "catalysts": [
-      "OpenAI\u2019s new countersuit accuses Apple of \u2018unlawfully pressu",
-      "AI Is About to Get 1000x Cheaper \u2014 And SpaceX Just Got Appro",
-      "FCC approves SpaceX plan to put AI data centers in space"
+      "Relax, Anthropic Probably Didn\u2019t Break Encryption. But It Co",
+      "SpaceX denies that Starlink was used by Iranian military aga",
+      "How Vention is cutting factory programming from weeks to min"
     ],
     "fundingQ": "$0M",
     "components": {
       "funding": 0,
-      "news": 25,
+      "news": 20,
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-11-29"
+    "lastUpdated": "2026-11-30"
   },
   {
     "sector": "Supersonic & Hypersonic",
@@ -167,23 +169,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-11-29"
-  },
-  {
-    "sector": "Housing & Construction",
-    "momentum": 11,
-    "trend": "declining",
-    "catalysts": [
-      "AI Is About to Get 1000x Cheaper \u2014 And SpaceX Just Got Appro"
-    ],
-    "fundingQ": "$0M",
-    "components": {
-      "funding": 0,
-      "news": 5,
-      "hiring": 0,
-      "market": 50
-    },
-    "lastUpdated": "2026-11-29"
+    "lastUpdated": "2026-11-30"
   },
   {
     "sector": "Drones & Autonomous",
@@ -199,7 +185,23 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-11-29"
+    "lastUpdated": "2026-11-30"
+  },
+  {
+    "sector": "Housing & Construction",
+    "momentum": 10,
+    "trend": "declining",
+    "catalysts": [
+      "Active housing & construction ecosystem"
+    ],
+    "fundingQ": "$0M",
+    "components": {
+      "funding": 0,
+      "news": 0,
+      "hiring": 0,
+      "market": 50
+    },
+    "lastUpdated": "2026-11-30"
   },
   {
     "sector": "Ocean & Maritime",
@@ -215,7 +217,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-11-29"
+    "lastUpdated": "2026-11-30"
   },
   {
     "sector": "Infrastructure & Logistics",
@@ -231,7 +233,24 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-11-29"
+    "lastUpdated": "2026-11-30"
+  },
+  {
+    "sector": "Chips & Semiconductors",
+    "momentum": 4,
+    "trend": "declining",
+    "catalysts": [
+      "SpaceX Colossus 2 Gets Another Gigawatt from TVA",
+      "Nvidia and AMD back quantum startup Riverlane in $140m Serie"
+    ],
+    "fundingQ": "$0M",
+    "components": {
+      "funding": 0,
+      "news": 10,
+      "hiring": 0,
+      "market": 9
+    },
+    "lastUpdated": "2026-11-30"
   },
   {
     "sector": "Biotech & Health",
@@ -247,22 +266,6 @@
       "hiring": 0,
       "market": 17
     },
-    "lastUpdated": "2026-11-29"
-  },
-  {
-    "sector": "Chips & Semiconductors",
-    "momentum": 2,
-    "trend": "declining",
-    "catalysts": [
-      "Active chips & semiconductors ecosystem"
-    ],
-    "fundingQ": "$0M",
-    "components": {
-      "funding": 0,
-      "news": 0,
-      "hiring": 0,
-      "market": 9
-    },
-    "lastUpdated": "2026-11-29"
+    "lastUpdated": "2026-11-30"
   }
 ]
