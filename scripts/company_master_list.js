@@ -7,8 +7,8 @@
  * python3 scripts/sync_master_list.py (--check reports drift).
  *
  * Coverage: 100% of companies in data.js
- * Total companies: 1504
- * Last updated: 2026-11-27
+ * Total companies: 1515
+ * Last updated: 2026-12-01
  * 
  * Each company has:
  *   - name: Official company name
@@ -1585,6 +1585,18 @@ const MASTER_COMPANY_LIST = [
   // ─── 26 Nov 2026 sync: data.js companies the list lacked (scripts/sync_master_list.py) ───
   { name: "Parallax", aliases: [], sector: "climate", ticker: null },
   { name: "Viraj Aero", aliases: ["VirajAero"], sector: "climate", ticker: null },
+  // ─── 01 Dec 2026 sync: data.js companies the list lacked (scripts/sync_master_list.py) ───
+  { name: "Bioliberty", aliases: [], sector: "biotech", ticker: null },
+  { name: "CCRAFT", aliases: [], sector: "chips", ticker: null },
+  { name: "OpenLight", aliases: [], sector: "chips", ticker: null },
+  { name: "BrightAI", aliases: [], sector: "infrastructure", ticker: null },
+  { name: "Hestus", aliases: [], sector: "manufacturing", ticker: null },
+  { name: "Acumino", aliases: [], sector: "robotics", ticker: null },
+  { name: "Bleu Robotics", aliases: ["BleuRobotics"], sector: "robotics", ticker: null },
+  { name: "MegaRobo", aliases: [], sector: "robotics", ticker: null },
+  { name: "Sancho", aliases: [], sector: "robotics", ticker: null },
+  { name: "Striding AI", aliases: ["StridingAI"], sector: "robotics", ticker: null },
+  { name: "Dcubed", aliases: [], sector: "space", ticker: null },
 ];
 
 // ═══════════════════════════════════════════════════════════════════════════
