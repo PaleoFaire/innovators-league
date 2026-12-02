@@ -5,19 +5,19 @@
     "ai": {
       "gainers": 1,
       "losers": 0,
-      "avg_change": 17.35,
+      "avg_change": 13.3,
       "count": 1
     },
     "space": {
       "gainers": 7,
       "losers": 0,
-      "avg_change": 16.07,
+      "avg_change": 11.51,
       "count": 7
     },
     "autonomous": {
       "gainers": 7,
       "losers": 0,
-      "avg_change": 19.38,
+      "avg_change": 15.74,
       "count": 7
     },
     "nuclear": {
@@ -29,87 +29,87 @@
     "climate": {
       "gainers": 2,
       "losers": 1,
-      "avg_change": 5.04,
+      "avg_change": 3.58,
       "count": 3
     },
     "quantum": {
       "gainers": 3,
       "losers": 0,
-      "avg_change": 25.24,
+      "avg_change": 20.8,
       "count": 3
     },
     "biotech": {
       "gainers": 3,
       "losers": 0,
-      "avg_change": 12.3,
+      "avg_change": 14.31,
       "count": 3
     },
     "transportation": {
       "gainers": 2,
       "losers": 0,
-      "avg_change": 19.06,
+      "avg_change": 10.59,
       "count": 2
     },
     "chips": {
-      "gainers": 3,
-      "losers": 0,
-      "avg_change": 14.63,
+      "gainers": 2,
+      "losers": 1,
+      "avg_change": -0.31,
       "count": 3
     }
   },
   "topGainers": [
     [
-      "IONQ",
-      "IonQ",
-      26.74
-    ],
-    [
-      "EVTL",
-      "Vertical Aerospace",
-      25.05
-    ],
-    [
-      "LUNR",
-      "Intuitive Machines",
-      24.9
+      "RXRX",
+      "Recursion Pharmaceuticals",
+      24.95
     ],
     [
       "277810.KQ",
       "Rainbow Robotics",
-      24.79
+      23.62
+    ],
+    [
+      "EVTL",
+      "Vertical Aerospace",
+      22.81
+    ],
+    [
+      "RGTI",
+      "Rigetti Computing",
+      22.54
     ],
     [
       "QBTS",
       "D-Wave Quantum",
-      24.54
+      20.38
     ]
   ],
   "topLosers": [
     [
-      "OKLO",
-      "Oklo",
-      9.02
-    ],
-    [
-      "SLDP",
-      "Solid Power",
-      8.89
-    ],
-    [
-      "ONT.L",
-      "Oxford Nanopore Technologies",
-      2.04
+      "SATL",
+      "Satellogic",
+      6.06
     ],
     [
       "AMD",
       "AMD",
-      0.8
+      2.26
+    ],
+    [
+      "ALAB",
+      "Astera Labs",
+      1.9
+    ],
+    [
+      "NVDA",
+      "NVIDIA",
+      -5.08
     ],
     [
       "LNZA",
       "LanzaTech",
-      -3.46
+      -9.82
     ]
   ],
-  "lastUpdated": "2026-12-01 03:58:24"
+  "lastUpdated": "2026-12-02 04:35:37"
 }
