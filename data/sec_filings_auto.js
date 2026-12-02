@@ -1,6 +1,12 @@
 // Auto-updated SEC filings from EDGAR
-// Last updated: 2026-11-30 18:45:55 UTC
+// Last updated: 2026-12-02 01:42:38 UTC
 const SEC_FILINGS_LIVE = [
+  { company: "Oklo", form: "4", date: "2026-12-01", description: "xslF345X06/wk-form4_1796160667.xml", isIPO: false, ticker: "OKLO" },
+  { company: "Oklo", form: "4", date: "2026-12-01", description: "xslF345X06/wk-form4_1796160612.xml", isIPO: false, ticker: "OKLO" },
+  { company: "Oklo", form: "4", date: "2026-12-01", description: "xslF345X06/wk-form4_1796160550.xml", isIPO: false, ticker: "OKLO" },
+  { company: "Oklo", form: "4", date: "2026-12-01", description: "xslF345X06/wk-form4_1796160499.xml", isIPO: false, ticker: "OKLO" },
+  { company: "Oklo", form: "4", date: "2026-12-01", description: "xslF345X06/wk-form4_1796160461.xml", isIPO: false, ticker: "OKLO" },
+  { company: "Satellogic", form: "8-K", date: "2026-12-01", description: "zcar-20261130_8k.htm", isIPO: false, ticker: "SATL" },
   { company: "Rigetti Computing", form: "8-K", date: "2026-11-30", description: "tm2630817d1_8k.htm", isIPO: false, ticker: "RGTI" },
   { company: "Rocket Lab", form: "4", date: "2026-11-27", description: "xslF345X06/edgardoc.xml", isIPO: false, ticker: "RKLB" },
   { company: "Rocket Lab", form: "4", date: "2026-11-27", description: "xslF345X06/edgardoc.xml", isIPO: false, ticker: "RKLB" },
@@ -45,10 +51,4 @@ const SEC_FILINGS_LIVE = [
   { company: "Upstart Holdings", form: "4", date: "2026-11-20", description: "xslF345X06/wk-form4_1795224137.xml", isIPO: false, ticker: "UPST" },
   { company: "Upstart Holdings", form: "4", date: "2026-11-20", description: "xslF345X06/wk-form4_1795224112.xml", isIPO: false, ticker: "UPST" },
   { company: "IonQ", form: "4", date: "2026-11-20", description: "xslF345X06/wk-form4_1795210373.xml", isIPO: false, ticker: "IONQ" },
-  { company: "Rigetti Computing", form: "4", date: "2026-11-20", description: "xslF345X06/form4.xml", isIPO: false, ticker: "RGTI" },
-  { company: "Rigetti Computing", form: "4", date: "2026-11-20", description: "xslF345X06/form4.xml", isIPO: false, ticker: "RGTI" },
-  { company: "Rigetti Computing", form: "4", date: "2026-11-20", description: "xslF345X06/form4.xml", isIPO: false, ticker: "RGTI" },
-  { company: "AST SpaceMobile", form: "4", date: "2026-11-19", description: "xslF345X06/ownership.xml", isIPO: false, ticker: "ASTS" },
-  { company: "Oklo", form: "4", date: "2026-11-19", description: "xslF345X06/wk-form4_1795123188.xml", isIPO: false, ticker: "OKLO" },
-  { company: "LanzaTech", form: "4", date: "2026-11-19", description: "xslF345X06/wk-form4_1795124401.xml", isIPO: false, ticker: "LNZA" },
 ];

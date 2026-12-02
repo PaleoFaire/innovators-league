@@ -1,6 +1,26 @@
 {
-  "generated_at": "2026-11-30T19:01:30.663849Z",
+  "generated_at": "2026-12-02T01:58:55.596741Z",
   "takes": [
+    {
+      "author": "TechCrunch",
+      "role": "Industry signal",
+      "company": "SpaceX",
+      "text": "SpaceX is planning to launch $19 billion of chips into space every year",
+      "date": "Tue, 01 De",
+      "source": "news",
+      "source_url": "https://techcrunch.com/2026/12/01/spacex-is-planning-to-launch-19-billion-of-chips-into-space-every-year/",
+      "signal_type": "ipo"
+    },
+    {
+      "author": "Crunchbase News",
+      "role": "Industry signal",
+      "company": "OpenAI",
+      "text": "Crunchbase Predicts: From OpenAI To Oura, 15 Companies To Watch For A 2027 IPO",
+      "date": "Tue, 01 De",
+      "source": "news",
+      "source_url": "https://news.crunchbase.com/public/ipo/startup-predictions-2027-openai-anduril-oura-whoop-discord/",
+      "signal_type": "ipo"
+    },
     {
       "author": "Sifted",
       "role": "Industry signal",
@@ -10,22 +30,12 @@
       "source": "news",
       "source_url": "https://sifted.eu/articles/riverlane-series-d-nvidia-amd/",
       "signal_type": "funding"
-    },
-    {
-      "author": "TechCrunch",
-      "role": "Industry signal",
-      "company": "SpaceX",
-      "text": "India&#8217;s Astrobase raises $75M to build SpaceX-style reusable rockets",
-      "date": "Mon, 30 No",
-      "source": "news",
-      "source_url": "https://techcrunch.com/2026/11/29/indias-astrobase-raises-75m-to-build-spacex-style-reusable-rockets/",
-      "signal_type": "funding"
     }
   ],
   "insights": [],
   "counts": {
     "from_earnings": 0,
-    "from_news": 2,
+    "from_news": 3,
     "from_press": 0
   }
 }

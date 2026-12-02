@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-11-30T19:01:31.233489Z",
+  "generated_at": "2026-12-02T01:58:56.175726Z",
   "platform": {
-    "companiesTracked": 1402,
+    "companiesTracked": 1413,
     "sectorsMonitored": 16,
-    "totalCapitalRaisedTracked": "$499.5B",
+    "totalCapitalRaisedTracked": "$500.6B",
     "totalValuationTracked": "$1807.4B",
     "companiesWithValuation": 217,
     "govContractsTracked": 200,
     "sbirAwardsTracked": 340,
     "dealsTracked": 250,
-    "newsItemsTracked": 23,
-    "dataPointsUpdated": "56,080+"
+    "newsItemsTracked": 27,
+    "dataPointsUpdated": "56,520+"
   },
   "topFunds": [
     {
@@ -31,7 +31,7 @@
     },
     {
       "fund": "NVIDIA",
-      "portfolio_count": 26,
+      "portfolio_count": 27,
       "companies": [
         "Ayar Labs",
         "Crusoe Energy",
@@ -293,12 +293,12 @@
     }
   ],
   "sectorConcentration": {
+    "Space & Aerospace": 234,
     "Climate & Energy": 233,
-    "Space & Aerospace": 233,
-    "Robotics & Manufacturing": 215,
+    "Robotics & Manufacturing": 221,
     "Defense & Security": 191,
-    "Biotech & Health": 138,
-    "Chips & Semiconductors": 113,
+    "Biotech & Health": 139,
+    "Chips & Semiconductors": 115,
     "Nuclear Energy": 74,
     "Quantum Computing": 58,
     "Drones & Autonomous": 45,
@@ -306,7 +306,7 @@
     "AI & Software": 20,
     "Ocean & Maritime": 15,
     "Housing & Construction": 15,
-    "Infrastructure & Logistics": 11,
+    "Infrastructure & Logistics": 12,
     "Supersonic & Hypersonic": 5
   }
 }

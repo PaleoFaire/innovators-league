@@ -378,15 +378,6 @@
     "isIPO": false
   },
   {
-    "company": "Rocket Lab",
-    "ticker": "RKLB",
-    "form": "4",
-    "date": "2026-09-02",
-    "description": "xslF345X06/edgardoc.xml",
-    "accessionNumber": "0002001011-26-000135",
-    "isIPO": false
-  },
-  {
     "company": "AST SpaceMobile",
     "ticker": "ASTS",
     "form": "4",
@@ -510,15 +501,6 @@
     "date": "2026-09-17",
     "description": "xslF345X06/ownership.xml",
     "accessionNumber": "0001493152-26-043182",
-    "isIPO": false
-  },
-  {
-    "company": "AST SpaceMobile",
-    "ticker": "ASTS",
-    "form": "4",
-    "date": "2026-09-01",
-    "description": "xslF345X06/tm2624604-1_4seq1.xml",
-    "accessionNumber": "0001104659-26-104326",
     "isIPO": false
   },
   {
@@ -921,6 +903,51 @@
     "company": "Oklo",
     "ticker": "OKLO",
     "form": "4",
+    "date": "2026-12-01",
+    "description": "xslF345X06/wk-form4_1796160667.xml",
+    "accessionNumber": "0002164059-26-000004",
+    "isIPO": false
+  },
+  {
+    "company": "Oklo",
+    "ticker": "OKLO",
+    "form": "4",
+    "date": "2026-12-01",
+    "description": "xslF345X06/wk-form4_1796160612.xml",
+    "accessionNumber": "0002146828-26-000016",
+    "isIPO": false
+  },
+  {
+    "company": "Oklo",
+    "ticker": "OKLO",
+    "form": "4",
+    "date": "2026-12-01",
+    "description": "xslF345X06/wk-form4_1796160550.xml",
+    "accessionNumber": "0002080717-26-000017",
+    "isIPO": false
+  },
+  {
+    "company": "Oklo",
+    "ticker": "OKLO",
+    "form": "4",
+    "date": "2026-12-01",
+    "description": "xslF345X06/wk-form4_1796160499.xml",
+    "accessionNumber": "0002163354-26-000006",
+    "isIPO": false
+  },
+  {
+    "company": "Oklo",
+    "ticker": "OKLO",
+    "form": "4",
+    "date": "2026-12-01",
+    "description": "xslF345X06/wk-form4_1796160461.xml",
+    "accessionNumber": "0002147680-26-000022",
+    "isIPO": false
+  },
+  {
+    "company": "Oklo",
+    "ticker": "OKLO",
+    "form": "4",
     "date": "2026-11-23",
     "description": "xslF345X06/wk-form4_1795469599.xml",
     "accessionNumber": "0002146790-26-000033",
@@ -1077,78 +1104,6 @@
     "date": "2026-10-20",
     "description": "xslF345X06/wk-form4_1792527961.xml",
     "accessionNumber": "0002146790-26-000021",
-    "isIPO": false
-  },
-  {
-    "company": "Oklo",
-    "ticker": "OKLO",
-    "form": "4",
-    "date": "2026-10-15",
-    "description": "xslF345X06/wk-form4_1792095818.xml",
-    "accessionNumber": "0002146828-26-000010",
-    "isIPO": false
-  },
-  {
-    "company": "Oklo",
-    "ticker": "OKLO",
-    "form": "4",
-    "date": "2026-10-15",
-    "description": "xslF345X06/wk-form4_1792095757.xml",
-    "accessionNumber": "0002147680-26-000014",
-    "isIPO": false
-  },
-  {
-    "company": "Oklo",
-    "ticker": "OKLO",
-    "form": "4",
-    "date": "2026-10-13",
-    "description": "xslF345X06/wk-form4_1791923982.xml",
-    "accessionNumber": "0002146790-26-000019",
-    "isIPO": false
-  },
-  {
-    "company": "Oklo",
-    "ticker": "OKLO",
-    "form": "4",
-    "date": "2026-10-08",
-    "description": "xslF345X06/wk-form4_1791490531.xml",
-    "accessionNumber": "0002146790-26-000017",
-    "isIPO": false
-  },
-  {
-    "company": "Oklo",
-    "ticker": "OKLO",
-    "form": "4",
-    "date": "2026-10-06",
-    "description": "xslF345X06/wk-form4_1791317271.xml",
-    "accessionNumber": "0002146790-26-000015",
-    "isIPO": false
-  },
-  {
-    "company": "Oklo",
-    "ticker": "OKLO",
-    "form": "4",
-    "date": "2026-10-05",
-    "description": "xslF345X06/wk-form4_1791230530.xml",
-    "accessionNumber": "0002021786-26-000021",
-    "isIPO": false
-  },
-  {
-    "company": "Oklo",
-    "ticker": "OKLO",
-    "form": "4",
-    "date": "2026-10-05",
-    "description": "xslF345X06/wk-form4_1791230514.xml",
-    "accessionNumber": "0002021433-26-000021",
-    "isIPO": false
-  },
-  {
-    "company": "Oklo",
-    "ticker": "OKLO",
-    "form": "4",
-    "date": "2026-10-05",
-    "description": "xslF345X06/wk-form4_1791230497.xml",
-    "accessionNumber": "0001849056-26-000052",
     "isIPO": false
   },
   {
@@ -1446,15 +1401,6 @@
     "date": "2026-09-03",
     "description": "xslF345X06/wk-form4_1788475629.xml",
     "accessionNumber": "0001577526-26-000121",
-    "isIPO": false
-  },
-  {
-    "company": "C3.ai",
-    "ticker": "AI",
-    "form": "8-K",
-    "date": "2026-09-02",
-    "description": "ai-20260902.htm",
-    "accessionNumber": "0001577526-26-000119",
     "isIPO": false
   },
   {
@@ -2340,15 +2286,6 @@
     "isIPO": false
   },
   {
-    "company": "Recursion Pharmaceuticals",
-    "ticker": "RXRX",
-    "form": "4",
-    "date": "2026-09-02",
-    "description": "xslF345X06/wk-form4_1788386512.xml",
-    "accessionNumber": "0001601830-26-000103",
-    "isIPO": false
-  },
-  {
     "company": "Ginkgo Bioworks",
     "ticker": "DNA",
     "form": "10-Q",
@@ -3051,12 +2988,12 @@
     "isIPO": false
   },
   {
-    "company": "Astera Labs",
-    "ticker": "ALAB",
-    "form": "4",
-    "date": "2026-09-02",
-    "description": "xslF345X06/wk-form4_1788381533.xml",
-    "accessionNumber": "0001628280-26-060148",
+    "company": "Satellogic",
+    "ticker": "SATL",
+    "form": "8-K",
+    "date": "2026-12-01",
+    "description": "zcar-20261130_8k.htm",
+    "accessionNumber": "0001096906-26-001918",
     "isIPO": false
   },
   {

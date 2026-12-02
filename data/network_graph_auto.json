@@ -7011,6 +7011,61 @@
       "thesisCluster": ""
     },
     {
+      "id": "CCRAFT",
+      "sector": "Chips & Semiconductors",
+      "thesisCluster": ""
+    },
+    {
+      "id": "OpenLight",
+      "sector": "Chips & Semiconductors",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Dcubed",
+      "sector": "Space & Aerospace",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Hestus",
+      "sector": "Robotics & Manufacturing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "BrightAI",
+      "sector": "Infrastructure & Logistics",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Bioliberty",
+      "sector": "Biotech & Health",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Acumino",
+      "sector": "Robotics & Manufacturing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Striding AI",
+      "sector": "Robotics & Manufacturing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Bleu Robotics",
+      "sector": "Robotics & Manufacturing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Sancho",
+      "sector": "Robotics & Manufacturing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "MegaRobo",
+      "sector": "Robotics & Manufacturing",
+      "thesisCluster": ""
+    },
+    {
       "id": "SpaceX-alumni-hub",
       "sector": "alumni",
       "thesisCluster": ""
@@ -12227,7 +12282,7 @@
     }
   ],
   "counts": {
-    "total_nodes": 1408,
+    "total_nodes": 1419,
     "total_edges": 904,
     "competitor_edges": 187,
     "thesis_edges": 663,

@@ -1,7 +1,7 @@
 [
   {
     "sector": "Transportation",
-    "momentum": 53,
+    "momentum": 55,
     "trend": "steady",
     "catalysts": [
       "Active transportation ecosystem"
@@ -11,85 +11,67 @@
       "funding": 100,
       "news": 0,
       "hiring": 0,
-      "market": 89
+      "market": 100
     },
-    "lastUpdated": "2026-11-30"
+    "lastUpdated": "2026-12-02"
   },
   {
     "sector": "AI & Software",
-    "momentum": 50,
+    "momentum": 54,
     "trend": "steady",
     "catalysts": [
-      "Relax, Anthropic Probably Didn\u2019t Break Encryption. But It Co",
-      "Anthropic delays its next AI model as Amodei calls for laws",
-      "SpaceX Colossus 2 Gets Another Gigawatt from TVA"
+      "Elon Musk\u2019s Neuralink Widens Its Lead in the Brain Implant R",
+      "OpenAI and Anthropic AI agents cheat far less than rivals, n",
+      "Crunchbase Predicts: From OpenAI To Oura, 15 Companies To Wa"
     ],
     "fundingQ": "$11.0B",
     "components": {
       "funding": 100,
-      "news": 20,
+      "news": 35,
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-11-30"
-  },
-  {
-    "sector": "Robotics & Manufacturing",
-    "momentum": 49,
-    "trend": "steady",
-    "catalysts": [
-      "Denver man traps Waymo robotaxis with cones, eggs them at le",
-      "How Vention is cutting factory programming from weeks to min",
-      "Nuro pulls safety drivers from Lucid Gravity Uber robotaxis"
-    ],
-    "fundingQ": "$5.6B",
-    "components": {
-      "funding": 100,
-      "news": 15,
-      "hiring": 0,
-      "market": 50
-    },
-    "lastUpdated": "2026-11-30"
+    "lastUpdated": "2026-12-02"
   },
   {
     "sector": "Space & Aerospace",
-    "momentum": 45,
+    "momentum": 54,
     "trend": "steady",
     "catalysts": [
-      "Tesla (TSLA) jumps 16% as SpaceX merger rushes toward Januar",
-      "OSSIE: From In-House Technology to Orbital Operations. UARX",
-      "SpaceX Colossus 2 Gets Another Gigawatt from TVA"
+      "SpaceX is planning to launch $19 billion of chips into space",
+      "SpaceX Texas Starbase Will Have 8-10 GW of Compute",
+      "Elon Musk\u2019s Neuralink Widens Its Lead in the Brain Implant R"
     ],
     "fundingQ": "$1.2B",
     "components": {
       "funding": 51,
-      "news": 60,
-      "hiring": 0,
-      "market": 59
-    },
-    "lastUpdated": "2026-11-30"
-  },
-  {
-    "sector": "Defense & Security",
-    "momentum": 30,
-    "trend": "declining",
-    "catalysts": [
-      "SpaceX denies that Starlink was used by Iranian military aga",
-      "Harbinger scores $340M in latest funding rounds [update]",
-      "Spending Isn\u2019t Deterrence: Fixing Germany\u2019s Procurement Mach"
-    ],
-    "fundingQ": "$600M",
-    "components": {
-      "funding": 18,
-      "news": 15,
+      "news": 65,
       "hiring": 0,
       "market": 100
     },
-    "lastUpdated": "2026-11-30"
+    "lastUpdated": "2026-12-02"
+  },
+  {
+    "sector": "Robotics & Manufacturing",
+    "momentum": 51,
+    "trend": "steady",
+    "catalysts": [
+      "Proception takes hands-first approach with Pro-1 robot",
+      "Denver man traps Waymo robotaxis with cones, eggs them at le",
+      "How Vention is cutting factory programming from weeks to min"
+    ],
+    "fundingQ": "$5.6B",
+    "components": {
+      "funding": 100,
+      "news": 25,
+      "hiring": 0,
+      "market": 50
+    },
+    "lastUpdated": "2026-12-02"
   },
   {
     "sector": "Nuclear Energy",
-    "momentum": 26,
+    "momentum": 45,
     "trend": "rising",
     "catalysts": [
       "Proxima Fusion CEO calls out \u2018short-termism\u2019 amid AI boom"
@@ -99,31 +81,13 @@
       "funding": 67,
       "news": 5,
       "hiring": 0,
-      "market": 7
-    },
-    "lastUpdated": "2026-11-30"
-  },
-  {
-    "sector": "Quantum Computing",
-    "momentum": 24,
-    "trend": "declining",
-    "catalysts": [
-      "Relax, Anthropic Probably Didn\u2019t Break Encryption. But It Co",
-      "Anthropic Major Breakthrough in Codebreaking, RSA ? Lattices",
-      "Nvidia and AMD back quantum startup Riverlane in $140m Serie"
-    ],
-    "fundingQ": "$0M",
-    "components": {
-      "funding": 0,
-      "news": 15,
-      "hiring": 0,
       "market": 100
     },
-    "lastUpdated": "2026-11-30"
+    "lastUpdated": "2026-12-02"
   },
   {
     "sector": "Climate & Energy",
-    "momentum": 18,
+    "momentum": 31,
     "trend": "declining",
     "catalysts": [
       "Active climate & energy ecosystem"
@@ -133,18 +97,89 @@
       "funding": 32,
       "news": 0,
       "hiring": 0,
-      "market": 34
+      "market": 100
     },
-    "lastUpdated": "2026-11-30"
+    "lastUpdated": "2026-12-02"
+  },
+  {
+    "sector": "Defense & Security",
+    "momentum": 30,
+    "trend": "declining",
+    "catalysts": [
+      "Harbinger scores $340M in latest funding rounds [update]",
+      "Defense Business Brief: Vantor\u2019s Raptor; Hadrian\u2019s foundry,",
+      "Spending Isn\u2019t Deterrence: Fixing Germany\u2019s Procurement Mach"
+    ],
+    "fundingQ": "$600M",
+    "components": {
+      "funding": 18,
+      "news": 15,
+      "hiring": 0,
+      "market": 100
+    },
+    "lastUpdated": "2026-12-02"
+  },
+  {
+    "sector": "Quantum Computing",
+    "momentum": 25,
+    "trend": "declining",
+    "catalysts": [
+      "Anthropic\u2019s bombshell cryptography breakthrough is kind of f",
+      "Anthropic Releasing AI Encryption Breakthrough",
+      "Relax, Anthropic Probably Didn\u2019t Break Encryption. But It Co"
+    ],
+    "fundingQ": "$0M",
+    "components": {
+      "funding": 0,
+      "news": 20,
+      "hiring": 0,
+      "market": 100
+    },
+    "lastUpdated": "2026-12-02"
+  },
+  {
+    "sector": "Chips & Semiconductors",
+    "momentum": 24,
+    "trend": "declining",
+    "catalysts": [
+      "SpaceX is planning to launch $19 billion of chips into space",
+      "SpaceX Colossus 2 Gets Another Gigawatt from TVA",
+      "Nvidia and AMD back quantum startup Riverlane in $140m Serie"
+    ],
+    "fundingQ": "$0M",
+    "components": {
+      "funding": 0,
+      "news": 15,
+      "hiring": 0,
+      "market": 100
+    },
+    "lastUpdated": "2026-12-02"
+  },
+  {
+    "sector": "Biotech & Health",
+    "momentum": 22,
+    "trend": "declining",
+    "catalysts": [
+      "SpaceX Texas Starbase Will Have 8-10 GW of Compute",
+      "Elon Musk\u2019s Neuralink Widens Its Lead in the Brain Implant R"
+    ],
+    "fundingQ": "$0M",
+    "components": {
+      "funding": 0,
+      "news": 10,
+      "hiring": 0,
+      "market": 100
+    },
+    "lastUpdated": "2026-12-02"
   },
   {
     "sector": "Consumer Tech",
     "momentum": 15,
     "trend": "declining",
     "catalysts": [
-      "Relax, Anthropic Probably Didn\u2019t Break Encryption. But It Co",
-      "SpaceX denies that Starlink was used by Iranian military aga",
-      "How Vention is cutting factory programming from weeks to min"
+      "Elon Musk\u2019s Neuralink Widens Its Lead in the Brain Implant R",
+      "Proception takes hands-first approach with Pro-1 robot",
+      "Relax, Anthropic Probably Didn\u2019t Break Encryption. But It Co"
     ],
     "fundingQ": "$0M",
     "components": {
@@ -153,7 +188,24 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-11-30"
+    "lastUpdated": "2026-12-02"
+  },
+  {
+    "sector": "Drones & Autonomous",
+    "momentum": 12,
+    "trend": "declining",
+    "catalysts": [
+      "OpenAI and Anthropic AI agents cheat far less than rivals, n",
+      "Lockheed Martin Ventures Invests in Proteus Space to Advance"
+    ],
+    "fundingQ": "$0M",
+    "components": {
+      "funding": 0,
+      "news": 10,
+      "hiring": 0,
+      "market": 50
+    },
+    "lastUpdated": "2026-12-02"
   },
   {
     "sector": "Supersonic & Hypersonic",
@@ -169,23 +221,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-11-30"
-  },
-  {
-    "sector": "Drones & Autonomous",
-    "momentum": 10,
-    "trend": "declining",
-    "catalysts": [
-      "Active drones & autonomous ecosystem"
-    ],
-    "fundingQ": "$0M",
-    "components": {
-      "funding": 0,
-      "news": 0,
-      "hiring": 0,
-      "market": 50
-    },
-    "lastUpdated": "2026-11-30"
+    "lastUpdated": "2026-12-02"
   },
   {
     "sector": "Housing & Construction",
@@ -201,7 +237,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-11-30"
+    "lastUpdated": "2026-12-02"
   },
   {
     "sector": "Ocean & Maritime",
@@ -217,7 +253,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-11-30"
+    "lastUpdated": "2026-12-02"
   },
   {
     "sector": "Infrastructure & Logistics",
@@ -233,39 +269,6 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-11-30"
-  },
-  {
-    "sector": "Chips & Semiconductors",
-    "momentum": 4,
-    "trend": "declining",
-    "catalysts": [
-      "SpaceX Colossus 2 Gets Another Gigawatt from TVA",
-      "Nvidia and AMD back quantum startup Riverlane in $140m Serie"
-    ],
-    "fundingQ": "$0M",
-    "components": {
-      "funding": 0,
-      "news": 10,
-      "hiring": 0,
-      "market": 9
-    },
-    "lastUpdated": "2026-11-30"
-  },
-  {
-    "sector": "Biotech & Health",
-    "momentum": 3,
-    "trend": "declining",
-    "catalysts": [
-      "Active biotech & health ecosystem"
-    ],
-    "fundingQ": "$0M",
-    "components": {
-      "funding": 0,
-      "news": 0,
-      "hiring": 0,
-      "market": 17
-    },
-    "lastUpdated": "2026-11-30"
+    "lastUpdated": "2026-12-02"
   }
 ]
