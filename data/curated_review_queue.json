@@ -1043,7 +1043,7 @@
   },
   {
     "name": "Valkryn Systems",
-    "status": "pending",
+    "status": "added",
     "sector": "Defense",
     "tagline": "Builds test ranges and scoring software for drones and counter-drone systems.",
     "founders": "Hugh Zabriskie, Andrew Hoff",
@@ -1056,7 +1056,9 @@
     "careers_url": "",
     "our_sector": "Defense & Security",
     "source_list": "buildlist",
-    "detected_at": "2026-11-23T20:13:35.612321+00:00"
+    "detected_at": "2026-11-23T20:13:35.612321+00:00",
+    "reviewed": "2026-12-02",
+    "review_note": "added as Valkryn"
   },
   {
     "name": "Mesh Optical",

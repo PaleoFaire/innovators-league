@@ -69982,6 +69982,31 @@ const COMPANIES = [
     signal: "hot",
     source: "Verified 1 Dec 2026 (weekly candidate review): https://en.megarobo.com/; https://eu.36kr.com/en/p/4075322592187524; https://dealroom.co/news/174147-megarobo-raises-200m-to-push-ai-into-real-world-labs-and-factories/",
     addedDate: "2026-12"
+  },
+  {
+    name: "Valkryn",
+    status: "active",
+    sector: "Defense & Security",
+    subsector: "Defense Software & Intelligence",
+    description: "Builds and runs Battle Labs: neutral test and evaluation infrastructure that shows how drones, ground robots, counter-drone systems and their operators actually perform before they go to war. A Battle Lab instruments a physical test site to mirror combat conditions, records every sensor feed and operator action on a common clock and scores each event automatically against government-defined criteria, so results from different programs and sites can be compared directly and re-run as software changes. Valkryn does not build or sell the systems it tests, pitching itself as a commercial alternative to the federally funded research centers and university labs that do this work today. It says it deployed with the U.S. military in the Middle East within three weeks of first demonstrating its technology and won multiple funded contracts with Pentagon test organizations in under a year. It emerged from stealth in November 2026 with $17M in total funding, including a $15M seed round led by a16z's American Dynamism fund.",
+    founder: "Hugh Zabriskie (co-founder and CEO; former Palantir forward deployed engineer and founding product manager for Applied Intuition's defense and aerospace work), Andrew Hoff (co-founder and CTO; worked on early Starlink satellites at SpaceX, then a director at Anduril leading its Mission Autonomy Platform and Device Networking teams)",
+    location: "Washington, DC",
+    state: "DC",
+    country: "United States",
+    lat: 38.9072,
+    lng: -77.0369,
+    founded: 2025,
+    fundingStage: "Seed",
+    totalRaised: "$17M",
+    website: "https://valkryn.co",
+    investors: ["Andreessen Horowitz (American Dynamism; lead, Seed)", "Cantos Ventures", "Ambition Capital", "Caffeinated Capital"],
+    tags: ["test and evaluation", "autonomous systems", "drones", "counter-drone", "testing", "defense software", "defense"],
+    techApproach: "A mobile kit of range instrumentation plus software that time-syncs every sensor, vehicle, software and operator feed into one auditable system of record, scores events against common standards and uses analysis tools and copilots to compare software versions and tactics across events. The architecture is open, so any vendor's systems, sensors and applications can plug in.",
+    insight: "The Pentagon's FY2027 request puts $53.6B into drones and autonomy, up from $13.4B for autonomy a year earlier, yet many test events still record results in handwritten notes and systems whose software changes weekly get proven a few times a year. A neutral referee that scores every vendor the same way is a bet on the whole autonomy market rather than on any one drone maker. The test is whether the services make a venture-backed evaluator a standing part of how they decide what to buy.",
+    recentEvent: { type: "funding", text: "Emerged from stealth with $17M in total funding, including a $15M seed round led by a16z American Dynamism with Cantos Ventures, Ambition Capital and Caffeinated Capital", date: "2026-11" },
+    signal: "hot",
+    source: "Verified 2 Dec 2026 (added at Stephen's request): https://grantgregory.substack.com/p/the-battle-lab; https://valkryn.co; https://valkryn.co/manifesto; https://www.globenewswire.com/news-release/2026/11/17/3404407/0/en/valkryn (company release, read via https://dronexl.co/2026/11/17/valkryn-battle-lab-17m-a16z-autonomous-warfare-testing/); https://jobs.ashbyhq.com/valkryn; https://comptroller.war.gov/Portals/45/Documents/defbudget/FY2027/FY2027_Budget_Request.pdf",
+    addedDate: "2026-12"
   }
 ];
 
