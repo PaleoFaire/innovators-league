@@ -1,0 +1,90 @@
+{
+ "month": "2026-12",
+ "primes": [
+  {
+   "prime": "Raytheon / RTX",
+   "ticker": "RTX",
+   "partners_tracked": 5,
+   "on_panel": 4,
+   "diffusion_4w": 87.5,
+   "roles_now": 228,
+   "roles_4w_ago": 205,
+   "partners": [
+    "Divergent",
+    "Epirus",
+    "Observable Space",
+    "Volund Manufacturing"
+   ]
+  },
+  {
+   "prime": "Northrop Grumman",
+   "ticker": "NOC",
+   "partners_tracked": 5,
+   "on_panel": 4,
+   "diffusion_4w": 87.5,
+   "roles_now": 101,
+   "roles_4w_ago": 78,
+   "partners": [
+    "Integrate",
+    "Observable Space",
+    "Picogrid",
+    "Scout AI"
+   ]
+  },
+  {
+   "prime": "General Dynamics",
+   "ticker": "GD",
+   "partners_tracked": 6,
+   "on_panel": 3,
+   "diffusion_4w": 83.3,
+   "roles_now": 56,
+   "roles_4w_ago": 50,
+   "partners": [
+    "Integrate",
+    "Span",
+    "Union"
+   ]
+  },
+  {
+   "prime": "Lockheed Martin",
+   "ticker": "LMT",
+   "partners_tracked": 8,
+   "on_panel": 4,
+   "diffusion_4w": 75.0,
+   "roles_now": 234,
+   "roles_4w_ago": 224,
+   "partners": [
+    "Anello Photonics",
+    "Divergent",
+    "Hermeus",
+    "Integrate"
+   ]
+  },
+  {
+   "prime": "SAIC",
+   "ticker": "SAIC",
+   "partners_tracked": 2,
+   "on_panel": 2,
+   "diffusion_4w": 75.0,
+   "roles_now": 225,
+   "roles_4w_ago": 223,
+   "partners": [
+    "Integrate",
+    "True Anomaly"
+   ]
+  },
+  {
+   "prime": "BAE Systems",
+   "ticker": "BAESY",
+   "partners_tracked": 3,
+   "on_panel": 2,
+   "diffusion_4w": 25.0,
+   "roles_now": 19,
+   "roles_4w_ago": 21,
+   "partners": [
+    "Integrate",
+    "Shift5"
+   ]
+  }
+ ]
+}

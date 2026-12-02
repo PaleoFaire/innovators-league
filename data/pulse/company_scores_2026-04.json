@@ -4,7 +4,7 @@
   {
    "company": "Vast",
    "bucket": "Space & Aerospace",
-   "score": 71.2,
+   "score": 71.8,
    "roles": 145,
    "in_hiring_panel": true,
    "last_capital": "2026-03",
@@ -13,7 +13,7 @@
   {
    "company": "General Matter",
    "bucket": "Nuclear",
-   "score": 63.0,
+   "score": 62.7,
    "roles": 61,
    "in_hiring_panel": true,
    "last_capital": "2025-11",
@@ -22,7 +22,7 @@
   {
    "company": "Tenstorrent",
    "bucket": "Chips & Quantum",
-   "score": 56.6,
+   "score": 56.4,
    "roles": 117,
    "in_hiring_panel": true,
    "last_capital": "2026-10",
@@ -31,7 +31,7 @@
   {
    "company": "Inversion Space",
    "bucket": "Space & Aerospace",
-   "score": 54.2,
+   "score": 54.1,
    "roles": 31,
    "in_hiring_panel": true,
    "last_capital": null,
@@ -40,7 +40,7 @@
   {
    "company": "Allen Control Systems",
    "bucket": "Defence",
-   "score": 51.6,
+   "score": 51.5,
    "roles": 68,
    "in_hiring_panel": true,
    "last_capital": "2026-06",
@@ -49,7 +49,7 @@
   {
    "company": "Albedo",
    "bucket": "Space & Aerospace",
-   "score": 48.0,
+   "score": 47.9,
    "roles": 9,
    "in_hiring_panel": true,
    "last_capital": null,
@@ -58,7 +58,7 @@
   {
    "company": "Zipline",
    "bucket": "Autonomy & Robotics",
-   "score": 45.9,
+   "score": 46.4,
    "roles": 196,
    "in_hiring_panel": true,
    "last_capital": "2026-03",
@@ -67,7 +67,7 @@
   {
    "company": "Valar Atomics",
    "bucket": "Nuclear",
-   "score": 45.0,
+   "score": 45.5,
    "roles": 40,
    "in_hiring_panel": true,
    "last_capital": "2026-08",
@@ -110,27 +110,27 @@
    "last_contract": "2026-04"
   },
   {
-   "company": "KoBold Metals",
-   "bucket": "Manufacturing & Materials",
-   "score": 38.7,
-   "roles": 26,
-   "in_hiring_panel": true,
-   "last_capital": "2018-09",
-   "last_contract": null
-  },
-  {
    "company": "Astranis",
    "bucket": "Space & Aerospace",
-   "score": 38.2,
+   "score": 38.6,
    "roles": 138,
    "in_hiring_panel": true,
    "last_capital": "2026-05",
    "last_contract": "2026-11"
   },
   {
+   "company": "KoBold Metals",
+   "bucket": "Manufacturing & Materials",
+   "score": 38.6,
+   "roles": 26,
+   "in_hiring_panel": true,
+   "last_capital": "2018-09",
+   "last_contract": null
+  },
+  {
    "company": "Senra Systems",
    "bucket": "Autonomy & Robotics",
-   "score": 37.8,
+   "score": 37.7,
    "roles": 24,
    "in_hiring_panel": true,
    "last_capital": "2026-07",
@@ -148,16 +148,25 @@
   {
    "company": "Arbor Energy",
    "bucket": "Power & Grid",
-   "score": 36.9,
+   "score": 36.8,
    "roles": 11,
    "in_hiring_panel": true,
    "last_capital": "2024-04",
    "last_contract": null
   },
   {
+   "company": "Epirus",
+   "bucket": "Defence",
+   "score": 35.2,
+   "roles": 25,
+   "in_hiring_panel": true,
+   "last_capital": "2025-03",
+   "last_contract": "2025-12"
+  },
+  {
    "company": "Apptronik",
    "bucket": "Autonomy & Robotics",
-   "score": 35.1,
+   "score": 35.0,
    "roles": 60,
    "in_hiring_panel": true,
    "last_capital": null,
@@ -173,18 +182,9 @@
    "last_contract": "2026-03"
   },
   {
-   "company": "Epirus",
-   "bucket": "Defence",
-   "score": 34.7,
-   "roles": 25,
-   "in_hiring_panel": true,
-   "last_capital": "2025-03",
-   "last_contract": "2025-12"
-  },
-  {
    "company": "Vannevar Labs",
    "bucket": "Defence",
-   "score": 33.3,
+   "score": 33.2,
    "roles": 30,
    "in_hiring_panel": true,
    "last_capital": null,
@@ -193,7 +193,7 @@
   {
    "company": "Chaos Industries",
    "bucket": "Defence",
-   "score": 32.4,
+   "score": 32.3,
    "roles": 119,
    "in_hiring_panel": true,
    "last_capital": null,
@@ -202,7 +202,7 @@
   {
    "company": "Outrider",
    "bucket": "Autonomy & Robotics",
-   "score": 30.7,
+   "score": 30.5,
    "roles": 4,
    "in_hiring_panel": true,
    "last_capital": null,
@@ -211,7 +211,7 @@
   {
    "company": "Formic",
    "bucket": "Autonomy & Robotics",
-   "score": 29.8,
+   "score": 29.5,
    "roles": 37,
    "in_hiring_panel": true,
    "last_capital": "2026-10",
@@ -227,27 +227,27 @@
    "last_contract": "2025-08"
   },
   {
-   "company": "Carbon Robotics",
-   "bucket": "Autonomy & Robotics",
-   "score": 28.9,
-   "roles": 33,
-   "in_hiring_panel": true,
-   "last_capital": null,
-   "last_contract": null
-  },
-  {
    "company": "Varda Space Industries",
    "bucket": "Space & Aerospace",
-   "score": 28.4,
+   "score": 28.8,
    "roles": 70,
    "in_hiring_panel": true,
    "last_capital": "2026-10",
    "last_contract": "2026-01"
   },
   {
+   "company": "Carbon Robotics",
+   "bucket": "Autonomy & Robotics",
+   "score": 28.6,
+   "roles": 33,
+   "in_hiring_panel": true,
+   "last_capital": null,
+   "last_contract": null
+  },
+  {
    "company": "Redwood Materials",
    "bucket": "Manufacturing & Materials",
-   "score": 28.1,
+   "score": 28.2,
    "roles": 44,
    "in_hiring_panel": true,
    "last_capital": "2026-03",
@@ -256,7 +256,7 @@
   {
    "company": "Slingshot Aerospace",
    "bucket": "Space & Aerospace",
-   "score": 25.8,
+   "score": 26.3,
    "roles": 17,
    "in_hiring_panel": true,
    "last_capital": null,
@@ -265,10 +265,19 @@
   {
    "company": "Atomic Machines",
    "bucket": "Chips & Quantum",
-   "score": 25.3,
+   "score": 25.9,
    "roles": 35,
    "in_hiring_panel": true,
    "last_capital": null,
+   "last_contract": null
+  },
+  {
+   "company": "Hubble Network",
+   "bucket": "Space & Aerospace",
+   "score": 25.0,
+   "roles": 7,
+   "in_hiring_panel": true,
+   "last_capital": "2026-09",
    "last_contract": null
   },
   {
@@ -441,15 +450,6 @@
    "in_hiring_panel": false,
    "last_capital": "2026-03",
    "last_contract": null
-  },
-  {
-   "company": "Lucid Bots",
-   "bucket": "Manufacturing & Materials",
-   "score": 25.0,
-   "roles": 0,
-   "in_hiring_panel": false,
-   "last_capital": "2026-03",
-   "last_contract": "2026-09"
   }
  ]
 }

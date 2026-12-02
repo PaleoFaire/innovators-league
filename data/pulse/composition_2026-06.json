@@ -4,7 +4,7 @@
   "Defence": 6,
   "Manufacturing & Materials": 5,
   "Space & Aerospace": 12,
-  "Autonomy & Robotics": 11,
+  "Autonomy & Robotics": 10,
   "Chips & Quantum": 5,
   "Nuclear": 5,
   "Power & Grid": 2
@@ -17,7 +17,6 @@
   "Series C": 5,
   "Seed": 4,
   "Late Stage": 2,
-  "Public": 1,
   "Series F": 1,
   "Series H": 1,
   "Private": 1
@@ -30,9 +29,9 @@
   "2023": 5,
   "2018": 4,
   "2017": 4,
-  "2015": 3,
   "2014": 3,
   "2019": 2,
+  "2015": 2,
   "2024": 2
  },
  "by_state": {
@@ -42,7 +41,6 @@
   "TX": 3,
   "WA": 2,
   "NV": 1,
-  "OR": 1,
   "KY": 1,
   "IL": 1
  }

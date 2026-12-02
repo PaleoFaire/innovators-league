@@ -3,15 +3,15 @@
  "states": [
   {
    "state": "CA",
-   "roles": 7161,
-   "atoms": 4046,
-   "sw": 1475
+   "roles": 7008,
+   "atoms": 3955,
+   "sw": 1451
   },
   {
    "state": "TX",
-   "roles": 1133,
+   "roles": 1132,
    "atoms": 638,
-   "sw": 120
+   "sw": 119
   },
   {
    "state": "CO",
@@ -21,15 +21,9 @@
   },
   {
    "state": "WA",
-   "roles": 852,
-   "atoms": 410,
-   "sw": 136
-  },
-  {
-   "state": "REMOTE",
-   "roles": 686,
-   "atoms": 183,
-   "sw": 186
+   "roles": 797,
+   "atoms": 388,
+   "sw": 120
   },
   {
    "state": "MA",
@@ -38,10 +32,16 @@
    "sw": 144
   },
   {
+   "state": "REMOTE",
+   "roles": 664,
+   "atoms": 182,
+   "sw": 179
+  },
+  {
    "state": "VA",
-   "roles": 245,
-   "atoms": 88,
-   "sw": 58
+   "roles": 221,
+   "atoms": 83,
+   "sw": 53
   },
   {
    "state": "OH",
@@ -74,12 +74,6 @@
    "sw": 5
   },
   {
-   "state": "PA",
-   "roles": 84,
-   "atoms": 40,
-   "sw": 22
-  },
-  {
    "state": "NC",
    "roles": 84,
    "atoms": 64,
@@ -87,9 +81,15 @@
   },
   {
    "state": "AL",
-   "roles": 82,
-   "atoms": 48,
+   "roles": 81,
+   "atoms": 47,
    "sw": 10
+  },
+  {
+   "state": "GA",
+   "roles": 76,
+   "atoms": 42,
+   "sw": 16
   }
  ]
 }
