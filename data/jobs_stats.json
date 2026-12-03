@@ -1,825 +1,947 @@
 {
-  "totalJobs": 30228,
-  "companiesHiring": 618,
-  "boardsTotal": 668,
-  "boardsOk": 620,
-  "boardsEmpty": 31,
-  "boardsError": 17,
+  "totalJobs": 32599,
+  "companiesHiring": 734,
+  "boardsTotal": 791,
+  "boardsOk": 736,
+  "boardsEmpty": 35,
+  "boardsError": 20,
   "byCompany": {
     "9 Mothers": 9,
-    "AGent Energy": 2,
-    "1X Technologies": 117,
-    "Albedo": 10,
-    "Agile Robots": 69,
-    "Agility Robotics": 67,
-    "Aalyria": 24,
+    "1X Technologies": 120,
     "AAVantgarde Bio": 1,
-    "Aalo Atomics": 86,
-    "Ambrosia Energy": 9,
-    "Altos Labs": 17,
-    "American Housing Corporation": 17,
-    "Aeon Industrial": 11,
-    "Alva Energy": 7,
-    "Alice & Bob": 44,
-    "Amca": 48,
-    "Andromeda Surgical": 6,
-    "Alpine Eagle": 23,
+    "A-Alpha Bio": 4,
+    "Acceleron Fusion": 3,
     "AbCellera": 38,
-    "AMP Robotics": 5,
-    "American Terawatt": 7,
+    "Aalyria": 24,
+    "Adarga": 3,
+    "AGent Energy": 1,
+    "Aircapture": 5,
+    "Agile Robots": 71,
+    "Agility Robotics": 69,
+    "Aeroseal": 7,
+    "Air (formerly Govini)": 37,
+    "Aalo Atomics": 86,
+    "ALSO": 20,
+    "Allen Control Systems": 20,
+    "Albedo": 10,
+    "Alva Energy": 7,
+    "Ambrosia Energy": 9,
+    "Alloy Therapeutics": 9,
+    "American Housing Corporation": 17,
+    "American Supercritical": 3,
+    "Airloom": 2,
+    "Alpine Eagle": 23,
+    "Altos Labs": 17,
+    "Alta Resource Technologies": 13,
+    "Amca": 47,
     "Amperon": 1,
-    "Anello Photonics": 6,
-    "Anvil Robotics": 11,
-    "Antora Energy": 43,
-    "AnySignal": 29,
+    "AMP Robotics": 6,
+    "Andromeda Surgical": 6,
+    "American Terawatt": 7,
     "Anthrogen": 8,
-    "Anthropic": 636,
+    "Anvil Robotics": 11,
+    "Aeon Industrial": 11,
+    "Antora Energy": 43,
     "Antares": 84,
-    "Anduril Industries": 2625,
+    "Anello Photonics": 6,
+    "AnySignal": 29,
     "Aon3D": 5,
-    "Apex Space": 142,
-    "ANYbotics": 30,
-    "Apptronik": 87,
+    "Anthropic": 644,
     "APOLINK": 4,
+    "Anduril Industries": 2629,
     "Applied Atomics": 7,
-    "Applied Intuition": 328,
-    "Archer Aviation": 1,
+    "Apex Space": 140,
+    "Apptronik": 86,
+    "Armadin": 33,
+    "Applied Intuition": 325,
     "Arbor Energy": 19,
     "Array Labs": 16,
     "Armada": 26,
-    "Armadin": 33,
-    "ARX Robotics": 46,
-    "Astranis": 162,
-    "AST SpaceMobile": 272,
-    "Asimov": 9,
-    "Astera Labs": 177,
-    "Askari Defense": 5,
+    "Archer Aviation": 1,
+    "AMSilk": 1,
+    "Asimov": 10,
     "Aslan": 6,
-    "Adarga": 3,
-    "Atalanta": 7,
-    "Astro Mechanica": 43,
     "Anyon Systems": 8,
-    "Augury": 13,
-    "Atomic Machines": 36,
-    "Avalanche Energy": 11,
+    "Astro Mechanica": 46,
+    "ARX Robotics": 47,
+    "Astera Labs": 178,
+    "Astranis": 163,
+    "AST SpaceMobile": 275,
+    "Atalanta": 7,
     "Atomic Industries": 5,
-    "Atoms": 25,
-    "Auterion": 28,
+    "Askari Defense": 5,
+    "Atomic Machines": 36,
+    "Atoms": 22,
+    "Alice & Bob": 40,
+    "Asymm": 2,
     "Aurelius Systems": 16,
-    "Axion": 16,
-    "Avnos": 1,
-    "Beacon AI": 17,
+    "Augury": 13,
+    "Auterion": 27,
+    "Avalanche Energy": 11,
+    "AtmosZero": 10,
+    "ANYbotics": 29,
     "Axelera AI": 16,
-    "Base Power": 203,
+    "Avnos": 1,
+    "Axion": 16,
     "Basecamp Research": 9,
-    "Bedrock Robotics": 64,
-    "Bedrock Energy": 2,
+    "Beacon AI": 17,
     "Bedrock Ocean": 1,
-    "Astroscale": 51,
-    "Belisar": 4,
-    "Blackstar": 4,
-    "Beyond Reach Labs": 9,
+    "Base Power": 172,
     "Besxar Space Industries": 2,
-    "Black Semiconductor": 37,
-    "Blue Energy": 23,
+    "AQT": 9,
+    "Belisar": 4,
+    "Bedrock Robotics": 64,
+    "Beyond Reach Labs": 9,
     "Biofire": 9,
-    "Bluecore Energy": 9,
+    "Black Semiconductor": 37,
+    "Blackstar": 4,
+    "Bleu Robotics": 5,
+    "Blue Energy": 23,
+    "Biosphere": 5,
     "Blumen Systems": 2,
-    "Blue Water Autonomy": 6,
-    "AQT": 4,
-    "Brimstone": 1,
-    "Built Robotics": 7,
-    "Brelle": 6,
     "BootLoop": 1,
-    "Bright Machines": 13,
-    "Boom Supersonic": 29,
+    "Blue Water Autonomy": 6,
+    "Atom Computing": 42,
+    "Brelle": 6,
+    "BrightAI": 1,
+    "Boom Supersonic": 28,
+    "Brimstone": 1,
     "BRINC Drones": 26,
+    "Built Robotics": 7,
+    "Astroscale": 52,
+    "Cala Health": 11,
+    "Cache Energy": 1,
+    "Astrolab": 48,
     "Callosum": 12,
-    "Cambium": 3,
-    "Canada Rocket Company": 12,
+    "Cambium": 2,
+    "Cambridge Aerospace": 38,
+    "Bedrock Energy": 2,
+    "Cape": 27,
     "Captura": 2,
-    "Cape": 26,
-    "Carbon Robotics": 5,
+    "Carbon Robotics": 6,
+    "Boxbot": 5,
     "Causaly": 12,
+    "Canada Rocket Company": 13,
+    "Cambridge GaN Devices": 5,
+    "C12 Quantum Electronics": 3,
+    "Cellanome": 7,
+    "Cerebras": 112,
+    "Aventra": 5,
     "Chai Discovery": 23,
-    "Cellares": 1,
-    "Cerebras": 108,
     "Charge Robotics": 15,
-    "Chaos Industries": 191,
+    "Bright Machines": 14,
+    "CircuitHub": 13,
+    "Blackshark.ai": 2,
     "Chariot Defense": 11,
     "ClearSpace": 59,
-    "CesiumAstro": 391,
+    "Chaos Industries": 190,
     "CarbonCure Technologies": 1,
-    "Code Metal": 44,
     "Coco Robotics": 11,
+    "CMBlu Energy": 6,
+    "Code Metal": 44,
+    "Colossal Biosciences": 7,
     "Comand AI": 11,
-    "Blackshark.ai": 2,
-    "Colossal Biosciences": 6,
     "Compound Eye": 3,
-    "Charm Industrial": 11,
-    "Copia Automation": 2,
-    "constellr": 38,
+    "constellr": 40,
+    "Corridian": 8,
     "Corvus Robotics": 8,
     "Cosmic Robotics": 7,
     "Cradle": 4,
-    "Commonwealth Fusion Systems": 135,
-    "Critical Energy": 6,
-    "Astrolab": 49,
     "Cowboy Space Corporation": 70,
-    "CX2 Industries": 7,
-    "Crusoe Energy": 291,
+    "Climeworks": 10,
+    "Critical Energy": 6,
+    "Critical Loop": 19,
     "CScale": 16,
+    "Charm Industrial": 11,
+    "Crusoe Energy": 292,
+    "Copia Automation": 2,
+    "Bluecore Energy": 9,
     "d-Matrix": 38,
     "Dandelion Energy": 11,
-    "D-Wave Quantum": 47,
-    "cylib": 16,
-    "Climeworks": 11,
-    "Critical Loop": 16,
-    "DEFCON AI": 6,
-    "Defense Unicorns": 40,
+    "Cyclic Materials": 15,
+    "CesiumAstro": 394,
+    "cylib": 15,
     "Deep Fission": 2,
+    "D-Wave Quantum": 46,
+    "CORE POWER": 2,
+    "CX2 Industries": 7,
+    "DEFCON AI": 6,
+    "Defense Unicorns": 39,
     "Delian Alliance Industries": 2,
-    "CORE POWER": 1,
     "Deterrence": 14,
-    "Dexterity": 10,
-    "Destinus": 157,
-    "Distributed Spectrum": 14,
-    "DIRAC": 6,
-    "DeepDrive": 10,
+    "Commonwealth Fusion Systems": 137,
+    "Diode": 5,
+    "Destinus": 152,
+    "DeepDrive": 11,
+    "DIRAC": 5,
     "Distalmotion": 17,
-    "DNA Script": 1,
+    "Distributed Spectrum": 14,
     "Deep Isolation": 1,
+    "DNA Script": 1,
+    "Divergent": 155,
     "Dominion Dynamics": 23,
     "Dyna Robotics": 28,
-    "Divergent": 149,
-    "Durin": 5,
-    "DroneShield": 26,
-    "Efficient Computer": 19,
-    "E-Space": 103,
-    "Eclipse Space": 15,
-    "eGenesis": 12,
-    "Eikon Therapeutics": 11,
+    "Durin": 4,
+    "Cellares": 1,
+    "Echo Neurotechnologies": 37,
+    "Dcubed": 11,
+    "DroneShield": 23,
     "EdgeRunner AI": 6,
+    "Eclipse Space": 16,
+    "Efficient Computer": 19,
+    "Eka Robotics": 13,
+    "Eikon Therapeutics": 11,
     "Electra": 3,
-    "Electra.aero": 29,
-    "Electric Hydrogen": 16,
+    "Electra.aero": 30,
     "Electric Air": 5,
-    "ElevenLabs": 107,
-    "Emerald AI": 10,
-    "EnCharge AI": 24,
-    "Enapter": 1,
-    "Elroy Air": 7,
-    "Endeavor Optical Networks": 8,
-    "Endurance Energy": 26,
+    "Dexterity": 11,
+    "Dioxycle": 12,
+    "EdgeCortix": 25,
+    "Electric Hydrogen": 16,
+    "Element Biosciences": 12,
+    "Diamond Foundry": 48,
+    "ElevenLabs": 100,
     "Dronamics": 8,
-    "Epirus": 46,
-    "Ephemeris Net": 14,
-    "Epsilon3": 4,
+    "Emerald AI": 10,
+    "CruxOCM": 2,
+    "Elegen": 3,
+    "EnCharge AI": 23,
+    "Endurance Energy": 26,
+    "Endeavor Optical Networks": 8,
+    "Enapter": 1,
     "Eon Systems": 8,
-    "Equilibrium Energy": 1,
+    "Epirus": 45,
+    "eleQtron": 15,
     "EraDrive": 5,
-    "Eridu": 30,
+    "Equilibrium Energy": 1,
+    "eGenesis": 14,
+    "Eridan": 4,
+    "Ephemeris Net": 14,
     "Etched": 118,
+    "Estes Energy": 2,
+    "Elroy Air": 7,
     "Extropic": 10,
     "fab2": 55,
-    "Exowatt": 13,
+    "Eridu": 30,
     "Fervo Energy": 59,
-    "eleQtron": 15,
-    "C12 Quantum Electronics": 4,
-    "First Resonance": 17,
+    "EUV Tech": 2,
+    "Eliyan": 23,
+    "Enveda": 11,
     "Figure AI": 100,
-    "Field AI": 70,
-    "FleetZero": 3,
+    "First Resonance": 17,
     "Flexport": 213,
     "Flock Safety": 11,
+    "Focused Energy": 39,
     "Forge Atomics": 13,
+    "Farcast": 2,
+    "Epsilon3": 4,
+    "Form Energy": 194,
     "Formic": 73,
-    "Enovix": 29,
-    "Form Energy": 201,
     "Forge Nano": 18,
-    "Fortera": 6,
+    "Formlabs": 280,
     "Fortastra": 13,
-    "Forterra": 79,
-    "Foundation Robotics": 26,
+    "Fortell": 18,
+    "Fortera": 6,
+    "FleetZero": 3,
+    "Exowatt": 13,
     "Foundry Robotics": 26,
     "Fourth Power": 1,
     "Foxglove": 1,
+    "Field AI": 70,
     "Fractile": 20,
-    "Fulfil": 8,
+    "Foundation Robotics": 26,
+    "Forterra": 77,
     "Freenome": 25,
-    "Furientis": 27,
-    "Frontier Aerospace": 4,
-    "Gallatin AI": 25,
-    "CruxOCM": 2,
-    "FuriosaAI": 50,
-    "Gecko Robotics": 25,
     "Fuse Energy": 44,
-    "General Intuition": 15,
-    "General Matter": 140,
-    "General Galactic": 19,
+    "Fulfil": 8,
+    "FuriosaAI": 50,
+    "Gallatin AI": 25,
+    "Gecko Robotics": 25,
+    "Frontier Aerospace": 4,
+    "General Galactic": 18,
+    "General Intuition": 16,
+    "Genesis Therapeutics": 10,
+    "General Matter": 142,
     "Gauss Fusion": 11,
-    "Genesis Therapeutics": 11,
-    "Glacier": 2,
     "GITAI": 13,
+    "Glacier": 2,
     "Glimpse": 3,
-    "Glyphic Biotechnologies": 5,
-    "Air (formerly Govini)": 35,
-    "GrayMatter Robotics": 16,
     "Galvanick": 5,
+    "Glyphic Biotechnologies": 5,
+    "Gordian Bio": 8,
+    "GHGSat": 2,
+    "Furientis": 26,
+    "GrayMatter Robotics": 16,
     "Gravitics": 19,
     "Gritt": 18,
-    "Gridware": 19,
+    "Group14": 8,
     "H3X": 6,
-    "Harbinger": 80,
-    "Hadrian": 192,
-    "GHGSat": 2,
-    "Havoc AI": 17,
-    "Harmattan AI": 187,
-    "Heirloom Carbon": 3,
-    "HawkEye 360": 33,
-    "Halter": 260,
+    "Hadrian": 193,
     "Hades Mining": 7,
+    "Harbinger": 83,
+    "Halter": 256,
+    "Harmattan AI": 191,
+    "Genomines": 5,
+    "Gravis Robotics": 9,
+    "Havoc AI": 5,
+    "Heirloom Carbon": 3,
+    "Helicon": 8,
+    "HawkEye 360": 33,
     "Heliux": 13,
+    "Helogen": 6,
     "Helion": 58,
-    "Helsing": 172,
-    "Heron Power": 63,
-    "Heven AeroTech": 16,
-    "Hermeus": 78,
-    "HEO": 3,
-    "Hexium": 4,
-    "Hive AI": 10,
-    "Hextronics": 3,
-    "Hubble Network": 20,
-    "Humanoid": 87,
-    "Humble Robotics": 21,
+    "Helsing": 177,
+    "Heron Power": 62,
+    "Heven AeroTech": 18,
     "Hertha Metals": 3,
+    "Hexium": 4,
+    "HEO": 3,
+    "Hextronics": 3,
+    "Hive AI": 9,
+    "Hubble Network": 19,
+    "E-Space": 103,
     "Horizon Quantum Computing": 7,
-    "Hgen": 8,
-    "Iambic Therapeutics": 28,
+    "Humanoid": 88,
+    "Hybron": 4,
     "Hyperscale Power": 7,
+    "Hgen": 8,
+    "HyImpulse": 34,
+    "Iambic Therapeutics": 28,
     "Icarus": 30,
     "Impulse Labs": 2,
-    "ICEYE": 188,
-    "HyImpulse": 34,
-    "Hybron": 4,
-    "Inertia Enterprises": 5,
-    "Infinitum": 13,
-    "Insitro": 12,
-    "Inari": 3,
-    "Infleqtion": 70,
-    "Integrate": 10,
+    "ICEYE": 189,
+    "Humble Robotics": 21,
     "INERATEC": 8,
+    "Inertia Enterprises": 5,
+    "Gridware": 18,
+    "Infinitum": 13,
+    "Hypersonica": 87,
+    "Inflection Space Systems": 4,
+    "Insitro": 12,
+    "Integrate": 10,
+    "Infleqtion": 68,
     "Inversion Space": 51,
-    "IonQ": 99,
+    "IonQ": 101,
     "Interlune": 5,
-    "Isar Aerospace": 139,
     "Ironstead": 8,
-    "Isomorphic Labs": 39,
-    "ISEE": 31,
+    "Isar Aerospace": 139,
     "Isembard": 51,
-    "ispace": 52,
-    "Kairos Power": 88,
+    "Isomorphic Labs": 39,
+    "Impulse Space": 218,
+    "IQM Quantum Computers": 30,
+    "ISEE": 31,
+    "Kairos Power": 89,
     "Karman Industries": 52,
     "Katalyst Space": 29,
-    "IQM Quantum Computers": 29,
     "Kelluu": 2,
-    "Kepler Communications": 15,
-    "Impulse Space": 217,
+    "JITX": 3,
+    "ispace": 52,
     "Kinetic Automation": 21,
+    "Hermeus": 78,
+    "Kapta Space": 9,
     "Kipu Quantum": 4,
-    "KoBold Metals": 27,
-    "Kodiak AI": 46,
-    "Kraken Robotics": 28,
+    "KoBold Metals": 26,
+    "Kodiak AI": 47,
+    "Kepler Communications": 15,
     "Kunin": 27,
-    "Kreios Space": 10,
     "Labelbox": 14,
-    "Kestrel": 11,
+    "Kraken Robotics": 28,
+    "Latent Labs": 6,
+    "Kreios Space": 9,
     "Latitude": 23,
-    "Layup Parts": 24,
-    "LeoLabs": 27,
+    "Lazarus Energy Systems": 10,
+    "Last Energy": 24,
+    "LeoLabs": 26,
+    "Laminar": 24,
+    "Lightmatter": 84,
     "LeydenJar Technologies": 6,
-    "Lightmatter": 89,
-    "Lightship": 4,
-    "Fairmat": 13,
-    "Lila Sciences": 114,
-    "Lilac Solutions": 2,
+    "Leaf Space": 10,
+    "Lila Sciences": 112,
+    "Layup Parts": 24,
     "Limelight Steel": 4,
     "Locus Robotics": 9,
-    "Loft Orbital": 85,
+    "Lilac Solutions": 2,
+    "Logos Space": 22,
+    "Longshot Space": 8,
+    "Loft Orbital": 83,
     "Long Wall": 36,
     "Loyal": 3,
-    "Longshot Space": 8,
+    "Look Up Space": 7,
     "LTA Research": 11,
-    "Lumafield": 25,
+    "Lumaril": 5,
     "Lumilens": 161,
     "Lunar Energy": 19,
-    "Lumotive": 9,
-    "Lydian": 3,
-    "Mach Industries": 188,
-    "Machina Labs": 34,
-    "Mainspring Energy": 94,
+    "Joby Aviation": 142,
     "Lux Aeterna": 5,
-    "Atom Computing": 43,
-    "Mammoth Biosciences": 4,
-    "Mariana Minerals": 96,
+    "Lydian": 3,
+    "Lunar Outpost": 1,
+    "Mach Industries": 188,
+    "Lyte": 61,
+    "Lumotive": 10,
+    "Malta": 4,
+    "Kestrel": 11,
+    "Lightship": 4,
+    "Lumafield": 25,
     "Manifold Bio": 11,
-    "Matic Robotics": 25,
-    "Marvel Fusion": 21,
-    "Matter Intelligence": 30,
+    "Mariana Minerals": 97,
+    "Marvel Fusion": 22,
+    "Fairmat": 13,
+    "Machina Labs": 34,
     "MatX": 38,
-    "Mangrove Lithium": 1,
+    "Matic Robotics": 25,
+    "Mammoth Biosciences": 4,
+    "Matter Intelligence": 30,
     "Maven Robotics": 27,
+    "Mavria": 11,
     "Maybell Quantum": 28,
     "Medra": 15,
-    "MBRYONICS": 15,
-    "Meter": 62,
+    "Mangrove Lithium": 1,
+    "Mendaera": 4,
     "Merge Labs": 35,
-    "Joby Aviation": 145,
-    "Mind Robotics": 41,
-    "MineSense Technologies": 11,
-    "Molten Industries": 1,
+    "Meter": 62,
+    "Mind Robotics": 40,
+    "MBRYONICS": 15,
+    "Moment Energy": 26,
+    "Momentus": 13,
+    "Monumental": 20,
+    "MaverickX": 9,
     "Modern Intelligence": 4,
-    "Monumental": 28,
-    "Moment Energy": 27,
-    "Muon Space": 123,
-    "Mytra": 40,
+    "Mosaic Intelligence Labs": 4,
+    "MineSense Technologies": 10,
+    "Muon Space": 124,
     "Near Space Labs": 1,
-    "Neko Health": 121,
+    "Merlin": 25,
+    "Mytra": 39,
+    "Neko Health": 122,
     "Neros": 110,
-    "Neuralink": 76,
-    "Nearfield Instruments": 61,
+    "Neuralink": 78,
     "Neurophos": 33,
     "New Limit": 15,
     "Nidus": 7,
-    "Nimble Robotics": 31,
-    "Nitricity": 3,
+    "Nimble Robotics": 32,
     "NODA AI": 32,
-    "Nooks": 71,
+    "Nitricity": 5,
+    "Molten Industries": 1,
+    "Multiply Labs": 14,
+    "Nomic": 5,
+    "Nooks": 70,
     "Normal Computing": 37,
-    "North Vector Dynamics": 15,
-    "Nomagic": 15,
-    "Northwood Space": 63,
-    "Nox Metals": 35,
-    "Nuro": 105,
-    "Nudge": 24,
-    "Nuvacore": 20,
+    "North Vector Dynamics": 14,
+    "Nox Metals": 30,
+    "Northwood Space": 64,
+    "Nexthop AI": 41,
+    "Nudge": 22,
+    "Nuro": 104,
     "Observable Space": 29,
     "Ocean Infinity": 30,
     "Ohalo Genetics": 25,
-    "Oklo": 51,
+    "Oklo": 50,
     "Oligo Space": 4,
-    "Onebrief": 37,
-    "Orb Aerospace": 5,
-    "Farcast": 3,
+    "Nearfield Instruments": 59,
+    "OLIX": 23,
+    "Onebrief": 39,
+    "ON.energy": 31,
+    "Oratomic": 18,
     "Orbem": 7,
-    "Nyobolt": 1,
-    "Orbital Operations": 5,
+    "Nomagic": 17,
     "Orbit Fab": 4,
-    "Orbital Sidekick": 2,
-    "Osmo": 57,
-    "Osaro": 10,
+    "Orbital Operations": 5,
+    "Odin Dynamics": 19,
+    "Osmo": 56,
+    "Nyobolt": 1,
+    "Orb Aerospace": 5,
+    "Ossium Health": 4,
+    "Nuvacore": 20,
     "Outrider": 9,
-    "Outpost Space": 14,
+    "Ouster": 34,
     "Overview Energy": 5,
-    "Overland AI": 60,
-    "Pacific Fusion": 42,
+    "Outpost Space": 14,
     "Oxa": 8,
-    "Multiply Labs": 14,
-    "Panthalassa": 54,
+    "Pacific Fusion": 44,
+    "Mainspring Energy": 100,
+    "Osaro": 10,
+    "Overland AI": 59,
     "Pano AI": 4,
-    "Ouster": 33,
+    "Panthalassa": 54,
+    "Overwatch Imaging": 4,
     "Parallel Systems": 21,
-    "Peak Energy": 21,
-    "Palantir": 303,
-    "Periodic Labs": 29,
-    "Performance Drone Works": 34,
-    "Phaidra": 8,
-    "Phoenix Tailings": 21,
-    "Persona AI": 26,
-    "Physical Intelligence": 45,
+    "Path Robotics": 66,
     "Paradromics": 13,
-    "Pickle Robot Company": 13,
-    "Picogrid": 28,
+    "Peak Energy": 21,
+    "Periodic Labs": 28,
+    "Phaidra": 8,
+    "Persona AI": 27,
+    "Orbital Sidekick": 2,
+    "Physical Intelligence": 45,
     "PILGRIM": 15,
-    "Pivot Bio": 8,
+    "Performance Drone Works": 33,
+    "Picogrid": 27,
+    "Pivot Bio": 9,
+    "Planet Labs": 117,
+    "Phoenix Tailings": 21,
+    "Pison": 1,
+    "Planted Solar": 9,
     "planqc": 18,
-    "Planet Labs": 116,
     "Podium Automation": 6,
-    "Portal Space Systems": 25,
     "Poseidon Aerospace": 24,
-    "Positron AI": 45,
+    "Portal Space Systems": 25,
+    "Powerlattice": 6,
+    "Pickle Robot Company": 11,
     "Primer AI": 15,
     "Privateer": 1,
+    "Osmoses": 1,
     "Profluent": 11,
-    "Polar Semiconductor": 12,
-    "Proteus Space": 10,
-    "Proxima Fusion": 59,
-    "PsiQuantum": 109,
-    "Pyka": 17,
-    "Quaise Energy": 10,
-    "Q-CTRL": 30,
-    "Path Robotics": 62,
-    "Laminar": 24,
-    "Quantum Space": 57,
-    "QuantumDiamonds": 20,
     "Pivotal": 40,
-    "Odin Dynamics": 19,
+    "Proxima Fusion": 59,
+    "Proteus Space": 10,
+    "Positron AI": 41,
+    "Palantir": 304,
+    "PsiQuantum": 109,
+    "Quaise Energy": 10,
+    "Purple Rhombus": 3,
+    "Q.ANT": 15,
+    "Project Q": 3,
+    "Quantum Space": 58,
+    "Quantum Motion": 20,
+    "Q-CTRL": 30,
+    "Pyka": 18,
+    "QuantumDiamonds": 20,
     "QuantWare": 30,
+    "Quantune": 2,
     "QuEra Computing": 81,
+    "Queue": 7,
+    "Quilt": 6,
     "Quilter": 12,
     "Quindar": 15,
-    "Quantum Motion": 20,
-    "Rangeview": 9,
-    "Radiant": 47,
-    "Rainmaker": 25,
-    "Re:Build Manufacturing": 141,
-    "Recursion Pharmaceuticals": 17,
-    "Red 6": 12,
     "Quantum Brilliance": 3,
+    "Quintessent": 4,
+    "Rainmaker": 25,
+    "Radiant": 48,
+    "Rangeview": 14,
+    "Ravee Optics": 3,
+    "Quobly": 18,
+    "Re:Build Manufacturing": 140,
+    "Recursion Pharmaceuticals": 19,
+    "Red 6": 12,
+    "Redwood Materials": 94,
     "Reflect Orbital": 16,
-    "Reflex Aerospace": 20,
-    "Reaction Dynamics": 1,
-    "Reflex Robotics": 8,
     "Ranovus": 15,
-    "Reframe Systems": 29,
-    "Reliable Robotics": 75,
+    "Reflex Aerospace": 21,
+    "Reflex Robotics": 8,
+    "Reframe Systems": 28,
     "REGENT Craft": 66,
+    "Reliable Robotics": 73,
+    "Reaction Dynamics": 1,
     "Remedy Robotics": 4,
-    "Relativity Space": 401,
-    "Redwood Materials": 93,
+    "Relativity Space": 405,
+    "Remedy Scientific": 3,
     "Remora": 8,
-    "Rendezvous Robotics": 20,
     "Resilience": 1,
-    "Reveal Technology": 4,
+    "Rendezvous Robotics": 20,
     "Resurgent Industries": 15,
     "Revel": 32,
-    "Reverion": 28,
+    "Rhoda AI": 43,
     "Ricursive Intelligence": 15,
-    "Rigetti Computing": 10,
-    "Rivet Industries": 33,
-    "Retro Biosciences": 10,
+    "Reverion": 28,
     "Riven Systems": 8,
-    "Quantinuum": 119,
-    "Riverlane": 28,
+    "Riverlane": 29,
+    "Rivet Industries": 35,
+    "Quantum-Systems": 216,
+    "Reveal Technology": 4,
     "RobCo": 36,
-    "Rocket Lab": 559,
-    "Rondo Energy": 15,
     "Rocket Factory Augsburg": 65,
-    "Runpod": 21,
+    "Rondo Energy": 15,
+    "Rocket Lab": 553,
+    "Retro Biosciences": 10,
     "Rugged Robotics": 4,
+    "Runpod": 21,
+    "Salient Motion": 16,
+    "Renaissance Fusion": 1,
+    "Sabanto": 7,
     "SandboxAQ": 28,
-    "Salient Motion": 17,
     "SambaNova Systems": 94,
     "Safire": 5,
-    "Scale AI": 160,
-    "Scout AI": 39,
-    "Sabanto": 7,
-    "Renaissance Fusion": 1,
-    "Saronic": 313,
-    "Saildrone": 43,
-    "Scout Space": 16,
+    "Scale AI": 161,
+    "Scout AI": 41,
+    "Robust.AI": 6,
+    "Saronic": 318,
+    "Scout Space": 14,
+    "SE3": 33,
+    "Seasats": 23,
+    "Saildrone": 44,
     "Seneca": 8,
-    "SF Compute": 6,
-    "Sereact": 49,
-    "Senra Systems": 30,
-    "Seurat Technologies": 6,
-    "Shift5": 9,
     "Second Front Systems": 22,
-    "Sila Nanotechnologies": 32,
-    "Silicon Quantum Computing": 9,
+    "Senra Systems": 30,
+    "Sereact": 48,
+    "SF Compute": 8,
+    "Seurat Technologies": 6,
+    "Shift5": 8,
     "SiFly": 10,
     "Sift Stack": 16,
-    "Simbe Robotics": 15,
-    "Seasats": 21,
+    "Sila Nanotechnologies": 35,
+    "Silicon Quantum Computing": 9,
+    "Shield AI": 687,
+    "Satellogic": 12,
+    "Simera Sense": 11,
     "SirenOpt": 2,
-    "Skylo": 31,
-    "Singularity": 20,
-    "Simera Sense": 9,
+    "Polar Semiconductor": 12,
+    "Skylo": 32,
+    "Skyband": 5,
+    "Skydio": 183,
+    "Singularity": 21,
     "Skyryse": 21,
-    "Skydio": 187,
-    "Satellogic": 14,
-    "Slate Auto": 3,
+    "Simbe Robotics": 15,
+    "Slingshot Aerospace": 1,
     "Sofar Ocean": 6,
+    "Solcoa": 28,
     "Solid Power": 8,
-    "Source Foundry": 4,
+    "Skyral": 9,
+    "Sequel Med Tech": 6,
+    "Rigetti Computing": 10,
     "Solugen": 3,
+    "Source Foundry": 4,
     "Space Kinetic": 46,
-    "Skyways": 18,
-    "Spaceium": 11,
-    "Sphinx Defense": 17,
-    "Specter": 36,
     "Span": 32,
-    "SpaceX": 3271,
-    "Spinor Energy": 8,
+    "Spaceium": 11,
+    "Specter": 36,
+    "Quantinuum": 118,
+    "SpaceX": 3276,
+    "Slate Auto": 3,
+    "Skyways": 18,
+    "Sphinx Defense": 17,
     "Squint": 9,
-    "Standard Bots": 22,
-    "Star Catcher": 44,
-    "Standard Nuclear": 20,
+    "Standard Bots": 23,
+    "Sphere Semi": 4,
     "Standard Subsea": 1,
     "Starfish Space": 7,
-    "Strider Technologies": 4,
-    "Strand Therapeutics": 8,
+    "Standard Nuclear": 20,
+    "Star Catcher": 44,
+    "SoloPulse": 8,
+    "Stark Defence": 174,
     "Still Bright": 1,
-    "Specter Aerospace": 36,
-    "Stripe": 765,
-    "Sunday Robotics": 30,
-    "Firefly Aerospace": 120,
+    "Strand Therapeutics": 8,
+    "Spinor Energy": 8,
+    "Strider Technologies": 5,
     "Substrate": 7,
-    "Swarm Aero": 41,
+    "Specter Aerospace": 35,
+    "Sunday Robotics": 30,
     "Swan": 4,
-    "JITX": 3,
+    "Swarm Aero": 40,
     "Swift Solar": 6,
-    "Sygaldry Technologies": 17,
+    "Sygaldry Technologies": 18,
+    "STAX Engineering": 4,
+    "Syenta": 18,
     "Tandem PV": 5,
     "Tempo": 7,
-    "Tenstorrent": 144,
-    "Terranova": 11,
-    "Telesat Lightspeed": 53,
-    "Texture Energy": 4,
-    "Stark Defence": 174,
-    "TerraFirma": 36,
-    "TerraPower": 90,
-    "The Bot Company": 8,
+    "Tenstorrent": 138,
     "Svante": 11,
+    "Terranova": 11,
+    "TerraFirma": 36,
+    "TerraPower": 96,
+    "Tessera Therapeutics": 4,
+    "Texture Energy": 4,
+    "The Biological Computing Co.": 2,
     "Thatch": 26,
-    "Dioxycle": 12,
-    "The Exploration Company": 123,
+    "The Bot Company": 8,
+    "The Lumber Manufactory": 10,
     "The Nuclear Company": 62,
-    "Theion": 5,
-    "The Lumber Manufactory": 7,
-    "The Red Metal Company": 7,
-    "Together AI": 81,
-    "Tiberius Aerospace": 24,
-    "Tomorrow.io": 17,
-    "Transmutex": 2,
     "Synspective": 54,
-    "Turion Space": 16,
+    "The Red Metal Company": 7,
+    "The Exploration Company": 123,
+    "Together AI": 82,
+    "Tagup": 4,
+    "Tomorrow.io": 17,
+    "Theion": 5,
     "Traysar": 8,
-    "True Anomaly": 215,
-    "TurbineOne": 2,
-    "Twenty": 47,
-    "Twelve": 6,
+    "True Anomaly": 214,
+    "ThinkOrbital": 5,
+    "Trilobio": 1,
+    "Turion Space": 17,
     "TrustPoint": 8,
-    "Ultima Genomics": 20,
-    "Unconventional AI": 27,
-    "UFORCE": 53,
-    "Union": 14,
+    "TurbineOne": 2,
+    "Twelve": 6,
+    "Tutor Intelligence": 79,
+    "Twenty": 47,
+    "Tycho.AI": 10,
+    "UFORCE": 51,
+    "Ultima Genomics": 21,
+    "Union": 12,
     "Unlimited Industries": 10,
-    "Until": 16,
+    "Unconventional AI": 28,
     "Unspun": 1,
+    "Tiberius Aerospace": 24,
     "SunDrive Solar": 2,
-    "Valar Atomics": 123,
-    "Upscale AI": 39,
+    "Tytan Technologies": 58,
+    "Ursa Major Technologies": 136,
+    "Valar Atomics": 125,
     "Urban Sky": 14,
-    "Valinor Enterprises": 14,
-    "Vannevar Labs": 35,
-    "Varda Space Industries": 132,
+    "Valinor Enterprises": 13,
     "Valstad": 8,
     "Valthos": 8,
-    "Vast": 204,
-    "VEIR": 8,
+    "Ursa Space Systems": 3,
+    "Vannevar Labs": 35,
+    "Varda Space Industries": 129,
+    "Vast": 203,
+    "Valkryn": 12,
+    "Until": 16,
     "Vatn Systems": 18,
+    "Vaulted Deep": 5,
+    "VEIR": 9,
+    "Utility Global": 2,
+    "Verne": 8,
     "Verse": 8,
-    "Verkor": 41,
-    "Velaura AI": 47,
-    "Vertical Semiconductor": 5,
-    "Tytan Technologies": 61,
     "Vertical Aerospace": 9,
+    "Vertical Semiconductor": 5,
     "Viam": 10,
-    "Vivodyne": 3,
-    "Venus Aerospace": 23,
+    "Vinci": 42,
+    "Venus Aerospace": 25,
+    "Transmutex": 2,
     "Vital Lyfe": 15,
+    "Visolis": 1,
     "Voya Energy": 10,
-    "Vulcan Elements": 53,
+    "Verkor": 41,
+    "Vivodyne": 3,
+    "Voyager Technologies": 199,
+    "Velo3D": 39,
+    "Volund Manufacturing": 6,
     "Voyant Photonics": 22,
-    "Vinci": 41,
-    "Ursa Major Technologies": 136,
+    "Vulcan Elements": 52,
     "Vyoma": 1,
     "VVater": 27,
+    "Watchmaker Genomics": 18,
+    "Velaura AI": 47,
+    "Watchtower Labs": 7,
     "Walden Robotics": 35,
-    "Ursa Space Systems": 3,
+    "Visby Medical": 1,
     "Watershed": 8,
-    "Westmag": 13,
-    "Wandelbots": 9,
-    "Waymo": 353,
-    "Wispr AI": 31,
     "Watney Robotics": 26,
-    "Wayve": 151,
-    "Whisper Aero": 11,
+    "Westmag": 12,
+    "Wandelbots": 9,
+    "Waymo": 347,
+    "Whisper Aero": 12,
+    "Wispr AI": 31,
+    "Wayve": 148,
     "Xaira Therapeutics": 20,
-    "Xona Space Systems": 60,
+    "Telesat Lightspeed": 52,
+    "XDOF": 31,
     "Xscape Photonics": 16,
-    "XDOF": 30,
-    "Xcimer Energy": 74,
-    "Volund Manufacturing": 5,
-    "Zipline": 310,
-    "zeroRISC": 5,
-    "Zap Energy": 19,
-    "Zeromark": 10,
+    "Xona Space Systems": 60,
+    "Zendar": 3,
+    "Zap Energy": 20,
     "Zeno Power": 22,
-    "Zoo": 9,
-    "Last Energy": 24,
-    "MaverickX": 9,
-    "Zanskar": 12,
+    "Zeromark": 10,
+    "Zipline": 302,
     "Waabi": 79,
-    "X-Energy": 91,
-    "Sierra Space": 120
+    "Zoo": 9,
+    "Yard Stick": 2,
+    "ZwitterCo": 2,
+    "Zanskar": 12,
+    "zeroRISC": 5,
+    "Upscale AI": 41,
+    "Stripe": 760,
+    "Xcimer Energy": 75
   },
   "bySector": {
-    "Defense & Security": 4925,
-    "Climate & Energy": 804,
-    "Robotics & Manufacturing": 2449,
-    "tech": 9440,
-    "Space & Aerospace": 6685,
-    "Biotech & Health": 673,
-    "Nuclear Energy": 874,
-    "Housing & Construction": 71,
-    "Quantum Computing": 715,
-    "Infrastructure & Logistics": 6,
+    "Defense & Security": 5950,
+    "Robotics & Manufacturing": 2970,
+    "Biotech & Health": 862,
+    "Nuclear Energy": 837,
+    "Space & Aerospace": 6868,
+    "Climate & Energy": 959,
+    "tech": 9343,
+    "Transportation": 182,
+    "Housing & Construction": 70,
+    "Infrastructure & Logistics": 17,
     "AI & Software": 1063,
-    "Supersonic & Hypersonic": 150,
-    "Chips & Semiconductors": 939,
-    "Ocean & Maritime": 78,
-    "Drones & Autonomous": 1114,
-    "Transportation": 160,
-    "Consumer Tech": 82
+    "Quantum Computing": 732,
+    "Supersonic & Hypersonic": 239,
+    "Chips & Semiconductors": 1219,
+    "Ocean & Maritime": 84,
+    "Drones & Autonomous": 1123,
+    "Consumer Tech": 81
   },
   "bySource": {
-    "ashby": 7890,
-    "rippling": 711,
-    "greenhouse": 17035,
-    "lever": 2731,
-    "recruitee": 219,
-    "bamboohr": 153,
+    "ashby": 9100,
+    "greenhouse": 17767,
+    "rippling": 798,
+    "recruitee": 454,
+    "breezy": 142,
+    "jazzhr": 89,
+    "lever": 3050,
+    "personio": 222,
+    "bamboohr": 232,
     "pinpoint": 266,
-    "personio": 201,
-    "workable": 274,
-    "breezy": 124,
-    "workday": 375,
-    "jazzhr": 73,
-    "teamtailor": 30,
-    "icims": 145,
-    "smartrecruiters": 1
+    "workable": 272,
+    "teamtailor": 52,
+    "icims": 142,
+    "smartrecruiters": 1,
+    "workday": 12
   },
   "byLocation": {
-    "Austin": 1158,
-    "Remote (United States)": 55,
-    "San Carlos": 180,
-    "Hayward": 45,
-    "Broomfield": 111,
-    "Washington DC": 17,
-    "Munich": 543,
+    "Austin": 1160,
+    "San Carlos": 182,
+    "Hayward": 46,
+    "London": 496,
+    "Seattle": 465,
+    "Cambridge": 218,
+    "Montreal": 30,
+    "Vancouver": 44,
+    "California": 15,
+    "Mountain View": 604,
+    "Livermore": 7,
+    "Hybrid (Livermore": 1,
+    "Canada": 33,
+    "Remote (United States)": 52,
+    "Hybrid (London": 3,
+    "Remote (Washington": 1,
+    "Remote (District of Columbia": 1,
+    "Herndon": 36,
+    "Berkeley": 101,
+    "Munich": 640,
     "Fürstenfeldbruck": 5,
     "Agile Robots SE": 1,
     "BÄR Automation": 2,
     "Kaufbeuren": 2,
     "Hybrid- Any Office (Fremont": 14,
-    "Remote": 769,
+    "Remote": 852,
     "Onsite- Salem": 9,
-    "Hybrid- Fremont": 22,
+    "Hybrid- Fremont": 23,
     "Hybrid- Salem": 4,
     "Onsite- Fremont": 1,
     "Onsite- Pittsburgh": 4,
     "Hybrid- Pittsburgh": 1,
-    "Mountain View": 587,
-    "Livermore": 7,
-    "Hybrid (Livermore": 1,
-    "Canada": 33,
-    "Hybrid (London": 3,
-    "Remote (Washington": 1,
-    "London": 425,
-    "Remote (District of Columbia": 1,
+    "Novi": 1,
+    "Edison": 1,
+    "Miamisburg": 1,
+    "Lakewood": 1,
+    "Indianapolis": 2,
+    "Poznan": 1,
+    "Boston": 380,
+    "Arlington": 221,
+    "Pittsburgh": 89,
     "Idaho Falls": 48,
-    "Redwood City": 82,
-    "San Francisco Bay Area": 54,
-    "San Diego": 60,
-    "Cambridge": 172,
-    "Los Angeles": 840,
-    "New York": 345,
+    "Palo Alto": 411,
+    "Miami": 36,
+    "Los Angeles": 857,
+    "Pflugerville": 3,
+    "San Francisco": 1787,
+    "Broomfield": 103,
+    "Washington DC": 18,
     "Cambridge (Hybrid)": 4,
-    "Aubervilliers": 18,
-    "Boston": 320,
-    "Paris & Aubervilliers": 2,
-    "Paris": 145,
-    "El Segundo": 597,
-    "Joplin": 1,
-    "El Segudo": 1,
-    "Washington": 407,
-    "South San Francisco": 322,
+    "New York": 372,
+    "Redwood City": 83,
+    "Denver": 377,
+    "Dana Point": 1,
+    "Laramie": 1,
     "Germany": 34,
     "Karlsruhe": 17,
-    "München": 12,
+    "München": 15,
     "Munich or Karlsruhe": 2,
     "Aschheim": 3,
-    "Montreal": 28,
-    "Vancouver": 41,
-    "California": 13,
-    "Portsmouth": 2,
-    "Commerce City": 8,
-    "San Francisco": 1718,
+    "San Francisco Bay Area": 62,
+    "San Diego": 171,
+    "Boulder": 92,
+    "El Segundo": 609,
+    "Joplin": 1,
+    "El Segudo": 1,
+    "Washington": 412,
+    "Europe": 1,
+    "Portsmouth": 3,
+    "Commerce City": 9,
+    "South San Francisco": 326,
     "NYC or San Francisco": 2,
     "NYC": 21,
-    "New York City": 190,
-    "Europe": 1,
-    "Santa Clara": 235,
-    "Taipei": 37,
+    "New York City": 186,
+    "Taipei": 49,
     "St. Augustine": 1,
-    "San Jose": 474,
-    "Sunnyvale": 475,
+    "San Jose": 492,
+    "Sunnyvale": 557,
     "Pratt": 2,
     "Big Stone City": 2,
     "St Marys": 2,
     "San Jose CA or possible remote considered": 1,
-    "Singapore": 187,
-    "Dublin": 101,
-    "Sydney": 109,
-    "Seoul": 66,
-    "Tokyo": 199,
-    "Bangalore": 69,
+    "DC": 3,
+    "North Carolina": 1,
+    "Santa Clara": 252,
+    "Montréal": 5,
+    "Singapore": 190,
+    "Dublin": 104,
+    "Sydney": 126,
+    "Tokyo": 203,
+    "Seoul": 62,
     "Mumbai": 3,
+    "Bangalore": 78,
+    "Paris": 150,
     "Zürich": 12,
-    "Milan": 5,
+    "Milan": 7,
     "Remote-Friendly (Travel Required) | San Francisco": 8,
-    "Remote-Friendly": 16,
+    "Remote-Friendly": 17,
     "Remote-Friendly (Travel Required)": 1,
-    "Victoria": 5,
+    "Victoria": 6,
     "Alberta": 1,
     "Remote-Friendly (Travel Required) | Canada": 2,
     "Remote-Friendly (Travel-Required) | San Francisco": 16,
-    "Madrid": 17,
+    "Madrid": 19,
     "Canberra": 5,
-    "Seattle": 262,
     "Remote-Friendly (Travel-Required) |  Washington": 1,
-    "Ontario": 2,
-    "Chicago": 89,
-    "DC": 3,
-    "North Carolina": 1,
-    "Costa Mesa": 1369,
+    "Ontario": 7,
+    "Chicago": 96,
+    "Costa Mesa": 1379,
     "Channel Islands": 1,
-    "Ashville": 170,
+    "Ashville": 169,
     "Quincy": 48,
-    "Atlanta": 112,
-    "Santa Ana": 121,
-    "Honolulu": 15,
+    "Atlanta": 120,
+    "Santa Ana": 118,
+    "Honolulu": 16,
     "Waltham": 71,
-    "Boulder": 61,
-    "Amsterdam": 60,
-    "Abu Dhabi": 46,
-    "McHenry": 39,
-    "Chantilly": 43,
-    "Hudson": 12,
-    "Irvine": 203,
-    "Huntsville": 61,
-    "Reston": 67,
-    "Colorado Springs": 41,
+    "Amsterdam": 57,
+    "Abu Dhabi": 49,
+    "Chantilly": 42,
+    "Hudson": 13,
+    "Irvine": 210,
+    "McHenry": 38,
+    "Huntsville": 62,
+    "Reston": 66,
+    "Colorado Springs": 42,
     "Morrisville": 10,
     "Okinawa": 1,
-    "Fort Collins": 26,
+    "Fort Collins": 23,
     "Baltimore": 3,
-    "Raleigh": 5,
-    "Melbourne": 39,
+    "Raleigh": 6,
+    "Melbourne": 69,
     "Lexington": 15,
-    "Quonset": 26,
+    "Quonset": 24,
     "Las Vegas": 5,
-    "Dallas": 125,
-    "Llanbedr": 3,
+    "Dallas": 260,
     "Fort Stockton": 8,
+    "Llanbedr": 3,
     "San Clemente": 3,
     "Anchorage": 2,
     "Tacoma": 1,
-    "Herndon": 31,
     "Perth": 4,
-    "Bellevue": 94,
+    "Bellevue": 106,
     "Victorville": 27,
-    "Warsaw": 47,
-    "Goleta": 2,
-    "Arlington": 134,
+    "Warsaw": 51,
+    "Goleta": 6,
     "Aberdeen": 3,
-    "West Lafayette": 3,
+    "West Lafayette": 1,
     "Foothill Ranch": 4,
-    "Pittsburgh": 60,
-    "Montréal": 5,
-    "Denver": 365,
     "Washington D.C": 3,
-    "Zurich": 76,
-    "Barcelona": 38,
-    "Dubai": 5,
-    "United States": 117,
     "Remote US": 17,
-    "Palo Alto": 399,
-    "Stuttgart": 18,
+    "United Kingdom": 34,
+    "Stuttgart": 33,
     "Stockholm": 55,
-    "Ann Arbor": 28,
+    "Ann Arbor": 29,
     "Gothenburg": 1,
     "Fort Walton Beach": 3,
-    "Arizona": 2,
-    "Riyadh": 7,
+    "Arizona": 7,
+    "Riyadh": 8,
     "Australia Remote": 1,
     "Freeport": 2,
     "Poway": 1,
-    "Lemont": 1,
     "San Bernardino": 3,
     "Remote - USA or Canada": 10,
+    "United States": 125,
     "North America (Remote)": 1,
     "Bellevue Office": 5,
     "United States (Remote)": 15,
@@ -828,51 +950,54 @@
     "United Arab Emirates (Remote)": 1,
     "Ireland (Remote)": 1,
     "Norway (Remote)": 1,
-    "United Kingdom": 33,
-    "Kyiv": 20,
-    "Midland": 142,
-    "Edinburgh": 6,
-    "Lanham": 31,
-    "Hyderabad": 20,
-    "US": 51,
-    "Homestead": 12,
-    "Riga": 7,
-    "US - Remote": 12,
-    "Miami": 29,
-    "Buenos Aires": 26,
-    "Titusville": 3,
-    "EMEA - Remote": 1,
-    "Other - Remote": 2,
-    "Middle East": 2,
-    "Tel Aviv-Yafo": 20,
+    "Lemont": 1,
+    "Neuried": 1,
+    "Sherbrooke": 1,
+    "Bromont": 1,
+    "San Francisco - Remote": 2,
+    "East Bay Area": 4,
+    "Kyiv": 59,
     "Haifa District": 13,
+    "Tel Aviv-Yafo": 20,
     "Israel": 6,
-    "Bengaluru": 89,
+    "Bengaluru": 98,
     "Multiple Locations": 2,
-    "Toronto": 129,
+    "Toronto": 134,
     "Ho Chi Minh City": 4,
     "Shanghai Shi": 3,
     "Suzhou Qu": 3,
     "Ahmedabad": 1,
     "Germany (Onsite)": 1,
-    "Aachen": 51,
-    "Research Triangle Park": 27,
+    "Aachen": 50,
+    "Research Triangle Park": 26,
+    "Midland": 142,
+    "Edinburgh": 6,
+    "Lanham": 32,
+    "Hyderabad": 19,
+    "US": 51,
+    "Homestead": 12,
+    "Barcelona": 38,
+    "Riga": 7,
+    "US - Remote": 13,
+    "Buenos Aires": 26,
+    "Titusville": 3,
+    "EMEA - Remote": 1,
+    "Other - Remote": 2,
+    "Middle East": 2,
     "Washington D.C.": 32,
-    "San Francisco - Remote": 2,
-    "East Bay Area": 4,
-    "Sherbrooke": 1,
-    "Bromont": 1,
-    "Haifa": 1,
-    "England": 2,
+    "Remote - US": 32,
     "Emeryville": 64,
     "Emeryville or Santa Clara": 7,
-    "Tukwila": 7,
-    "Remote - US": 32,
-    "Hollywood": 1,
     "Lawndale": 1,
-    "Manassas": 30,
-    "Bridgewater": 1,
-    "San Carlos  - Hybrid": 17,
+    "Aubervilliers": 16,
+    "Paris & Aubervilliers": 1,
+    "Haifa": 1,
+    "England": 2,
+    "Manassas": 31,
+    "Zurich": 77,
+    "Tukwila": 7,
+    "Loveland": 10,
+    "Dubai": 5,
     "India (remote)": 2,
     "Hybrid/Remote - Europe (incl. UK)": 4,
     "UK (remote)": 1,
@@ -883,101 +1008,120 @@
     "Eindhoven (hybrid)": 2,
     "Bristol (on-site)": 1,
     "Amsterdam (hybrid)": 1,
+    "Bridgewater": 1,
+    "San Carlos  - Hybrid": 17,
+    "Richmond": 3,
     "Springfield": 11,
-    "Houston": 163,
+    "Houston": 183,
     "Bloomingdale": 8,
     "San Antonio": 12,
     "North Haven": 3,
-    "Lockhart": 6,
-    "Richmond": 3,
-    "France": 8,
-    "Oxfordshire UK": 16,
+    "Innsbruck": 4,
     "Boston or DC": 1,
     "Washington D.C. or Boston": 1,
+    "Lockhart": 6,
+    "Broomfield HQ": 9,
     "DC - North Bethesda": 1,
     "Greater Houston": 12,
     "DC - Chevy Chase": 9,
-    "Broomfield HQ": 9,
-    "Long Beach": 908,
-    "Innsbruck": 4,
-    "Reno": 2,
-    "Jobsites across the US": 1,
+    "Oakland": 25,
+    "Copenhagen": 3,
     "Los Alamitos": 6,
-    "Florence": 4,
-    "Guadalajara Area": 7,
-    "Burlingame": 71,
-    "Centennial": 40,
+    "Centennial": 28,
+    "Reno": 13,
     "USA": 6,
     "Remote (East Coast": 1,
-    "Pasadena": 31,
-    "Hybrid: New York": 14,
+    "Jobsites across the US": 1,
+    "France": 9,
+    "Oxfordshire UK": 16,
+    "San Mateo": 137,
+    "Watertown": 59,
+    "United States - Remote": 28,
+    "Remote - Europe": 1,
+    "Hawthorne": 895,
+    "Norfolk": 10,
+    "Hybrid: New York": 15,
     "East Asia": 1,
     "Hybrid: Arlington": 6,
     "Hybrid": 8,
-    "Richland": 2,
-    "Athens": 13,
-    "San Francisco office": 23,
+    "Pasadena": 49,
+    "Richland": 3,
+    "Alameda": 176,
+    "Athens": 14,
+    "Foster City": 6,
     "Remote (US)": 18,
     "Norway": 1,
     "Finland": 1,
     "United States and Canada": 1,
+    "San Francisco office": 23,
     "San Leandro HQ": 12,
     "Field": 3,
-    "Hawthorne": 895,
+    "Florence": 4,
+    "Guadalajara Area": 7,
+    "Burlingame": 72,
+    "South Deerfield": 3,
+    "UK": 53,
+    "Graz": 5,
     "San Bruno": 11,
-    "Orlando": 3,
-    "Westminster": 166,
-    "Milton Keynes": 7,
-    "Aliso Viejo": 2,
-    "Redondo Beach": 199,
-    "San Francisco Hub": 10,
-    "Washington DC Office": 5,
-    "Boston Hub": 11,
-    "Tampa": 7,
-    "Virginia": 3,
-    "Detroit": 28,
+    "Orlando": 5,
     "LA": 4,
     "Jersey City": 9,
     "Nottingham": 1,
     "Leeds": 1,
     "Hoboken": 1,
-    "Graz": 5,
-    "United States - Remote": 27,
+    "Alzenau": 6,
+    "San Francisco Hub": 10,
+    "Washington DC Office": 5,
+    "Boston Hub": 11,
+    "Tampa": 7,
+    "Virginia": 5,
+    "Detroit": 29,
     "HQ - Redwood City": 2,
-    "Fort Lupton": 9,
-    "St. Landry": 1,
     "Munich | Hybrid": 20,
     "Berlin | Hybrid; Munich | Hybrid": 6,
-    "Munich | On-site": 4,
-    "Norway | Remote": 1,
-    "Poland | Remote": 1,
-    "Belgium | Remote": 1,
-    "Germany | Remote": 3,
+    "Munich | On-site": 5,
+    "Norway | Remote (Norway-based only)": 1,
+    "Poland | Remote (Poland-based only)": 1,
+    "Belgium | Remote (Belgium-based only)": 1,
+    "Greece | Remote (Greece-based only)": 1,
+    "Germany | Remote (Germany-based only)": 3,
     "Berlin | On-site": 1,
     "Munich | Hybrid; Munich | On-site": 1,
     "US Remote": 66,
     "Cosmic HQ": 6,
-    "Devens": 117,
-    "Milpitas": 68,
-    "Somerville": 36,
-    "Ayer": 1,
-    "Kent": 48,
-    "Arvada": 21,
-    "Tulsa": 24,
-    "Dublin - IE": 7,
+    "Kent": 49,
+    "Calgary": 13,
+    "Long Beach (On-site)": 1,
+    "Torrance (On-Site)": 12,
+    "Torrance (Hybrid)": 5,
+    "Shanghai": 17,
+    "Taiwan": 20,
+    "Fort Lupton": 9,
+    "St. Landry": 1,
+    "Arvada": 22,
+    "Tulsa": 25,
+    "Dublin - IE": 8,
     "Reykjanesbaer - IS": 1,
+    "Tel Aviv - IL": 3,
     "Brighton": 15,
     "Childress": 2,
     "Warrenton": 10,
-    "Tel Aviv - IL": 3,
     "Ponchatoula": 1,
     "Abilene": 2,
-    "Amarillo": 4,
-    "Shanghai": 18,
-    "Taiwan": 14,
-    "Belgrade": 8,
+    "Amarillo": 6,
+    "Long Beach": 932,
+    "Belgrade": 7,
     "Peekskill": 1,
     "Maryland": 6,
+    "Mesa": 11,
+    "Kingston": 5,
+    "South Carolina": 2,
+    "Westminster": 167,
+    "Milton Keynes": 7,
+    "Aliso Viejo": 2,
+    "Redondo Beach": 200,
+    "Wernberg-Köblitz": 2,
+    "Parsons": 1,
     "Burnaby": 23,
     "Hybrid (Burnaby": 3,
     "Hybrid (Boca Raton": 1,
@@ -990,192 +1134,201 @@
     "Italy": 1,
     "Hybrid (New Haven": 3,
     "Japan": 13,
-    "Wernberg-Köblitz": 2,
-    "Calgary": 14,
-    "Long Beach (On-site)": 1,
-    "Torrance (On-Site)": 10,
-    "Torrance (Hybrid)": 5,
     "Mclean": 1,
     "Offutt AFB": 1,
     "San Francisco and Los Angeles CA": 1,
-    "Colorado": 9,
-    "Parsons": 1,
     "Lviv": 1,
-    "Fremont": 33,
+    "Fremont": 69,
     "Remote with travel": 2,
-    "Garching bei München": 5,
-    "Ottawa": 78,
+    "Devens": 117,
+    "Milpitas": 68,
+    "Somerville": 177,
+    "Ayer": 1,
+    "Brooklyn": 6,
+    "Garching bei München": 6,
+    "Torrance": 430,
+    "Ottawa": 79,
     "Customer Site": 2,
-    "Torrance": 425,
-    "Norfolk": 7,
+    "Germering": 9,
+    "Berthoud": 119,
     "Sacramento": 4,
-    "Brussels": 2,
-    "Netherlands": 5,
     "Anywhere in the world": 1,
-    "Saratoga": 48,
-    "Toulouse": 28,
-    "Duisburg": 1,
-    "Redmond": 381,
+    "Redmond": 398,
     "United States - Hybrid": 12,
-    "Fair Oaks": 3,
-    "Greater Madison": 4,
-    "Northwest": 3,
+    "Boston Area": 13,
     "Millbrae": 3,
     "Olten": 2,
-    "Wichita": 1,
+    "Wichita": 10,
     "Americas (US": 1,
-    "Poland": 7,
+    "San Francisco or remote friendly in the US": 1,
+    "Kawasaki": 11,
+    "Hyderabad Knowledge City": 10,
+    "San Diego - Headquarters": 9,
+    "EMEA; Frankfurt am Main": 1,
+    "Trujillo": 6,
+    "Zaragoza": 8,
+    "Bay Area": 55,
+    "Wenatchee": 2,
+    "Augsburg": 59,
+    "Philadelphia": 5,
+    "Poland": 5,
     "UAE": 2,
-    "Brazil": 6,
-    "Sweden": 5,
+    "Brazil": 5,
+    "Sweden": 4,
     "Saudi Arabia": 2,
     "Argentina": 6,
     "India": 15,
     "Chile": 2,
     "Colombia": 2,
     "Mexico": 11,
-    "Australia": 11,
+    "Australia": 12,
     "Spain": 3,
-    "Bay Area": 26,
-    "Gurgaon": 1,
+    "Ruse": 1,
+    "Sofia": 2,
+    "Horta": 5,
+    "Gurugram": 2,
+    "Calgary AB": 1,
+    "Menlo Park": 144,
     "Remote-US": 1,
     "U.S.": 2,
     "Bangalore (Hybrid)": 2,
     "Bangalore INDIA Hybrid / Remote": 1,
-    "US-Remote": 17,
+    "US-Remote": 16,
     "Bangalore or Remote in India": 1,
-    "Pisa": 1,
-    "Byron": 7,
     "Culver City": 21,
-    "Ruse": 1,
-    "Sofia": 2,
-    "Horta": 5,
+    "Pisa": 1,
     "Lawton": 1,
-    "Oakland": 8,
-    "Hybrid (Oakland": 5,
-    "Hybrid (El Segundo": 3,
-    "Neihu District": 3,
-    "Taoyuan": 2,
-    "San Francisco Office": 5,
-    "Golden": 59,
-    "Salt Lake City": 31,
-    "Milford": 1,
     "Hamburg": 24,
     "Siegen": 7,
-    "Seatle": 1,
-    "Rhode Island": 1,
-    "Ohio": 4,
+    "Fair Oaks": 3,
+    "Greater Madison": 4,
+    "Northwest": 3,
+    "Zagreb": 1,
+    "Hybrid (Oakland": 5,
+    "Hybrid (El Segundo": 3,
+    "Taoyuan": 2,
+    "Byron": 7,
+    "San Francisco Office": 7,
+    "Saratoga": 48,
+    "Neihu District": 3,
+    "Golden": 60,
+    "Salt Lake City": 33,
+    "Milford": 1,
+    "Martinez": 2,
     "São Paulo": 10,
-    "Mexico City": 30,
+    "Mexico City": 31,
     "Fontana": 2,
     "Asia": 1,
     "Ciudad de México": 1,
+    "Seatle": 1,
+    "Rhode Island": 1,
+    "Ohio": 4,
     "Phoenix": 16,
-    "Switzerland Remote": 1,
+    "Antwerpen": 5,
     "Germany Remote": 1,
-    "Antwerpen": 4,
+    "Switzerland Remote": 1,
     "Guadalajara": 5,
     "Sao Paulo": 10,
     "Hanoi": 3,
     "Bangkok": 5,
     "Chennai": 1,
-    "Gurugram": 1,
-    "Dallas Warehouse": 3,
     "Phillipsburg Warehouse": 4,
+    "Dallas Warehouse": 3,
     "San Bernardino Warehouse": 3,
-    "Shenzhen": 9,
+    "Shenzhen": 22,
     "Frankfurt am Main": 5,
     "København": 2,
-    "Jakarta": 2,
+    "Jakarta": 1,
     "Istanbul": 1,
     "Hong Kong": 3,
+    "Phnom Penh": 3,
     "Kuala Lumpur": 3,
     "Qingdao": 4,
-    "Phnom Penh": 3,
     "Hong Kong; Shanghai": 1,
     "Atlanta Warehouse": 1,
     "Frankfurt": 1,
-    "New Delhi": 3,
+    "New Delhi": 6,
     "U.S. Remote": 5,
     "Atlanta Warehouse; Chicago Warehouse; Dallas Warehouse; Phillipsburg Warehouse; San Bernardino Warehouse": 1,
-    "Chicago Warehouse; Phillipsburg Warehouse": 1,
     "Atlanta Warehouse; Dallas Warehouse; Miami": 1,
+    "Chicago Warehouse; Phillipsburg Warehouse": 1,
     "Beijing": 1,
+    "Darmstadt": 26,
+    "Berlin": 140,
+    "Weirton": 102,
+    "Remote (USA)": 6,
     "San Francisco || Oakland": 7,
-    "Indiana": 1,
     "Kentucky": 1,
     "Michigan": 1,
+    "Indiana": 1,
     "Charlotte || Raleigh || Greensboro": 1,
     "Greenville || Spartanburg": 1,
-    "Nashville": 5,
+    "Nashville": 7,
     "Chicago || Bolingbrook": 9,
     "Bolingbrook": 1,
     "Newark": 1,
-    "Philadelphia": 3,
-    "Remote USA": 1,
-    "Temple || Belton": 1,
     "Killeen": 2,
     "Waco": 1,
+    "Temple || Belton": 1,
     "Charlotte": 4,
-    "Madison": 4,
+    "Madison": 2,
     "Pennsylvania": 3,
     "Temple": 1,
-    "Penang": 8,
-    "Fremont CA": 3,
-    "Nonsan-si": 14,
-    "Weirton": 103,
-    "Berkeley": 99,
-    "Remote (USA)": 5,
     "Thornton": 18,
     "Hsinchu": 6,
-    "Clarksburg": 47,
-    "Durham": 6,
-    "Winter Park": 2,
-    "East Palo Alto": 5,
-    "Ketchum": 1,
-    "Carey": 1,
-    "CA": 1,
-    "Covington": 1,
+    "Perrysburg": 11,
+    "Billerica": 37,
+    "Millbury": 4,
+    "Naples": 1,
+    "Budapest": 29,
+    "Milwaukee": 13,
+    "Asia Pacific": 2,
+    "Vienna": 1,
+    "Bratislava": 1,
+    "Bucharest": 22,
+    "Catania": 1,
+    "Greenwich": 1,
+    "Boston area": 1,
     "Bedford": 2,
     "Kaohsiung City": 1,
-    "Bristol": 9,
+    "Bristol": 10,
+    "CA": 1,
+    "Covington": 1,
+    "Clarksburg": 47,
+    "Durham": 3,
+    "Winter Park": 2,
+    "East Palo Alto": 5,
+    "Carey": 1,
+    "Brisbane": 98,
+    "San Leandro": 64,
+    "Fuse Federal": 3,
+    "Albuquerque": 58,
     "Gresham": 2,
     "Hillsboro": 1,
-    "Brisbane": 100,
-    "Newbury Park": 3,
-    "Calgary AB": 1,
     "Lisbon": 9,
     "Dongtan": 1,
     "Hsinchu City": 5,
     "Hwaseong(Dongtan)": 1,
-    "San Leandro": 61,
-    "Fuse Federal": 3,
-    "Albuquerque": 59,
+    "Newbury Park": 3,
+    "NYC or SF Bay Area": 1,
     "Paducah": 29,
     "South Bay": 1,
-    "San Mateo": 100,
-    "NYC or SF Bay Area": 1,
     "Remote MT or CT times": 1,
     "Los Angeles - HQ": 14,
     "Remote - USA": 23,
     "Greater Seattle Area": 16,
     "Greater Denver Area": 3,
-    "Louisville": 29,
-    "Garden Grove": 78,
-    "Sturgis": 2,
-    "Mesa": 7,
+    "Woodinville": 67,
+    "Moses Lake": 13,
+    "Louisville": 13,
     "Seattle/Bellevue Area": 2,
     "Cherokee": 6,
     "Texarkana": 3,
     "Kutztown": 2,
-    "North Kingstown": 68,
-    "Rabat": 26,
-    "Lausanne": 39,
-    "Orly": 16,
-    "Casablanca": 3,
-    "European Union": 2,
+    "Garden Grove": 81,
+    "Sturgis": 2,
     "Uruguay": 4,
-    "Auckland": 159,
+    "Auckland": 155,
     "Tasmania": 2,
     "New South Wales": 4,
     "Nebraska": 1,
@@ -1195,8 +1348,8 @@
     "Omaha": 2,
     "Lincoln": 1,
     "Salina": 1,
-    "Southland": 3,
-    "New Zealand": 9,
+    "Southland": 4,
+    "New Zealand": 8,
     "Waikato": 4,
     "Iowa": 1,
     "West Plains": 1,
@@ -1224,7 +1377,6 @@
     "West Coast": 1,
     "Cheyenne": 1,
     "Mar y Sierras": 1,
-    "Otago": 1,
     "Sud-Oeste": 1,
     "Oeste Arenoso": 1,
     "Este": 1,
@@ -1238,56 +1390,68 @@
     "Presidencia Roque Sáenz Peña": 1,
     "Santa Rosa": 1,
     "Rosario": 2,
-    "Everett": 92,
+    "Rabat": 26,
+    "Lausanne": 40,
+    "Orly": 16,
+    "Casablanca": 3,
+    "Les Ulis": 5,
+    "Austin (TX)": 1,
+    "Taylor (TX)": 4,
+    "North Kingstown": 66,
+    "Los Angeles (Torrance)": 8,
+    "European Union": 2,
+    "Everett": 93,
     "Munich - Berlin - London - Paris": 7,
     "Barcelona; London": 1,
     "Barcelona; Berlin; London; Munich; Paris": 1,
-    "Berlin; Munich": 9,
+    "Oxford": 33,
+    "Berlin; Munich": 10,
     "Berlin; London; Munich; Paris": 3,
     "London; Munich": 1,
     "London; Oxford": 4,
-    "Munich - Berlin": 13,
+    "Munich - Berlin": 12,
     "Martinsburg": 4,
-    "Berlin": 107,
     "Berlin; London; Munich": 2,
     "Berlin; Munich - Berlin - London": 1,
     "Munich - London": 3,
     "London; Munich - Berlin": 1,
+    "Berlin; London; Munich; Paris; Stockholm": 1,
     "Berlin; London": 1,
-    "Scotts Valley": 63,
+    "Scotts Valley": 62,
     "Winchester": 7,
+    "Bingen": 6,
     "Sterling": 5,
-    "Bingen": 4,
-    "Jacksonville": 46,
-    "Haymarket": 2,
     "Austin/Remote within the US": 1,
+    "Haymarket": 2,
     "Słubice": 1,
     "Remote; San Francisco": 1,
     "Remote; Seattle": 1,
-    "UK": 52,
+    "Toulouse": 33,
+    "Duisburg": 1,
     "US (Remote)": 6,
+    "Nordrhein-Westfalen": 5,
+    "Neuenstadt am Kocher": 23,
+    "Glasgow": 9,
     "San Diego HQ": 21,
     "Boston Office": 3,
     "UK Office": 1,
-    "Espoo": 100,
+    "Espoo": 101,
     "Valencia": 33,
     "USA (Remote)": 1,
+    "Netherlands": 4,
     "South Korea": 3,
-    "Nordrhein-Westfalen": 5,
-    "Neuenstadt am Kocher": 23,
-    "Glasgow": 7,
     "Georgia": 1,
     "Liberty Lake": 1,
     "Playa Vista": 52,
-    "Oxford": 32,
+    "EMEA; Oxford": 1,
     "College Park": 16,
     "Talent Community": 1,
     "Bothell": 40,
-    "Geneva": 9,
-    "Santa Barbara": 2,
+    "Geneva": 11,
+    "Santa Barbara": 3,
     "Göteborg": 3,
     "Chattanooga": 27,
-    "Minneapolis": 3,
+    "Minneapolis": 4,
     "Italy; Rome": 1,
     "New Mexico": 1,
     "Kiruna": 13,
@@ -1295,24 +1459,24 @@
     "Andenes": 6,
     "Ottobrunn": 9,
     "Canso": 6,
-    "Lausanne; London": 1,
-    "Dayton": 6,
-    "Portland": 54,
     "Wissous": 2,
-    "Luxembourg": 17,
-    "Englewood": 20,
-    "Oak Ridge": 48,
-    "Alameda": 142,
+    "Lausanne; London": 1,
+    "Mojave": 22,
+    "Boulder County": 13,
+    "Gangnam District": 1,
+    "Dayton": 7,
+    "Portland": 54,
+    "Oak Ridge": 29,
     "Remote in the U.S": 1,
     "Oak Ridge TN": 1,
     "Oakridge": 1,
     "Remote or Alameda": 2,
-    "Gangnam District": 1,
     "Other/Remote": 2,
-    "Mojave": 14,
-    "Boulder County": 13,
-    "Tempe": 10,
+    "Luxembourg": 16,
+    "Englewood": 17,
+    "Tempe": 9,
     "Inglewood": 1,
+    "Jacksonville": 47,
     "Sweden - Remote": 1,
     "Sudbury": 1,
     "Global": 1,
@@ -1325,102 +1489,114 @@
     "Dartmouth": 9,
     "Bremen": 1,
     "São Cristóvão Salvador": 1,
-    "Rostock": 2,
+    "Rostock": 9,
     "Rio de Janeiro": 1,
     "Mount Pearl": 3,
     "Longmont": 13,
     "Kobenhavn": 1,
     "Canada - Remote": 1,
     "Canada - Nova Scotia": 1,
-    "Nigrán": 10,
-    "Crystal City": 3,
+    "Nigrán": 9,
     "Allen Park": 3,
     "Greenville": 4,
-    "Dearborn": 2,
+    "Dearborn": 3,
     "Wittmann": 1,
-    "Huntington Beach": 177,
-    "Menlo Park": 137,
+    "Bryan": 2,
+    "Austin or Bryan": 1,
     "Remote (U.S.)": 1,
     "Washington DC Metro": 1,
     "Eindhoven": 4,
     "Leiden/Eindhoven": 3,
-    "Bouguenais": 5,
-    "Salt Lake": 2,
+    "Lomazzo": 10,
+    "Huntington Beach": 177,
     "Headquarters": 4,
     "Wilmington": 20,
     "North Vancouver": 1,
+    "Mountain View or San Diego": 11,
+    "Papenoo": 1,
     "Akron": 3,
     "Chon Buri": 11,
     "Thailand": 2,
     "Bulim Square": 10,
     "Cracow": 2,
-    "San Luis Obispo": 8,
-    "Chatsworth": 33,
-    "Europe - Remote": 2,
-    "Monterrey": 5,
-    "Long Island": 2,
-    "Worcester": 2,
-    "Copenhagen": 3,
-    "San Francisco HQ": 40,
-    "Moab": 22,
-    "Joaquin": 3,
-    "Boston or San Francisco": 1,
-    "Mountain View (HQ) or Remote": 30,
-    "Delta": 1,
-    "Santa Fe": 1,
-    "Denver CO": 1,
-    "Helsinki": 2,
-    "Galway": 15,
-    "San Francisco or Sunnyvale": 3,
-    "San Francisco or New York": 5,
-    "Marina": 39,
+    "Marina": 38,
     "Santa Cruz": 37,
     "Concord": 14,
     "JP-13-Tokyo": 1,
     "US-CA": 2,
     "AE-Dubai": 1,
+    "San Luis Obispo": 8,
+    "Remote (California": 1,
+    "Vietnam - Northern Region": 1,
+    "Muscat": 1,
+    "Crystal City": 3,
+    "Boston or San Francisco": 1,
+    "San Francisco HQ": 39,
+    "Moab": 22,
+    "Joaquin": 4,
+    "Bouguenais": 5,
+    "Salt Lake": 2,
+    "Chatsworth": 33,
+    "Europe - Remote": 2,
+    "Mountain View (HQ) or Remote": 30,
+    "The Woodlands": 10,
+    "Santa Fe": 1,
+    "Denver CO": 1,
+    "Helsinki": 2,
+    "Delta": 1,
+    "San Francisco or Sunnyvale": 3,
+    "San Francisco or New York": 5,
     "Normal": 3,
-    "Iquique": 2,
-    "Santiago": 2,
-    "Lima": 2,
+    "Galway": 15,
+    "Surrey": 26,
     "No Location": 1,
-    "Groningen": 4,
-    "Surrey": 27,
+    "Pleasanton": 2,
+    "Iquique": 2,
+    "Lima": 2,
+    "Santiago": 1,
     "Northern VA": 9,
     "Woodbridge": 3,
+    "Boston or Remote": 6,
+    "Remote or Boston or San Francisco Bay Area": 3,
+    "Boston or San Francisco Bay Area": 1,
     "Birmingham": 4,
-    "Manchester": 3,
+    "Manchester": 5,
     "United States of America": 1,
     "Ukraine Office": 7,
     "Tennessee": 2,
     "Swindon": 18,
-    "Rotterdam": 44,
-    "Remote job": 4,
     "Leuven": 4,
-    "Nagasaki": 4,
-    "Hwaseong": 1,
-    "Pyeongtaek": 1,
     "SFHQ": 1,
-    "Haslet": 5,
+    "Haslet": 6,
     "Cypress": 30,
     "Burlington": 7,
     "OCONUS": 2,
-    "United States (Any Time Zone)": 21,
+    "Milan/Pavia/Turin": 1,
+    "Remote (Canada or US)": 1,
+    "Greater Boston": 1,
+    "Remote (Canada)": 1,
+    "United States (Any Time Zone)": 20,
     "Eastern Standard Time Zone": 2,
     "Any Location": 1,
     "Pacific Time Zone": 1,
-    "Dortmund": 1,
-    "Ferndale": 1,
-    "California - SF": 2,
+    "SF Bay Area": 3,
+    "Vietnam": 3,
+    "California - SF": 1,
     "California - LA": 3,
     "Adrian": 1,
+    "Deerfield": 2,
     "Remote - Pacific": 2,
     "Remote / US": 1,
     "Watsonville": 10,
     "Any": 1,
     "United Kingdom or Netherlands": 1,
+    "Rotterdam": 42,
+    "Remote job": 5,
+    "Nagasaki": 4,
+    "Hwaseong": 1,
+    "Pyeongtaek": 1,
     "Joint Base Langley-Eustis": 1,
-    "United States | Remote": 20,
+    "United States | Remote": 22,
     "Wiesbaden": 2,
     "Fort Knox": 1,
     "Ramstein Air Base": 1,
@@ -1428,72 +1604,96 @@
     "Fort Belvoir": 1,
     "St. Louis": 2,
     "Shaw AFB": 1,
-    "Lowell": 5,
+    "Busan": 1,
+    "Tysons": 2,
+    "Argentina; Mexico": 1,
+    "Dortmund": 1,
     "Lafayette": 4,
-    "Elizabeth": 57,
+    "Elizabeth": 56,
+    "Lowell": 5,
+    "Field Based": 2,
+    "Henderson": 8,
+    "Ashburn HQ": 5,
+    "Outpost HQ": 14,
+    "Los Lunas": 5,
+    "Monterrey": 6,
+    "Long Island": 3,
+    "Worcester": 2,
     "San Francisco or Remote": 1,
     "Gyeonggi": 1,
-    "Henderson": 8,
-    "Outpost HQ": 14,
-    "Ashburn HQ": 5,
     "Ellensburg": 2,
-    "Los Lunas": 5,
-    "Milan/Pavia/Turin": 1,
+    "Colorado": 8,
+    "Hood River": 2,
     "Fillmore": 1,
-    "Laurel": 2,
-    "Kitsap": 2,
-    "Vilnius": 1,
+    "Columbus": 52,
+    "Garden City": 1,
+    "Cincinnati": 1,
     "Remote - United Kingdom": 1,
     "Remote - US/Canada (Eastern or Central Time)": 1,
     "Remote - US/Canada": 1,
-    "Exeter": 5,
-    "Rochester": 41,
-    "Pensacola": 3,
-    "Charlestown": 11,
-    "El Segundo | Washington": 3,
+    "Pensacola": 7,
+    "El Segundo | Washington": 4,
     "D.C. | San Francisco | El Segundo": 5,
     "Remote - Hartington": 1,
-    "Minnetonka": 3,
+    "Minnetonka": 4,
     "Hazelwood": 1,
     "Remote - Sioux Falls": 1,
     "Creve Coeur": 1,
     "Remote - Madison": 1,
-    "Garching b. München (DE)": 16,
-    "Cambridge (UK)": 2,
     "APAC": 1,
-    "Haarlem": 7,
     "Ljubljana": 10,
+    "Haarlem": 7,
+    "United Kindgdom": 1,
     "United Arab Emirates": 1,
     "Slovenia": 1,
     "Belgium": 2,
+    "Exeter": 5,
+    "Rochester": 41,
+    "Boston MA": 1,
+    "Garching b. München (DE)": 16,
+    "Cambridge (UK)": 2,
     "Midwest": 2,
-    "Hybrid (Austin": 2,
-    "Spokane Valley": 4,
-    "Spokane": 1,
+    "HQ - Vancouver": 3,
+    "Silicon Valley": 1,
+    "Chandler": 2,
+    "Charlestown": 9,
     "Alabama": 3,
     "Gainesville": 1,
     "Scottsdale": 1,
-    "Bloomington": 12,
+    "California - Remote": 1,
+    "Hybrid (Austin": 2,
+    "Spokane Valley": 4,
+    "Spokane": 1,
+    "Laurel": 2,
+    "Kitsap": 2,
+    "Vilnius": 1,
     "Daresbury": 7,
     "Canada; Daresbury": 1,
     "District of Columbia": 1,
     "U.S. Field - Illinois": 1,
-    "Alameda HQ": 10,
+    "Rockville": 44,
+    "San Sebastián": 2,
+    "Alameda HQ": 11,
     "Cuiaba": 1,
-    "Columbus": 49,
-    "Cincinnati": 1,
-    "Garden City": 1,
-    "Rockville": 101,
     "Munich HQ": 19,
     "USA - San Francisco Bay Area": 1,
-    "California - Remote": 1,
     "Delft": 32,
     "Tsukuba": 8,
-    "San Sebastián": 2,
+    "HQ - Newark": 6,
+    "Account Executive: New Partner Sales": 1,
+    "Zhuhai": 1,
+    "Partner Field Trainer": 1,
+    "Regional Partner Sales Manager – Mid-Atlantic": 1,
+    "Regional Partner Sales Manager – North Central": 1,
+    "Regional Partner Sales Manager – South Central USA": 1,
+    "Acton": 1,
     "Gloucestershire": 1,
     "United Kingdom - Remote": 31,
+    "DAYTON": 2,
+    "Grenoble": 33,
+    "Singapour": 1,
     "Kalamazoo": 13,
-    "Merrimack": 8,
+    "Merrimack": 6,
     "Avon": 17,
     "New Kensington": 11,
     "Rock Hill": 24,
@@ -1503,28 +1703,88 @@
     "Remote Opportunity - United States; Salt Lake City": 3,
     "Remote Opportunity - United States": 3,
     "Santa Monica": 2,
-    "Acton": 1,
-    "Saint-Jean-sur-Richelieu": 1,
-    "NYC | SF": 5,
-    "Nürnberg": 5,
-    "Billerica": 28,
-    "San Martin": 1,
-    "San Francisco (hybrid)": 1,
-    "Stennis Space Center": 39,
-    "Cape Canaveral": 177,
     "McCarran": 42,
     "Carson City": 10,
     "USA - Remote": 1,
     "Ridgeville": 2,
+    "Nürnberg": 5,
+    "NYC | SF": 5,
+    "San Martin": 1,
+    "Saint-Jean-sur-Richelieu": 1,
+    "San Francisco (hybrid)": 1,
+    "Stennis Space Center": 40,
+    "Cape Canaveral": 177,
     "Wixom": 8,
     "Remote - East Coast Region": 1,
     "Leander": 4,
     "North America | Los Angeles | San Francisco": 1,
     "Eresing": 27,
     "Dormagen": 1,
+    "Brasov": 13,
+    "Ergolding": 6,
+    "Gilching": 117,
+    "QFI Gilching": 10,
+    "Wessling": 9,
+    "Göppingen": 7,
+    "Bonn": 1,
+    "Germany - Remote": 6,
+    "Shetland Islands": 4,
+    "Inverness": 3,
+    "Silver Spring": 16,
+    "Middle River": 42,
+    "Tucson": 34,
+    "Littleton": 44,
+    "Wallops Island": 21,
+    "Mahia": 2,
+    "Warkworth": 2,
+    "Remote - APAC": 1,
+    "Remote - EMEA": 1,
+    "Ames": 4,
+    "Itasca": 2,
+    "Greater Chicago": 1,
+    "Tokyo Prefecture": 5,
+    "Kuwait City": 8,
+    "Canada; United Kingdom; United States": 6,
+    "Doha": 6,
+    "Paso Robles": 8,
+    "Franklin": 46,
+    "Galveston": 1,
+    "Brownsville": 23,
+    "New Orleans": 7,
+    "Virginia Beach": 9,
+    "Gulfport": 1,
+    "Remote (Houston": 1,
+    "Undisclosed test site 35km from Munich": 6,
+    "Sausalito": 8,
+    "DMV": 1,
+    "Stuttgart Schockenriedstr. 17": 32,
+    "St. Gallen": 1,
+    "Rosslyn": 7,
+    "Marina Del Rey": 8,
+    "Brussels": 2,
+    "Ukraine": 15,
+    "Tel Aviv": 1,
+    "Buenos Aires / Cordoba": 2,
+    "Between UTC-5 and UTC +3": 1,
+    "Somerset West": 2,
+    "Cape Town": 4,
+    "Bloomington": 12,
+    "New Jersey": 4,
+    "Kirkland": 5,
+    "Tampere": 3,
+    "Canada Remote": 2,
+    "FI Tampere": 1,
+    "US CA San Mateo": 3,
+    "Gardena": 17,
+    "Remote (Huntsville": 1,
+    "Camarillo": 3,
+    "14902 Grant Street": 2,
+    "486 S. Pierce Ave": 1,
+    "Warminster": 5,
     "US or UK Locations": 1,
+    "Mountain": 1,
     "UK Cambridge": 5,
-    "US Broomfield": 78,
+    "US Broomfield": 77,
     "UK London or Cambridge": 2,
     "US Brooklyn Park": 9,
     "US Arlington": 1,
@@ -1534,69 +1794,14 @@
     "US United States": 1,
     "US Malta": 2,
     "US Salt Lake City": 2,
-    "Germany - Remote": 6,
-    "Silver Spring": 16,
-    "Middle River": 43,
-    "Tucson": 34,
-    "Littleton": 42,
-    "Wallops Island": 23,
-    "Mahia": 2,
-    "Warkworth": 2,
-    "Augsburg": 58,
-    "Shetland Islands": 4,
-    "Inverness": 3,
-    "Remote - APAC": 1,
-    "Remote - EMEA": 1,
-    "Tokyo Prefecture": 5,
-    "Kuwait City": 8,
-    "Canada; United Kingdom; United States": 6,
-    "Doha": 6,
-    "Paso Robles": 8,
-    "Ames": 4,
-    "Itasca": 2,
-    "Greater Chicago": 1,
-    "Grenoble": 16,
-    "Franklin": 46,
-    "Galveston": 1,
-    "Brownsville": 22,
-    "New Orleans": 7,
-    "Virginia Beach": 9,
-    "Gulfport": 1,
-    "Remote (Houston": 1,
-    "Sausalito": 8,
-    "Stuttgart Schockenriedstr. 17": 32,
-    "St. Gallen": 1,
-    "Rosslyn": 8,
-    "DMV": 1,
-    "Moses Lake": 10,
-    "Marina Del Rey": 8,
-    "New Jersey": 4,
-    "Gardena": 17,
-    "Remote (Huntsville": 1,
-    "Somerset West": 2,
-    "Cape Town": 2,
-    "Camarillo": 3,
-    "Tampere": 3,
-    "Canada Remote": 2,
-    "FI Tampere": 1,
-    "US CA San Mateo": 4,
-    "Montevideo": 1,
-    "Buenos Aires / Cordoba": 2,
-    "Between UTC-5 and UTC +3": 1,
-    "Brooklyn": 1,
-    "Remote - US ONLY": 2,
-    "14902 Grant Street": 2,
-    "486 S. Pierce Ave": 1,
-    "Mountain": 1,
-    "Memphis": 158,
-    "Bastrop": 550,
-    "Starbase": 484,
-    "McGregor": 71,
-    "Vandenberg": 35,
+    "Memphis": 156,
+    "Bastrop": 547,
+    "Starbase": 482,
+    "Vandenberg": 33,
+    "McGregor": 74,
     "Southaven": 3,
-    "Woodinville": 66,
     "Pecan Island": 11,
-    "College Station": 18,
+    "College Station": 19,
     "Remote - TX": 6,
     "Remote - WA": 2,
     "Canandaigua": 14,
@@ -1610,31 +1815,165 @@
     "Remote - MI": 1,
     "Remote - OH": 1,
     "Remote - PA": 1,
-    "Remote - NC": 1,
     "Remote - TN": 1,
+    "Remote - NC": 1,
     "Remote - CO": 1,
-    "Glen Cove": 8,
+    "Remote - US ONLY": 2,
+    "Glen Cove": 9,
     "US-West Coast (remote)": 2,
+    "Peachtree Corners": 6,
+    "Thessaloniki": 13,
+    "Plymouth": 2,
+    "Ohrdruf": 2,
+    "Germany; Munich": 8,
+    "Kenilworth": 1,
     "Tysons Corner": 3,
     "South Jordan": 1,
-    "Kenilworth": 1,
-    "Peabody": 15,
+    "Peabody": 14,
+    "Oxnard": 19,
+    "D.C.": 1,
+    "Benicia": 1,
+    "Dornbirn": 1,
+    "Asia; Japan; Korea; Singapore": 1,
+    "Asia; Singapore": 1,
+    "新北市": 2,
+    "Gdańsk": 2,
+    "Cyprus": 1,
+    "Japan; Tokyo": 1,
+    "Australia; Santa Clara": 1,
+    "Singapore; Tokyo": 1,
+    "Robot Ranch (Austin": 36,
+    "Kemmerer": 11,
+    "North Bethesda": 1,
+    "New York Office": 2,
+    "Remote (US); San Francisco": 3,
+    "Mississippi": 6,
+    "SeattleHQ": 3,
+    "Multiple Locations (Traveling Project Work)": 19,
+    "Lewis County": 1,
+    "Columbia": 25,
+    "Kanagawa (Yamato City)": 14,
+    "Open Application": 1,
+    "Charleston": 7,
+    "Bordeaux": 38,
+    "Turin": 3,
+    "Düsseldorf": 2,
+    "San Francisco or NYC": 1,
+    "Pune or Bangalore": 4,
+    "21 Ha'Arba'a St.": 1,
+    "Caribbean": 1,
+    "San Francisco/Bryant HQ": 1,
+    "Hybrid- CA": 2,
+    "Dulles": 8,
+    "Dallas–Fort Worth": 3,
+    "Allentown": 1,
+    "Fort Meade": 7,
+    "United Kingdom - London": 20,
+    "United States | Virginia": 4,
+    "United States | Hawaii": 1,
+    "Portugal": 4,
+    "Czechia": 1,
+    "San Francisco or Texas": 1,
+    "Tel Aviv; Caesarea Israel": 5,
+    "Orange County": 14,
+    "Newport Beach": 2,
+    "Sydney (Kurnell)": 2,
+    "Youngstown": 1,
+    "Orangeville": 23,
+    "Cookeville": 3,
+    "Remote; Washington": 2,
+    "Bristol RI": 10,
+    "Tiverton RI": 1,
+    "Hutchinson": 1,
+    "Woburn": 11,
+    "Bristol Office": 7,
+    "Bristol Office / Kemble": 2,
+    "Somerville (Preferred)": 2,
+    "Palo Alto HQ": 27,
+    "Remote | India": 1,
+    "Paris / Grenoble": 2,
+    "Hybrid | Leuven": 1,
+    "Remote | APAC": 2,
+    "Remote | EMEA": 1,
+    "Oceanside": 1,
+    "Los Angeles - Greater Area": 15,
+    "Bourbourg": 25,
+    "San Francisco (Brisbane)": 3,
+    "Penrose": 6,
+    "Folsom": 23,
+    "Remote - United States": 4,
+    "Pueblo": 28,
+    "Minden": 3,
+    "Remote; Long Beach": 1,
+    "Washington D.C.; Long Beach": 1,
+    "Webster": 3,
+    "Los Angelas": 1,
+    "Onsite - Fremont": 2,
+    "New York Office (HQ)": 17,
+    "New York Office (HQ) / Hybrid": 2,
+    "Benson": 27,
+    "NAM Remote": 1,
+    "Southwest Region: Southern California": 1,
+    "Oahu": 2,
+    "Dresden": 7,
+    "Fukuoka": 2,
+    "MountainView": 1,
+    "PERM - N/A": 9,
+    "Mountain View CA": 1,
+    "Mountain View CA USA; San Francisco CA USA": 2,
+    "Mountain View ; CA San Francisco": 1,
+    "Mountain view": 1,
+    "Nashville or Crossville": 6,
+    "Crossville": 3,
+    "Leonberg": 8,
+    "Herzliya": 4,
+    "Yokohama": 1,
+    "Gatineau": 4,
+    "LATAM (Remote) or Florida": 1,
+    "Melbourne or Sydney": 1,
+    "Seoul South": 1,
+    "Bogota": 1,
+    "Bethesda": 2,
+    "San Mateo On-site": 8,
+    "San Mateo Hybrid": 17,
+    "Jakarta Onsite": 5,
+    "Fort Lee": 1,
+    "Lindau": 1,
+    "Sunol": 2,
+    "Pea Ridge": 1,
+    "Abidjan": 12,
+    "Abuja": 2,
+    "Dallas-Fort Worth": 11,
+    "Kigali": 5,
+    "Lagos": 2,
+    "Remote in USA; South San Francisco": 2,
+    "Pambegua": 3,
+    "North Central": 8,
+    "Esparto": 6,
+    "Half Moon Bay": 1,
+    "Remote in Florida": 1,
+    "Lake Macquarie": 1,
+    "Remote US & Canada": 10,
+    "Animas": 1,
+    "US - Santa Clara": 31,
+    "India - Bangalore": 8,
+    "Taiwan - Remote": 1,
     "SF": 21,
     "Dublin or Germany (Berlin or Remote)": 1,
+    "US-San Francisco": 3,
     "Poland OR Romania": 3,
-    "Poland - Remote OR Romania - Remote": 1,
     "Sweden (Remote)": 1,
-    "Sydney Or Melbourne": 4,
     "Sydney or Melbourne": 2,
     "London OR Dublin": 3,
-    "US-San Francisco": 2,
+    "Sydney Or Melbourne": 4,
     "Dublin OR Paris": 1,
     "US-SF-HQ": 3,
     "US-NYC": 2,
     "sf": 1,
     "US-SF": 3,
+    "Sydney Or Mebourne": 1,
     "London or Dublin": 1,
-    "SEA": 10,
+    "SEA": 9,
     "Remote in the US": 4,
     "New York or San Francisco": 1,
     "Toronto Canada": 1,
@@ -1642,7 +1981,7 @@
     "San Francisco; Seattle; Remote": 1,
     "Dublin/London": 3,
     "US: SF": 1,
-    "N/A": 24,
+    "N/A": 20,
     "NYC-Privy": 4,
     "South San Francisco HQ": 1,
     "Washington DC metro area": 1,
@@ -1666,6 +2005,7 @@
     "San Francisco; New York City; Chicago; Seattle": 1,
     "LOCATION": 6,
     "CDMX": 1,
+    "US-Remote or San Francisco": 1,
     "US remote": 1,
     "IN-Bengaluru": 1,
     "US / Canada": 8,
@@ -1677,159 +2017,25 @@
     "Berlin and Munich": 1,
     "US - Hybrid": 1,
     "San Francsico": 1,
-    "Bucharest": 5,
     "na": 3,
     "US-NY": 1,
-    "AMER": 1,
+    "AMER": 2,
     "San Francisco; New York": 1,
     "CHI": 1,
     "MX- Mexico City": 1,
     "SF-HQ": 1,
-    "US Hybrid": 1,
-    "Briggs": 56,
-    "Cedar Park": 55,
-    "2 Locations": 68,
-    "Firefly - Vandenberg": 1,
-    "Oxnard": 21,
-    "D.C.": 1,
-    "Dornbirn": 1,
-    "Asia; Japan; Korea; Singapore": 1,
-    "Warszawa": 1,
-    "Gdańsk": 3,
-    "Asia; Singapore": 1,
-    "新北市": 2,
-    "Cyprus": 1,
-    "Japan; Tokyo": 1,
-    "Australia; Santa Clara": 1,
-    "Singapore; Tokyo": 1,
-    "Gatineau": 5,
-    "LATAM (Remote) or Florida": 1,
-    "Melbourne or Sydney": 1,
-    "Seoul South": 1,
-    "Bogota": 1,
-    "Bethesda": 2,
-    "New York Office": 2,
-    "Thessaloniki": 15,
-    "Germany; Kyiv": 2,
-    "Plymouth": 2,
-    "Germany; Munich": 9,
-    "Robot Ranch (Austin": 36,
-    "Kemmerer": 11,
-    "North Bethesda": 1,
-    "Remote (US); San Francisco": 3,
-    "San Francisco or remote friendly in the US": 1,
-    "Bordeaux": 37,
-    "Turin": 3,
-    "Düsseldorf": 3,
-    "Multiple Locations (Traveling Project Work)": 19,
-    "Lewis County": 1,
-    "Columbia": 25,
-    "Mississippi": 3,
-    "SeattleHQ": 3,
-    "Charleston": 7,
-    "San Francisco or NYC": 1,
-    "Pune or Bangalore": 4,
-    "Orange County": 14,
-    "Newport Beach": 2,
-    "21 Ha'Arba'a St.": 1,
-    "Caribbean": 1,
-    "Kanagawa (Yamato City)": 14,
-    "Open Application": 1,
-    "Hybrid- CA": 2,
-    "Fort Meade": 7,
-    "Dulles": 8,
-    "Tel Aviv; Caesarea Israel": 4,
-    "United Kingdom - London": 20,
-    "United States | Virginia": 4,
-    "Ukraine": 1,
-    "United States | Hawaii": 1,
-    "Portugal": 5,
-    "Czechia": 1,
-    "San Francisco or Texas": 1,
-    "Sydney (Kurnell)": 2,
-    "Orangeville": 22,
-    "US - Santa Clara": 29,
-    "India - Bangalore": 8,
-    "Taiwan - Remote": 1,
-    "Cookeville": 3,
-    "Remote; Washington": 2,
-    "Woburn": 8,
-    "Bristol RI": 10,
-    "Tiverton RI": 1,
-    "Bourbourg": 25,
-    "Somerville (Preferred)": 2,
-    "Bristol Office": 7,
-    "Bristol Office / Kemble": 2,
-    "San Francisco (Brisbane)": 3,
-    "Oceanside": 1,
-    "Los Angeles - Greater Area": 15,
-    "Benson": 27,
-    "New York Office (HQ)": 17,
-    "New York Office (HQ) / Hybrid": 2,
-    "Palo Alto HQ": 26,
-    "Remote | India": 1,
-    "Paris / Grenoble": 2,
-    "Hybrid | Leuven": 1,
-    "Remote | APAC": 2,
-    "Remote | EMEA": 1,
-    "Berthoud": 118,
-    "Youngstown": 1,
-    "Dresden": 7,
-    "Fukuoka": 2,
-    "MountainView": 1,
-    "PERM - N/A": 9,
-    "Mountain View CA": 1,
-    "Mountain View CA USA; San Francisco CA USA": 2,
-    "Mountain View ; CA San Francisco": 1,
-    "Mountain view": 1,
-    "Leonberg": 9,
-    "Herzliya": 3,
-    "Yokohama": 1,
-    "Nashville or Crossville": 5,
-    "Crossville": 3,
-    "Fort Lee": 1,
-    "San Mateo On-site": 7,
-    "San Mateo Hybrid": 17,
-    "Jakarta Onsite": 5,
-    "Pea Ridge": 1,
-    "Abidjan": 15,
-    "Abuja": 2,
-    "Dallas-Fort Worth": 12,
-    "Kigali": 5,
-    "Lagos": 2,
-    "Remote in USA; South San Francisco": 2,
-    "Pambegua": 3,
-    "North Central": 8,
-    "Esparto": 6,
-    "Half Moon Bay": 1,
-    "Remote in Florida": 1,
-    "Lake Macquarie": 1,
-    "Sunol": 2,
-    "Bryan": 2,
-    "Austin or Bryan": 1,
-    "Pleasanton": 2,
-    "Animas": 1,
-    "Remote US & Canada": 10,
-    "MD - Washingtonian Blvd": 1,
-    "MD - McKinney Cir.": 1,
-    "Frederick - Spectrum Dr.": 1,
-    "TN - Lafayette Dr.": 1,
-    "MD - Gaither Rd.": 1,
-    "3 Locations": 5,
-    "Middleton": 5,
-    "5 Locations": 8,
-    "6 Locations": 1
+    "US Hybrid": 1
   },
-  "remoteJobs": 3227,
-  "lastUpdated": "2026-12-02 04:32:38 UTC",
-  "jobsWithSalary": 11042,
+  "remoteJobs": 3450,
+  "lastUpdated": "2026-12-03 09:05:50 UTC",
+  "jobsWithSalary": 12288,
   "boards": [
     {
       "company": "1X Technologies",
       "platform": "ashby",
       "slug": "1x",
       "status": "ok",
-      "jobs": 117
+      "jobs": 120
     },
     {
       "company": "44.01",
@@ -1844,6 +2050,13 @@
       "slug": "9-mothers",
       "status": "ok",
       "jobs": 9
+    },
+    {
+      "company": "A-Alpha Bio",
+      "platform": "greenhouse",
+      "slug": "aalphabio",
+      "status": "ok",
+      "jobs": 4
     },
     {
       "company": "Aalo Atomics",
@@ -1874,6 +2087,13 @@
       "jobs": 38
     },
     {
+      "company": "Acceleron Fusion",
+      "platform": "greenhouse",
+      "slug": "acceleronfusion",
+      "status": "ok",
+      "jobs": 3
+    },
+    {
       "company": "Adarga",
       "platform": "recruitee",
       "slug": "adarga",
@@ -1888,32 +2108,60 @@
       "jobs": 11
     },
     {
+      "company": "Aeroseal",
+      "platform": "breezy",
+      "slug": "aeroseal",
+      "status": "ok",
+      "jobs": 7
+    },
+    {
       "company": "AGent Energy",
       "platform": "rippling",
       "slug": "aigent-energy",
       "status": "ok",
-      "jobs": 2
+      "jobs": 1
     },
     {
       "company": "Agile Robots",
       "platform": "greenhouse",
       "slug": "agilerobotsse",
       "status": "ok",
-      "jobs": 69
+      "jobs": 71
     },
     {
       "company": "Agility Robotics",
       "platform": "greenhouse",
       "slug": "agilityrobotics",
       "status": "ok",
-      "jobs": 67
+      "jobs": 69
+    },
+    {
+      "company": "Aigen",
+      "platform": "lever",
+      "slug": "aigen",
+      "status": "empty",
+      "jobs": 0
     },
     {
       "company": "Air (formerly Govini)",
       "platform": "greenhouse",
       "slug": "air",
       "status": "ok",
-      "jobs": 35
+      "jobs": 37
+    },
+    {
+      "company": "Aircapture",
+      "platform": "greenhouse",
+      "slug": "aircapture",
+      "status": "ok",
+      "jobs": 5
+    },
+    {
+      "company": "Airloom",
+      "platform": "rippling",
+      "slug": "airloom-open-roles",
+      "status": "ok",
+      "jobs": 2
     },
     {
       "company": "Albedo",
@@ -1927,7 +2175,14 @@
       "platform": "lever",
       "slug": "alice-bob",
       "status": "ok",
-      "jobs": 44
+      "jobs": 40
+    },
+    {
+      "company": "Allen Control Systems",
+      "platform": "ashby",
+      "slug": "allen-control-systems",
+      "status": "ok",
+      "jobs": 20
     },
     {
       "company": "Allen Control Systems",
@@ -1937,11 +2192,32 @@
       "jobs": 0
     },
     {
+      "company": "Alloy Therapeutics",
+      "platform": "jazzhr",
+      "slug": "alloytherapeutics",
+      "status": "ok",
+      "jobs": 9
+    },
+    {
       "company": "Alpine Eagle",
       "platform": "greenhouse",
       "slug": "alpineeagle",
       "status": "ok",
       "jobs": 23
+    },
+    {
+      "company": "ALSO",
+      "platform": "ashby",
+      "slug": "Ridealso",
+      "status": "ok",
+      "jobs": 20
+    },
+    {
+      "company": "Alta Resource Technologies",
+      "platform": "greenhouse",
+      "slug": "altaresourcetechnologiesinc",
+      "status": "ok",
+      "jobs": 13
     },
     {
       "company": "Altos Labs",
@@ -1969,7 +2245,7 @@
       "platform": "greenhouse",
       "slug": "amca",
       "status": "ok",
-      "jobs": 48
+      "jobs": 47
     },
     {
       "company": "American Housing Corporation",
@@ -1977,6 +2253,13 @@
       "slug": "american-housing",
       "status": "ok",
       "jobs": 17
+    },
+    {
+      "company": "American Supercritical",
+      "platform": "ashby",
+      "slug": "americansupercritical",
+      "status": "ok",
+      "jobs": 3
     },
     {
       "company": "American Terawatt",
@@ -1990,12 +2273,19 @@
       "platform": "greenhouse",
       "slug": "ampsortation",
       "status": "ok",
-      "jobs": 5
+      "jobs": 6
     },
     {
       "company": "Amperon",
       "platform": "greenhouse",
       "slug": "amperon",
+      "status": "ok",
+      "jobs": 1
+    },
+    {
+      "company": "AMSilk",
+      "platform": "personio",
+      "slug": "amsilk",
       "status": "ok",
       "jobs": 1
     },
@@ -2011,7 +2301,7 @@
       "platform": "greenhouse",
       "slug": "andurilindustries",
       "status": "ok",
-      "jobs": 2625
+      "jobs": 2629
     },
     {
       "company": "Anello Photonics",
@@ -2039,7 +2329,7 @@
       "platform": "greenhouse",
       "slug": "anthropic",
       "status": "ok",
-      "jobs": 636
+      "jobs": 644
     },
     {
       "company": "Antora Energy",
@@ -2060,7 +2350,7 @@
       "platform": "lever",
       "slug": "anybotics",
       "status": "ok",
-      "jobs": 30
+      "jobs": 29
     },
     {
       "company": "Anyon Systems",
@@ -2095,7 +2385,7 @@
       "platform": "ashby",
       "slug": "apex-technology-inc",
       "status": "ok",
-      "jobs": 142
+      "jobs": 140
     },
     {
       "company": "APOLINK",
@@ -2116,21 +2406,21 @@
       "platform": "ashby",
       "slug": "applied",
       "status": "ok",
-      "jobs": 328
+      "jobs": 325
     },
     {
       "company": "Apptronik",
       "platform": "greenhouse",
       "slug": "apptronik",
       "status": "ok",
-      "jobs": 87
+      "jobs": 86
     },
     {
       "company": "AQT",
       "platform": "bamboohr",
       "slug": "aqt",
       "status": "ok",
-      "jobs": 4
+      "jobs": 9
     },
     {
       "company": "Arbor Energy",
@@ -2179,14 +2469,14 @@
       "platform": "greenhouse",
       "slug": "arxroboticsgmbh",
       "status": "ok",
-      "jobs": 46
+      "jobs": 47
     },
     {
       "company": "Asimov",
       "platform": "ashby",
       "slug": "asimov",
       "status": "ok",
-      "jobs": 9
+      "jobs": 10
     },
     {
       "company": "Askari Defense",
@@ -2207,42 +2497,49 @@
       "platform": "greenhouse",
       "slug": "astspacemobile",
       "status": "ok",
-      "jobs": 272
+      "jobs": 275
     },
     {
       "company": "Astera Labs",
       "platform": "greenhouse",
       "slug": "asteralabs",
       "status": "ok",
-      "jobs": 177
+      "jobs": 178
     },
     {
       "company": "Astranis",
       "platform": "greenhouse",
       "slug": "astranis",
       "status": "ok",
-      "jobs": 162
+      "jobs": 163
     },
     {
       "company": "Astro Mechanica",
       "platform": "ashby",
       "slug": "astro-mechanica",
       "status": "ok",
-      "jobs": 43
+      "jobs": 46
     },
     {
       "company": "Astrolab",
       "platform": "pinpoint",
       "slug": "astrolab",
       "status": "ok",
-      "jobs": 49
+      "jobs": 48
     },
     {
       "company": "Astroscale",
       "platform": "bamboohr",
       "slug": "astroscale",
       "status": "ok",
-      "jobs": 51
+      "jobs": 52
+    },
+    {
+      "company": "Asymm",
+      "platform": "ashby",
+      "slug": "asymm",
+      "status": "ok",
+      "jobs": 2
     },
     {
       "company": "Atalanta",
@@ -2252,11 +2549,18 @@
       "jobs": 7
     },
     {
+      "company": "AtmosZero",
+      "platform": "rippling",
+      "slug": "atmoszero-careers",
+      "status": "ok",
+      "jobs": 10
+    },
+    {
       "company": "Atom Computing",
       "platform": "lever",
       "slug": "atomcomputing",
       "status": "ok",
-      "jobs": 43
+      "jobs": 42
     },
     {
       "company": "Atomic AI",
@@ -2284,7 +2588,7 @@
       "platform": "greenhouse",
       "slug": "lab37",
       "status": "ok",
-      "jobs": 25
+      "jobs": 22
     },
     {
       "company": "Augury",
@@ -2305,7 +2609,7 @@
       "platform": "greenhouse",
       "slug": "auterion",
       "status": "ok",
-      "jobs": 28
+      "jobs": 27
     },
     {
       "company": "Avalanche Energy",
@@ -2313,6 +2617,13 @@
       "slug": "avalanchefusion",
       "status": "ok",
       "jobs": 11
+    },
+    {
+      "company": "Aventra",
+      "platform": "lever",
+      "slug": "aventra-defense-systems",
+      "status": "ok",
+      "jobs": 5
     },
     {
       "company": "Avnos",
@@ -2354,7 +2665,7 @@
       "platform": "ashby",
       "slug": "base-power",
       "status": "ok",
-      "jobs": 203
+      "jobs": 172
     },
     {
       "company": "Basecamp Research",
@@ -2420,6 +2731,13 @@
       "jobs": 9
     },
     {
+      "company": "Biosphere",
+      "platform": "greenhouse",
+      "slug": "biosphere",
+      "status": "ok",
+      "jobs": 5
+    },
+    {
       "company": "Black Semiconductor",
       "platform": "ashby",
       "slug": "blacksemiconductor",
@@ -2439,6 +2757,13 @@
       "slug": "blackstar",
       "status": "ok",
       "jobs": 4
+    },
+    {
+      "company": "Bleu Robotics",
+      "platform": "ashby",
+      "slug": "bleu-robotics",
+      "status": "ok",
+      "jobs": 5
     },
     {
       "company": "Blue Energy",
@@ -2473,7 +2798,7 @@
       "platform": "rippling",
       "slug": "boom-supersonic",
       "status": "ok",
-      "jobs": 29
+      "jobs": 28
     },
     {
       "company": "BootLoop",
@@ -2481,6 +2806,13 @@
       "slug": "bootloop",
       "status": "ok",
       "jobs": 1
+    },
+    {
+      "company": "Boxbot",
+      "platform": "lever",
+      "slug": "boxbot",
+      "status": "ok",
+      "jobs": 5
     },
     {
       "company": "Brelle",
@@ -2494,7 +2826,14 @@
       "platform": "lever",
       "slug": "brightmachines",
       "status": "ok",
-      "jobs": 13
+      "jobs": 14
+    },
+    {
+      "company": "BrightAI",
+      "platform": "greenhouse",
+      "slug": "brightai",
+      "status": "ok",
+      "jobs": 1
     },
     {
       "company": "Brimstone",
@@ -2522,7 +2861,21 @@
       "platform": "lever",
       "slug": "c12qe",
       "status": "ok",
-      "jobs": 4
+      "jobs": 3
+    },
+    {
+      "company": "Cache Energy",
+      "platform": "ashby",
+      "slug": "cache-energy",
+      "status": "ok",
+      "jobs": 1
+    },
+    {
+      "company": "Cala Health",
+      "platform": "greenhouse",
+      "slug": "calahealth",
+      "status": "ok",
+      "jobs": 11
     },
     {
       "company": "Callosum",
@@ -2536,21 +2889,35 @@
       "platform": "ashby",
       "slug": "cambium",
       "status": "ok",
-      "jobs": 3
+      "jobs": 2
+    },
+    {
+      "company": "Cambridge Aerospace",
+      "platform": "ashby",
+      "slug": "cambridge-aerospace",
+      "status": "ok",
+      "jobs": 38
+    },
+    {
+      "company": "Cambridge GaN Devices",
+      "platform": "workable",
+      "slug": "cambridge-gan-devices",
+      "status": "ok",
+      "jobs": 5
     },
     {
       "company": "Canada Rocket Company",
       "platform": "rippling",
       "slug": "canada-rocket-company",
       "status": "ok",
-      "jobs": 12
+      "jobs": 13
     },
     {
       "company": "Cape",
       "platform": "ashby",
       "slug": "Cape",
       "status": "ok",
-      "jobs": 26
+      "jobs": 27
     },
     {
       "company": "Captura",
@@ -2564,7 +2931,7 @@
       "platform": "ashby",
       "slug": "carbon-robotics",
       "status": "ok",
-      "jobs": 5
+      "jobs": 6
     },
     {
       "company": "Carbon Robotics",
@@ -2595,6 +2962,13 @@
       "jobs": 12
     },
     {
+      "company": "Cellanome",
+      "platform": "greenhouse",
+      "slug": "cellanome",
+      "status": "ok",
+      "jobs": 7
+    },
+    {
       "company": "Cellares",
       "platform": "lever",
       "slug": "cellares",
@@ -2606,14 +2980,14 @@
       "platform": "ashby",
       "slug": "cerebras",
       "status": "ok",
-      "jobs": 108
+      "jobs": 112
     },
     {
       "company": "CesiumAstro",
       "platform": "lever",
       "slug": "CesiumAstro",
       "status": "ok",
-      "jobs": 391
+      "jobs": 394
     },
     {
       "company": "Chai Discovery",
@@ -2627,7 +3001,7 @@
       "platform": "greenhouse",
       "slug": "chaosindustries",
       "status": "ok",
-      "jobs": 191
+      "jobs": 190
     },
     {
       "company": "Charge Robotics",
@@ -2651,6 +3025,13 @@
       "jobs": 11
     },
     {
+      "company": "CircuitHub",
+      "platform": "ashby",
+      "slug": "circuithub",
+      "status": "ok",
+      "jobs": 13
+    },
+    {
       "company": "ClearSpace",
       "platform": "greenhouse",
       "slug": "clear",
@@ -2662,7 +3043,14 @@
       "platform": "recruitee",
       "slug": "climeworks",
       "status": "ok",
-      "jobs": 11
+      "jobs": 10
+    },
+    {
+      "company": "CMBlu Energy",
+      "platform": "greenhouse",
+      "slug": "cmbluenergyag",
+      "status": "ok",
+      "jobs": 6
     },
     {
       "company": "Coco Robotics",
@@ -2683,7 +3071,7 @@
       "platform": "greenhouse",
       "slug": "colossalbiosciences",
       "status": "ok",
-      "jobs": 6
+      "jobs": 7
     },
     {
       "company": "Comand AI",
@@ -2697,7 +3085,7 @@
       "platform": "lever",
       "slug": "cfsenergy",
       "status": "ok",
-      "jobs": 135
+      "jobs": 137
     },
     {
       "company": "Compound Eye",
@@ -2711,7 +3099,7 @@
       "platform": "greenhouse",
       "slug": "constellrgmbh",
       "status": "ok",
-      "jobs": 38
+      "jobs": 40
     },
     {
       "company": "Copia Automation",
@@ -2725,7 +3113,14 @@
       "platform": "bamboohr",
       "slug": "corepowerenergy",
       "status": "ok",
-      "jobs": 1
+      "jobs": 2
+    },
+    {
+      "company": "Corridian",
+      "platform": "ashby",
+      "slug": "corridian",
+      "status": "ok",
+      "jobs": 8
     },
     {
       "company": "Corvus Robotics",
@@ -2767,14 +3162,14 @@
       "platform": "ashby",
       "slug": "criticalloop",
       "status": "ok",
-      "jobs": 16
+      "jobs": 19
     },
     {
       "company": "Crusoe Energy",
       "platform": "ashby",
       "slug": "Crusoe",
       "status": "ok",
-      "jobs": 291
+      "jobs": 292
     },
     {
       "company": "CruxOCM",
@@ -2798,11 +3193,18 @@
       "jobs": 7
     },
     {
+      "company": "Cyclic Materials",
+      "platform": "greenhouse",
+      "slug": "cyclicmaterialsinc",
+      "status": "ok",
+      "jobs": 15
+    },
+    {
       "company": "cylib",
       "platform": "personio",
       "slug": "cylib-gmbh",
       "status": "ok",
-      "jobs": 16
+      "jobs": 15
     },
     {
       "company": "d-Matrix",
@@ -2816,7 +3218,7 @@
       "platform": "rippling",
       "slug": "d-wave-quantum",
       "status": "ok",
-      "jobs": 47
+      "jobs": 46
     },
     {
       "company": "Dandelion Energy",
@@ -2840,6 +3242,13 @@
       "jobs": 0
     },
     {
+      "company": "Dcubed",
+      "platform": "teamtailor",
+      "slug": "dcubed",
+      "status": "ok",
+      "jobs": 11
+    },
+    {
       "company": "Deep Fission",
       "platform": "greenhouse",
       "slug": "deepfissioninc",
@@ -2858,7 +3267,7 @@
       "platform": "personio",
       "slug": "deepdrive-gmbh",
       "status": "ok",
-      "jobs": 10
+      "jobs": 11
     },
     {
       "company": "DEFCON AI",
@@ -2872,7 +3281,7 @@
       "platform": "greenhouse",
       "slug": "defenseunicorns",
       "status": "ok",
-      "jobs": 40
+      "jobs": 39
     },
     {
       "company": "Delian Alliance Industries",
@@ -2886,7 +3295,7 @@
       "platform": "workable",
       "slug": "destinusgroup",
       "status": "ok",
-      "jobs": 157
+      "jobs": 152
     },
     {
       "company": "Deterrence",
@@ -2900,7 +3309,21 @@
       "platform": "lever",
       "slug": "dexterity",
       "status": "ok",
-      "jobs": 10
+      "jobs": 11
+    },
+    {
+      "company": "Diamond Foundry",
+      "platform": "lever",
+      "slug": "diamondfoundry",
+      "status": "ok",
+      "jobs": 48
+    },
+    {
+      "company": "Diode",
+      "platform": "ashby",
+      "slug": "Diode",
+      "status": "ok",
+      "jobs": 5
     },
     {
       "company": "Dioxycle",
@@ -2914,7 +3337,7 @@
       "platform": "greenhouse",
       "slug": "diracinc",
       "status": "ok",
-      "jobs": 6
+      "jobs": 5
     },
     {
       "company": "Distalmotion",
@@ -2935,7 +3358,7 @@
       "platform": "greenhouse",
       "slug": "divergent",
       "status": "ok",
-      "jobs": 149
+      "jobs": 155
     },
     {
       "company": "DNA Script",
@@ -2963,14 +3386,14 @@
       "platform": "greenhouse",
       "slug": "droneshield",
       "status": "ok",
-      "jobs": 26
+      "jobs": 23
     },
     {
       "company": "Durin",
       "platform": "greenhouse",
       "slug": "durinmining",
       "status": "ok",
-      "jobs": 5
+      "jobs": 4
     },
     {
       "company": "Dyna Robotics",
@@ -2987,11 +3410,25 @@
       "jobs": 103
     },
     {
+      "company": "Echo Neurotechnologies",
+      "platform": "greenhouse",
+      "slug": "echo",
+      "status": "ok",
+      "jobs": 37
+    },
+    {
       "company": "Eclipse Space",
       "platform": "greenhouse",
       "slug": "eclipsespace",
       "status": "ok",
-      "jobs": 15
+      "jobs": 16
+    },
+    {
+      "company": "EdgeCortix",
+      "platform": "bamboohr",
+      "slug": "edgecortix",
+      "status": "ok",
+      "jobs": 25
     },
     {
       "company": "EdgeRunner AI",
@@ -3012,7 +3449,7 @@
       "platform": "lever",
       "slug": "egenesisbio",
       "status": "ok",
-      "jobs": 12
+      "jobs": 14
     },
     {
       "company": "Eikon Therapeutics",
@@ -3020,6 +3457,13 @@
       "slug": "eikontherapeutics",
       "status": "ok",
       "jobs": 11
+    },
+    {
+      "company": "Eka Robotics",
+      "platform": "ashby",
+      "slug": "ekarobotics",
+      "status": "ok",
+      "jobs": 13
     },
     {
       "company": "Electra",
@@ -3033,7 +3477,7 @@
       "platform": "greenhouse",
       "slug": "electraaero",
       "status": "ok",
-      "jobs": 29
+      "jobs": 30
     },
     {
       "company": "Electric Air",
@@ -3048,6 +3492,20 @@
       "slug": "eh2",
       "status": "ok",
       "jobs": 16
+    },
+    {
+      "company": "Elegen",
+      "platform": "rippling",
+      "slug": "elegen",
+      "status": "ok",
+      "jobs": 3
+    },
+    {
+      "company": "Element Biosciences",
+      "platform": "greenhouse",
+      "slug": "elementbiosciences",
+      "status": "ok",
+      "jobs": 12
     },
     {
       "company": "Elementary Robotics",
@@ -3068,7 +3526,14 @@
       "platform": "ashby",
       "slug": "elevenlabs",
       "status": "ok",
-      "jobs": 107
+      "jobs": 100
+    },
+    {
+      "company": "Eliyan",
+      "platform": "lever",
+      "slug": "eliyan",
+      "status": "ok",
+      "jobs": 23
     },
     {
       "company": "Elroy Air",
@@ -3096,7 +3561,7 @@
       "platform": "greenhouse",
       "slug": "enchargeai36",
       "status": "ok",
-      "jobs": 24
+      "jobs": 23
     },
     {
       "company": "Endeavor Optical Networks",
@@ -3116,8 +3581,15 @@
       "company": "Enovix",
       "platform": "workday",
       "slug": "enovix.wd12",
+      "status": "error",
+      "jobs": 0
+    },
+    {
+      "company": "Enveda",
+      "platform": "lever",
+      "slug": "enveda",
       "status": "ok",
-      "jobs": 29
+      "jobs": 11
     },
     {
       "company": "Eon Systems",
@@ -3138,7 +3610,7 @@
       "platform": "greenhouse",
       "slug": "epirus",
       "status": "ok",
-      "jobs": 46
+      "jobs": 45
     },
     {
       "company": "Epsilon3",
@@ -3162,6 +3634,13 @@
       "jobs": 5
     },
     {
+      "company": "Eridan",
+      "platform": "greenhouse",
+      "slug": "eridan",
+      "status": "ok",
+      "jobs": 4
+    },
+    {
       "company": "Eridu",
       "platform": "rippling",
       "slug": "eridu-ai",
@@ -3169,11 +3648,25 @@
       "jobs": 30
     },
     {
+      "company": "Estes Energy",
+      "platform": "jazzhr",
+      "slug": "estesenergy",
+      "status": "ok",
+      "jobs": 2
+    },
+    {
       "company": "Etched",
       "platform": "ashby",
       "slug": "etched",
       "status": "ok",
       "jobs": 118
+    },
+    {
+      "company": "EUV Tech",
+      "platform": "rippling",
+      "slug": "euvtech",
+      "status": "ok",
+      "jobs": 2
     },
     {
       "company": "Exowatt",
@@ -3208,7 +3701,7 @@
       "platform": "lever",
       "slug": "Farcast",
       "status": "ok",
-      "jobs": 3
+      "jobs": 2
     },
     {
       "company": "Fervo Energy",
@@ -3235,8 +3728,8 @@
       "company": "Firefly Aerospace",
       "platform": "workday",
       "slug": "fireflyspace.wd115/Firefly",
-      "status": "ok",
-      "jobs": 120
+      "status": "error",
+      "jobs": 0
     },
     {
       "company": "First Resonance",
@@ -3268,6 +3761,13 @@
     },
     {
       "company": "Focused Energy",
+      "platform": "ashby",
+      "slug": "focused",
+      "status": "ok",
+      "jobs": 39
+    },
+    {
+      "company": "Focused Energy",
       "platform": "greenhouse",
       "slug": "focused",
       "status": "empty",
@@ -3292,7 +3792,7 @@
       "platform": "ashby",
       "slug": "formenergy",
       "status": "ok",
-      "jobs": 201
+      "jobs": 194
     },
     {
       "company": "Formic",
@@ -3302,11 +3802,25 @@
       "jobs": 73
     },
     {
+      "company": "Formlabs",
+      "platform": "greenhouse",
+      "slug": "formlabs",
+      "status": "ok",
+      "jobs": 280
+    },
+    {
       "company": "Fortastra",
       "platform": "greenhouse",
       "slug": "fortastracorporation",
       "status": "ok",
       "jobs": 13
+    },
+    {
+      "company": "Fortell",
+      "platform": "ashby",
+      "slug": "fortell",
+      "status": "ok",
+      "jobs": 18
     },
     {
       "company": "Fortera",
@@ -3327,7 +3841,7 @@
       "platform": "rippling",
       "slug": "forterra",
       "status": "ok",
-      "jobs": 79
+      "jobs": 77
     },
     {
       "company": "Foundation Robotics",
@@ -3397,7 +3911,7 @@
       "platform": "lever",
       "slug": "furientis",
       "status": "ok",
-      "jobs": 27
+      "jobs": 26
     },
     {
       "company": "FuriosaAI",
@@ -3453,28 +3967,35 @@
       "platform": "greenhouse",
       "slug": "generalgalactic",
       "status": "ok",
-      "jobs": 19
+      "jobs": 18
     },
     {
       "company": "General Intuition",
       "platform": "ashby",
       "slug": "generalintuition-medal",
       "status": "ok",
-      "jobs": 15
+      "jobs": 16
     },
     {
       "company": "General Matter",
       "platform": "greenhouse",
       "slug": "generalmatter",
       "status": "ok",
-      "jobs": 140
+      "jobs": 142
     },
     {
       "company": "Genesis Therapeutics",
       "platform": "ashby",
       "slug": "genesis-molecular-ai",
       "status": "ok",
-      "jobs": 11
+      "jobs": 10
+    },
+    {
+      "company": "Genomines",
+      "platform": "lever",
+      "slug": "genomines",
+      "status": "ok",
+      "jobs": 5
     },
     {
       "company": "GHGSat",
@@ -3512,6 +4033,20 @@
       "jobs": 5
     },
     {
+      "company": "Gordian Bio",
+      "platform": "rippling",
+      "slug": "gordian-biotechnology",
+      "status": "ok",
+      "jobs": 8
+    },
+    {
+      "company": "Gravis Robotics",
+      "platform": "lever",
+      "slug": "gravisrobotics",
+      "status": "ok",
+      "jobs": 9
+    },
+    {
       "company": "Gravitics",
       "platform": "greenhouse",
       "slug": "graviticsinc",
@@ -3530,7 +4065,7 @@
       "platform": "lever",
       "slug": "gridware",
       "status": "ok",
-      "jobs": 19
+      "jobs": 18
     },
     {
       "company": "Gritt",
@@ -3538,6 +4073,13 @@
       "slug": "gritt",
       "status": "ok",
       "jobs": 18
+    },
+    {
+      "company": "Group14",
+      "platform": "greenhouse",
+      "slug": "group14",
+      "status": "ok",
+      "jobs": 8
     },
     {
       "company": "H3X",
@@ -3558,35 +4100,35 @@
       "platform": "ashby",
       "slug": "hadrian-automation",
       "status": "ok",
-      "jobs": 192
+      "jobs": 193
     },
     {
       "company": "Halter",
       "platform": "ashby",
       "slug": "halter",
       "status": "ok",
-      "jobs": 260
+      "jobs": 256
     },
     {
       "company": "Harbinger",
       "platform": "greenhouse",
       "slug": "harbingermotors",
       "status": "ok",
-      "jobs": 80
+      "jobs": 83
     },
     {
       "company": "Harmattan AI",
       "platform": "ashby",
       "slug": "harmattan-ai",
       "status": "ok",
-      "jobs": 187
+      "jobs": 191
     },
     {
       "company": "Havoc AI",
       "platform": "ashby",
       "slug": "havocai",
       "status": "ok",
-      "jobs": 17
+      "jobs": 5
     },
     {
       "company": "HawkEye 360",
@@ -3610,6 +4152,13 @@
       "jobs": 3
     },
     {
+      "company": "Helicon",
+      "platform": "ashby",
+      "slug": "helicon",
+      "status": "ok",
+      "jobs": 8
+    },
+    {
       "company": "Helion",
       "platform": "ashby",
       "slug": "helion",
@@ -3624,11 +4173,18 @@
       "jobs": 13
     },
     {
+      "company": "Helogen",
+      "platform": "ashby",
+      "slug": "helogen",
+      "status": "ok",
+      "jobs": 6
+    },
+    {
       "company": "Helsing",
       "platform": "greenhouse",
       "slug": "helsing",
       "status": "ok",
-      "jobs": 172
+      "jobs": 177
     },
     {
       "company": "HEO",
@@ -3649,7 +4205,7 @@
       "platform": "ashby",
       "slug": "heron-power",
       "status": "ok",
-      "jobs": 63
+      "jobs": 62
     },
     {
       "company": "Hertha Metals",
@@ -3663,7 +4219,7 @@
       "platform": "greenhouse",
       "slug": "hevenaerotech",
       "status": "ok",
-      "jobs": 16
+      "jobs": 18
     },
     {
       "company": "Hexium",
@@ -3691,7 +4247,7 @@
       "platform": "greenhouse",
       "slug": "hive",
       "status": "ok",
-      "jobs": 10
+      "jobs": 9
     },
     {
       "company": "Horizon Quantum Computing",
@@ -3705,14 +4261,14 @@
       "platform": "greenhouse",
       "slug": "hubblenetwork",
       "status": "ok",
-      "jobs": 20
+      "jobs": 19
     },
     {
       "company": "Humanoid",
       "platform": "ashby",
       "slug": "humanoid",
       "status": "ok",
-      "jobs": 87
+      "jobs": 88
     },
     {
       "company": "Humble Robotics",
@@ -3743,6 +4299,13 @@
       "jobs": 7
     },
     {
+      "company": "Hypersonica",
+      "platform": "lever",
+      "slug": "hypersonica-prod",
+      "status": "ok",
+      "jobs": 87
+    },
+    {
       "company": "Iambic Therapeutics",
       "platform": "ashby",
       "slug": "iambic-therapeutics",
@@ -3761,7 +4324,7 @@
       "platform": "ashby",
       "slug": "iceye",
       "status": "ok",
-      "jobs": 188
+      "jobs": 189
     },
     {
       "company": "Impulse Labs",
@@ -3775,14 +4338,14 @@
       "platform": "pinpoint",
       "slug": "impulsespace",
       "status": "ok",
-      "jobs": 217
+      "jobs": 218
     },
     {
       "company": "Inari",
       "platform": "workday",
       "slug": "inari.wd108/Inari_Careers",
-      "status": "ok",
-      "jobs": 3
+      "status": "error",
+      "jobs": 0
     },
     {
       "company": "INERATEC",
@@ -3806,11 +4369,18 @@
       "jobs": 13
     },
     {
+      "company": "Inflection Space Systems",
+      "platform": "rippling",
+      "slug": "inflection-space",
+      "status": "ok",
+      "jobs": 4
+    },
+    {
       "company": "Infleqtion",
       "platform": "workable",
       "slug": "coldquanta",
       "status": "ok",
-      "jobs": 70
+      "jobs": 68
     },
     {
       "company": "Insitro",
@@ -3852,14 +4422,14 @@
       "platform": "greenhouse",
       "slug": "ionq",
       "status": "ok",
-      "jobs": 99
+      "jobs": 101
     },
     {
       "company": "IQM Quantum Computers",
       "platform": "teamtailor",
       "slug": "iqm",
       "status": "ok",
-      "jobs": 29
+      "jobs": 30
     },
     {
       "company": "Ironstead",
@@ -3922,14 +4492,21 @@
       "platform": "icims",
       "slug": "careers-jobyaviation",
       "status": "ok",
-      "jobs": 145
+      "jobs": 142
     },
     {
       "company": "Kairos Power",
       "platform": "greenhouse",
       "slug": "kairospower",
       "status": "ok",
-      "jobs": 88
+      "jobs": 89
+    },
+    {
+      "company": "Kapta Space",
+      "platform": "lever",
+      "slug": "kapta-space",
+      "status": "ok",
+      "jobs": 9
     },
     {
       "company": "Karman Industries",
@@ -3985,14 +4562,14 @@
       "platform": "greenhouse",
       "slug": "koboldmetals",
       "status": "ok",
-      "jobs": 27
+      "jobs": 26
     },
     {
       "company": "Kodiak AI",
       "platform": "greenhouse",
       "slug": "kodiak",
       "status": "ok",
-      "jobs": 46
+      "jobs": 47
     },
     {
       "company": "Kraftblock",
@@ -4013,7 +4590,7 @@
       "platform": "personio",
       "slug": "kreiosspace",
       "status": "ok",
-      "jobs": 10
+      "jobs": 9
     },
     {
       "company": "Kunin",
@@ -4044,6 +4621,13 @@
       "jobs": 24
     },
     {
+      "company": "Latent Labs",
+      "platform": "ashby",
+      "slug": "latentlabs",
+      "status": "ok",
+      "jobs": 6
+    },
+    {
       "company": "Latitude",
       "platform": "greenhouse",
       "slug": "latitude",
@@ -4058,11 +4642,25 @@
       "jobs": 24
     },
     {
+      "company": "Lazarus Energy Systems",
+      "platform": "greenhouse",
+      "slug": "lazarusenergyllc",
+      "status": "ok",
+      "jobs": 10
+    },
+    {
+      "company": "Leaf Space",
+      "platform": "teamtailor",
+      "slug": "leafspace",
+      "status": "ok",
+      "jobs": 10
+    },
+    {
       "company": "LeoLabs",
       "platform": "greenhouse",
       "slug": "leolabsinc",
       "status": "ok",
-      "jobs": 27
+      "jobs": 26
     },
     {
       "company": "LeydenJar Technologies",
@@ -4076,7 +4674,7 @@
       "platform": "greenhouse",
       "slug": "lightmatter",
       "status": "ok",
-      "jobs": 89
+      "jobs": 84
     },
     {
       "company": "Lightship",
@@ -4090,7 +4688,7 @@
       "platform": "greenhouse",
       "slug": "lilasciences",
       "status": "ok",
-      "jobs": 114
+      "jobs": 112
     },
     {
       "company": "Lilac Solutions",
@@ -4125,7 +4723,14 @@
       "platform": "lever",
       "slug": "loftorbital",
       "status": "ok",
-      "jobs": 85
+      "jobs": 83
+    },
+    {
+      "company": "Logos Space",
+      "platform": "ashby",
+      "slug": "logos-space",
+      "status": "ok",
+      "jobs": 22
     },
     {
       "company": "Long Wall",
@@ -4140,6 +4745,13 @@
       "slug": "longshot",
       "status": "ok",
       "jobs": 8
+    },
+    {
+      "company": "Look Up Space",
+      "platform": "recruitee",
+      "slug": "lookup",
+      "status": "ok",
+      "jobs": 7
     },
     {
       "company": "Loyal",
@@ -4158,8 +4770,8 @@
     {
       "company": "Lucid Bots",
       "platform": "ashby",
-      "slug": "lucidbots",
-      "status": "error",
+      "slug": "Lucid-Bots",
+      "status": "empty",
       "jobs": 0
     },
     {
@@ -4177,6 +4789,13 @@
       "jobs": 25
     },
     {
+      "company": "Lumaril",
+      "platform": "lever",
+      "slug": "lumaril-corporation",
+      "status": "ok",
+      "jobs": 5
+    },
+    {
       "company": "Lumilens",
       "platform": "ashby",
       "slug": "lumilens",
@@ -4188,7 +4807,7 @@
       "platform": "lever",
       "slug": "lumotive",
       "status": "ok",
-      "jobs": 9
+      "jobs": 10
     },
     {
       "company": "Lunar Energy",
@@ -4196,6 +4815,13 @@
       "slug": "lunarenergy",
       "status": "ok",
       "jobs": 19
+    },
+    {
+      "company": "Lunar Outpost",
+      "platform": "bamboohr",
+      "slug": "lunaroutpostoceania",
+      "status": "ok",
+      "jobs": 1
     },
     {
       "company": "Lux Aeterna",
@@ -4210,6 +4836,13 @@
       "slug": "lydian",
       "status": "ok",
       "jobs": 3
+    },
+    {
+      "company": "Lyte",
+      "platform": "rippling",
+      "slug": "lyte",
+      "status": "ok",
+      "jobs": 61
     },
     {
       "company": "Mach Industries",
@@ -4237,7 +4870,14 @@
       "platform": "lever",
       "slug": "mainspringenergy",
       "status": "ok",
-      "jobs": 94
+      "jobs": 100
+    },
+    {
+      "company": "Malta",
+      "platform": "ashby",
+      "slug": "malta",
+      "status": "ok",
+      "jobs": 4
     },
     {
       "company": "Mammoth Biosciences",
@@ -4265,14 +4905,14 @@
       "platform": "ashby",
       "slug": "marianaminerals",
       "status": "ok",
-      "jobs": 96
+      "jobs": 97
     },
     {
       "company": "Marvel Fusion",
       "platform": "greenhouse",
       "slug": "marvelfusion",
       "status": "ok",
-      "jobs": 21
+      "jobs": 22
     },
     {
       "company": "Matic Robotics",
@@ -4310,6 +4950,13 @@
       "jobs": 9
     },
     {
+      "company": "Mavria",
+      "platform": "ashby",
+      "slug": "mavria",
+      "status": "ok",
+      "jobs": 11
+    },
+    {
       "company": "Maybell Quantum",
       "platform": "greenhouse",
       "slug": "maybellquantum",
@@ -4331,11 +4978,25 @@
       "jobs": 15
     },
     {
+      "company": "Mendaera",
+      "platform": "greenhouse",
+      "slug": "mendaerainc",
+      "status": "ok",
+      "jobs": 4
+    },
+    {
       "company": "Merge Labs",
       "platform": "ashby",
       "slug": "Merge Labs",
       "status": "ok",
       "jobs": 35
+    },
+    {
+      "company": "Merlin",
+      "platform": "lever",
+      "slug": "merlinlabs",
+      "status": "ok",
+      "jobs": 25
     },
     {
       "company": "Meter",
@@ -4349,14 +5010,14 @@
       "platform": "ashby",
       "slug": "mindrobotics",
       "status": "ok",
-      "jobs": 41
+      "jobs": 40
     },
     {
       "company": "MineSense Technologies",
       "platform": "lever",
       "slug": "minesense",
       "status": "ok",
-      "jobs": 11
+      "jobs": 10
     },
     {
       "company": "Mission Barns",
@@ -4384,14 +5045,21 @@
       "platform": "greenhouse",
       "slug": "momentenergy",
       "status": "ok",
-      "jobs": 27
+      "jobs": 26
+    },
+    {
+      "company": "Momentus",
+      "platform": "greenhouse",
+      "slug": "momentus",
+      "status": "ok",
+      "jobs": 13
     },
     {
       "company": "Monumental",
       "platform": "ashby",
       "slug": "monumental",
       "status": "ok",
-      "jobs": 28
+      "jobs": 20
     },
     {
       "company": "Monumental Labs",
@@ -4408,6 +5076,13 @@
       "jobs": 0
     },
     {
+      "company": "Mosaic Intelligence Labs",
+      "platform": "ashby",
+      "slug": "mosaicintelligence",
+      "status": "ok",
+      "jobs": 4
+    },
+    {
       "company": "Multiply Labs",
       "platform": "lever",
       "slug": "multiplylabs",
@@ -4419,14 +5094,14 @@
       "platform": "greenhouse",
       "slug": "muonspace",
       "status": "ok",
-      "jobs": 123
+      "jobs": 124
     },
     {
       "company": "Mytra",
       "platform": "rippling",
       "slug": "mytra",
       "status": "ok",
-      "jobs": 40
+      "jobs": 39
     },
     {
       "company": "Near Space Labs",
@@ -4440,14 +5115,14 @@
       "platform": "recruitee",
       "slug": "nearfieldinstruments1",
       "status": "ok",
-      "jobs": 61
+      "jobs": 59
     },
     {
       "company": "Neko Health",
       "platform": "ashby",
       "slug": "neko-health",
       "status": "ok",
-      "jobs": 121
+      "jobs": 122
     },
     {
       "company": "Neros",
@@ -4461,7 +5136,7 @@
       "platform": "greenhouse",
       "slug": "neuralink",
       "status": "ok",
-      "jobs": 76
+      "jobs": 78
     },
     {
       "company": "Neurophos",
@@ -4478,6 +5153,13 @@
       "jobs": 15
     },
     {
+      "company": "Nexthop AI",
+      "platform": "bamboohr",
+      "slug": "nexthopai",
+      "status": "ok",
+      "jobs": 41
+    },
+    {
       "company": "Nidus",
       "platform": "ashby",
       "slug": "nidus-technologies",
@@ -4489,14 +5171,14 @@
       "platform": "greenhouse",
       "slug": "nimblerobotics",
       "status": "ok",
-      "jobs": 31
+      "jobs": 32
     },
     {
       "company": "Nitricity",
       "platform": "greenhouse",
       "slug": "nitricity",
       "status": "ok",
-      "jobs": 3
+      "jobs": 5
     },
     {
       "company": "NODA AI",
@@ -4510,14 +5192,21 @@
       "platform": "lever",
       "slug": "Nomagic",
       "status": "ok",
-      "jobs": 15
+      "jobs": 17
+    },
+    {
+      "company": "Nomic",
+      "platform": "ashby",
+      "slug": "nomic",
+      "status": "ok",
+      "jobs": 5
     },
     {
       "company": "Nooks",
       "platform": "ashby",
       "slug": "nooks",
       "status": "ok",
-      "jobs": 67
+      "jobs": 66
     },
     {
       "company": "Nooks",
@@ -4538,21 +5227,21 @@
       "platform": "ashby",
       "slug": "northvectordynamics",
       "status": "ok",
-      "jobs": 15
+      "jobs": 14
     },
     {
       "company": "Northwood Space",
       "platform": "ashby",
       "slug": "northwoodspace",
       "status": "ok",
-      "jobs": 63
+      "jobs": 64
     },
     {
       "company": "Nox Metals",
       "platform": "ashby",
       "slug": "nox-metals",
       "status": "ok",
-      "jobs": 35
+      "jobs": 30
     },
     {
       "company": "Nuclearn.ai",
@@ -4573,14 +5262,14 @@
       "platform": "ashby",
       "slug": "nudge",
       "status": "ok",
-      "jobs": 24
+      "jobs": 22
     },
     {
       "company": "Nuro",
       "platform": "greenhouse",
       "slug": "nuro",
       "status": "ok",
-      "jobs": 105
+      "jobs": 104
     },
     {
       "company": "Nuvacore",
@@ -4629,7 +5318,7 @@
       "platform": "greenhouse",
       "slug": "oklo",
       "status": "ok",
-      "jobs": 51
+      "jobs": 50
     },
     {
       "company": "Oligo Space",
@@ -4639,11 +5328,32 @@
       "jobs": 4
     },
     {
+      "company": "OLIX",
+      "platform": "ashby",
+      "slug": "olix",
+      "status": "ok",
+      "jobs": 23
+    },
+    {
+      "company": "ON.energy",
+      "platform": "greenhouse",
+      "slug": "onenergy",
+      "status": "ok",
+      "jobs": 31
+    },
+    {
       "company": "Onebrief",
       "platform": "ashby",
       "slug": "onebrief",
       "status": "ok",
-      "jobs": 37
+      "jobs": 39
+    },
+    {
+      "company": "Oratomic",
+      "platform": "ashby",
+      "slug": "oratomic",
+      "status": "ok",
+      "jobs": 18
     },
     {
       "company": "Orb Aerospace",
@@ -4692,14 +5402,28 @@
       "platform": "ashby",
       "slug": "osmo",
       "status": "ok",
-      "jobs": 57
+      "jobs": 56
+    },
+    {
+      "company": "Osmoses",
+      "platform": "lever",
+      "slug": "osmoses",
+      "status": "ok",
+      "jobs": 1
+    },
+    {
+      "company": "Ossium Health",
+      "platform": "greenhouse",
+      "slug": "ossiumhealth",
+      "status": "ok",
+      "jobs": 4
     },
     {
       "company": "Ouster",
       "platform": "jazzhr",
       "slug": "ouster",
       "status": "ok",
-      "jobs": 33
+      "jobs": 34
     },
     {
       "company": "Outpost Space",
@@ -4727,7 +5451,7 @@
       "platform": "rippling",
       "slug": "overland-ai",
       "status": "ok",
-      "jobs": 60
+      "jobs": 59
     },
     {
       "company": "Overview Energy",
@@ -4735,6 +5459,13 @@
       "slug": "overviewenergy",
       "status": "ok",
       "jobs": 5
+    },
+    {
+      "company": "Overwatch Imaging",
+      "platform": "bamboohr",
+      "slug": "overwatchimaging",
+      "status": "ok",
+      "jobs": 4
     },
     {
       "company": "Oxa",
@@ -4748,14 +5479,14 @@
       "platform": "greenhouse",
       "slug": "pacificfusion",
       "status": "ok",
-      "jobs": 42
+      "jobs": 44
     },
     {
       "company": "Palantir",
       "platform": "lever",
       "slug": "palantir",
       "status": "ok",
-      "jobs": 303
+      "jobs": 304
     },
     {
       "company": "Pano AI",
@@ -4779,6 +5510,13 @@
       "jobs": 13
     },
     {
+      "company": "Parallel Fluidics",
+      "platform": "ashby",
+      "slug": "parallel-fluidics",
+      "status": "empty",
+      "jobs": 0
+    },
+    {
       "company": "Parallel Systems",
       "platform": "greenhouse",
       "slug": "parallel",
@@ -4790,7 +5528,7 @@
       "platform": "greenhouse",
       "slug": "pathrobotics",
       "status": "ok",
-      "jobs": 62
+      "jobs": 66
     },
     {
       "company": "Peak Energy",
@@ -4804,21 +5542,21 @@
       "platform": "rippling",
       "slug": "pdwcareers",
       "status": "ok",
-      "jobs": 34
+      "jobs": 33
     },
     {
       "company": "Periodic Labs",
       "platform": "ashby",
       "slug": "periodic-labs",
       "status": "ok",
-      "jobs": 29
+      "jobs": 28
     },
     {
       "company": "Persona AI",
       "platform": "ashby",
       "slug": "persona.ai",
       "status": "ok",
-      "jobs": 26
+      "jobs": 27
     },
     {
       "company": "Phaidra",
@@ -4846,14 +5584,14 @@
       "platform": "lever",
       "slug": "picklerobot",
       "status": "ok",
-      "jobs": 13
+      "jobs": 11
     },
     {
       "company": "Picogrid",
       "platform": "ashby",
       "slug": "picogrid",
       "status": "ok",
-      "jobs": 28
+      "jobs": 27
     },
     {
       "company": "PILGRIM",
@@ -4863,11 +5601,18 @@
       "jobs": 15
     },
     {
+      "company": "Pison",
+      "platform": "lever",
+      "slug": "pison",
+      "status": "ok",
+      "jobs": 1
+    },
+    {
       "company": "Pivot Bio",
       "platform": "greenhouse",
       "slug": "pivotbio",
       "status": "ok",
-      "jobs": 8
+      "jobs": 9
     },
     {
       "company": "Pivotal",
@@ -4881,7 +5626,7 @@
       "platform": "greenhouse",
       "slug": "planetlabs",
       "status": "ok",
-      "jobs": 116
+      "jobs": 117
     },
     {
       "company": "planqc",
@@ -4893,9 +5638,9 @@
     {
       "company": "Planted Solar",
       "platform": "ashby",
-      "slug": "plantedsolar",
-      "status": "error",
-      "jobs": 0
+      "slug": "planted",
+      "status": "ok",
+      "jobs": 9
     },
     {
       "company": "Podium Automation",
@@ -4930,7 +5675,14 @@
       "platform": "rippling",
       "slug": "positron",
       "status": "ok",
-      "jobs": 45
+      "jobs": 41
+    },
+    {
+      "company": "Powerlattice",
+      "platform": "ashby",
+      "slug": "powerlattice",
+      "status": "ok",
+      "jobs": 6
     },
     {
       "company": "Primer AI",
@@ -4961,6 +5713,13 @@
       "jobs": 11
     },
     {
+      "company": "Project Q",
+      "platform": "personio",
+      "slug": "project-q",
+      "status": "ok",
+      "jobs": 3
+    },
+    {
       "company": "Proteus Space",
       "platform": "greenhouse",
       "slug": "proteusspace",
@@ -4982,11 +5741,18 @@
       "jobs": 109
     },
     {
+      "company": "Purple Rhombus",
+      "platform": "jazzhr",
+      "slug": "purplerhombus",
+      "status": "ok",
+      "jobs": 3
+    },
+    {
       "company": "Pyka",
       "platform": "lever",
       "slug": "pyka",
       "status": "ok",
-      "jobs": 17
+      "jobs": 18
     },
     {
       "company": "Q-CTRL",
@@ -4994,6 +5760,13 @@
       "slug": "q-ctrl",
       "status": "ok",
       "jobs": 30
+    },
+    {
+      "company": "Q.ANT",
+      "platform": "personio",
+      "slug": "q-ant-gmbh",
+      "status": "ok",
+      "jobs": 15
     },
     {
       "company": "Quaise Energy",
@@ -5007,7 +5780,7 @@
       "platform": "lever",
       "slug": "quantinuum",
       "status": "ok",
-      "jobs": 119
+      "jobs": 118
     },
     {
       "company": "Quantum Brilliance",
@@ -5028,7 +5801,14 @@
       "platform": "greenhouse",
       "slug": "quantumspacellc",
       "status": "ok",
-      "jobs": 57
+      "jobs": 58
+    },
+    {
+      "company": "Quantum-Systems",
+      "platform": "recruitee",
+      "slug": "career.quantum-systems.com",
+      "status": "ok",
+      "jobs": 216
     },
     {
       "company": "QuantumDiamonds",
@@ -5045,6 +5825,13 @@
       "jobs": 0
     },
     {
+      "company": "Quantune",
+      "platform": "personio",
+      "slug": "quantune",
+      "status": "ok",
+      "jobs": 2
+    },
+    {
       "company": "QuantWare",
       "platform": "ashby",
       "slug": "quantware",
@@ -5057,6 +5844,20 @@
       "slug": "queracomputinginc",
       "status": "ok",
       "jobs": 81
+    },
+    {
+      "company": "Queue",
+      "platform": "ashby",
+      "slug": "queueinc",
+      "status": "ok",
+      "jobs": 7
+    },
+    {
+      "company": "Quilt",
+      "platform": "greenhouse",
+      "slug": "quilt",
+      "status": "ok",
+      "jobs": 6
     },
     {
       "company": "Quilter",
@@ -5073,6 +5874,13 @@
       "jobs": 15
     },
     {
+      "company": "Quintessent",
+      "platform": "rippling",
+      "slug": "quintessent",
+      "status": "ok",
+      "jobs": 4
+    },
+    {
       "company": "QunaSys",
       "platform": "breezy",
       "slug": "qunasys",
@@ -5080,11 +5888,18 @@
       "jobs": 0
     },
     {
+      "company": "Quobly",
+      "platform": "recruitee",
+      "slug": "quobly",
+      "status": "ok",
+      "jobs": 18
+    },
+    {
       "company": "Radiant",
       "platform": "ashby",
       "slug": "radiant",
       "status": "ok",
-      "jobs": 47
+      "jobs": 48
     },
     {
       "company": "Rainmaker",
@@ -5098,7 +5913,7 @@
       "platform": "greenhouse",
       "slug": "rangeviewinc",
       "status": "ok",
-      "jobs": 9
+      "jobs": 14
     },
     {
       "company": "Ranovus",
@@ -5108,11 +5923,25 @@
       "jobs": 15
     },
     {
+      "company": "Ravee Optics",
+      "platform": "breezy",
+      "slug": "ravee-optics-inc",
+      "status": "ok",
+      "jobs": 3
+    },
+    {
+      "company": "RaySecur",
+      "platform": "bamboohr",
+      "slug": "raysecur",
+      "status": "empty",
+      "jobs": 0
+    },
+    {
       "company": "Re:Build Manufacturing",
       "platform": "greenhouse",
       "slug": "rebuildmanufacturing",
       "status": "ok",
-      "jobs": 141
+      "jobs": 140
     },
     {
       "company": "Reaction Dynamics",
@@ -5126,7 +5955,7 @@
       "platform": "greenhouse",
       "slug": "recursionpharmaceuticals",
       "status": "ok",
-      "jobs": 17
+      "jobs": 19
     },
     {
       "company": "Red 6",
@@ -5140,7 +5969,7 @@
       "platform": "greenhouse",
       "slug": "redwoodmaterials",
       "status": "ok",
-      "jobs": 93
+      "jobs": 94
     },
     {
       "company": "Reflect Orbital",
@@ -5154,7 +5983,7 @@
       "platform": "personio",
       "slug": "reflex-aerospace-gmbh",
       "status": "ok",
-      "jobs": 20
+      "jobs": 21
     },
     {
       "company": "Reflex Robotics",
@@ -5168,7 +5997,7 @@
       "platform": "ashby",
       "slug": "reframesystems",
       "status": "ok",
-      "jobs": 29
+      "jobs": 28
     },
     {
       "company": "REGENT Craft",
@@ -5182,14 +6011,14 @@
       "platform": "greenhouse",
       "slug": "relativity",
       "status": "ok",
-      "jobs": 401
+      "jobs": 405
     },
     {
       "company": "Reliable Robotics",
       "platform": "ashby",
       "slug": "reliable-robotics",
       "status": "ok",
-      "jobs": 75
+      "jobs": 73
     },
     {
       "company": "Remedy Robotics",
@@ -5197,6 +6026,13 @@
       "slug": "remedyrobotics",
       "status": "ok",
       "jobs": 4
+    },
+    {
+      "company": "Remedy Scientific",
+      "platform": "ashby",
+      "slug": "Remedy Scientific",
+      "status": "ok",
+      "jobs": 3
     },
     {
       "company": "Remora",
@@ -5269,6 +6105,13 @@
       "jobs": 28
     },
     {
+      "company": "Rhoda AI",
+      "platform": "ashby",
+      "slug": "rhoda-ai",
+      "status": "ok",
+      "jobs": 43
+    },
+    {
       "company": "Ricursive Intelligence",
       "platform": "ashby",
       "slug": "Ricursive Intelligence",
@@ -5294,14 +6137,14 @@
       "platform": "greenhouse",
       "slug": "riverlane",
       "status": "ok",
-      "jobs": 28
+      "jobs": 29
     },
     {
       "company": "Rivet Industries",
       "platform": "ashby",
       "slug": "rivet",
       "status": "ok",
-      "jobs": 33
+      "jobs": 35
     },
     {
       "company": "RobCo",
@@ -5309,6 +6152,13 @@
       "slug": "robco",
       "status": "ok",
       "jobs": 36
+    },
+    {
+      "company": "Robust.AI",
+      "platform": "lever",
+      "slug": "robust-ai",
+      "status": "ok",
+      "jobs": 6
     },
     {
       "company": "Rocket Factory Augsburg",
@@ -5322,7 +6172,7 @@
       "platform": "greenhouse",
       "slug": "rocketlab",
       "status": "ok",
-      "jobs": 559
+      "jobs": 553
     },
     {
       "company": "Rondo Energy",
@@ -5364,14 +6214,14 @@
       "platform": "greenhouse",
       "slug": "saildroneinc",
       "status": "ok",
-      "jobs": 43
+      "jobs": 44
     },
     {
       "company": "Salient Motion",
       "platform": "greenhouse",
       "slug": "salientmotion",
       "status": "ok",
-      "jobs": 17
+      "jobs": 16
     },
     {
       "company": "SambaNova Systems",
@@ -5392,28 +6242,28 @@
       "platform": "ashby",
       "slug": "saronic",
       "status": "ok",
-      "jobs": 313
+      "jobs": 318
     },
     {
       "company": "Satellogic",
       "platform": "bamboohr",
       "slug": "satellogic",
       "status": "ok",
-      "jobs": 14
+      "jobs": 12
     },
     {
       "company": "Scale AI",
       "platform": "greenhouse",
       "slug": "scaleai",
       "status": "ok",
-      "jobs": 160
+      "jobs": 161
     },
     {
       "company": "Scout AI",
       "platform": "ashby",
       "slug": "scout-ai",
       "status": "ok",
-      "jobs": 39
+      "jobs": 41
     },
     {
       "company": "Scout AI",
@@ -5427,14 +6277,21 @@
       "platform": "greenhouse",
       "slug": "scoutspace",
       "status": "ok",
-      "jobs": 16
+      "jobs": 14
+    },
+    {
+      "company": "SE3",
+      "platform": "ashby",
+      "slug": "se3",
+      "status": "ok",
+      "jobs": 33
     },
     {
       "company": "Seasats",
       "platform": "breezy",
       "slug": "seasats",
       "status": "ok",
-      "jobs": 21
+      "jobs": 23
     },
     {
       "company": "Second Front Systems",
@@ -5458,11 +6315,18 @@
       "jobs": 30
     },
     {
+      "company": "Sequel Med Tech",
+      "platform": "lever",
+      "slug": "sequel-med-tech",
+      "status": "ok",
+      "jobs": 6
+    },
+    {
       "company": "Sereact",
       "platform": "ashby",
       "slug": "sereact",
       "status": "ok",
-      "jobs": 49
+      "jobs": 48
     },
     {
       "company": "Seurat Technologies",
@@ -5476,7 +6340,14 @@
       "platform": "ashby",
       "slug": "sfcompute",
       "status": "ok",
-      "jobs": 6
+      "jobs": 8
+    },
+    {
+      "company": "Shield AI",
+      "platform": "ashby",
+      "slug": "shield",
+      "status": "ok",
+      "jobs": 687
     },
     {
       "company": "Shield AI",
@@ -5490,14 +6361,14 @@
       "platform": "greenhouse",
       "slug": "shift5",
       "status": "ok",
-      "jobs": 9
+      "jobs": 8
     },
     {
       "company": "Sierra Space",
       "platform": "workday",
       "slug": "sierraspace.wd1/Sierra_Space_External_Career_Site",
-      "status": "ok",
-      "jobs": 120
+      "status": "error",
+      "jobs": 0
     },
     {
       "company": "SiFly",
@@ -5518,7 +6389,7 @@
       "platform": "greenhouse",
       "slug": "silananotechnologies",
       "status": "ok",
-      "jobs": 32
+      "jobs": 35
     },
     {
       "company": "Silicon Quantum Computing",
@@ -5539,14 +6410,14 @@
       "platform": "breezy",
       "slug": "simera-sense",
       "status": "ok",
-      "jobs": 9
+      "jobs": 11
     },
     {
       "company": "Singularity",
       "platform": "rippling",
       "slug": "singularity-defense",
       "status": "ok",
-      "jobs": 20
+      "jobs": 21
     },
     {
       "company": "SirenOpt",
@@ -5556,18 +6427,32 @@
       "jobs": 2
     },
     {
+      "company": "Skyband",
+      "platform": "ashby",
+      "slug": "Skyband Systems",
+      "status": "ok",
+      "jobs": 5
+    },
+    {
       "company": "Skydio",
       "platform": "ashby",
       "slug": "skydio",
       "status": "ok",
-      "jobs": 187
+      "jobs": 183
     },
     {
       "company": "Skylo",
       "platform": "ashby",
       "slug": "skylo",
       "status": "ok",
-      "jobs": 31
+      "jobs": 32
+    },
+    {
+      "company": "Skyral",
+      "platform": "lever",
+      "slug": "skyralio",
+      "status": "ok",
+      "jobs": 9
     },
     {
       "company": "Skyryse",
@@ -5601,8 +6486,8 @@
       "company": "Slingshot Aerospace",
       "platform": "ashby",
       "slug": "slingshot-aerospace",
-      "status": "empty",
-      "jobs": 0
+      "status": "ok",
+      "jobs": 1
     },
     {
       "company": "Slingshot Aerospace",
@@ -5619,9 +6504,23 @@
       "jobs": 6
     },
     {
+      "company": "Solcoa",
+      "platform": "ashby",
+      "slug": "solcoa",
+      "status": "ok",
+      "jobs": 28
+    },
+    {
       "company": "Solid Power",
       "platform": "greenhouse",
       "slug": "solidpower",
+      "status": "ok",
+      "jobs": 8
+    },
+    {
+      "company": "SoloPulse",
+      "platform": "lever",
+      "slug": "solopulseco",
       "status": "ok",
       "jobs": 8
     },
@@ -5665,7 +6564,7 @@
       "platform": "greenhouse",
       "slug": "spacex",
       "status": "ok",
-      "jobs": 3271
+      "jobs": 3276
     },
     {
       "company": "Span",
@@ -5686,7 +6585,14 @@
       "platform": "bamboohr",
       "slug": "specteraerospace",
       "status": "ok",
-      "jobs": 36
+      "jobs": 35
+    },
+    {
+      "company": "Sphere Semi",
+      "platform": "ashby",
+      "slug": "spheresemi",
+      "status": "ok",
+      "jobs": 4
     },
     {
       "company": "Sphinx Defense",
@@ -5721,7 +6627,7 @@
       "platform": "ashby",
       "slug": "standardbots",
       "status": "ok",
-      "jobs": 22
+      "jobs": 23
     },
     {
       "company": "Standard Nuclear",
@@ -5759,6 +6665,13 @@
       "jobs": 174
     },
     {
+      "company": "STAX Engineering",
+      "platform": "bamboohr",
+      "slug": "staxengineeringinc",
+      "status": "ok",
+      "jobs": 4
+    },
+    {
       "company": "Stellaria",
       "platform": "teamtailor",
       "slug": "stellariadesign-1729082442",
@@ -5784,14 +6697,14 @@
       "platform": "ashby",
       "slug": "strider-technologies",
       "status": "ok",
-      "jobs": 4
+      "jobs": 5
     },
     {
       "company": "Stripe",
       "platform": "greenhouse",
       "slug": "stripe",
       "status": "ok",
-      "jobs": 765
+      "jobs": 760
     },
     {
       "company": "Sublime Systems",
@@ -5840,7 +6753,7 @@
       "platform": "ashby",
       "slug": "swarmaero",
       "status": "ok",
-      "jobs": 41
+      "jobs": 40
     },
     {
       "company": "Swift Solar",
@@ -5850,11 +6763,18 @@
       "jobs": 6
     },
     {
+      "company": "Syenta",
+      "platform": "ashby",
+      "slug": "syenta",
+      "status": "ok",
+      "jobs": 18
+    },
+    {
       "company": "Sygaldry Technologies",
       "platform": "ashby",
       "slug": "sygaldry-technologies",
       "status": "ok",
-      "jobs": 17
+      "jobs": 18
     },
     {
       "company": "Synspective",
@@ -5862,6 +6782,13 @@
       "slug": "synspective",
       "status": "ok",
       "jobs": 54
+    },
+    {
+      "company": "Tagup",
+      "platform": "lever",
+      "slug": "tagup",
+      "status": "ok",
+      "jobs": 4
     },
     {
       "company": "Tandem PV",
@@ -5875,7 +6802,7 @@
       "platform": "lever",
       "slug": "telesat",
       "status": "ok",
-      "jobs": 53
+      "jobs": 52
     },
     {
       "company": "Tempo",
@@ -5889,7 +6816,7 @@
       "platform": "greenhouse",
       "slug": "tenstorrent",
       "status": "ok",
-      "jobs": 144
+      "jobs": 138
     },
     {
       "company": "TerraFirma",
@@ -5910,7 +6837,14 @@
       "platform": "greenhouse",
       "slug": "terrapowerllc",
       "status": "ok",
-      "jobs": 90
+      "jobs": 96
+    },
+    {
+      "company": "Tessera Therapeutics",
+      "platform": "greenhouse",
+      "slug": "tesseratherapeutics",
+      "status": "ok",
+      "jobs": 4
     },
     {
       "company": "Texture Energy",
@@ -5925,6 +6859,13 @@
       "slug": "thatch",
       "status": "ok",
       "jobs": 26
+    },
+    {
+      "company": "The Biological Computing Co.",
+      "platform": "ashby",
+      "slug": "tbc",
+      "status": "ok",
+      "jobs": 2
     },
     {
       "company": "The Bot Company",
@@ -5945,7 +6886,7 @@
       "platform": "ashby",
       "slug": "lumbermanufactory",
       "status": "ok",
-      "jobs": 7
+      "jobs": 10
     },
     {
       "company": "The Nuclear Company",
@@ -5969,6 +6910,13 @@
       "jobs": 5
     },
     {
+      "company": "ThinkOrbital",
+      "platform": "ashby",
+      "slug": "thinkorbital",
+      "status": "ok",
+      "jobs": 5
+    },
+    {
       "company": "Tiberius Aerospace",
       "platform": "lever",
       "slug": "tiberius",
@@ -5980,7 +6928,7 @@
       "platform": "greenhouse",
       "slug": "togetherai",
       "status": "ok",
-      "jobs": 81
+      "jobs": 82
     },
     {
       "company": "Tomorrow.io",
@@ -6004,11 +6952,18 @@
       "jobs": 8
     },
     {
+      "company": "Trilobio",
+      "platform": "ashby",
+      "slug": "trilobio",
+      "status": "ok",
+      "jobs": 1
+    },
+    {
       "company": "True Anomaly",
       "platform": "greenhouse",
       "slug": "trueanomalyinc",
       "status": "ok",
-      "jobs": 215
+      "jobs": 214
     },
     {
       "company": "TrustPoint",
@@ -6029,7 +6984,14 @@
       "platform": "ashby",
       "slug": "turion-space",
       "status": "ok",
-      "jobs": 16
+      "jobs": 17
+    },
+    {
+      "company": "Tutor Intelligence",
+      "platform": "ashby",
+      "slug": "tutor-intelligence",
+      "status": "ok",
+      "jobs": 79
     },
     {
       "company": "Tutor Intelligence",
@@ -6053,39 +7015,46 @@
       "jobs": 47
     },
     {
+      "company": "Tycho.AI",
+      "platform": "ashby",
+      "slug": "tycho-ai",
+      "status": "ok",
+      "jobs": 10
+    },
+    {
       "company": "Tytan Technologies",
       "platform": "recruitee",
       "slug": "tytantechnologiesgmbh",
       "status": "ok",
-      "jobs": 61
+      "jobs": 58
     },
     {
       "company": "UFORCE",
       "platform": "ashby",
       "slug": "uforce",
       "status": "ok",
-      "jobs": 53
+      "jobs": 51
     },
     {
       "company": "Ultima Genomics",
       "platform": "greenhouse",
       "slug": "ultimagenomics",
       "status": "ok",
-      "jobs": 20
+      "jobs": 21
     },
     {
       "company": "Unconventional AI",
       "platform": "greenhouse",
       "slug": "unconventionalinc",
       "status": "ok",
-      "jobs": 27
+      "jobs": 28
     },
     {
       "company": "Union",
       "platform": "ashby",
       "slug": "union-tech",
       "status": "ok",
-      "jobs": 14
+      "jobs": 12
     },
     {
       "company": "Unlimited Industries",
@@ -6120,7 +7089,7 @@
       "platform": "lever",
       "slug": "upscale-ai",
       "status": "ok",
-      "jobs": 39
+      "jobs": 41
     },
     {
       "company": "Urban Sky",
@@ -6151,18 +7120,32 @@
       "jobs": 3
     },
     {
+      "company": "Utility Global",
+      "platform": "lever",
+      "slug": "utilityglobal",
+      "status": "ok",
+      "jobs": 2
+    },
+    {
       "company": "Valar Atomics",
       "platform": "greenhouse",
       "slug": "valaratomics",
       "status": "ok",
-      "jobs": 123
+      "jobs": 125
     },
     {
       "company": "Valinor Enterprises",
       "platform": "ashby",
       "slug": "valinor",
       "status": "ok",
-      "jobs": 14
+      "jobs": 13
+    },
+    {
+      "company": "Valkryn",
+      "platform": "ashby",
+      "slug": "valkryn",
+      "status": "ok",
+      "jobs": 12
     },
     {
       "company": "Valstad",
@@ -6190,14 +7173,14 @@
       "platform": "greenhouse",
       "slug": "vardaspace",
       "status": "ok",
-      "jobs": 132
+      "jobs": 129
     },
     {
       "company": "Vast",
       "platform": "greenhouse",
       "slug": "vast",
       "status": "ok",
-      "jobs": 204
+      "jobs": 203
     },
     {
       "company": "Vatn Systems",
@@ -6207,11 +7190,18 @@
       "jobs": 18
     },
     {
+      "company": "Vaulted Deep",
+      "platform": "ashby",
+      "slug": "vaulted-deep",
+      "status": "ok",
+      "jobs": 5
+    },
+    {
       "company": "VEIR",
       "platform": "greenhouse",
       "slug": "veir",
       "status": "ok",
-      "jobs": 8
+      "jobs": 9
     },
     {
       "company": "Velaura AI",
@@ -6221,11 +7211,25 @@
       "jobs": 47
     },
     {
+      "company": "Velo3D",
+      "platform": "lever",
+      "slug": "velo3d",
+      "status": "ok",
+      "jobs": 39
+    },
+    {
       "company": "Venus Aerospace",
       "platform": "lever",
       "slug": "venusaero",
       "status": "ok",
-      "jobs": 23
+      "jobs": 25
+    },
+    {
+      "company": "Verdox",
+      "platform": "pinpoint",
+      "slug": "verdox",
+      "status": "empty",
+      "jobs": 0
     },
     {
       "company": "Verkor",
@@ -6233,6 +7237,13 @@
       "slug": "verkor",
       "status": "ok",
       "jobs": 41
+    },
+    {
+      "company": "Verne",
+      "platform": "ashby",
+      "slug": "verne",
+      "status": "ok",
+      "jobs": 8
     },
     {
       "company": "Verse",
@@ -6267,7 +7278,21 @@
       "platform": "ashby",
       "slug": "vinci",
       "status": "ok",
-      "jobs": 41
+      "jobs": 42
+    },
+    {
+      "company": "Visby Medical",
+      "platform": "lever",
+      "slug": "visby",
+      "status": "ok",
+      "jobs": 1
+    },
+    {
+      "company": "Visolis",
+      "platform": "breezy",
+      "slug": "visolis",
+      "status": "ok",
+      "jobs": 1
     },
     {
       "company": "Vital Lyfe",
@@ -6288,7 +7313,7 @@
       "platform": "jazzhr",
       "slug": "volundmanufacturing",
       "status": "ok",
-      "jobs": 5
+      "jobs": 6
     },
     {
       "company": "Voya Energy",
@@ -6296,6 +7321,13 @@
       "slug": "Voya Energy",
       "status": "ok",
       "jobs": 10
+    },
+    {
+      "company": "Voyager Technologies",
+      "platform": "greenhouse",
+      "slug": "voyagertechnologiesinc",
+      "status": "ok",
+      "jobs": 199
     },
     {
       "company": "Voyant Photonics",
@@ -6309,7 +7341,7 @@
       "platform": "greenhouse",
       "slug": "vulcanelements",
       "status": "ok",
-      "jobs": 53
+      "jobs": 52
     },
     {
       "company": "VulcanForms",
@@ -6354,6 +7386,20 @@
       "jobs": 9
     },
     {
+      "company": "Watchmaker Genomics",
+      "platform": "greenhouse",
+      "slug": "watchmakergenomics",
+      "status": "ok",
+      "jobs": 18
+    },
+    {
+      "company": "Watchtower Labs",
+      "platform": "ashby",
+      "slug": "watchtower-labs-inc",
+      "status": "ok",
+      "jobs": 7
+    },
+    {
       "company": "Watershed",
       "platform": "greenhouse",
       "slug": "watershed",
@@ -6372,28 +7418,28 @@
       "platform": "greenhouse",
       "slug": "waymo",
       "status": "ok",
-      "jobs": 353
+      "jobs": 347
     },
     {
       "company": "Wayve",
       "platform": "ashby",
       "slug": "wayve",
       "status": "ok",
-      "jobs": 151
+      "jobs": 148
     },
     {
       "company": "Westmag",
       "platform": "ashby",
       "slug": "westmag",
       "status": "ok",
-      "jobs": 13
+      "jobs": 12
     },
     {
       "company": "Whisper Aero",
       "platform": "greenhouse",
       "slug": "whisperaero",
       "status": "ok",
-      "jobs": 11
+      "jobs": 12
     },
     {
       "company": "Wispr AI",
@@ -6406,8 +7452,8 @@
       "company": "X-Energy",
       "platform": "workday",
       "slug": "xenergy.wd5/X-energyUS",
-      "status": "ok",
-      "jobs": 91
+      "status": "error",
+      "jobs": 0
     },
     {
       "company": "Xage Security",
@@ -6428,14 +7474,14 @@
       "platform": "lever",
       "slug": "xcimer",
       "status": "ok",
-      "jobs": 74
+      "jobs": 75
     },
     {
       "company": "XDOF",
       "platform": "ashby",
       "slug": "xdof",
       "status": "ok",
-      "jobs": 30
+      "jobs": 31
     },
     {
       "company": "Xona Space Systems",
@@ -6452,6 +7498,13 @@
       "jobs": 16
     },
     {
+      "company": "Yard Stick",
+      "platform": "lever",
+      "slug": "yardstick",
+      "status": "ok",
+      "jobs": 2
+    },
+    {
       "company": "Zanskar",
       "platform": "lever",
       "slug": "Zanskar",
@@ -6463,7 +7516,14 @@
       "platform": "rippling",
       "slug": "zap-energy-careers",
       "status": "ok",
-      "jobs": 19
+      "jobs": 20
+    },
+    {
+      "company": "Zendar",
+      "platform": "breezy",
+      "slug": "zendar",
+      "status": "ok",
+      "jobs": 3
     },
     {
       "company": "Zeno Power",
@@ -6491,7 +7551,7 @@
       "platform": "greenhouse",
       "slug": "flyzipline",
       "status": "ok",
-      "jobs": 310
+      "jobs": 302
     },
     {
       "company": "Zoo",
@@ -6499,6 +7559,13 @@
       "slug": "zoo",
       "status": "ok",
       "jobs": 9
+    },
+    {
+      "company": "ZwitterCo",
+      "platform": "rippling",
+      "slug": "zwitterco",
+      "status": "ok",
+      "jobs": 2
     }
   ]
 }
