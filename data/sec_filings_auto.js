@@ -1,6 +1,11 @@
 // Auto-updated SEC filings from EDGAR
-// Last updated: 2026-12-02 01:42:38 UTC
+// Last updated: 2026-12-03 06:39:04 UTC
 const SEC_FILINGS_LIVE = [
+  { company: "Rocket Lab", form: "4", date: "2026-12-02", description: "xslF345X06/edgardoc.xml", isIPO: false, ticker: "RKLB" },
+  { company: "Oklo", form: "4", date: "2026-12-02", description: "xslF345X06/wk-form4_1796246491.xml", isIPO: false, ticker: "OKLO" },
+  { company: "Oklo", form: "4", date: "2026-12-02", description: "xslF345X06/wk-form4_1796246417.xml", isIPO: false, ticker: "OKLO" },
+  { company: "C3.ai", form: "8-K", date: "2026-12-02", description: "ai-20261202.htm", isIPO: false, ticker: "AI" },
+  { company: "Archer Aviation", form: "8-K", date: "2026-12-02", description: "tm2630902d1_8k.htm", isIPO: false, ticker: "ACHR" },
   { company: "Oklo", form: "4", date: "2026-12-01", description: "xslF345X06/wk-form4_1796160667.xml", isIPO: false, ticker: "OKLO" },
   { company: "Oklo", form: "4", date: "2026-12-01", description: "xslF345X06/wk-form4_1796160612.xml", isIPO: false, ticker: "OKLO" },
   { company: "Oklo", form: "4", date: "2026-12-01", description: "xslF345X06/wk-form4_1796160550.xml", isIPO: false, ticker: "OKLO" },
@@ -46,9 +51,4 @@ const SEC_FILINGS_LIVE = [
   { company: "Momentus", form: "8-K", date: "2026-11-20", description: "tm2630244d1_8k.htm", isIPO: false, ticker: "MNTS" },
   { company: "Upstart Holdings", form: "4", date: "2026-11-20", description: "xslF345X06/wk-form4_1795224238.xml", isIPO: false, ticker: "UPST" },
   { company: "Upstart Holdings", form: "4", date: "2026-11-20", description: "xslF345X06/wk-form4_1795224216.xml", isIPO: false, ticker: "UPST" },
-  { company: "Upstart Holdings", form: "4", date: "2026-11-20", description: "xslF345X06/wk-form4_1795224189.xml", isIPO: false, ticker: "UPST" },
-  { company: "Upstart Holdings", form: "4", date: "2026-11-20", description: "xslF345X06/wk-form4_1795224166.xml", isIPO: false, ticker: "UPST" },
-  { company: "Upstart Holdings", form: "4", date: "2026-11-20", description: "xslF345X06/wk-form4_1795224137.xml", isIPO: false, ticker: "UPST" },
-  { company: "Upstart Holdings", form: "4", date: "2026-11-20", description: "xslF345X06/wk-form4_1795224112.xml", isIPO: false, ticker: "UPST" },
-  { company: "IonQ", form: "4", date: "2026-11-20", description: "xslF345X06/wk-form4_1795210373.xml", isIPO: false, ticker: "IONQ" },
 ];

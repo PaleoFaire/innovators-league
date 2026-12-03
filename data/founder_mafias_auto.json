@@ -565,7 +565,7 @@
   },
   {
     "mafia": "Palantir Mafia",
-    "count": 4,
+    "count": 5,
     "companies": [
       {
         "company": "NetworkOcean",
@@ -590,9 +590,15 @@
         "sector": "Defense & Security",
         "totalRaised": "$174M",
         "valuation": ""
+      },
+      {
+        "company": "Valkryn",
+        "sector": "Defense & Security",
+        "totalRaised": "$17M",
+        "valuation": ""
       }
     ],
-    "description": "4 companies with founding-team links to Palantir."
+    "description": "5 companies with founding-team links to Palantir."
   },
   {
     "mafia": "NASA / JPL",

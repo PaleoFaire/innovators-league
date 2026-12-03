@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-12-02T01:58:56.175726Z",
+  "generated_at": "2026-12-03T06:55:21.168243Z",
   "platform": {
-    "companiesTracked": 1413,
+    "companiesTracked": 1414,
     "sectorsMonitored": 16,
     "totalCapitalRaisedTracked": "$500.6B",
     "totalValuationTracked": "$1807.4B",
     "companiesWithValuation": 217,
-    "govContractsTracked": 200,
+    "govContractsTracked": 206,
     "sbirAwardsTracked": 340,
     "dealsTracked": 250,
-    "newsItemsTracked": 27,
-    "dataPointsUpdated": "56,520+"
+    "newsItemsTracked": 31,
+    "dataPointsUpdated": "56,560+"
   },
   "topFunds": [
     {
       "fund": "a16z",
-      "portfolio_count": 27,
+      "portfolio_count": 28,
       "companies": [
         "Anduril Industries",
         "Atlas Atomics",
@@ -296,7 +296,7 @@
     "Space & Aerospace": 234,
     "Climate & Energy": 233,
     "Robotics & Manufacturing": 221,
-    "Defense & Security": 191,
+    "Defense & Security": 192,
     "Biotech & Health": 139,
     "Chips & Semiconductors": 115,
     "Nuclear Energy": 74,

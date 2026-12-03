@@ -7066,6 +7066,11 @@
       "thesisCluster": ""
     },
     {
+      "id": "Valkryn",
+      "sector": "Defense & Security",
+      "thesisCluster": ""
+    },
+    {
       "id": "SpaceX-alumni-hub",
       "sector": "alumni",
       "thesisCluster": ""
@@ -12282,7 +12287,7 @@
     }
   ],
   "counts": {
-    "total_nodes": 1419,
+    "total_nodes": 1420,
     "total_edges": 904,
     "competitor_edges": 187,
     "thesis_edges": 663,

@@ -1,14 +1,12 @@
 [
   {
     "company": "Anduril",
-    "totalGovValue": "$3.8B+",
-    "contractCount": 200,
+    "totalGovValue": "$4.2B+",
+    "contractCount": 198,
     "agencies": [
-      "Department of Homeland Security",
-      "Department of Commerce",
-      "Department of Defense",
       "Department of Energy",
-      "National Aeronautics and Space Administration"
+      "Department of Homeland Security",
+      "Department of Defense"
     ],
     "recentContracts": [
       {
@@ -42,17 +40,17 @@
         "date": "2026-04-27"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Formlabs",
-    "totalGovValue": "$920K",
+    "totalGovValue": "$947K",
     "contractCount": 100,
     "agencies": [
-      "General Services Administration",
-      "Department of Commerce",
-      "Department of Health and Human Services",
       "Department of Veterans Affairs",
+      "General Services Administration",
+      "Department of Justice",
+      "Department of Commerce",
       "Department of Defense"
     ],
     "recentContracts": [
@@ -87,17 +85,17 @@
         "date": "2026-01-20"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Palantir",
     "totalGovValue": "$1.7B+",
-    "contractCount": 93,
+    "contractCount": 91,
     "agencies": [
-      "Department of Defense",
-      "Department of Housing and Urban Development",
+      "Department of Veterans Affairs",
+      "Department of Energy",
+      "Department of Justice",
       "General Services Administration",
-      "Department of Homeland Security",
       "Department of the Treasury"
     ],
     "recentContracts": [
@@ -132,18 +130,18 @@
         "date": "2026-06-26"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "SpaceX",
-    "totalGovValue": "$11.8B+",
-    "contractCount": 78,
+    "totalGovValue": "$13.7B+",
+    "contractCount": 85,
     "agencies": [
-      "Department of Homeland Security",
-      "Department of the Interior",
-      "Department of Transportation",
       "Department of Veterans Affairs",
-      "Department of Defense"
+      "Department of Justice",
+      "National Aeronautics and Space Administration",
+      "Department of State",
+      "Department of the Interior"
     ],
     "recentContracts": [
       {
@@ -159,6 +157,12 @@
         "date": "2020-05-13"
       },
       {
+        "amount": 1155448697.0,
+        "agency": "Department of Defense",
+        "description": "NATIONAL SECURITY SPACE LAUNCH (NSSL) PHASE 3 LANE 1 PROCUREMENT",
+        "date": "2026-07-28"
+      },
+      {
         "amount": 540731341.0,
         "agency": "Department of Defense",
         "description": "NATIONAL SECURITY SPACE LAUNCH PHASE 3 LANE 1",
@@ -169,26 +173,20 @@
         "agency": "National Aeronautics and Space Administration",
         "description": "DESIGN, DEVELOP, MANUFACTURE, TEST, INTEGRATE, ACHIEVE NASA ACCEPTANCE, DELIVER, AND SUSTAIN ITS UNITED STATES DEORBIT VEHICLE (USDV) SUCH THAT THE USDV CAN PERFORM THE FINAL DEORBIT OF THE INTERNATIO",
         "date": "2024-06-26"
-      },
-      {
-        "amount": 204618632.0,
-        "agency": "Department of Defense",
-        "description": "PHASE 3 LANE 1 LAUNCH SERVICE TASK ORDER (LSTO) FOR NTO-5",
-        "date": "2026-01-09"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Skydio",
     "totalGovValue": "$5M+",
-    "contractCount": 59,
+    "contractCount": 63,
     "agencies": [
-      "Department of Defense",
-      "Department of Labor",
+      "Department of Justice",
       "Department of Agriculture",
+      "Department of State",
       "Department of the Interior",
-      "Department of Justice"
+      "Department of Defense"
     ],
     "recentContracts": [
       {
@@ -222,19 +220,19 @@
         "date": "2026-04-12"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Neros",
     "totalGovValue": "$20M+",
-    "contractCount": 17,
+    "contractCount": 20,
     "agencies": [
-      "Department of Defense",
-      "Department of Homeland Security"
+      "Department of Homeland Security",
+      "Department of Defense"
     ],
     "recentContracts": [
       {
-        "amount": 17452800.03,
+        "amount": 17482800.03,
         "agency": "Department of Defense",
         "description": "DELIVERY ORDER 1 FOR PURPOSE-BUILT ATTRITABLE SYSTEM (PBAS) TO INCLUDE SMALL UNMANNED AIRCRAFT SYSTEMS (SUAS) ARCHER WITH NEROS, INC.",
         "date": "2026-07-01"
@@ -264,54 +262,12 @@
         "date": "2026-02-20"
       }
     ],
-    "lastUpdated": "2026-12-02"
-  },
-  {
-    "company": "Shield AI",
-    "totalGovValue": "$68M+",
-    "contractCount": 13,
-    "agencies": [
-      "Department of Defense",
-      "Department of Homeland Security"
-    ],
-    "recentContracts": [
-      {
-        "amount": 16033703.0,
-        "agency": "Department of Homeland Security",
-        "description": "VBAT SHORE BASED SERVICES. TASK ORDER FOR PUERTO RICO.",
-        "date": "2026-02-27"
-      },
-      {
-        "amount": 11322584.92,
-        "agency": "Department of Defense",
-        "description": "V-BAT VTOL UNMANNED AIRCRAFT",
-        "date": "2025-09-03"
-      },
-      {
-        "amount": 8440414.45,
-        "agency": "Department of Homeland Security",
-        "description": "TASK ORDER FOR MR-UAS GUAM SHORE EXPANSION.",
-        "date": "2026-05-27"
-      },
-      {
-        "amount": 5891843.0,
-        "agency": "Department of Homeland Security",
-        "description": "TO#3 FOR SHORE-BASED VBAT DEPLOYMENTS",
-        "date": "2025-10-01"
-      },
-      {
-        "amount": 5158621.1,
-        "agency": "Department of Homeland Security",
-        "description": "DEPLOYMENTS AND DE-INSTALLATION (SAN CLEMENTE ISLAND) SHUT DOWN.",
-        "date": "2026-10-30"
-      }
-    ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Firefly Aerospace",
     "totalGovValue": "$525M+",
-    "contractCount": 13,
+    "contractCount": 14,
     "agencies": [
       "Department of Defense",
       "National Aeronautics and Space Administration"
@@ -348,7 +304,49 @@
         "date": "2026-06-30"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
+  },
+  {
+    "company": "Shield AI",
+    "totalGovValue": "$68M+",
+    "contractCount": 13,
+    "agencies": [
+      "Department of Homeland Security",
+      "Department of Defense"
+    ],
+    "recentContracts": [
+      {
+        "amount": 16033703.0,
+        "agency": "Department of Homeland Security",
+        "description": "VBAT SHORE BASED SERVICES. TASK ORDER FOR PUERTO RICO.",
+        "date": "2026-02-27"
+      },
+      {
+        "amount": 11564476.15,
+        "agency": "Department of Defense",
+        "description": "V-BAT VTOL UNMANNED AIRCRAFT",
+        "date": "2025-09-03"
+      },
+      {
+        "amount": 8440414.45,
+        "agency": "Department of Homeland Security",
+        "description": "TASK ORDER FOR MR-UAS GUAM SHORE EXPANSION.",
+        "date": "2026-05-27"
+      },
+      {
+        "amount": 5891843.0,
+        "agency": "Department of Homeland Security",
+        "description": "TO#3 FOR SHORE-BASED VBAT DEPLOYMENTS",
+        "date": "2025-10-01"
+      },
+      {
+        "amount": 5158621.1,
+        "agency": "Department of Homeland Security",
+        "description": "DEPLOYMENTS AND DE-INSTALLATION (SAN CLEMENTE ISLAND) SHUT DOWN.",
+        "date": "2026-10-30"
+      }
+    ],
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Intuitive Machines",
@@ -390,12 +388,54 @@
         "date": "2026-06-30"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
+  },
+  {
+    "company": "Sierra Space",
+    "totalGovValue": "$35M+",
+    "contractCount": 11,
+    "agencies": [
+      "Department of Defense",
+      "National Aeronautics and Space Administration"
+    ],
+    "recentContracts": [
+      {
+        "amount": 12494436.0,
+        "agency": "National Aeronautics and Space Administration",
+        "description": "BAA R&D - THE NEXT SPACE TECHNOLOGIES FOR EXPLORATION PARTNERSHIPS -2 (NEXTSTEP-2) APPENDIX F: LOGISTICS REDUCTION (LR) IN SPACE BY TRASH COMPACTION AND PROCESSING SYSTEM (TCPS) BROAD AGENCY ANNOUNCEM",
+        "date": "2019-05-02"
+      },
+      {
+        "amount": 9184761.2,
+        "agency": "National Aeronautics and Space Administration",
+        "description": "ADVANCED SPACESUIT REGULATOR (ASR)",
+        "date": "2025-12-18"
+      },
+      {
+        "amount": 8334427.95,
+        "agency": "National Aeronautics and Space Administration",
+        "description": "SUSTAINING ENGINEERING SERVICES FOR THE ADVANCED PLANT HABITAT (APH).",
+        "date": "2021-03-24"
+      },
+      {
+        "amount": 4217548.5,
+        "agency": "National Aeronautics and Space Administration",
+        "description": "NEXT SPACE TECHNOLOGIES EXPLORATION PARTNERSHIP-2 APPENDIX R: LUNAR LOGISTICS & MOBILITY STUDIES. GOALS ARE TO SUPPORT MISSION ARCHITECTURE DEFINITIONS FOR HUMAN MISSIONS BEYOND LOW-EARTH ORBIT AS PAR",
+        "date": "2025-04-30"
+      },
+      {
+        "amount": 399062.69,
+        "agency": "Department of Defense",
+        "description": "EMERGENT IV BAA0001-22 AWARD TO SIERRA SPACE FOR ROCKET CARGO EXPERIMENTATION AND SPACE LOGISTICS INTEGRATION - MEDICAL KITS",
+        "date": "2026-08-10"
+      }
+    ],
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Firestorm Labs",
     "totalGovValue": "$49M+",
-    "contractCount": 10,
+    "contractCount": 11,
     "agencies": [
       "Department of Defense"
     ],
@@ -431,12 +471,12 @@
         "date": "2026-03-04"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Picogrid",
-    "totalGovValue": "$20M+",
-    "contractCount": 9,
+    "totalGovValue": "$21M+",
+    "contractCount": 10,
     "agencies": [
       "Department of Defense"
     ],
@@ -472,15 +512,15 @@
         "date": "2025-06-13"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Saildrone",
     "totalGovValue": "$42M+",
     "contractCount": 9,
     "agencies": [
-      "Department of Homeland Security",
-      "Department of Commerce"
+      "Department of Commerce",
+      "Department of Homeland Security"
     ],
     "recentContracts": [
       {
@@ -514,48 +554,89 @@
         "date": "2025-09-12"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
-    "company": "Castelion",
-    "totalGovValue": "$258M+",
-    "contractCount": 8,
+    "company": "Parry Labs",
+    "totalGovValue": "$37M+",
+    "contractCount": 9,
     "agencies": [
       "Department of Defense"
     ],
     "recentContracts": [
       {
-        "amount": 154996571.0,
+        "amount": 10598056.78,
         "agency": "Department of Defense",
-        "description": "PER SOW, G/R LIST, AND TECHNICAL PROPOSAL",
-        "date": "2026-02-25"
+        "description": "OMSA/C2 PROGRAM SUPPORT INCLUDING SW DELIVERY AND DELIVERY OF A-KIT AND B-KIT HARDWARE.",
+        "date": "2024-12-04"
       },
       {
-        "amount": 55849158.0,
+        "amount": 8541354.2,
         "agency": "Department of Defense",
-        "description": "LOW-COST HIGHLY MANUFACTURABLE LONG-RANGE STRIKE WEAPON PRODUCTION SMALL BUSINESS INDEPENDENT RESEARCH (SBIR) PHASE III",
-        "date": "2024-10-02"
+        "description": "PHASE III SMALL BUSINESS INNOVATION RESEARCH FOR LEGION TO SUPPORT CPE MISSION AUTONOMY ABCS DEVELOPMENT EFFORTS. THIS PHASE III EFFORT IS DERIVED FROM, OR EXTENDS, EFFORTS BEING PERFORMED UNDER PHASE",
+        "date": "2026-07-27"
       },
       {
-        "amount": 23350000.0,
+        "amount": 7759405.5,
         "agency": "Department of Defense",
-        "description": "PER SOW, CDRLS AND TECHNICAL PROPOSAL",
-        "date": "2026-06-11"
+        "description": "MQ-1C OPEN MISSION SYSTEM ARCHITECTURE AND COMMAND AND CONTROL SYSTEMS",
+        "date": "2023-08-01"
       },
       {
-        "amount": 18872991.0,
+        "amount": 2834611.0,
         "agency": "Department of Defense",
-        "description": "FUTURE OPERATIONAL CAPABILITIES FOR THE US (FOCUS)",
-        "date": "2023-09-11"
+        "description": "CONTRACTOR SHALL PERFORM WORK IN PER PERFORMANCE WORK STATEMENT (PWS) LISTED AS ATTACHMENT 1 IN SECTION J. ADDITIONAL DETAILS REGARDING DD1423, CONTRACT DATA REQUIREMENTS LIST ARE SPECIFIED AS EXHIBIT",
+        "date": "2025-09-05"
       },
       {
-        "amount": 1985913.0,
+        "amount": 2053322.6,
         "agency": "Department of Defense",
-        "description": "COMPACT HYPERSONIC MISSILE/EFFECTOR REACTIVE MATERIAL (CHYMERA) WARHEAD PROTOTYPE AND DEMONSTRATION",
-        "date": "2025-09-08"
+        "description": "OPEN MISSION SYSTEM ARCHITECTURE, COMMAND AND CONTROL (OMSA/C2) PIRATES AND GEMMI DEVELOPMENT, INTEGRATION AND TEST.",
+        "date": "2026-07-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
+  },
+  {
+    "company": "Onebrief",
+    "totalGovValue": "$21M+",
+    "contractCount": 9,
+    "agencies": [
+      "Department of Defense"
+    ],
+    "recentContracts": [
+      {
+        "amount": 7000000.0,
+        "agency": "Department of Defense",
+        "description": "USSPACECOM J83 HAS A REQUIREMENT FOR A 12-MONTH BASE PERIOD OF COVERAGE AND ONE 12-MONTH OPTIONAL PERIOD OF COVERAGE FOR SBIR PHASE III ONEBRIEF SOFTWARE LICENSES.",
+        "date": "2025-08-05"
+      },
+      {
+        "amount": 3900000.0,
+        "agency": "Department of Defense",
+        "description": "PKB COLLABORATIVE JOINT PLANNING SOFTWARE (ONEBRIEF) CENTCOM",
+        "date": "2025-09-16"
+      },
+      {
+        "amount": 3000000.0,
+        "agency": "Department of Defense",
+        "description": "ONEBRIEF SOFTWARE LICENSE FOR ACC",
+        "date": "2025-12-23"
+      },
+      {
+        "amount": 2499994.0,
+        "agency": "Department of Defense",
+        "description": "ENHANCED COLLABORATION LICENSES.",
+        "date": "2026-03-16"
+      },
+      {
+        "amount": 1658607.0,
+        "agency": "Department of Defense",
+        "description": "PROGRESS REPORT #1 KICKOFF",
+        "date": "2023-08-23"
+      }
+    ],
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Axiom Space",
@@ -597,70 +678,28 @@
         "date": "2026-07-28"
       }
     ],
-    "lastUpdated": "2026-12-02"
-  },
-  {
-    "company": "Sierra Space",
-    "totalGovValue": "$34M+",
-    "contractCount": 8,
-    "agencies": [
-      "Department of Defense",
-      "National Aeronautics and Space Administration"
-    ],
-    "recentContracts": [
-      {
-        "amount": 12494436.0,
-        "agency": "National Aeronautics and Space Administration",
-        "description": "BAA R&D - THE NEXT SPACE TECHNOLOGIES FOR EXPLORATION PARTNERSHIPS -2 (NEXTSTEP-2) APPENDIX F: LOGISTICS REDUCTION (LR) IN SPACE BY TRASH COMPACTION AND PROCESSING SYSTEM (TCPS) BROAD AGENCY ANNOUNCEM",
-        "date": "2019-05-02"
-      },
-      {
-        "amount": 9184761.2,
-        "agency": "National Aeronautics and Space Administration",
-        "description": "ADVANCED SPACESUIT REGULATOR (ASR)",
-        "date": "2025-12-18"
-      },
-      {
-        "amount": 8334427.95,
-        "agency": "National Aeronautics and Space Administration",
-        "description": "SUSTAINING ENGINEERING SERVICES FOR THE ADVANCED PLANT HABITAT (APH).",
-        "date": "2021-03-24"
-      },
-      {
-        "amount": 4217548.5,
-        "agency": "National Aeronautics and Space Administration",
-        "description": "NEXT SPACE TECHNOLOGIES EXPLORATION PARTNERSHIP-2 APPENDIX R: LUNAR LOGISTICS & MOBILITY STUDIES. GOALS ARE TO SUPPORT MISSION ARCHITECTURE DEFINITIONS FOR HUMAN MISSIONS BEYOND LOW-EARTH ORBIT AS PAR",
-        "date": "2025-04-30"
-      },
-      {
-        "amount": 100000.0,
-        "agency": "Department of Defense",
-        "description": "CONCEPT DEVELOPMENT MINIMUM GUARANTEE",
-        "date": "2026-04-28"
-      }
-    ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Impulse Space",
-    "totalGovValue": "$99M+",
+    "totalGovValue": "$119M+",
     "contractCount": 8,
     "agencies": [
-      "Department of Defense",
-      "National Aeronautics and Space Administration"
+      "National Aeronautics and Space Administration",
+      "Department of Defense"
     ],
     "recentContracts": [
+      {
+        "amount": 48061900.5,
+        "agency": "Department of Defense",
+        "description": "IMPULSE SPACE SBIR PHASE III",
+        "date": "2024-10-03"
+      },
       {
         "amount": 37374116.0,
         "agency": "National Aeronautics and Space Administration",
         "description": "NEW AWARD OF UMBRELLA TASK ORDER.",
         "date": "2024-08-22"
-      },
-      {
-        "amount": 28311900.5,
-        "agency": "Department of Defense",
-        "description": "IMPULSE SPACE SBIR PHASE III",
-        "date": "2024-10-03"
       },
       {
         "amount": 12750000.0,
@@ -681,7 +720,7 @@
         "date": "2026-07-07"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Muon Space",
@@ -689,8 +728,8 @@
     "contractCount": 8,
     "agencies": [
       "Department of Defense",
-      "National Aeronautics and Space Administration",
-      "Department of Commerce"
+      "Department of Commerce",
+      "National Aeronautics and Space Administration"
     ],
     "recentContracts": [
       {
@@ -724,15 +763,185 @@
         "date": "2026-07-17"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
+  },
+  {
+    "company": "Viken Detection",
+    "totalGovValue": "$5M+",
+    "contractCount": 8,
+    "agencies": [
+      "Department of State",
+      "Department of Justice",
+      "Department of Homeland Security",
+      "Department of Defense"
+    ],
+    "recentContracts": [
+      {
+        "amount": 3087755.0,
+        "agency": "Department of State",
+        "description": "NEW CONTRACT IN THE AMOUNT OF $2,019,100.00 FOR MOBILE SCANNERS, WARRANTY, MAINTENANCE, AND TRAINING, WITH A PERFORMANCE PERIOD OF 08/25/2025 THROUGH 08/24/2026. THIS REQUIREMENT IS IN SUPPORT OF THE ",
+        "date": "2025-08-25"
+      },
+      {
+        "amount": 987085.0,
+        "agency": "Department of State",
+        "description": "NEW PURCHASE ORDER IN THE AMOUNT OF $987,085 FOR HANDHELD XRAY IMAGING SYSTEM WITH A PERFORMANCE PERIOD OF 04/23/26 TO 09/23/26. THIS REQUIREMENT IS IN SUPPORT OF THE INL SECTION AT THE U.S. EMBASSY B",
+        "date": "2026-04-23"
+      },
+      {
+        "amount": 395650.0,
+        "agency": "Department of Homeland Security",
+        "description": "THIS AWARD PROCURE VIKEN DETECTION XRAY FOR RAVEN UPGRADE FOR HSI SAC CHARLOTTE",
+        "date": "2026-09-24"
+      },
+      {
+        "amount": 181650.0,
+        "agency": "Department of State",
+        "description": "ACQUISITION OF HANDHELD X-RAY SCANNERS ON BEHALF OF U.S. EMBASSY QUITO, ECUADOR",
+        "date": "2023-07-06"
+      },
+      {
+        "amount": 146432.5,
+        "agency": "Department of Defense",
+        "description": "VIKEN - RAVEN - CPAK HANDHELD SCANNERS",
+        "date": "2026-07-28"
+      }
+    ],
+    "lastUpdated": "2026-12-03"
+  },
+  {
+    "company": "Element Biosciences",
+    "totalGovValue": "$884K",
+    "contractCount": 8,
+    "agencies": [
+      "Department of Health and Human Services",
+      "Department of the Interior",
+      "Department of Agriculture"
+    ],
+    "recentContracts": [
+      {
+        "amount": 315090.0,
+        "agency": "Department of the Interior",
+        "description": "THE PURPOSE OF THIS ACQUISITION IS TO ENHANCE THE SHARED RESEARCH CAPABILITIES OF THE NATIONAL CANCER INSTITUTE (NCI), CENTER FOR CANCER RESEARCH (CCR), BY ACQUIRING AN ELEMENT BIOSCIENCES AVITI24 SEQ",
+        "date": "2026-09-23"
+      },
+      {
+        "amount": 148128.0,
+        "agency": "Department of Agriculture",
+        "description": "ELEMENT AVITI SEQUENCING REAGENTS (QUANTITY 120), AVITI 2X150 SEQUENCING KIT\\NCB FREESTYLE HIGH OUTPUT, SKU 860-00013",
+        "date": "2026-09-03"
+      },
+      {
+        "amount": 135150.0,
+        "agency": "Department of Agriculture",
+        "description": "UPGRADE ELEMENT BIOSCIENCES AVITI MODEL# 710-00413, SERIAL# AV252902 PROPERTY # PP0000099026 TO AVITI 24 TO INCREASE SEQUENCE DATA CAPACITY.",
+        "date": "2026-07-09"
+      },
+      {
+        "amount": 99000.0,
+        "agency": "Department of Agriculture",
+        "description": "DEVICE UPGRADE KIT IDIQ 1232SA26D0020",
+        "date": "2026-09-14"
+      },
+      {
+        "amount": 65000.0,
+        "agency": "Department of Health and Human Services",
+        "description": "LAB EQUIPMENT SERVICE",
+        "date": "2024-09-17"
+      }
+    ],
+    "lastUpdated": "2026-12-03"
+  },
+  {
+    "company": "Castelion",
+    "totalGovValue": "$258M+",
+    "contractCount": 7,
+    "agencies": [
+      "Department of Defense"
+    ],
+    "recentContracts": [
+      {
+        "amount": 154996571.0,
+        "agency": "Department of Defense",
+        "description": "PER SOW, G/R LIST, AND TECHNICAL PROPOSAL",
+        "date": "2026-02-25"
+      },
+      {
+        "amount": 55849158.0,
+        "agency": "Department of Defense",
+        "description": "LOW-COST HIGHLY MANUFACTURABLE LONG-RANGE STRIKE WEAPON PRODUCTION SMALL BUSINESS INDEPENDENT RESEARCH (SBIR) PHASE III",
+        "date": "2024-10-02"
+      },
+      {
+        "amount": 23350000.0,
+        "agency": "Department of Defense",
+        "description": "PER SOW, CDRLS AND TECHNICAL PROPOSAL",
+        "date": "2026-06-11"
+      },
+      {
+        "amount": 18872991.0,
+        "agency": "Department of Defense",
+        "description": "FUTURE OPERATIONAL CAPABILITIES FOR THE US (FOCUS)",
+        "date": "2023-09-11"
+      },
+      {
+        "amount": 1985913.0,
+        "agency": "Department of Defense",
+        "description": "COMPACT HYPERSONIC MISSILE/EFFECTOR REACTIVE MATERIAL (CHYMERA) WARHEAD PROTOTYPE AND DEMONSTRATION",
+        "date": "2025-09-08"
+      }
+    ],
+    "lastUpdated": "2026-12-03"
+  },
+  {
+    "company": "Rocket Lab",
+    "totalGovValue": "$193M+",
+    "contractCount": 7,
+    "agencies": [
+      "National Aeronautics and Space Administration",
+      "Department of Defense"
+    ],
+    "recentContracts": [
+      {
+        "amount": 112000000.0,
+        "agency": "Department of Defense",
+        "description": "WILD IRIS",
+        "date": "2026-07-31"
+      },
+      {
+        "amount": 51598522.0,
+        "agency": "National Aeronautics and Space Administration",
+        "description": "VENTURE-CLASS ACQUISITION OF DEDICATED AND RIDESHARE (VADR) UMBRELLA TASK ORDER",
+        "date": "2023-03-29"
+      },
+      {
+        "amount": 28901223.0,
+        "agency": "National Aeronautics and Space Administration",
+        "description": "INTEGRATION AND FLIGHT OF THE T0433 GEOSPACE DYNAMICS CONSTELLATION TRAILBLAZER (GDC-T) PAYLOAD.",
+        "date": "2026-10-28"
+      },
+      {
+        "amount": 432665.0,
+        "agency": "National Aeronautics and Space Administration",
+        "description": "DEVELOP GEOSPACE DYNAMICS CONSTELLATION (GDC) TRAILBLAZER MISSION CONCEPTS THAT WILL ADDRESS THE OBJECTIVES OF A FUTURE IMPLEMENTATION PLAN IN ACCORDANCE WITH THE MANIFEST REQUIREMENTS DOCUMENT (MRD) ",
+        "date": "2026-05-28"
+      },
+      {
+        "amount": 390936.0,
+        "agency": "National Aeronautics and Space Administration",
+        "description": "MARS END-TO-END COMMUNICATION SERVICE ARCHITECTURES: STUDIES TO ADVANCE END-TO-END COMMUNICATION SOLUTIONS FOR MARS EXPLORATION, IDENTIFYING PERFORMANCE NEEDS AND COMMERCIAL SERVICE OPPORTUNITIES.",
+        "date": "2026-02-23"
+      }
+    ],
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Umbra",
     "totalGovValue": "$6M+",
     "contractCount": 7,
     "agencies": [
-      "Department of Defense",
-      "National Aeronautics and Space Administration"
+      "National Aeronautics and Space Administration",
+      "Department of Defense"
     ],
     "recentContracts": [
       {
@@ -766,15 +975,15 @@
         "date": "2026-09-30"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "ThinkOrbital",
     "totalGovValue": "$7M+",
     "contractCount": 7,
     "agencies": [
-      "Department of Defense",
-      "National Aeronautics and Space Administration"
+      "National Aeronautics and Space Administration",
+      "Department of Defense"
     ],
     "recentContracts": [
       {
@@ -808,50 +1017,7 @@
         "date": "2026-06-22"
       }
     ],
-    "lastUpdated": "2026-12-02"
-  },
-  {
-    "company": "Viken Detection",
-    "totalGovValue": "$5M+",
-    "contractCount": 7,
-    "agencies": [
-      "Department of Homeland Security",
-      "Department of Justice",
-      "Department of State"
-    ],
-    "recentContracts": [
-      {
-        "amount": 3087755.0,
-        "agency": "Department of State",
-        "description": "NEW CONTRACT IN THE AMOUNT OF $2,019,100.00 FOR MOBILE SCANNERS, WARRANTY, MAINTENANCE, AND TRAINING, WITH A PERFORMANCE PERIOD OF 08/25/2025 THROUGH 08/24/2026. THIS REQUIREMENT IS IN SUPPORT OF THE ",
-        "date": "2025-08-25"
-      },
-      {
-        "amount": 987085.0,
-        "agency": "Department of State",
-        "description": "NEW PURCHASE ORDER IN THE AMOUNT OF $987,085 FOR HANDHELD XRAY IMAGING SYSTEM WITH A PERFORMANCE PERIOD OF 04/23/26 TO 09/23/26. THIS REQUIREMENT IS IN SUPPORT OF THE INL SECTION AT THE U.S. EMBASSY B",
-        "date": "2026-04-23"
-      },
-      {
-        "amount": 395650.0,
-        "agency": "Department of Homeland Security",
-        "description": "THIS AWARD PROCURE VIKEN DETECTION XRAY FOR RAVEN UPGRADE FOR HSI SAC CHARLOTTE",
-        "date": "2026-09-24"
-      },
-      {
-        "amount": 181650.0,
-        "agency": "Department of State",
-        "description": "ACQUISITION OF HANDHELD X-RAY SCANNERS ON BEHALF OF U.S. EMBASSY QUITO, ECUADOR",
-        "date": "2023-07-06"
-      },
-      {
-        "amount": 104608.84,
-        "agency": "Department of Justice",
-        "description": "TITLE: FY26, STTS, VIKENS, $104,608.84 REQUESTOR: PAGE A HAMILTON AFT#: 2026-ST-0199 ITJA#: ITJA0017625 DELIVERY DATE: 10/10/2026",
-        "date": "2026-08-14"
-      }
-    ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Vector Defense",
@@ -862,7 +1028,7 @@
     ],
     "recentContracts": [
       {
-        "amount": 1794635.94,
+        "amount": 1698082.26,
         "agency": "Department of Defense",
         "description": "SUAS COURSES OF INSTRUCTION",
         "date": "2026-06-01"
@@ -892,48 +1058,7 @@
         "date": "2026-05-18"
       }
     ],
-    "lastUpdated": "2026-12-02"
-  },
-  {
-    "company": "Onebrief",
-    "totalGovValue": "$13M+",
-    "contractCount": 7,
-    "agencies": [
-      "Department of Defense"
-    ],
-    "recentContracts": [
-      {
-        "amount": 3500000.0,
-        "agency": "Department of Defense",
-        "description": "USSPACECOM J83 HAS A REQUIREMENT FOR A 12-MONTH BASE PERIOD OF COVERAGE AND ONE 12-MONTH OPTIONAL PERIOD OF COVERAGE FOR SBIR PHASE III ONEBRIEF SOFTWARE LICENSES.",
-        "date": "2025-08-05"
-      },
-      {
-        "amount": 3000000.0,
-        "agency": "Department of Defense",
-        "description": "ONEBRIEF SOFTWARE LICENSE FOR ACC",
-        "date": "2025-12-23"
-      },
-      {
-        "amount": 2499994.0,
-        "agency": "Department of Defense",
-        "description": "ENHANCED COLLABORATION LICENSES.",
-        "date": "2026-03-16"
-      },
-      {
-        "amount": 1950000.0,
-        "agency": "Department of Defense",
-        "description": "PKB COLLABORATIVE JOINT PLANNING SOFTWARE (ONEBRIEF) CENTCOM",
-        "date": "2025-09-16"
-      },
-      {
-        "amount": 1658607.0,
-        "agency": "Department of Defense",
-        "description": "PROGRESS REPORT #1 KICKOFF",
-        "date": "2023-08-23"
-      }
-    ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Cislune",
@@ -974,16 +1099,16 @@
         "date": "2026-09-30"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Nooks",
     "totalGovValue": "$56M+",
     "contractCount": 7,
     "agencies": [
+      "Executive Office of the President",
       "General Services Administration",
-      "Department of Defense",
-      "Executive Office of the President"
+      "Department of Defense"
     ],
     "recentContracts": [
       {
@@ -1017,11 +1142,11 @@
         "date": "2025-09-30"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Momentus",
-    "totalGovValue": "$11M+",
+    "totalGovValue": "$12M+",
     "contractCount": 7,
     "agencies": [
       "Department of Defense",
@@ -1029,13 +1154,13 @@
     ],
     "recentContracts": [
       {
-        "amount": 5444487.0,
+        "amount": 6001742.43,
         "agency": "National Aeronautics and Space Administration",
         "description": "INTEGRATION AND FLIGHT OF THE T0426 COMMERCIAL ORBITAL SYSTEM FOR MICROGRAVITY IN-SPACE CRYSTALLIZATION (COSMIC) PAYLOAD.",
         "date": "2025-09-26"
       },
       {
-        "amount": 3128585.0,
+        "amount": 3191239.0,
         "agency": "National Aeronautics and Space Administration",
         "description": "INTEGRATION AND FLIGHT OF THE T0428 JUNO ROTATING DETONATION ROCKET ENGINE",
         "date": "2025-09-29"
@@ -1059,141 +1184,15 @@
         "date": "2026-09-17"
       }
     ],
-    "lastUpdated": "2026-12-02"
-  },
-  {
-    "company": "Element Biosciences",
-    "totalGovValue": "$849K",
-    "contractCount": 7,
-    "agencies": [
-      "Department of Agriculture",
-      "Department of Health and Human Services",
-      "Department of the Interior"
-    ],
-    "recentContracts": [
-      {
-        "amount": 315090.0,
-        "agency": "Department of the Interior",
-        "description": "THE PURPOSE OF THIS ACQUISITION IS TO ENHANCE THE SHARED RESEARCH CAPABILITIES OF THE NATIONAL CANCER INSTITUTE (NCI), CENTER FOR CANCER RESEARCH (CCR), BY ACQUIRING AN ELEMENT BIOSCIENCES AVITI24 SEQ",
-        "date": "2026-09-23"
-      },
-      {
-        "amount": 148128.0,
-        "agency": "Department of Agriculture",
-        "description": "ELEMENT AVITI SEQUENCING REAGENTS (QUANTITY 120), AVITI 2X150 SEQUENCING KIT CB FREESTYLE HIGH OUTPUT, SKU 860-00013",
-        "date": "2026-09-03"
-      },
-      {
-        "amount": 135150.0,
-        "agency": "Department of Agriculture",
-        "description": "UPGRADE ELEMENT BIOSCIENCES AVITI MODEL# 710-00413, SERIAL# AV252902 PROPERTY # PP0000099026 TO AVITI 24 TO INCREASE SEQUENCE DATA CAPACITY.",
-        "date": "2026-07-09"
-      },
-      {
-        "amount": 99000.0,
-        "agency": "Department of Agriculture",
-        "description": "DEVICE UPGRADE KIT IDIQ 1232SA26D0020",
-        "date": "2026-09-14"
-      },
-      {
-        "amount": 65000.0,
-        "agency": "Department of Health and Human Services",
-        "description": "LAB EQUIPMENT SERVICE",
-        "date": "2024-09-17"
-      }
-    ],
-    "lastUpdated": "2026-12-02"
-  },
-  {
-    "company": "Rocket Lab",
-    "totalGovValue": "$193M+",
-    "contractCount": 6,
-    "agencies": [
-      "Department of Defense",
-      "National Aeronautics and Space Administration"
-    ],
-    "recentContracts": [
-      {
-        "amount": 112000000.0,
-        "agency": "Department of Defense",
-        "description": "WILD IRIS",
-        "date": "2026-07-31"
-      },
-      {
-        "amount": 51598522.0,
-        "agency": "National Aeronautics and Space Administration",
-        "description": "VENTURE-CLASS ACQUISITION OF DEDICATED AND RIDESHARE (VADR) UMBRELLA TASK ORDER",
-        "date": "2023-03-29"
-      },
-      {
-        "amount": 28901223.0,
-        "agency": "National Aeronautics and Space Administration",
-        "description": "INTEGRATION AND FLIGHT OF THE T0433 GEOSPACE DYNAMICS CONSTELLATION TRAILBLAZER (GDC-T) PAYLOAD.",
-        "date": "2026-10-28"
-      },
-      {
-        "amount": 432665.0,
-        "agency": "National Aeronautics and Space Administration",
-        "description": "DEVELOP GEOSPACE DYNAMICS CONSTELLATION (GDC) TRAILBLAZER MISSION CONCEPTS THAT WILL ADDRESS THE OBJECTIVES OF A FUTURE IMPLEMENTATION PLAN IN ACCORDANCE WITH THE MANIFEST REQUIREMENTS DOCUMENT (MRD) ",
-        "date": "2026-05-28"
-      },
-      {
-        "amount": 390936.0,
-        "agency": "National Aeronautics and Space Administration",
-        "description": "MARS END-TO-END COMMUNICATION SERVICE ARCHITECTURES: STUDIES TO ADVANCE END-TO-END COMMUNICATION SOLUTIONS FOR MARS EXPLORATION, IDENTIFYING PERFORMANCE NEEDS AND COMMERCIAL SERVICE OPPORTUNITIES.",
-        "date": "2026-02-23"
-      }
-    ],
-    "lastUpdated": "2026-12-02"
-  },
-  {
-    "company": "Parry Labs",
-    "totalGovValue": "$32M+",
-    "contractCount": 6,
-    "agencies": [
-      "Department of Defense"
-    ],
-    "recentContracts": [
-      {
-        "amount": 10598056.78,
-        "agency": "Department of Defense",
-        "description": "OMSA/C2 PROGRAM SUPPORT INCLUDING SW DELIVERY AND DELIVERY OF A-KIT AND B-KIT HARDWARE.",
-        "date": "2024-12-04"
-      },
-      {
-        "amount": 8541354.2,
-        "agency": "Department of Defense",
-        "description": "PHASE III SMALL BUSINESS INNOVATION RESEARCH FOR LEGION TO SUPPORT CPE MISSION AUTONOMY ABCS DEVELOPMENT EFFORTS. THIS PHASE III EFFORT IS DERIVED FROM, OR EXTENDS, EFFORTS BEING PERFORMED UNDER PHASE",
-        "date": "2026-07-27"
-      },
-      {
-        "amount": 7759405.5,
-        "agency": "Department of Defense",
-        "description": "MQ-1C OPEN MISSION SYSTEM ARCHITECTURE AND COMMAND AND CONTROL SYSTEMS",
-        "date": "2023-08-01"
-      },
-      {
-        "amount": 2834611.0,
-        "agency": "Department of Defense",
-        "description": "CONTRACTOR SHALL PERFORM WORK IN PER PERFORMANCE WORK STATEMENT (PWS) LISTED AS ATTACHMENT 1 IN SECTION J. ADDITIONAL DETAILS REGARDING DD1423, CONTRACT DATA REQUIREMENTS LIST ARE SPECIFIED AS EXHIBIT",
-        "date": "2025-09-05"
-      },
-      {
-        "amount": 1999464.56,
-        "agency": "Department of Defense",
-        "description": "SMALL BUSINESS INNOVATION RESEARCH, DIRECT TO PHASE II TOPIC A254-P030, XTECHOVERWATCH OPEN TOPIC",
-        "date": "2026-01-19"
-      }
-    ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Starfish Space",
     "totalGovValue": "$98M+",
     "contractCount": 6,
     "agencies": [
-      "Department of Defense",
-      "National Aeronautics and Space Administration"
+      "National Aeronautics and Space Administration",
+      "Department of Defense"
     ],
     "recentContracts": [
       {
@@ -1227,7 +1226,7 @@
         "date": "2026-08-05"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Epsilon3",
@@ -1268,18 +1267,103 @@
         "date": "2026-07-02"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
+  },
+  {
+    "company": "Interlune",
+    "totalGovValue": "$9M+",
+    "contractCount": 6,
+    "agencies": [
+      "Department of Defense",
+      "National Aeronautics and Space Administration"
+    ],
+    "recentContracts": [
+      {
+        "amount": 6893204.0,
+        "agency": "National Aeronautics and Space Administration",
+        "description": "SBIR PHASE III - INTERLUNE CORPORATION - PROSPECT MOON: A LUNAR RESOURCE TECHNOLOGY DEMONSTRATION AND PROSPECTING MISSION",
+        "date": "2026-03-02"
+      },
+      {
+        "amount": 1249990.0,
+        "agency": "Department of Defense",
+        "description": "STRENGTHEN DEFENSE INDUSTRIAL BASE SUPPLY CHAIN RESILIENCY FOR CRITICAL MATERIALS (HELIUM-3)",
+        "date": "2025-08-26"
+      },
+      {
+        "amount": 150000.0,
+        "agency": "National Aeronautics and Space Administration",
+        "description": "I04.01-0109 - MASS-OPTIMIZED ROTARY ACTUATORS FOR SCALABLE SPACE ROBOTICS: A COTS-BASED APPROACH",
+        "date": "2026-06-18"
+      },
+      {
+        "amount": 150000.0,
+        "agency": "National Aeronautics and Space Administration",
+        "description": "STTR PHASE I SCALABLE IMPLEMENT FOR LUNAR TRENCHING",
+        "date": "2026-01-27"
+      },
+      {
+        "amount": 75000.0,
+        "agency": "Department of Defense",
+        "description": "SUPERCONDUCTING POWER ACCUMULATOR AND RELEASE KIT (SPARK)",
+        "date": "2026-07-31"
+      }
+    ],
+    "lastUpdated": "2026-12-03"
+  },
+  {
+    "company": "GelSight",
+    "totalGovValue": "$4M+",
+    "contractCount": 6,
+    "agencies": [
+      "National Aeronautics and Space Administration",
+      "Department of Commerce",
+      "Department of Defense"
+    ],
+    "recentContracts": [
+      {
+        "amount": 2000000.0,
+        "agency": "Department of Defense",
+        "description": "THIS IS A SEQUENTIAL PHASE II REQUIREMENT ARISING UNDER SBIR TOPIC NSF 17 544 HIGH-RESOLUTION DIGITAL TACTILE SENSORS FOR STREAMLINED MAINTENANCE WORKFLOWS FUNDING FOR: TACFI GELSIGHT, INC. PY25.2PROP",
+        "date": "2025-06-20"
+      },
+      {
+        "amount": 1250000.0,
+        "agency": "Department of Defense",
+        "description": "COMPACT TACTILE FINGERTIPS FOR INTELLIGENT GRASPING IN INDUSTRIAL ENVIRONMENTS",
+        "date": "2025-10-23"
+      },
+      {
+        "amount": 89200.0,
+        "agency": "Department of Defense",
+        "description": "GELSIGHT COTS SOFTWARE SUITE SUPPORT AS A SUPPLY ITEM AS SHOWN IN ATTACHED PRODUCT DESCRIPTION",
+        "date": "2026-08-20"
+      },
+      {
+        "amount": 59250.0,
+        "agency": "Department of Commerce",
+        "description": "OU68-FY26-360-NEW FORENSIC TOOLMARK ANALYSIS (GELSIGHT)",
+        "date": "2026-07-13"
+      },
+      {
+        "amount": 56750.0,
+        "agency": "National Aeronautics and Space Administration",
+        "description": "GELSIGHT GS MOBILE SYSTEM PURCHASE",
+        "date": "2026-04-29"
+      }
+    ],
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Varda Space Industries",
-    "totalGovValue": "$41M+",
+    "totalGovValue": "$44M+",
     "contractCount": 5,
     "agencies": [
       "Department of Defense"
     ],
     "recentContracts": [
       {
-        "amount": 27000633.0,
+        "amount": 29664582.0,
         "agency": "Department of Defense",
         "description": "STRATFI, SMALL BUSINESS INNOVATIVE RESEARCH, ECONOMICAL REENTRY CAPSULES FOR HYPERSONIC TESTING",
         "date": "2023-05-16"
@@ -1309,18 +1393,60 @@
         "date": "2025-12-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
+  },
+  {
+    "company": "Capella Space",
+    "totalGovValue": "$14M+",
+    "contractCount": 5,
+    "agencies": [
+      "National Aeronautics and Space Administration",
+      "Department of Defense"
+    ],
+    "recentContracts": [
+      {
+        "amount": 9998447.45,
+        "agency": "Department of Defense",
+        "description": "SYNTHETIC APERTURE RADAR FOR GOVERNMENT OPERATIONS (SARGO)",
+        "date": "2024-09-01"
+      },
+      {
+        "amount": 2971006.0,
+        "agency": "Department of Defense",
+        "description": "CAPELLA SPACE CORPORATION U.S. COMMERCIAL SYNTHETIC APERTURE RADAR (SAR) OPTICAL INTER-SATELLITE LINK (OISL) TO SDA TRANCHE 0 TRANSPORT LAYER DEMO.",
+        "date": "2021-06-15"
+      },
+      {
+        "amount": 913300.0,
+        "agency": "National Aeronautics and Space Administration",
+        "description": "CSDA PROGRAM - SAR TASK ORDER",
+        "date": "2026-09-30"
+      },
+      {
+        "amount": 209360.0,
+        "agency": "National Aeronautics and Space Administration",
+        "description": "COMMERCIAL SATELLITE DATA ACQUISITION (CSDA) PROGRAM. TASK ORDER FOR DISASTER RESPONSE SATELLITE DATA",
+        "date": "2025-11-25"
+      },
+      {
+        "amount": 500.0,
+        "agency": "Department of Defense",
+        "description": "SCALABLE HOMELAND INNOVATIVE ENTERPRISE LAYERED DEFENSE (SHIELD) INITIAL ORDER.",
+        "date": "2025-12-29"
+      }
+    ],
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Boston Dynamics",
     "totalGovValue": "$2M+",
     "contractCount": 5,
     "agencies": [
-      "Department of Homeland Security",
-      "Department of Commerce",
-      "Department of Health and Human Services",
+      "Department of Justice",
       "Department of Agriculture",
-      "Department of Justice"
+      "Department of Commerce",
+      "Department of Homeland Security",
+      "Department of Health and Human Services"
     ],
     "recentContracts": [
       {
@@ -1338,7 +1464,7 @@
       {
         "amount": 308680.0,
         "agency": "Department of Justice",
-        "description": "MISSION CRITICAL - APPREHENDING FUGITIVES SOG: SPOT MOBILE ROBOT & KIT  CF: APC-FY26-000303",
+        "description": "MISSION CRITICAL - APPREHENDING FUGITIVES\\NSOG: SPOT MOBILE ROBOT & KIT \\NCF: APC-FY26-000303",
         "date": "2026-08-20"
       },
       {
@@ -1354,7 +1480,7 @@
         "date": "2026-04-19"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Quantum Space",
@@ -1395,7 +1521,7 @@
         "date": "2025-12-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Darkhive",
@@ -1436,7 +1562,7 @@
         "date": "2025-09-16"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Deepnight",
@@ -1477,19 +1603,19 @@
         "date": "2026-04-01"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Aalyria",
     "totalGovValue": "$3M+",
     "contractCount": 5,
     "agencies": [
-      "Department of Defense",
-      "National Aeronautics and Space Administration"
+      "National Aeronautics and Space Administration",
+      "Department of Defense"
     ],
     "recentContracts": [
       {
-        "amount": 1200000.0,
+        "amount": 1200172.0,
         "agency": "Department of Defense",
         "description": "RESEARCH, DESIGN, DEVELOPMENT, AND TESTING OF A NEXTGENERATION FREESPACE OPTICAL MODEM PROTOTYPE, INCLUDING ENGINEERING SERVICES, PROTOTYPE FABRICATION, INTEGRATION, AND DEMONSTRATION ACROSS A TWOPHAS",
         "date": "2026-03-20"
@@ -1519,7 +1645,48 @@
         "date": "2025-12-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
+  },
+  {
+    "company": "Overland AI",
+    "totalGovValue": "$23M+",
+    "contractCount": 5,
+    "agencies": [
+      "Department of Defense"
+    ],
+    "recentContracts": [
+      {
+        "amount": 14305444.91,
+        "agency": "Department of Defense",
+        "description": "DOW SBIR ART PROGRAM PH II EFFORT OVERLAND AI, SBIR TOPIC A244-003 PMT N68335-26-NORFP-A0T0000-0558",
+        "date": "2026-08-18"
+      },
+      {
+        "amount": 2241642.0,
+        "agency": "Department of Defense",
+        "description": "SMALL BUSINESS INNOVATION RESEARCH PHASE II",
+        "date": "2025-05-16"
+      },
+      {
+        "amount": 1999989.25,
+        "agency": "Department of Defense",
+        "description": "SBIR DIRECT TO PHASE II TOPIC # A254-020 OVERLAND AI INC",
+        "date": "2026-04-15"
+      },
+      {
+        "amount": 1999876.04,
+        "agency": "Department of Defense",
+        "description": "SMALL BUSINESS INNOVATIVE RESEARCH (SBIR) DIRECT TO PHASE II (D2PHII), TOPIC # A254-008, OVERLAND AI INC",
+        "date": "2025-08-29"
+      },
+      {
+        "amount": 1999822.85,
+        "agency": "Department of Defense",
+        "description": "SMALL BUSINESS INNOVATION RESEARCH, DIRECT TO PHASE II TOPIC A254-P030, XTECHOVERWATCH OPEN TOPIC",
+        "date": "2026-01-19"
+      }
+    ],
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Ursa Major Technologies",
@@ -1560,15 +1727,15 @@
         "date": "2025-12-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Inversion Space",
     "totalGovValue": "$20M+",
     "contractCount": 5,
     "agencies": [
-      "Department of Defense",
-      "National Aeronautics and Space Administration"
+      "National Aeronautics and Space Administration",
+      "Department of Defense"
     ],
     "recentContracts": [
       {
@@ -1602,15 +1769,56 @@
         "date": "2025-12-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
+  },
+  {
+    "company": "Sofar Ocean",
+    "totalGovValue": "$7M+",
+    "contractCount": 5,
+    "agencies": [
+      "Department of Defense"
+    ],
+    "recentContracts": [
+      {
+        "amount": 3144070.0,
+        "agency": "Department of Defense",
+        "description": "OBSERVATION AND PREDICTIVE MODELING OF OCEAN WEATHER USING DISTRIBUTED OCEAN NETWORKS",
+        "date": "2025-03-12"
+      },
+      {
+        "amount": 2497493.0,
+        "agency": "Department of Defense",
+        "description": "MODULAR BRISTLEMOUTH PLATFORMS TO SUPPORT AUTONOMOUS MARINE PLATFORMS",
+        "date": "2026-07-31"
+      },
+      {
+        "amount": 880000.0,
+        "agency": "Department of Defense",
+        "description": "COMMERCIAL DISTRIBUTED OCEAN DATA AS A SERVICE (DAAS) IN SUPPORT OF NAVOCEANO.",
+        "date": "2026-07-28"
+      },
+      {
+        "amount": 336307.0,
+        "agency": "Department of Defense",
+        "description": "AIR DEPLOYABLE SPOTTER BUOYS",
+        "date": "2025-09-19"
+      },
+      {
+        "amount": 13299.89,
+        "agency": "Department of Defense",
+        "description": "4523055039 SPOTTER SOLAR WAVE BUOY",
+        "date": "2026-03-09"
+      }
+    ],
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "CesiumAstro",
     "totalGovValue": "$5M+",
     "contractCount": 5,
     "agencies": [
-      "Department of Defense",
-      "National Aeronautics and Space Administration"
+      "National Aeronautics and Space Administration",
+      "Department of Defense"
     ],
     "recentContracts": [
       {
@@ -1644,7 +1852,7 @@
         "date": "2025-12-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Vantage Robotics",
@@ -1685,52 +1893,104 @@
         "date": "2026-03-31"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
-    "company": "Capella Space",
-    "totalGovValue": "$11M+",
-    "contractCount": 4,
+    "company": "Specter Aerospace",
+    "totalGovValue": "$18M+",
+    "contractCount": 5,
     "agencies": [
-      "Department of Defense",
-      "National Aeronautics and Space Administration"
+      "Department of Defense"
     ],
     "recentContracts": [
       {
-        "amount": 9998447.45,
+        "amount": 10754850.0,
         "agency": "Department of Defense",
-        "description": "SYNTHETIC APERTURE RADAR FOR GOVERNMENT OPERATIONS (SARGO)",
-        "date": "2024-09-01"
+        "description": "SBIR SECOND PHASE II HIGH MACH AIRBREATHING TARGET (HMAT)",
+        "date": "2025-09-11"
       },
       {
-        "amount": 913300.0,
-        "agency": "National Aeronautics and Space Administration",
-        "description": "CSDA PROGRAM - SAR TASK ORDER",
-        "date": "2026-09-30"
-      },
-      {
-        "amount": 209360.0,
-        "agency": "National Aeronautics and Space Administration",
-        "description": "COMMERCIAL SATELLITE DATA ACQUISITION (CSDA) PROGRAM. TASK ORDER FOR DISASTER RESPONSE SATELLITE DATA",
-        "date": "2025-11-25"
-      },
-      {
-        "amount": 500.0,
+        "amount": 3086259.83,
         "agency": "Department of Defense",
-        "description": "SCALABLE HOMELAND INNOVATIVE ENTERPRISE LAYERED DEFENSE (SHIELD) INITIAL ORDER.",
-        "date": "2025-12-29"
+        "description": "RESEARCH AND DEVELOPMENT",
+        "date": "2025-09-02"
+      },
+      {
+        "amount": 1999184.29,
+        "agency": "Department of Defense",
+        "description": "TACTICAL FUNDING INCREASE (TACFI) FOR INITIAL CONCEPT DEVELOPMENT, RISK REDUCTION AND ROCKET FLIGHT TESTS FOR LCAAM (LONG-RANGE COMPACT AIR TO AIR MISSILE), A LOW-COST, LONG-RANGE AIRBREATHING EFFECTO",
+        "date": "2026-01-21"
+      },
+      {
+        "amount": 1978749.0,
+        "agency": "Department of Defense",
+        "description": "HITMAN: HYPERSONIC INTERCEPTOR FOR MANEUVERING SYSTEMS",
+        "date": "2025-09-11"
+      },
+      {
+        "amount": 147257.83,
+        "agency": "Department of Defense",
+        "description": "HYPERSONIC TESTING FACILITY SERVICES TO SUPPORT MACH 3-6 OPERATION UTILIZING A SPECTER-DEVELOPED METHANE-OXYGEN VITIATOR",
+        "date": "2026-08-24"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
+  },
+  {
+    "company": "Rhea Space Activity",
+    "totalGovValue": "$9M+",
+    "contractCount": 5,
+    "agencies": [
+      "Department of Defense"
+    ],
+    "recentContracts": [
+      {
+        "amount": 3399956.95,
+        "agency": "Department of Defense",
+        "description": "SBIR PHASE II, TOPIC X22-PDCS01: SKY AUGER: A DEEP SPACE-DERIVED GPS-DENIED OPTIC NAVIGATION SYSTEM FOR USAF REENTRY VEHICLES",
+        "date": "2022-09-15"
+      },
+      {
+        "amount": 1899998.19,
+        "agency": "Department of Defense",
+        "description": "SF243-D018 SPACE SUSTAINMENT / MANEUVER: ADVANCING STRATEGIC SUPERIORITY IN ORBITAL OPERATIONS. TO ESTABLISH A ROBUST AND SUSTAINABLE FRAMEWORK TO FACILITATE MOVEMENT WITHIN THE SPACE DOMAIN ACROSS AL",
+        "date": "2025-05-01"
+      },
+      {
+        "amount": 1799999.0,
+        "agency": "Department of Defense",
+        "description": "D2P2 SBIR AI-CONTROLLED HIGH-ALTITUDE BALLOONS AND SURFACE VESSEL SDA",
+        "date": "2025-04-23"
+      },
+      {
+        "amount": 1314910.74,
+        "agency": "Department of Defense",
+        "description": "SMALL BUSINESS TECHNOLOGY TRANSFER PHASE II, TOPIC A23B-T001, PASSIVE RANGING FOR FIRE CONTROL UNDER DAY AND NIGHT CONDITIONS. THIS CONTINUES THE EFFORT CONDUCTED UNDER PHASE I STTR W15QKN-24-C-0044.",
+        "date": "2026-04-20"
+      },
+      {
+        "amount": 239996.0,
+        "agency": "Department of Defense",
+        "description": "873AUTHORITY",
+        "date": "2025-07-21"
+      }
+    ],
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Scale AI",
-    "totalGovValue": "$10M+",
+    "totalGovValue": "$17M+",
     "contractCount": 4,
     "agencies": [
       "Department of Defense"
     ],
     "recentContracts": [
+      {
+        "amount": 9769133.0,
+        "agency": "Department of Defense",
+        "description": "ARTIFICIAL INTELLIGENCE SUPPORT FOR BASIC AND APPLIED RESEARCH OF THE ARMY RESEARCH LABORATORY",
+        "date": "2025-08-26"
+      },
       {
         "amount": 5064551.0,
         "agency": "Department of Defense",
@@ -1738,15 +1998,9 @@
         "date": "2026-02-27"
       },
       {
-        "amount": 2882872.0,
-        "agency": "Department of Defense",
-        "description": "ARTIFICIAL INTELLIGENCE SUPPORT FOR BASIC AND APPLIED RESEARCH OF THE ARMY RESEARCH LABORATORY",
-        "date": "2025-08-26"
-      },
-      {
         "amount": 2473818.0,
         "agency": "Department of Defense",
-        "description": "BASE YEAR TASK ORDER AWARDED TO SCALE AI UNDER THEIR INDEFINITE DELIVERY INDEFINITE QUANTITY IDIQ FOR EMERGENT IVBAA0001-22 HACKATHON AMENDMENT 15 FOR LARGE LANGUAGE MODELS (LLM) FOR THE DEFENSE LOGIS",
+        "description": "BASE YEAR TASK ORDER AWARDED TO SCALE AI UNDER THEIR INDEFINITE DELIVERY INDEFINITE QUANTITY IDIQ FOR EMERGENT IVBAA0001-22 HACKATHON AMENDMENT 15 FOR LARGE LANGUAGE MODELS (LLM)\\NFOR THE DEFENSE LOGI",
         "date": "2024-09-27"
       },
       {
@@ -1756,15 +2010,51 @@
         "date": "2025-12-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
+  },
+  {
+    "company": "Ginkgo Bioworks",
+    "totalGovValue": "$90M+",
+    "contractCount": 4,
+    "agencies": [
+      "Department of Health and Human Services",
+      "Department of Defense"
+    ],
+    "recentContracts": [
+      {
+        "amount": 77991554.11,
+        "agency": "Department of Health and Human Services",
+        "description": "TRAVELER-BASED GENOMIC SURVEILLANCE PROGRAM",
+        "date": "2025-02-28"
+      },
+      {
+        "amount": 5206738.0,
+        "agency": "Department of Defense",
+        "description": "DARPA ICE CONTROL FOR COLD ENVIRONMENTS (ICE)",
+        "date": "2024-01-26"
+      },
+      {
+        "amount": 3830427.24,
+        "agency": "Department of Health and Human Services",
+        "description": "TEST SURGE AND DATA SHARING MULTIPLE AWARD IDIQ",
+        "date": "2024-09-06"
+      },
+      {
+        "amount": 3199875.0,
+        "agency": "Department of Health and Human Services",
+        "description": "METAGENOMIC NEXT-GENERATION SEQUENCING (MNGS)",
+        "date": "2026-05-03"
+      }
+    ],
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Viridian Space",
     "totalGovValue": "$4M+",
     "contractCount": 4,
     "agencies": [
-      "Department of Defense",
-      "National Aeronautics and Space Administration"
+      "National Aeronautics and Space Administration",
+      "Department of Defense"
     ],
     "recentContracts": [
       {
@@ -1792,24 +2082,24 @@
         "date": "2026-09-30"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Turion Space",
-    "totalGovValue": "$24M+",
+    "totalGovValue": "$25M+",
     "contractCount": 4,
     "agencies": [
       "Department of Defense"
     ],
     "recentContracts": [
       {
-        "amount": 21974594.01,
+        "amount": 22974594.01,
         "agency": "Department of Defense",
         "description": "TURION SBIR PHASE II",
         "date": "2024-12-18"
       },
       {
-        "amount": 1899218.07,
+        "amount": 1574218.07,
         "agency": "Department of Defense",
         "description": "TURION SPACE CORP IS FOCUSED ON DEVELOPMENT OF RESILIENT SPACE SOLUTIONS, STARTING WITH PERSISTENT INTELLIGENCE, SURVEILLANCE AND RECONNAISSANCE (ISR) AND IN-SPACE MOBILITY AND RELOCATION SERVICES.",
         "date": "2024-06-07"
@@ -1827,7 +2117,7 @@
         "date": "2025-12-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Array Labs",
@@ -1862,42 +2152,7 @@
         "date": "2025-08-19"
       }
     ],
-    "lastUpdated": "2026-12-02"
-  },
-  {
-    "company": "Overland AI",
-    "totalGovValue": "$8M+",
-    "contractCount": 4,
-    "agencies": [
-      "Department of Defense"
-    ],
-    "recentContracts": [
-      {
-        "amount": 2241642.0,
-        "agency": "Department of Defense",
-        "description": "SMALL BUSINESS INNOVATION RESEARCH PHASE II",
-        "date": "2025-05-16"
-      },
-      {
-        "amount": 1999989.25,
-        "agency": "Department of Defense",
-        "description": "SBIR DIRECT TO PHASE II TOPIC # A254-020 OVERLAND AI INC",
-        "date": "2026-04-15"
-      },
-      {
-        "amount": 1999876.04,
-        "agency": "Department of Defense",
-        "description": "SMALL BUSINESS INNOVATIVE RESEARCH (SBIR) DIRECT TO PHASE II (D2PHII), TOPIC # A254-008, OVERLAND AI INC",
-        "date": "2025-08-29"
-      },
-      {
-        "amount": 1999822.85,
-        "agency": "Department of Defense",
-        "description": "SMALL BUSINESS INNOVATION RESEARCH, DIRECT TO PHASE II TOPIC A254-P030, XTECHOVERWATCH OPEN TOPIC",
-        "date": "2026-01-19"
-      }
-    ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Rhoman Aerospace",
@@ -1932,7 +2187,7 @@
         "date": "2025-05-23"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Long Wall",
@@ -1967,15 +2222,15 @@
         "date": "2025-12-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Gravitics",
     "totalGovValue": "$9M+",
     "contractCount": 4,
     "agencies": [
-      "Department of Defense",
-      "National Aeronautics and Space Administration"
+      "National Aeronautics and Space Administration",
+      "Department of Defense"
     ],
     "recentContracts": [
       {
@@ -2003,7 +2258,43 @@
         "date": "2026-01-21"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
+  },
+  {
+    "company": "Lunar Outpost",
+    "totalGovValue": "$151M+",
+    "contractCount": 4,
+    "agencies": [
+      "Department of Defense",
+      "National Aeronautics and Space Administration"
+    ],
+    "recentContracts": [
+      {
+        "amount": 142998245.0,
+        "agency": "National Aeronautics and Space Administration",
+        "description": "THE LUNAR TERRAIN VEHICLE SERVICES (LTVS) HIGH ACHIEVABILITY MISSION CAMPAIGN IS A SERIES OF PHASED, MISSION UNIQUE, TASK ORDERS AIMED TO ACCELERATE DELIVERY OF LTV CAPABILITY FOR NEAR TERM LUNAR EXPL",
+        "date": "2026-05-26"
+      },
+      {
+        "amount": 7433663.0,
+        "agency": "Department of Defense",
+        "description": "MOBILE AUTONOMOUS ROBOTIC SWARMS",
+        "date": "2024-07-30"
+      },
+      {
+        "amount": 500000.0,
+        "agency": "Department of Defense",
+        "description": "FOCUSED MISSION STUDY ON MODULAR CISLUNAR LOGISTICS ARCHITECTURE",
+        "date": "2026-09-14"
+      },
+      {
+        "amount": 500.0,
+        "agency": "Department of Defense",
+        "description": "SCALABLE HOMELAND INNOVATIVE ENTERPRISE LAYERED DEFENSE (SHIELD) INITIAL ORDER.",
+        "date": "2025-12-29"
+      }
+    ],
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Portal Space Systems",
@@ -2038,85 +2329,15 @@
         "date": "2025-12-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
-  },
-  {
-    "company": "Interlune",
-    "totalGovValue": "$7M+",
-    "contractCount": 4,
-    "agencies": [
-      "National Aeronautics and Space Administration"
-    ],
-    "recentContracts": [
-      {
-        "amount": 6893204.0,
-        "agency": "National Aeronautics and Space Administration",
-        "description": "SBIR PHASE III - INTERLUNE CORPORATION - PROSPECT MOON: A LUNAR RESOURCE TECHNOLOGY DEMONSTRATION AND PROSPECTING MISSION",
-        "date": "2026-03-02"
-      },
-      {
-        "amount": 150000.0,
-        "agency": "National Aeronautics and Space Administration",
-        "description": "I04.01-0109 - MASS-OPTIMIZED ROTARY ACTUATORS FOR SCALABLE SPACE ROBOTICS: A COTS-BASED APPROACH",
-        "date": "2026-06-18"
-      },
-      {
-        "amount": 150000.0,
-        "agency": "National Aeronautics and Space Administration",
-        "description": "STTR PHASE I SCALABLE IMPLEMENT FOR LUNAR TRENCHING",
-        "date": "2026-01-27"
-      },
-      {
-        "amount": 0,
-        "agency": "National Aeronautics and Space Administration",
-        "description": "STTR PHASE I SCALABLE IMPLEMENT FOR LUNAR TRENCHING",
-        "date": "2025-09-29"
-      }
-    ],
-    "lastUpdated": "2026-12-02"
-  },
-  {
-    "company": "Specter Aerospace",
-    "totalGovValue": "$10M+",
-    "contractCount": 4,
-    "agencies": [
-      "Department of Defense"
-    ],
-    "recentContracts": [
-      {
-        "amount": 3086259.83,
-        "agency": "Department of Defense",
-        "description": "RESEARCH AND DEVELOPMENT",
-        "date": "2025-09-02"
-      },
-      {
-        "amount": 2996948.0,
-        "agency": "Department of Defense",
-        "description": "SBIR SECOND PHASE II HIGH MACH AIRBREATHING TARGET (HMAT)",
-        "date": "2025-09-11"
-      },
-      {
-        "amount": 1999184.29,
-        "agency": "Department of Defense",
-        "description": "TACTICAL FUNDING INCREASE (TACFI) FOR INITIAL CONCEPT DEVELOPMENT, RISK REDUCTION AND ROCKET FLIGHT TESTS FOR LCAAM (LONG-RANGE COMPACT AIR TO AIR MISSILE), A LOW-COST, LONG-RANGE AIRBREATHING EFFECTO",
-        "date": "2026-01-21"
-      },
-      {
-        "amount": 1978749.0,
-        "agency": "Department of Defense",
-        "description": "HITMAN: HYPERSONIC INTERCEPTOR FOR MANEUVERING SYSTEMS",
-        "date": "2025-09-11"
-      }
-    ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Odys Aviation",
     "totalGovValue": "$4M+",
     "contractCount": 4,
     "agencies": [
-      "Department of Defense",
-      "National Aeronautics and Space Administration"
+      "National Aeronautics and Space Administration",
+      "Department of Defense"
     ],
     "recentContracts": [
       {
@@ -2144,16 +2365,86 @@
         "date": "2026-09-30"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
+  },
+  {
+    "company": "Titan Dynamics",
+    "totalGovValue": "$237K",
+    "contractCount": 4,
+    "agencies": [
+      "Department of Defense"
+    ],
+    "recentContracts": [
+      {
+        "amount": 98205.69,
+        "agency": "Department of Defense",
+        "description": "AFCENT BATTLE LAB DRONE SMOKE RED AIR SWARM DRONES",
+        "date": "2026-08-28"
+      },
+      {
+        "amount": 89400.0,
+        "agency": "Department of Defense",
+        "description": "S2P2: UAS: W911S226U3022",
+        "date": "2026-05-05"
+      },
+      {
+        "amount": 49680.11,
+        "agency": "Department of Defense",
+        "description": "S2P2: UAS SOLICITATION # W911S226U2390",
+        "date": "2026-02-19"
+      },
+      {
+        "amount": 0,
+        "agency": "Department of Defense",
+        "description": "S2P2: UAS: W911S226U3022",
+        "date": "2026-05-01"
+      }
+    ],
+    "lastUpdated": "2026-12-03"
+  },
+  {
+    "company": "Purple Rhombus",
+    "totalGovValue": "$3M+",
+    "contractCount": 4,
+    "agencies": [
+      "Department of Defense"
+    ],
+    "recentContracts": [
+      {
+        "amount": 1865202.9,
+        "agency": "Department of Defense",
+        "description": "MASS PRODUCTION OF UNMANNED AIRCRAFT SYSTEMS (UAS)",
+        "date": "2025-12-18"
+      },
+      {
+        "amount": 1248040.0,
+        "agency": "Department of Defense",
+        "description": "AFFORDABLE AUTONOMOUS MASS",
+        "date": "2024-06-11"
+      },
+      {
+        "amount": 311403.41,
+        "agency": "Department of Defense",
+        "description": "I CORPS REQUIRES A PRODUCTION-READY, NATIONAL DEFENSE AUTHORIZATION ACT (NDAA)-COMPLIANT GROUP 2 UAS CAPABILITY FOR GOVERNMENT OPERATIONAL ASSESSMENT. THE GRACKLE CTOL CAN BE CONFIGURED WITH LANDING G",
+        "date": "2026-09-25"
+      },
+      {
+        "amount": 500.0,
+        "agency": "Department of Defense",
+        "description": "SCALABLE HOMELAND INNOVATIVE ENTERPRISE LAYERED DEFENSE (SHIELD) INITIAL ORDER.",
+        "date": "2025-12-29"
+      }
+    ],
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "RaySecur",
     "totalGovValue": "$2M+",
     "contractCount": 4,
     "agencies": [
-      "Department of Defense",
+      "Department of Justice",
       "Department of Homeland Security",
-      "Department of Justice"
+      "Department of Defense"
     ],
     "recentContracts": [
       {
@@ -2177,83 +2468,11 @@
       {
         "amount": 33645.36,
         "agency": "Department of Justice",
-        "description": "FY26 MAILSECUR MAINTENANCE POP: 9/21/2026 - 9/20/2027",
+        "description": "FY26 MAILSECUR MAINTENANCE\\NPOP: 9/21/2026 - 9/20/2027",
         "date": "2026-09-21"
       }
     ],
-    "lastUpdated": "2026-12-02"
-  },
-  {
-    "company": "Rhea Space Activity",
-    "totalGovValue": "$5M+",
-    "contractCount": 4,
-    "agencies": [
-      "Department of Defense"
-    ],
-    "recentContracts": [
-      {
-        "amount": 1899998.19,
-        "agency": "Department of Defense",
-        "description": "SF243-D018 SPACE SUSTAINMENT / MANEUVER: ADVANCING STRATEGIC SUPERIORITY IN ORBITAL OPERATIONS. TO ESTABLISH A ROBUST AND SUSTAINABLE FRAMEWORK TO FACILITATE MOVEMENT WITHIN THE SPACE DOMAIN ACROSS AL",
-        "date": "2025-05-01"
-      },
-      {
-        "amount": 1799999.0,
-        "agency": "Department of Defense",
-        "description": "D2P2 SBIR AI-CONTROLLED HIGH-ALTITUDE BALLOONS AND SURFACE VESSEL SDA",
-        "date": "2025-04-23"
-      },
-      {
-        "amount": 1314910.74,
-        "agency": "Department of Defense",
-        "description": "SMALL BUSINESS TECHNOLOGY TRANSFER PHASE II, TOPIC A23B-T001, PASSIVE RANGING FOR FIRE CONTROL UNDER DAY AND NIGHT CONDITIONS. THIS CONTINUES THE EFFORT CONDUCTED UNDER PHASE I STTR W15QKN-24-C-0044.",
-        "date": "2026-04-20"
-      },
-      {
-        "amount": 239996.0,
-        "agency": "Department of Defense",
-        "description": "873AUTHORITY",
-        "date": "2025-07-21"
-      }
-    ],
-    "lastUpdated": "2026-12-02"
-  },
-  {
-    "company": "GelSight",
-    "totalGovValue": "$3M+",
-    "contractCount": 4,
-    "agencies": [
-      "Department of Defense",
-      "National Aeronautics and Space Administration",
-      "Department of Commerce"
-    ],
-    "recentContracts": [
-      {
-        "amount": 2000000.0,
-        "agency": "Department of Defense",
-        "description": "THIS IS A SEQUENTIAL PHASE II REQUIREMENT ARISING UNDER SBIR TOPIC NSF 17 544 HIGH-RESOLUTION DIGITAL TACTILE SENSORS FOR STREAMLINED MAINTENANCE WORKFLOWS FUNDING FOR: TACFI GELSIGHT, INC. PY25.2PROP",
-        "date": "2025-06-20"
-      },
-      {
-        "amount": 1250000.0,
-        "agency": "Department of Defense",
-        "description": "COMPACT TACTILE FINGERTIPS FOR INTELLIGENT GRASPING IN INDUSTRIAL ENVIRONMENTS",
-        "date": "2025-10-23"
-      },
-      {
-        "amount": 59250.0,
-        "agency": "Department of Commerce",
-        "description": "OU68-FY26-360-NEW FORENSIC TOOLMARK ANALYSIS (GELSIGHT)",
-        "date": "2026-07-13"
-      },
-      {
-        "amount": 56750.0,
-        "agency": "National Aeronautics and Space Administration",
-        "description": "GELSIGHT GS MOBILE SYSTEM PURCHASE",
-        "date": "2026-04-29"
-      }
-    ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Primordial Labs",
@@ -2288,7 +2507,7 @@
         "date": "2026-06-22"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Saronic",
@@ -2317,7 +2536,7 @@
         "date": "2025-12-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Relativity Space",
@@ -2347,36 +2566,36 @@
         "date": "2026-08-18"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
-    "company": "Ginkgo Bioworks",
-    "totalGovValue": "$85M+",
+    "company": "Sandtable",
+    "totalGovValue": "$3M+",
     "contractCount": 3,
     "agencies": [
-      "Department of Health and Human Services"
+      "Department of Defense"
     ],
     "recentContracts": [
       {
-        "amount": 77991554.11,
-        "agency": "Department of Health and Human Services",
-        "description": "TRAVELER-BASED GENOMIC SURVEILLANCE PROGRAM",
-        "date": "2025-02-28"
+        "amount": 1999495.84,
+        "agency": "Department of Defense",
+        "description": "SMALL BUSINESS INNOVATION RESEARCH, DIRECT TO PHASE II TOPIC A254-P030, XTECHOVERWATCH OPEN TOPIC",
+        "date": "2026-01-19"
       },
       {
-        "amount": 3830427.24,
-        "agency": "Department of Health and Human Services",
-        "description": "TEST SURGE AND DATA SHARING MULTIPLE AWARD IDIQ",
-        "date": "2024-09-06"
+        "amount": 1101744.0,
+        "agency": "Department of Defense",
+        "description": "BROAD AGENCY ANNOUNCEMENT TASK ORDER CONTRACT FOR RESEARCH AND DEVELOPMENT SERVICES INVOLVING ENHANCING SITUATION AWARENESS FOR COMMAND AND CONTROL (C2) THROUGH AGENTIC ARTIFICIAL INTELLIGENCE",
+        "date": "2025-05-26"
       },
       {
-        "amount": 3199875.0,
-        "agency": "Department of Health and Human Services",
-        "description": "METAGENOMIC NEXT-GENERATION SEQUENCING (MNGS)",
-        "date": "2026-05-03"
+        "amount": 464.0,
+        "agency": "Department of Defense",
+        "description": "INTEGRATED MISSION PLANNING AND WARGAMING SUPPORT (IMP-WS), SANDTABLE TW TO 1",
+        "date": "2026-08-24"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Auriga Space",
@@ -2405,7 +2624,7 @@
         "date": "2025-12-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Teradar",
@@ -2434,7 +2653,7 @@
         "date": "2024-12-20"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Reditus Space",
@@ -2464,7 +2683,7 @@
         "date": "2025-12-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Mach Industries",
@@ -2493,15 +2712,44 @@
         "date": "2026-01-21"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
+  },
+  {
+    "company": "K2 Space",
+    "totalGovValue": "$41M+",
+    "contractCount": 3,
+    "agencies": [
+      "Department of Defense"
+    ],
+    "recentContracts": [
+      {
+        "amount": 22947034.0,
+        "agency": "Department of Defense",
+        "description": "THE K2 ENTERPRISE SPACE TERMINAL (EST) ONORBIT DEMONSTRATION EFFORT REQUIRES THE CONTRACTOR TO INTEGRATE, LAUNCH, AND OPERATE TWO ESTD PAYLOADS--EACH CONSISTING OF AN ENTERPRISE SPACE TERMINAL OPTICAL",
+        "date": "2026-08-03"
+      },
+      {
+        "amount": 18391989.0,
+        "agency": "Department of Defense",
+        "description": "COMPLETING THE FIRST MEGA CLASS SATELLITE BUS, DESIGNING AND BUILDING DAF PAYLOAD INTERFACES, INTEGRATING THOSE PAYLOADS ONTO THE BUS, LAUNCHING THE COMPLETED SATELLITE, AND OPERATING THE SATELLITE FO",
+        "date": "2024-12-18"
+      },
+      {
+        "amount": 500.0,
+        "agency": "Department of Defense",
+        "description": "SCALABLE HOMELAND INNOVATIVE ENTERPRISE LAYERED DEFENSE (SHIELD) INITIAL ORDER.",
+        "date": "2025-12-29"
+      }
+    ],
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Astranis",
     "totalGovValue": "$9M+",
     "contractCount": 3,
     "agencies": [
-      "Department of Defense",
-      "National Aeronautics and Space Administration"
+      "National Aeronautics and Space Administration",
+      "Department of Defense"
     ],
     "recentContracts": [
       {
@@ -2523,7 +2771,7 @@
         "date": "2026-04-28"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Machina Labs",
@@ -2552,7 +2800,7 @@
         "date": "2025-04-16"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Divergent",
@@ -2581,7 +2829,36 @@
         "date": "2026-01-21"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
+  },
+  {
+    "company": "Firehawk Defense",
+    "totalGovValue": "$12M+",
+    "contractCount": 3,
+    "agencies": [
+      "Department of Defense"
+    ],
+    "recentContracts": [
+      {
+        "amount": 8991958.06,
+        "agency": "Department of Defense",
+        "description": "ADVANCED HYBRID ROCKET ENGINE DEVELOPMENT",
+        "date": "2024-09-30"
+      },
+      {
+        "amount": 3249609.65,
+        "agency": "Department of Defense",
+        "description": "3 DIMENSIONAL PRINTED PROPELLANT-BASED PROPULSION SYSTEMS FOR SUPERIOR MISSION CAPABILITY AND AFFORDABILITY",
+        "date": "2024-10-02"
+      },
+      {
+        "amount": 500.0,
+        "agency": "Department of Defense",
+        "description": "SCALABLE HOMELAND INNOVATIVE ENTERPRISE LAYERED DEFENSE (SHIELD) INITIAL ORDER.",
+        "date": "2025-12-29"
+      }
+    ],
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Reveal Technology",
@@ -2611,7 +2888,7 @@
         "date": "2025-12-17"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Slingshot Aerospace",
@@ -2640,15 +2917,15 @@
         "date": "2024-08-16"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Fortem Technologies",
     "totalGovValue": "$3M+",
     "contractCount": 3,
     "agencies": [
-      "Department of Defense",
-      "Department of Homeland Security"
+      "Department of Homeland Security",
+      "Department of Defense"
     ],
     "recentContracts": [
       {
@@ -2670,28 +2947,27 @@
         "date": "2026-04-21"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
-    "company": "Lunar Outpost",
-    "totalGovValue": "$128M+",
+    "company": "Scout Space",
+    "totalGovValue": "$5M+",
     "contractCount": 3,
     "agencies": [
-      "Department of Defense",
-      "National Aeronautics and Space Administration"
+      "Department of Defense"
     ],
     "recentContracts": [
       {
-        "amount": 120998515.0,
-        "agency": "National Aeronautics and Space Administration",
-        "description": "THE LUNAR TERRAIN VEHICLE SERVICES (LTVS) HIGH ACHIEVABILITY MISSION CAMPAIGN IS A SERIES OF PHASED, MISSION UNIQUE, TASK ORDERS AIMED TO ACCELERATE DELIVERY OF LTV CAPABILITY FOR NEAR TERM LUNAR EXPL",
-        "date": "2026-05-26"
+        "amount": 3528405.26,
+        "agency": "Department of Defense",
+        "description": "DEMONSTRATE THE PERFORMANCE OF A SET OF ALGORITHMS AND PROCESSES TO OBTAIN AND MAINTAIN CUSTODY OF RESIDENT SPACE OBJECTS (RSOS) BY DEVELOPING ADVANCED ALGORITHMS THAT WILL INFORM MISSION TASKINGS.",
+        "date": "2024-08-07"
       },
       {
-        "amount": 7433663.0,
+        "amount": 1249731.0,
         "agency": "Department of Defense",
-        "description": "MOBILE AUTONOMOUS ROBOTIC SWARMS",
-        "date": "2024-07-30"
+        "description": "A HIGHLY-EFFICIENT AND SCALABLE CONJUNCTION ASSESSMENT FRAMEWORK FOR ON-ORBIT SPACECRAFT PROTECTION",
+        "date": "2025-08-14"
       },
       {
         "amount": 500.0,
@@ -2700,36 +2976,7 @@
         "date": "2025-12-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
-  },
-  {
-    "company": "Sofar Ocean",
-    "totalGovValue": "$3M+",
-    "contractCount": 3,
-    "agencies": [
-      "Department of Defense"
-    ],
-    "recentContracts": [
-      {
-        "amount": 3144070.0,
-        "agency": "Department of Defense",
-        "description": "OBSERVATION AND PREDICTIVE MODELING OF OCEAN WEATHER USING DISTRIBUTED OCEAN NETWORKS",
-        "date": "2025-03-12"
-      },
-      {
-        "amount": 336307.0,
-        "agency": "Department of Defense",
-        "description": "AIR DEPLOYABLE SPOTTER BUOYS",
-        "date": "2025-09-19"
-      },
-      {
-        "amount": 13299.89,
-        "agency": "Department of Defense",
-        "description": "4523055039 SPOTTER SOLAR WAVE BUOY",
-        "date": "2026-03-09"
-      }
-    ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Windborne",
@@ -2758,7 +3005,36 @@
         "date": "2026-03-31"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
+  },
+  {
+    "company": "Vulcan Elements",
+    "totalGovValue": "$4M+",
+    "contractCount": 3,
+    "agencies": [
+      "Department of Defense"
+    ],
+    "recentContracts": [
+      {
+        "amount": 3128422.09,
+        "agency": "Department of Defense",
+        "description": "SECURING DEPARTMENT OF THE AIR FORCE (DAF) SUPPLY CHAINS WITH RARE EARTH MAGNETS",
+        "date": "2024-08-15"
+      },
+      {
+        "amount": 1208099.0,
+        "agency": "Department of Defense",
+        "description": "ESTABLISHING A DOMESTIC, RARE-EARTH METAL MANUFACTURING SUPPLY CHAIN TO SUPPORT CRITICAL DEPARTMENT OF AIR FORCE NEEDS",
+        "date": "2025-09-29"
+      },
+      {
+        "amount": 200.0,
+        "agency": "Department of Defense",
+        "description": "DOMESTIC NEODYMIUM IRON BORON (NDFEB), RARE EARTH MAGNETS INDEFINITE DELIVERY INDEFINITE QUANTITY (IDIQ)",
+        "date": "2026-07-10"
+      }
+    ],
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "HawkEye 360",
@@ -2787,7 +3063,7 @@
         "date": "2024-06-26"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Shift5",
@@ -2798,7 +3074,7 @@
     ],
     "recentContracts": [
       {
-        "amount": 14451000.0,
+        "amount": 14581169.0,
         "agency": "Department of Defense",
         "description": "DESIGN, MANUFACTURE, AND TEST OF A PROTOTYPE ACTIVE CYBER PROTECTION SYSTEM (ACPS) ON THE F-22 WHICH IS EXTENSIBLE TO OTHER AIR FORCE PLATFORMS.",
         "date": "2024-10-10"
@@ -2816,7 +3092,7 @@
         "date": "2025-12-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Quindar",
@@ -2845,39 +3121,10 @@
         "date": "2025-12-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
-    "company": "Titan Dynamics",
-    "totalGovValue": "$139K",
-    "contractCount": 3,
-    "agencies": [
-      "Department of Defense"
-    ],
-    "recentContracts": [
-      {
-        "amount": 89400.0,
-        "agency": "Department of Defense",
-        "description": "S2P2: UAS: W911S226U3022",
-        "date": "2026-05-05"
-      },
-      {
-        "amount": 49680.11,
-        "agency": "Department of Defense",
-        "description": "S2P2: UAS SOLICITATION # W911S226U2390",
-        "date": "2026-02-19"
-      },
-      {
-        "amount": 0,
-        "agency": "Department of Defense",
-        "description": "S2P2: UAS: W911S226U3022",
-        "date": "2026-05-01"
-      }
-    ],
-    "lastUpdated": "2026-12-02"
-  },
-  {
-    "company": "Purple Rhombus",
+    "company": "Gambit",
     "totalGovValue": "$3M+",
     "contractCount": 3,
     "agencies": [
@@ -2885,16 +3132,45 @@
     ],
     "recentContracts": [
       {
-        "amount": 1865202.9,
+        "amount": 1788872.0,
         "agency": "Department of Defense",
-        "description": "MASS PRODUCTION OF UNMANNED AIRCRAFT SYSTEMS (UAS)",
-        "date": "2025-12-18"
+        "description": "DEDICATED COUNTER UNMANNED AERIAL SYSTEMS OPPOSING FORCES UTILIZING ARTIFICIAL INTELLIGENCE/MACHINE LEARNING: CORTEX",
+        "date": "2025-08-25"
       },
       {
-        "amount": 1248040.0,
+        "amount": 1511684.51,
         "agency": "Department of Defense",
-        "description": "AFFORDABLE AUTONOMOUS MASS",
-        "date": "2024-06-11"
+        "description": "SPECTRUM SUPREMACY UTILIZING A MESH NETWORK: NEURON",
+        "date": "2025-08-26"
+      },
+      {
+        "amount": 109341.0,
+        "agency": "Department of Defense",
+        "description": "TACTICAL EDGE EMBODIED AUTONOMOUS MESH FOR WARFIGHTER-OPTIMIZED RESILIENT COMMUNICATIONS",
+        "date": "2026-08-26"
+      }
+    ],
+    "lastUpdated": "2026-12-03"
+  },
+  {
+    "company": "York Space Systems",
+    "totalGovValue": "$127M+",
+    "contractCount": 3,
+    "agencies": [
+      "Department of Defense"
+    ],
+    "recentContracts": [
+      {
+        "amount": 126548336.3,
+        "agency": "Department of Defense",
+        "description": "SPACE TRANSPORT LAYER TRANCHE 0 (QTY. 10 SPACE VEHICLES)",
+        "date": "2020-08-31"
+      },
+      {
+        "amount": 10000.0,
+        "agency": "Department of Defense",
+        "description": "POST AWARD KICKOFF CONFERENCE",
+        "date": "2026-08-05"
       },
       {
         "amount": 500.0,
@@ -2903,30 +3179,7 @@
         "date": "2025-12-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
-  },
-  {
-    "company": "Sandtable",
-    "totalGovValue": "$3M+",
-    "contractCount": 2,
-    "agencies": [
-      "Department of Defense"
-    ],
-    "recentContracts": [
-      {
-        "amount": 1999495.84,
-        "agency": "Department of Defense",
-        "description": "SMALL BUSINESS INNOVATION RESEARCH, DIRECT TO PHASE II TOPIC A254-P030, XTECHOVERWATCH OPEN TOPIC",
-        "date": "2026-01-19"
-      },
-      {
-        "amount": 1101744.0,
-        "agency": "Department of Defense",
-        "description": "BROAD AGENCY ANNOUNCEMENT TASK ORDER CONTRACT FOR RESEARCH AND DEVELOPMENT SERVICES INVOLVING ENHANCING SITUATION AWARENESS FOR COMMAND AND CONTROL (C2) THROUGH AGENTIC ARTIFICIAL INTELLIGENCE",
-        "date": "2025-05-26"
-      }
-    ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Noble Gas Systems",
@@ -2949,15 +3202,15 @@
         "date": "2024-09-24"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Elve",
     "totalGovValue": "$4M+",
     "contractCount": 2,
     "agencies": [
-      "Department of Defense",
-      "Department of the Interior"
+      "Department of the Interior",
+      "Department of Defense"
     ],
     "recentContracts": [
       {
@@ -2973,7 +3226,7 @@
         "date": "2026-01-28"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Orb Aerospace",
@@ -2996,7 +3249,7 @@
         "date": "2025-10-21"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "General Matter",
@@ -3019,7 +3272,7 @@
         "date": "2025-04-11"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "AstroForge",
@@ -3042,53 +3295,7 @@
         "date": "2026-09-10"
       }
     ],
-    "lastUpdated": "2026-12-02"
-  },
-  {
-    "company": "K2 Space",
-    "totalGovValue": "$18M+",
-    "contractCount": 2,
-    "agencies": [
-      "Department of Defense"
-    ],
-    "recentContracts": [
-      {
-        "amount": 18391989.0,
-        "agency": "Department of Defense",
-        "description": "COMPLETING THE FIRST MEGA CLASS SATELLITE BUS, DESIGNING AND BUILDING DAF PAYLOAD INTERFACES, INTEGRATING THOSE PAYLOADS ONTO THE BUS, LAUNCHING THE COMPLETED SATELLITE, AND OPERATING THE SATELLITE FO",
-        "date": "2024-12-18"
-      },
-      {
-        "amount": 500.0,
-        "agency": "Department of Defense",
-        "description": "SCALABLE HOMELAND INNOVATIVE ENTERPRISE LAYERED DEFENSE (SHIELD) INITIAL ORDER.",
-        "date": "2025-12-29"
-      }
-    ],
-    "lastUpdated": "2026-12-02"
-  },
-  {
-    "company": "Firehawk Defense",
-    "totalGovValue": "$3M+",
-    "contractCount": 2,
-    "agencies": [
-      "Department of Defense"
-    ],
-    "recentContracts": [
-      {
-        "amount": 3249609.65,
-        "agency": "Department of Defense",
-        "description": "3 DIMENSIONAL PRINTED PROPELLANT-BASED PROPULSION SYSTEMS FOR SUPERIOR MISSION CAPABILITY AND AFFORDABILITY",
-        "date": "2024-10-02"
-      },
-      {
-        "amount": 500.0,
-        "agency": "Department of Defense",
-        "description": "SCALABLE HOMELAND INNOVATIVE ENTERPRISE LAYERED DEFENSE (SHIELD) INITIAL ORDER.",
-        "date": "2025-12-29"
-      }
-    ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "SkySafe",
@@ -3112,7 +3319,7 @@
         "date": "2026-09-09"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Distributed Spectrum",
@@ -3135,7 +3342,7 @@
         "date": "2026-04-01"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "AnySignal",
@@ -3158,7 +3365,7 @@
         "date": "2026-03-03"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "True Anomaly",
@@ -3181,7 +3388,7 @@
         "date": "2025-12-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Nano Nuclear Energy",
@@ -3204,7 +3411,7 @@
         "date": "2026-06-23"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Gecko Robotics",
@@ -3228,15 +3435,15 @@
         "date": "2026-06-21"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Whisper Aero",
     "totalGovValue": "$2M+",
     "contractCount": 2,
     "agencies": [
-      "Department of Defense",
-      "National Aeronautics and Space Administration"
+      "National Aeronautics and Space Administration",
+      "Department of Defense"
     ],
     "recentContracts": [
       {
@@ -3252,15 +3459,15 @@
         "date": "2025-07-17"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Orbital Composites",
     "totalGovValue": "$2M+",
     "contractCount": 2,
     "agencies": [
-      "Department of Defense",
-      "National Aeronautics and Space Administration"
+      "National Aeronautics and Space Administration",
+      "Department of Defense"
     ],
     "recentContracts": [
       {
@@ -3276,7 +3483,7 @@
         "date": "2025-08-26"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Hidden Level",
@@ -3299,7 +3506,7 @@
         "date": "2025-12-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Ouster",
@@ -3323,7 +3530,30 @@
         "date": "2026-03-04"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
+  },
+  {
+    "company": "Chariot Defense",
+    "totalGovValue": "$843K",
+    "contractCount": 2,
+    "agencies": [
+      "Department of Defense"
+    ],
+    "recentContracts": [
+      {
+        "amount": 768000.0,
+        "agency": "Department of Defense",
+        "description": "CHARIOT DEFENSE - CRASH CSO",
+        "date": "2026-08-26"
+      },
+      {
+        "amount": 74900.0,
+        "agency": "Department of Defense",
+        "description": "AMPHORA EXPEDITIONARY MICROGRID",
+        "date": "2026-06-17"
+      }
+    ],
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Biobot Analytics",
@@ -3347,7 +3577,7 @@
         "date": "2026-09-28"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Reliable Robotics",
@@ -3370,7 +3600,7 @@
         "date": "2025-08-26"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Scout AI",
@@ -3393,30 +3623,7 @@
         "date": "2026-01-19"
       }
     ],
-    "lastUpdated": "2026-12-02"
-  },
-  {
-    "company": "Scout Space",
-    "totalGovValue": "$4M+",
-    "contractCount": 2,
-    "agencies": [
-      "Department of Defense"
-    ],
-    "recentContracts": [
-      {
-        "amount": 3528405.26,
-        "agency": "Department of Defense",
-        "description": "DEMONSTRATE THE PERFORMANCE OF A SET OF ALGORITHMS AND PROCESSES TO OBTAIN AND MAINTAIN CUSTODY OF RESIDENT SPACE OBJECTS (RSOS) BY DEVELOPING ADVANCED ALGORITHMS THAT WILL INFORM MISSION TASKINGS.",
-        "date": "2024-08-07"
-      },
-      {
-        "amount": 500.0,
-        "agency": "Department of Defense",
-        "description": "SCALABLE HOMELAND INNOVATIVE ENTERPRISE LAYERED DEFENSE (SHIELD) INITIAL ORDER.",
-        "date": "2025-12-29"
-      }
-    ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Performance Drone Works",
@@ -3439,30 +3646,30 @@
         "date": "2025-09-18"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
-    "company": "Vulcan Elements",
-    "totalGovValue": "$1M+",
+    "company": "Lyten",
+    "totalGovValue": "$9M+",
     "contractCount": 2,
     "agencies": [
       "Department of Defense"
     ],
     "recentContracts": [
       {
-        "amount": 1208099.0,
+        "amount": 4430000.0,
         "agency": "Department of Defense",
-        "description": "ESTABLISHING A DOMESTIC, RARE-EARTH METAL MANUFACTURING SUPPLY CHAIN TO SUPPORT CRITICAL DEPARTMENT OF AIR FORCE NEEDS",
-        "date": "2025-09-29"
+        "description": "STAR: NEXT GENERATION LITHIUM-SULFUR BATTERIES WITH HIGH ENERGY AND LONG LIFE",
+        "date": "2024-04-30"
       },
       {
-        "amount": 200.0,
+        "amount": 4325007.0,
         "agency": "Department of Defense",
-        "description": "DOMESTIC NEODYMIUM IRON BORON (NDFEB), RARE EARTH MAGNETS INDEFINITE DELIVERY INDEFINITE QUANTITY (IDIQ)",
-        "date": "2026-07-10"
+        "description": "METAMATERIALS",
+        "date": "2024-05-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Star Catcher",
@@ -3485,7 +3692,7 @@
         "date": "2026-07-13"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Integrate",
@@ -3508,7 +3715,30 @@
         "date": "2025-12-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
+  },
+  {
+    "company": "Anello Photonics",
+    "totalGovValue": "$6M+",
+    "contractCount": 2,
+    "agencies": [
+      "Department of Defense"
+    ],
+    "recentContracts": [
+      {
+        "amount": 4600000.0,
+        "agency": "Department of Defense",
+        "description": "SBIR PHASE III - ULTRA-COMPACT AND HIGH PRECISION INERTIAL MEASUREMENT UNIT (IMU) HANDHELD INERTIAL NAVIGATION SYSTEM FOR CONTESTED ENVIRONMENTS WITHOUT GPS",
+        "date": "2026-09-01"
+      },
+      {
+        "amount": 988067.0,
+        "agency": "Department of Defense",
+        "description": "RESEARCH AND DEVELOPMENT",
+        "date": "2025-07-16"
+      }
+    ],
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Orbital Sidekick",
@@ -3531,7 +3761,7 @@
         "date": "2026-07-09"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Bonsai Robotics",
@@ -3554,7 +3784,7 @@
         "date": "2026-05-21"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Argo Space",
@@ -3577,30 +3807,7 @@
         "date": "2025-12-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
-  },
-  {
-    "company": "Gambit",
-    "totalGovValue": "$3M+",
-    "contractCount": 2,
-    "agencies": [
-      "Department of Defense"
-    ],
-    "recentContracts": [
-      {
-        "amount": 1788872.0,
-        "agency": "Department of Defense",
-        "description": "DEDICATED COUNTER UNMANNED AERIAL SYSTEMS OPPOSING FORCES UTILIZING ARTIFICIAL INTELLIGENCE/MACHINE LEARNING: CORTEX",
-        "date": "2025-08-25"
-      },
-      {
-        "amount": 1511684.51,
-        "agency": "Department of Defense",
-        "description": "SPECTRUM SUPREMACY UTILIZING A MESH NETWORK: NEURON",
-        "date": "2025-08-26"
-      }
-    ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "EraDrive",
@@ -3623,15 +3830,39 @@
         "date": "2026-06-10"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
+  },
+  {
+    "company": "TRL11",
+    "totalGovValue": "$5M+",
+    "contractCount": 2,
+    "agencies": [
+      "Department of Defense",
+      "National Aeronautics and Space Administration"
+    ],
+    "recentContracts": [
+      {
+        "amount": 4143720.0,
+        "agency": "National Aeronautics and Space Administration",
+        "description": "SBIR PHASE III - SR-1 FREEDOM MISSION: SPACECRAFT IMAGING SYSTEMS",
+        "date": "2026-10-01"
+      },
+      {
+        "amount": 1249432.0,
+        "agency": "Department of Defense",
+        "description": "ORBITVISION: INTELLIGENT, FULL MOTION VIDEO STREAMING AND THREAT ASSESSMENT FROM GROUND-BASED TELESCOPES FOR ENHANCED SPACE DOMAIN AWARENESS",
+        "date": "2025-08-27"
+      }
+    ],
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Easy Aerial",
     "totalGovValue": "$1M+",
     "contractCount": 2,
     "agencies": [
-      "Department of Defense",
-      "Department of the Interior"
+      "Department of the Interior",
+      "Department of Defense"
     ],
     "recentContracts": [
       {
@@ -3647,15 +3878,15 @@
         "date": "2026-10-21"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Qunnect",
     "totalGovValue": "$1M+",
     "contractCount": 2,
     "agencies": [
-      "Department of Defense",
-      "Department of Commerce"
+      "Department of Commerce",
+      "Department of Defense"
     ],
     "recentContracts": [
       {
@@ -3671,7 +3902,7 @@
         "date": "2026-09-21"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "SoloPulse",
@@ -3694,15 +3925,15 @@
         "date": "2026-04-22"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Overwatch Imaging",
     "totalGovValue": "$1M+",
     "contractCount": 2,
     "agencies": [
-      "Department of Defense",
-      "Department of Homeland Security"
+      "Department of Homeland Security",
+      "Department of Defense"
     ],
     "recentContracts": [
       {
@@ -3718,7 +3949,7 @@
         "date": "2026-08-14"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "LambdaVision",
@@ -3741,7 +3972,7 @@
         "date": "2024-07-12"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Merlin",
@@ -3764,30 +3995,7 @@
         "date": "2025-12-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
-  },
-  {
-    "company": "York Space Systems",
-    "totalGovValue": "$127M+",
-    "contractCount": 2,
-    "agencies": [
-      "Department of Defense"
-    ],
-    "recentContracts": [
-      {
-        "amount": 126548336.3,
-        "agency": "Department of Defense",
-        "description": "SPACE TRANSPORT LAYER TRANCHE 0 (QTY. 10 SPACE VEHICLES)",
-        "date": "2020-08-31"
-      },
-      {
-        "amount": 500.0,
-        "agency": "Department of Defense",
-        "description": "SCALABLE HOMELAND INNOVATIVE ENTERPRISE LAYERED DEFENSE (SHIELD) INITIAL ORDER.",
-        "date": "2025-12-29"
-      }
-    ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Mesa Quantum",
@@ -3810,7 +4018,7 @@
         "date": "2024-08-01"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "memQ",
@@ -3833,7 +4041,7 @@
         "date": "2025-09-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Epirus",
@@ -3850,7 +4058,7 @@
         "date": "2025-12-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Vannevar Labs",
@@ -3867,7 +4075,7 @@
         "date": "2025-01-06"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Hadrian",
@@ -3884,7 +4092,7 @@
         "date": "2026-03-17"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Albedo",
@@ -3901,7 +4109,7 @@
         "date": "2025-12-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Radiant",
@@ -3918,7 +4126,7 @@
         "date": "2025-10-24"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Ursa Space Systems",
@@ -3935,7 +4143,7 @@
         "date": "2025-12-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Critical Loop",
@@ -3952,7 +4160,7 @@
         "date": "2026-06-30"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Farcast",
@@ -3969,7 +4177,7 @@
         "date": "2024-08-22"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Sphinx Defense",
@@ -3986,7 +4194,7 @@
         "date": "2025-12-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Maybell Quantum",
@@ -4003,7 +4211,7 @@
         "date": "2022-08-01"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Radical AI",
@@ -4020,7 +4228,24 @@
         "date": "2025-05-23"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
+  },
+  {
+    "company": "Lux Aeterna",
+    "totalGovValue": "$294K",
+    "contractCount": 1,
+    "agencies": [
+      "Department of Defense"
+    ],
+    "recentContracts": [
+      {
+        "amount": 293630.0,
+        "agency": "Department of Defense",
+        "description": "COUPLED AEROTHERMAL SIMULATION, PLASMA FLOW CONTROL SERVICES, AND POST-FLIGHT DATA ANALYSIS FOR THE PROMETHEUS SUBSCALE REENTRY TEST PROGRAM",
+        "date": "2026-08-31"
+      }
+    ],
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Monarch Quantum",
@@ -4037,7 +4262,7 @@
         "date": "2025-04-10"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Twenty",
@@ -4054,7 +4279,7 @@
         "date": "2025-12-10"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "EdgeRunner AI",
@@ -4071,7 +4296,7 @@
         "date": "2026-03-23"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Phoenix Tailings",
@@ -4088,7 +4313,7 @@
         "date": "2026-06-24"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Allen Control Systems",
@@ -4105,7 +4330,24 @@
         "date": "2026-01-30"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
+  },
+  {
+    "company": "Andrenam",
+    "totalGovValue": "$50K",
+    "contractCount": 1,
+    "agencies": [
+      "Department of Defense"
+    ],
+    "recentContracts": [
+      {
+        "amount": 50000.0,
+        "agency": "Department of Defense",
+        "description": "TWO COMMERCIAL PEARL BUOYS AND INTEGRATION/ENGINEERING SUPPORT FROM ANDRENAM, INC.",
+        "date": "2026-07-27"
+      }
+    ],
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Reflect Orbital",
@@ -4122,7 +4364,7 @@
         "date": "2025-05-23"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Vast",
@@ -4139,7 +4381,7 @@
         "date": "2026-02-12"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Northwood Space",
@@ -4156,7 +4398,7 @@
         "date": "2026-07-01"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Astro Mechanica",
@@ -4173,7 +4415,7 @@
         "date": "2025-06-24"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Rangeview",
@@ -4190,7 +4432,7 @@
         "date": "2025-09-25"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Zipline",
@@ -4207,7 +4449,7 @@
         "date": "2023-09-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Rainmaker",
@@ -4224,7 +4466,7 @@
         "date": "2024-06-26"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Cerebras",
@@ -4241,7 +4483,7 @@
         "date": "2025-06-18"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Aurelius Systems",
@@ -4258,7 +4500,7 @@
         "date": "2026-01-21"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Proteus Space",
@@ -4275,7 +4517,7 @@
         "date": "2025-12-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "PsiQuantum",
@@ -4292,7 +4534,7 @@
         "date": "2025-03-13"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "IonQ",
@@ -4309,7 +4551,7 @@
         "date": "2026-01-21"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Fortastra",
@@ -4326,7 +4568,7 @@
         "date": "2025-12-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "GITAI",
@@ -4343,7 +4585,24 @@
         "date": "2025-12-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
+  },
+  {
+    "company": "GrayMatter Robotics",
+    "totalGovValue": "$1M+",
+    "contractCount": 1,
+    "agencies": [
+      "Department of Defense"
+    ],
+    "recentContracts": [
+      {
+        "amount": 1249610.0,
+        "agency": "Department of Defense",
+        "description": "SMART ROBOTIC CANOPY SANDING",
+        "date": "2025-08-29"
+      }
+    ],
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Pano AI",
@@ -4360,7 +4619,7 @@
         "date": "2026-06-05"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Modern Intelligence",
@@ -4377,7 +4636,7 @@
         "date": "2022-05-06"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Cresilon",
@@ -4394,7 +4653,7 @@
         "date": "2026-07-22"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "FlyBy Robotics",
@@ -4411,7 +4670,7 @@
         "date": "2025-05-21"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Tenna Systems",
@@ -4428,7 +4687,24 @@
         "date": "2026-06-25"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
+  },
+  {
+    "company": "Elroy Air",
+    "totalGovValue": "$5M+",
+    "contractCount": 1,
+    "agencies": [
+      "Department of Defense"
+    ],
+    "recentContracts": [
+      {
+        "amount": 5135354.16,
+        "agency": "Department of Defense",
+        "description": "AUTONOMOUS GROUP IV HYBRID VTOL FOR MODULAR MULTI-MISSION PAYLOAD DELIVERY ELROY AIR -SBIR III",
+        "date": "2026-08-19"
+      }
+    ],
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Voyant Photonics",
@@ -4445,7 +4721,7 @@
         "date": "2026-04-01"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Standard Bots",
@@ -4462,7 +4738,7 @@
         "date": "2026-06-15"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Gallox Semiconductors",
@@ -4479,24 +4755,7 @@
         "date": "2026-03-13"
       }
     ],
-    "lastUpdated": "2026-12-02"
-  },
-  {
-    "company": "Chariot Defense",
-    "totalGovValue": "$75K",
-    "contractCount": 1,
-    "agencies": [
-      "Department of Defense"
-    ],
-    "recentContracts": [
-      {
-        "amount": 74900.0,
-        "agency": "Department of Defense",
-        "description": "AMPHORA EXPEDITIONARY MICROGRID",
-        "date": "2026-06-17"
-      }
-    ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Pyka",
@@ -4513,7 +4772,7 @@
         "date": "2025-09-26"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Slip Robotics",
@@ -4530,7 +4789,7 @@
         "date": "2026-01-07"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "BurnBot",
@@ -4547,7 +4806,7 @@
         "date": "2023-09-27"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Strider Technologies",
@@ -4564,7 +4823,7 @@
         "date": "2026-05-07"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Roam Robotics",
@@ -4581,7 +4840,7 @@
         "date": "2024-12-01"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Orbit Fab",
@@ -4598,7 +4857,7 @@
         "date": "2025-12-16"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "MightyFly",
@@ -4615,7 +4874,7 @@
         "date": "2026-06-30"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Strand Therapeutics",
@@ -4632,7 +4891,7 @@
         "date": "2025-08-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "BRINC Drones",
@@ -4649,7 +4908,7 @@
         "date": "2026-05-19"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "AIM Intelligent Machines",
@@ -4666,24 +4925,7 @@
         "date": "2025-09-25"
       }
     ],
-    "lastUpdated": "2026-12-02"
-  },
-  {
-    "company": "Lyten",
-    "totalGovValue": "$4M+",
-    "contractCount": 1,
-    "agencies": [
-      "Department of Defense"
-    ],
-    "recentContracts": [
-      {
-        "amount": 4430000.0,
-        "agency": "Department of Defense",
-        "description": "STAR: NEXT GENERATION LITHIUM-SULFUR BATTERIES WITH HIGH ENERGY AND LONG LIFE",
-        "date": "2024-04-30"
-      }
-    ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Compound Eye",
@@ -4700,7 +4942,7 @@
         "date": "2024-03-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Noveon Magnetics",
@@ -4717,7 +4959,7 @@
         "date": "2026-05-26"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Code Metal",
@@ -4734,7 +4976,24 @@
         "date": "2025-09-30"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
+  },
+  {
+    "company": "Heaviside",
+    "totalGovValue": "$734K",
+    "contractCount": 1,
+    "agencies": [
+      "Department of Defense"
+    ],
+    "recentContracts": [
+      {
+        "amount": 733983.75,
+        "agency": "Department of Defense",
+        "description": "THIS CONTRACT IS FOR THE PROCUREMENT, SUSTAINMENT, FIELDING, AND UPGRADES OF THE HEAVISIDE MOTH SPECTRUM ANALYZER.",
+        "date": "2026-09-01"
+      }
+    ],
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Voya Energy",
@@ -4751,7 +5010,7 @@
         "date": "2026-06-26"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "NODA AI",
@@ -4768,24 +5027,7 @@
         "date": "2025-12-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
-  },
-  {
-    "company": "Anello Photonics",
-    "totalGovValue": "$988K",
-    "contractCount": 1,
-    "agencies": [
-      "Department of Defense"
-    ],
-    "recentContracts": [
-      {
-        "amount": 988067.0,
-        "agency": "Department of Defense",
-        "description": "RESEARCH AND DEVELOPMENT",
-        "date": "2025-07-16"
-      }
-    ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Ethos Space",
@@ -4802,7 +5044,7 @@
         "date": "2025-09-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Ampaire",
@@ -4819,7 +5061,7 @@
         "date": "2023-08-30"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Privateer",
@@ -4836,7 +5078,7 @@
         "date": "2025-09-19"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Swift Solar",
@@ -4853,7 +5095,7 @@
         "date": "2025-04-07"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Lucid Bots",
@@ -4870,7 +5112,7 @@
         "date": "2026-09-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Beacon AI",
@@ -4887,7 +5129,7 @@
         "date": "2025-05-23"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Swarmbotics AI",
@@ -4904,7 +5146,7 @@
         "date": "2026-01-19"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Belisar",
@@ -4921,7 +5163,7 @@
         "date": "2025-12-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Kayhan Space",
@@ -4938,7 +5180,7 @@
         "date": "2024-11-01"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Cognitive Space",
@@ -4955,7 +5197,7 @@
         "date": "2025-12-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Irradiant Technologies",
@@ -4972,7 +5214,7 @@
         "date": "2026-07-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Fenix Space",
@@ -4989,24 +5231,7 @@
         "date": "2025-12-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
-  },
-  {
-    "company": "TRL11",
-    "totalGovValue": "$4M+",
-    "contractCount": 1,
-    "agencies": [
-      "National Aeronautics and Space Administration"
-    ],
-    "recentContracts": [
-      {
-        "amount": 4143720.0,
-        "agency": "National Aeronautics and Space Administration",
-        "description": "SBIR PHASE III - SR-1 FREEDOM MISSION: SPACECRAFT IMAGING SYSTEMS",
-        "date": "2026-10-01"
-      }
-    ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Matter Intelligence",
@@ -5023,7 +5248,7 @@
         "date": "2025-08-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "PteroDynamics",
@@ -5040,7 +5265,7 @@
         "date": "2023-07-23"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Space Kinetic",
@@ -5057,7 +5282,7 @@
         "date": "2026-07-24"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Sophia Space",
@@ -5074,7 +5299,7 @@
         "date": "2026-09-30"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "mPower Technology",
@@ -5091,7 +5316,7 @@
         "date": "2025-10-01"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Airloom",
@@ -5108,24 +5333,24 @@
         "date": "2026-06-17"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Remedy Scientific",
-    "totalGovValue": "$670K",
+    "totalGovValue": "$870K",
     "contractCount": 1,
     "agencies": [
       "Department of Defense"
     ],
     "recentContracts": [
       {
-        "amount": 670000.0,
+        "amount": 870000.0,
         "agency": "Department of Defense",
         "description": "CONTRACT IS FOR ESTCP PROJECT ER25-8516 \"ML-ENABLED REAL-TIME OPTIMIZATION FOR NON-TOXIC CHEMO-KINEMATIC DESTRUCTION OF PFAS IN SOIL.\" CUSTOMER IS USACE HQ, ESTCP.",
         "date": "2025-09-19"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Oso Semiconductor",
@@ -5142,7 +5367,7 @@
         "date": "2026-07-01"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Velo3D",
@@ -5159,7 +5384,7 @@
         "date": "2023-03-31"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "AscendArc",
@@ -5176,7 +5401,7 @@
         "date": "2024-08-26"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Visby Medical",
@@ -5193,7 +5418,7 @@
         "date": "2021-02-01"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Ossium Health",
@@ -5210,7 +5435,7 @@
         "date": "2024-08-09"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
   },
   {
     "company": "Tagup",
@@ -5227,6 +5452,23 @@
         "date": "2025-05-29"
       }
     ],
-    "lastUpdated": "2026-12-02"
+    "lastUpdated": "2026-12-03"
+  },
+  {
+    "company": "Valkryn",
+    "totalGovValue": "$250K",
+    "contractCount": 1,
+    "agencies": [
+      "Department of Defense"
+    ],
+    "recentContracts": [
+      {
+        "amount": 250000.0,
+        "agency": "Department of Defense",
+        "description": "VALKRYNS TESTOS EVALUATION SYSTEM OF RECORD AT DEEP ELEMENT TEST SITE (DETS) IN JORDAN.",
+        "date": "2026-05-20"
+      }
+    ],
+    "lastUpdated": "2026-12-03"
   }
 ]
