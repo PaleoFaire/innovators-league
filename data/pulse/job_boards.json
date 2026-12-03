@@ -27,6 +27,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "A-Alpha Bio",
+  "platform": "greenhouse",
+  "slug": "aalphabio",
+  "verified": "2026-12-03",
+  "jobs_seen": 4,
+  "evidence": "domain-slug greenhouse:aalphabio",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Aalo Atomics",
   "platform": "rippling",
   "slug": "aalo-atomics",
@@ -63,6 +72,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Acceleron Fusion",
+  "platform": "greenhouse",
+  "slug": "acceleronfusion",
+  "verified": "2026-12-03",
+  "jobs_seen": 3,
+  "evidence": "link https://www.acceleron.energy/",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Adarga",
   "platform": "recruitee",
   "slug": "adarga",
@@ -79,6 +97,15 @@
   "jobs_seen": 9,
   "evidence": "name-slug lever:aeon",
   "added": "2026-11-02"
+ },
+ {
+  "company": "Aeroseal",
+  "platform": "breezy",
+  "slug": "aeroseal",
+  "verified": "2026-12-03",
+  "jobs_seen": 7,
+  "evidence": "link https://aeroseal.com/careers/",
+  "added": "2026-12-03"
  },
  {
   "company": "AGent Energy",
@@ -108,6 +135,42 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Aigen",
+  "platform": "lever",
+  "slug": "aigen",
+  "verified": "",
+  "jobs_seen": 0,
+  "evidence": "link https://aigen.io/",
+  "added": "2026-12-03"
+ },
+ {
+  "company": "Air (formerly Govini)",
+  "platform": "greenhouse",
+  "slug": "air",
+  "verified": "2026-10-15",
+  "jobs_seen": 37,
+  "evidence": "embed https://air.ai/careers",
+  "added": "2026-10-15"
+ },
+ {
+  "company": "Aircapture",
+  "platform": "greenhouse",
+  "slug": "aircapture",
+  "verified": "2026-12-03",
+  "jobs_seen": 5,
+  "evidence": "link https://aircapture.com/careers",
+  "added": "2026-12-03"
+ },
+ {
+  "company": "Airloom",
+  "platform": "rippling",
+  "slug": "airloom-open-roles",
+  "verified": "2026-12-03",
+  "jobs_seen": 2,
+  "evidence": "link https://www.airloom.energy/",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Albedo",
   "platform": "greenhouse",
   "slug": "albedo",
@@ -127,12 +190,30 @@
  },
  {
   "company": "Allen Control Systems",
+  "platform": "ashby",
+  "slug": "allen-control-systems",
+  "verified": "2026-12-03",
+  "jobs_seen": 20,
+  "evidence": "name-slug ashby:allen-control-systems",
+  "added": "2026-12-03"
+ },
+ {
+  "company": "Allen Control Systems",
   "platform": "greenhouse",
   "slug": "allencontrolsystems",
   "verified": "2026-10-15",
   "jobs_seen": 68,
   "evidence": "legacy fetch_jobs.py list",
   "added": "2026-10-15"
+ },
+ {
+  "company": "Alloy Therapeutics",
+  "platform": "jazzhr",
+  "slug": "alloytherapeutics",
+  "verified": "2026-12-03",
+  "jobs_seen": 9,
+  "evidence": "link https://alloytx.com/about/careers/",
+  "added": "2026-12-03"
  },
  {
   "company": "Alpine Eagle",
@@ -142,6 +223,24 @@
   "jobs_seen": 16,
   "evidence": "slug-probe https://job-boards.eu.greenhouse.io/alpineeagle/jobs/4935405101",
   "added": "2026-10-15"
+ },
+ {
+  "company": "ALSO",
+  "platform": "ashby",
+  "slug": "Ridealso",
+  "verified": "2026-12-03",
+  "jobs_seen": 20,
+  "evidence": "link https://ridealso.com/",
+  "added": "2026-12-03"
+ },
+ {
+  "company": "Alta Resource Technologies",
+  "platform": "greenhouse",
+  "slug": "altaresourcetechnologiesinc",
+  "verified": "2026-12-03",
+  "jobs_seen": 13,
+  "evidence": "link https://www.altatech.io/careers",
+  "added": "2026-12-03"
  },
  {
   "company": "Altos Labs",
@@ -189,6 +288,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "American Supercritical",
+  "platform": "ashby",
+  "slug": "americansupercritical",
+  "verified": "2026-12-03",
+  "jobs_seen": 3,
+  "evidence": "link https://www.americansupercritical.com/",
+  "added": "2026-12-03"
+ },
+ {
   "company": "American Terawatt",
   "platform": "ashby",
   "slug": "American Terawatt",
@@ -214,6 +322,15 @@
   "jobs_seen": 1,
   "evidence": "careers-page https://amperon.co/careers",
   "added": "2026-10-15"
+ },
+ {
+  "company": "AMSilk",
+  "platform": "personio",
+  "slug": "amsilk",
+  "verified": "2026-12-03",
+  "jobs_seen": 1,
+  "evidence": "embed https://www.amsilk.com/career/",
+  "added": "2026-12-03"
  },
  {
   "company": "Andromeda Surgical",
@@ -408,8 +525,8 @@
   "company": "Argotec",
   "platform": "workday",
   "slug": "argotecgroup.wd502/ArgotecCareers",
-  "verified": "2026-10-15",
-  "jobs_seen": 41,
+  "verified": "2026-12-03",
+  "jobs_seen": 33,
   "evidence": "link https://www.argotecgroup.com/join-us",
   "added": "2026-10-15"
  },
@@ -531,6 +648,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Asymm",
+  "platform": "ashby",
+  "slug": "asymm",
+  "verified": "2026-12-03",
+  "jobs_seen": 2,
+  "evidence": "domain-slug ashby:asymm",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Atalanta",
   "platform": "ashby",
   "slug": "atalanta",
@@ -538,6 +664,15 @@
   "jobs_seen": 0,
   "evidence": "link https://www.atalanta.tech/careers",
   "added": "2026-10-15"
+ },
+ {
+  "company": "AtmosZero",
+  "platform": "rippling",
+  "slug": "atmoszero-careers",
+  "verified": "2026-12-03",
+  "jobs_seen": 10,
+  "evidence": "link https://atmoszero.energy/",
+  "added": "2026-12-03"
  },
  {
   "company": "Atom Computing",
@@ -619,6 +754,15 @@
   "jobs_seen": 8,
   "evidence": "embed https://www.avalanchefusion.com/careers",
   "added": "2026-11-02"
+ },
+ {
+  "company": "Aventra",
+  "platform": "lever",
+  "slug": "aventra-defense-systems",
+  "verified": "2026-12-03",
+  "jobs_seen": 5,
+  "evidence": "link https://aventra.io/careers",
+  "added": "2026-12-03"
  },
  {
   "company": "Avnos",
@@ -756,6 +900,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Biosphere",
+  "platform": "greenhouse",
+  "slug": "biosphere",
+  "verified": "2026-12-03",
+  "jobs_seen": 5,
+  "evidence": "embed https://biosphere.io/careers",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Black Semiconductor",
   "platform": "ashby",
   "slug": "blacksemiconductor",
@@ -781,6 +934,15 @@
   "jobs_seen": 4,
   "evidence": "slug-probe https://jobs.ashbyhq.com/blackstar/43c45720-e185-4228-af2c-5c834708c4eb",
   "added": "2026-10-15"
+ },
+ {
+  "company": "Bleu Robotics",
+  "platform": "ashby",
+  "slug": "bleu-robotics",
+  "verified": "2026-12-03",
+  "jobs_seen": 5,
+  "evidence": "link https://bleu-robotics.com/",
+  "added": "2026-12-03"
  },
  {
   "company": "Blue Energy",
@@ -837,6 +999,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Boxbot",
+  "platform": "lever",
+  "slug": "boxbot",
+  "verified": "2026-12-03",
+  "jobs_seen": 5,
+  "evidence": "domain-slug lever:boxbot",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Brelle",
   "platform": "ashby",
   "slug": "brelle",
@@ -853,6 +1024,15 @@
   "jobs_seen": 15,
   "evidence": "domain-slug lever:brightmachines",
   "added": "2026-10-15"
+ },
+ {
+  "company": "BrightAI",
+  "platform": "greenhouse",
+  "slug": "brightai",
+  "verified": "2026-12-03",
+  "jobs_seen": 1,
+  "evidence": "link https://www.bright.ai/careers",
+  "added": "2026-12-03"
  },
  {
   "company": "Brimstone",
@@ -891,6 +1071,24 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Cache Energy",
+  "platform": "ashby",
+  "slug": "cache-energy",
+  "verified": "2026-12-03",
+  "jobs_seen": 1,
+  "evidence": "domain-slug ashby:cache-energy",
+  "added": "2026-12-03"
+ },
+ {
+  "company": "Cala Health",
+  "platform": "greenhouse",
+  "slug": "calahealth",
+  "verified": "2026-12-03",
+  "jobs_seen": 11,
+  "evidence": "domain-slug greenhouse:calahealth",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Callosum",
   "platform": "ashby",
   "slug": "callosum",
@@ -907,6 +1105,24 @@
   "jobs_seen": 3,
   "evidence": "slug-probe https://jobs.ashbyhq.com/cambium/b30dacfb-b40c-492e-9d2a-35df7c8eb7ee",
   "added": "2026-10-15"
+ },
+ {
+  "company": "Cambridge Aerospace",
+  "platform": "ashby",
+  "slug": "cambridge-aerospace",
+  "verified": "2026-12-03",
+  "jobs_seen": 38,
+  "evidence": "name-slug ashby:cambridge-aerospace",
+  "added": "2026-12-03"
+ },
+ {
+  "company": "Cambridge GaN Devices",
+  "platform": "workable",
+  "slug": "cambridge-gan-devices",
+  "verified": "2026-12-03",
+  "jobs_seen": 5,
+  "evidence": "link https://camgandevices.com/p/careers",
+  "added": "2026-12-03"
  },
  {
   "company": "Canada Rocket Company",
@@ -981,6 +1197,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Cellanome",
+  "platform": "greenhouse",
+  "slug": "cellanome",
+  "verified": "2026-12-03",
+  "jobs_seen": 7,
+  "evidence": "embed https://www.cellanome.com/careers",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Cellares",
   "platform": "lever",
   "slug": "cellares",
@@ -1053,6 +1278,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "CircuitHub",
+  "platform": "ashby",
+  "slug": "circuithub",
+  "verified": "2026-12-03",
+  "jobs_seen": 13,
+  "evidence": "embed https://www.circuithub.com/company/careers",
+  "added": "2026-12-03"
+ },
+ {
   "company": "ClearSpace",
   "platform": "greenhouse",
   "slug": "clear",
@@ -1069,6 +1303,15 @@
   "jobs_seen": 3,
   "evidence": "link https://climeworks.com/jobs/filtration-module-product-owner-80-100",
   "added": "2026-11-02"
+ },
+ {
+  "company": "CMBlu Energy",
+  "platform": "greenhouse",
+  "slug": "cmbluenergyag",
+  "verified": "2026-12-03",
+  "jobs_seen": 6,
+  "evidence": "link https://www.cmblu.com/careers",
+  "added": "2026-12-03"
  },
  {
   "company": "Coco Robotics",
@@ -1150,6 +1393,15 @@
   "jobs_seen": 1,
   "evidence": "careers-page https://corepower.energy/careers",
   "added": "2026-10-15"
+ },
+ {
+  "company": "Corridian",
+  "platform": "ashby",
+  "slug": "corridian",
+  "verified": "2026-12-03",
+  "jobs_seen": 8,
+  "evidence": "link https://www.corridian.com/",
+  "added": "2026-12-03"
  },
  {
   "company": "Corvus Robotics",
@@ -1242,6 +1494,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Cyclic Materials",
+  "platform": "greenhouse",
+  "slug": "cyclicmaterialsinc",
+  "verified": "2026-12-03",
+  "jobs_seen": 15,
+  "evidence": "embed https://cyclicmaterials.earth/work-with-us",
+  "added": "2026-12-03"
+ },
+ {
   "company": "cylib",
   "platform": "personio",
   "slug": "cylib-gmbh",
@@ -1294,6 +1555,15 @@
   "jobs_seen": 21,
   "evidence": "slug-probe https://job-boards.anz.greenhouse.io/dawnaerospace/jobs/4005539201",
   "added": "2026-10-15"
+ },
+ {
+  "company": "Dcubed",
+  "platform": "teamtailor",
+  "slug": "dcubed",
+  "verified": "2026-12-03",
+  "jobs_seen": 11,
+  "evidence": "link https://dcubed.space/company/careers/",
+  "added": "2026-12-03"
  },
  {
   "company": "Deep Fission",
@@ -1375,6 +1645,24 @@
   "jobs_seen": 22,
   "evidence": "slug-probe https://jobs.lever.co/dexterity/75ba6fc2-629a-41a0-bc79-41e4f8aea6e3",
   "added": "2026-10-15"
+ },
+ {
+  "company": "Diamond Foundry",
+  "platform": "lever",
+  "slug": "diamondfoundry",
+  "verified": "2026-12-03",
+  "jobs_seen": 48,
+  "evidence": "name-slug lever:diamondfoundry",
+  "added": "2026-12-03"
+ },
+ {
+  "company": "Diode",
+  "platform": "ashby",
+  "slug": "Diode",
+  "verified": "2026-12-03",
+  "jobs_seen": 5,
+  "evidence": "link https://www.diode.computer/",
+  "added": "2026-12-03"
  },
  {
   "company": "Dioxycle",
@@ -1485,6 +1773,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Echo Neurotechnologies",
+  "platform": "greenhouse",
+  "slug": "echo",
+  "verified": "2026-12-03",
+  "jobs_seen": 37,
+  "evidence": "link https://www.echo.bio/",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Eclipse Space",
   "platform": "greenhouse",
   "slug": "eclipsespace",
@@ -1492,6 +1789,15 @@
   "jobs_seen": 15,
   "evidence": "name-slug greenhouse:eclipsespace",
   "added": "2026-11-02"
+ },
+ {
+  "company": "EdgeCortix",
+  "platform": "bamboohr",
+  "slug": "edgecortix",
+  "verified": "2026-12-03",
+  "jobs_seen": 25,
+  "evidence": "embed https://www.edgecortix.com/en/careers",
+  "added": "2026-12-03"
  },
  {
   "company": "EdgeRunner AI",
@@ -1530,6 +1836,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Eka Robotics",
+  "platform": "ashby",
+  "slug": "ekarobotics",
+  "verified": "2026-12-03",
+  "jobs_seen": 13,
+  "evidence": "link https://ekarobotics.com/",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Electra",
   "platform": "greenhouse",
   "slug": "electrasteel",
@@ -1566,6 +1881,24 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Elegen",
+  "platform": "rippling",
+  "slug": "elegen",
+  "verified": "2026-12-03",
+  "jobs_seen": 3,
+  "evidence": "domain-slug rippling:elegen",
+  "added": "2026-12-03"
+ },
+ {
+  "company": "Element Biosciences",
+  "platform": "greenhouse",
+  "slug": "elementbiosciences",
+  "verified": "2026-12-03",
+  "jobs_seen": 12,
+  "evidence": "embed https://www.elementbiosciences.com/careers/openings",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Elementary Robotics",
   "platform": "bamboohr",
   "slug": "elementary",
@@ -1591,6 +1924,15 @@
   "jobs_seen": 147,
   "evidence": "legacy fetch_jobs.py list",
   "added": "2026-10-15"
+ },
+ {
+  "company": "Eliyan",
+  "platform": "lever",
+  "slug": "eliyan",
+  "verified": "2026-12-03",
+  "jobs_seen": 23,
+  "evidence": "link https://eliyan.com/careers/",
+  "added": "2026-12-03"
  },
  {
   "company": "Elroy Air",
@@ -1656,6 +1998,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Enveda",
+  "platform": "lever",
+  "slug": "enveda",
+  "verified": "2026-12-03",
+  "jobs_seen": 11,
+  "evidence": "embed https://enveda.com/careers/",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Eon Systems",
   "platform": "ashby",
   "slug": "Eon",
@@ -1710,6 +2061,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Eridan",
+  "platform": "greenhouse",
+  "slug": "eridan",
+  "verified": "2026-12-03",
+  "jobs_seen": 4,
+  "evidence": "link https://eridan.io/careers/",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Eridu",
   "platform": "rippling",
   "slug": "eridu-ai",
@@ -1719,6 +2079,15 @@
   "added": "2026-11-02"
  },
  {
+  "company": "Estes Energy",
+  "platform": "jazzhr",
+  "slug": "estesenergy",
+  "verified": "2026-12-03",
+  "jobs_seen": 2,
+  "evidence": "link https://www.estes.energy/",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Etched",
   "platform": "ashby",
   "slug": "etched",
@@ -1726,6 +2095,15 @@
   "jobs_seen": 116,
   "evidence": "link https://www.etched.com/join",
   "added": "2026-10-15"
+ },
+ {
+  "company": "EUV Tech",
+  "platform": "rippling",
+  "slug": "euvtech",
+  "verified": "2026-12-03",
+  "jobs_seen": 2,
+  "evidence": "link https://www.euvtech.com/careers",
+  "added": "2026-12-03"
  },
  {
   "company": "Exowatt",
@@ -1846,6 +2224,15 @@
  },
  {
   "company": "Focused Energy",
+  "platform": "ashby",
+  "slug": "focused",
+  "verified": "2026-12-03",
+  "jobs_seen": 38,
+  "evidence": "link https://www.focused-energy.co/careers",
+  "added": "2026-12-03"
+ },
+ {
+  "company": "Focused Energy",
   "platform": "greenhouse",
   "slug": "focused",
   "verified": "2026-10-15",
@@ -1890,6 +2277,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Formlabs",
+  "platform": "greenhouse",
+  "slug": "formlabs",
+  "verified": "2026-12-03",
+  "jobs_seen": 282,
+  "evidence": "domain-slug greenhouse:formlabs",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Fortastra",
   "platform": "greenhouse",
   "slug": "fortastracorporation",
@@ -1897,6 +2293,15 @@
   "jobs_seen": 13,
   "evidence": "careers-page https://fortastra.com",
   "added": "2026-10-15"
+ },
+ {
+  "company": "Fortell",
+  "platform": "ashby",
+  "slug": "fortell",
+  "verified": "2026-12-03",
+  "jobs_seen": 18,
+  "evidence": "embed https://www.fortell.com/careers",
+  "added": "2026-12-03"
  },
  {
   "company": "Fortera",
@@ -2115,6 +2520,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Genomines",
+  "platform": "lever",
+  "slug": "genomines",
+  "verified": "2026-12-03",
+  "jobs_seen": 5,
+  "evidence": "link https://www.genomines.com/",
+  "added": "2026-12-03"
+ },
+ {
   "company": "GHGSat",
   "platform": "bamboohr",
   "slug": "ghgsat",
@@ -2160,13 +2574,22 @@
   "added": "2026-10-15"
  },
  {
-  "company": "Air (formerly Govini)",
-  "platform": "greenhouse",
-  "slug": "air",
-  "verified": "2026-10-15",
-  "jobs_seen": 37,
-  "evidence": "embed https://air.ai/careers",
-  "added": "2026-10-15"
+  "company": "Gordian Bio",
+  "platform": "rippling",
+  "slug": "gordian-biotechnology",
+  "verified": "2026-12-03",
+  "jobs_seen": 9,
+  "evidence": "link https://www.gordian.bio/careers/",
+  "added": "2026-12-03"
+ },
+ {
+  "company": "Gravis Robotics",
+  "platform": "lever",
+  "slug": "gravisrobotics",
+  "verified": "2026-12-03",
+  "jobs_seen": 9,
+  "evidence": "domain-slug lever:gravisrobotics",
+  "added": "2026-12-03"
  },
  {
   "company": "Gravitics",
@@ -2203,6 +2626,15 @@
   "jobs_seen": 17,
   "evidence": "slug-probe https://jobs.ashbyhq.com/gritt/22718c8d-02d4-4507-9e67-fccddeb3fbb1",
   "added": "2026-10-15"
+ },
+ {
+  "company": "Group14",
+  "platform": "greenhouse",
+  "slug": "group14",
+  "verified": "2026-12-03",
+  "jobs_seen": 8,
+  "evidence": "link https://group14.technology/careers/",
+  "added": "2026-12-03"
  },
  {
   "company": "H3X",
@@ -2295,6 +2727,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Helicon",
+  "platform": "ashby",
+  "slug": "helicon",
+  "verified": "2026-12-03",
+  "jobs_seen": 8,
+  "evidence": "link https://www.helicon.tech/",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Helion",
   "platform": "ashby",
   "slug": "helion",
@@ -2311,6 +2752,15 @@
   "jobs_seen": 11,
   "evidence": "slug-probe https://jobs.ashbyhq.com/heliux/7902a54b-a95a-4d2d-bf9a-df3ffcebc178",
   "added": "2026-10-15"
+ },
+ {
+  "company": "Helogen",
+  "platform": "ashby",
+  "slug": "helogen",
+  "verified": "2026-12-03",
+  "jobs_seen": 6,
+  "evidence": "link https://www.helogen.com/careers",
+  "added": "2026-12-03"
  },
  {
   "company": "Helsing",
@@ -2466,6 +2916,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Hypersonica",
+  "platform": "lever",
+  "slug": "hypersonica-prod",
+  "verified": "2026-12-03",
+  "jobs_seen": 87,
+  "evidence": "link https://www.hypersonica.com/en/careers/",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Iambic Therapeutics",
   "platform": "ashby",
   "slug": "iambic-therapeutics",
@@ -2545,6 +3004,15 @@
   "jobs_seen": 22,
   "evidence": "embed https://goinfinitum.com/careers/",
   "added": "2026-10-15"
+ },
+ {
+  "company": "Inflection Space Systems",
+  "platform": "rippling",
+  "slug": "inflection-space",
+  "verified": "2026-12-03",
+  "jobs_seen": 4,
+  "evidence": "link https://inflection-space.com/",
+  "added": "2026-12-03"
  },
  {
   "company": "Infleqtion",
@@ -2709,6 +3177,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Kapta Space",
+  "platform": "lever",
+  "slug": "kapta-space",
+  "verified": "2026-12-03",
+  "jobs_seen": 9,
+  "evidence": "name-slug lever:kapta-space",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Karman Industries",
   "platform": "ashby",
   "slug": "Karman Industries",
@@ -2853,6 +3330,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Latent Labs",
+  "platform": "ashby",
+  "slug": "latentlabs",
+  "verified": "2026-12-03",
+  "jobs_seen": 6,
+  "evidence": "link https://www.latentlabs.com/job/forward-deployed-ai-engineer-2/",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Latitude",
   "platform": "greenhouse",
   "slug": "latitude",
@@ -2869,6 +3355,24 @@
   "jobs_seen": 34,
   "evidence": "careers-page https://layupparts.com/careers",
   "added": "2026-10-15"
+ },
+ {
+  "company": "Lazarus Energy Systems",
+  "platform": "greenhouse",
+  "slug": "lazarusenergyllc",
+  "verified": "2026-12-03",
+  "jobs_seen": 10,
+  "evidence": "link https://lazarus.energy/careers",
+  "added": "2026-12-03"
+ },
+ {
+  "company": "Leaf Space",
+  "platform": "teamtailor",
+  "slug": "leafspace",
+  "verified": "2026-12-03",
+  "jobs_seen": 10,
+  "evidence": "link https://leaf.space/contact/work-with-us/",
+  "added": "2026-12-03"
  },
  {
   "company": "LeoLabs",
@@ -2961,6 +3465,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Logos Space",
+  "platform": "ashby",
+  "slug": "logos-space",
+  "verified": "2026-12-03",
+  "jobs_seen": 22,
+  "evidence": "embed https://www.logos.space/careers/",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Long Wall",
   "platform": "lever",
   "slug": "longwall",
@@ -2977,6 +3490,15 @@
   "jobs_seen": 2,
   "evidence": "link https://longshotspace.com/",
   "added": "2026-10-15"
+ },
+ {
+  "company": "Look Up Space",
+  "platform": "recruitee",
+  "slug": "lookup",
+  "verified": "2026-12-03",
+  "jobs_seen": 6,
+  "evidence": "link https://www.lookupspace.com/careers",
+  "added": "2026-12-03"
  },
  {
   "company": "Loyal",
@@ -2999,11 +3521,11 @@
  {
   "company": "Lucid Bots",
   "platform": "ashby",
-  "slug": "lucidbots",
-  "verified": "2026-11-02",
-  "jobs_seen": 1,
+  "slug": "Lucid-Bots",
+  "verified": "",
+  "jobs_seen": 0,
   "evidence": "link https://www.lucidbots.com/",
-  "added": "2026-11-02"
+  "added": "2026-12-03"
  },
  {
   "company": "Lucid Bots",
@@ -3022,6 +3544,15 @@
   "jobs_seen": 18,
   "evidence": "slug-probe https://jobs.lever.co/lumafield/0bcd8cce-ce74-4f39-a0f7-182278d4844b",
   "added": "2026-10-15"
+ },
+ {
+  "company": "Lumaril",
+  "platform": "lever",
+  "slug": "lumaril-corporation",
+  "verified": "2026-12-03",
+  "jobs_seen": 5,
+  "evidence": "link https://lumaril.com/",
+  "added": "2026-12-03"
  },
  {
   "company": "Lumilens",
@@ -3051,6 +3582,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Lunar Outpost",
+  "platform": "bamboohr",
+  "slug": "lunaroutpostoceania",
+  "verified": "2026-12-03",
+  "jobs_seen": 1,
+  "evidence": "link https://www.lunaroutpost.com/careers",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Lux Aeterna",
   "platform": "jazzhr",
   "slug": "luxaeterna",
@@ -3067,6 +3607,15 @@
   "jobs_seen": 4,
   "evidence": "careers-page https://www.lydianlabs.com/careers",
   "added": "2026-10-15"
+ },
+ {
+  "company": "Lyte",
+  "platform": "rippling",
+  "slug": "lyte",
+  "verified": "2026-12-03",
+  "jobs_seen": 61,
+  "evidence": "domain-slug rippling:lyte",
+  "added": "2026-12-03"
  },
  {
   "company": "Mach Industries",
@@ -3103,6 +3652,15 @@
   "jobs_seen": 89,
   "evidence": "careers-page https://mainspringenergy.com/careers",
   "added": "2026-10-15"
+ },
+ {
+  "company": "Malta",
+  "platform": "ashby",
+  "slug": "malta",
+  "verified": "2026-12-03",
+  "jobs_seen": 4,
+  "evidence": "domain-slug ashby:malta",
+  "added": "2026-12-03"
  },
  {
   "company": "Mammoth Biosciences",
@@ -3195,6 +3753,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Mavria",
+  "platform": "ashby",
+  "slug": "mavria",
+  "verified": "2026-12-03",
+  "jobs_seen": 11,
+  "evidence": "link https://mavria.com/careers/054b88ad-914c-4c6e-87ab-5c2a85d08031",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Maybell Quantum",
   "platform": "greenhouse",
   "slug": "maybellquantum",
@@ -3222,6 +3789,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Mendaera",
+  "platform": "greenhouse",
+  "slug": "mendaerainc",
+  "verified": "2026-12-03",
+  "jobs_seen": 4,
+  "evidence": "link https://www.mendaera.com/careers",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Merge Labs",
   "platform": "ashby",
   "slug": "Merge Labs",
@@ -3229,6 +3805,15 @@
   "jobs_seen": 28,
   "evidence": "link https://merge.io/careers",
   "added": "2026-10-15"
+ },
+ {
+  "company": "Merlin",
+  "platform": "lever",
+  "slug": "merlinlabs",
+  "verified": "2026-12-03",
+  "jobs_seen": 25,
+  "evidence": "domain-slug lever:merlinlabs",
+  "added": "2026-12-03"
  },
  {
   "company": "Meter",
@@ -3294,11 +3879,20 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Momentus",
+  "platform": "greenhouse",
+  "slug": "momentus",
+  "verified": "2026-12-03",
+  "jobs_seen": 13,
+  "evidence": "link https://momentus.space/",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Monumental",
   "platform": "ashby",
   "slug": "monumental",
-  "verified": "2026-11-02",
-  "jobs_seen": 27,
+  "verified": "2026-12-03",
+  "jobs_seen": 20,
   "evidence": "slug-probe https://jobs.ashbyhq.com/monumental/bcbed947-a414-4c7c-b6e2-61440f4e9ecf",
   "added": "2026-10-15"
  },
@@ -3306,8 +3900,8 @@
   "company": "Monumental Labs",
   "platform": "ashby",
   "slug": "monumental",
-  "verified": "2026-11-02",
-  "jobs_seen": 27,
+  "verified": "2026-12-03",
+  "jobs_seen": 20,
   "evidence": "domain-slug ashby:monumental",
   "added": "2026-10-15"
  },
@@ -3319,6 +3913,15 @@
   "jobs_seen": 0,
   "evidence": "embed https://careers.morpheus.space/",
   "added": "2026-10-15"
+ },
+ {
+  "company": "Mosaic Intelligence Labs",
+  "platform": "ashby",
+  "slug": "mosaicintelligence",
+  "verified": "2026-12-03",
+  "jobs_seen": 4,
+  "evidence": "link https://mosaicintelligence.xyz/careers/",
+  "added": "2026-12-03"
  },
  {
   "company": "Multiply Labs",
@@ -3411,6 +4014,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Nexthop AI",
+  "platform": "bamboohr",
+  "slug": "nexthopai",
+  "verified": "2026-12-03",
+  "jobs_seen": 41,
+  "evidence": "link https://nexthop.ai/join-us/",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Nidus",
   "platform": "ashby",
   "slug": "nidus-technologies",
@@ -3454,6 +4066,15 @@
   "jobs_seen": 10,
   "evidence": "link https://nomagic.ai/careers/",
   "added": "2026-10-15"
+ },
+ {
+  "company": "Nomic",
+  "platform": "ashby",
+  "slug": "nomic",
+  "verified": "2026-12-03",
+  "jobs_seen": 5,
+  "evidence": "link https://nomic.bio/",
+  "added": "2026-12-03"
  },
  {
   "company": "Nooks",
@@ -3618,6 +4239,24 @@
   "added": "2026-10-15"
  },
  {
+  "company": "OLIX",
+  "platform": "ashby",
+  "slug": "olix",
+  "verified": "2026-12-03",
+  "jobs_seen": 23,
+  "evidence": "link https://olix.com/careersatolix/accounts-payable-procurement-operations-specialist",
+  "added": "2026-12-03"
+ },
+ {
+  "company": "ON.energy",
+  "platform": "greenhouse",
+  "slug": "onenergy",
+  "verified": "2026-12-03",
+  "jobs_seen": 31,
+  "evidence": "link https://www.on.energy/",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Onebrief",
   "platform": "ashby",
   "slug": "onebrief",
@@ -3625,6 +4264,15 @@
   "jobs_seen": 30,
   "evidence": "careers-page https://onebrief.com/careers",
   "added": "2026-10-15"
+ },
+ {
+  "company": "Oratomic",
+  "platform": "ashby",
+  "slug": "oratomic",
+  "verified": "2026-12-03",
+  "jobs_seen": 18,
+  "evidence": "link https://www.oratomic.com/careers",
+  "added": "2026-12-03"
  },
  {
   "company": "Orb Aerospace",
@@ -3690,6 +4338,24 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Osmoses",
+  "platform": "lever",
+  "slug": "osmoses",
+  "verified": "2026-12-03",
+  "jobs_seen": 1,
+  "evidence": "domain-slug lever:osmoses",
+  "added": "2026-12-03"
+ },
+ {
+  "company": "Ossium Health",
+  "platform": "greenhouse",
+  "slug": "ossiumhealth",
+  "verified": "2026-12-03",
+  "jobs_seen": 4,
+  "evidence": "domain-slug greenhouse:ossiumhealth",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Ouster",
   "platform": "jazzhr",
   "slug": "ouster",
@@ -3744,6 +4410,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Overwatch Imaging",
+  "platform": "bamboohr",
+  "slug": "overwatchimaging",
+  "verified": "2026-12-03",
+  "jobs_seen": 4,
+  "evidence": "link https://www.overwatchimaging.com/careers",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Oxa",
   "platform": "ashby",
   "slug": "oxa",
@@ -3796,6 +4471,15 @@
   "jobs_seen": 9,
   "evidence": "link https://paradromics.com/careers/",
   "added": "2026-10-15"
+ },
+ {
+  "company": "Parallel Fluidics",
+  "platform": "ashby",
+  "slug": "parallel-fluidics",
+  "verified": "",
+  "jobs_seen": 0,
+  "evidence": "link https://www.parallelfluidics.com/",
+  "added": "2026-12-03"
  },
  {
   "company": "Parallel Systems",
@@ -3906,6 +4590,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Pison",
+  "platform": "lever",
+  "slug": "pison",
+  "verified": "2026-12-03",
+  "jobs_seen": 1,
+  "evidence": "domain-slug lever:pison",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Pivot Bio",
   "platform": "greenhouse",
   "slug": "pivotbio",
@@ -3944,11 +4637,11 @@
  {
   "company": "Planted Solar",
   "platform": "ashby",
-  "slug": "plantedsolar",
-  "verified": "2026-10-15",
+  "slug": "planted",
+  "verified": "2026-12-03",
   "jobs_seen": 9,
   "evidence": "embed https://www.plantedsolar.com/careers",
-  "added": "2026-10-15"
+  "added": "2026-12-03"
  },
  {
   "company": "Podium Automation",
@@ -3996,6 +4689,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Powerlattice",
+  "platform": "ashby",
+  "slug": "powerlattice",
+  "verified": "2026-12-03",
+  "jobs_seen": 6,
+  "evidence": "link https://www.powerlatticeinc.com/careers",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Primer AI",
   "platform": "ashby",
   "slug": "primer",
@@ -4032,6 +4734,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Project Q",
+  "platform": "personio",
+  "slug": "project-q",
+  "verified": "2026-12-03",
+  "jobs_seen": 3,
+  "evidence": "link https://www.project-q.ai/",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Proteus Space",
   "platform": "greenhouse",
   "slug": "proteusspace",
@@ -4059,6 +4770,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Purple Rhombus",
+  "platform": "jazzhr",
+  "slug": "purplerhombus",
+  "verified": "2026-12-03",
+  "jobs_seen": 3,
+  "evidence": "link https://www.purple-rhombus.com/jobs",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Pyka",
   "platform": "lever",
   "slug": "pyka",
@@ -4075,6 +4795,15 @@
   "jobs_seen": 20,
   "evidence": "embed https://q-ctrl.com/careers",
   "added": "2026-10-15"
+ },
+ {
+  "company": "Q.ANT",
+  "platform": "personio",
+  "slug": "q-ant-gmbh",
+  "verified": "2026-12-03",
+  "jobs_seen": 15,
+  "evidence": "embed https://qant.com/career/",
+  "added": "2026-12-03"
  },
  {
   "company": "Quaise Energy",
@@ -4122,6 +4851,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Quantum-Systems",
+  "platform": "recruitee",
+  "slug": "career.quantum-systems.com",
+  "verified": "2026-12-03",
+  "jobs_seen": 215,
+  "evidence": "embed https://career.quantum-systems.com/",
+  "added": "2026-12-03"
+ },
+ {
   "company": "QuantumDiamonds",
   "platform": "ashby",
   "slug": "quantumdiamonds",
@@ -4138,6 +4876,15 @@
   "jobs_seen": 11,
   "evidence": "link https://www.qd-st.com/careers",
   "added": "2026-10-15"
+ },
+ {
+  "company": "Quantune",
+  "platform": "personio",
+  "slug": "quantune",
+  "verified": "2026-12-03",
+  "jobs_seen": 2,
+  "evidence": "link https://quantune.com/",
+  "added": "2026-12-03"
  },
  {
   "company": "QuantWare",
@@ -4158,6 +4905,24 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Queue",
+  "platform": "ashby",
+  "slug": "queueinc",
+  "verified": "2026-12-03",
+  "jobs_seen": 7,
+  "evidence": "link https://queue.inc/",
+  "added": "2026-12-03"
+ },
+ {
+  "company": "Quilt",
+  "platform": "greenhouse",
+  "slug": "quilt",
+  "verified": "2026-12-03",
+  "jobs_seen": 6,
+  "evidence": "link https://www.quilt.com/careers",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Quilter",
   "platform": "ashby",
   "slug": "quilter",
@@ -4176,6 +4941,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Quintessent",
+  "platform": "rippling",
+  "slug": "quintessent",
+  "verified": "2026-12-03",
+  "jobs_seen": 4,
+  "evidence": "domain-slug rippling:quintessent",
+  "added": "2026-12-03"
+ },
+ {
   "company": "QunaSys",
   "platform": "breezy",
   "slug": "qunasys",
@@ -4183,6 +4957,15 @@
   "jobs_seen": 0,
   "evidence": "link https://qunasys.com/en/careers/",
   "added": "2026-10-15"
+ },
+ {
+  "company": "Quobly",
+  "platform": "recruitee",
+  "slug": "quobly",
+  "verified": "2026-12-03",
+  "jobs_seen": 18,
+  "evidence": "link https://careers.quobly.io/",
+  "added": "2026-12-03"
  },
  {
   "company": "Radiant",
@@ -4219,6 +5002,24 @@
   "jobs_seen": 16,
   "evidence": "embed https://ranovus.com/careers/",
   "added": "2026-10-15"
+ },
+ {
+  "company": "Ravee Optics",
+  "platform": "breezy",
+  "slug": "ravee-optics-inc",
+  "verified": "2026-12-03",
+  "jobs_seen": 3,
+  "evidence": "link https://www.raveeoptics.com/blank-8",
+  "added": "2026-12-03"
+ },
+ {
+  "company": "RaySecur",
+  "platform": "bamboohr",
+  "slug": "raysecur",
+  "verified": "",
+  "jobs_seen": 0,
+  "evidence": "link https://www.raysecur.com/careers",
+  "added": "2026-12-03"
  },
  {
   "company": "Re:Build Manufacturing",
@@ -4338,6 +5139,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Remedy Scientific",
+  "platform": "ashby",
+  "slug": "Remedy Scientific",
+  "verified": "2026-12-03",
+  "jobs_seen": 3,
+  "evidence": "link https://www.remedyscientific.com/",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Remora",
   "platform": "greenhouse",
   "slug": "remoracarbon",
@@ -4428,6 +5238,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Rhoda AI",
+  "platform": "ashby",
+  "slug": "rhoda-ai",
+  "verified": "2026-12-03",
+  "jobs_seen": 42,
+  "evidence": "link https://www.rhoda.ai/careers",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Ricursive Intelligence",
   "platform": "ashby",
   "slug": "Ricursive Intelligence",
@@ -4480,6 +5299,15 @@
   "jobs_seen": 33,
   "evidence": "slug-probe https://jobs.ashbyhq.com/robco/f5a182f9-30c6-4567-89b2-f30983c1d090",
   "added": "2026-10-15"
+ },
+ {
+  "company": "Robust.AI",
+  "platform": "lever",
+  "slug": "robust-ai",
+  "verified": "2026-12-03",
+  "jobs_seen": 6,
+  "evidence": "link https://www.robust.ai/careers",
+  "added": "2026-12-03"
  },
  {
   "company": "Rocket Factory Augsburg",
@@ -4635,6 +5463,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "SE3",
+  "platform": "ashby",
+  "slug": "se3",
+  "verified": "2026-12-03",
+  "jobs_seen": 33,
+  "evidence": "link https://se3.ai/careers/",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Seasats",
   "platform": "breezy",
   "slug": "seasats",
@@ -4671,6 +5508,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Sequel Med Tech",
+  "platform": "lever",
+  "slug": "sequel-med-tech",
+  "verified": "2026-12-03",
+  "jobs_seen": 6,
+  "evidence": "link https://www.sequelmedtech.com/open-positions",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Sereact",
   "platform": "ashby",
   "slug": "sereact",
@@ -4696,6 +5542,15 @@
   "jobs_seen": 7,
   "evidence": "manual check 2026-10-15 (SF Compute = The San Francisco Compute Company; Wispr Flow is Wispr AI's product)",
   "added": "2026-10-15"
+ },
+ {
+  "company": "Shield AI",
+  "platform": "ashby",
+  "slug": "shield",
+  "verified": "2026-12-03",
+  "jobs_seen": 689,
+  "evidence": "link https://shield.ai/",
+  "added": "2026-12-03"
  },
  {
   "company": "Shield AI",
@@ -4797,6 +5652,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Skyband",
+  "platform": "ashby",
+  "slug": "Skyband Systems",
+  "verified": "2026-12-03",
+  "jobs_seen": 5,
+  "evidence": "link https://www.skybandsystems.com/careers",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Skydio",
   "platform": "ashby",
   "slug": "skydio",
@@ -4813,6 +5677,15 @@
   "jobs_seen": 28,
   "evidence": "careers-page https://www.skylo.tech/careers",
   "added": "2026-10-15"
+ },
+ {
+  "company": "Skyral",
+  "platform": "lever",
+  "slug": "skyralio",
+  "verified": "2026-12-03",
+  "jobs_seen": 9,
+  "evidence": "link https://www.skyral.com/join-us/",
+  "added": "2026-12-03"
  },
  {
   "company": "Skyryse",
@@ -4854,8 +5727,8 @@
   "company": "Slingshot Aerospace",
   "platform": "ashby",
   "slug": "slingshot-aerospace",
-  "verified": "2026-11-02",
-  "jobs_seen": 11,
+  "verified": "2026-12-03",
+  "jobs_seen": 1,
   "evidence": "name-slug ashby:slingshot-aerospace",
   "added": "2026-11-02"
  },
@@ -4878,6 +5751,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Solcoa",
+  "platform": "ashby",
+  "slug": "solcoa",
+  "verified": "2026-12-03",
+  "jobs_seen": 28,
+  "evidence": "embed https://solcoa.com/careers",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Solid Power",
   "platform": "greenhouse",
   "slug": "solidpower",
@@ -4885,6 +5767,15 @@
   "jobs_seen": 7,
   "evidence": "legacy fetch_jobs.py list",
   "added": "2026-10-15"
+ },
+ {
+  "company": "SoloPulse",
+  "platform": "lever",
+  "slug": "solopulseco",
+  "verified": "2026-12-03",
+  "jobs_seen": 8,
+  "evidence": "link https://solopulse.com/",
+  "added": "2026-12-03"
  },
  {
   "company": "Solugen",
@@ -4966,6 +5857,15 @@
   "jobs_seen": 33,
   "evidence": "careers-page https://www.specteraerospace.com/careers",
   "added": "2026-10-15"
+ },
+ {
+  "company": "Sphere Semi",
+  "platform": "ashby",
+  "slug": "spheresemi",
+  "verified": "2026-12-03",
+  "jobs_seen": 4,
+  "evidence": "domain-slug ashby:spheresemi",
+  "added": "2026-12-03"
  },
  {
   "company": "Sphinx Defense",
@@ -5056,6 +5956,15 @@
   "jobs_seen": 125,
   "evidence": "link https://stark-defence.com/en/career",
   "added": "2026-10-15"
+ },
+ {
+  "company": "STAX Engineering",
+  "platform": "bamboohr",
+  "slug": "staxengineeringinc",
+  "verified": "2026-12-03",
+  "jobs_seen": 4,
+  "evidence": "link https://www.staxengineering.com/",
+  "added": "2026-12-03"
  },
  {
   "company": "Stellaria",
@@ -5175,6 +6084,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Syenta",
+  "platform": "ashby",
+  "slug": "syenta",
+  "verified": "2026-12-03",
+  "jobs_seen": 18,
+  "evidence": "link https://www.syenta.com/careers",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Sygaldry Technologies",
   "platform": "ashby",
   "slug": "sygaldry-technologies",
@@ -5191,6 +6109,15 @@
   "jobs_seen": 48,
   "evidence": "link https://careers.synspective.com/",
   "added": "2026-10-15"
+ },
+ {
+  "company": "Tagup",
+  "platform": "lever",
+  "slug": "tagup",
+  "verified": "2026-12-03",
+  "jobs_seen": 4,
+  "evidence": "link https://tagup.ai/careers",
+  "added": "2026-12-03"
  },
  {
   "company": "Tandem PV",
@@ -5256,6 +6183,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Tessera Therapeutics",
+  "platform": "greenhouse",
+  "slug": "tesseratherapeutics",
+  "verified": "2026-12-03",
+  "jobs_seen": 4,
+  "evidence": "link https://www.tesseratherapeutics.com/careers",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Texture Energy",
   "platform": "ashby",
   "slug": "texture",
@@ -5272,6 +6208,15 @@
   "jobs_seen": 30,
   "evidence": "careers-page https://thatch.com/jobs/5283126008?gh_jid=5283126008",
   "added": "2026-10-15"
+ },
+ {
+  "company": "The Biological Computing Co.",
+  "platform": "ashby",
+  "slug": "tbc",
+  "verified": "2026-12-03",
+  "jobs_seen": 2,
+  "evidence": "link https://www.tbc.co/careers",
+  "added": "2026-12-03"
  },
  {
   "company": "The Bot Company",
@@ -5328,6 +6273,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "ThinkOrbital",
+  "platform": "ashby",
+  "slug": "thinkorbital",
+  "verified": "2026-12-03",
+  "jobs_seen": 5,
+  "evidence": "domain-slug ashby:thinkorbital",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Tiberius Aerospace",
   "platform": "lever",
   "slug": "tiberius",
@@ -5373,6 +6327,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Trilobio",
+  "platform": "ashby",
+  "slug": "trilobio",
+  "verified": "2026-12-03",
+  "jobs_seen": 1,
+  "evidence": "link https://www.trilo.bio/about#careers",
+  "added": "2026-12-03"
+ },
+ {
   "company": "True Anomaly",
   "platform": "greenhouse",
   "slug": "trueanomalyinc",
@@ -5410,6 +6373,15 @@
  },
  {
   "company": "Tutor Intelligence",
+  "platform": "ashby",
+  "slug": "tutor-intelligence",
+  "verified": "2026-12-03",
+  "jobs_seen": 79,
+  "evidence": "link https://tutorintelligence.com/careers",
+  "added": "2026-12-03"
+ },
+ {
+  "company": "Tutor Intelligence",
   "platform": "lever",
   "slug": "tutorintelligence",
   "verified": "2026-10-15",
@@ -5434,6 +6406,15 @@
   "jobs_seen": 39,
   "evidence": "careers-page https://twenty.io/careers",
   "added": "2026-10-15"
+ },
+ {
+  "company": "Tycho.AI",
+  "platform": "ashby",
+  "slug": "tycho-ai",
+  "verified": "2026-12-03",
+  "jobs_seen": 10,
+  "evidence": "embed https://tycho.ai/careers",
+  "added": "2026-12-03"
  },
  {
   "company": "Tytan Technologies",
@@ -5562,6 +6543,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Utility Global",
+  "platform": "lever",
+  "slug": "utilityglobal",
+  "verified": "2026-12-03",
+  "jobs_seen": 2,
+  "evidence": "domain-slug lever:utilityglobal",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Valar Atomics",
   "platform": "greenhouse",
   "slug": "valaratomics",
@@ -5578,6 +6568,15 @@
   "jobs_seen": 9,
   "evidence": "careers-page https://www.valinor.co",
   "added": "2026-10-15"
+ },
+ {
+  "company": "Valkryn",
+  "platform": "ashby",
+  "slug": "valkryn",
+  "verified": "2026-12-03",
+  "jobs_seen": 12,
+  "evidence": "link https://valkryn.co/",
+  "added": "2026-12-03"
  },
  {
   "company": "Valstad",
@@ -5634,6 +6633,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Vaulted Deep",
+  "platform": "ashby",
+  "slug": "vaulted-deep",
+  "verified": "2026-12-03",
+  "jobs_seen": 5,
+  "evidence": "link https://vaulteddeep.com/careers/",
+  "added": "2026-12-03"
+ },
+ {
   "company": "VEIR",
   "platform": "greenhouse",
   "slug": "veir",
@@ -5652,6 +6660,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Velo3D",
+  "platform": "lever",
+  "slug": "velo3d",
+  "verified": "2026-12-03",
+  "jobs_seen": 39,
+  "evidence": "link https://www.velo3d.com/careers",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Venus Aerospace",
   "platform": "lever",
   "slug": "venusaero",
@@ -5661,6 +6678,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Verdox",
+  "platform": "pinpoint",
+  "slug": "verdox",
+  "verified": "",
+  "jobs_seen": 0,
+  "evidence": "link https://www.verdox.com/",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Verkor",
   "platform": "lever",
   "slug": "verkor",
@@ -5668,6 +6694,15 @@
   "jobs_seen": 42,
   "evidence": "careers-page https://verkor.com/join",
   "added": "2026-10-15"
+ },
+ {
+  "company": "Verne",
+  "platform": "ashby",
+  "slug": "verne",
+  "verified": "2026-12-03",
+  "jobs_seen": 8,
+  "evidence": "name-slug ashby:verne",
+  "added": "2026-12-03"
  },
  {
   "company": "Verse",
@@ -5715,6 +6750,24 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Visby Medical",
+  "platform": "lever",
+  "slug": "visby",
+  "verified": "2026-12-03",
+  "jobs_seen": 1,
+  "evidence": "domain-slug lever:visby",
+  "added": "2026-12-03"
+ },
+ {
+  "company": "Visolis",
+  "platform": "breezy",
+  "slug": "visolis",
+  "verified": "2026-12-03",
+  "jobs_seen": 1,
+  "evidence": "link https://www.visolisbio.com/",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Vital Lyfe",
   "platform": "ashby",
   "slug": "vital-lyfe",
@@ -5749,6 +6802,15 @@
   "jobs_seen": 6,
   "evidence": "link https://www.voya.energy/careers",
   "added": "2026-10-15"
+ },
+ {
+  "company": "Voyager Technologies",
+  "platform": "greenhouse",
+  "slug": "voyagertechnologiesinc",
+  "verified": "2026-12-03",
+  "jobs_seen": 199,
+  "evidence": "embed https://voyagertechnologies.com/",
+  "added": "2026-12-03"
  },
  {
   "company": "Voyant Photonics",
@@ -5821,6 +6883,24 @@
   "jobs_seen": 8,
   "evidence": "embed https://www.wandelbots.com/careers",
   "added": "2026-10-15"
+ },
+ {
+  "company": "Watchmaker Genomics",
+  "platform": "greenhouse",
+  "slug": "watchmakergenomics",
+  "verified": "2026-12-03",
+  "jobs_seen": 18,
+  "evidence": "embed https://www.watchmakergenomics.com/company/careers",
+  "added": "2026-12-03"
+ },
+ {
+  "company": "Watchtower Labs",
+  "platform": "ashby",
+  "slug": "watchtower-labs-inc",
+  "verified": "2026-12-03",
+  "jobs_seen": 7,
+  "evidence": "embed https://www.watchtowerlabs.ai/careers",
+  "added": "2026-12-03"
  },
  {
   "company": "Watershed",
@@ -5949,6 +7029,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Yard Stick",
+  "platform": "lever",
+  "slug": "yardstick",
+  "verified": "2026-12-03",
+  "jobs_seen": 2,
+  "evidence": "name-slug lever:yardstick",
+  "added": "2026-12-03"
+ },
+ {
   "company": "Zanskar",
   "platform": "lever",
   "slug": "Zanskar",
@@ -5965,6 +7054,15 @@
   "jobs_seen": 16,
   "evidence": "careers-page https://zapenergy.com",
   "added": "2026-10-15"
+ },
+ {
+  "company": "Zendar",
+  "platform": "breezy",
+  "slug": "zendar",
+  "verified": "2026-12-03",
+  "jobs_seen": 3,
+  "evidence": "link https://zendar.ai/careers",
+  "added": "2026-12-03"
  },
  {
   "company": "Zeno Power",
@@ -6010,5 +7108,14 @@
   "jobs_seen": 9,
   "evidence": "careers-page https://zoo.dev/jobs/4656033005?gh_jid=4656033005",
   "added": "2026-10-15"
+ },
+ {
+  "company": "ZwitterCo",
+  "platform": "rippling",
+  "slug": "zwitterco",
+  "verified": "2026-12-03",
+  "jobs_seen": 2,
+  "evidence": "link https://zwitterco.com/careers/",
+  "added": "2026-12-03"
  }
 ]
