@@ -1,6 +1,13 @@
 // Auto-updated SEC filings from EDGAR
-// Last updated: 2026-12-03 06:39:04 UTC
+// Last updated: 2026-12-04 14:31:24 UTC
 const SEC_FILINGS_LIVE = [
+  { company: "Momentus", form: "8-K", date: "2026-12-04", description: "tm2631214d1_8k.htm", isIPO: false, ticker: "MNTS" },
+  { company: "Archer Aviation", form: "8-K", date: "2026-12-04", description: "achr-20261203.htm", isIPO: false, ticker: "ACHR" },
+  { company: "Palantir Technologies", form: "4", date: "2026-12-03", description: "xslF345X06/wk-form4_1796346326.xml", isIPO: false, ticker: "PLTR" },
+  { company: "Palantir Technologies", form: "4", date: "2026-12-03", description: "xslF345X06/wk-form4_1796346242.xml", isIPO: false, ticker: "PLTR" },
+  { company: "Oklo", form: "4", date: "2026-12-03", description: "xslF345X06/wk-form4_1796332223.xml", isIPO: false, ticker: "OKLO" },
+  { company: "C3.ai", form: "4", date: "2026-12-03", description: "xslF345X06/wk-form4_1796340711.xml", isIPO: false, ticker: "AI" },
+  { company: "UiPath", form: "8-K", date: "2026-12-03", description: "path-20261203.htm", isIPO: false, ticker: "PATH" },
   { company: "Rocket Lab", form: "4", date: "2026-12-02", description: "xslF345X06/edgardoc.xml", isIPO: false, ticker: "RKLB" },
   { company: "Oklo", form: "4", date: "2026-12-02", description: "xslF345X06/wk-form4_1796246491.xml", isIPO: false, ticker: "OKLO" },
   { company: "Oklo", form: "4", date: "2026-12-02", description: "xslF345X06/wk-form4_1796246417.xml", isIPO: false, ticker: "OKLO" },
@@ -44,11 +51,4 @@ const SEC_FILINGS_LIVE = [
   { company: "Palantir Technologies", form: "4", date: "2026-11-23", description: "xslF345X06/wk-form4_1795482132.xml", isIPO: false, ticker: "PLTR" },
   { company: "BlackSky Technology", form: "4", date: "2026-11-23", description: "xslF345X06/wk-form4_1795477191.xml", isIPO: false, ticker: "BKSY" },
   { company: "BlackSky Technology", form: "4", date: "2026-11-23", description: "xslF345X06/wk-form4_1795477158.xml", isIPO: false, ticker: "BKSY" },
-  { company: "BlackSky Technology", form: "4", date: "2026-11-23", description: "xslF345X06/wk-form4_1795477120.xml", isIPO: false, ticker: "BKSY" },
-  { company: "Oklo", form: "4", date: "2026-11-23", description: "xslF345X06/wk-form4_1795469599.xml", isIPO: false, ticker: "OKLO" },
-  { company: "Agrify Corporation", form: "8-K", date: "2026-11-23", description: "ea0312911-8k_rythm.htm", isIPO: false, ticker: "AGFY" },
-  { company: "Satellogic", form: "10-Q", date: "2026-11-23", description: "zcar_10q.htm", isIPO: false, ticker: "SATL" },
-  { company: "Momentus", form: "8-K", date: "2026-11-20", description: "tm2630244d1_8k.htm", isIPO: false, ticker: "MNTS" },
-  { company: "Upstart Holdings", form: "4", date: "2026-11-20", description: "xslF345X06/wk-form4_1795224238.xml", isIPO: false, ticker: "UPST" },
-  { company: "Upstart Holdings", form: "4", date: "2026-11-20", description: "xslF345X06/wk-form4_1795224216.xml", isIPO: false, ticker: "UPST" },
 ];

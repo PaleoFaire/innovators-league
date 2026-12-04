@@ -1,41 +1,5 @@
 [
   {
-    "sector": "Robotics & Manufacturing",
-    "momentum": 56,
-    "trend": "accelerating",
-    "catalysts": [
-      "2026 Ride Rewind: Look Back on Your Year with Waymo",
-      "Waymo is opening its robotaxi services to teens in 6 more ci",
-      "SpaceX and Tesla Investors Are Getting Another Business That"
-    ],
-    "fundingQ": "$5.6B",
-    "components": {
-      "funding": 100,
-      "news": 45,
-      "hiring": 0,
-      "market": 50
-    },
-    "lastUpdated": "2026-12-03"
-  },
-  {
-    "sector": "Space & Aerospace",
-    "momentum": 55,
-    "trend": "steady",
-    "catalysts": [
-      "OpenAI reverses Cursor cutoff after new deal with SpaceX",
-      "Terran Orbital Expands Ground Network with New S- and X-Band",
-      "Terafab, Musk&#8217;s case for a Tesla-SpaceX merger, is alr"
-    ],
-    "fundingQ": "$1.2B",
-    "components": {
-      "funding": 51,
-      "news": 70,
-      "hiring": 0,
-      "market": 100
-    },
-    "lastUpdated": "2026-12-03"
-  },
-  {
     "sector": "Transportation",
     "momentum": 55,
     "trend": "steady",
@@ -49,25 +13,60 @@
       "hiring": 0,
       "market": 100
     },
-    "lastUpdated": "2026-12-03"
+    "lastUpdated": "2026-12-04"
+  },
+  {
+    "sector": "Robotics & Manufacturing",
+    "momentum": 54,
+    "trend": "steady",
+    "catalysts": [
+      "2026 Ride Rewind: Look Back on Your Year with Waymo",
+      "SpaceX and Tesla Investors Are Getting Another Business That",
+      "Hyundai&#8217;s Motional robotaxis go driverless on Uber in"
+    ],
+    "fundingQ": "$5.6B",
+    "components": {
+      "funding": 100,
+      "news": 35,
+      "hiring": 0,
+      "market": 50
+    },
+    "lastUpdated": "2026-12-04"
+  },
+  {
+    "sector": "Space & Aerospace",
+    "momentum": 53,
+    "trend": "steady",
+    "catalysts": [
+      "Tesla and SpaceX aren&#8217;t merging yet: &#8216;We cannot",
+      "Musk&#8217;s bitcoin bet at Tesla and SpaceX is starting to",
+      "Terran Orbital Expands Ground Network with New S- and X-Band"
+    ],
+    "fundingQ": "$1.2B",
+    "components": {
+      "funding": 51,
+      "news": 60,
+      "hiring": 0,
+      "market": 100
+    },
+    "lastUpdated": "2026-12-04"
   },
   {
     "sector": "AI & Software",
-    "momentum": 52,
+    "momentum": 48,
     "trend": "steady",
     "catalysts": [
-      "OpenAI reverses Cursor cutoff after new deal with SpaceX",
-      "New Human Rights Complaint Targets OpenAI\u2019s Emissions",
-      "OpenAI rolls out Dots agent to ChatGPT Plus"
+      "Anthropic\u2019s Claude Still Falls For Old Jailbreak Exploits",
+      "New Human Rights Complaint Targets OpenAI\u2019s Emissions"
     ],
     "fundingQ": "$11.0B",
     "components": {
       "funding": 100,
-      "news": 30,
+      "news": 10,
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-03"
+    "lastUpdated": "2026-12-04"
   },
   {
     "sector": "Nuclear Energy",
@@ -83,7 +82,7 @@
       "hiring": 0,
       "market": 100
     },
-    "lastUpdated": "2026-12-03"
+    "lastUpdated": "2026-12-04"
   },
   {
     "sector": "Climate & Energy",
@@ -99,33 +98,33 @@
       "hiring": 0,
       "market": 100
     },
-    "lastUpdated": "2026-12-03"
+    "lastUpdated": "2026-12-04"
   },
   {
     "sector": "Defense & Security",
-    "momentum": 31,
+    "momentum": 30,
     "trend": "declining",
     "catalysts": [
       "Trading dragons for tanks: Skyral, once aspiring videogame f",
       "Harbinger scores $340M in latest funding rounds [update]",
-      "Defense Business Brief: Vantor\u2019s Raptor; Hadrian\u2019s foundry,"
+      "Spending Isn\u2019t Deterrence: Fixing Germany\u2019s Procurement Mach"
     ],
     "fundingQ": "$600M",
     "components": {
       "funding": 18,
-      "news": 20,
+      "news": 15,
       "hiring": 0,
       "market": 100
     },
-    "lastUpdated": "2026-12-03"
+    "lastUpdated": "2026-12-04"
   },
   {
     "sector": "Biotech & Health",
     "momentum": 24,
     "trend": "declining",
     "catalysts": [
+      "Anthropic\u2019s Claude Still Falls For Old Jailbreak Exploits",
       "SpaceX Texas Starbase Will Have 8-10 GW of Compute",
-      "Elon Musk\u2019s Neuralink Widens Its Lead in the Brain Implant R",
       "<a href=\"/biotech/gilead-adds-targets-genesis-ai-alliance-ex"
     ],
     "fundingQ": "$0M",
@@ -135,46 +134,11 @@
       "hiring": 0,
       "market": 100
     },
-    "lastUpdated": "2026-12-03"
-  },
-  {
-    "sector": "Quantum Computing",
-    "momentum": 22,
-    "trend": "declining",
-    "catalysts": [
-      "Anthropic\u2019s bombshell cryptography breakthrough is kind of f",
-      "Nvidia and AMD back quantum startup Riverlane in $140m Serie"
-    ],
-    "fundingQ": "$0M",
-    "components": {
-      "funding": 0,
-      "news": 10,
-      "hiring": 0,
-      "market": 100
-    },
-    "lastUpdated": "2026-12-03"
-  },
-  {
-    "sector": "Consumer Tech",
-    "momentum": 15,
-    "trend": "declining",
-    "catalysts": [
-      "OpenAI rolls out Dots agent to ChatGPT Plus",
-      "Elon Musk\u2019s Neuralink Widens Its Lead in the Brain Implant R",
-      "Proception takes hands-first approach with Pro-1 robot"
-    ],
-    "fundingQ": "$0M",
-    "components": {
-      "funding": 0,
-      "news": 20,
-      "hiring": 0,
-      "market": 50
-    },
-    "lastUpdated": "2026-12-03"
+    "lastUpdated": "2026-12-04"
   },
   {
     "sector": "Chips & Semiconductors",
-    "momentum": 12,
+    "momentum": 22,
     "trend": "declining",
     "catalysts": [
       "Terafab, Musk&#8217;s case for a Tesla-SpaceX merger, is alr",
@@ -185,9 +149,25 @@
       "funding": 0,
       "news": 10,
       "hiring": 0,
-      "market": 47
+      "market": 100
     },
-    "lastUpdated": "2026-12-03"
+    "lastUpdated": "2026-12-04"
+  },
+  {
+    "sector": "Quantum Computing",
+    "momentum": 21,
+    "trend": "declining",
+    "catalysts": [
+      "Nvidia and AMD back quantum startup Riverlane in $140m Serie"
+    ],
+    "fundingQ": "$0M",
+    "components": {
+      "funding": 0,
+      "news": 5,
+      "hiring": 0,
+      "market": 100
+    },
+    "lastUpdated": "2026-12-04"
   },
   {
     "sector": "Drones & Autonomous",
@@ -204,7 +184,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-03"
+    "lastUpdated": "2026-12-04"
   },
   {
     "sector": "Supersonic & Hypersonic",
@@ -221,23 +201,24 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-03"
+    "lastUpdated": "2026-12-04"
   },
   {
-    "sector": "Infrastructure & Logistics",
-    "momentum": 11,
+    "sector": "Consumer Tech",
+    "momentum": 12,
     "trend": "declining",
     "catalysts": [
-      "AWS is making Anthropic Claude available on-premises for the"
+      "Proception takes hands-first approach with Pro-1 robot",
+      "How Vention is cutting factory programming from weeks to min"
     ],
     "fundingQ": "$0M",
     "components": {
       "funding": 0,
-      "news": 5,
+      "news": 10,
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-03"
+    "lastUpdated": "2026-12-04"
   },
   {
     "sector": "Housing & Construction",
@@ -253,7 +234,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-03"
+    "lastUpdated": "2026-12-04"
   },
   {
     "sector": "Ocean & Maritime",
@@ -269,6 +250,22 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-03"
+    "lastUpdated": "2026-12-04"
+  },
+  {
+    "sector": "Infrastructure & Logistics",
+    "momentum": 10,
+    "trend": "declining",
+    "catalysts": [
+      "Active infrastructure & logistics ecosystem"
+    ],
+    "fundingQ": "$0M",
+    "components": {
+      "funding": 0,
+      "news": 0,
+      "hiring": 0,
+      "market": 50
+    },
+    "lastUpdated": "2026-12-04"
   }
 ]

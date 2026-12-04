@@ -3817,18 +3817,6 @@
   },
   {
     "company": "Space Exploration Technologies",
-    "awardId": "FA881125FB015",
-    "recipientName": "SPACE EXPLORATION TECHNOLOGIES CORP.",
-    "amount": 150100000.0,
-    "agency": "Department of Defense",
-    "subAgency": "Department of the Air Force",
-    "awardType": null,
-    "startDate": "2025-04-24",
-    "endDate": "2026-12-30",
-    "description": "NATIONAL SECURITY SPACE LAUNCH (NSSL) PHASE 3 LANE 2 LAUNCH SERVICES PROCUREMENT"
-  },
-  {
-    "company": "Space Exploration Technologies",
     "awardId": "FA881126FB005",
     "recipientName": "SPACE EXPLORATION TECHNOLOGIES CORP.",
     "amount": 142189654.0,
@@ -4561,6 +4549,18 @@
   },
   {
     "company": "Space Exploration Technologies",
+    "awardId": "80KSC027P0003",
+    "recipientName": "SPACE EXPLORATION TECHNOLOGIES CORP.",
+    "amount": 30000.0,
+    "agency": "National Aeronautics and Space Administration",
+    "subAgency": "National Aeronautics and Space Administration",
+    "awardType": null,
+    "startDate": "2026-11-23",
+    "endDate": "2026-12-23",
+    "description": "THIS LETTER CONTRACT AUTHORIZES THE CONTRACTOR TO IMMEDIATELY COMMENCE PERFORMANCE OF THE WORK DESCRIBED HEREIN. THE MAXIMUM LIABILITY OF THE GOVERNMENT UNDER THIS LETTER CONTRACT SHALL NOT EXCEED $30"
+  },
+  {
+    "company": "Space Exploration Technologies",
     "awardId": "70Z03525PKETC0081",
     "recipientName": "SPACE EXPLORATION TECHNOLOGIES CORP",
     "amount": 16968.0,
@@ -4822,18 +4822,6 @@
     "startDate": "2026-08-20",
     "endDate": "2026-12-31",
     "description": "DHS/HSI - SKYDIO X10D (TCIU)"
-  },
-  {
-    "company": "Skydio",
-    "awardId": "15DDHQ26P00000060",
-    "recipientName": "SKYDIO, INC",
-    "amount": 84000.0,
-    "agency": "Department of Justice",
-    "subAgency": "Drug Enforcement Administration",
-    "awardType": null,
-    "startDate": "2025-12-04",
-    "endDate": "2026-12-03",
-    "description": "TITLE: VIDEO STREAMING FOR 35 SKYDIO X10S REQUESTOR: DAVID D HAYUNGA AFT#: 2026-SG-0014 POP DATES: 10/01/2025 TO 09/30/2026"
   },
   {
     "company": "Skydio",
@@ -5290,6 +5278,18 @@
     "startDate": "2026-09-18",
     "endDate": "2027-04-18",
     "description": "BPA CALL FOR SKYDIO UNMANNED AERIAL SYSTEMS (UASS)"
+  },
+  {
+    "company": "Skydio",
+    "awardId": "140D0427F1126",
+    "recipientName": "SKYDIO, INC",
+    "amount": 15175.0,
+    "agency": "Department of the Interior",
+    "subAgency": "Departmental Offices",
+    "awardType": null,
+    "startDate": "2026-12-04",
+    "endDate": "2027-08-04",
+    "description": "SKYDIO, LNC BLANKET PURCHASE AGREEMENT CALL ORDER OF THE PURCHASE OF UNMANNED AERIAL SYSTEM (UAS)"
   },
   {
     "company": "Skydio",
@@ -12529,18 +12529,6 @@
   },
   {
     "company": "Formlabs",
-    "awardId": "SPE2D626F684M",
-    "recipientName": "FORMLABS INC.",
-    "amount": 2092.26,
-    "agency": "Department of Defense",
-    "subAgency": "Defense Logistics Agency",
-    "awardType": null,
-    "startDate": "2025-12-03",
-    "endDate": "2025-12-10",
-    "description": "4570154193!RESIN LT CLEAR V2 1S"
-  },
-  {
-    "company": "Formlabs",
     "awardId": "SPE2D626F48FC",
     "recipientName": "FORMLABS INC.",
     "amount": 2049.76,
@@ -13081,18 +13069,6 @@
   },
   {
     "company": "Formlabs",
-    "awardId": "SPE2D626F719L",
-    "recipientName": "FORMLABS INC.",
-    "amount": 1320.2,
-    "agency": "Department of Defense",
-    "subAgency": "Defense Logistics Agency",
-    "awardType": null,
-    "startDate": "2025-12-03",
-    "endDate": "2025-12-10",
-    "description": "4570161049!DENTAL LT CLEAR RESIN V2 (FORM 4) 1 L"
-  },
-  {
-    "company": "Formlabs",
     "awardId": "SPE2D626F6C52",
     "recipientName": "FORMLABS INC.",
     "amount": 1313.56,
@@ -13246,6 +13222,30 @@
     "startDate": "2026-06-16",
     "endDate": "2026-06-24",
     "description": "4572160222!BEGO VARSEOSMILE TRINIQ A2 RESIN 750 G ("
+  },
+  {
+    "company": "Formlabs",
+    "awardId": "SPE2D626F49ZG",
+    "recipientName": "FORMLABS INC.",
+    "amount": 1132.12,
+    "agency": "Department of Defense",
+    "subAgency": "Defense Logistics Agency",
+    "awardType": null,
+    "startDate": "2026-02-09",
+    "endDate": "2026-02-17",
+    "description": "4570775777!BEGO VARSEOSMILE TRINIQ A2 RESIN 750 G ("
+  },
+  {
+    "company": "Formlabs",
+    "awardId": "SPE2D626F6N1G",
+    "recipientName": "FORMLABS INC.",
+    "amount": 1130.24,
+    "agency": "Department of Defense",
+    "subAgency": "Defense Logistics Agency",
+    "awardType": null,
+    "startDate": "2026-05-13",
+    "endDate": "2026-05-20",
+    "description": "4571818059!CASTABLE WAX RESIN (FORM 4) 1 L"
   },
   {
     "company": "York Space Systems",
