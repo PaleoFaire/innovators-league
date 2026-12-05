@@ -1,23 +1,7 @@
 [
   {
-    "sector": "Transportation",
-    "momentum": 55,
-    "trend": "steady",
-    "catalysts": [
-      "Active transportation ecosystem"
-    ],
-    "fundingQ": "$3.0B",
-    "components": {
-      "funding": 100,
-      "news": 0,
-      "hiring": 0,
-      "market": 100
-    },
-    "lastUpdated": "2026-12-04"
-  },
-  {
     "sector": "Robotics & Manufacturing",
-    "momentum": 54,
+    "momentum": 52,
     "trend": "steady",
     "catalysts": [
       "2026 Ride Rewind: Look Back on Your Year with Waymo",
@@ -27,15 +11,15 @@
     "fundingQ": "$5.6B",
     "components": {
       "funding": 100,
-      "news": 35,
+      "news": 30,
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-04"
+    "lastUpdated": "2026-12-05"
   },
   {
     "sector": "Space & Aerospace",
-    "momentum": 53,
+    "momentum": 51,
     "trend": "steady",
     "catalysts": [
       "Tesla and SpaceX aren&#8217;t merging yet: &#8216;We cannot",
@@ -45,44 +29,45 @@
     "fundingQ": "$1.2B",
     "components": {
       "funding": 51,
-      "news": 60,
+      "news": 55,
       "hiring": 0,
-      "market": 100
+      "market": 99
     },
-    "lastUpdated": "2026-12-04"
+    "lastUpdated": "2026-12-05"
   },
   {
     "sector": "AI & Software",
-    "momentum": 48,
+    "momentum": 50,
     "trend": "steady",
     "catalysts": [
-      "Anthropic\u2019s Claude Still Falls For Old Jailbreak Exploits",
+      "OpenAI is restricting its independent evaluators, Apollo Res",
+      "Anthropic\u2019s Claude Still Falls for Old Jailbreak Exploits",
       "New Human Rights Complaint Targets OpenAI\u2019s Emissions"
     ],
     "fundingQ": "$11.0B",
     "components": {
       "funding": 100,
-      "news": 10,
+      "news": 20,
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-04"
+    "lastUpdated": "2026-12-05"
   },
   {
-    "sector": "Nuclear Energy",
-    "momentum": 43,
-    "trend": "rising",
+    "sector": "Transportation",
+    "momentum": 44,
+    "trend": "steady",
     "catalysts": [
-      "Active nuclear energy ecosystem"
+      "Active transportation ecosystem"
     ],
-    "fundingQ": "$643M",
+    "fundingQ": "$3.0B",
     "components": {
-      "funding": 67,
+      "funding": 100,
       "news": 0,
       "hiring": 0,
-      "market": 100
+      "market": 45
     },
-    "lastUpdated": "2026-12-04"
+    "lastUpdated": "2026-12-05"
   },
   {
     "sector": "Climate & Energy",
@@ -98,51 +83,48 @@
       "hiring": 0,
       "market": 100
     },
-    "lastUpdated": "2026-12-04"
+    "lastUpdated": "2026-12-05"
+  },
+  {
+    "sector": "Nuclear Energy",
+    "momentum": 30,
+    "trend": "rising",
+    "catalysts": [
+      "Active nuclear energy ecosystem"
+    ],
+    "fundingQ": "$643M",
+    "components": {
+      "funding": 67,
+      "news": 0,
+      "hiring": 0,
+      "market": 35
+    },
+    "lastUpdated": "2026-12-05"
   },
   {
     "sector": "Defense & Security",
-    "momentum": 30,
+    "momentum": 25,
     "trend": "declining",
     "catalysts": [
-      "Trading dragons for tanks: Skyral, once aspiring videogame f",
       "Harbinger scores $340M in latest funding rounds [update]",
       "Spending Isn\u2019t Deterrence: Fixing Germany\u2019s Procurement Mach"
     ],
     "fundingQ": "$600M",
     "components": {
       "funding": 18,
-      "news": 15,
+      "news": 10,
       "hiring": 0,
-      "market": 100
+      "market": 83
     },
-    "lastUpdated": "2026-12-04"
+    "lastUpdated": "2026-12-05"
   },
   {
     "sector": "Biotech & Health",
-    "momentum": 24,
-    "trend": "declining",
-    "catalysts": [
-      "Anthropic\u2019s Claude Still Falls For Old Jailbreak Exploits",
-      "SpaceX Texas Starbase Will Have 8-10 GW of Compute",
-      "<a href=\"/biotech/gilead-adds-targets-genesis-ai-alliance-ex"
-    ],
-    "fundingQ": "$0M",
-    "components": {
-      "funding": 0,
-      "news": 15,
-      "hiring": 0,
-      "market": 100
-    },
-    "lastUpdated": "2026-12-04"
-  },
-  {
-    "sector": "Chips & Semiconductors",
     "momentum": 22,
     "trend": "declining",
     "catalysts": [
-      "Terafab, Musk&#8217;s case for a Tesla-SpaceX merger, is alr",
-      "Nvidia and AMD back quantum startup Riverlane in $140m Serie"
+      "Anthropic\u2019s Claude Still Falls for Old Jailbreak Exploits",
+      "<a href=\"/biotech/gilead-adds-targets-genesis-ai-alliance-ex"
     ],
     "fundingQ": "$0M",
     "components": {
@@ -151,23 +133,23 @@
       "hiring": 0,
       "market": 100
     },
-    "lastUpdated": "2026-12-04"
+    "lastUpdated": "2026-12-05"
   },
   {
     "sector": "Quantum Computing",
-    "momentum": 21,
+    "momentum": 20,
     "trend": "declining",
     "catalysts": [
-      "Nvidia and AMD back quantum startup Riverlane in $140m Serie"
+      "Active quantum computing ecosystem"
     ],
     "fundingQ": "$0M",
     "components": {
       "funding": 0,
-      "news": 5,
+      "news": 0,
       "hiring": 0,
       "market": 100
     },
-    "lastUpdated": "2026-12-04"
+    "lastUpdated": "2026-12-05"
   },
   {
     "sector": "Drones & Autonomous",
@@ -184,7 +166,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-04"
+    "lastUpdated": "2026-12-05"
   },
   {
     "sector": "Supersonic & Hypersonic",
@@ -201,24 +183,23 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-04"
+    "lastUpdated": "2026-12-05"
   },
   {
     "sector": "Consumer Tech",
-    "momentum": 12,
+    "momentum": 11,
     "trend": "declining",
     "catalysts": [
-      "Proception takes hands-first approach with Pro-1 robot",
-      "How Vention is cutting factory programming from weeks to min"
+      "Proception takes hands-first approach with Pro-1 robot"
     ],
     "fundingQ": "$0M",
     "components": {
       "funding": 0,
-      "news": 10,
+      "news": 5,
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-04"
+    "lastUpdated": "2026-12-05"
   },
   {
     "sector": "Housing & Construction",
@@ -234,7 +215,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-04"
+    "lastUpdated": "2026-12-05"
   },
   {
     "sector": "Ocean & Maritime",
@@ -250,7 +231,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-04"
+    "lastUpdated": "2026-12-05"
   },
   {
     "sector": "Infrastructure & Logistics",
@@ -266,6 +247,22 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-04"
+    "lastUpdated": "2026-12-05"
+  },
+  {
+    "sector": "Chips & Semiconductors",
+    "momentum": 8,
+    "trend": "declining",
+    "catalysts": [
+      "Terafab, Musk&#8217;s case for a Tesla-SpaceX merger, is alr"
+    ],
+    "fundingQ": "$0M",
+    "components": {
+      "funding": 0,
+      "news": 5,
+      "hiring": 0,
+      "market": 36
+    },
+    "lastUpdated": "2026-12-05"
   }
 ]

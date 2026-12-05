@@ -1,7 +1,10 @@
 // Auto-updated SEC filings from EDGAR
-// Last updated: 2026-12-04 14:31:24 UTC
+// Last updated: 2026-12-05 15:23:00 UTC
 const SEC_FILINGS_LIVE = [
+  { company: "Rocket Lab", form: "4", date: "2026-12-04", description: "xslF345X06/edgardoc.xml", isIPO: false, ticker: "RKLB" },
   { company: "Momentus", form: "8-K", date: "2026-12-04", description: "tm2631214d1_8k.htm", isIPO: false, ticker: "MNTS" },
+  { company: "IonQ", form: "4", date: "2026-12-04", description: "xslF345X06/wk-form4_1796415424.xml", isIPO: false, ticker: "IONQ" },
+  { company: "D-Wave Quantum", form: "4", date: "2026-12-04", description: "xslF345X06/wk-form4_1796420411.xml", isIPO: false, ticker: "QBTS" },
   { company: "Archer Aviation", form: "8-K", date: "2026-12-04", description: "achr-20261203.htm", isIPO: false, ticker: "ACHR" },
   { company: "Palantir Technologies", form: "4", date: "2026-12-03", description: "xslF345X06/wk-form4_1796346326.xml", isIPO: false, ticker: "PLTR" },
   { company: "Palantir Technologies", form: "4", date: "2026-12-03", description: "xslF345X06/wk-form4_1796346242.xml", isIPO: false, ticker: "PLTR" },
@@ -48,7 +51,4 @@ const SEC_FILINGS_LIVE = [
   { company: "Aurora Innovation", form: "4", date: "2026-11-24", description: "xslF345X06/wk-form4_1795558189.xml", isIPO: false, ticker: "AUR" },
   { company: "Aurora Innovation", form: "4", date: "2026-11-24", description: "xslF345X06/wk-form4_1795558036.xml", isIPO: false, ticker: "AUR" },
   { company: "Rivian", form: "4", date: "2026-11-24", description: "xslF345X06/wk-form4_1795559081.xml", isIPO: false, ticker: "RIVN" },
-  { company: "Palantir Technologies", form: "4", date: "2026-11-23", description: "xslF345X06/wk-form4_1795482132.xml", isIPO: false, ticker: "PLTR" },
-  { company: "BlackSky Technology", form: "4", date: "2026-11-23", description: "xslF345X06/wk-form4_1795477191.xml", isIPO: false, ticker: "BKSY" },
-  { company: "BlackSky Technology", form: "4", date: "2026-11-23", description: "xslF345X06/wk-form4_1795477158.xml", isIPO: false, ticker: "BKSY" },
 ];
