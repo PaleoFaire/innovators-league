@@ -11,13 +11,13 @@
     "space": {
       "gainers": 6,
       "losers": 1,
-      "avg_change": 2.41,
+      "avg_change": 2.4,
       "count": 7
     },
     "autonomous": {
       "gainers": 4,
       "losers": 3,
-      "avg_change": 5.35,
+      "avg_change": 4.41,
       "count": 7
     },
     "nuclear": {
@@ -59,11 +59,6 @@
   },
   "topGainers": [
     [
-      "DRSHF",
-      "DroneShield",
-      31.14
-    ],
-    [
       "QBTS",
       "D-Wave Quantum",
       25.46
@@ -72,6 +67,11 @@
       "RGTI",
       "Rigetti Computing",
       25.15
+    ],
+    [
+      "DRSHF",
+      "DroneShield",
+      24.3
     ],
     [
       "IONQ",
@@ -111,5 +111,5 @@
       -16.21
     ]
   ],
-  "lastUpdated": "2026-12-04 21:33:37"
+  "lastUpdated": "2026-12-05 09:12:37"
 }
