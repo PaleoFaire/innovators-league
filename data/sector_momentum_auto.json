@@ -15,34 +15,16 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-05"
-  },
-  {
-    "sector": "Space & Aerospace",
-    "momentum": 51,
-    "trend": "steady",
-    "catalysts": [
-      "Tesla and SpaceX aren&#8217;t merging yet: &#8216;We cannot",
-      "Musk&#8217;s bitcoin bet at Tesla and SpaceX is starting to",
-      "Terran Orbital Expands Ground Network with New S- and X-Band"
-    ],
-    "fundingQ": "$1.2B",
-    "components": {
-      "funding": 51,
-      "news": 55,
-      "hiring": 0,
-      "market": 99
-    },
-    "lastUpdated": "2026-12-05"
+    "lastUpdated": "2026-12-06"
   },
   {
     "sector": "AI & Software",
     "momentum": 50,
     "trend": "steady",
     "catalysts": [
+      "OpenAI and Anthropic say newfound cryptography vulnerabiliti",
       "OpenAI is restricting its independent evaluators, Apollo Res",
-      "Anthropic\u2019s Claude Still Falls for Old Jailbreak Exploits",
-      "New Human Rights Complaint Targets OpenAI\u2019s Emissions"
+      "Anthropic\u2019s Claude Still Falls for Old Jailbreak Exploits"
     ],
     "fundingQ": "$11.0B",
     "components": {
@@ -51,7 +33,25 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-05"
+    "lastUpdated": "2026-12-06"
+  },
+  {
+    "sector": "Space & Aerospace",
+    "momentum": 50,
+    "trend": "steady",
+    "catalysts": [
+      "Musk&#8217;s bitcoin bet at Tesla and SpaceX is starting to",
+      "Terran Orbital Expands Ground Network with New S- and X-Band",
+      "Terafab, Musk&#8217;s case for a Tesla-SpaceX merger, is alr"
+    ],
+    "fundingQ": "$1.2B",
+    "components": {
+      "funding": 51,
+      "news": 50,
+      "hiring": 0,
+      "market": 99
+    },
+    "lastUpdated": "2026-12-06"
   },
   {
     "sector": "Transportation",
@@ -67,7 +67,7 @@
       "hiring": 0,
       "market": 45
     },
-    "lastUpdated": "2026-12-05"
+    "lastUpdated": "2026-12-06"
   },
   {
     "sector": "Climate & Energy",
@@ -83,7 +83,7 @@
       "hiring": 0,
       "market": 100
     },
-    "lastUpdated": "2026-12-05"
+    "lastUpdated": "2026-12-06"
   },
   {
     "sector": "Nuclear Energy",
@@ -99,7 +99,7 @@
       "hiring": 0,
       "market": 35
     },
-    "lastUpdated": "2026-12-05"
+    "lastUpdated": "2026-12-06"
   },
   {
     "sector": "Defense & Security",
@@ -116,7 +116,7 @@
       "hiring": 0,
       "market": 83
     },
-    "lastUpdated": "2026-12-05"
+    "lastUpdated": "2026-12-06"
   },
   {
     "sector": "Biotech & Health",
@@ -133,7 +133,7 @@
       "hiring": 0,
       "market": 100
     },
-    "lastUpdated": "2026-12-05"
+    "lastUpdated": "2026-12-06"
   },
   {
     "sector": "Quantum Computing",
@@ -149,7 +149,7 @@
       "hiring": 0,
       "market": 100
     },
-    "lastUpdated": "2026-12-05"
+    "lastUpdated": "2026-12-06"
   },
   {
     "sector": "Drones & Autonomous",
@@ -166,7 +166,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-05"
+    "lastUpdated": "2026-12-06"
   },
   {
     "sector": "Supersonic & Hypersonic",
@@ -183,23 +183,24 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-05"
+    "lastUpdated": "2026-12-06"
   },
   {
     "sector": "Consumer Tech",
-    "momentum": 11,
+    "momentum": 12,
     "trend": "declining",
     "catalysts": [
+      "OpenAI and Anthropic say newfound cryptography vulnerabiliti",
       "Proception takes hands-first approach with Pro-1 robot"
     ],
     "fundingQ": "$0M",
     "components": {
       "funding": 0,
-      "news": 5,
+      "news": 10,
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-05"
+    "lastUpdated": "2026-12-06"
   },
   {
     "sector": "Housing & Construction",
@@ -215,7 +216,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-05"
+    "lastUpdated": "2026-12-06"
   },
   {
     "sector": "Ocean & Maritime",
@@ -231,7 +232,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-05"
+    "lastUpdated": "2026-12-06"
   },
   {
     "sector": "Infrastructure & Logistics",
@@ -247,7 +248,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-05"
+    "lastUpdated": "2026-12-06"
   },
   {
     "sector": "Chips & Semiconductors",
@@ -263,6 +264,6 @@
       "hiring": 0,
       "market": 36
     },
-    "lastUpdated": "2026-12-05"
+    "lastUpdated": "2026-12-06"
   }
 ]
