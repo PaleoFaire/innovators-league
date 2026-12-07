@@ -1,6 +1,8 @@
 // Auto-updated SEC filings from EDGAR
-// Last updated: 2026-12-06 15:25:57 UTC
+// Last updated: 2026-12-07 18:49:42 UTC
 const SEC_FILINGS_LIVE = [
+  { company: "Centrus Energy", form: "8-K", date: "2026-12-07", description: "leu-20261207.htm", isIPO: false, ticker: "LEU" },
+  { company: "Rigetti Computing", form: "8-K", date: "2026-12-07", description: "tm2631351d1_8k.htm", isIPO: false, ticker: "RGTI" },
   { company: "Rocket Lab", form: "4", date: "2026-12-04", description: "xslF345X06/edgardoc.xml", isIPO: false, ticker: "RKLB" },
   { company: "Momentus", form: "8-K", date: "2026-12-04", description: "tm2631214d1_8k.htm", isIPO: false, ticker: "MNTS" },
   { company: "IonQ", form: "4", date: "2026-12-04", description: "xslF345X06/wk-form4_1796415424.xml", isIPO: false, ticker: "IONQ" },
@@ -49,6 +51,4 @@ const SEC_FILINGS_LIVE = [
   { company: "IonQ", form: "4", date: "2026-11-24", description: "xslF345X06/wk-form4_1795558650.xml", isIPO: false, ticker: "IONQ" },
   { company: "Aurora Innovation", form: "4", date: "2026-11-24", description: "xslF345X06/wk-form4_1795558399.xml", isIPO: false, ticker: "AUR" },
   { company: "Aurora Innovation", form: "4", date: "2026-11-24", description: "xslF345X06/wk-form4_1795558189.xml", isIPO: false, ticker: "AUR" },
-  { company: "Aurora Innovation", form: "4", date: "2026-11-24", description: "xslF345X06/wk-form4_1795558036.xml", isIPO: false, ticker: "AUR" },
-  { company: "Rivian", form: "4", date: "2026-11-24", description: "xslF345X06/wk-form4_1795559081.xml", isIPO: false, ticker: "RIVN" },
 ];

@@ -1,5 +1,19 @@
 [
   {
+    "company": "Blue Origin",
+    "totalRaised": "$10B+",
+    "totalRaisedRaw": 20000.0,
+    "lastRound": "Funding Round",
+    "lastRoundAmount": "$10B",
+    "lastRoundDate": "2026-12",
+    "valuation": "",
+    "leadInvestors": [
+      "Coatue",
+      "Undisclosed"
+    ],
+    "roundCount": 2
+  },
+  {
     "company": "Anduril Industries",
     "totalRaised": "$11B+",
     "totalRaisedRaw": 11000.0,
@@ -10,19 +24,6 @@
     "leadInvestors": [
       "Thrive Capital",
       "Andreessen Horowitz"
-    ],
-    "roundCount": 1
-  },
-  {
-    "company": "Blue Origin",
-    "totalRaised": "$10B+",
-    "totalRaisedRaw": 10000.0,
-    "lastRound": "Funding Round",
-    "lastRoundAmount": "$10B",
-    "lastRoundDate": "2026-09",
-    "valuation": "$140B",
-    "leadInvestors": [
-      "Undisclosed"
     ],
     "roundCount": 1
   },
