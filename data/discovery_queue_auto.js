@@ -1,12 +1,12 @@
 // Auto-generated from discovery_queue_auto.json
-// Last updated: 2026-11-30T20:31:35+00:00
+// Last updated: 2026-12-07T21:01:02+00:00
 const DISCOVERY_QUEUE_AUTO = {
-  "generatedAt": "2026-11-30T20:31:35+00:00",
-  "knownCompaniesCount": 2299,
+  "generatedAt": "2026-12-07T21:01:02+00:00",
+  "knownCompaniesCount": 2313,
   "summary": {
-    "totalCandidates": 64,
+    "totalCandidates": 63,
     "fromFormD": 0,
-    "fromVcPortfolios": 11,
+    "fromVcPortfolios": 10,
     "fromNewsletters": 23,
     "fromLlmExtraction": 33,
     "multiSource": 1
@@ -661,16 +661,16 @@ const DISCOVERY_QUEUE_AUTO = {
       "suggestedSector": "Defense & Security"
     },
     {
-      "name": "Amply Power",
+      "name": "Autoinference B25E7",
       "score": 18,
       "signals": [
         {
-          "name": "Amply Power",
+          "name": "Autoinference B25E7",
           "source": "VC portfolio: Congruent",
           "sourceWeight": 18,
           "vc": "Congruent",
-          "date": "2026-11-30",
-          "verifyUrl": "https://www.congruentvc.com/portfolio/amply-power",
+          "date": "2026-12-07",
+          "verifyUrl": "https://www.congruentvc.com/portfolio/autoinference-b25e7",
           "context": "Listed by Congruent"
         }
       ],
@@ -680,27 +680,6 @@ const DISCOVERY_QUEUE_AUTO = {
       "multiSource": false,
       "confidence": "high",
       "suggestedSector": null
-    },
-    {
-      "name": "Valkryn",
-      "score": 18,
-      "signals": [
-        {
-          "name": "Valkryn",
-          "source": "VC portfolio: a16z",
-          "sourceWeight": 18,
-          "vc": "a16z",
-          "date": "2026-11-17",
-          "verifyUrl": "https://valkryn.co",
-          "context": "Listed by a16z, first funded 2026-11-17: Valkryn builds test and evaluation infrastructure that helps defense organizations measure and compare the performance of robotic and autonomous systems under realistic combat conditions."
-        }
-      ],
-      "sources": [
-        "VC portfolio"
-      ],
-      "multiSource": false,
-      "confidence": "high",
-      "suggestedSector": "Defense & Security"
     },
     {
       "name": "Cere",

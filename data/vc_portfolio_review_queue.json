@@ -292,7 +292,7 @@
     "source_list": "vc-portfolio-watcher"
   },
   {
-    "name": "Amply Power",
+    "name": "Autoinference B25E7",
     "domain": "",
     "website": "",
     "tagline": "",
@@ -304,50 +304,19 @@
         "fund": "Congruent",
         "first_funded": "",
         "focus": "",
-        "source_url": "https://www.congruentvc.com/portfolio/amply-power",
+        "source_url": "https://www.congruentvc.com/portfolio/autoinference-b25e7",
         "new_this_run": true
       }
     ],
-    "fund_overlap": 0.161,
+    "fund_overlap": 0.156,
     "needs_check": true,
     "software_for_hard_tech": false,
     "possible_match": [],
     "listed_by": 1,
-    "since": "2026-11-30",
-    "detected_at": "2026-11-30T20:30:02.253717+00:00",
-    "status": "rejected",
-    "source_list": "vc-portfolio-watcher",
-    "reviewed": "2026-12-01",
-    "review_note": "acquired by Shell (2021)"
-  },
-  {
-    "name": "Valkryn",
-    "domain": "valkryn.co",
-    "website": "https://valkryn.co",
-    "tagline": "Valkryn builds test and evaluation infrastructure that helps defense organizations measure and compare the performance of robotic and autonomous systems under realistic combat conditions.",
-    "founders": "",
-    "founded": "",
-    "city": "",
-    "funds": [
-      {
-        "fund": "a16z",
-        "first_funded": "2026-11-17",
-        "focus": "American Dynamism",
-        "source_url": "https://jobs.a16z.com/companies",
-        "new_this_run": true
-      }
-    ],
-    "fund_overlap": 0.077,
-    "needs_check": false,
-    "software_for_hard_tech": false,
-    "possible_match": [],
-    "listed_by": 1,
-    "since": "2026-11-17",
-    "detected_at": "2026-11-23T19:28:21.619425+00:00",
-    "status": "added",
-    "source_list": "vc-portfolio-watcher",
-    "reviewed": "2026-12-02",
-    "review_note": "added as Valkryn"
+    "since": "2026-12-07",
+    "detected_at": "2026-12-07T20:59:45.217731+00:00",
+    "status": "pending",
+    "source_list": "vc-portfolio-watcher"
   },
   {
     "name": "Andean Inc",
@@ -11454,6 +11423,35 @@
     "review_note": "added as Zeno Moto"
   },
   {
+    "name": "Amply Power",
+    "domain": "",
+    "website": "",
+    "tagline": "",
+    "founders": "",
+    "founded": "",
+    "city": "",
+    "funds": [
+      {
+        "fund": "Congruent",
+        "first_funded": "",
+        "focus": "",
+        "source_url": "https://www.congruentvc.com/portfolio/amply-power",
+        "new_this_run": true
+      }
+    ],
+    "fund_overlap": 0.161,
+    "needs_check": true,
+    "software_for_hard_tech": false,
+    "possible_match": [],
+    "listed_by": 1,
+    "since": "2026-11-30",
+    "detected_at": "2026-11-30T20:30:02.253717+00:00",
+    "status": "rejected",
+    "source_list": "vc-portfolio-watcher",
+    "reviewed": "2026-12-01",
+    "review_note": "acquired by Shell (2021)"
+  },
+  {
     "name": "Astrolight",
     "domain": "astrolightspace.com",
     "website": "https://astrolightspace.com/",
@@ -15047,8 +15045,8 @@
     "domain": "kaizenlabs.co",
     "website": "https://kaizenlabs.co",
     "tagline": "Kaizen builds and runs the application layer for America's mission-critical services, helping federal agencies replace legacy systems with AI-native applications that warfighters, public servants, Veterans, and citizens rely on to complete essential work.",
-    "founders": "",
-    "founded": "",
+    "founders": "Nikhil Reddy, KJ Shah",
+    "founded": "2022",
     "city": "New York, United States",
     "funds": [
       {
@@ -15099,6 +15097,35 @@
     "source_list": "vc-portfolio-watcher",
     "reviewed": "2026-11-24",
     "review_note": "general federal IT modernisation (Army workflow-app platform, up to $49M); not defence-operations software"
+  },
+  {
+    "name": "Valkryn",
+    "domain": "valkryn.co",
+    "website": "https://valkryn.co",
+    "tagline": "Valkryn builds test and evaluation infrastructure that helps defense organizations measure and compare the performance of robotic and autonomous systems under realistic combat conditions.",
+    "founders": "",
+    "founded": "",
+    "city": "",
+    "funds": [
+      {
+        "fund": "a16z",
+        "first_funded": "2026-11-17",
+        "focus": "American Dynamism",
+        "source_url": "https://jobs.a16z.com/companies",
+        "new_this_run": true
+      }
+    ],
+    "fund_overlap": 0.077,
+    "needs_check": false,
+    "software_for_hard_tech": false,
+    "possible_match": [],
+    "listed_by": 1,
+    "since": "2026-11-17",
+    "detected_at": "2026-11-23T19:28:21.619425+00:00",
+    "status": "added",
+    "source_list": "vc-portfolio-watcher",
+    "reviewed": "2026-12-02",
+    "review_note": "added as Valkryn"
   },
   {
     "name": "Sharp Performance",
