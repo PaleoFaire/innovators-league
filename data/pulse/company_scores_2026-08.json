@@ -89,7 +89,16 @@
    "roles": 0,
    "in_hiring_panel": false,
    "last_capital": "2026-08",
-   "last_contract": "2026-06"
+   "last_contract": "2026-08"
+  },
+  {
+   "company": "Andrenam",
+   "bucket": "Defence",
+   "score": 45.0,
+   "roles": 0,
+   "in_hiring_panel": false,
+   "last_capital": "2026-07",
+   "last_contract": "2026-07"
   },
   {
    "company": "Impulse Space",
@@ -99,6 +108,15 @@
    "in_hiring_panel": false,
    "last_capital": "2026-09",
    "last_contract": "2026-09"
+  },
+  {
+   "company": "K2 Space",
+   "bucket": "Space & Aerospace",
+   "score": 45.0,
+   "roles": 0,
+   "in_hiring_panel": false,
+   "last_capital": "2026-07",
+   "last_contract": "2026-08"
   },
   {
    "company": "Axiom Space",
@@ -263,6 +281,15 @@
    "last_contract": "2026-07"
   },
   {
+   "company": "Gambit",
+   "bucket": "Defence",
+   "score": 35.0,
+   "roles": 0,
+   "in_hiring_panel": false,
+   "last_capital": "2026-03",
+   "last_contract": "2026-08"
+  },
+  {
    "company": "Divergent",
    "bucket": "Manufacturing & Materials",
    "score": 34.2,
@@ -317,15 +344,6 @@
    "last_contract": "2025-12"
   },
   {
-   "company": "K2 Space",
-   "bucket": "Space & Aerospace",
-   "score": 29.0,
-   "roles": 0,
-   "in_hiring_panel": false,
-   "last_capital": "2026-07",
-   "last_contract": "2025-12"
-  },
-  {
    "company": "Quaise Energy",
    "bucket": "Power & Grid",
    "score": 28.8,
@@ -368,7 +386,7 @@
    "roles": 0,
    "in_hiring_panel": false,
    "last_capital": "2026-05",
-   "last_contract": "2026-05"
+   "last_contract": "2026-09"
   },
   {
    "company": "KoBold Metals",
@@ -431,24 +449,6 @@
    "roles": 0,
    "in_hiring_panel": false,
    "last_capital": "2026-08",
-   "last_contract": null
-  },
-  {
-   "company": "Andrenam",
-   "bucket": "Defence",
-   "score": 25.0,
-   "roles": 0,
-   "in_hiring_panel": false,
-   "last_capital": "2026-07",
-   "last_contract": null
-  },
-  {
-   "company": "Apex Space",
-   "bucket": "Space & Aerospace",
-   "score": 25.0,
-   "roles": 0,
-   "in_hiring_panel": false,
-   "last_capital": "2026-06",
    "last_contract": null
   }
  ]

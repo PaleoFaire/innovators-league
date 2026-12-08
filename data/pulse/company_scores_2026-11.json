@@ -137,15 +137,6 @@
    "last_contract": null
   },
   {
-   "company": "Gravitics",
-   "bucket": "Space & Aerospace",
-   "score": 57.2,
-   "roles": 19,
-   "in_hiring_panel": true,
-   "last_capital": "2026-09",
-   "last_contract": "2026-09"
-  },
-  {
    "company": "Bedrock Energy",
    "bucket": "Power & Grid",
    "score": 56.9,
@@ -200,6 +191,15 @@
    "last_contract": null
   },
   {
+   "company": "Anello Photonics",
+   "bucket": "Defence",
+   "score": 51.6,
+   "roles": 6,
+   "in_hiring_panel": true,
+   "last_capital": null,
+   "last_contract": "2026-09"
+  },
+  {
    "company": "Epsilon3",
    "bucket": "Space & Aerospace",
    "score": 51.0,
@@ -224,7 +224,7 @@
    "roles": 5,
    "in_hiring_panel": true,
    "last_capital": null,
-   "last_contract": "2026-06"
+   "last_contract": "2026-07"
   },
   {
    "company": "Phoenix Tailings",
@@ -326,6 +326,15 @@
    "last_contract": "2026-09"
   },
   {
+   "company": "Overland AI",
+   "bucket": "Defence",
+   "score": 46.3,
+   "roles": 53,
+   "in_hiring_panel": true,
+   "last_capital": "2026-02",
+   "last_contract": "2026-08"
+  },
+  {
    "company": "Twenty",
    "bucket": "Defence",
    "score": 46.3,
@@ -404,7 +413,7 @@
    "roles": 11,
    "in_hiring_panel": true,
    "last_capital": "2026-02",
-   "last_contract": "2026-06"
+   "last_contract": "2026-08"
   },
   {
    "company": "Besxar Space Industries",
@@ -441,15 +450,6 @@
    "in_hiring_panel": true,
    "last_capital": "2026-10",
    "last_contract": null
-  },
-  {
-   "company": "Albedo",
-   "bucket": "Space & Aerospace",
-   "score": 43.3,
-   "roles": 11,
-   "in_hiring_panel": true,
-   "last_capital": null,
-   "last_contract": "2025-12"
   }
  ]
 }
