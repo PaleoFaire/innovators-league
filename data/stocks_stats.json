@@ -1,115 +1,115 @@
 {
-  "totalMarketCap": "$5.93T",
+  "totalMarketCap": "$5.89T",
   "companiesTracked": 34,
   "sectorPerformance": {
     "ai": {
-      "gainers": 0,
-      "losers": 1,
-      "avg_change": -0.2,
+      "gainers": 1,
+      "losers": 0,
+      "avg_change": 3.68,
       "count": 1
     },
     "space": {
-      "gainers": 0,
-      "losers": 8,
-      "avg_change": -3.38,
+      "gainers": 5,
+      "losers": 3,
+      "avg_change": 0.64,
       "count": 8
     },
     "autonomous": {
-      "gainers": 1,
-      "losers": 6,
-      "avg_change": -4.49,
+      "gainers": 2,
+      "losers": 5,
+      "avg_change": -2.05,
       "count": 7
     },
     "nuclear": {
-      "gainers": 0,
-      "losers": 3,
-      "avg_change": -7.99,
+      "gainers": 1,
+      "losers": 2,
+      "avg_change": -0.96,
       "count": 3
     },
     "climate": {
-      "gainers": 0,
-      "losers": 4,
-      "avg_change": -7.97,
+      "gainers": 1,
+      "losers": 3,
+      "avg_change": -4.06,
       "count": 4
     },
     "quantum": {
-      "gainers": 3,
-      "losers": 0,
-      "avg_change": 2.1,
+      "gainers": 0,
+      "losers": 3,
+      "avg_change": -0.76,
       "count": 3
     },
     "biotech": {
-      "gainers": 1,
-      "losers": 2,
-      "avg_change": -1.35,
+      "gainers": 2,
+      "losers": 1,
+      "avg_change": 0.38,
       "count": 3
     },
     "transportation": {
       "gainers": 0,
       "losers": 2,
-      "avg_change": -7.09,
+      "avg_change": -1.22,
       "count": 2
     },
     "chips": {
       "gainers": 0,
       "losers": 3,
-      "avg_change": -6.02,
+      "avg_change": -1.65,
       "count": 3
     }
   },
   "topGainers": [
     [
-      "QBTS",
-      "D-Wave Quantum",
+      "RKLB",
+      "Rocket Lab",
+      4.29
+    ],
+    [
+      "PLTR",
+      "Palantir",
       3.68
     ],
     [
-      "RGTI",
-      "Rigetti Computing",
-      1.92
+      "SLDP",
+      "Solid Power",
+      2.19
     ],
     [
-      "ONT.L",
-      "Oxford Nanopore Technologies",
-      1.71
+      "OKLO",
+      "Oklo",
+      2.17
     ],
     [
-      "IDEAFORGE.NS",
-      "ideaForge",
-      0.74
-    ],
-    [
-      "IONQ",
-      "IonQ",
-      0.71
+      "EVTL",
+      "Vertical Aerospace",
+      1.94
     ]
   ],
   "topLosers": [
     [
       "NNE",
       "Nano Nuclear Energy",
-      -8.69
+      -2.73
     ],
     [
       "QS",
       "QuantumScape",
-      -8.75
+      -3.15
     ],
     [
-      "SMR",
-      "NuScale Power",
-      -8.99
+      "TE",
+      "T1 Energy",
+      -6.0
     ],
     [
-      "TSLA",
-      "Tesla",
-      -10.36
+      "LNZA",
+      "LanzaTech",
+      -9.29
     ],
     [
-      "EVTL",
-      "Vertical Aerospace",
-      -13.53
+      "DRSHF",
+      "DroneShield",
+      -9.94
     ]
   ],
-  "lastUpdated": "2026-12-08 03:04:56"
+  "lastUpdated": "2026-12-08 19:37:41"
 }
