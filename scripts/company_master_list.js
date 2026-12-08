@@ -7,8 +7,8 @@
  * python3 scripts/sync_master_list.py (--check reports drift).
  *
  * Coverage: 100% of companies in data.js
- * Total companies: 1516
- * Last updated: 2026-12-02
+ * Total companies: 1531
+ * Last updated: 2026-12-08
  * 
  * Each company has:
  *   - name: Official company name
@@ -1599,6 +1599,22 @@ const MASTER_COMPANY_LIST = [
   { name: "Dcubed", aliases: [], sector: "space", ticker: null },
   // ─── 02 Dec 2026 sync: data.js companies the list lacked (scripts/sync_master_list.py) ───
   { name: "Valkryn", aliases: [], sector: "defense", ticker: null },
+  // ─── 08 Dec 2026 sync: data.js companies the list lacked (scripts/sync_master_list.py) ───
+  { name: "Beyond Vision", aliases: ["BeyondVision"], sector: "autonomous", ticker: null },
+  { name: "Volantis", aliases: [], sector: "chips", ticker: null },
+  { name: "Wave Photonics", aliases: ["WavePhotonics"], sector: "chips", ticker: null },
+  { name: "Branch Energy", aliases: ["BranchEnergy"], sector: "climate", ticker: null },
+  { name: "All3", aliases: [], sector: "construction", ticker: null },
+  { name: "Promise Robotics", aliases: ["PromiseRobotics"], sector: "construction", ticker: null },
+  { name: "Six Robotics", aliases: ["SixRobotics"], sector: "defense", ticker: null },
+  { name: "Startorus Fusion", aliases: ["StartorusFusion"], sector: "nuclear", ticker: null },
+  { name: "Agtonomy", aliases: [], sector: "robotics", ticker: null },
+  { name: "Enact", aliases: [], sector: "robotics", ticker: null },
+  { name: "FORT Robotics", aliases: ["FORTRobotics"], sector: "robotics", ticker: null },
+  { name: "Luxonis", aliases: [], sector: "robotics", ticker: null },
+  { name: "ROBOTERA", aliases: [], sector: "robotics", ticker: null },
+  { name: "Xynova", aliases: [], sector: "robotics", ticker: null },
+  { name: "coprod", aliases: [], sector: "robotics", ticker: null },
 ];
 
 // ═══════════════════════════════════════════════════════════════════════════

@@ -131,8 +131,10 @@
     "listed_by": 1,
     "since": "2026-09-30",
     "detected_at": "2026-10-19T14:57:48.866169+00:00",
-    "status": "pending",
-    "source_list": "vc-portfolio-watcher"
+    "status": "rejected",
+    "source_list": "vc-portfolio-watcher",
+    "review_note": "1ap.com is now 1 Arc Power LLC; no verified funding, Form D or contracts",
+    "reviewed": "2026-12-08"
   },
   {
     "name": "Air Co",
@@ -315,8 +317,10 @@
     "listed_by": 1,
     "since": "2026-12-07",
     "detected_at": "2026-12-07T20:59:45.217731+00:00",
-    "status": "pending",
-    "source_list": "vc-portfolio-watcher"
+    "status": "rejected",
+    "source_list": "vc-portfolio-watcher",
+    "review_note": "AI inference-as-a-service software (out of scope)",
+    "reviewed": "2026-12-08"
   },
   {
     "name": "Andean Inc",

@@ -4,7 +4,7 @@
     "status": "rejected",
     "sector": "Robotics",
     "tagline": "Builds educational robots for kids.",
-    "founders": "Paolo Pirjanian, Maja Matari\u0107",
+    "founders": "Paolo Pirjanian, Maja Matarić",
     "city": "Pasadena, CA",
     "founded": "2016",
     "round": "Series C+",
@@ -1079,7 +1079,7 @@
   },
   {
     "name": "Agtonomy",
-    "status": "pending",
+    "status": "added",
     "sector": "Agriculture",
     "tagline": "Automates farm and land-management equipment.",
     "founders": "Tim Bucher, Valerie Syme",
@@ -1092,6 +1092,8 @@
     "careers_url": "",
     "our_sector": "Robotics & Manufacturing",
     "source_list": "buildlist",
-    "detected_at": "2026-12-07T21:53:37.435069+00:00"
+    "detected_at": "2026-12-07T21:53:37.435069+00:00",
+    "review_note": "added as Agtonomy",
+    "reviewed": "2026-12-08"
   }
 ]
