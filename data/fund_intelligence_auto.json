@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-07T19:21:12.391343Z",
+  "generated_at": "2026-12-08T18:21:02.454327Z",
   "platform": {
-    "companiesTracked": 1414,
+    "companiesTracked": 1429,
     "sectorsMonitored": 16,
-    "totalCapitalRaisedTracked": "$500.6B",
-    "totalValuationTracked": "$1807.4B",
-    "companiesWithValuation": 217,
-    "govContractsTracked": 203,
+    "totalCapitalRaisedTracked": "$501.3B",
+    "totalValuationTracked": "$1669.4B",
+    "companiesWithValuation": 237,
+    "govContractsTracked": 206,
     "sbirAwardsTracked": 340,
     "dealsTracked": 251,
-    "newsItemsTracked": 31,
-    "dataPointsUpdated": "56,560+"
+    "newsItemsTracked": 25,
+    "dataPointsUpdated": "57,160+"
   },
   "topFunds": [
     {
@@ -293,19 +293,19 @@
     }
   ],
   "sectorConcentration": {
+    "Climate & Energy": 234,
     "Space & Aerospace": 234,
-    "Climate & Energy": 233,
-    "Robotics & Manufacturing": 221,
-    "Defense & Security": 192,
+    "Robotics & Manufacturing": 228,
+    "Defense & Security": 193,
     "Biotech & Health": 139,
-    "Chips & Semiconductors": 115,
-    "Nuclear Energy": 74,
+    "Chips & Semiconductors": 117,
+    "Nuclear Energy": 75,
     "Quantum Computing": 58,
-    "Drones & Autonomous": 45,
+    "Drones & Autonomous": 46,
     "Transportation": 31,
     "AI & Software": 20,
+    "Housing & Construction": 17,
     "Ocean & Maritime": 15,
-    "Housing & Construction": 15,
     "Infrastructure & Logistics": 12,
     "Supersonic & Hypersonic": 5
   }

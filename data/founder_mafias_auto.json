@@ -157,7 +157,7 @@
         "company": "Firefly Aerospace",
         "sector": "Space & Aerospace",
         "totalRaised": "$868M IPO",
-        "valuation": "$3.35B"
+        "valuation": "$3.62B"
       },
       {
         "company": "Senra Systems",
@@ -680,6 +680,25 @@
       }
     ],
     "description": "3 companies with founding-team links to OpenAI."
+  },
+  {
+    "mafia": "Thiel Fellows",
+    "count": 2,
+    "companies": [
+      {
+        "company": "Orb Aerospace",
+        "sector": "Drones & Autonomous",
+        "totalRaised": "$4.5M+",
+        "valuation": ""
+      },
+      {
+        "company": "Volantis",
+        "sector": "Chips & Semiconductors",
+        "totalRaised": "$97M",
+        "valuation": ""
+      }
+    ],
+    "description": "2 companies with founding-team links to Thiel Fellows."
   },
   {
     "mafia": "Anduril Mafia",
