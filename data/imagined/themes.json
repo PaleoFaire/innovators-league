@@ -233,7 +233,6 @@
         "pattern": "earth observation|satellite imag|synthetic aperture|hyperspectral",
         "include": [],
         "exclude": [
-          "AiDash",
           "Ursa Space Systems",
           "Cognitive Space",
           "Plotlogic",
@@ -498,7 +497,9 @@
           "1X Technologies",
           "The Bot Company",
           "Sunday Robotics",
-          "Weave Robotics"
+          "Weave Robotics",
+          "Xynova",
+          "coprod"
         ]
       }
     },
@@ -575,7 +576,8 @@
           "Firehawk Defense",
           "Skyroot Aerospace",
           "Agnikul Cosmos",
-          "Titan Dynamics"
+          "Titan Dynamics",
+          "Parallax"
         ]
       }
     },
@@ -734,8 +736,7 @@
         ],
         "include": [],
         "exclude": [
-          "Dynamo Air",
-          "DroneForge"
+          "Dynamo Air"
         ]
       }
     },
