@@ -111,6 +111,12 @@ try {
   }
 } catch (e) { console.warn('[nav_counts] changelog skipped: ' + e.message); }
 
+// ── data/imagined_auto.js: Who's Building It ideas ──
+try {
+  const im = loadGlobals('data/imagined_auto.js', ['IMAGINED']);
+  if (im.IMAGINED && im.IMAGINED.meta) counts.imagined = im.IMAGINED.meta.themes;
+} catch (e) { console.warn('[nav_counts] imagined skipped: ' + e.message); }
+
 fs.writeFileSync(OUT, JSON.stringify(counts, null, 2) + '\n');
 console.log('[nav_counts] wrote ' + path.relative(ROOT, OUT));
 console.log(JSON.stringify(counts));
