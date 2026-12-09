@@ -7,6 +7,8 @@ Disallow: /admin/
 Disallow: /draft/
 
 # Auto-generated data feeds — too noisy for search engines
+# ...except the public RSS feed, which crawlers and feed services may read.
+Allow: /data/feeds/
 Disallow: /data/
 Disallow: /data.js
 
