@@ -220,6 +220,15 @@ jobs:
       - name: Build weekly changelog (data/changelog_auto.js)
         run: python3 scripts/build_changelog.py || echo "::warning::changelog build failed"
 
+      # RSS feed of what changed (data/feeds/changes.xml): new companies, status
+      # changes and funding updates, each dated by the first daily changelog that
+      # listed it. Reads earlier versions of data/changelog_auto.js from git, which
+      # the full-history checkout above provides. No network. Guarded like the
+      # changelog: a failure leaves yesterday's feed in place. Its output sits
+      # under data/, so the commit step stages it with `data/`.
+      - name: Build the changes feed (data/feeds/changes.xml)
+        run: python3 scripts/build_feeds.py || echo "::warning::feed build failed"
+
       # The Wire + Pre-Announcement Radar (wire.html, radar.html, index strip).
       # Runs AFTER merge_data.py so the joins read today's data.js. Guarded the
       # same way — the pulse pages degrade to yesterday's file, never break
