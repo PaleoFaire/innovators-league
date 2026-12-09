@@ -1,8 +1,10 @@
 // Auto-updated SEC filings from EDGAR
-// Last updated: 2026-12-08 17:54:27 UTC
+// Last updated: 2026-12-09 20:16:28 UTC
 const SEC_FILINGS_LIVE = [
   { company: "Centrus Energy", form: "4", date: "2026-12-08", description: "xslF345X06/wk-form4_1796743247.xml", isIPO: false, ticker: "LEU" },
+  { company: "UiPath", form: "10-Q", date: "2026-12-08", description: "path-20261031.htm", isIPO: false, ticker: "PATH" },
   { company: "D-Wave Quantum", form: "8-K", date: "2026-12-08", description: "qbts-20261204.htm", isIPO: false, ticker: "QBTS" },
+  { company: "Recursion Pharmaceuticals", form: "4", date: "2026-12-08", description: "xslF345X06/wk-form4_1796772505.xml", isIPO: false, ticker: "RXRX" },
   { company: "Oklo", form: "4", date: "2026-12-07", description: "xslF345X06/wk-form4_1796679057.xml", isIPO: false, ticker: "OKLO" },
   { company: "Centrus Energy", form: "8-K", date: "2026-12-07", description: "leu-20261207.htm", isIPO: false, ticker: "LEU" },
   { company: "Rigetti Computing", form: "8-K", date: "2026-12-07", description: "tm2631351d1_8k.htm", isIPO: false, ticker: "RGTI" },
@@ -49,6 +51,4 @@ const SEC_FILINGS_LIVE = [
   { company: "Palantir Technologies", form: "4", date: "2026-11-24", description: "xslF345X06/wk-form4_1795568677.xml", isIPO: false, ticker: "PLTR" },
   { company: "Palantir Technologies", form: "4", date: "2026-11-24", description: "xslF345X06/wk-form4_1795568616.xml", isIPO: false, ticker: "PLTR" },
   { company: "Palantir Technologies", form: "4", date: "2026-11-24", description: "xslF345X06/wk-form4_1795568535.xml", isIPO: false, ticker: "PLTR" },
-  { company: "AST SpaceMobile", form: "4", date: "2026-11-24", description: "xslF345X06/tm2630590-1_4seq1.xml", isIPO: false, ticker: "ASTS" },
-  { company: "Centrus Energy", form: "8-K", date: "2026-11-24", description: "leu-20261124.htm", isIPO: false, ticker: "LEU" },
 ];

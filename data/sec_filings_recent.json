@@ -1260,15 +1260,6 @@
     "isIPO": false
   },
   {
-    "company": "Centrus Energy",
-    "ticker": "LEU",
-    "form": "8-K",
-    "date": "2026-09-09",
-    "description": "leu-20260909.htm",
-    "accessionNumber": "0001628280-26-061036",
-    "isIPO": false
-  },
-  {
     "company": "C3.ai",
     "ticker": "AI",
     "form": "4",
@@ -1467,15 +1458,6 @@
     "isIPO": false
   },
   {
-    "company": "C3.ai",
-    "ticker": "AI",
-    "form": "10-Q",
-    "date": "2026-09-09",
-    "description": "ai-20260731.htm",
-    "accessionNumber": "0001577526-26-000126",
-    "isIPO": false
-  },
-  {
     "company": "Upstart Holdings",
     "ticker": "UPST",
     "form": "4",
@@ -1640,6 +1622,15 @@
   {
     "company": "UiPath",
     "ticker": "PATH",
+    "form": "10-Q",
+    "date": "2026-12-08",
+    "description": "path-20261031.htm",
+    "accessionNumber": "0001734722-26-000058",
+    "isIPO": false
+  },
+  {
+    "company": "UiPath",
+    "ticker": "PATH",
     "form": "8-K",
     "date": "2026-12-03",
     "description": "path-20261203.htm",
@@ -1752,15 +1743,6 @@
     "date": "2026-09-14",
     "description": "xslF345X06/primarydocument.xml",
     "accessionNumber": "0001855778-26-000007",
-    "isIPO": false
-  },
-  {
-    "company": "UiPath",
-    "ticker": "PATH",
-    "form": "4",
-    "date": "2026-09-09",
-    "description": "xslF345X06/primarydocument.xml",
-    "accessionNumber": "0001855767-26-000018",
     "isIPO": false
   },
   {
@@ -2169,12 +2151,12 @@
     "isIPO": false
   },
   {
-    "company": "D-Wave Quantum",
-    "ticker": "QBTS",
+    "company": "Recursion Pharmaceuticals",
+    "ticker": "RXRX",
     "form": "4",
-    "date": "2026-09-09",
-    "description": "xslF345X06/wk-form4_1788988168.xml",
-    "accessionNumber": "0001346345-26-000008",
+    "date": "2026-12-08",
+    "description": "xslF345X06/wk-form4_1796772505.xml",
+    "accessionNumber": "0001601830-26-000159",
     "isIPO": false
   },
   {

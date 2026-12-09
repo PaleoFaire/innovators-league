@@ -4412,6 +4412,15 @@
   {
     "company": "UiPath",
     "ticker": "PATH",
+    "form": "10-Q",
+    "date": "2026-12-08",
+    "description": "path-20261031.htm",
+    "accessionNumber": "0001734722-26-000058",
+    "isIPO": false
+  },
+  {
+    "company": "UiPath",
+    "ticker": "PATH",
     "form": "8-K",
     "date": "2026-12-03",
     "description": "path-20261203.htm",
@@ -4731,15 +4740,6 @@
     "date": "2026-06-04",
     "description": "path-20260430.htm",
     "accessionNumber": "0001734722-26-000041",
-    "isIPO": false
-  },
-  {
-    "company": "UiPath",
-    "ticker": "PATH",
-    "form": "8-K",
-    "date": "2026-05-28",
-    "description": "path-20260528.htm",
-    "accessionNumber": "0001734722-26-000037",
     "isIPO": false
   },
   {
@@ -5637,6 +5637,15 @@
     "company": "Recursion Pharmaceuticals",
     "ticker": "RXRX",
     "form": "4",
+    "date": "2026-12-08",
+    "description": "xslF345X06/wk-form4_1796772505.xml",
+    "accessionNumber": "0001601830-26-000159",
+    "isIPO": false
+  },
+  {
+    "company": "Recursion Pharmaceuticals",
+    "ticker": "RXRX",
+    "form": "4",
     "date": "2026-11-18",
     "description": "xslF345X06/wk-form4_1795040147.xml",
     "accessionNumber": "0001601830-26-000157",
@@ -6297,24 +6306,6 @@
     "date": "2026-06-30",
     "description": "xslF345X06/form4-07012026_120751.xml",
     "accessionNumber": "0001712371-26-000002",
-    "isIPO": false
-  },
-  {
-    "company": "Archer Aviation",
-    "ticker": "ACHR",
-    "form": "4",
-    "date": "2026-06-30",
-    "description": "xslF345X06/form4-07012026_120742.xml",
-    "accessionNumber": "0001828079-26-000002",
-    "isIPO": false
-  },
-  {
-    "company": "Archer Aviation",
-    "ticker": "ACHR",
-    "form": "8-K",
-    "date": "2026-06-30",
-    "description": "achr-20260626.htm",
-    "accessionNumber": "0001824502-26-000046",
     "isIPO": false
   },
   {

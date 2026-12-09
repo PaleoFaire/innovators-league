@@ -4419,7 +4419,7 @@
     "company": "Space Exploration Technologies",
     "awardId": "19TX1026F0130",
     "recipientName": "SPACE EXPLORATION TECHNOLOGIES CORP.",
-    "amount": 77250.0,
+    "amount": 69150.0,
     "agency": "Department of State",
     "subAgency": "Department of State",
     "awardType": null,
@@ -5254,6 +5254,18 @@
     "startDate": "2026-10-21",
     "endDate": "2027-05-21",
     "description": "SKYDIO, LNC BLANKET PURCHASE AGREEMENT CALL ORDER FOR THE PURCHASE OF UNMANNED AERIAL SYSTEM (UAS)"
+  },
+  {
+    "company": "Skydio",
+    "awardId": "124PSA27F0146",
+    "recipientName": "SKYDIO, INC",
+    "amount": 16651.6,
+    "agency": "Department of Agriculture",
+    "subAgency": "Office of the Chief Financial Officer",
+    "awardType": null,
+    "startDate": "2026-12-04",
+    "endDate": "2027-03-05",
+    "description": "DELIVERY ORDER AGAINST IDIQ FOR UAS"
   },
   {
     "company": "Skydio",
@@ -10057,18 +10069,6 @@
   },
   {
     "company": "Epsilon3",
-    "awardId": "80NSSC25PA692",
-    "recipientName": "EPSILON3, INC.",
-    "amount": 75000.0,
-    "agency": "National Aeronautics and Space Administration",
-    "subAgency": "National Aeronautics and Space Administration",
-    "awardType": null,
-    "startDate": "2025-04-04",
-    "endDate": "2026-04-03",
-    "description": "FY25 LARC D2 EPSILON3 SW RENEWAL"
-  },
-  {
-    "company": "Epsilon3",
     "awardId": "80NSSC26P0567",
     "recipientName": "EPSILON3, INC.",
     "amount": 72000.0,
@@ -12493,18 +12493,6 @@
   },
   {
     "company": "Formlabs",
-    "awardId": "SPE2D626F910P",
-    "recipientName": "FORMLABS INC.",
-    "amount": 2253.9,
-    "agency": "Department of Defense",
-    "subAgency": "Defense Logistics Agency",
-    "awardType": null,
-    "startDate": "2025-12-08",
-    "endDate": "2025-12-15",
-    "description": "4570203442!MODEL RESIN V3 (FORM 3)"
-  },
-  {
-    "company": "Formlabs",
     "awardId": "SPE2D626F6QT2",
     "recipientName": "FORMLABS INC.",
     "amount": 2253.9,
@@ -13033,18 +13021,6 @@
   },
   {
     "company": "Formlabs",
-    "awardId": "SPE2D626F903P",
-    "recipientName": "FORMLABS INC.",
-    "amount": 1357.04,
-    "agency": "Department of Defense",
-    "subAgency": "Defense Logistics Agency",
-    "awardType": null,
-    "startDate": "2025-12-08",
-    "endDate": "2025-12-15",
-    "description": "4570203443!DENTAL LT CLEAR RESIN V2 (FORM 3)"
-  },
-  {
-    "company": "Formlabs",
     "awardId": "SPE2D626F90N5",
     "recipientName": "FORMLABS INC.",
     "amount": 1351.36,
@@ -13258,6 +13234,30 @@
     "startDate": "2026-05-13",
     "endDate": "2026-05-20",
     "description": "4571818059!CASTABLE WAX RESIN (FORM 4) 1 L"
+  },
+  {
+    "company": "Formlabs",
+    "awardId": "SPE2D626F58QL",
+    "recipientName": "FORMLABS INC.",
+    "amount": 1130.24,
+    "agency": "Department of Defense",
+    "subAgency": "Defense Logistics Agency",
+    "awardType": null,
+    "startDate": "2026-02-13",
+    "endDate": "2026-02-23",
+    "description": "4570828045!DENTAL LT CLEAR RESIN V2 (FORM 4) 1 L"
+  },
+  {
+    "company": "Formlabs",
+    "awardId": "SPE2D626F6RT4",
+    "recipientName": "FORMLABS INC.",
+    "amount": 1119.9,
+    "agency": "Department of Defense",
+    "subAgency": "Defense Logistics Agency",
+    "awardType": null,
+    "startDate": "2026-07-15",
+    "endDate": "2026-07-22",
+    "description": "4572398746!WHITE RESIN V5 (FORM 4) 1 L"
   },
   {
     "company": "York Space Systems",

@@ -1,53 +1,152 @@
 [
   {
-    "title": "STAT+: Anthropic, Google, Microsoft, and OpenAI to fund behavioral science research",
-    "link": "https://www.statnews.com/2026/12/08/ai-labs-fund-chatbot-behavioral-science-research-health-tech/?utm_campaign=rss",
-    "description": "In this edition of STAT's Health Tech: How Hawai’i becoming a hotspot for telehealth, big AI labs funding behavioral science research, and more.",
-    "pubDate": "Tue, 08 Dec 2026 14:39:00 +0000",
-    "category": "Health tech",
-    "source": "STAT News",
-    "feedCategory": "biotech",
-    "matchedCompany": "Anthropic",
+    "title": "Inside Neuralink’s brain-controlled robot arm",
+    "link": "https://www.therobotreport.com/inside-neuralinks-brain-controlled-robot-arm/",
+    "description": "Over the Thanksgiving season, Neuralink users were able to use the company's technology to independently control robotic arms.\nThe post Inside Neuralink’s brain-controlled robot arm appeared first on The Robot Report.",
+    "pubDate": "Wed, 09 Dec 2026 19:41:35 +0000",
+    "category": "Arms / Manipulators",
+    "source": "The Robot Report",
+    "feedCategory": "robotics",
+    "matchedCompany": "Neuralink",
     "matchedCompanies": [
-      "Anthropic",
-      "OpenAI",
-      "Photonic Inc"
+      "Neuralink",
+      "Kinova Robotics"
     ],
     "sectors": [
       "ai",
-      "quantum"
+      "robotics"
+    ],
+    "type": "news",
+    "impact": "low",
+    "time": "Just now"
+  },
+  {
+    "title": "Is Tesla&#8217;s Sky-High Valuation The Reason Tesla &#038; SpaceX Aren&#8217;t Merging? Or Is It SpaceX&#8217;s?",
+    "link": "https://cleantechnica.com/2026/12/09/is-wild-tesla-valuation-the-reason-tesla-spacex-arent-merging-or-spacexs/",
+    "description": "Foolishly, apparently, I wrote on Sunday that I couldn&#8217;t see the Tesla–SpaceX merger not going through. That&#8217;s what Elon Musk wanted, and Elon typically gets his way at the companies he runs. Yes, he was supposedly not aware at all of the details of the discussions taking place amongst f",
+    "pubDate": "Wed, 09 Dec 2026 14:55:41 +0000",
+    "category": "Autonomous Vehicles",
+    "source": "CleanTechnica",
+    "feedCategory": "energy",
+    "matchedCompany": "SpaceX",
+    "matchedCompanies": [
+      "SpaceX"
+    ],
+    "sectors": [
+      "space"
     ],
     "type": "funding",
     "impact": "low",
-    "time": "3h ago"
+    "time": "5h ago"
   },
   {
-    "title": "Bezos&#8217; Blue Origin raises $10B from a who&#8217;s who of Silicon Valley and Wall Street",
-    "link": "https://techcrunch.com/2026/12/07/bezos-blue-origin-raises-10b-from-a-whos-who-of-silicon-valley-and-wall-street/",
-    "description": "This is the first external round for Blue Origin that included lead backers Jeff Bezos and Coatue and included Nvidia, OpenAI, and major investment banks and venture firms.",
-    "pubDate": "Mon, 07 Dec 2026 18:37:57 +0000",
-    "category": "Space",
-    "source": "TechCrunch",
-    "feedCategory": "tech",
-    "matchedCompany": "Blue Origin",
+    "title": "AnySignal Launches AstroModem S1, the First SDN-Compatible Radio Available at Commercial Scale",
+    "link": "https://spacenews.com/anysignal-launches-astromodem-s1-the-first-sdn-compatible-radio-available-at-commercial-scale/",
+    "description": "\nThe AnySignal AstroModem S1 radio enables both commercial communications and secure military waveforms in a compact, reconfigurable radio for missions across all domains. AnySignal, a U.S.-based aerospace company expands its [&#8230;]\nThe post AnySignal Launches AstroModem S1, the First SDN-Compati",
+    "pubDate": "Wed, 09 Dec 2026 14:00:00 +0000",
+    "category": "Press Release",
+    "source": "SpaceNews",
+    "feedCategory": "space",
+    "matchedCompany": "AnySignal",
     "matchedCompanies": [
-      "Blue Origin",
-      "OpenAI"
+      "AnySignal",
+      "Hadrian",
+      "Elodin",
+      "Orbital Composites"
     ],
     "sectors": [
       "space",
-      "ai"
+      "robotics",
+      "infrastructure"
     ],
-    "type": "funding",
-    "impact": "high",
-    "time": "23h ago"
+    "type": "ipo",
+    "impact": "medium",
+    "time": "6h ago"
   },
   {
-    "title": "On-Again, Off-Again SpaceX-Tesla Merger Talks Are Off, Again",
+    "title": "Waymo Announces Huge Robotaxi Expansion",
+    "link": "https://cleantechnica.com/2026/12/09/waymo-announces-huge-robotaxi-expansion/",
+    "description": "Waymo was growing quite quickly in most of 2026, but then seemingly got slowed down a bit by some challenges Waymo robotaxis were having on highways. Whatever the reason(s), the company is now going in the other direction again and has significant expansion plans for the holiday season. &#8220;As ho",
+    "pubDate": "Wed, 09 Dec 2026 05:42:19 +0000",
+    "category": "Autonomous Vehicles",
+    "source": "CleanTechnica",
+    "feedCategory": "energy",
+    "matchedCompany": "Waymo",
+    "matchedCompanies": [
+      "Waymo",
+      "Zoox"
+    ],
+    "sectors": [
+      "ai",
+      "transportation"
+    ],
+    "type": "news",
+    "impact": "medium",
+    "time": "14h ago"
+  },
+  {
+    "title": "SpaceX And STMicro Co-Designed BiCMOS RF Module",
+    "link": "https://www.nextbigfuture.com/2026/12/spacex-and-stmicro-co-designed-bicmos-rf-module.html",
+    "description": "Th Starlink architecture requires dense RF/beamforming silicon on both the terminals and the satellites. Here is the breakdown. STMicroelectronics volume STMicro has delivered more than 7.5 billion co-designed BiCMOS RF antenna/front-end modules (antenna elements) to SpaceX since ~2015.⁠ Current del",
+    "pubDate": "Wed, 09 Dec 2026 00:14:23 +0000",
+    "category": "Space",
+    "source": "Next Big Future",
+    "feedCategory": "tech",
+    "matchedCompany": "SpaceX",
+    "matchedCompanies": [
+      "SpaceX"
+    ],
+    "sectors": [
+      "space"
+    ],
+    "type": "ipo",
+    "impact": "low",
+    "time": "20h ago"
+  },
+  {
+    "title": "Elon Musk&#8217;s Tesla-SpaceX mega-merger was never going to add up",
+    "link": "https://techcrunch.com/2026/12/08/elon-musks-tesla-spacex-mega-merger-was-never-going-to-add-up/",
+    "description": "A whole list of reasons killed the merger. Even so, these companies will continue to get closer.",
+    "pubDate": "Tue, 08 Dec 2026 23:54:44 +0000",
+    "category": "AI",
+    "source": "TechCrunch",
+    "feedCategory": "tech",
+    "matchedCompany": "SpaceX",
+    "matchedCompanies": [
+      "SpaceX"
+    ],
+    "sectors": [
+      "space"
+    ],
+    "type": "ipo",
+    "impact": "low",
+    "time": "20h ago"
+  },
+  {
+    "title": "Burro’s mobile robots finding new fields of work",
+    "link": "https://www.therobotreport.com/burro-mobile-robots-finding-new-fields-of-work/",
+    "description": "Burro is putting its robots to work in rail yards and car lots while continuing to serve growers. It’s investing in simulation to help test its robots across a wider range of environments.\nThe post Burro’s mobile robots finding new fields of work appeared first on The Robot Report.",
+    "pubDate": "Tue, 08 Dec 2026 18:44:41 +0000",
+    "category": "Autonomous Mobile Robots (AMRs)",
+    "source": "The Robot Report",
+    "feedCategory": "robotics",
+    "matchedCompany": "Burro",
+    "matchedCompanies": [
+      "Burro"
+    ],
+    "sectors": [
+      "robotics"
+    ],
+    "type": "milestone",
+    "impact": "low",
+    "time": "1d ago"
+  },
+  {
+    "title": "On-Again, Off-Again SpaceX–Tesla Merger Talks Are Off, Again",
     "link": "https://cleantechnica.com/2026/12/07/tesla-spacex-merger-sec-filing-final-maybe/",
-    "description": "Is Tesla really being left to twist in the wind? Or, considering the reports about SpaceX's behavior in the Ukraine and Iran wars, does Tesla come out the winner?\nThe post On-Again, Off-Again SpaceX-Tesla Merger Talks Are Off, Again appeared first on CleanTechnica.",
+    "description": "Is Tesla really being left to twist in the wind? Or, considering the reports about SpaceX's behavior in the Ukraine and Iran wars, does Tesla come out the winner?\nThe post On-Again, Off-Again SpaceX–Tesla Merger Talks Are Off, Again appeared first on CleanTechnica.",
     "pubDate": "Mon, 07 Dec 2026 14:55:13 +0000",
-    "category": "Policy & Politics",
+    "category": "Clean Transport",
     "source": "CleanTechnica",
     "feedCategory": "energy",
     "matchedCompany": "SpaceX",
@@ -59,7 +158,7 @@
     ],
     "type": "ipo",
     "impact": "low",
-    "time": "1d ago"
+    "time": "2d ago"
   },
   {
     "title": "Tesla (TSLA) stock crashes 10% as SpaceX merger talks collapse",
@@ -78,7 +177,7 @@
     ],
     "type": "funding",
     "impact": "low",
-    "time": "1d ago"
+    "time": "2d ago"
   },
   {
     "title": "The Download: OpenAI&#8217;s chief scientist has an AI slowdown plan",
@@ -97,7 +196,7 @@
     ],
     "type": "news",
     "impact": "low",
-    "time": "1d ago"
+    "time": "2d ago"
   },
   {
     "title": "TerraPower&#039;s novel reactor is a big test for the nuclear revival",
@@ -116,7 +215,7 @@
     ],
     "type": "hire",
     "impact": "low",
-    "time": "1d ago"
+    "time": "2d ago"
   },
   {
     "title": "E-quipment highlight: Einride reveals Level 4 autonomous snow tank",
@@ -135,7 +234,7 @@
     ],
     "type": "milestone",
     "impact": "low",
-    "time": "1d ago"
+    "time": "2d ago"
   },
   {
     "title": "Tesla–SpaceX Merger Likely Coming Soon",
@@ -154,7 +253,7 @@
     ],
     "type": "ipo",
     "impact": "low",
-    "time": "1d ago"
+    "time": "2d ago"
   },
   {
     "title": "Tesla now markets SpaceX&#8217;s Starlink to owners with a $99 Mini deal",
@@ -173,7 +272,7 @@
     ],
     "type": "ipo",
     "impact": "low",
-    "time": "2d ago"
+    "time": "3d ago"
   },
   {
     "title": "Anthropic’s Claude Still Falls for Old Jailbreak Exploits",
@@ -197,7 +296,7 @@
     ],
     "type": "ipo",
     "impact": "low",
-    "time": "4d ago"
+    "time": "5d ago"
   },
   {
     "title": "Musk&#8217;s bitcoin bet at Tesla and SpaceX is starting to look like a bad idea",
@@ -216,7 +315,7 @@
     ],
     "type": "ipo",
     "impact": "low",
-    "time": "5d ago"
+    "time": "6d ago"
   },
   {
     "title": "Terran Orbital Expands Ground Network with New S- and X-Band Antenna in Italy",
@@ -235,7 +334,7 @@
     ],
     "type": "news",
     "impact": "low",
-    "time": "5d ago"
+    "time": "6d ago"
   },
   {
     "title": "Terafab, Musk&#8217;s case for a Tesla-SpaceX merger, is already slipping",
@@ -256,7 +355,7 @@
     ],
     "type": "ipo",
     "impact": "low",
-    "time": "5d ago"
+    "time": "12/2/2026"
   },
   {
     "title": "Tesla (TSLA) meeting puts SpaceX merger negotiator Denholm to a vote",
@@ -275,12 +374,12 @@
     ],
     "type": "ipo",
     "impact": "low",
-    "time": "6d ago"
+    "time": "12/2/2026"
   },
   {
     "title": "Hyundai&#8217;s Motional robotaxis go driverless on Uber in Vegas as Waymo goes solo",
     "link": "https://electrek.co/2026/12/02/motional-driverless-robotaxi-uber-las-vegas/",
-    "description": "Motional has removed the safety driver from its Hyundai Ioniq 5 robotaxis on Uber in Las Vegas. Starting today, Uber riders in the city can be matched with a Motional vehicle that has nobody behind the wheel.\n\n\n\nIt��s a real comeback for a company that was on life support two years ago. And it lands",
+    "description": "Motional has removed the safety driver from its Hyundai Ioniq 5 robotaxis on Uber in Las Vegas. Starting today, Uber riders in the city can be matched with a Motional vehicle that has nobody behind the wheel.\n\n\n\nIt’s a real comeback for a company that was on life support two years ago. And it lands ",
     "pubDate": "Wed, 02 Dec 2026 14:17:49 +0000",
     "category": "News",
     "source": "Electrek",
@@ -294,27 +393,7 @@
     ],
     "type": "news",
     "impact": "low",
-    "time": "6d ago"
-  },
-  {
-    "title": "Proception takes hands-first approach with Pro-1 robot",
-    "link": "https://www.therobotreport.com/proception-takes-hands-first-approach-with-pro-1-robot/",
-    "description": "Proception's $65,000 Pro-1 research robot combines tendon-driven dexterous hands, tactile sensing, and human demonstration data to advance bimanual manipulation.\nThe post Proception takes hands-first approach with Pro-1 robot appeared first on The Robot Report.",
-    "pubDate": "Tue, 01 Dec 2026 17:08:29 +0000",
-    "category": "Academia / Research",
-    "source": "The Robot Report",
-    "feedCategory": "robotics",
-    "matchedCompany": "Proception",
-    "matchedCompanies": [
-      "Proception",
-      "Dexterity"
-    ],
-    "sectors": [
-      "robotics"
-    ],
-    "type": "news",
-    "impact": "low",
-    "time": "12/1/2026"
+    "time": "12/2/2026"
   },
   {
     "title": "Lockheed Martin Ventures Invests in Proteus Space to Advance AI Enabled Autonomous Engineering",
@@ -417,65 +496,6 @@
     "type": "news",
     "impact": "low",
     "time": "11/26/2026"
-  },
-  {
-    "title": "Nuro pulls safety drivers from Lucid Gravity Uber robotaxis in Bay Area",
-    "link": "https://electrek.co/2026/11/24/nuro-lucid-gravity-uber-robotaxi-driverless-testing-bay-area/",
-    "description": "Nuro is now testing Lucid Gravity robotaxis on public roads in the San Francisco Bay Area with nobody in the driver’s seat. The driverless testing starts in four Peninsula and South Bay cities, with a fleet of more than 100 Gravity SUVs delivered by Lucid for the program.\n\n\n\nIt’s the biggest step ye",
-    "pubDate": "Tue, 24 Nov 2026 15:32:19 +0000",
-    "category": "News",
-    "source": "Electrek",
-    "feedCategory": "autonomous",
-    "matchedCompany": "Nuro",
-    "matchedCompanies": [
-      "Nuro"
-    ],
-    "sectors": [
-      "autonomous"
-    ],
-    "type": "ipo",
-    "impact": "low",
-    "time": "11/24/2026"
-  },
-  {
-    "title": "Simera Sense, Spacemanic, Zaitra and World from Space Join Forces on an End-to-End Dual-Use Mission Solution",
-    "link": "https://spacenews.com/simera-sense-spacemanic-zaitra-and-world-from-space-join-forces-on-an-end-to-end-dual-use-mission-solution/",
-    "description": "\nBremen, 18 November 2026 – Simera Sense, Spacemanic, Zaitra and World from Space have signed a Memorandum of Understanding in Bremen to cooperate on a complete mission solution built around [&#8230;]\nThe post Simera Sense, Spacemanic, Zaitra and World from Space Join Forces on an End-to-End Dual-Us",
-    "pubDate": "Tue, 24 Nov 2026 15:17:50 +0000",
-    "category": "Press Release",
-    "source": "SpaceNews",
-    "feedCategory": "space",
-    "matchedCompany": "Simera Sense",
-    "matchedCompanies": [
-      "Simera Sense",
-      "Kodiak AI"
-    ],
-    "sectors": [
-      "space",
-      "defense"
-    ],
-    "type": "ipo",
-    "impact": "low",
-    "time": "11/24/2026"
-  },
-  {
-    "title": "Tesla (TSLA), SpaceX race for year-end merger deal before new Congress",
-    "link": "https://electrek.co/2026/11/24/tesla-spacex-merger-year-end-deadline-new-congress/",
-    "description": "Tesla (TSLA) and SpaceX are working toward a year-end deadline to agree on their all-stock merger, according to the Financial Times. A signed deal by December 31 would land days before the new Congress, where Democrats have promised to dig into Musk’s companies, is sworn in on January 3.\n\n\n\nThe FT a",
-    "pubDate": "Tue, 24 Nov 2026 14:43:50 +0000",
-    "category": "News",
-    "source": "Electrek",
-    "feedCategory": "autonomous",
-    "matchedCompany": "SpaceX",
-    "matchedCompanies": [
-      "SpaceX"
-    ],
-    "sectors": [
-      "space"
-    ],
-    "type": "ipo",
-    "impact": "low",
-    "time": "11/24/2026"
   },
   {
     "title": "Spending Isn’t Deterrence: Fixing Germany’s Procurement Machine",

@@ -1,61 +1,61 @@
 [
   {
-    "sector": "AI & Software",
-    "momentum": 50,
-    "trend": "steady",
-    "catalysts": [
-      "STAT+: Anthropic, Google, Microsoft, and OpenAI to fund beha",
-      "Bezos&#8217; Blue Origin raises $10B from a who&#8217;s who",
-      "The Download: OpenAI&#8217;s chief scientist has an AI slowd"
-    ],
-    "fundingQ": "$11.0B",
-    "components": {
-      "funding": 100,
-      "news": 20,
-      "hiring": 0,
-      "market": 50
-    },
-    "lastUpdated": "2026-12-08"
-  },
-  {
-    "sector": "Robotics & Manufacturing",
-    "momentum": 50,
-    "trend": "steady",
-    "catalysts": [
-      "Hyundai&#8217;s Motional robotaxis go driverless on Uber in",
-      "Proception takes hands-first approach with Pro-1 robot",
-      "Denver man traps Waymo robotaxis with cones, eggs them at le"
-    ],
-    "fundingQ": "$5.6B",
-    "components": {
-      "funding": 100,
-      "news": 20,
-      "hiring": 0,
-      "market": 50
-    },
-    "lastUpdated": "2026-12-08"
-  },
-  {
     "sector": "Space & Aerospace",
-    "momentum": 37,
+    "momentum": 52,
     "trend": "steady",
     "catalysts": [
-      "On-Again, Off-Again SpaceX-Tesla Merger Talks Are Off, Again",
-      "Tesla (TSLA) stock crashes 10% as SpaceX merger talks collap",
-      "E-quipment highlight: Einride reveals Level 4 autonomous sno"
+      "Is Tesla&#8217;s Sky-High Valuation The Reason Tesla &#038;",
+      "AnySignal Launches AstroModem S1, the First SDN-Compatible R",
+      "SpaceX And STMicro Co-Designed BiCMOS RF Module"
     ],
     "fundingQ": "$1.2B",
     "components": {
       "funding": 51,
-      "news": 70,
+      "news": 80,
       "hiring": 0,
-      "market": 7
+      "market": 69
     },
-    "lastUpdated": "2026-12-08"
+    "lastUpdated": "2026-12-09"
+  },
+  {
+    "sector": "Robotics & Manufacturing",
+    "momentum": 51,
+    "trend": "steady",
+    "catalysts": [
+      "Inside Neuralink\u2019s brain-controlled robot arm",
+      "Waymo Announces Huge Robotaxi Expansion",
+      "Burro\u2019s mobile robots finding new fields of work"
+    ],
+    "fundingQ": "$5.6B",
+    "components": {
+      "funding": 100,
+      "news": 25,
+      "hiring": 0,
+      "market": 50
+    },
+    "lastUpdated": "2026-12-09"
+  },
+  {
+    "sector": "AI & Software",
+    "momentum": 49,
+    "trend": "steady",
+    "catalysts": [
+      "Inside Neuralink\u2019s brain-controlled robot arm",
+      "The Download: OpenAI&#8217;s chief scientist has an AI slowd",
+      "Anthropic\u2019s Claude Still Falls for Old Jailbreak Exploits"
+    ],
+    "fundingQ": "$11.0B",
+    "components": {
+      "funding": 100,
+      "news": 15,
+      "hiring": 0,
+      "market": 50
+    },
+    "lastUpdated": "2026-12-09"
   },
   {
     "sector": "Transportation",
-    "momentum": 37,
+    "momentum": 46,
     "trend": "steady",
     "catalysts": [
       "Active transportation ecosystem"
@@ -65,13 +65,13 @@
       "funding": 100,
       "news": 0,
       "hiring": 0,
-      "market": 8
+      "market": 54
     },
-    "lastUpdated": "2026-12-08"
+    "lastUpdated": "2026-12-09"
   },
   {
     "sector": "Nuclear Energy",
-    "momentum": 25,
+    "momentum": 37,
     "trend": "rising",
     "catalysts": [
       "TerraPower&#039;s novel reactor is a big test for the nuclea"
@@ -81,42 +81,78 @@
       "funding": 67,
       "news": 5,
       "hiring": 0,
-      "market": 0
+      "market": 62
     },
-    "lastUpdated": "2026-12-08"
+    "lastUpdated": "2026-12-09"
   },
   {
     "sector": "Defense & Security",
-    "momentum": 18,
+    "momentum": 28,
     "trend": "declining",
     "catalysts": [
+      "AnySignal Launches AstroModem S1, the First SDN-Compatible R",
       "Harbinger scores $340M in latest funding rounds [update]",
       "Spending Isn\u2019t Deterrence: Fixing Germany\u2019s Procurement Mach"
     ],
     "fundingQ": "$600M",
     "components": {
       "funding": 18,
-      "news": 10,
+      "news": 15,
       "hiring": 0,
-      "market": 48
+      "market": 89
     },
-    "lastUpdated": "2026-12-08"
+    "lastUpdated": "2026-12-09"
   },
   {
-    "sector": "Quantum Computing",
-    "momentum": 14,
+    "sector": "Climate & Energy",
+    "momentum": 18,
     "trend": "declining",
     "catalysts": [
-      "Active quantum computing ecosystem"
+      "On-Again, Off-Again SpaceX\u2013Tesla Merger Talks Are Off, Again"
+    ],
+    "fundingQ": "$370M",
+    "components": {
+      "funding": 32,
+      "news": 5,
+      "hiring": 0,
+      "market": 26
+    },
+    "lastUpdated": "2026-12-09"
+  },
+  {
+    "sector": "Consumer Tech",
+    "momentum": 15,
+    "trend": "declining",
+    "catalysts": [
+      "Inside Neuralink\u2019s brain-controlled robot arm",
+      "Is Tesla&#8217;s Sky-High Valuation The Reason Tesla &#038;",
+      "Burro\u2019s mobile robots finding new fields of work"
     ],
     "fundingQ": "$0M",
     "components": {
       "funding": 0,
-      "news": 0,
+      "news": 20,
       "hiring": 0,
-      "market": 71
+      "market": 50
     },
-    "lastUpdated": "2026-12-08"
+    "lastUpdated": "2026-12-09"
+  },
+  {
+    "sector": "Biotech & Health",
+    "momentum": 14,
+    "trend": "declining",
+    "catalysts": [
+      "Inside Neuralink\u2019s brain-controlled robot arm",
+      "Anthropic\u2019s Claude Still Falls for Old Jailbreak Exploits"
+    ],
+    "fundingQ": "$0M",
+    "components": {
+      "funding": 0,
+      "news": 10,
+      "hiring": 0,
+      "market": 58
+    },
+    "lastUpdated": "2026-12-09"
   },
   {
     "sector": "Drones & Autonomous",
@@ -133,23 +169,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-08"
-  },
-  {
-    "sector": "Climate & Energy",
-    "momentum": 12,
-    "trend": "declining",
-    "catalysts": [
-      "On-Again, Off-Again SpaceX-Tesla Merger Talks Are Off, Again"
-    ],
-    "fundingQ": "$370M",
-    "components": {
-      "funding": 32,
-      "news": 5,
-      "hiring": 0,
-      "market": 0
-    },
-    "lastUpdated": "2026-12-08"
+    "lastUpdated": "2026-12-09"
   },
   {
     "sector": "Supersonic & Hypersonic",
@@ -166,24 +186,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-08"
-  },
-  {
-    "sector": "Consumer Tech",
-    "momentum": 12,
-    "trend": "declining",
-    "catalysts": [
-      "On-Again, Off-Again SpaceX-Tesla Merger Talks Are Off, Again",
-      "Proception takes hands-first approach with Pro-1 robot"
-    ],
-    "fundingQ": "$0M",
-    "components": {
-      "funding": 0,
-      "news": 10,
-      "hiring": 0,
-      "market": 50
-    },
-    "lastUpdated": "2026-12-08"
+    "lastUpdated": "2026-12-09"
   },
   {
     "sector": "Housing & Construction",
@@ -199,7 +202,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-08"
+    "lastUpdated": "2026-12-09"
   },
   {
     "sector": "Ocean & Maritime",
@@ -215,7 +218,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-08"
+    "lastUpdated": "2026-12-09"
   },
   {
     "sector": "Infrastructure & Logistics",
@@ -231,31 +234,30 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-08"
+    "lastUpdated": "2026-12-09"
   },
   {
-    "sector": "Biotech & Health",
-    "momentum": 7,
+    "sector": "Quantum Computing",
+    "momentum": 9,
     "trend": "declining",
     "catalysts": [
-      "STAT+: Anthropic, Google, Microsoft, and OpenAI to fund beha",
-      "Anthropic\u2019s Claude Still Falls for Old Jailbreak Exploits"
+      "Active quantum computing ecosystem"
     ],
     "fundingQ": "$0M",
     "components": {
       "funding": 0,
-      "news": 10,
+      "news": 0,
       "hiring": 0,
-      "market": 21
+      "market": 45
     },
-    "lastUpdated": "2026-12-08"
+    "lastUpdated": "2026-12-09"
   },
   {
     "sector": "Chips & Semiconductors",
-    "momentum": 2,
+    "momentum": 8,
     "trend": "declining",
     "catalysts": [
-      "Bezos&#8217; Blue Origin raises $10B from a who&#8217;s who",
+      "SpaceX And STMicro Co-Designed BiCMOS RF Module",
       "Terafab, Musk&#8217;s case for a Tesla-SpaceX merger, is alr"
     ],
     "fundingQ": "$0M",
@@ -263,8 +265,8 @@
       "funding": 0,
       "news": 10,
       "hiring": 0,
-      "market": 0
+      "market": 30
     },
-    "lastUpdated": "2026-12-08"
+    "lastUpdated": "2026-12-09"
   }
 ]
