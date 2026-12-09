@@ -4,7 +4,13 @@ Stock Price Fetcher for The Innovators League
 Fetches real-time stock prices for public companies in our database.
 Uses Yahoo Finance (free, no API key required).
 
-Coverage: 22 public companies with stock tickers
+Coverage: the PUBLIC_COMPANIES list below.
+
+Market caps come from yfinance (Yahoo's chart endpoint no longer returns
+them, and the bare quoteSummary/v6 endpoints now refuse unauthenticated
+calls). marketCapRaw is always in US dollars, because the site and
+calc_valuation_benchmarks.py treat it as dollars; non-USD listings also
+carry marketCapLocal + marketCapCurrency.
 """
 
 import json
@@ -36,7 +42,6 @@ PUBLIC_COMPANIES = [
     ("Intuitive Machines", "LUNR"),
     ("AST SpaceMobile", "ASTS"),
     ("Satellogic", "SATL"),
-    ("Terran Orbital", "LLAP"),
 
     # Nuclear & Energy
     ("Oklo", "OKLO"),
@@ -62,14 +67,13 @@ PUBLIC_COMPANIES = [
     ("AMD", "AMD"),
     # Public companies - New additions
     ("Aurora Innovation", "AUR"),
-    ("D-Orbit", "DOBT"),
-    ("FREYR Battery", "FREY"),
+    ("T1 Energy", "TE"),  # formerly FREYR Battery (FREY)
     ("LanzaTech", "LNZA"),
     ("Nano Nuclear Energy", "NNE"),
     ("NuScale Power", "SMR"),
     ("Solid Power", "SLDP"),
     ("Vertical Aerospace", "EVTL"),
-    ("Firefly Aerospace", "ASTR"),
+    ("Firefly Aerospace", "FLY"),  # ASTR was Astra Space, not Firefly
     # International tickers (Yahoo Finance format)
     ("Astroscale", "ASRHF"),
     ("DroneShield", "DRSHF"),
@@ -80,6 +84,13 @@ PUBLIC_COMPANIES = [
 
     ("Tesla", "TSLA"),
 ]
+
+# OTC lines whose Yahoo record has no share count: take market cap from the
+# primary listing (prices still come from the USD OTC line).
+PRIMARY_LISTING = {
+    "ASRHF": "186A.T",   # Astroscale, Tokyo
+    "DRSHF": "DRO.AX",   # DroneShield, ASX
+}
 
 
 def fetch_yahoo_fundamentals(ticker, headers):
@@ -116,10 +127,45 @@ def fetch_yahoo_fundamentals(ticker, headers):
         out["grossMarginsTTM"] = num("grossMargins")
         out["operatingMarginsTTM"] = num("operatingMargins")
         out["ebitdaTTM"] = num("ebitda")
+        # Market cap in the listing currency (all share classes). Yahoo quotes
+        # LSE prices in pence (GBp) but reports their market caps in pounds.
+        out["marketCap"] = num("marketCap")
+        out["marketCapCurrency"] = info.get("currency")
+        out["previousClose"] = num("regularMarketPreviousClose") or num("previousClose")
         out["fundamentalsSource"] = "Yahoo Finance · yfinance.info"
     except Exception as e:
         print(f"  {ticker} fundamentals: Error - {e}")
     return out
+
+
+_FX_CACHE = {"USD": 1.0}
+# Yahoo minor-unit currency codes -> the major unit their market caps are reported in
+_MAJOR_UNIT = {"GBp": "GBP", "GBX": "GBP", "ZAc": "ZAR", "ILA": "ILS"}
+
+
+def usd_rate(currency):
+    """US dollars per one unit of `currency` (None if unavailable)."""
+    cur = _MAJOR_UNIT.get(currency, currency or "USD")
+    if cur in _FX_CACHE:
+        return _FX_CACHE[cur]
+    rate = None
+    if _YFINANCE_AVAILABLE:
+        try:
+            rate = yf.Ticker(f"{cur}USD=X").fast_info.last_price
+        except Exception as e:
+            print(f"  FX {cur}: Error - {e}")
+    _FX_CACHE[cur] = rate
+    return rate
+
+
+def fmt_usd(value):
+    if value >= 1e12:
+        return f"${value/1e12:.2f}T"
+    if value >= 1e9:
+        return f"${value/1e9:.1f}B"
+    if value >= 1e6:
+        return f"${value/1e6:.1f}M"
+    return "N/A"
 
 
 def fetch_yahoo_quote(ticker):
@@ -148,9 +194,19 @@ def fetch_yahoo_quote(ticker):
             meta = quote.get("meta", {})
             indicators = quote.get("indicators", {}).get("quote", [{}])[0]
 
-            # Current price
+            # Fundamentals (P/S, P/E, EV/Revenue, revenue growth, gross margins),
+            # market cap and previous close, via yfinance. Every field is
+            # optional — if Yahoo doesn't return it, the field is None and the
+            # UI labels it "n/a" rather than fabricating zero.
+            fundamentals = fetch_yahoo_fundamentals(ticker, headers)
+
+            # Current price and the PRIOR SESSION's close. The chart meta has
+            # no previousClose for range=5d; its chartPreviousClose is the close
+            # before the 5-day window, which turned "daily change" into a
+            # five-day change.
             current_price = meta.get("regularMarketPrice", 0)
-            previous_close = meta.get("previousClose", meta.get("chartPreviousClose", current_price))
+            previous_close = (fundamentals.get("previousClose") or meta.get("previousClose")
+                              or meta.get("chartPreviousClose") or current_price)
 
             # Calculate change
             change = current_price - previous_close
@@ -160,47 +216,18 @@ def fetch_yahoo_quote(ticker):
             closes = indicators.get("close", [])
             sparkline = [c for c in closes if c is not None][-5:]
 
-            # Market cap — try meta field first, then compute from price * shares
-            market_cap = meta.get("marketCap", 0)
-            if not market_cap:
-                # Fallback: fetch from quote summary endpoint
-                try:
-                    quote_url = f"https://query1.finance.yahoo.com/v10/finance/quoteSummary/{ticker}"
-                    quote_params = {"modules": "price"}
-                    qr = requests.get(quote_url, headers=headers, params=quote_params, timeout=10)
-                    if qr.status_code == 200:
-                        qdata = qr.json()
-                        price_info = qdata.get("quoteSummary", {}).get("result", [{}])[0].get("price", {})
-                        market_cap = price_info.get("marketCap", {}).get("raw", 0)
-                except Exception:
-                    pass
-            if not market_cap:
-                # Last resort: try v6 finance endpoint
-                try:
-                    v6_url = f"https://query2.finance.yahoo.com/v6/finance/quote"
-                    v6_params = {"symbols": ticker}
-                    v6r = requests.get(v6_url, headers=headers, params=v6_params, timeout=10)
-                    if v6r.status_code == 200:
-                        v6data = v6r.json()
-                        results = v6data.get("quoteResponse", {}).get("result", [])
-                        if results:
-                            market_cap = results[0].get("marketCap", 0)
-                except Exception:
-                    pass
-            if market_cap >= 1e12:
-                market_cap_str = f"${market_cap/1e12:.1f}T"
-            elif market_cap >= 1e9:
-                market_cap_str = f"${market_cap/1e9:.1f}B"
-            elif market_cap >= 1e6:
-                market_cap_str = f"${market_cap/1e6:.1f}M"
-            else:
-                market_cap_str = "N/A"
-
-            # Fundamentals (P/S, P/E, EV/Revenue, revenue growth, gross margins)
-            # Pulls from Yahoo's quoteSummary endpoint with multiple modules.
-            # Every field is optional — if Yahoo doesn't return it, the field
-            # is None and the UI labels it "n/a" rather than fabricating zero.
-            fundamentals = fetch_yahoo_fundamentals(ticker, headers)
+            # Market cap: chart meta stopped carrying it, so take yfinance's
+            # figure (from the primary listing for OTC lines that lack one)
+            # and convert it to US dollars.
+            cap_src = fetch_yahoo_fundamentals(PRIMARY_LISTING[ticker], headers) if ticker in PRIMARY_LISTING else fundamentals
+            local_cap = meta.get("marketCap") or cap_src.get("marketCap") or 0
+            local_cur = cap_src.get("marketCapCurrency") or meta.get("currency") or "USD"
+            rate = usd_rate(local_cur) if local_cap else None
+            market_cap = round(local_cap * rate) if (local_cap and rate) else 0
+            market_cap_str = fmt_usd(market_cap)
+            extra = {}
+            if local_cap and _MAJOR_UNIT.get(local_cur, local_cur) != "USD":
+                extra = {"marketCapLocal": local_cap, "marketCapCurrency": _MAJOR_UNIT.get(local_cur, local_cur)}
 
             return {
                 "price": round(current_price, 2),
@@ -209,6 +236,7 @@ def fetch_yahoo_quote(ticker):
                 "changePercent": round(change_percent, 2),
                 "marketCap": market_cap_str,
                 "marketCapRaw": market_cap,
+                **extra,
                 "volume": meta.get("regularMarketVolume", 0),
                 "dayHigh": meta.get("regularMarketDayHigh", 0),
                 "dayLow": meta.get("regularMarketDayLow", 0),
@@ -228,7 +256,7 @@ def fetch_yahoo_quote(ticker):
                 "grossMarginsTTM": fundamentals.get("grossMarginsTTM"),
                 "operatingMarginsTTM": fundamentals.get("operatingMarginsTTM"),
                 "ebitdaTTM": fundamentals.get("ebitdaTTM"),
-                "fundamentalsSource": "Yahoo Finance · quoteSummary",
+                "fundamentalsSource": fundamentals.get("fundamentalsSource"),
             }
         else:
             print(f"  {ticker}: HTTP {response.status_code}")
@@ -274,15 +302,15 @@ def calculate_portfolio_stats(stocks):
     # Sector performance (manual mapping)
     sector_map = {
         "PLTR": "ai", "RKLB": "space", "JOBY": "autonomous", "ACHR": "autonomous",
-        "PL": "space", "LUNR": "space", "ASTS": "space", "SATL": "space", "LLAP": "space",
+        "PL": "space", "LUNR": "space", "ASTS": "space", "SATL": "space",
         "OKLO": "nuclear", "QS": "climate",
         "IONQ": "quantum", "RGTI": "quantum", "QBTS": "quantum",
         "RXRX": "biotech", "TEM": "biotech",
         "RIVN": "transportation", "ALAB": "chips",
         "NVDA": "chips", "AMD": "chips", "TSLA": "transportation",
-        "AUR": "autonomous", "DOBT": "space", "FREY": "climate", "LNZA": "climate",
+        "AUR": "autonomous", "TE": "climate", "LNZA": "climate",
         "NNE": "nuclear", "SMR": "nuclear", "SLDP": "climate", "EVTL": "autonomous",
-        "ASTR": "space", "ASRHF": "space", "DRSHF": "autonomous",
+        "FLY": "space", "ASRHF": "space", "DRSHF": "autonomous",
         "ONT.L": "biotech", "277810.KQ": "autonomous", "IDEAFORGE.NS": "autonomous",
         "9348.T": "space"
     }

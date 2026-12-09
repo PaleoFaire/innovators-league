@@ -1,61 +1,61 @@
 [
   {
     "sector": "AI & Software",
-    "momentum": 56,
-    "trend": "accelerating",
+    "momentum": 50,
+    "trend": "steady",
     "catalysts": [
-      "Anthropic Created a Honeypot to Lure AI Agents Into Misbehav",
-      "Anthropic launches Claude Ship, letting AI agents review, fi",
-      "A legendary philosopher isn\u2019t buying Anthropic\u2019s consciousne"
+      "STAT+: Anthropic, Google, Microsoft, and OpenAI to fund beha",
+      "Bezos&#8217; Blue Origin raises $10B from a who&#8217;s who",
+      "The Download: OpenAI&#8217;s chief scientist has an AI slowd"
     ],
-    "fundingQ": "$12.1B",
+    "fundingQ": "$11.0B",
     "components": {
       "funding": 100,
-      "news": 45,
+      "news": 20,
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-11-24"
+    "lastUpdated": "2026-12-08"
   },
   {
     "sector": "Robotics & Manufacturing",
-    "momentum": 51,
+    "momentum": 50,
     "trend": "steady",
     "catalysts": [
-      "Uber and Nuro begin driverless testing of Lucid robotaxis ah",
-      "Nuro pulls safety drivers from Lucid Gravity Uber robotaxis",
-      "Waymo Pulls Robotaxis from Highways"
+      "Hyundai&#8217;s Motional robotaxis go driverless on Uber in",
+      "Proception takes hands-first approach with Pro-1 robot",
+      "Denver man traps Waymo robotaxis with cones, eggs them at le"
     ],
-    "fundingQ": "$7.0B",
+    "fundingQ": "$5.6B",
     "components": {
       "funding": 100,
-      "news": 25,
+      "news": 20,
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-11-24"
+    "lastUpdated": "2026-12-08"
   },
   {
-    "sector": "Defense & Security",
-    "momentum": 48,
+    "sector": "Space & Aerospace",
+    "momentum": 37,
     "trend": "steady",
     "catalysts": [
-      "Defense Business Brief: Vantor\u2019s Raptor; Hadrian\u2019s foundry,",
-      "Spending Isn\u2019t Deterrence: Fixing Germany\u2019s Procurement Mach",
-      "Air Force bets on hybrid-electric aircraft for transport"
+      "On-Again, Off-Again SpaceX-Tesla Merger Talks Are Off, Again",
+      "Tesla (TSLA) stock crashes 10% as SpaceX merger talks collap",
+      "E-quipment highlight: Einride reveals Level 4 autonomous sno"
     ],
-    "fundingQ": "$4.1B",
+    "fundingQ": "$1.2B",
     "components": {
-      "funding": 100,
-      "news": 15,
+      "funding": 51,
+      "news": 70,
       "hiring": 0,
-      "market": 44
+      "market": 7
     },
-    "lastUpdated": "2026-11-24"
+    "lastUpdated": "2026-12-08"
   },
   {
     "sector": "Transportation",
-    "momentum": 35,
+    "momentum": 37,
     "trend": "steady",
     "catalysts": [
       "Active transportation ecosystem"
@@ -65,132 +65,132 @@
       "funding": 100,
       "news": 0,
       "hiring": 0,
-      "market": 0
+      "market": 8
     },
-    "lastUpdated": "2026-11-24"
-  },
-  {
-    "sector": "Space & Aerospace",
-    "momentum": 32,
-    "trend": "steady",
-    "catalysts": [
-      "Uber and Nuro begin driverless testing of Lucid robotaxis ah",
-      "Simera Sense, Spacemanic, Zaitra and World from Space Join F",
-      "Tesla (TSLA), SpaceX race for year-end merger deal before ne"
-    ],
-    "fundingQ": "$1.2B",
-    "components": {
-      "funding": 51,
-      "news": 55,
-      "hiring": 0,
-      "market": 0
-    },
-    "lastUpdated": "2026-11-24"
+    "lastUpdated": "2026-12-08"
   },
   {
     "sector": "Nuclear Energy",
-    "momentum": 23,
+    "momentum": 25,
     "trend": "rising",
     "catalysts": [
-      "Active nuclear energy ecosystem"
+      "TerraPower&#039;s novel reactor is a big test for the nuclea"
     ],
     "fundingQ": "$643M",
     "components": {
       "funding": 67,
-      "news": 0,
+      "news": 5,
       "hiring": 0,
       "market": 0
     },
-    "lastUpdated": "2026-11-24"
+    "lastUpdated": "2026-12-08"
   },
   {
-    "sector": "Climate & Energy",
-    "momentum": 16,
+    "sector": "Defense & Security",
+    "momentum": 18,
     "trend": "declining",
     "catalysts": [
-      "Active climate & energy ecosystem"
+      "Harbinger scores $340M in latest funding rounds [update]",
+      "Spending Isn\u2019t Deterrence: Fixing Germany\u2019s Procurement Mach"
     ],
-    "fundingQ": "$550M",
+    "fundingQ": "$600M",
     "components": {
-      "funding": 46,
-      "news": 0,
+      "funding": 18,
+      "news": 10,
       "hiring": 0,
-      "market": 0
+      "market": 48
     },
-    "lastUpdated": "2026-11-24"
+    "lastUpdated": "2026-12-08"
   },
   {
-    "sector": "Consumer Tech",
-    "momentum": 16,
-    "trend": "declining",
-    "catalysts": [
-      "Anthropic launches Claude Ship, letting AI agents review, fi",
-      "A legendary philosopher isn\u2019t buying Anthropic\u2019s consciousne",
-      "Waymo Pulls Robotaxis from Highways"
-    ],
-    "fundingQ": "$0M",
-    "components": {
-      "funding": 0,
-      "news": 25,
-      "hiring": 0,
-      "market": 50
-    },
-    "lastUpdated": "2026-11-24"
-  },
-  {
-    "sector": "Chips & Semiconductors",
+    "sector": "Quantum Computing",
     "momentum": 14,
     "trend": "declining",
     "catalysts": [
-      "Active chips & semiconductors ecosystem"
+      "Active quantum computing ecosystem"
     ],
     "fundingQ": "$0M",
     "components": {
       "funding": 0,
       "news": 0,
       "hiring": 0,
-      "market": 68
+      "market": 71
     },
-    "lastUpdated": "2026-11-24"
+    "lastUpdated": "2026-12-08"
+  },
+  {
+    "sector": "Drones & Autonomous",
+    "momentum": 12,
+    "trend": "declining",
+    "catalysts": [
+      "E-quipment highlight: Einride reveals Level 4 autonomous sno",
+      "Lockheed Martin Ventures Invests in Proteus Space to Advance"
+    ],
+    "fundingQ": "$0M",
+    "components": {
+      "funding": 0,
+      "news": 10,
+      "hiring": 0,
+      "market": 50
+    },
+    "lastUpdated": "2026-12-08"
+  },
+  {
+    "sector": "Climate & Energy",
+    "momentum": 12,
+    "trend": "declining",
+    "catalysts": [
+      "On-Again, Off-Again SpaceX-Tesla Merger Talks Are Off, Again"
+    ],
+    "fundingQ": "$370M",
+    "components": {
+      "funding": 32,
+      "news": 5,
+      "hiring": 0,
+      "market": 0
+    },
+    "lastUpdated": "2026-12-08"
   },
   {
     "sector": "Supersonic & Hypersonic",
-    "momentum": 11,
+    "momentum": 12,
     "trend": "declining",
     "catalysts": [
+      "Terafab, Musk&#8217;s case for a Tesla-SpaceX merger, is alr",
       "Spending Isn\u2019t Deterrence: Fixing Germany\u2019s Procurement Mach"
     ],
     "fundingQ": "$0M",
     "components": {
       "funding": 0,
-      "news": 5,
+      "news": 10,
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-11-24"
+    "lastUpdated": "2026-12-08"
   },
   {
-    "sector": "Housing & Construction",
-    "momentum": 11,
+    "sector": "Consumer Tech",
+    "momentum": 12,
     "trend": "declining",
     "catalysts": [
-      "Waymo Pulls Robotaxis from Highways"
+      "On-Again, Off-Again SpaceX-Tesla Merger Talks Are Off, Again",
+      "Proception takes hands-first approach with Pro-1 robot"
     ],
     "fundingQ": "$0M",
     "components": {
       "funding": 0,
-      "news": 5,
+      "news": 10,
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-11-24"
+    "lastUpdated": "2026-12-08"
   },
   {
-    "sector": "Drones & Autonomous",
+    "sector": "Housing & Construction",
     "momentum": 10,
     "trend": "declining",
     "catalysts": [
-      "Active drones & autonomous ecosystem"
+      "Active housing & construction ecosystem"
     ],
     "fundingQ": "$0M",
     "components": {
@@ -199,7 +199,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-11-24"
+    "lastUpdated": "2026-12-08"
   },
   {
     "sector": "Ocean & Maritime",
@@ -215,7 +215,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-11-24"
+    "lastUpdated": "2026-12-08"
   },
   {
     "sector": "Infrastructure & Logistics",
@@ -231,40 +231,40 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-11-24"
+    "lastUpdated": "2026-12-08"
   },
   {
     "sector": "Biotech & Health",
-    "momentum": 4,
+    "momentum": 7,
     "trend": "declining",
     "catalysts": [
-      "Anthropic launches Claude Ship, letting AI agents review, fi",
-      "States Sue SpaceX Over Grok Deepfakes",
-      "<a href=\"/biotech/anthropic-board-director-vas-narasimhan-be"
+      "STAT+: Anthropic, Google, Microsoft, and OpenAI to fund beha",
+      "Anthropic\u2019s Claude Still Falls for Old Jailbreak Exploits"
     ],
     "fundingQ": "$0M",
     "components": {
       "funding": 0,
-      "news": 15,
+      "news": 10,
       "hiring": 0,
-      "market": 0
+      "market": 21
     },
-    "lastUpdated": "2026-11-24"
+    "lastUpdated": "2026-12-08"
   },
   {
-    "sector": "Quantum Computing",
-    "momentum": 1,
+    "sector": "Chips & Semiconductors",
+    "momentum": 2,
     "trend": "declining",
     "catalysts": [
-      "QuantumScape unveils Osprey all-solid-state cell: 1,000 cycl"
+      "Bezos&#8217; Blue Origin raises $10B from a who&#8217;s who",
+      "Terafab, Musk&#8217;s case for a Tesla-SpaceX merger, is alr"
     ],
     "fundingQ": "$0M",
     "components": {
       "funding": 0,
-      "news": 5,
+      "news": 10,
       "hiring": 0,
       "market": 0
     },
-    "lastUpdated": "2026-11-24"
+    "lastUpdated": "2026-12-08"
   }
 ]

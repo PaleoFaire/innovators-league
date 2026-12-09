@@ -5,33 +5,33 @@
    "company": "Odin Dynamics",
    "bucket": "Autonomy & Robotics",
    "roles_prev": 5,
-   "roles_now": 18,
-   "change": 13,
-   "change_pct": 260.0
-  },
-  {
-   "company": "Quantum Space",
-   "bucket": "Space & Aerospace",
-   "roles_prev": 26,
-   "roles_now": 57,
-   "change": 31,
-   "change_pct": 119.2
-  },
-  {
-   "company": "REGENT Craft",
-   "bucket": "Autonomy & Robotics",
-   "roles_prev": 32,
-   "roles_now": 68,
-   "change": 36,
-   "change_pct": 112.5
+   "roles_now": 19,
+   "change": 14,
+   "change_pct": 280.0
   },
   {
    "company": "Albedo",
    "bucket": "Space & Aerospace",
    "roles_prev": 5,
-   "roles_now": 10,
-   "change": 5,
-   "change_pct": 100.0
+   "roles_now": 11,
+   "change": 6,
+   "change_pct": 120.0
+  },
+  {
+   "company": "REGENT Craft",
+   "bucket": "Autonomy & Robotics",
+   "roles_prev": 32,
+   "roles_now": 70,
+   "change": 38,
+   "change_pct": 118.8
+  },
+  {
+   "company": "Quantum Space",
+   "bucket": "Space & Aerospace",
+   "roles_prev": 26,
+   "roles_now": 56,
+   "change": 30,
+   "change_pct": 115.4
   },
   {
    "company": "Scout Space",
@@ -40,6 +40,30 @@
    "roles_now": 16,
    "change": 7,
    "change_pct": 77.8
+  },
+  {
+   "company": "Neurophos",
+   "bucket": "Chips & Quantum",
+   "roles_prev": 19,
+   "roles_now": 33,
+   "change": 14,
+   "change_pct": 73.7
+  },
+  {
+   "company": "Phoenix Tailings",
+   "bucket": "Manufacturing & Materials",
+   "roles_prev": 13,
+   "roles_now": 21,
+   "change": 8,
+   "change_pct": 61.5
+  },
+  {
+   "company": "Pacific Fusion",
+   "bucket": "Nuclear",
+   "roles_prev": 27,
+   "roles_now": 43,
+   "change": 16,
+   "change_pct": 59.3
   },
   {
    "company": "Whisper Aero",
@@ -56,30 +80,6 @@
    "roles_now": 14,
    "change": 5,
    "change_pct": 55.6
-  },
-  {
-   "company": "Phoenix Tailings",
-   "bucket": "Manufacturing & Materials",
-   "roles_prev": 13,
-   "roles_now": 20,
-   "change": 7,
-   "change_pct": 53.8
-  },
-  {
-   "company": "First Resonance",
-   "bucket": "Manufacturing & Materials",
-   "roles_prev": 12,
-   "roles_now": 18,
-   "change": 6,
-   "change_pct": 50.0
-  },
-  {
-   "company": "Coco Robotics",
-   "bucket": "Autonomy & Robotics",
-   "roles_prev": 6,
-   "roles_now": 9,
-   "change": 3,
-   "change_pct": 50.0
   }
  ],
  "down": [
@@ -92,6 +92,14 @@
    "change_pct": -85.7
   },
   {
+   "company": "Bedrock Ocean",
+   "bucket": "Autonomy & Robotics",
+   "roles_prev": 5,
+   "roles_now": 1,
+   "change": -4,
+   "change_pct": -80.0
+  },
+  {
    "company": "Foxglove",
    "bucket": "Manufacturing & Materials",
    "roles_prev": 5,
@@ -100,38 +108,33 @@
    "change_pct": -80.0
   },
   {
-   "company": "Sierra Space",
+   "company": "Axiom Space",
    "bucket": "Space & Aerospace",
-   "roles_prev": 199,
-   "roles_now": 60,
-   "change": -139,
-   "change_pct": -69.8
+   "roles_prev": 144,
+   "roles_now": 40,
+   "change": -104,
+   "change_pct": -72.2
   },
   {
    "company": "Lightship",
    "bucket": "Autonomy & Robotics",
    "roles_prev": 10,
-   "roles_now": 5,
-   "change": -5,
-   "change_pct": -50.0
-  },
-  {
-   "company": "Atomic Industries",
-   "bucket": "Manufacturing & Materials",
-   "roles_prev": 7,
-   "roles_now": 4,
-   "change": -3,
-   "change_pct": -42.9
+   "roles_now": 3,
+   "change": -7,
+   "change_pct": -70.0
   }
  ],
  "factory_flags": [
   "Antares",
   "Apex Space",
   "Beyond Reach Labs",
+  "Charge Robotics",
   "Dexterity",
+  "E-Space",
+  "Endurance Energy",
   "Epirus",
   "Hadrian",
-  "Helion",
+  "Heron Power",
   "Kairos Power",
   "Maven Robotics",
   "Ocean Infinity",
@@ -139,7 +142,6 @@
   "Quantum Space",
   "Quindar",
   "Saronic",
-  "Skydio",
-  "Valar Atomics"
+  "Skydio"
  ]
 }

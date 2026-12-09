@@ -1,12 +1,12 @@
 // Auto-generated from discovery_queue_auto.json
-// Last updated: 2026-11-23T19:29:40+00:00
+// Last updated: 2026-12-07T21:01:02+00:00
 const DISCOVERY_QUEUE_AUTO = {
-  "generatedAt": "2026-11-23T19:29:40+00:00",
-  "knownCompaniesCount": 2342,
+  "generatedAt": "2026-12-07T21:01:02+00:00",
+  "knownCompaniesCount": 2313,
   "summary": {
-    "totalCandidates": 67,
+    "totalCandidates": 63,
     "fromFormD": 0,
-    "fromVcPortfolios": 15,
+    "fromVcPortfolios": 10,
     "fromNewsletters": 23,
     "fromLlmExtraction": 33,
     "multiSource": 1
@@ -134,26 +134,17 @@ const DISCOVERY_QUEUE_AUTO = {
       "suggestedSector": "AI & Compute"
     },
     {
-      "name": "Kaizen",
-      "score": 36,
+      "name": "Rune",
+      "score": 35,
       "signals": [
         {
-          "name": "Kaizen",
-          "source": "VC portfolio: a16z",
-          "sourceWeight": 18,
-          "vc": "a16z",
-          "date": "2026-11-23",
-          "verifyUrl": "https://kaizenlabs.co",
-          "context": "Listed by a16z: Kaizen builds and runs the application layer for America's mission-critical services, helping federal agencies replace legacy systems with AI-native applications that warfighters, public servants, Vet"
-        },
-        {
-          "name": "Kaizen",
-          "source": "VC portfolio: a16z",
-          "sourceWeight": 18,
-          "vc": "a16z",
-          "date": "2023-11-15",
-          "verifyUrl": "https://www.kaizenlabs.com/",
-          "context": "Listed by a16z, first funded 2023-11-15: Kaizen builds and runs the application layer for America's mission-critical services, helping federal agencies replace legacy systems with AI-native applications that warfighters, public servants, Vet"
+          "name": "Rune",
+          "source": "VC portfolio: Pax Ventures",
+          "sourceWeight": 35,
+          "vc": "Pax Ventures",
+          "date": "2026-11-30",
+          "verifyUrl": "https://www.runetech.co/",
+          "context": "Listed by Pax Ventures: Rune builds TyrOS, sustainment mission command technology for military logistics. Edge-first, AI-powered platform designed for jammed, degraded networks."
         }
       ],
       "sources": [
@@ -161,7 +152,7 @@ const DISCOVERY_QUEUE_AUTO = {
       ],
       "multiSource": false,
       "confidence": "high",
-      "suggestedSector": "AI & Compute"
+      "suggestedSector": "Defense & Security"
     },
     {
       "name": "8Fleet",
@@ -288,27 +279,6 @@ const DISCOVERY_QUEUE_AUTO = {
       "multiSource": false,
       "confidence": "high",
       "suggestedSector": "Climate & Energy"
-    },
-    {
-      "name": "\ud504\ub808\uc774\uc800\ud14c\ub77c\ud4e8\ud2f1\uc2a4",
-      "score": 35,
-      "signals": [
-        {
-          "name": "\ud504\ub808\uc774\uc800\ud14c\ub77c\ud4e8\ud2f1\uc2a4",
-          "source": "VC portfolio: Playground",
-          "sourceWeight": 35,
-          "vc": "Playground",
-          "date": "2026-11-23",
-          "verifyUrl": "https://prazertx.com/",
-          "context": "Listed by Playground: PRAZER THERAPEUTICS"
-        }
-      ],
-      "sources": [
-        "VC portfolio"
-      ],
-      "multiSource": false,
-      "confidence": "high",
-      "suggestedSector": null
     },
     {
       "name": "Arena",
@@ -649,27 +619,6 @@ const DISCOVERY_QUEUE_AUTO = {
       "suggestedSector": "AI & Compute"
     },
     {
-      "name": "Aptamino",
-      "score": 25,
-      "signals": [
-        {
-          "name": "Aptamino",
-          "source": "VC portfolio: Harpoon",
-          "sourceWeight": 25,
-          "vc": "Harpoon",
-          "date": "2026-11-09",
-          "verifyUrl": "https://harpoon.vc/portfolio/aptamino",
-          "context": "Listed by Harpoon"
-        }
-      ],
-      "sources": [
-        "VC portfolio"
-      ],
-      "multiSource": false,
-      "confidence": "high",
-      "suggestedSector": null
-    },
-    {
       "name": "Chaos",
       "score": 25,
       "signals": [
@@ -712,17 +661,17 @@ const DISCOVERY_QUEUE_AUTO = {
       "suggestedSector": "Defense & Security"
     },
     {
-      "name": "Mosaic Intelligence Labs",
+      "name": "Autoinference B25E7",
       "score": 18,
       "signals": [
         {
-          "name": "Mosaic Intelligence Labs",
-          "source": "VC portfolio: 8VC",
+          "name": "Autoinference B25E7",
+          "source": "VC portfolio: Congruent",
           "sourceWeight": 18,
-          "vc": "8VC",
-          "date": "2026-11-23",
-          "verifyUrl": "https://mosaicintelligence.xyz",
-          "context": "Listed by 8VC: The future of surgery starts with perception.\r\n\r\nMosaic Intelligence Labs builds embodied intelligence and robotics to push the frontiers of surgery. Our mission is to expand the success, scope and sc"
+          "vc": "Congruent",
+          "date": "2026-12-07",
+          "verifyUrl": "https://www.congruentvc.com/portfolio/autoinference-b25e7",
+          "context": "Listed by Congruent"
         }
       ],
       "sources": [
@@ -730,49 +679,7 @@ const DISCOVERY_QUEUE_AUTO = {
       ],
       "multiSource": false,
       "confidence": "high",
-      "suggestedSector": "AI & Compute"
-    },
-    {
-      "name": "Somana",
-      "score": 18,
-      "signals": [
-        {
-          "name": "Somana",
-          "source": "VC portfolio: 8VC",
-          "sourceWeight": 18,
-          "vc": "8VC",
-          "date": "2026-11-23",
-          "verifyUrl": "https://somana.tech",
-          "context": "Listed by 8VC: We develop generative robotics technology and physical AI infrastructure for industrial applications. Our platform combines specialised computing hardware, software, sensors and robotic systems to imp"
-        }
-      ],
-      "sources": [
-        "VC portfolio"
-      ],
-      "multiSource": false,
-      "confidence": "high",
-      "suggestedSector": "AI & Compute"
-    },
-    {
-      "name": "Valkryn",
-      "score": 18,
-      "signals": [
-        {
-          "name": "Valkryn",
-          "source": "VC portfolio: a16z",
-          "sourceWeight": 18,
-          "vc": "a16z",
-          "date": "2026-11-17",
-          "verifyUrl": "https://valkryn.co",
-          "context": "Listed by a16z, first funded 2026-11-17: Valkryn builds test and evaluation infrastructure that helps defense organizations measure and compare the performance of robotic and autonomous systems under realistic combat conditions."
-        }
-      ],
-      "sources": [
-        "VC portfolio"
-      ],
-      "multiSource": false,
-      "confidence": "high",
-      "suggestedSector": "Defense & Security"
+      "suggestedSector": null
     },
     {
       "name": "Cere",

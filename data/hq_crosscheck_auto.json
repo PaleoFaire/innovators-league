@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-11-23T20:13:35.612321+00:00",
+  "generated_at": "2026-12-07T21:53:37.435069+00:00",
   "source": "buildlist",
   "source_url": "https://buildlist.xyz/companies",
   "note": "Report only, never applied to data.js. COMPANIES records whose state, country or city disagrees with BuildList's location_city. BuildList can be the stale side; check the company's own site before editing data.js.",
-  "compared": 480,
+  "compared": 467,
   "matched_by": {
     "domain": 0,
-    "name": 480
+    "name": 467
   },
   "ignored": [
     "Hermeus",
@@ -14,11 +14,11 @@
     "Moment Energy",
     "SpaceX"
   ],
-  "count": 103,
+  "count": 104,
   "by_kind": {
     "country": 6,
-    "state": 20,
-    "city": 77
+    "state": 19,
+    "city": 79
   },
   "items": [
     {
@@ -223,18 +223,6 @@
       "db_country": "United States",
       "buildlist_location": "Cambridge, MA",
       "buildlist_metro": "Boston",
-      "evidence": ""
-    },
-    {
-      "company": "Orchard Robotics",
-      "buildlist_name": "Orchard Robotics",
-      "kind": "state",
-      "matched_by": "name",
-      "db_location": "San Francisco, CA",
-      "db_state": "CA",
-      "db_country": "United States",
-      "buildlist_location": "Ithaca, NY",
-      "buildlist_metro": "NYC",
       "evidence": ""
     },
     {
@@ -898,6 +886,18 @@
       "evidence": ""
     },
     {
+      "company": "Outrider",
+      "buildlist_name": "Outrider",
+      "kind": "city",
+      "matched_by": "name",
+      "db_location": "Henderson, CO",
+      "db_state": "CO",
+      "db_country": "United States",
+      "buildlist_location": "Brighton, CO",
+      "buildlist_metro": "Denver",
+      "evidence": ""
+    },
+    {
       "company": "Periodic Labs",
       "buildlist_name": "Periodic Labs",
       "kind": "city",
@@ -1159,6 +1159,18 @@
       "db_country": "United States",
       "buildlist_location": "Brooklyn, NY",
       "buildlist_metro": "NYC",
+      "evidence": ""
+    },
+    {
+      "company": "Tandem PV",
+      "buildlist_name": "Tandem PV",
+      "kind": "city",
+      "matched_by": "name",
+      "db_location": "Fremont, CA",
+      "db_state": "CA",
+      "db_country": "United States",
+      "buildlist_location": "San Jose, CA",
+      "buildlist_metro": "SF Bay Area",
       "evidence": ""
     },
     {

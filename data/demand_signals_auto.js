@@ -238,15 +238,6 @@ const GOV_DEMAND_SIGNALS_AUTO = [
         ]
       },
       {
-        "name": "Swift Beat",
-        "score": 32,
-        "matchReasons": [
-          "tag: ai",
-          "tag: defense",
-          "cluster: autonomy-drone-military"
-        ]
-      },
-      {
         "name": "Andrenam",
         "score": 29,
         "matchReasons": [
@@ -265,7 +256,6 @@ const GOV_DEMAND_SIGNALS_AUTO = [
       "Delian Alliance Industries",
       "Firestorm Labs",
       "Swarm Aero",
-      "Swift Beat",
       "Andrenam"
     ]
   },
@@ -809,16 +799,6 @@ const GOV_DEMAND_SIGNALS_AUTO = [
         ]
       },
       {
-        "name": "Rune Technologies",
-        "score": 34,
-        "matchReasons": [
-          "tag: logistics",
-          "tag: ai",
-          "tag: defense",
-          "techApproach overlap"
-        ]
-      },
-      {
         "name": "Foundation Robotics",
         "score": 30,
         "matchReasons": [
@@ -862,14 +842,6 @@ const GOV_DEMAND_SIGNALS_AUTO = [
         ]
       },
       {
-        "name": "Swift Beat",
-        "score": 22,
-        "matchReasons": [
-          "tag: ai",
-          "tag: defense"
-        ]
-      },
-      {
         "name": "Physical Intelligence",
         "score": 20,
         "matchReasons": [
@@ -888,13 +860,11 @@ const GOV_DEMAND_SIGNALS_AUTO = [
     ],
     "relevantCompanies": [
       "Humanoid",
-      "Rune Technologies",
       "Foundation Robotics",
       "Forterra",
       "Overland AI",
       "Anduril Industries",
       "Shield AI",
-      "Swift Beat",
       "Physical Intelligence",
       "Palantir"
     ]
@@ -949,14 +919,6 @@ const GOV_DEMAND_SIGNALS_AUTO = [
         ]
       },
       {
-        "name": "Rune Technologies",
-        "score": 25,
-        "matchReasons": [
-          "tag: ai",
-          "tag: defense"
-        ]
-      },
-      {
         "name": "Strider Technologies",
         "score": 24,
         "matchReasons": [
@@ -990,14 +952,6 @@ const GOV_DEMAND_SIGNALS_AUTO = [
         ]
       },
       {
-        "name": "Swift Beat",
-        "score": 22,
-        "matchReasons": [
-          "tag: ai",
-          "tag: defense"
-        ]
-      },
-      {
         "name": "Primer AI",
         "score": 21,
         "matchReasons": [
@@ -1010,12 +964,10 @@ const GOV_DEMAND_SIGNALS_AUTO = [
       "Vannevar Labs",
       "Reveal Technology",
       "Palantir",
-      "Rune Technologies",
       "Strider Technologies",
       "Anduril Industries",
       "Zeromark",
       "Fuse Energy",
-      "Swift Beat",
       "Primer AI"
     ]
   },
@@ -1117,14 +1069,6 @@ const GOV_DEMAND_SIGNALS_AUTO = [
           "tag: defense",
           "cluster: defense-ew-rf-cyber"
         ]
-      },
-      {
-        "name": "Swift Beat",
-        "score": 22,
-        "matchReasons": [
-          "tag: ai",
-          "tag: defense"
-        ]
       }
     ],
     "relevantCompanies": [
@@ -1136,8 +1080,7 @@ const GOV_DEMAND_SIGNALS_AUTO = [
       "Anduril Industries",
       "Palantir",
       "Theseus",
-      "Kela",
-      "Swift Beat"
+      "Kela"
     ]
   },
   {
@@ -2500,14 +2443,6 @@ const GOV_DEMAND_SIGNALS_AUTO = [
           "tag: direct air capture",
           "tag: dac"
         ]
-      },
-      {
-        "name": "Carbyon",
-        "score": 22,
-        "matchReasons": [
-          "tag: direct air capture",
-          "tag: dac"
-        ]
       }
     ],
     "relevantCompanies": [
@@ -2517,8 +2452,7 @@ const GOV_DEMAND_SIGNALS_AUTO = [
       "Captura",
       "Heirloom Carbon",
       "Fortera",
-      "Mission Zero Technologies",
-      "Carbyon"
+      "Mission Zero Technologies"
     ]
   },
   {
@@ -2642,13 +2576,6 @@ const GOV_DEMAND_SIGNALS_AUTO = [
         "matchReasons": [
           "tag: autonomous"
         ]
-      },
-      {
-        "name": "Swift Beat",
-        "score": 17,
-        "matchReasons": [
-          "tag: ai"
-        ]
       }
     ],
     "relevantCompanies": [
@@ -2660,8 +2587,7 @@ const GOV_DEMAND_SIGNALS_AUTO = [
       "Anduril Industries",
       "Shield AI",
       "Firestorm Labs",
-      "Quantum-Systems",
-      "Swift Beat"
+      "Quantum-Systems"
     ]
   },
   {
@@ -2850,22 +2776,6 @@ const GOV_DEMAND_SIGNALS_AUTO = [
         ]
       },
       {
-        "name": "Rune Technologies",
-        "score": 20,
-        "matchReasons": [
-          "tag: ai",
-          "tag: defense"
-        ]
-      },
-      {
-        "name": "Swift Beat",
-        "score": 20,
-        "matchReasons": [
-          "tag: ai",
-          "tag: defense"
-        ]
-      },
-      {
         "name": "Tytan Technologies",
         "score": 20,
         "matchReasons": [
@@ -2882,8 +2792,6 @@ const GOV_DEMAND_SIGNALS_AUTO = [
       "Shield AI",
       "Parry Labs",
       "Zeromark",
-      "Rune Technologies",
-      "Swift Beat",
       "Tytan Technologies"
     ]
   },
@@ -3449,14 +3357,6 @@ const GOV_DEMAND_SIGNALS_AUTO = [
         ]
       },
       {
-        "name": "Rune Technologies",
-        "score": 20,
-        "matchReasons": [
-          "tag: ai",
-          "tag: defense"
-        ]
-      },
-      {
         "name": "Umbra",
         "score": 20,
         "matchReasons": [
@@ -3474,7 +3374,6 @@ const GOV_DEMAND_SIGNALS_AUTO = [
       "Asterra",
       "Shield AI",
       "Zeromark",
-      "Rune Technologies",
       "Umbra"
     ]
   },
@@ -3662,16 +3561,6 @@ const GOV_DEMAND_SIGNALS_AUTO = [
     "fetchDate": "2026-02-20",
     "matchedCompanies": [
       {
-        "name": "Rune Technologies",
-        "score": 34,
-        "matchReasons": [
-          "tag: logistics",
-          "tag: ai",
-          "tag: defense",
-          "techApproach overlap"
-        ]
-      },
-      {
         "name": "Mujin",
         "score": 34,
         "matchReasons": [
@@ -3742,18 +3631,9 @@ const GOV_DEMAND_SIGNALS_AUTO = [
           "tag: ai",
           "tag: defense"
         ]
-      },
-      {
-        "name": "Swift Beat",
-        "score": 27,
-        "matchReasons": [
-          "tag: ai",
-          "tag: defense"
-        ]
       }
     ],
     "relevantCompanies": [
-      "Rune Technologies",
       "Mujin",
       "Forterra",
       "Overland AI",
@@ -3761,8 +3641,7 @@ const GOV_DEMAND_SIGNALS_AUTO = [
       "Anduril Industries",
       "Darkhive",
       "Firestorm Labs",
-      "Shield AI",
-      "Swift Beat"
+      "Shield AI"
     ]
   },
   {
@@ -3846,14 +3725,6 @@ const GOV_DEMAND_SIGNALS_AUTO = [
         ]
       },
       {
-        "name": "Swift Beat",
-        "score": 21,
-        "matchReasons": [
-          "tag: ai",
-          "techApproach overlap"
-        ]
-      },
-      {
         "name": "Physical Intelligence",
         "score": 20,
         "matchReasons": [
@@ -3878,7 +3749,6 @@ const GOV_DEMAND_SIGNALS_AUTO = [
       "Mujin",
       "Cohesive Robotics",
       "Seneca",
-      "Swift Beat",
       "Physical Intelligence",
       "Shinkei"
     ]
@@ -4371,24 +4241,6 @@ const GOV_PULL_SCORES_AUTO = {
       "Undersea Autonomous Systems for ISR"
     ]
   },
-  "Swift Beat": {
-    "name": "Swift Beat",
-    "govPullScore": 76,
-    "matchCount": 8,
-    "topAgencies": [
-      "Chief Digital and AI Office (CDAO)",
-      "DARPA",
-      "Defense Innovation Unit (DIU)",
-      "Department of Defense",
-      "National Science Foundation (NSF)"
-    ],
-    "avgRelevance": 23,
-    "topSignals": [
-      "AI-Enabled Autonomous Naval Surface Vessels",
-      "Autonomous Logistics Resupply Vehicles",
-      "General-Purpose Robotics for Military Logistics"
-    ]
-  },
   "Andrenam": {
     "name": "Andrenam",
     "govPullScore": 38,
@@ -4729,24 +4581,6 @@ const GOV_PULL_SCORES_AUTO = {
     "topSignals": [
       "General-Purpose Robotics for Military Logistics",
       "Dexterous Manipulation for Unstructured Environments"
-    ]
-  },
-  "Rune Technologies": {
-    "name": "Rune Technologies",
-    "govPullScore": 62,
-    "matchCount": 5,
-    "topAgencies": [
-      "Chief Digital and AI Office (CDAO)",
-      "Defense Innovation Unit (DIU)",
-      "NSA Cybersecurity Directorate",
-      "SOCOM",
-      "U.S. Army"
-    ],
-    "avgRelevance": 27,
-    "topSignals": [
-      "General-Purpose Robotics for Military Logistics",
-      "Autonomous Logistics Resupply Vehicles",
-      "AI-Powered Intelligence Fusion Platform"
     ]
   },
   "Foundation Robotics": {
@@ -5940,18 +5774,6 @@ const GOV_PULL_SCORES_AUTO = {
   },
   "Mission Zero Technologies": {
     "name": "Mission Zero Technologies",
-    "govPullScore": 18,
-    "matchCount": 1,
-    "topAgencies": [
-      "Department of Energy (DOE)"
-    ],
-    "avgRelevance": 22,
-    "topSignals": [
-      "Direct Air Capture Hub Expansion"
-    ]
-  },
-  "Carbyon": {
-    "name": "Carbyon",
     "govPullScore": 18,
     "matchCount": 1,
     "topAgencies": [

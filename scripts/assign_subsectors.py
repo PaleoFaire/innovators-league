@@ -165,7 +165,6 @@ OVERRIDES = {
     # Database audit (1 Oct 2026): rewritten descriptions tripped the text rules for these.
     "Standard Electron": "Grid & Power Delivery",       # on-site power systems; "battery storage" hits Batteries
     "Aalo Atomics": "Fission Reactors",                 # "UO2 fuel" hits Fuels & Isotopes
-    "Claros": "Industrial Heat & Efficiency",           # chip-level power delivery; "power delivery" hits Grid
     "General Galactic": "Space Logistics & Servicing",  # in-space logistics; "Mars" hits Deep Space
     "Frankenburg Technologies": "Missiles & Munitions", # interceptor missiles; "maritime platforms" hits Maritime
     "Porotech": "Photonics & Interconnect",             # GaN micro-LEDs/optical I/O; "AI compute" hits AI Compute
@@ -236,6 +235,7 @@ OVERRIDES = {
     "Chaos Industries": "Electronic Warfare & Sensing", # radar maker; "interceptors" in text
     "General Matter": "Fuels & Isotopes",               # uranium enrichment
     "Heron Power": "Grid & Power Delivery",             # solid-state transformers; "batteries" in text
+    "DG Matrix": "Grid & Power Delivery",               # solid-state transformers; "copper-iron" in text hit Critical Minerals
     "Cellares": "Biomanufacturing & Tools",             # automated cell-therapy manufacturing
     "Epoch Biodesign": "Biomanufacturing & Tools",      # engineered enzymes for recycling
     "Matter": "Industrial Automation",                  # autonomous final-assembly factories

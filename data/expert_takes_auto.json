@@ -1,31 +1,21 @@
 {
-  "generated_at": "2026-11-24T17:30:20.410969Z",
+  "generated_at": "2026-12-08T18:21:01.857662Z",
   "takes": [
     {
-      "author": "Crunchbase News",
+      "author": "TechCrunch",
       "role": "Industry signal",
-      "company": "Anthropic",
-      "text": "Anthropic Closes Up 17% After Massive IPO",
-      "date": "Wed, 18 No",
+      "company": "Blue Origin",
+      "text": "Bezos&#8217; Blue Origin raises $10B from a who&#8217;s who of Silicon Valley and Wall Street",
+      "date": "Mon, 07 De",
       "source": "news",
-      "source_url": "https://news.crunchbase.com/public/ipo/anthropic-prices-ipo-ant-above-range/",
-      "signal_type": "ipo"
-    },
-    {
-      "author": "Sifted",
-      "role": "Industry signal",
-      "company": "Anthropic",
-      "text": "Is AI in a bubble? Menlo Ventures\u2019 Deedy Das on Anthropic\u2019s IPO and Europe",
-      "date": "Thu, 19 No",
-      "source": "news",
-      "source_url": "https://sifted.eu/articles/menlo-ventures-podcast/",
-      "signal_type": "ipo"
+      "source_url": "https://techcrunch.com/2026/12/07/bezos-blue-origin-raises-10b-from-a-whos-who-of-silicon-valley-and-wall-street/",
+      "signal_type": "funding"
     }
   ],
   "insights": [],
   "counts": {
     "from_earnings": 0,
-    "from_news": 2,
+    "from_news": 1,
     "from_press": 0
   }
 }

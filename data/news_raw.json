@@ -1,41 +1,422 @@
 [
   {
-    "title": "Uber and Nuro begin driverless testing of Lucid robotaxis ahead of 2027 launch",
-    "link": "https://techcrunch.com/2026/11/24/uber-and-nuro-begin-driverless-testing-of-lucid-robotaxis-ahead-of-2027-launch/",
-    "description": "Uber and Nuro have started testing driverless Lucid Gravity SUVs on public streets in the San Francisco Bay Area.",
-    "pubDate": "Tue, 24 Nov 2026 16:40:46 +0000",
-    "category": "Transportation",
-    "source": "TechCrunch",
-    "feedCategory": "tech",
-    "matchedCompany": "Nuro",
+    "title": "STAT+: Anthropic, Google, Microsoft, and OpenAI to fund behavioral science research",
+    "link": "https://www.statnews.com/2026/12/08/ai-labs-fund-chatbot-behavioral-science-research-health-tech/?utm_campaign=rss",
+    "description": "In this edition of STAT's Health Tech: How Hawai’i becoming a hotspot for telehealth, big AI labs funding behavioral science research, and more.",
+    "pubDate": "Tue, 08 Dec 2026 14:39:00 +0000",
+    "category": "Health tech",
+    "source": "STAT News",
+    "feedCategory": "biotech",
+    "matchedCompany": "Anthropic",
     "matchedCompanies": [
-      "Nuro"
+      "Anthropic",
+      "OpenAI",
+      "Photonic Inc"
     ],
     "sectors": [
-      "autonomous"
+      "ai",
+      "quantum"
+    ],
+    "type": "funding",
+    "impact": "low",
+    "time": "3h ago"
+  },
+  {
+    "title": "Bezos&#8217; Blue Origin raises $10B from a who&#8217;s who of Silicon Valley and Wall Street",
+    "link": "https://techcrunch.com/2026/12/07/bezos-blue-origin-raises-10b-from-a-whos-who-of-silicon-valley-and-wall-street/",
+    "description": "This is the first external round for Blue Origin that included lead backers Jeff Bezos and Coatue and included Nvidia, OpenAI, and major investment banks and venture firms.",
+    "pubDate": "Mon, 07 Dec 2026 18:37:57 +0000",
+    "category": "Space",
+    "source": "TechCrunch",
+    "feedCategory": "tech",
+    "matchedCompany": "Blue Origin",
+    "matchedCompanies": [
+      "Blue Origin",
+      "OpenAI"
+    ],
+    "sectors": [
+      "space",
+      "ai"
+    ],
+    "type": "funding",
+    "impact": "high",
+    "time": "23h ago"
+  },
+  {
+    "title": "On-Again, Off-Again SpaceX-Tesla Merger Talks Are Off, Again",
+    "link": "https://cleantechnica.com/2026/12/07/tesla-spacex-merger-sec-filing-final-maybe/",
+    "description": "Is Tesla really being left to twist in the wind? Or, considering the reports about SpaceX's behavior in the Ukraine and Iran wars, does Tesla come out the winner?\nThe post On-Again, Off-Again SpaceX-Tesla Merger Talks Are Off, Again appeared first on CleanTechnica.",
+    "pubDate": "Mon, 07 Dec 2026 14:55:13 +0000",
+    "category": "Policy & Politics",
+    "source": "CleanTechnica",
+    "feedCategory": "energy",
+    "matchedCompany": "SpaceX",
+    "matchedCompanies": [
+      "SpaceX"
+    ],
+    "sectors": [
+      "space"
     ],
     "type": "ipo",
     "impact": "low",
-    "time": "Just now"
+    "time": "1d ago"
   },
   {
-    "title": "Anthropic Created a Honeypot to Lure AI Agents Into Misbehaving",
-    "link": "https://www.wired.com/story/ai-agents-can-get-honeypotted-too-aw/",
-    "description": "A new test assumes AI agents can go rogue—and asks whether they can resist temptation.",
-    "pubDate": "Tue, 24 Nov 2026 16:00:00 +0000",
-    "category": "Business",
-    "source": "Wired",
-    "feedCategory": "tech",
-    "matchedCompany": "Anthropic",
+    "title": "Tesla (TSLA) stock crashes 10% as SpaceX merger talks collapse",
+    "link": "https://electrek.co/2026/12/07/tesla-tsla-stock-crashes-spacex-merger-talks-end/",
+    "description": "Tesla (TSLA) stock is down roughly 10% in premarket trading after the automaker disclosed that its SpaceX merger talks are dead. The two companies’ special committees couldn’t agree on terms, including valuation.\n\n\n\nThat’s more than $150 billion of Tesla’s market value gone before the opening bell o",
+    "pubDate": "Mon, 07 Dec 2026 14:27:36 +0000",
+    "category": "News",
+    "source": "Electrek",
+    "feedCategory": "autonomous",
+    "matchedCompany": "SpaceX",
     "matchedCompanies": [
-      "Anthropic"
+      "SpaceX"
+    ],
+    "sectors": [
+      "space"
+    ],
+    "type": "funding",
+    "impact": "low",
+    "time": "1d ago"
+  },
+  {
+    "title": "The Download: OpenAI&#8217;s chief scientist has an AI slowdown plan",
+    "link": "https://www.technologyreview.com/2026/12/07/1151275/the-download-openai-chief-scientist-ai-slowdown/",
+    "description": "This is today&#8217;s edition of The Download, our weekday newsletter that provides a daily dose of what&#8217;s going on in the world of technology. OpenAI’s chief scientist: “We must establish a stopping point” —Will Douglas Heaven Each time I speak to OpenAI’s chief scientist, Jakub Pachocki, he ",
+    "pubDate": "Mon, 07 Dec 2026 13:10:00 +0000",
+    "category": "The Download",
+    "source": "MIT Tech Review",
+    "feedCategory": "tech",
+    "matchedCompany": "OpenAI",
+    "matchedCompanies": [
+      "OpenAI"
     ],
     "sectors": [
       "ai"
     ],
+    "type": "news",
+    "impact": "low",
+    "time": "1d ago"
+  },
+  {
+    "title": "TerraPower&#039;s novel reactor is a big test for the nuclear revival",
+    "link": "https://www.canarymedia.com/articles/nuclear/terrapower-novel-reactor-nuclear-revival",
+    "description": "",
+    "pubDate": "Mon, 07 Dec 2026 03:30:00 -0500",
+    "category": "",
+    "source": "Canary Media",
+    "feedCategory": "energy",
+    "matchedCompany": "TerraPower",
+    "matchedCompanies": [
+      "TerraPower"
+    ],
+    "sectors": [
+      "nuclear"
+    ],
+    "type": "hire",
+    "impact": "low",
+    "time": "1d ago"
+  },
+  {
+    "title": "E-quipment highlight: Einride reveals Level 4 autonomous snow tank",
+    "link": "https://electrek.co/2026/12/06/e-quipment-highlight-einride-reveals-level-4-autonomous-snow-tank/",
+    "description": "Not content to show up its rivals with its full self driving semi trucks, the Swedish autonomy experts at Einride AB have set their sights on the snowy slopes withe launch of an L4 autonomous tracked vehicle designed to deliver essential supplies to some of the most remote communities in some of the",
+    "pubDate": "Sun, 06 Dec 2026 23:02:56 +0000",
+    "category": "News",
+    "source": "Electrek",
+    "feedCategory": "autonomous",
+    "matchedCompany": "Einride",
+    "matchedCompanies": [
+      "Einride"
+    ],
+    "sectors": [
+      "transportation"
+    ],
     "type": "milestone",
     "impact": "low",
-    "time": "1h ago"
+    "time": "1d ago"
+  },
+  {
+    "title": "Tesla–SpaceX Merger Likely Coming Soon",
+    "link": "https://cleantechnica.com/2026/12/06/tesla-spacex-merger-likely-coming-soon/",
+    "description": "The idea of Tesla and SpaceX merging has grown a lot throughout the past several months. With how much effort is getting put into it and how it would essentially make Elon Musk the unchecked king of the combine company (even much more than he already is at Tesla), I   ... [continued]\nThe post Tesla–",
+    "pubDate": "Sun, 06 Dec 2026 22:39:45 +0000",
+    "category": "Clean Transport",
+    "source": "CleanTechnica",
+    "feedCategory": "energy",
+    "matchedCompany": "SpaceX",
+    "matchedCompanies": [
+      "SpaceX"
+    ],
+    "sectors": [
+      "space"
+    ],
+    "type": "ipo",
+    "impact": "low",
+    "time": "1d ago"
+  },
+  {
+    "title": "Tesla now markets SpaceX&#8217;s Starlink to owners with a $99 Mini deal",
+    "link": "https://electrek.co/2026/12/06/tesla-spacex-starlink-mini-owner-offer/",
+    "description": "Tesla is using its customer email list to sell a SpaceX product. Owners in the US and Canada are getting a Tesla “Holiday offer” for a $99 Starlink Mini and a free first month of Roam satellite internet, valid through December 31.\n\n\n\nThe timing is awkward. Tesla’s board is in the middle of negotiati",
+    "pubDate": "Sun, 06 Dec 2026 17:06:30 +0000",
+    "category": "News",
+    "source": "Electrek",
+    "feedCategory": "autonomous",
+    "matchedCompany": "SpaceX",
+    "matchedCompanies": [
+      "SpaceX"
+    ],
+    "sectors": [
+      "space"
+    ],
+    "type": "ipo",
+    "impact": "low",
+    "time": "2d ago"
+  },
+  {
+    "title": "Anthropic’s Claude Still Falls for Old Jailbreak Exploits",
+    "link": "https://spectrum.ieee.org/anthropic-ipo-security",
+    "description": "Last month, I was watching news of Anthropic’s initial public offering with a mix of awe and trepidation. Awe because this was the biggest IPO in history, valuing the company at a trillion and a half dollars; trepidation because of my security concerns with chatbots in general, and Claude in particu",
+    "pubDate": "Fri, 04 Dec 2026 14:00:01 +0000",
+    "category": "Security",
+    "source": "IEEE Spectrum",
+    "feedCategory": "tech",
+    "matchedCompany": "Anthropic",
+    "matchedCompanies": [
+      "Anthropic",
+      "Cape",
+      "Percepto",
+      "ideaForge"
+    ],
+    "sectors": [
+      "ai",
+      "climate",
+      "autonomous"
+    ],
+    "type": "ipo",
+    "impact": "low",
+    "time": "4d ago"
+  },
+  {
+    "title": "Musk&#8217;s bitcoin bet at Tesla and SpaceX is starting to look like a bad idea",
+    "link": "https://electrek.co/2026/12/03/musk-bitcoin-tesla-spacex-crash-bad-idea/",
+    "description": "Bitcoin crashed to about $51,000 on Thursday, and the two Elon Musk companies that still keep it on their balance sheets are taking a big hit. At that price, Tesla and SpaceX’s combined 30,221 BTC are worth about $1.55 billion, down from $2.54 billion at the end of September.\n\n\n\nThat’s nearly $1 bil",
+    "pubDate": "Thu, 03 Dec 2026 14:25:45 +0000",
+    "category": "News",
+    "source": "Electrek",
+    "feedCategory": "autonomous",
+    "matchedCompany": "SpaceX",
+    "matchedCompanies": [
+      "SpaceX"
+    ],
+    "sectors": [
+      "space"
+    ],
+    "type": "ipo",
+    "impact": "low",
+    "time": "5d ago"
+  },
+  {
+    "title": "Terran Orbital Expands Ground Network with New S- and X-Band Antenna in Italy",
+    "link": "https://spacenews.com/terran-orbital-expands-ground-network-with-new-s-and-x-band-antenna-in-italy/",
+    "description": "\nIRVINE, Calif. — Terran Orbital announced that its subsidiary, Tyvak International, has supported MapSat with the installation of new S-band and X-band antenna, expanding the capacity of the Terran Orbital [&#8230;]\nThe post Terran Orbital Expands Ground Network with New S- and X-Band Antenna in It",
+    "pubDate": "Thu, 03 Dec 2026 02:00:00 +0000",
+    "category": "Press Release",
+    "source": "SpaceNews",
+    "feedCategory": "space",
+    "matchedCompany": "Terran Orbital",
+    "matchedCompanies": [
+      "Terran Orbital"
+    ],
+    "sectors": [
+      "space"
+    ],
+    "type": "news",
+    "impact": "low",
+    "time": "5d ago"
+  },
+  {
+    "title": "Terafab, Musk&#8217;s case for a Tesla-SpaceX merger, is already slipping",
+    "link": "https://electrek.co/2026/12/02/tesla-spacex-terafab-merger-delay-asml-intel/",
+    "description": "Terafab, the chip venture SpaceX and Tesla launched in March, is already behind schedule. Delivery of a key ASML lithography machine has been pushed back because the facility meant to house it isn’t ready, according to a new report from The Information (paywalled).\n\n\n\nThe same report describes rough",
+    "pubDate": "Wed, 02 Dec 2026 20:11:09 +0000",
+    "category": "News",
+    "source": "Electrek",
+    "feedCategory": "autonomous",
+    "matchedCompany": "SpaceX",
+    "matchedCompanies": [
+      "SpaceX",
+      "Substrate"
+    ],
+    "sectors": [
+      "space",
+      "chips"
+    ],
+    "type": "ipo",
+    "impact": "low",
+    "time": "5d ago"
+  },
+  {
+    "title": "Tesla (TSLA) meeting puts SpaceX merger negotiator Denholm to a vote",
+    "link": "https://electrek.co/2026/12/02/tesla-tsla-annual-meeting-denholm-iss-glass-lewis-spacex-merger/",
+    "description": "Tesla (TSLA) shareholders have until 11:59 pm ET tonight to cast their votes for tomorrow’s annual meeting at Giga Texas. Only one item on the ballot is contested: the re-election of board chair Robyn Denholm, which both ISS and Glass Lewis recommend voting against.\n\n\n\nDenholm is also one of the thr",
+    "pubDate": "Wed, 02 Dec 2026 14:59:13 +0000",
+    "category": "News",
+    "source": "Electrek",
+    "feedCategory": "autonomous",
+    "matchedCompany": "SpaceX",
+    "matchedCompanies": [
+      "SpaceX"
+    ],
+    "sectors": [
+      "space"
+    ],
+    "type": "ipo",
+    "impact": "low",
+    "time": "6d ago"
+  },
+  {
+    "title": "Hyundai&#8217;s Motional robotaxis go driverless on Uber in Vegas as Waymo goes solo",
+    "link": "https://electrek.co/2026/12/02/motional-driverless-robotaxi-uber-las-vegas/",
+    "description": "Motional has removed the safety driver from its Hyundai Ioniq 5 robotaxis on Uber in Las Vegas. Starting today, Uber riders in the city can be matched with a Motional vehicle that has nobody behind the wheel.\n\n\n\nIt��s a real comeback for a company that was on life support two years ago. And it lands",
+    "pubDate": "Wed, 02 Dec 2026 14:17:49 +0000",
+    "category": "News",
+    "source": "Electrek",
+    "feedCategory": "autonomous",
+    "matchedCompany": "Waymo",
+    "matchedCompanies": [
+      "Waymo"
+    ],
+    "sectors": [
+      "ai"
+    ],
+    "type": "news",
+    "impact": "low",
+    "time": "6d ago"
+  },
+  {
+    "title": "Proception takes hands-first approach with Pro-1 robot",
+    "link": "https://www.therobotreport.com/proception-takes-hands-first-approach-with-pro-1-robot/",
+    "description": "Proception's $65,000 Pro-1 research robot combines tendon-driven dexterous hands, tactile sensing, and human demonstration data to advance bimanual manipulation.\nThe post Proception takes hands-first approach with Pro-1 robot appeared first on The Robot Report.",
+    "pubDate": "Tue, 01 Dec 2026 17:08:29 +0000",
+    "category": "Academia / Research",
+    "source": "The Robot Report",
+    "feedCategory": "robotics",
+    "matchedCompany": "Proception",
+    "matchedCompanies": [
+      "Proception",
+      "Dexterity"
+    ],
+    "sectors": [
+      "robotics"
+    ],
+    "type": "news",
+    "impact": "low",
+    "time": "12/1/2026"
+  },
+  {
+    "title": "Lockheed Martin Ventures Invests in Proteus Space to Advance AI Enabled Autonomous Engineering",
+    "link": "https://spacenews.com/lockheed-martin-ventures-invests-in-proteus-space-to-advance-ai-enabled-autonomous-engineering/",
+    "description": "\nLOS ANGELES, Tuesday, Dec 1st, 2026 &#8211; Proteus Space today announced that Lockheed Martin Ventures has invested in the Company to support digital transformation of rapid custom spacecraft engineering. Proteus [&#8230;]\nThe post Lockheed Martin Ventures Invests in Proteus Space to Advance AI En",
+    "pubDate": "Tue, 01 Dec 2026 11:00:00 +0000",
+    "category": "Press Release",
+    "source": "SpaceNews",
+    "feedCategory": "space",
+    "matchedCompany": "Proteus Space",
+    "matchedCompanies": [
+      "Proteus Space",
+      "Parry Labs"
+    ],
+    "sectors": [
+      "space",
+      "defense"
+    ],
+    "type": "ipo",
+    "impact": "low",
+    "time": "12/1/2026"
+  },
+  {
+    "title": "Tesla (TSLA) jumps 16% as SpaceX merger rushes toward January",
+    "link": "https://electrek.co/2026/11/30/tesla-tsla-stock-spacex-merger-january-rush/",
+    "description": "Tesla (TSLA) stock gained 15.7% last week, its best week in 18 months, and the SpaceX merger is the reason. Shares went from $345.82 at the November 20 close to $400 on Friday.\n\n\n\nThe special committees negotiating an all-stock combination are now reportedly aiming for a deal by year-end or shortly ",
+    "pubDate": "Mon, 30 Nov 2026 14:42:41 +0000",
+    "category": "News",
+    "source": "Electrek",
+    "feedCategory": "autonomous",
+    "matchedCompany": "SpaceX",
+    "matchedCompanies": [
+      "SpaceX"
+    ],
+    "sectors": [
+      "space"
+    ],
+    "type": "ipo",
+    "impact": "low",
+    "time": "11/30/2026"
+  },
+  {
+    "title": "OSSIE: From In-House Technology to Orbital Operations. UARX Space Validates Ten In-House Technologies on Its Maiden Flight",
+    "link": "https://spacenews.com/ossie-from-in-house-technology-to-orbital-operations-uarx-space-validates-ten-homegrown-technologies-on-its-maiden-flight/",
+    "description": "\nThe Spanish company&#8217;s orbital transfer vehicle has reached a major operational and technological milestone: ten internally developed components and systems have been validated in orbit, while the platform has successfully [&#8230;]\nThe post OSSIE: From In-House Technology to Orbital Operation",
+    "pubDate": "Mon, 30 Nov 2026 14:00:00 +0000",
+    "category": "Sponsored",
+    "source": "SpaceNews",
+    "feedCategory": "space",
+    "matchedCompany": "Orbital Operations",
+    "matchedCompanies": [
+      "Orbital Operations",
+      "Impulse Space",
+      "H Company"
+    ],
+    "sectors": [
+      "space",
+      "ai"
+    ],
+    "type": "ipo",
+    "impact": "low",
+    "time": "11/30/2026"
+  },
+  {
+    "title": "Harbinger scores $340M in latest funding rounds [update]",
+    "link": "https://electrek.co/2026/11/28/harbinger-scores-another-240m-in-latest-investment-round/",
+    "description": "Electric truck maker Harbinger has been racking up wins in recent months, and after scoring a $300 million order from international shipping giant FedEx and a defense contract with the US military, the company has drummed up another $240 million in Series D funding.\n\n\n\nUPDATE 28NOV2026: now, they’ve",
+    "pubDate": "Sat, 28 Nov 2026 13:40:00 +0000",
+    "category": "News",
+    "source": "Electrek",
+    "feedCategory": "autonomous",
+    "matchedCompany": "Harbinger",
+    "matchedCompanies": [
+      "Harbinger"
+    ],
+    "sectors": [
+      "transportation"
+    ],
+    "type": "funding",
+    "impact": "medium",
+    "time": "11/28/2026"
+  },
+  {
+    "title": "Denver man traps Waymo robotaxis with cones, eggs them at least 30 times",
+    "link": "https://electrek.co/2026/11/26/denver-man-cones-eggs-waymo-robotaxis/",
+    "description": "A man in Denver has found a cheap way to beat Waymo’s self-driving system: a few orange traffic cones and a carton of eggs.\n\n\n\nWaymo says it has counted at least 30 egg attacks on its robotaxis in Denver, all believed to be the same man. And the Denver District Attorney’s Office has declined to file",
+    "pubDate": "Thu, 26 Nov 2026 14:36:17 +0000",
+    "category": "News",
+    "source": "Electrek",
+    "feedCategory": "autonomous",
+    "matchedCompany": "Waymo",
+    "matchedCompanies": [
+      "Waymo",
+      "Aurora Innovation"
+    ],
+    "sectors": [
+      "ai",
+      "autonomous"
+    ],
+    "type": "news",
+    "impact": "low",
+    "time": "11/26/2026"
   },
   {
     "title": "Nuro pulls safety drivers from Lucid Gravity Uber robotaxis in Bay Area",
@@ -54,7 +435,7 @@
     ],
     "type": "ipo",
     "impact": "low",
-    "time": "1h ago"
+    "time": "11/24/2026"
   },
   {
     "title": "Simera Sense, Spacemanic, Zaitra and World from Space Join Forces on an End-to-End Dual-Use Mission Solution",
@@ -75,7 +456,7 @@
     ],
     "type": "ipo",
     "impact": "low",
-    "time": "1h ago"
+    "time": "11/24/2026"
   },
   {
     "title": "Tesla (TSLA), SpaceX race for year-end merger deal before new Congress",
@@ -94,245 +475,7 @@
     ],
     "type": "ipo",
     "impact": "low",
-    "time": "2h ago"
-  },
-  {
-    "title": "Anthropic launches Claude Ship, letting AI agents review, fix, and approve code changes",
-    "link": "https://techcrunch.com/2026/11/23/anthropic-launches-claude-ship-letting-ai-agents-review-fix-and-approve-code-changes/",
-    "description": "As AI-generated code piles up, Anthropic's new developer tools aim to eliminate another bottleneck by letting agents handle routine approvals.",
-    "pubDate": "Mon, 23 Nov 2026 22:05:50 +0000",
-    "category": "AI",
-    "source": "TechCrunch",
-    "feedCategory": "tech",
-    "matchedCompany": "Anthropic",
-    "matchedCompanies": [
-      "Anthropic",
-      "Anysphere"
-    ],
-    "sectors": [
-      "ai"
-    ],
-    "type": "milestone",
-    "impact": "medium",
-    "time": "19h ago"
-  },
-  {
-    "title": "A legendary philosopher isn’t buying Anthropic’s consciousness argument",
-    "link": "https://www.technologyreview.com/2026/11/23/1149569/a-legendary-philosopher-isnt-buying-anthropics-consciousness-argument/",
-    "description": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. Before going public last week, Anthropic named the possibility that AI could be conscious or sentient as a risk factor for anyone investing. Given “the way we app",
-    "pubDate": "Mon, 23 Nov 2026 17:36:08 +0000",
-    "category": "Artificial intelligence",
-    "source": "MIT Tech Review",
-    "feedCategory": "tech",
-    "matchedCompany": "Anthropic",
-    "matchedCompanies": [
-      "Anthropic"
-    ],
-    "sectors": [
-      "ai"
-    ],
-    "type": "hire",
-    "impact": "low",
-    "time": "23h ago"
-  },
-  {
-    "title": "Umbra, ICEYE tout higher-resolution radar imaging with new satellites",
-    "link": "https://breakingdefense.com/2026/11/umbra-iceye-tout-higher-resolution-radar-imaging-with-new-satellites/",
-    "description": "Both companies are now offering resolutions significantly lower than the previous industry standard of around 25 centimeters, allowing customers to see smaller ground targets with higher fidelity.",
-    "pubDate": "Mon, 23 Nov 2026 17:20:00 +0000",
-    "category": "Space",
-    "source": "Breaking Defense",
-    "feedCategory": "defense",
-    "matchedCompany": "Umbra",
-    "matchedCompanies": [
-      "Umbra",
-      "ICEYE"
-    ],
-    "sectors": [
-      "space"
-    ],
-    "type": "news",
-    "impact": "low",
-    "time": "23h ago"
-  },
-  {
-    "title": "States Sue SpaceX Over Grok Deepfakes",
-    "link": "https://www.wired.com/story/states-sue-spacex-over-grok-deepfakes/",
-    "description": "The attorneys general of Oregon and Virginia are suing several of Elon Musk’s companies, alleging they implemented weak safeguards against sexualized imagery of real people, including children.",
-    "pubDate": "Mon, 23 Nov 2026 11:00:00 +0000",
-    "category": "Security",
-    "source": "Wired",
-    "feedCategory": "tech",
-    "matchedCompany": "SpaceX",
-    "matchedCompanies": [
-      "SpaceX"
-    ],
-    "sectors": [
-      "space"
-    ],
-    "type": "ipo",
-    "impact": "low",
-    "time": "1d ago"
-  },
-  {
-    "title": "Waymo Pulls Robotaxis from Highways",
-    "link": "https://cleantechnica.com/2026/11/21/waymo-pulls-robotaxis-from-highways/",
-    "description": "Waymo has apparently run into some issues with its robotaxis on highways in California, and it has pulled its robotaxis off of highways across the United States as a result. The main issue is that Waymo robotaxis have entered active construction zones. (Yikes!) Earlier this week, in response to the ",
-    "pubDate": "Sat, 21 Nov 2026 05:21:09 +0000",
-    "category": "Autonomous Vehicles",
-    "source": "CleanTechnica",
-    "feedCategory": "energy",
-    "matchedCompany": "Waymo",
-    "matchedCompanies": [
-      "Waymo"
-    ],
-    "sectors": [
-      "ai"
-    ],
-    "type": "news",
-    "impact": "low",
-    "time": "3d ago"
-  },
-  {
-    "title": "Should You Buy Anthropic, SpaceX or Both",
-    "link": "https://www.nextbigfuture.com/2026/11/should-you-buy-anthropic-spacex-or-both.html",
-    "description": "Anthropic IPO&#8217;d at $83 and was trading around $101 live during our show and ended at $97. At $100 a share that is roughly $1.32 trillion on shares outstanding, or about $1.8 trillion fully diluted (my estimate). People are selling SpaceX and the rest of tech to chase it. But Anthropic is Space",
-    "pubDate": "Thu, 19 Nov 2026 22:27:09 +0000",
-    "category": "Artificial intelligence",
-    "source": "Next Big Future",
-    "feedCategory": "tech",
-    "matchedCompany": "SpaceX",
-    "matchedCompanies": [
-      "SpaceX"
-    ],
-    "sectors": [
-      "space"
-    ],
-    "type": "ipo",
-    "impact": "low",
-    "time": "4d ago"
-  },
-  {
-    "title": "Anthropic opens at $101",
-    "link": "https://www.nextbigfuture.com/2026/11/anthropic-opens-at-101.html",
-    "description": "Anthropic priced at $83 and opens at about ~$100. Anthropic raised $81 billion. There is private placement of another $25 billion. They had $110 billion in cash from earlier fund raises remaining. They have ~$216 billion in cash and they have over $100 billion in credit facility if they need it. Aro",
-    "pubDate": "Thu, 19 Nov 2026 17:45:40 +0000",
-    "category": "Artificial intelligence",
-    "source": "Next Big Future",
-    "feedCategory": "tech",
-    "matchedCompany": "Anthropic",
-    "matchedCompanies": [
-      "Anthropic"
-    ],
-    "sectors": [
-      "ai"
-    ],
-    "type": "funding",
-    "impact": "low",
-    "time": "4d ago"
-  },
-  {
-    "title": "Defense Business Brief: Vantor’s Raptor; Hadrian’s foundry, and more",
-    "link": "https://www.defenseone.com/business/2026/11/defense-business-brief-vantors-raptor-hadrians-foundry-and-more/417327/",
-    "description": "",
-    "pubDate": "Thu, 19 Nov 2026 09:00:00 -0500",
-    "category": "Business",
-    "source": "Defense One",
-    "feedCategory": "defense",
-    "matchedCompany": "Hadrian",
-    "matchedCompanies": [
-      "Hadrian"
-    ],
-    "sectors": [
-      "robotics"
-    ],
-    "type": "news",
-    "impact": "low",
-    "time": "5d ago"
-  },
-  {
-    "title": "Is AI in a bubble? Menlo Ventures’ Deedy Das on Anthropic’s IPO and Europe",
-    "link": "https://sifted.eu/articles/menlo-ventures-podcast/",
-    "description": "",
-    "pubDate": "Thu, 19 Nov 2026 13:55:11 GMT",
-    "category": "",
-    "source": "Sifted",
-    "feedCategory": "startups",
-    "matchedCompany": "Anthropic",
-    "matchedCompanies": [
-      "Anthropic"
-    ],
-    "sectors": [
-      "ai"
-    ],
-    "type": "ipo",
-    "impact": "high",
-    "time": "5d ago"
-  },
-  {
-    "title": "Anthropic Closes Up 17% After Massive IPO",
-    "link": "https://news.crunchbase.com/public/ipo/anthropic-prices-ipo-ant-above-range/",
-    "description": "The offering promises to be the public market event of the season, with the Claude creator seeing investor demand for shares well in excess of its capital-raising goals.",
-    "pubDate": "Wed, 18 Nov 2026 22:15:36 +0000",
-    "category": "Artificial intelligence",
-    "source": "Crunchbase News",
-    "feedCategory": "funding",
-    "matchedCompany": "Anthropic",
-    "matchedCompanies": [
-      "Anthropic"
-    ],
-    "sectors": [
-      "ai"
-    ],
-    "type": "ipo",
-    "impact": "high",
-    "time": "5d ago"
-  },
-  {
-    "title": "OpenAI gives NATO access to most advanced cybersecurity AI",
-    "link": "https://www.defenseone.com/technology/2026/11/openai-gives-nato-access-most-advanced-cybersecurity-ai/417296/",
-    "description": "NATO operators this month built and deployed AI agents in an exercise, with help from OpenAI.",
-    "pubDate": "Tue, 17 Nov 2026 19:39:24 -0500",
-    "category": "Science &amp; Tech",
-    "source": "Defense One",
-    "feedCategory": "defense",
-    "matchedCompany": "OpenAI",
-    "matchedCompanies": [
-      "OpenAI",
-      "Galvanick"
-    ],
-    "sectors": [
-      "ai",
-      "defense"
-    ],
-    "type": "news",
-    "impact": "low",
-    "time": "6d ago"
-  },
-  {
-    "title": "California DMV bars Waymo AVs from operating on the state&#8217;s freeways",
-    "link": "https://www.therobotreport.com/california-dmv-bars-waymo-avs-from-operating-on-the-states-freeways/",
-    "description": "The DMV determined that Waymo's freeway operations \"pose an imminent hazard to public safety due to recurring incursions by its vehicles.\"\nThe post California DMV bars Waymo AVs from operating on the state&#8217;s freeways appeared first on The Robot Report.",
-    "pubDate": "Tue, 17 Nov 2026 23:55:07 +0000",
-    "category": "Artificial Intelligence",
-    "source": "The Robot Report",
-    "feedCategory": "robotics",
-    "matchedCompany": "Waymo",
-    "matchedCompanies": [
-      "Waymo",
-      "Skydio",
-      "Flock Safety",
-      "Pano AI",
-      "Aerodome"
-    ],
-    "sectors": [
-      "ai",
-      "defense",
-      "climate"
-    ],
-    "type": "ipo",
-    "impact": "low",
-    "time": "6d ago"
+    "time": "11/24/2026"
   },
   {
     "title": "Spending Isn’t Deterrence: Fixing Germany’s Procurement Machine",
@@ -352,145 +495,5 @@
     "type": "news",
     "impact": "low",
     "time": "11/17/2026"
-  },
-  {
-    "title": "Cosmo Bee to flight-test Honeybee Hall thruster with D-Orbit in 2027",
-    "link": "https://spacenews.com/cosmo-bee-to-flight-test-honeybee-hall-thruster-with-d-orbit-in-2027/",
-    "description": "\nDaejeon, Republic of Korea &#8211; October 14, 2026: South Korean space electric propulsion startup Cosmo Bee plans to conduct an in-orbit flight test of its 10 mN-class Honeybee Hall thruster [&#8230;]\nThe post Cosmo Bee to flight-test Honeybee Hall thruster with D-Orbit in 2027 appeared first on ",
-    "pubDate": "Tue, 17 Nov 2026 08:00:00 +0000",
-    "category": "Press Release",
-    "source": "SpaceNews",
-    "feedCategory": "space",
-    "matchedCompany": "D-Orbit",
-    "matchedCompanies": [
-      "D-Orbit",
-      "Mach Industries",
-      "Firehawk Defense",
-      "Ursa Major Technologies",
-      "Orbion Space Technology"
-    ],
-    "sectors": [
-      "space",
-      "defense"
-    ],
-    "type": "hire",
-    "impact": "low",
-    "time": "11/17/2026"
-  },
-  {
-    "title": "Air Force bets on hybrid-electric aircraft for transport",
-    "link": "https://www.defenseone.com/business/2026/11/air-force-bets-hybrid-electric-aircraft-transport/417268/",
-    "description": "Electra Defense’s nine-seat aircraft builds on existing development and aims to take on special operations missions.",
-    "pubDate": "Mon, 16 Nov 2026 18:33:40 -0500",
-    "category": "Business",
-    "source": "Defense One",
-    "feedCategory": "defense",
-    "matchedCompany": "AIR",
-    "matchedCompanies": [
-      "AIR"
-    ],
-    "sectors": [
-      "autonomous"
-    ],
-    "type": "news",
-    "impact": "low",
-    "time": "11/16/2026"
-  },
-  {
-    "title": "Vulcan rocket fails during launch, dealing major blow to SpaceX competitors",
-    "link": "https://arstechnica.com/space/2026/11/vulcan-rocket-fails-during-launch-dealing-major-blow-to-spacex-competitors/",
-    "description": "",
-    "pubDate": "Sun, 15 Nov 2026 23:11:54 +0000",
-    "category": "Science",
-    "source": "Ars Technica Space",
-    "feedCategory": "space",
-    "matchedCompany": "SpaceX",
-    "matchedCompanies": [
-      "SpaceX"
-    ],
-    "sectors": [
-      "space"
-    ],
-    "type": "ipo",
-    "impact": "low",
-    "time": "11/15/2026"
-  },
-  {
-    "title": "Commercial Space Federation Welcomes CesiumAstro as a New Associate Member",
-    "link": "https://spacenews.com/commercial-space-federation-welcomes-cesiumastro-as-a-new-associate-member/",
-    "description": "\nNovember 13, 2026— Washington, D.C.—The Commercial Space Federation (CSF) is pleased to welcome CesiumAstro as its newest Associate Member. A global leader in advanced connectivity solutions for the space and [&#8230;]\nThe post Commercial Space Federation Welcomes CesiumAstro as a New Associate Mem",
-    "pubDate": "Fri, 13 Nov 2026 18:00:00 +0000",
-    "category": "Press Release",
-    "source": "SpaceNews",
-    "feedCategory": "space",
-    "matchedCompany": "CesiumAstro",
-    "matchedCompanies": [
-      "CesiumAstro",
-      "Vast",
-      "Axiom Space"
-    ],
-    "sectors": [
-      "space"
-    ],
-    "type": "ipo",
-    "impact": "low",
-    "time": "11/13/2026"
-  },
-  {
-    "title": "<a href=\"/biotech/anthropic-board-director-vas-narasimhan-bets-ai-can-help-novartis-solve-biological-latency\" hreflang=\"en\">Anthropic board director Vas Narasimhan bets AI can help Novartis solve ‘biological latency’</a>",
-    "link": "https://www.fiercebiotech.com/biotech/anthropic-board-director-vas-narasimhan-bets-ai-can-help-novartis-solve-biological-latency",
-    "description": "On the same day Anthropic staged a record-shattering IPO on Nasdaq, the artificial intelligence tech giant’s lone pharmaceutical board member, Novartis CEO Vas Narasimhan, was in London pitching investors on how the Swiss drugmaker is using AI to shrink drug development timelines and one day solve “",
-    "pubDate": "Nov 19, 2026 4:33pm",
-    "category": "",
-    "source": "FierceBiotech",
-    "feedCategory": "biotech",
-    "matchedCompany": "Anthropic",
-    "matchedCompanies": [
-      "Anthropic"
-    ],
-    "sectors": [
-      "ai"
-    ],
-    "type": "hire",
-    "impact": "low",
-    "time": "Invalid Date"
-  },
-  {
-    "title": "SpaceX could announce $1.5 trillion Tesla merger in December: report",
-    "link": "https://electrek.co/2026/11/12/spacex-tesla-merger-announcement-december-report/",
-    "description": "Elon Musk’s companies are moving faster than expected on a Tesla-SpaceX combination. A deal could be announced as soon as December, which would make it the largest merger ever, according to Bloomberg.\n\n\n\nTesla holds its annual shareholder meeting on December 3, and the same directors who would sign ",
-    "pubDate": "Thu, 12 Nov 2026 20:39:14 +0000",
-    "category": "News",
-    "source": "Electrek",
-    "feedCategory": "autonomous",
-    "matchedCompany": "SpaceX",
-    "matchedCompanies": [
-      "SpaceX"
-    ],
-    "sectors": [
-      "space"
-    ],
-    "type": "hire",
-    "impact": "low",
-    "time": "11/12/2026"
-  },
-  {
-    "title": "QuantumScape unveils Osprey all-solid-state cell: 1,000 cycles at 1 atm",
-    "link": "https://electrek.co/2026/11/11/quantumscape-osprey-all-solid-state-sulfide-battery/",
-    "description": "QuantumScape (QS) is finally going all-solid-state. Its new Osprey platform swaps the liquid in its cathode for a sulfide solid electrolyte, and the company says the cells have hit 1,000 full cycles to 80% capacity at just one atmosphere of pressure.\n\n\n\nThat’s a big deal for the sulfide camp, which ",
-    "pubDate": "Wed, 11 Nov 2026 14:00:00 +0000",
-    "category": "News",
-    "source": "Electrek",
-    "feedCategory": "autonomous",
-    "matchedCompany": "QuantumScape",
-    "matchedCompanies": [
-      "QuantumScape"
-    ],
-    "sectors": [
-      "climate"
-    ],
-    "type": "news",
-    "impact": "low",
-    "time": "11/11/2026"
   }
 ]
