@@ -84,6 +84,13 @@
     return p[0] ? String(p[0]) : '';
   }
 
+  /** 'Statuses checked 9 Dec 2026', or 'Statuses checked 25 Nov to 9 Dec 2026' when cards differ. */
+  function checkedLabel(meta) {
+    var to = formatDate(meta.checked);
+    var from = meta.checked_from ? formatDate(meta.checked_from) : to;
+    return 'Statuses checked ' + (from === to ? to : from + ' to ' + to);
+  }
+
   function countBy(themes, key) {
     var out = {};
     themes.forEach(function (t) { out[t[key]] = (out[t[key]] || 0) + 1; });
@@ -203,7 +210,7 @@
       '<p class="wb-line wb-line--gap"><span class="wb-k">Still missing</span>' + esc(t.gap) + '</p>' +
       '<div class="wb-builders"><p class="wb-k wb-k--block">Who’s building it <span class="wb-n">' + t.count + '</span></p>' + builders(t, CHIP_LIMIT) + '</div>' +
       also +
-      '<div class="wb-card__foot"><span>Imagined ' + yearsAgo(t.fiction.year, nowYear) + ' years ago</span>' +
+      '<div class="wb-card__foot"><span>Imagined ' + yearsAgo(t.fiction.year, nowYear) + ' years ago &middot; status checked ' + esc(formatDate(t.checked)) + '</span>' +
       '<button type="button" class="wb-copy" data-theme="' + esc(t.id) + '">Copy link</button></div>' +
       '</article>';
   }
@@ -232,12 +239,12 @@
 
     // header lines and counters
     var meta = data.meta || {};
-    $('wb-asof').textContent = 'Statuses checked ' + formatDate(meta.checked) + ' · Companies from the database of ' + formatDate(meta.data_updated);
+    $('wb-asof').textContent = checkedLabel(meta) + ' · Companies from the database of ' + formatDate(meta.data_updated);
     $('wb-c-ideas').textContent = meta.themes;
     $('wb-c-built').textContent = (meta.by_status && meta.by_status.built || 0) + ' of ' + meta.themes;
     $('wb-c-companies').textContent = Number(meta.companies).toLocaleString('en-US');
     $('wb-c-oldest').textContent = meta.oldest_year;
-    $('wb-dates').textContent = 'Statuses last checked ' + formatDate(meta.checked) + '. Company lists rebuilt from the database of ' + formatDate(meta.data_updated) + '.';
+    $('wb-dates').textContent = checkedLabel(meta) + ' (each card shows its own date). Company lists rebuilt from the database of ' + formatDate(meta.data_updated) + '.';
     $('wb-defs').innerHTML = (data.statuses || []).map(function (s) {
       return '<dt><span class="wb-status wb-status--' + esc(s.key) + '">' + esc(s.label) + '</span></dt><dd>' + esc(s.definition) + '</dd>';
     }).join('');
@@ -375,6 +382,7 @@
     yearsAgo: yearsAgo,
     formatDate: formatDate,
     sourceLabel: sourceLabel,
+    checkedLabel: checkedLabel,
     sectorOptions: sectorOptions,
     parseState: parseState,
     stateToSearch: stateToSearch,

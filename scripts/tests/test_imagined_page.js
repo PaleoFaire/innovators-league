@@ -78,6 +78,12 @@ test('dates', () => {
   assert.strictEqual(WB.yearsAgo(2030, 2026), 0);
 });
 
+test('the checked line shows a range only when cards differ', () => {
+  assert.strictEqual(WB.checkedLabel({ checked: '2026-12-09', checked_from: '2026-12-09' }), 'Statuses checked 9 Dec 2026');
+  assert.strictEqual(WB.checkedLabel({ checked: '2026-12-09', checked_from: '2026-11-25' }), 'Statuses checked 25 Nov 2026 to 9 Dec 2026');
+  assert.strictEqual(WB.checkedLabel({ checked: '2026-12-09' }), 'Statuses checked 9 Dec 2026');
+});
+
 test('source labels say when a page is undated', () => {
   assert.strictEqual(WB.sourceLabel({ publisher: 'NASA', date: '2023-09-24' }), 'NASA, 24 Sep 2023');
   assert.strictEqual(WB.sourceLabel({ publisher: 'FANUC', date: 'undated', accessed: '2026-11-25' }), 'FANUC, undated page, read 25 Nov 2026');

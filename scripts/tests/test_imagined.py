@@ -15,7 +15,7 @@ import re
 import sys
 import tempfile
 import unittest
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -271,6 +271,12 @@ class TestMatching(unittest.TestCase):
         self.assertEqual(meta["by_status"], {"built": 1, "demonstrated": 1, "in_development": 0, "still_fiction": 0})
         self.assertEqual(meta["oldest_year"], 1956)
         self.assertEqual(meta["data_updated"], "2026-11-24")
+        self.assertEqual((meta["checked_from"], meta["checked"]), ("2026-11-25", "2026-11-25"))
+
+    def test_checked_range_spans_the_cards(self):
+        payload, method, _ = self.build(theme(checked="2026-11-20"), rocket_theme(checked="2026-11-25"))
+        self.assertEqual((payload["meta"]["checked_from"], payload["meta"]["checked"]), ("2026-11-20", "2026-11-25"))
+        self.assertIn("between 2026-11-20 and 2026-11-25", method)
 
 
 class TestHelpers(unittest.TestCase):
@@ -359,7 +365,8 @@ class TestRealRepo(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.payload, cls.method, cls.warnings = bi.build(REPO, TODAY)
+        # The real theme file is checked against the real date, not the fixed test date.
+        cls.payload, cls.method, cls.warnings = bi.build(REPO, datetime.now(timezone.utc).date())
         cls.raw = json.loads((REPO / bi.INPUTS["themes"]).read_text(encoding="utf-8"))["themes"]
 
     def test_no_warnings(self):

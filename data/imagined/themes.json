@@ -20,7 +20,7 @@
         "fact": "NASA marked 25 years of people living aboard the International Space Station without a break since 2 November 2000. At least 290 people from 26 countries have visited."
       },
       "gap": "Every crewed station so far has been run by governments. No private station has launched yet, and Vast now aims for 2027.",
-      "checked": "2026-11-25",
+      "checked": "2026-12-09",
       "featured": true,
       "match": {
         "tags": [
@@ -61,7 +61,7 @@
         "fact": "NASA's OSIRIS-REx dropped a capsule in Utah holding 121.6 grams of rock and dust collected from the asteroid Bennu."
       },
       "gap": "Only grams have come back, for science. No one has mined the Moon or an asteroid for material to use or sell.",
-      "checked": "2026-11-25",
+      "checked": "2026-12-09",
       "match": {
         "tags": [
           "asteroid mining",
@@ -102,7 +102,7 @@
         "fact": "NASA set out plans for a Moon Base near the lunar south pole. The robot landers meant to supply it, including Blue Moon MK1 and IM-3, were still in testing."
       },
       "gap": "No one has landed on the Moon since 1972, and nothing permanent has been built there.",
-      "checked": "2026-11-25",
+      "checked": "2026-12-09",
       "match": {
         "tags": [
           "lunar",
@@ -184,7 +184,7 @@
         "fact": "Caltech's MAPLE test satellite beamed power wirelessly in orbit and sent a detectable amount to a receiver on a campus rooftop."
       },
       "gap": "The power that reached the ground was barely detectable. No satellite sends useful electricity to Earth yet.",
-      "checked": "2026-11-25",
+      "checked": "2026-12-09",
       "match": {
         "tags": [
           "space-based solar",
@@ -261,7 +261,7 @@
         "fact": "NASA's Syncom 3, launched on 19 August 1964, was the first satellite parked over one spot on Earth. It relayed live television of the Tokyo Olympics."
       },
       "gap": "Ordinary phones can now text and use a few apps through satellites, at low speeds. Normal calls and broadband from space are not here yet.",
-      "checked": "2026-11-25",
+      "checked": "2026-12-09",
       "match": {
         "tags": [
           "direct-to-cell",
@@ -298,7 +298,7 @@
         "fact": "On Starship's 15th flight the upper stage reached orbit, released 26 Starlink satellites and flew back to Starbase, where the launch tower caught it for the first time."
       },
       "gap": "Falcon boosters now fly again and again, but no rocket is fully reusable yet: Flight 15's booster was lost and no caught ship has flown twice.",
-      "checked": "2026-11-25",
+      "checked": "2026-12-09",
       "match": {
         "subsectors": [
           "Launch"
@@ -339,7 +339,7 @@
         "fact": "Livermore's National Ignition Facility got a record 8.6 megajoules of fusion energy from 2.08 megajoules of laser light on target, a gain of about four."
       },
       "gap": "That gain counts only the laser light on target. The facility draws far more power, and no fusion machine has made electricity.",
-      "checked": "2026-11-25",
+      "checked": "2026-12-09",
       "match": {
         "subsectors": [
           "Fusion"
@@ -369,8 +369,8 @@
         "url": "https://www.history.navy.mil/research/histories/ship-histories/danfs/n/nautilus-ssn-571-iv.html",
         "fact": "USS Nautilus cast off on 17 January 1955 and got underway on nuclear power, the Navy's history of the submarine records."
       },
-      "gap": "On land, the first new microreactors only reached zero-power tests in 2026. None sells electricity yet.",
-      "checked": "2026-11-25",
+      "gap": "On land, the first new microreactors only began low-power tests in 2026. None sells electricity yet.",
+      "checked": "2026-12-09",
       "match": {
         "subsectors": [
           "Fission Reactors"
@@ -445,7 +445,7 @@
         "fact": "1X opened orders for NEO, a $20,000 home humanoid due to ship in 2026. For chores it has not learned, owners can book a 1X expert to guide it."
       },
       "gap": "Robot vacuums and mowers each do one job. No robot yet does a home's chores on its own.",
-      "checked": "2026-11-25",
+      "checked": "2026-12-09",
       "match": {
         "pattern": "household robot|home robot|household chores|domestic chores|home humanoid|robots? for (the )?home",
         "wide": true,
@@ -688,7 +688,7 @@
         "fact": "Joby said it had finished a wide range of tests that count toward FAA certification, in the fifth and final stage of certifying its electric air taxi."
       },
       "gap": "No air taxi has FAA certification yet, and regular paid service has not started at scale anywhere.",
-      "checked": "2026-11-25",
+      "checked": "2026-12-09",
       "match": {
         "subsectors": [
           "eVTOL & Air Mobility"
@@ -831,7 +831,7 @@
         "fact": "China's drug regulator approved NEO, an implanted brain-computer interface that helps paralyzed patients grip with a pneumatic glove. Fudan calls it the world's first approved BCI for hand movement."
       },
       "gap": "It restores one kind of grip, through a glove, for one injury. Moving a cursor or a robot arm by thought is still in trials.",
-      "checked": "2026-11-25",
+      "checked": "2026-12-09",
       "match": {
         "subsectors": [
           "Neurotech"
@@ -908,7 +908,7 @@
         "fact": "A Johns Hopkins robot did a 17-task phase of gallbladder removal on a lifelike patient model without human help, after learning from surgery videos."
       },
       "gap": "Surgeons still drive every robot used on patients. No robot has done a full operation on a living person by itself.",
-      "checked": "2026-11-25",
+      "checked": "2026-12-09",
       "match": {
         "tags": [
           "surgical robots",
@@ -972,7 +972,7 @@
         "fact": "The FDA accepted the safety section of Loyal's application for LOY-002, a daily pill meant to extend the healthy lives of senior dogs."
       },
       "gap": "No drug has been shown to slow or reverse aging in people. The nearest is a dog drug still waiting for FDA approval.",
-      "checked": "2026-11-25",
+      "checked": "2026-12-09",
       "match": {
         "subsectors": [
           "Longevity"
