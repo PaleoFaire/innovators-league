@@ -1,6 +1,9 @@
 // Auto-updated SEC filings from EDGAR
-// Last updated: 2026-12-09 20:16:28 UTC
+// Last updated: 2026-12-10 22:11:35 UTC
 const SEC_FILINGS_LIVE = [
+  { company: "C3.ai", form: "10-Q", date: "2026-12-10", description: "ai-20261031.htm", isIPO: false, ticker: "AI" },
+  { company: "Oklo", form: "4", date: "2026-12-09", description: "xslF345X06/wk-form4_1796851308.xml", isIPO: false, ticker: "OKLO" },
+  { company: "Rivian", form: "8-K", date: "2026-12-09", description: "rivn-20261208.htm", isIPO: false, ticker: "RIVN" },
   { company: "Centrus Energy", form: "4", date: "2026-12-08", description: "xslF345X06/wk-form4_1796743247.xml", isIPO: false, ticker: "LEU" },
   { company: "UiPath", form: "10-Q", date: "2026-12-08", description: "path-20261031.htm", isIPO: false, ticker: "PATH" },
   { company: "D-Wave Quantum", form: "8-K", date: "2026-12-08", description: "qbts-20261204.htm", isIPO: false, ticker: "QBTS" },
@@ -48,7 +51,4 @@ const SEC_FILINGS_LIVE = [
   { company: "Palantir Technologies", form: "4", date: "2026-11-24", description: "xslF345X06/wk-form4_1795568813.xml", isIPO: false, ticker: "PLTR" },
   { company: "Palantir Technologies", form: "4", date: "2026-11-24", description: "xslF345X06/wk-form4_1795568778.xml", isIPO: false, ticker: "PLTR" },
   { company: "Palantir Technologies", form: "4", date: "2026-11-24", description: "xslF345X06/wk-form4_1795568742.xml", isIPO: false, ticker: "PLTR" },
-  { company: "Palantir Technologies", form: "4", date: "2026-11-24", description: "xslF345X06/wk-form4_1795568677.xml", isIPO: false, ticker: "PLTR" },
-  { company: "Palantir Technologies", form: "4", date: "2026-11-24", description: "xslF345X06/wk-form4_1795568616.xml", isIPO: false, ticker: "PLTR" },
-  { company: "Palantir Technologies", form: "4", date: "2026-11-24", description: "xslF345X06/wk-form4_1795568535.xml", isIPO: false, ticker: "PLTR" },
 ];

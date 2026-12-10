@@ -1,10 +1,21 @@
 {
-  "generated_at": "2026-12-09T20:38:04.794998Z",
-  "takes": [],
+  "generated_at": "2026-12-10T22:49:55.246636Z",
+  "takes": [
+    {
+      "author": "Sifted",
+      "role": "Industry signal",
+      "company": "Anthropic",
+      "text": "Nscale pauses Anthropic data centre build, drops $1.65bn acquisition",
+      "date": "Thu, 10 De",
+      "source": "news",
+      "source_url": "https://sifted.eu/articles/nscale-pauses-anthropic-data-centre-build-drops-1-65bn-acquisition/",
+      "signal_type": "news"
+    }
+  ],
   "insights": [],
   "counts": {
     "from_earnings": 0,
-    "from_news": 0,
+    "from_news": 1,
     "from_press": 0
   }
 }
