@@ -37788,7 +37788,7 @@ const COMPANIES = [
     lat: 33.8245,
     lng: -118.1465,
     fundingStage: "Public",
-    valuation: "$39.07B",
+    valuation: "$36.70B",
     valuationType: "disclosed",
     valuationAsOf: "Market cap, 9 Dec 2026 close (NASDAQ:RKLB)",
     rosLink: "https://rationaloptimistsociety.substack.com/",
