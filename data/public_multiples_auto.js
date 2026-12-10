@@ -1,7 +1,7 @@
 // Auto-generated from public_multiples_auto.json
-// Last updated: 2026-12-10T07:22:31+00:00
+// Last updated: 2026-12-10T08:00:53+00:00
 const PUBLIC_MULTIPLES_AUTO = {
-  "generatedAt": "2026-12-10T07:22:31+00:00",
+  "generatedAt": "2026-12-10T08:00:53+00:00",
   "source": "Yahoo Finance \u00b7 live quoteSummary modules (summaryDetail, defaultKeyStatistics, financialData)",
   "disclaimer": "Public market multiples sourced live from Yahoo Finance. Comparable Engine applies sector-median multiples to user-supplied private revenue figures. ROS does NOT estimate private-company revenue \u2014 those inputs must be supplied. All public values are verifiable on the linked Yahoo Finance ticker page.",
   "tickerCount": 34,

@@ -379,6 +379,19 @@
     "revenue": "$3.1B"
   },
   {
+    "company": "ICEYE",
+    "valuation": "$11.5B+ (\u20ac10B+)",
+    "valuationRaw": 11500000000.0,
+    "source": "curated",
+    "sourceLabel": "Curated from ROS research",
+    "confidence": "medium",
+    "ticker": null,
+    "dayChange": null,
+    "sector": "Space & Aerospace",
+    "stage": "Series F",
+    "lastUpdated": "2026-12-10"
+  },
+  {
     "company": "SambaNova Systems",
     "valuation": "$11B",
     "valuationRaw": 11000000000.0,
@@ -449,7 +462,7 @@
   },
   {
     "company": "Neuralink",
-    "valuation": "$9.65B",
+    "valuation": "~$9.65B",
     "valuationRaw": 9650000000.0,
     "source": "curated",
     "sourceLabel": "Curated from ROS research",
@@ -975,6 +988,19 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Undisclosed",
+    "lastUpdated": "2026-12-10"
+  },
+  {
+    "company": "Stark Defence",
+    "valuation": "~$4B (\u20ac3.5B)",
+    "valuationRaw": 4000000000.0,
+    "source": "curated",
+    "sourceLabel": "Curated from ROS research",
+    "confidence": "medium",
+    "ticker": null,
+    "dayChange": null,
+    "sector": "Defense & Security",
+    "stage": "Series C",
     "lastUpdated": "2026-12-10"
   },
   {
@@ -1861,6 +1887,32 @@
     "lastUpdated": "2026-12-10"
   },
   {
+    "company": "Panthalassa",
+    "valuation": "$2B",
+    "valuationRaw": 2000000000.0,
+    "source": "curated",
+    "sourceLabel": "Curated from ROS research",
+    "confidence": "medium",
+    "ticker": null,
+    "dayChange": null,
+    "sector": "Climate & Energy",
+    "stage": "Series B",
+    "lastUpdated": "2026-12-10"
+  },
+  {
+    "company": "Halter",
+    "valuation": "$2B",
+    "valuationRaw": 2000000000.0,
+    "source": "curated",
+    "sourceLabel": "Curated from ROS research",
+    "confidence": "medium",
+    "ticker": null,
+    "dayChange": null,
+    "sector": "Robotics & Manufacturing",
+    "stage": "Series E",
+    "lastUpdated": "2026-12-10"
+  },
+  {
     "company": "Apeel",
     "valuation": "$2B+",
     "valuationRaw": 2000000000.0,
@@ -2036,6 +2088,19 @@
     "lastUpdated": "2026-12-10"
   },
   {
+    "company": "Rhoda AI",
+    "valuation": "$1.7B",
+    "valuationRaw": 1700000000.0,
+    "source": "curated",
+    "sourceLabel": "Curated from ROS research",
+    "confidence": "medium",
+    "ticker": null,
+    "dayChange": null,
+    "sector": "Robotics & Manufacturing",
+    "stage": "Series A",
+    "lastUpdated": "2026-12-10"
+  },
+  {
     "company": "IQM Quantum Computers",
     "valuation": "$1.67B",
     "valuationRaw": 1670000000.0,
@@ -2059,6 +2124,19 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Series B",
+    "lastUpdated": "2026-12-10"
+  },
+  {
+    "company": "Frore Systems",
+    "valuation": "$1.64B",
+    "valuationRaw": 1640000000.0,
+    "source": "curated",
+    "sourceLabel": "Curated from ROS research",
+    "confidence": "medium",
+    "ticker": null,
+    "dayChange": null,
+    "sector": "Chips & Semiconductors",
+    "stage": "Series D",
     "lastUpdated": "2026-12-10"
   },
   {
@@ -2116,6 +2194,32 @@
     "lastUpdated": "2026-12-10"
   },
   {
+    "company": "NextSilicon",
+    "valuation": "$1.6B",
+    "valuationRaw": 1600000000.0,
+    "source": "curated",
+    "sourceLabel": "Curated from ROS research",
+    "confidence": "medium",
+    "ticker": null,
+    "dayChange": null,
+    "sector": "Chips & Semiconductors",
+    "stage": "Series B",
+    "lastUpdated": "2026-12-10"
+  },
+  {
+    "company": "Lyte",
+    "valuation": "$1.6B",
+    "valuationRaw": 1600000000.0,
+    "source": "curated",
+    "sourceLabel": "Curated from ROS research",
+    "confidence": "medium",
+    "ticker": null,
+    "dayChange": null,
+    "sector": "Chips & Semiconductors",
+    "stage": "Series C",
+    "lastUpdated": "2026-12-10"
+  },
+  {
     "company": "Vinci",
     "valuation": "$1.5B",
     "valuationRaw": 1500000000.0,
@@ -2155,6 +2259,19 @@
     "lastUpdated": "2026-12-10"
   },
   {
+    "company": "Overland AI",
+    "valuation": "$1.5B",
+    "valuationRaw": 1500000000.0,
+    "source": "curated",
+    "sourceLabel": "Curated from ROS research",
+    "confidence": "medium",
+    "ticker": null,
+    "dayChange": null,
+    "sector": "Defense & Security",
+    "stage": "Growth",
+    "lastUpdated": "2026-12-10"
+  },
+  {
     "company": "Muon Space",
     "valuation": "$1.5B",
     "valuationRaw": 1500000000.0,
@@ -2168,6 +2285,19 @@
     "lastUpdated": "2026-12-10"
   },
   {
+    "company": "Mariana Minerals",
+    "valuation": "$1.5B",
+    "valuationRaw": 1500000000.0,
+    "source": "curated",
+    "sourceLabel": "Curated from ROS research",
+    "confidence": "medium",
+    "ticker": null,
+    "dayChange": null,
+    "sector": "Climate & Energy",
+    "stage": "Series B",
+    "lastUpdated": "2026-12-10"
+  },
+  {
     "company": "SiMa.ai",
     "valuation": "$1.45B",
     "valuationRaw": 1450000000.0,
@@ -2178,6 +2308,19 @@
     "dayChange": null,
     "sector": "Chips & Semiconductors",
     "stage": "Series C",
+    "lastUpdated": "2026-12-10"
+  },
+  {
+    "company": "Eka Robotics",
+    "valuation": "$1.45B",
+    "valuationRaw": 1450000000.0,
+    "source": "curated",
+    "sourceLabel": "Curated from ROS research",
+    "confidence": "medium",
+    "ticker": null,
+    "dayChange": null,
+    "sector": "Robotics & Manufacturing",
+    "stage": "Series A",
     "lastUpdated": "2026-12-10"
   },
   {
@@ -2233,6 +2376,19 @@
     "lastUpdated": "2026-12-10"
   },
   {
+    "company": "Tractian",
+    "valuation": "$1.4B",
+    "valuationRaw": 1400000000.0,
+    "source": "curated",
+    "sourceLabel": "Curated from ROS research",
+    "confidence": "medium",
+    "ticker": null,
+    "dayChange": null,
+    "sector": "Robotics & Manufacturing",
+    "stage": "Series D",
+    "lastUpdated": "2026-12-10"
+  },
+  {
     "company": "ROBOTERA",
     "valuation": "$1.4B+ (RMB 10B+)",
     "valuationRaw": 1400000000.0,
@@ -2282,6 +2438,19 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Series B",
+    "lastUpdated": "2026-12-10"
+  },
+  {
+    "company": "Onodrim Industries",
+    "valuation": "$1.3B",
+    "valuationRaw": 1300000000.0,
+    "source": "curated",
+    "sourceLabel": "Curated from ROS research",
+    "confidence": "medium",
+    "ticker": null,
+    "dayChange": null,
+    "sector": "Defense & Security",
+    "stage": "Seed",
     "lastUpdated": "2026-12-10"
   },
   {
@@ -2365,6 +2534,45 @@
     "lastUpdated": "2026-12-10"
   },
   {
+    "company": "Kela",
+    "valuation": "$1.2B",
+    "valuationRaw": 1200000000.0,
+    "source": "curated",
+    "sourceLabel": "Curated from ROS research",
+    "confidence": "medium",
+    "ticker": null,
+    "dayChange": null,
+    "sector": "Defense & Security",
+    "stage": "Series A",
+    "lastUpdated": "2026-12-10"
+  },
+  {
+    "company": "Riverlane",
+    "valuation": "$1.2B+",
+    "valuationRaw": 1200000000.0,
+    "source": "curated",
+    "sourceLabel": "Curated from ROS research",
+    "confidence": "medium",
+    "ticker": null,
+    "dayChange": null,
+    "sector": "Quantum Computing",
+    "stage": "Series C",
+    "lastUpdated": "2026-12-10"
+  },
+  {
+    "company": "Warhound",
+    "valuation": "$1.2B",
+    "valuationRaw": 1200000000.0,
+    "source": "curated",
+    "sourceLabel": "Curated from ROS research",
+    "confidence": "medium",
+    "ticker": null,
+    "dayChange": null,
+    "sector": "Defense & Security",
+    "stage": "Seed",
+    "lastUpdated": "2026-12-10"
+  },
+  {
     "company": "Alto Neuroscience",
     "valuation": "$1.18B",
     "valuationRaw": 1180000000.0,
@@ -2378,6 +2586,19 @@
     "lastUpdated": "2026-12-10"
   },
   {
+    "company": "CMBlu Energy",
+    "valuation": "$1.17B+ (\u20ac1B+)",
+    "valuationRaw": 1170000000.0,
+    "source": "curated",
+    "sourceLabel": "Curated from ROS research",
+    "confidence": "medium",
+    "ticker": null,
+    "dayChange": null,
+    "sector": "Climate & Energy",
+    "stage": "Series C",
+    "lastUpdated": "2026-12-10"
+  },
+  {
     "company": "Skyryse",
     "valuation": "$1.15B",
     "valuationRaw": 1150000000.0,
@@ -2388,6 +2609,19 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Series C",
+    "lastUpdated": "2026-12-10"
+  },
+  {
+    "company": "Sunday Robotics",
+    "valuation": "$1.15B",
+    "valuationRaw": 1150000000.0,
+    "source": "curated",
+    "sourceLabel": "Curated from ROS research",
+    "confidence": "medium",
+    "ticker": null,
+    "dayChange": null,
+    "sector": "Robotics & Manufacturing",
+    "stage": "Series B",
     "lastUpdated": "2026-12-10"
   },
   {
@@ -2586,6 +2820,19 @@
     "lastUpdated": "2026-12-10"
   },
   {
+    "company": "Endurosat",
+    "valuation": "$1B+",
+    "valuationRaw": 1000000000.0,
+    "source": "curated",
+    "sourceLabel": "Curated from ROS research",
+    "confidence": "medium",
+    "ticker": null,
+    "dayChange": null,
+    "sector": "Space & Aerospace",
+    "stage": "Series C",
+    "lastUpdated": "2026-12-10"
+  },
+  {
     "company": "Electric Hydrogen",
     "valuation": "$1B",
     "valuationRaw": 1000000000.0,
@@ -2596,6 +2843,32 @@
     "dayChange": null,
     "sector": "Climate & Energy",
     "stage": "Series C",
+    "lastUpdated": "2026-12-10"
+  },
+  {
+    "company": "Q-CTRL",
+    "valuation": "$1B+",
+    "valuationRaw": 1000000000.0,
+    "source": "curated",
+    "sourceLabel": "Curated from ROS research",
+    "confidence": "medium",
+    "ticker": null,
+    "dayChange": null,
+    "sector": "Quantum Computing",
+    "stage": "Series B",
+    "lastUpdated": "2026-12-10"
+  },
+  {
+    "company": "Augury",
+    "valuation": "$1B+",
+    "valuationRaw": 1000000000.0,
+    "source": "curated",
+    "sourceLabel": "Curated from ROS research",
+    "confidence": "medium",
+    "ticker": null,
+    "dayChange": null,
+    "sector": "Robotics & Manufacturing",
+    "stage": "Series F",
     "lastUpdated": "2026-12-10"
   },
   {
@@ -2625,6 +2898,32 @@
     "lastUpdated": "2026-12-10"
   },
   {
+    "company": "Precision Neuroscience",
+    "valuation": "$1B+",
+    "valuationRaw": 1000000000.0,
+    "source": "curated",
+    "sourceLabel": "Curated from ROS research",
+    "confidence": "medium",
+    "ticker": null,
+    "dayChange": null,
+    "sector": "Biotech & Health",
+    "stage": "Series D",
+    "lastUpdated": "2026-12-10"
+  },
+  {
+    "company": "Nyobolt",
+    "valuation": "$1B",
+    "valuationRaw": 1000000000.0,
+    "source": "curated",
+    "sourceLabel": "Curated from ROS research",
+    "confidence": "medium",
+    "ticker": null,
+    "dayChange": null,
+    "sector": "Climate & Energy",
+    "stage": "Series B",
+    "lastUpdated": "2026-12-10"
+  },
+  {
     "company": "Heven AeroTech",
     "valuation": "$1B",
     "valuationRaw": 1000000000.0,
@@ -2651,16 +2950,16 @@
     "lastUpdated": "2026-12-10"
   },
   {
-    "company": "Panthalassa",
-    "valuation": "~$1B",
+    "company": "Air (formerly Govini)",
+    "valuation": "$1B+",
     "valuationRaw": 1000000000.0,
     "source": "curated",
     "sourceLabel": "Curated from ROS research",
     "confidence": "medium",
     "ticker": null,
     "dayChange": null,
-    "sector": "Climate & Energy",
-    "stage": "Series B",
+    "sector": "Defense & Security",
+    "stage": "Growth",
     "lastUpdated": "2026-12-10"
   },
   {
@@ -2703,6 +3002,45 @@
     "lastUpdated": "2026-12-10"
   },
   {
+    "company": "Eliyan",
+    "valuation": "$1B",
+    "valuationRaw": 1000000000.0,
+    "source": "curated",
+    "sourceLabel": "Curated from ROS research",
+    "confidence": "medium",
+    "ticker": null,
+    "dayChange": null,
+    "sector": "Chips & Semiconductors",
+    "stage": "Series C",
+    "lastUpdated": "2026-12-10"
+  },
+  {
+    "company": "Gravis Robotics",
+    "valuation": "~$1B",
+    "valuationRaw": 1000000000.0,
+    "source": "curated",
+    "sourceLabel": "Curated from ROS research",
+    "confidence": "medium",
+    "ticker": null,
+    "dayChange": null,
+    "sector": "Robotics & Manufacturing",
+    "stage": "Series A",
+    "lastUpdated": "2026-12-10"
+  },
+  {
+    "company": "ZaiNar",
+    "valuation": "$1B+",
+    "valuationRaw": 1000000000.0,
+    "source": "curated",
+    "sourceLabel": "Curated from ROS research",
+    "confidence": "medium",
+    "ticker": null,
+    "dayChange": null,
+    "sector": "Infrastructure & Logistics",
+    "stage": "Undisclosed",
+    "lastUpdated": "2026-12-10"
+  },
+  {
     "company": "Tonbo Imaging",
     "valuation": "$956M",
     "valuationRaw": 956000000.0,
@@ -2739,6 +3077,19 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Public",
+    "lastUpdated": "2026-12-10"
+  },
+  {
+    "company": "Cape",
+    "valuation": "$900M",
+    "valuationRaw": 900000000.0,
+    "source": "curated",
+    "sourceLabel": "Curated from ROS research",
+    "confidence": "medium",
+    "ticker": null,
+    "dayChange": null,
+    "sector": "Defense & Security",
+    "stage": "Series C",
     "lastUpdated": "2026-12-10"
   },
   {
@@ -2913,6 +3264,19 @@
     "lastUpdated": "2026-12-10"
   },
   {
+    "company": "Quantum Machines",
+    "valuation": "$670M",
+    "valuationRaw": 670000000.0,
+    "source": "curated",
+    "sourceLabel": "Curated from ROS research",
+    "confidence": "medium",
+    "ticker": null,
+    "dayChange": null,
+    "sector": "Quantum Computing",
+    "stage": "Series C",
+    "lastUpdated": "2026-12-10"
+  },
+  {
     "company": "Efficient Computer",
     "valuation": "$650M",
     "valuationRaw": 650000000.0,
@@ -2936,6 +3300,19 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Series B",
+    "lastUpdated": "2026-12-10"
+  },
+  {
+    "company": "Dyna Robotics",
+    "valuation": "$600M+",
+    "valuationRaw": 600000000.0,
+    "source": "curated",
+    "sourceLabel": "Curated from ROS research",
+    "confidence": "medium",
+    "ticker": null,
+    "dayChange": null,
+    "sector": "Robotics & Manufacturing",
+    "stage": "Series A",
     "lastUpdated": "2026-12-10"
   },
   {
@@ -3004,6 +3381,19 @@
     "lastUpdated": "2026-12-10"
   },
   {
+    "company": "Collaborative Robotics",
+    "valuation": "$500M+",
+    "valuationRaw": 500000000.0,
+    "source": "curated",
+    "sourceLabel": "Curated from ROS research",
+    "confidence": "medium",
+    "ticker": null,
+    "dayChange": null,
+    "sector": "Robotics & Manufacturing",
+    "stage": "Series B",
+    "lastUpdated": "2026-12-10"
+  },
+  {
     "company": "ideaForge",
     "valuation": "$493.8M",
     "valuationRaw": 493798330,
@@ -3055,6 +3445,19 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Series A",
+    "lastUpdated": "2026-12-10"
+  },
+  {
+    "company": "Pixxel",
+    "valuation": "$400M-$450M",
+    "valuationRaw": 400000000.0,
+    "source": "curated",
+    "sourceLabel": "Curated from ROS research",
+    "confidence": "medium",
+    "ticker": null,
+    "dayChange": null,
+    "sector": "Space & Aerospace",
+    "stage": "Series C",
     "lastUpdated": "2026-12-10"
   },
   {
