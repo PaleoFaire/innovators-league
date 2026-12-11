@@ -1,115 +1,115 @@
 {
-  "totalMarketCap": "$5.69T",
+  "totalMarketCap": "$5.74T",
   "companiesTracked": 34,
   "sectorPerformance": {
     "ai": {
       "gainers": 0,
       "losers": 1,
-      "avg_change": -4.0,
+      "avg_change": -0.47,
       "count": 1
     },
     "space": {
-      "gainers": 3,
-      "losers": 5,
-      "avg_change": -1.05,
+      "gainers": 1,
+      "losers": 7,
+      "avg_change": -2.78,
       "count": 8
     },
     "autonomous": {
-      "gainers": 3,
-      "losers": 4,
-      "avg_change": -1.02,
+      "gainers": 4,
+      "losers": 3,
+      "avg_change": 0.83,
       "count": 7
     },
     "nuclear": {
-      "gainers": 0,
-      "losers": 3,
-      "avg_change": -8.26,
+      "gainers": 3,
+      "losers": 0,
+      "avg_change": 1.13,
       "count": 3
     },
     "climate": {
-      "gainers": 1,
-      "losers": 3,
-      "avg_change": 0.97,
+      "gainers": 2,
+      "losers": 2,
+      "avg_change": -3.65,
       "count": 4
     },
     "quantum": {
-      "gainers": 0,
-      "losers": 3,
-      "avg_change": -6.55,
+      "gainers": 2,
+      "losers": 1,
+      "avg_change": 0.19,
       "count": 3
     },
     "biotech": {
-      "gainers": 0,
-      "losers": 3,
-      "avg_change": -8.16,
+      "gainers": 2,
+      "losers": 1,
+      "avg_change": 0.12,
       "count": 3
     },
     "transportation": {
-      "gainers": 1,
-      "losers": 1,
-      "avg_change": 0.76,
+      "gainers": 2,
+      "losers": 0,
+      "avg_change": 3.44,
       "count": 2
     },
     "chips": {
-      "gainers": 0,
-      "losers": 3,
-      "avg_change": -6.33,
+      "gainers": 3,
+      "losers": 0,
+      "avg_change": 3.21,
       "count": 3
     }
   },
   "topGainers": [
     [
-      "LNZA",
-      "LanzaTech",
-      16.36
+      "RIVN",
+      "Rivian",
+      6.81
     ],
     [
-      "PL",
-      "Planet Labs",
-      4.57
+      "IDEAFORGE.NS",
+      "ideaForge",
+      4.58
     ],
     [
-      "277810.KQ",
-      "Rainbow Robotics",
-      3.97
+      "ALAB",
+      "Astera Labs",
+      4.49
     ],
     [
-      "EVTL",
-      "Vertical Aerospace",
-      3.55
+      "JOBY",
+      "Joby Aviation",
+      4.13
     ],
     [
-      "SATL",
-      "Satellogic",
-      2.88
+      "AMD",
+      "AMD",
+      3.83
     ]
   ],
   "topLosers": [
     [
-      "ASTS",
-      "AST SpaceMobile",
-      -7.39
+      "TE",
+      "T1 Energy",
+      -2.68
     ],
     [
-      "NNE",
-      "Nano Nuclear Energy",
-      -8.72
+      "SATL",
+      "Satellogic",
+      -3.8
     ],
     [
-      "RXRX",
-      "Recursion Pharmaceuticals",
-      -9.13
+      "LUNR",
+      "Intuitive Machines",
+      -4.86
     ],
     [
-      "SMR",
-      "NuScale Power",
-      -9.45
+      "PL",
+      "Planet Labs",
+      -9.34
     ],
     [
-      "TEM",
-      "Tempus AI",
-      -12.37
+      "LNZA",
+      "LanzaTech",
+      -13.54
     ]
   ],
-  "lastUpdated": "2026-12-11 00:18:40"
+  "lastUpdated": "2026-12-11 16:30:47"
 }
