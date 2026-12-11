@@ -1,47 +1,45 @@
 [
   {
-    "sector": "Space & Aerospace",
-    "momentum": 57,
-    "trend": "accelerating",
-    "catalysts": [
-      "SpaceX Company Town Starbase Texas Will Have No Property Tax",
-      "Even Elon Musk&#8217;s SpaceX wouldn&#8217;t pay up for Tesl",
-      "SpaceX Arizona 6 GW Colossus 3 Approved- Spring 2027 to 2028"
-    ],
-    "fundingQ": "$1.2B",
-    "components": {
-      "funding": 51,
-      "news": 90,
-      "hiring": 0,
-      "market": 82
-    },
-    "lastUpdated": "2026-12-10"
-  },
-  {
     "sector": "Robotics & Manufacturing",
-    "momentum": 51,
+    "momentum": 54,
     "trend": "steady",
     "catalysts": [
-      "Black Forest Labs acquires ETH spinout Mimic Robotics to bol",
-      "Inside Neuralink\u2019s brain-controlled robot arm",
-      "Waymo Announces Huge Robotaxi Expansion"
+      "Over 220 Million Miles Later: New Swiss Re Study Shows Waymo",
+      "Black Forest Labs acquires mimic robotics",
+      "Black Forest Labs acquires ETH spinout Mimic Robotics to bol"
     ],
     "fundingQ": "$5.6B",
     "components": {
       "funding": 100,
-      "news": 25,
+      "news": 35,
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-10"
+    "lastUpdated": "2026-12-11"
+  },
+  {
+    "sector": "Transportation",
+    "momentum": 54,
+    "trend": "steady",
+    "catalysts": [
+      "Podcast: Rivian autonomy, Lucid Gravity GT-S, Tesla-SpaceX m"
+    ],
+    "fundingQ": "$3.0B",
+    "components": {
+      "funding": 100,
+      "news": 5,
+      "hiring": 0,
+      "market": 91
+    },
+    "lastUpdated": "2026-12-11"
   },
   {
     "sector": "AI & Software",
     "momentum": 50,
     "trend": "steady",
     "catalysts": [
+      "Anthropic co-founder Tom Brown is giving kids a piece of the",
       "Nscale pauses Anthropic data centre build, drops $1.65bn acq",
-      "OpenAI \u2018Power Users\u2019 Are Driving Up Water and Energy Use",
       "Inside Neuralink\u2019s brain-controlled robot arm"
     ],
     "fundingQ": "$11.0B",
@@ -51,27 +49,29 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-10"
+    "lastUpdated": "2026-12-11"
   },
   {
-    "sector": "Transportation",
-    "momentum": 40,
-    "trend": "steady",
+    "sector": "Space & Aerospace",
+    "momentum": 44,
+    "trend": "accelerating",
     "catalysts": [
-      "Active transportation ecosystem"
+      "SpaceX is building a 64-foot wall around its data center. Wi",
+      "Podcast: Rivian autonomy, Lucid Gravity GT-S, Tesla-SpaceX m",
+      "SpaceX-inspired heat pump startup raises $320M to cool data"
     ],
-    "fundingQ": "$3.0B",
+    "fundingQ": "$1.2B",
     "components": {
-      "funding": 100,
-      "news": 0,
+      "funding": 51,
+      "news": 100,
       "hiring": 0,
-      "market": 26
+      "market": 5
     },
-    "lastUpdated": "2026-12-10"
+    "lastUpdated": "2026-12-11"
   },
   {
     "sector": "Nuclear Energy",
-    "momentum": 33,
+    "momentum": 37,
     "trend": "rising",
     "catalysts": [
       "TerraPower&#039;s novel reactor is a big test for the nuclea"
@@ -81,13 +81,13 @@
       "funding": 67,
       "news": 5,
       "hiring": 0,
-      "market": 43
+      "market": 61
     },
-    "lastUpdated": "2026-12-10"
+    "lastUpdated": "2026-12-11"
   },
   {
     "sector": "Climate & Energy",
-    "momentum": 27,
+    "momentum": 26,
     "trend": "declining",
     "catalysts": [
       "On-Again, Off-Again SpaceX\u2013Tesla Merger Talks Are Off, Again"
@@ -97,16 +97,16 @@
       "funding": 32,
       "news": 5,
       "hiring": 0,
-      "market": 75
+      "market": 66
     },
-    "lastUpdated": "2026-12-10"
+    "lastUpdated": "2026-12-11"
   },
   {
     "sector": "Defense & Security",
-    "momentum": 26,
+    "momentum": 20,
     "trend": "declining",
     "catalysts": [
-      "Palantir alums hit $1.35B valuation betting on what AI codin",
+      "\u2018We call the shots\u2019: SpaceX can\u2019t limit Pentagon\u2019s service,",
       "AnySignal Launches AstroModem S1, the First SDN-Compatible R",
       "Harbinger scores $340M in latest funding rounds [update]"
     ],
@@ -115,13 +115,13 @@
       "funding": 18,
       "news": 20,
       "hiring": 0,
-      "market": 72
+      "market": 45
     },
-    "lastUpdated": "2026-12-10"
+    "lastUpdated": "2026-12-11"
   },
   {
     "sector": "Chips & Semiconductors",
-    "momentum": 21,
+    "momentum": 19,
     "trend": "declining",
     "catalysts": [
       "SpaceX And STMicro Co-Designed BiCMOS RF Module",
@@ -132,47 +132,31 @@
       "funding": 0,
       "news": 10,
       "hiring": 0,
-      "market": 93
+      "market": 82
     },
-    "lastUpdated": "2026-12-10"
+    "lastUpdated": "2026-12-11"
   },
   {
     "sector": "Consumer Tech",
-    "momentum": 18,
+    "momentum": 19,
     "trend": "declining",
     "catalysts": [
+      "Black Forest Labs acquires mimic robotics",
       "SpaceX Company Town Starbase Texas Will Have No Property Tax",
-      "SpaceX Arizona 6 GW Colossus 3 Approved- Spring 2027 to 2028",
-      "Inside Neuralink\u2019s brain-controlled robot arm"
+      "SpaceX Arizona 6 GW Colossus 3 Approved- Spring 2027 to 2028"
     ],
     "fundingQ": "$0M",
     "components": {
       "funding": 0,
-      "news": 30,
+      "news": 35,
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-10"
-  },
-  {
-    "sector": "Quantum Computing",
-    "momentum": 16,
-    "trend": "declining",
-    "catalysts": [
-      "Active quantum computing ecosystem"
-    ],
-    "fundingQ": "$0M",
-    "components": {
-      "funding": 0,
-      "news": 0,
-      "hiring": 0,
-      "market": 82
-    },
-    "lastUpdated": "2026-12-10"
+    "lastUpdated": "2026-12-11"
   },
   {
     "sector": "Biotech & Health",
-    "momentum": 13,
+    "momentum": 15,
     "trend": "declining",
     "catalysts": [
       "Inside Neuralink\u2019s brain-controlled robot arm",
@@ -183,26 +167,27 @@
       "funding": 0,
       "news": 10,
       "hiring": 0,
-      "market": 51
+      "market": 64
     },
-    "lastUpdated": "2026-12-10"
+    "lastUpdated": "2026-12-11"
   },
   {
     "sector": "Drones & Autonomous",
-    "momentum": 12,
+    "momentum": 14,
     "trend": "declining",
     "catalysts": [
+      "Over 220 Million Miles Later: New Swiss Re Study Shows Waymo",
       "E-quipment highlight: Einride reveals Level 4 autonomous sno",
       "Lockheed Martin Ventures Invests in Proteus Space to Advance"
     ],
     "fundingQ": "$0M",
     "components": {
       "funding": 0,
-      "news": 10,
+      "news": 15,
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-10"
+    "lastUpdated": "2026-12-11"
   },
   {
     "sector": "Supersonic & Hypersonic",
@@ -219,7 +204,23 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-10"
+    "lastUpdated": "2026-12-11"
+  },
+  {
+    "sector": "Quantum Computing",
+    "momentum": 10,
+    "trend": "declining",
+    "catalysts": [
+      "Active quantum computing ecosystem"
+    ],
+    "fundingQ": "$0M",
+    "components": {
+      "funding": 0,
+      "news": 0,
+      "hiring": 0,
+      "market": 52
+    },
+    "lastUpdated": "2026-12-11"
   },
   {
     "sector": "Housing & Construction",
@@ -235,7 +236,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-10"
+    "lastUpdated": "2026-12-11"
   },
   {
     "sector": "Ocean & Maritime",
@@ -251,7 +252,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-10"
+    "lastUpdated": "2026-12-11"
   },
   {
     "sector": "Infrastructure & Logistics",
@@ -267,6 +268,6 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-10"
+    "lastUpdated": "2026-12-11"
   }
 ]

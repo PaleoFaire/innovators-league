@@ -1,7 +1,11 @@
 // Auto-updated SEC filings from EDGAR
-// Last updated: 2026-12-10 22:11:35 UTC
+// Last updated: 2026-12-11 23:03:20 UTC
 const SEC_FILINGS_LIVE = [
+  { company: "Oklo", form: "4", date: "2026-12-11", description: "xslF345X06/wk-form4_1797023830.xml", isIPO: false, ticker: "OKLO" },
+  { company: "Archer Aviation", form: "8-K", date: "2026-12-11", description: "tm2631338d3_8k.htm", isIPO: false, ticker: "ACHR" },
+  { company: "Tempus AI", form: "4", date: "2026-12-11", description: "xslF345X06/wk-form4_1797022976.xml", isIPO: false, ticker: "TEM" },
   { company: "C3.ai", form: "10-Q", date: "2026-12-10", description: "ai-20261031.htm", isIPO: false, ticker: "AI" },
+  { company: "IonQ", form: "8-K", date: "2026-12-10", description: "bakkt-20261209.htm", isIPO: false, ticker: "IONQ" },
   { company: "Oklo", form: "4", date: "2026-12-09", description: "xslF345X06/wk-form4_1796851308.xml", isIPO: false, ticker: "OKLO" },
   { company: "Rivian", form: "8-K", date: "2026-12-09", description: "rivn-20261208.htm", isIPO: false, ticker: "RIVN" },
   { company: "Centrus Energy", form: "4", date: "2026-12-08", description: "xslF345X06/wk-form4_1796743247.xml", isIPO: false, ticker: "LEU" },
@@ -47,8 +51,4 @@ const SEC_FILINGS_LIVE = [
   { company: "Rocket Lab", form: "4", date: "2026-11-25", description: "xslF345X06/edgardoc.xml", isIPO: false, ticker: "RKLB" },
   { company: "Rocket Lab", form: "4", date: "2026-11-25", description: "xslF345X06/edgardoc.xml", isIPO: false, ticker: "RKLB" },
   { company: "Astera Labs", form: "8-K", date: "2026-11-25", description: "tra-20261119.htm", isIPO: false, ticker: "ALAB" },
-  { company: "Palantir Technologies", form: "4", date: "2026-11-24", description: "xslF345X06/form4-11252026_011156.xml", isIPO: false, ticker: "PLTR" },
-  { company: "Palantir Technologies", form: "4", date: "2026-11-24", description: "xslF345X06/wk-form4_1795568813.xml", isIPO: false, ticker: "PLTR" },
-  { company: "Palantir Technologies", form: "4", date: "2026-11-24", description: "xslF345X06/wk-form4_1795568778.xml", isIPO: false, ticker: "PLTR" },
-  { company: "Palantir Technologies", form: "4", date: "2026-11-24", description: "xslF345X06/wk-form4_1795568742.xml", isIPO: false, ticker: "PLTR" },
 ];

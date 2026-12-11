@@ -5,10 +5,66 @@
   <link>https://paleofaire.github.io/innovators-league/changes.html</link>
   <description>New companies, status changes and funding updates in the ROS Innovators League database, from the daily data sync.</description>
   <language>en-us</language>
-  <lastBuildDate>Tue, 08 Dec 2026 06:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Fri, 11 Dec 2026 06:00:00 GMT</lastBuildDate>
   <atom:link href="https://paleofaire.github.io/innovators-league/data/feeds/changes.xml" rel="self" type="application/rss+xml"/>
   <docs>https://www.rssboard.org/rss-specification</docs>
   <generator>scripts/build_feeds.py</generator>
+  <item>
+    <title>Deep Isolation is now public</title>
+    <link>https://paleofaire.github.io/innovators-league/company.html?slug=deep-isolation</link>
+    <description>Status changed from active to public: Common stock moved up to the OTCQX Best Market (DBHL) from the OTCQB.</description>
+    <category>Status change</category>
+    <guid isPermaLink="false">tag:paleofaire.github.io,2026:innovators-league/changes/status/Deep%20Isolation/2026-12-11</guid>
+    <pubDate>Fri, 11 Dec 2026 06:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Alef Aeronautics: total raised now $2.47M+</title>
+    <link>https://paleofaire.github.io/innovators-league/company.html?slug=alef-aeronautics</link>
+    <description>Total raised revised from $30M+ to $2.47M+.</description>
+    <category>Funding update</category>
+    <guid isPermaLink="false">tag:paleofaire.github.io,2026:innovators-league/changes/funding/Alef%20Aeronautics/2026-12-11</guid>
+    <pubDate>Fri, 11 Dec 2026 06:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Captura raised over $20M in an oversubscribed Series B led by Equinor Ventures</title>
+    <link>https://paleofaire.github.io/innovators-league/company.html?slug=captura</link>
+    <description>Raised over $20M in an oversubscribed Series B led by Equinor Ventures (Dec 2026); stage now Series B.</description>
+    <category>Funding update</category>
+    <guid isPermaLink="false">tag:paleofaire.github.io,2026:innovators-league/changes/funding/Captura/2026-12-11</guid>
+    <pubDate>Fri, 11 Dec 2026 06:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Charge Robotics: stage now Series A</title>
+    <link>https://paleofaire.github.io/innovators-league/company.html?slug=charge-robotics</link>
+    <description>Stage revised from Series B to Series A.</description>
+    <category>Funding update</category>
+    <guid isPermaLink="false">tag:paleofaire.github.io,2026:innovators-league/changes/funding/Charge%20Robotics/2026-12-11</guid>
+    <pubDate>Fri, 11 Dec 2026 06:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Humble Robotics raised a $51M Series A led by Obvious Ventures; $75M raised in total</title>
+    <link>https://paleofaire.github.io/innovators-league/company.html?slug=humble-robotics</link>
+    <description>Raised a $51M Series A led by Obvious Ventures; $75M raised in total (Nov 2026); total raised now $75M and stage now Series A.</description>
+    <category>Funding update</category>
+    <guid isPermaLink="false">tag:paleofaire.github.io,2026:innovators-league/changes/funding/Humble%20Robotics/2026-12-11</guid>
+    <pubDate>Fri, 11 Dec 2026 06:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Planted Solar: Series B, total raised $51.8M+</title>
+    <link>https://paleofaire.github.io/innovators-league/company.html?slug=planted-solar</link>
+    <description>Total raised revised from $32M to $51.8M+ and stage revised from Series A to Series B.</description>
+    <category>Funding update</category>
+    <guid isPermaLink="false">tag:paleofaire.github.io,2026:innovators-league/changes/funding/Planted%20Solar/2026-12-11</guid>
+    <pubDate>Fri, 11 Dec 2026 06:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Remedy Robotics raised a $62M Series B led by DCVC</title>
+    <link>https://paleofaire.github.io/innovators-league/company.html?slug=remedy-robotics</link>
+    <description>Raised a $62M Series B led by DCVC (Nov 2026); total raised now $62M+ and stage now Series B.</description>
+    <category>Funding update</category>
+    <guid isPermaLink="false">tag:paleofaire.github.io,2026:innovators-league/changes/funding/Remedy%20Robotics/2026-12-11</guid>
+    <pubDate>Fri, 11 Dec 2026 06:00:00 GMT</pubDate>
+  </item>
   <item>
     <title>Agtonomy added to the database (Robotics &amp; Manufacturing)</title>
     <link>https://paleofaire.github.io/innovators-league/company.html?slug=agtonomy</link>
@@ -818,62 +874,6 @@
     <description>Stage revised from Series D to Late Stage.</description>
     <category>Funding update</category>
     <guid isPermaLink="false">tag:paleofaire.github.io,2026:innovators-league/changes/funding/Apex%20Space/2026-11-02</guid>
-    <pubDate>Mon, 02 Nov 2026 06:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>Atomic Industries: total raised now $45M+</title>
-    <link>https://paleofaire.github.io/innovators-league/company.html?slug=atomic-industries</link>
-    <description>Total raised revised from $25M+ to $45M+.</description>
-    <category>Funding update</category>
-    <guid isPermaLink="false">tag:paleofaire.github.io,2026:innovators-league/changes/funding/Atomic%20Industries/2026-11-02</guid>
-    <pubDate>Mon, 02 Nov 2026 06:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>Diode: Series A, total raised $14M+</title>
-    <link>https://paleofaire.github.io/innovators-league/company.html?slug=diode</link>
-    <description>Total raised revised from $10M+ to $14M+ and stage revised from Seed to Series A.</description>
-    <category>Funding update</category>
-    <guid isPermaLink="false">tag:paleofaire.github.io,2026:innovators-league/changes/funding/Diode/2026-11-02</guid>
-    <pubDate>Mon, 02 Nov 2026 06:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>Endurance Energy: total raised now $63M</title>
-    <link>https://paleofaire.github.io/innovators-league/company.html?slug=endurance-energy</link>
-    <description>Total raised revised from $79M+ to $63M.</description>
-    <category>Funding update</category>
-    <guid isPermaLink="false">tag:paleofaire.github.io,2026:innovators-league/changes/funding/Endurance%20Energy/2026-11-02</guid>
-    <pubDate>Mon, 02 Nov 2026 06:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>Forterra: Series C, total raised $540M+</title>
-    <link>https://paleofaire.github.io/innovators-league/company.html?slug=forterra</link>
-    <description>Total raised revised from $228M to $540M+ and stage revised from Series B to Series C.</description>
-    <category>Funding update</category>
-    <guid isPermaLink="false">tag:paleofaire.github.io,2026:innovators-league/changes/funding/Forterra/2026-11-02</guid>
-    <pubDate>Mon, 02 Nov 2026 06:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>Foundry Robotics raised a $100M Series A led by Marlinspike Partners and opened a 130,000 sq ft factory and…</title>
-    <link>https://paleofaire.github.io/innovators-league/company.html?slug=foundry-robotics</link>
-    <description>Raised a $100M Series A led by Marlinspike Partners and opened a 130,000 sq ft factory and headquarters in Emeryville (Oct 2026); total raised now $119M and stage now Series A.</description>
-    <category>Funding update</category>
-    <guid isPermaLink="false">tag:paleofaire.github.io,2026:innovators-league/changes/funding/Foundry%20Robotics/2026-11-02</guid>
-    <pubDate>Mon, 02 Nov 2026 06:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>K2 Space: total raised now $1B+</title>
-    <link>https://paleofaire.github.io/innovators-league/company.html?slug=k2-space</link>
-    <description>Total raised revised from $900M+ to $1B+.</description>
-    <category>Funding update</category>
-    <guid isPermaLink="false">tag:paleofaire.github.io,2026:innovators-league/changes/funding/K2%20Space/2026-11-02</guid>
-    <pubDate>Mon, 02 Nov 2026 06:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>Mach Industries: total raised now $1B+</title>
-    <link>https://paleofaire.github.io/innovators-league/company.html?slug=mach-industries</link>
-    <description>Total raised revised from $785M+ to $1B+.</description>
-    <category>Funding update</category>
-    <guid isPermaLink="false">tag:paleofaire.github.io,2026:innovators-league/changes/funding/Mach%20Industries/2026-11-02</guid>
     <pubDate>Mon, 02 Nov 2026 06:00:00 GMT</pubDate>
   </item>
 </channel>
