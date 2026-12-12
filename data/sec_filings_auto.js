@@ -1,6 +1,9 @@
 // Auto-updated SEC filings from EDGAR
-// Last updated: 2026-12-11 23:03:20 UTC
+// Last updated: 2026-12-12 21:49:53 UTC
 const SEC_FILINGS_LIVE = [
+  { company: "BlackSky Technology", form: "4", date: "2026-12-11", description: "xslF345X06/wk-form4_1797033331.xml", isIPO: false, ticker: "BKSY" },
+  { company: "BlackSky Technology", form: "4", date: "2026-12-11", description: "xslF345X06/wk-form4_1797033224.xml", isIPO: false, ticker: "BKSY" },
+  { company: "BlackSky Technology", form: "4", date: "2026-12-11", description: "xslF345X06/wk-form4_1797033026.xml", isIPO: false, ticker: "BKSY" },
   { company: "Oklo", form: "4", date: "2026-12-11", description: "xslF345X06/wk-form4_1797023830.xml", isIPO: false, ticker: "OKLO" },
   { company: "Archer Aviation", form: "8-K", date: "2026-12-11", description: "tm2631338d3_8k.htm", isIPO: false, ticker: "ACHR" },
   { company: "Tempus AI", form: "4", date: "2026-12-11", description: "xslF345X06/wk-form4_1797022976.xml", isIPO: false, ticker: "TEM" },
@@ -48,7 +51,4 @@ const SEC_FILINGS_LIVE = [
   { company: "Rocket Lab", form: "4", date: "2026-11-25", description: "xslF345X06/edgardoc.xml", isIPO: false, ticker: "RKLB" },
   { company: "Rocket Lab", form: "4", date: "2026-11-25", description: "xslF345X06/edgardoc.xml", isIPO: false, ticker: "RKLB" },
   { company: "Rocket Lab", form: "4", date: "2026-11-25", description: "xslF345X06/edgardoc.xml", isIPO: false, ticker: "RKLB" },
-  { company: "Rocket Lab", form: "4", date: "2026-11-25", description: "xslF345X06/edgardoc.xml", isIPO: false, ticker: "RKLB" },
-  { company: "Rocket Lab", form: "4", date: "2026-11-25", description: "xslF345X06/edgardoc.xml", isIPO: false, ticker: "RKLB" },
-  { company: "Astera Labs", form: "8-K", date: "2026-11-25", description: "tra-20261119.htm", isIPO: false, ticker: "ALAB" },
 ];
