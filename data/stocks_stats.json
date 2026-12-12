@@ -5,55 +5,55 @@
     "ai": {
       "gainers": 0,
       "losers": 1,
-      "avg_change": -0.47,
+      "avg_change": -0.57,
       "count": 1
     },
     "space": {
       "gainers": 1,
       "losers": 7,
-      "avg_change": -2.78,
+      "avg_change": -2.01,
       "count": 8
     },
     "autonomous": {
       "gainers": 4,
       "losers": 3,
-      "avg_change": 0.83,
+      "avg_change": 0.81,
       "count": 7
     },
     "nuclear": {
-      "gainers": 3,
-      "losers": 0,
-      "avg_change": 1.13,
+      "gainers": 0,
+      "losers": 3,
+      "avg_change": -1.4,
       "count": 3
     },
     "climate": {
-      "gainers": 2,
-      "losers": 2,
-      "avg_change": -3.65,
+      "gainers": 0,
+      "losers": 4,
+      "avg_change": -7.5,
       "count": 4
     },
     "quantum": {
-      "gainers": 2,
-      "losers": 1,
-      "avg_change": 0.19,
+      "gainers": 0,
+      "losers": 3,
+      "avg_change": -4.52,
       "count": 3
     },
     "biotech": {
-      "gainers": 2,
-      "losers": 1,
-      "avg_change": 0.12,
+      "gainers": 1,
+      "losers": 2,
+      "avg_change": -0.73,
       "count": 3
     },
     "transportation": {
       "gainers": 2,
       "losers": 0,
-      "avg_change": 3.44,
+      "avg_change": 4.59,
       "count": 2
     },
     "chips": {
       "gainers": 3,
       "losers": 0,
-      "avg_change": 3.21,
+      "avg_change": 2.98,
       "count": 3
     }
   },
@@ -61,7 +61,7 @@
     [
       "RIVN",
       "Rivian",
-      6.81
+      8.81
     ],
     [
       "IDEAFORGE.NS",
@@ -69,47 +69,47 @@
       4.58
     ],
     [
-      "ALAB",
-      "Astera Labs",
-      4.49
-    ],
-    [
       "JOBY",
       "Joby Aviation",
-      4.13
+      4.56
+    ],
+    [
+      "ALAB",
+      "Astera Labs",
+      4.22
     ],
     [
       "AMD",
       "AMD",
-      3.83
+      3.15
     ]
   ],
   "topLosers": [
     [
-      "TE",
-      "T1 Energy",
-      -2.68
-    ],
-    [
-      "SATL",
-      "Satellogic",
-      -3.8
-    ],
-    [
       "LUNR",
       "Intuitive Machines",
-      -4.86
+      -4.66
     ],
     [
-      "PL",
-      "Planet Labs",
-      -9.34
+      "DRSHF",
+      "DroneShield",
+      -5.28
+    ],
+    [
+      "TE",
+      "T1 Energy",
+      -5.36
+    ],
+    [
+      "QBTS",
+      "D-Wave Quantum",
+      -6.49
     ],
     [
       "LNZA",
       "LanzaTech",
-      -13.54
+      -22.92
     ]
   ],
-  "lastUpdated": "2026-12-11 16:30:47"
+  "lastUpdated": "2026-12-12 10:13:27"
 }
