@@ -1,115 +1,115 @@
 {
-  "totalMarketCap": "$5.74T",
+  "totalMarketCap": "$5.85T",
   "companiesTracked": 34,
   "sectorPerformance": {
     "ai": {
-      "gainers": 0,
-      "losers": 1,
-      "avg_change": -0.57,
+      "gainers": 1,
+      "losers": 0,
+      "avg_change": 0.96,
       "count": 1
     },
     "space": {
-      "gainers": 1,
-      "losers": 7,
-      "avg_change": -2.01,
+      "gainers": 2,
+      "losers": 6,
+      "avg_change": -1.15,
       "count": 8
     },
     "autonomous": {
       "gainers": 4,
       "losers": 3,
-      "avg_change": 0.81,
+      "avg_change": -1.19,
       "count": 7
     },
     "nuclear": {
-      "gainers": 0,
-      "losers": 3,
-      "avg_change": -1.4,
+      "gainers": 3,
+      "losers": 0,
+      "avg_change": 2.59,
       "count": 3
     },
     "climate": {
-      "gainers": 0,
-      "losers": 4,
-      "avg_change": -7.5,
+      "gainers": 1,
+      "losers": 3,
+      "avg_change": -0.39,
       "count": 4
     },
     "quantum": {
-      "gainers": 0,
-      "losers": 3,
-      "avg_change": -4.52,
+      "gainers": 3,
+      "losers": 0,
+      "avg_change": 3.03,
       "count": 3
     },
     "biotech": {
-      "gainers": 1,
-      "losers": 2,
-      "avg_change": -0.73,
+      "gainers": 3,
+      "losers": 0,
+      "avg_change": 1.48,
       "count": 3
     },
     "transportation": {
       "gainers": 2,
       "losers": 0,
-      "avg_change": 4.59,
+      "avg_change": 3.46,
       "count": 2
     },
     "chips": {
       "gainers": 3,
       "losers": 0,
-      "avg_change": 2.98,
+      "avg_change": 3.11,
       "count": 3
     }
   },
   "topGainers": [
     [
-      "RIVN",
-      "Rivian",
-      8.81
-    ],
-    [
-      "IDEAFORGE.NS",
-      "ideaForge",
-      4.58
-    ],
-    [
-      "JOBY",
-      "Joby Aviation",
-      4.56
-    ],
-    [
       "ALAB",
       "Astera Labs",
-      4.22
-    ],
-    [
-      "AMD",
-      "AMD",
-      3.15
-    ]
-  ],
-  "topLosers": [
-    [
-      "LUNR",
-      "Intuitive Machines",
-      -4.66
-    ],
-    [
-      "DRSHF",
-      "DroneShield",
-      -5.28
+      5.47
     ],
     [
       "TE",
       "T1 Energy",
-      -5.36
+      5.47
+    ],
+    [
+      "TSLA",
+      "Tesla",
+      4.71
     ],
     [
       "QBTS",
       "D-Wave Quantum",
-      -6.49
+      4.46
+    ],
+    [
+      "OKLO",
+      "Oklo",
+      4.36
+    ]
+  ],
+  "topLosers": [
+    [
+      "ASTS",
+      "AST SpaceMobile",
+      -2.28
+    ],
+    [
+      "ACHR",
+      "Archer Aviation",
+      -4.15
     ],
     [
       "LNZA",
       "LanzaTech",
-      -22.92
+      -5.41
+    ],
+    [
+      "SATL",
+      "Satellogic",
+      -7.46
+    ],
+    [
+      "IDEAFORGE.NS",
+      "ideaForge",
+      -7.8
     ]
   ],
-  "lastUpdated": "2026-12-13 22:56:52"
+  "lastUpdated": "2026-12-14 15:46:05"
 }
