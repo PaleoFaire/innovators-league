@@ -1,6 +1,11 @@
 // Auto-updated SEC filings from EDGAR
-// Last updated: 2026-12-13 21:05:43 UTC
+// Last updated: 2026-12-15 01:01:33 UTC
 const SEC_FILINGS_LIVE = [
+  { company: "Virgin Galactic", form: "8-K", date: "2026-12-14", description: "spce-20261214.htm", isIPO: false, ticker: "SPCE" },
+  { company: "Oklo", form: "4", date: "2026-12-14", description: "xslF345X06/wk-form4_1797282874.xml", isIPO: false, ticker: "OKLO" },
+  { company: "Oklo", form: "4", date: "2026-12-14", description: "xslF345X06/wk-form4_1797282755.xml", isIPO: false, ticker: "OKLO" },
+  { company: "Upstart Holdings", form: "4", date: "2026-12-14", description: "xslF345X06/wk-form4_1797283988.xml", isIPO: false, ticker: "UPST" },
+  { company: "LanzaTech", form: "8-K", date: "2026-12-14", description: "tlsi-20261214.htm", isIPO: false, ticker: "LNZA" },
   { company: "BlackSky Technology", form: "4", date: "2026-12-11", description: "xslF345X06/wk-form4_1797033331.xml", isIPO: false, ticker: "BKSY" },
   { company: "BlackSky Technology", form: "4", date: "2026-12-11", description: "xslF345X06/wk-form4_1797033224.xml", isIPO: false, ticker: "BKSY" },
   { company: "BlackSky Technology", form: "4", date: "2026-12-11", description: "xslF345X06/wk-form4_1797033026.xml", isIPO: false, ticker: "BKSY" },
@@ -46,9 +51,4 @@ const SEC_FILINGS_LIVE = [
   { company: "LanzaTech", form: "4", date: "2026-11-27", description: "xslF345X06/wk-form4_1795787087.xml", isIPO: false, ticker: "LNZA" },
   { company: "LanzaTech", form: "4", date: "2026-11-27", description: "xslF345X06/wk-form4_1795787081.xml", isIPO: false, ticker: "LNZA" },
   { company: "LanzaTech", form: "4", date: "2026-11-27", description: "xslF345X06/wk-form4_1795787076.xml", isIPO: false, ticker: "LNZA" },
-  { company: "LanzaTech", form: "4", date: "2026-11-27", description: "xslF345X06/wk-form4_1795787070.xml", isIPO: false, ticker: "LNZA" },
-  { company: "LanzaTech", form: "4", date: "2026-11-27", description: "xslF345X06/wk-form4_1795787062.xml", isIPO: false, ticker: "LNZA" },
-  { company: "Rocket Lab", form: "4", date: "2026-11-25", description: "xslF345X06/edgardoc.xml", isIPO: false, ticker: "RKLB" },
-  { company: "Rocket Lab", form: "4", date: "2026-11-25", description: "xslF345X06/edgardoc.xml", isIPO: false, ticker: "RKLB" },
-  { company: "Rocket Lab", form: "4", date: "2026-11-25", description: "xslF345X06/edgardoc.xml", isIPO: false, ticker: "RKLB" },
 ];
