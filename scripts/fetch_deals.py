@@ -1,23 +1,32 @@
 #!/usr/bin/env python3
 """
 Deal Flow Fetcher for The Innovators League
-Extracts funding round data from RSS news and Crunchbase News.
+Extracts funding round data from news and press releases.
 Merges with existing DEAL_TRACKER to keep historical data.
 
-Sources:
+Sources (each read for the last LOOKBACK_DAYS days):
   - news_raw.json (from aggregate_news.js — funding-type articles)
-  - Crunchbase News RSS (funding announcements)
-  - TechCrunch funding tag RSS
+  - TechCrunch and Crunchbase News, every post, through their WordPress APIs,
+    including each round in Crunchbase's weekly biggest-rounds roundup
+  - PR Newswire's venture-capital list
+  - Crunchbase News and TechCrunch Startups/Venture RSS, as a backstop
 
-Free APIs only — no paid Crunchbase/PitchBook keys needed.
+Free sources only — no paid Crunchbase/PitchBook keys needed.
+
+    python3 scripts/fetch_deals.py                       # the daily sync
+    python3 scripts/fetch_deals.py --dry-run --since 2026-12-01 --until 2026-12-14
 """
 
+import argparse
+import html
 import json
 import re
 import sys
+import time
 import requests
 import xml.etree.ElementTree as ET
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 DATA_DIR = Path(__file__).parent.parent / "data"
@@ -35,18 +44,62 @@ INACTIVE_STATUSES = {"ipo", "acquired", "dead"}
 # ("Hadrian raises $40M" was the Dutch security firm, not the $1.7B factory).
 MAGNITUDE_FLOOR = 0.05
 
-# RSS feeds specifically for funding news
+HEADERS = {
+    "User-Agent": "InnovatorsLeague-Bot/1.0 (https://innovatorsleague.com)"
+}
+
+# How far back each run reads. The sources below list everything since a date,
+# so a run GitHub skips is caught by the next one, and a round already in
+# DEAL_TRACKER is matched and skipped. Kept short because a deal row cut by
+# hand comes back while its story is inside the window; a misattribution is
+# blocked for good in data/name_collisions.json.
+LOOKBACK_DAYS = 3
+
+# RSS backstop. Until Dec 2026 this list was the whole feed, and by then four
+# of its seven feeds were dead: the Daily Data Sync of 15 Dec 2026 logged
+# Business Wire's funding RSS as 0 items (it answers 200 with an empty error
+# channel), GlobeNewswire's as 403, PR Newswire's venture-capital RSS as 404
+# and VentureBeat's deals feed as 429. The three left hold only their last
+# 10-20 posts, two TechCrunch categories among them, so Antares' $465M Series D
+# (TechCrunch, 14 Dec 2026, another category) never reached DEAL_TRACKER. They
+# stay in case an API below stops answering.
 FUNDING_FEEDS = [
-    # Original feeds
     ("Crunchbase News", "https://news.crunchbase.com/feed/"),
     ("TechCrunch Startups", "https://techcrunch.com/category/startups/feed/"),
-    # Expanded coverage — Tier 1 pipeline addition
     ("TechCrunch Venture", "https://techcrunch.com/category/venture/feed/"),
-    ("Business Wire Funding", "https://feed.businesswire.com/rss/home/?rss=G1QFDERJXkJeGVpRWQ=="),
-    ("GlobeNewswire Funding", "https://www.globenewswire.com/RssFeed/subjectcode/24-Funding%20Announcements/feedTitle/GlobeNewswire%20-%20Funding%20Announcements"),
-    ("PR Newswire Funding", "https://www.prnewswire.com/rss/financial-announcements-venture-capital-rss.xml"),
-    ("VentureBeat Deals", "https://venturebeat.com/category/business/deals/feed/"),
 ]
+
+# WordPress REST APIs: every post since a date, in every category. The third
+# field says whether to read the site's weekly biggest-rounds roundups.
+WP_SOURCES = [
+    ("TechCrunch", "https://techcrunch.com/wp-json/wp/v2/posts", False),
+    ("Crunchbase News", "https://news.crunchbase.com/wp-json/wp/v2/posts", True),
+]
+WP_MAX_PAGES = 20                   # 100 posts a page; TechCrunch runs ~16 a day
+
+# PR Newswire's venture-capital list, the page its dead RSS fed from (about 70
+# releases a week in Dec 2026). It has no API, so the cards are read off the
+# HTML; if the markup changes the source reports an error, never a guess. Its
+# keyword search was tried and dropped: it ignores quotes, so "Series A"
+# returned 718 releases for 1-14 Dec 2026, about event series and TV series,
+# and no tracked-company round the list did not already carry.
+PRN_SOURCES = [
+    ("PR Newswire VC", "https://www.prnewswire.com/news-releases/financial-services-latest-news/"
+                       "venture-capital-list/"),
+]
+PRN_MAX_PAGES = 10
+PRN_PAUSE = 1.5                     # seconds between PR Newswire pages
+
+# Crunchbase News's weekly "The Week's 10 Biggest Funding Rounds" lists each
+# round as "4. Covenant, $500M, defense tech: <summary>". It names rounds whose
+# own releases went out on Business Wire or GlobeNewswire, which turn scripts
+# away: for 1-14 Dec 2026 it was the only source here for Atom Computing,
+# Covenant, Karman Industries, Overland AI and TerraFirma. A roundup restates
+# rounds, so its figure only fills a gap (see main()).
+ROUNDUP_TITLE = re.compile(r"\bbiggest\b.*\brounds\b", re.I)
+_ROUNDUP_ITEM = re.compile(
+    r"^\s*(\d{1,2})\s*(?:\(tied\))?\s*\.\s*(.+?),\s+([$€£][\d.,]+\s*(?:[KMB]|million|billion)),"
+    r"\s+([^:]{2,60}):\s*(.+)$", re.I)
 
 # Company aliases — dynamically loaded from master company list
 COMPANY_ALIASES = {}
@@ -284,6 +337,8 @@ _CORP_SUFFIX = {
     'labs', 'lab', 'industries', 'systems', 'space', 'aerospace', 'robotics', 'ai', 'energy',
     'bio', 'biosciences', 'therapeutics', 'defense', 'dynamics', 'computing', 'power',
     'group', 'holdings', 'ltd', 'limited', 'gmbh', 'sa', 'ag', 'plc', 'llc', 'hq', 'heavy',
+    # "Antares Nuclear has raised $935M" (TechCrunch, 14 Dec 2026) is Antares.
+    'nuclear',
 }
 
 
@@ -369,81 +424,246 @@ INVESTOR_ALIASES = {
 }
 
 
-def fetch_rss(url, source_name):
-    """Fetch and parse an RSS or Atom feed."""
-    headers = {
-        "User-Agent": "InnovatorsLeague-Bot/1.0 (https://innovatorsleague.com)"
-    }
-    try:
-        resp = requests.get(url, headers=headers, timeout=15)
+def http_get(url, params=None, timeout=20):
+    """GET with one retry after a pause on a network error, 429 or 5xx. Raises when it fails."""
+    for attempt in (1, 2):
+        try:
+            resp = requests.get(url, params=params, headers=HEADERS, timeout=timeout)
+        except requests.RequestException:
+            if attempt == 2:
+                raise
+            time.sleep(5)
+            continue
+        if resp.status_code in (429, 500, 502, 503, 504) and attempt == 1:
+            time.sleep(5)
+            continue
         resp.raise_for_status()
-        root = ET.fromstring(resp.content)
+        return resp
 
-        items = []
 
-        # Standard RSS <item> elements
-        for item in root.iter("item"):
-            title = item.findtext("title", "").strip()
-            desc = item.findtext("description", "").strip()
-            desc = re.sub(r'<[^>]+>', '', desc)[:500]
-            pub_date = item.findtext("pubDate", "")
-            link = item.findtext("link", "").strip()
+def _text(s):
+    """Plain text from a feed's HTML fragment: tags dropped, entities decoded.
+    WordPress titles arrive as "Bezos&#8217; Blue Origin", and RSS often
+    double-escapes them, so two passes."""
+    s = re.sub(r'<[^>]+>', ' ', s or '')
+    return re.sub(r'\s+', ' ', html.unescape(html.unescape(s))).strip()
+
+
+def _when(pub_date):
+    """An article's publication time as an aware UTC datetime, or None.
+
+    Reads RSS dates ("Mon, 14 Dec 2026 09:00:00 +0000") and ISO 8601 ones
+    ("2026-12-14T09:00:00Z"; no offset means UTC)."""
+    s = (pub_date or "").strip()
+    if not s:
+        return None
+    try:
+        dt = datetime.fromisoformat(s.replace("Z", "+00:00"))
+    except ValueError:
+        try:
+            dt = parsedate_to_datetime(s)
+        except (TypeError, ValueError):          # TypeError on Python 3.9
+            return None
+    if dt.tzinfo:
+        return dt.astimezone(timezone.utc)
+    return dt.replace(tzinfo=timezone.utc)
+
+
+def _article_month(pub_date):
+    """'2026-12' for a deal's date, as the article dates itself; this month
+    when it has no readable date."""
+    s = (pub_date or "").strip()
+    m = re.match(r'(\d{4})-(\d{2})-\d{2}', s)
+    if m:
+        return f"{m.group(1)}-{m.group(2)}"
+    try:
+        return parsedate_to_datetime(s).strftime("%Y-%m")
+    except (TypeError, ValueError):
+        return datetime.now(timezone.utc).strftime("%Y-%m")
+
+
+def _article(title, description, published, link, source):
+    return {"title": _text(title), "description": _text(description)[:500],
+            "pubDate": published.strftime("%Y-%m-%dT%H:%M:%SZ") if published else "",
+            "link": link, "source": source}
+
+
+def fetch_rss(url, source_name):
+    """Fetch and parse an RSS or Atom feed. Raises when the feed cannot be read."""
+    resp = http_get(url, timeout=15)
+    root = ET.fromstring(resp.content)
+
+    items = []
+
+    # Standard RSS <item> elements
+    for item in root.iter("item"):
+        items.append({
+            "title": _text(item.findtext("title", "")),
+            "description": _text(item.findtext("description", ""))[:500],
+            "pubDate": item.findtext("pubDate", ""),
+            "link": item.findtext("link", "").strip(),
+            "source": source_name
+        })
+
+    # Atom <entry> elements
+    if not items:
+        ns = {'atom': 'http://www.w3.org/2005/Atom'}
+        entries = root.findall('.//atom:entry', ns) or root.findall('.//entry')
+        for entry in entries:
+            title = entry.findtext('atom:title', '', ns) or entry.findtext('title', '')
+            desc = entry.findtext('atom:summary', '', ns) or entry.findtext('summary', '')
+            pub_date = (entry.findtext('atom:published', '', ns) or
+                        entry.findtext('atom:updated', '', ns) or
+                        entry.findtext('published', '') or
+                        entry.findtext('updated', ''))
+            link_el = entry.find('atom:link', ns)
+            if link_el is None:
+                link_el = entry.find('link')
+            link = link_el.get('href', '') if link_el is not None else ''
 
             items.append({
-                "title": title,
-                "description": desc,
+                "title": _text(title),
+                "description": _text(desc)[:500],
                 "pubDate": pub_date,
                 "link": link,
                 "source": source_name
             })
 
-        # Atom <entry> elements (GlobeNewswire, some Business Wire feeds)
-        if not items:
-            ns = {'atom': 'http://www.w3.org/2005/Atom'}
-            entries = root.findall('.//atom:entry', ns) or root.findall('.//entry')
-            for entry in entries:
-                title = (entry.findtext('atom:title', '', ns) or entry.findtext('title', '')).strip()
-                desc = (entry.findtext('atom:summary', '', ns) or entry.findtext('summary', '')).strip()
-                desc = re.sub(r'<[^>]+>', '', desc)[:500]
-                pub_date = (entry.findtext('atom:published', '', ns) or
-                           entry.findtext('atom:updated', '', ns) or
-                           entry.findtext('published', '') or
-                           entry.findtext('updated', ''))
-                link_el = entry.find('atom:link', ns) or entry.find('link')
-                link = link_el.get('href', '') if link_el is not None else ''
+    return items
 
-                items.append({
-                    "title": title,
-                    "description": desc,
-                    "pubDate": pub_date,
-                    "link": link,
-                    "source": source_name
-                })
 
-        return items
-    except Exception as e:
-        print(f"  Error fetching {source_name}: {e}")
+def roundup_articles(title, content_html, published, link, source):
+    """One article per round in a weekly biggest-rounds post; [] for any other post.
+
+    The matcher reads headlines, and a roundup item has none, so each item
+    becomes "<Name> raises <amount>" for matching, with the item's own words
+    as its summary and as the headline kept on the deal."""
+    if not ROUNDUP_TITLE.search(_text(title)):
         return []
+    text = re.sub(r'(?i)</(?:p|li|h\d|div)>|<br\s*/?>', '\n', content_html or '')
+    items = []
+    for line in html.unescape(re.sub(r'<[^>]+>', '', text)).split('\n'):
+        m = _ROUNDUP_ITEM.match(line)
+        if not m:
+            continue
+        num, name, amount, sector, summary = (g.strip() for g in m.groups())
+        # The sector rides in the summary so the context guards can read it.
+        item = dict(_article(f"{name} raises {amount}", f"{sector}: {summary}", published,
+                             f"{link}#{num}-{_squash(name)}", f"{source} weekly roundup"),
+                    headline=_text(f"{name}, {amount}, {sector}: {summary}"), roundup=True)
+        # The first sentence states the round; a later one can add a loan
+        # ("also secured $60 million in debt financing", Overland AI, Dec 2026)
+        # that would otherwise label the whole round Debt.
+        first = re.split(r"(?<=[a-z0-9)])\.\s+(?=[A-Z])", summary, maxsplit=1)[0]
+        item["round"] = parse_round_type(first)
+        items.append(item)
+    return items
+
+
+def fetch_wp_posts(source, api, since, until, roundups=False):
+    """Every post a WordPress site published in [since, until), as articles,
+    plus one per round of any weekly roundup among them when `roundups`.
+
+    `after`/`before` are read in the site's own time zone, so the query is a
+    day wider on each side and the window is applied to date_gmt here."""
+    fmt = "%Y-%m-%dT%H:%M:%S"
+    items = []
+    for page in range(1, WP_MAX_PAGES + 1):
+        resp = http_get(api, params={
+            "after": (since - timedelta(days=1)).strftime(fmt),
+            "before": (until + timedelta(days=1)).strftime(fmt),
+            "per_page": 100, "page": page, "orderby": "date", "order": "desc",
+            "_fields": "date_gmt,link,title,excerpt" + (",content" if roundups else "")})
+        posts = resp.json()
+        if not isinstance(posts, list):
+            raise ValueError(f"expected a list of posts, got {type(posts).__name__}")
+        for p in posts:
+            published = _when(p.get("date_gmt"))
+            if not (published and since <= published < until):
+                continue
+            title = (p.get("title") or {}).get("rendered", "")
+            items.append(_article(title, (p.get("excerpt") or {}).get("rendered", ""),
+                                  published, p.get("link", ""), source))
+            if roundups:
+                items += roundup_articles(title, (p.get("content") or {}).get("rendered", ""),
+                                          published, p.get("link", ""), source)
+        if page >= int(resp.headers.get("X-WP-TotalPages") or 1):
+            break
+    return items
+
+
+# A card on PR Newswire's list pages: (link, date, headline, summary).
+_PRN_CARD = re.compile(
+    r'<a class="newsreleaseconsolidatelink[^"]*" href="([^"]+)"[^>]*>.*?<h3>\s*<small>([^<]*)</small>'
+    r'(.*?)</h3>\s*<p[^>]*>(.*?)</p>', re.S)
+
+
+def _prn_date(stamp, now):
+    """'Dec 11, 2026, 09:00 ET' -> that day; a bare '14:22 ET' is today's release."""
+    m = re.search(r'([A-Z][a-z]{2})\s+(\d{1,2}),\s+(\d{4})', stamp or '')
+    if m:
+        try:
+            return datetime.strptime(" ".join(m.groups()), "%b %d %Y").replace(tzinfo=timezone.utc)
+        except ValueError:
+            return None
+    if re.match(r'\s*\d{1,2}:\d{2}', stamp or ''):
+        return now.replace(hour=0, minute=0, second=0, microsecond=0)
+    return None
+
+
+def fetch_prn(source, url, since, until, now=None):
+    """PR Newswire releases dated in [since, until), newest first, a page at a time."""
+    now = now or datetime.now(timezone.utc)
+    first_day = since.replace(hour=0, minute=0, second=0, microsecond=0)
+    items = []
+    for page in range(1, PRN_MAX_PAGES + 1):
+        if page > 1:
+            time.sleep(PRN_PAUSE)
+        cards = _PRN_CARD.findall(http_get(url, params={"page": page, "pagesize": 100}, timeout=30).text)
+        if not cards:
+            if page == 1:
+                # These pages always list releases, so none read means the
+                # markup changed or the request was turned away.
+                raise ValueError("no release cards on the first page")
+            break
+        oldest = None
+        for href, stamp, title, summary in cards:
+            day = _prn_date(stamp, now)
+            if day is None:
+                continue
+            oldest = day if oldest is None else min(oldest, day)
+            if first_day <= day < until:
+                link = href if href.startswith("http") else "https://www.prnewswire.com" + href
+                items.append(_article(title, summary, day, link, source))
+        if oldest is None or oldest < first_day:
+            break
+    return items
 
 
 # Words that mean a nearby dollar figure is NOT the size of this round.
 # "targeting the $12 billion drilling market" is a TAM; "valued at $2.5B" is a
 # valuation; "a $40B defense budget" is an appropriation. Each of these used to
-# be recorded as money the company raised.
+# be recorded as money the company raised. The last group marks a running
+# total: "Antares Nuclear has raised $935M in less than 5 months" (TechCrunch,
+# 14 Dec 2026) was three rounds; the round was the $465M in its summary.
 _NOT_A_ROUND = re.compile(
     r"\b(market|tam|industry|sector|opportunit|budget|appropriat|programme?|"
     r"contract|backlog|revenue|sales|valuation|valued|post-money|pre-money|"
     r"worth|cap|capitalization|deficit|economy|spending|forecast|projected|"
-    r"expected to reach|by 20\d\d)\b", re.I)
+    r"expected to reach|by 20\d\d|"
+    r"to date|since (?:its )?(?:founding|inception|launch)|"
+    r"in (?:less than|under|just|only|about|roughly) (?:\w+ )?(?:days?|weeks?|months?|years?)|"
+    r"(?:over|in) (?:the )?(?:past|last) (?:\w+ )?(?:days?|weeks?|months?|years?))\b", re.I)
 
 # What may sit between the two ends of a range of figures.
 _RANGE_GAP = re.compile(r"^\s*(?:-|–|—|to|or|and)\s*$", re.I)
 
-# Words immediately around a figure that mean it IS the round.
+# Words immediately around a figure that mean it IS the round. A round's own
+# name counts: "just announced a $465 million Series D" (Antares, 14 Dec 2026).
 _IS_A_ROUND = re.compile(
     r"\b(rais(?:e|es|ed|ing)|secur(?:e|es|ed|ing)|clos(?:e|es|ed|ing)|"
     r"land(?:s|ed)?|bag(?:s|ged)?|nab(?:s|bed)?|round|financing|investment|"
-    r"funding|led by|oversubscribed|commitment)\b", re.I)
+    r"funding|led by|oversubscribed|commitment|series [a-j]|(?:pre-)?seed)\b", re.I)
 
 
 def parse_funding_amount(text):
@@ -909,7 +1129,8 @@ def extract_deal_from_article(article):
     if not amount:
         return None
 
-    round_type = parse_round_type(full_text) or "Funding Round"
+    # A source that knows which sentence holds the round says so in "round".
+    round_type = article.get("round") or parse_round_type(full_text) or "Funding Round"
     # An IPO or SPAC "round" needs listing language. "Rebellions ... $3.4B IPO"
     # was a planned offering, not a listing, and a private company carrying an
     # IPO round fails the data-quality gate: Daily Data Sync failed 26-29 Sep
@@ -932,22 +1153,15 @@ def extract_deal_from_article(article):
                          f"totalRaised {rec['raised']}", company, title)
     investors = match_investors(full_text)
 
-    # Parse date
-    pub_date = article.get("pubDate", "")
-    try:
-        dt = datetime.strptime(pub_date[:25].strip(), "%a, %d %b %Y %H:%M:%S")
-        date_str = dt.strftime("%Y-%m")
-    except Exception:
-        date_str = datetime.now().strftime("%Y-%m")
-
     return {
         "company": company,
         "amount": amount,
         "round": round_type,
-        "date": date_str,
+        "date": _article_month(article.get("pubDate", "")),
         "investors": investors,
         "source": article.get("source", ""),
-        "headline": title[:120],
+        # A roundup item carries its own words; its title is made up for matching.
+        "headline": (article.get("headline") or title)[:120],
     }
 
 
@@ -1099,21 +1313,13 @@ def save_discovered_companies(articles):
 
         seen_names.add(company_name.lower())
 
-        # Parse date
-        pub_date = article.get("pubDate", "")
-        try:
-            dt = datetime.strptime(pub_date[:25].strip(), "%a, %d %b %Y %H:%M:%S")
-            date_str = dt.strftime("%Y-%m")
-        except Exception:
-            date_str = datetime.now().strftime("%Y-%m")
-
         discoveries.append({
             "name": company_name,
             "amount": amount,
             "round": parse_round_type(full_text) or "Funding Round",
             "investors": match_investors(full_text),
             "source": article.get("source", ""),
-            "date": date_str,
+            "date": _article_month(article.get("pubDate", "")),
             "headline": title[:150],
             "discoveredAt": datetime.now().strftime("%Y-%m-%d"),
         })
@@ -1150,11 +1356,145 @@ def save_discovered_companies(articles):
         print(f"  NEW: {d['name']} — {d['amount']} {d['round']} ({d['source']})")
 
 
-def main():
+def _in_window(article, since, until):
+    """Inside [since, until); an article with no readable date is kept."""
+    dt = _when(article.get("pubDate", ""))
+    return dt is None or since <= dt < until
+
+
+def collect_articles(since, until):
+    """Funding articles published in [since, until) from every source, and a
+    status row per source: items read, funding items kept, and the error if
+    the source failed. A dead source is reported, never fatal."""
+    status, all_articles = [], []
+
+    def take(name, kind, fetch, typed=False):
+        """`typed`: the source already marked these as funding stories."""
+        row = {"source": name, "kind": kind, "items": 0, "funding": 0, "error": None}
+        try:
+            articles = [a for a in fetch() if _in_window(a, since, until)]
+        except Exception as e:                               # noqa: BLE001
+            row["error"] = f"{type(e).__name__}: {e}"[:300]
+            articles = []
+        funding = articles if typed else [
+            a for a in articles if is_funding_article(a.get("title", ""), a.get("description", ""))]
+        row.update(items=len(articles), funding=len(funding))
+        status.append(row)
+        all_articles.extend(funding)
+        note = f"  ERROR {row['error']}" if row["error"] else ""
+        print(f"  {name:<34} {len(funding):>4} funding of {len(articles):>4}{note}")
+
+    # 1. news_raw.json, already fetched by aggregate_news.js and typed there.
+    def news_raw():
+        path = DATA_DIR / "news_raw.json"
+        if not path.exists():
+            return []
+        return [dict(a, title=_text(a.get("title")), description=_text(a.get("description")))
+                for a in json.loads(path.read_text()) if a.get("type") == "funding"]
+    take("news_raw.json", "news", news_raw, typed=True)
+
+    # 2. WordPress APIs, 3. PR Newswire, 4. the RSS backstop.
+    for name, api, roundups in WP_SOURCES:
+        take(name, "wordpress", lambda api=api, name=name, r=roundups: fetch_wp_posts(name, api, since, until, r))
+    for name, url in PRN_SOURCES:
+        take(name, "prnewswire", lambda url=url, name=name: fetch_prn(name, url, since, until))
+    for name, url in FUNDING_FEEDS:
+        take(f"{name} RSS", "rss", lambda url=url, name=name: fetch_rss(url, name))
+
+    # One story reaches several sources (TechCrunch's API and its RSS).
+    seen_urls, deduplicated = set(), []
+    for article in all_articles:
+        url = (article.get("link", "") or article.get("url", "")).split("?")[0].rstrip("/")
+        if url and url in seen_urls:
+            continue
+        if url:
+            seen_urls.add(url)
+        deduplicated.append(article)
+    return deduplicated, status
+
+
+def save_source_status(status, since, until):
+    """data/deal_sources_status.json: what each source returned on this run,
+    so a source that dies shows up as an error row rather than as silence."""
+    path = DATA_DIR / "deal_sources_status.json"
+    with open(path, "w") as f:
+        json.dump({"generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                   "window": {"since": since.isoformat(), "until": until.isoformat()},
+                   "sources": status}, f, indent=2)
+    print(f"Saved source status to {path}")
+
+
+def _day(s):
+    return datetime.strptime(s, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+
+
+def _prev_month(ym):
+    """'2026-12' -> '2026-11', '2027-01' -> '2026-12'."""
+    y, m = (int(x) for x in ym.split("-")[:2])
+    return f"{y - 1}-12" if m == 1 else f"{y}-{m - 1:02d}"
+
+
+def drop_restated_rounds(new_deals, existing):
+    """Roundup rounds that only restate a round a first-hand source has.
+
+    A roundup's figure can differ from the company's own (Amca's release said
+    $960M on 9 Dec 2026; the roundup said $660M), so a roundup round counts
+    only for a company with no first-hand round, in this run or in
+    DEAL_TRACKER, that month or the one before: a roundup of 4 Dec covers
+    rounds announced in late November."""
+    covered = {(d["company"], d["date"]) for d in new_deals if not d.get("roundup")}
+    covered |= {(e.get("company"), e.get("date")) for e in existing}
+    return [d for d in new_deals if not d.get("roundup") or not (
+        {(d["company"], d["date"]), (d["company"], _prev_month(d["date"]))} & covered)]
+
+
+def parse_args(argv=None):
+    ap = argparse.ArgumentParser(description="Extract funding rounds for tracked companies.")
+    ap.add_argument("--days", type=int, default=LOOKBACK_DAYS,
+                    help=f"read the last N days (default {LOOKBACK_DAYS})")
+    ap.add_argument("--since", help="first day to read, YYYY-MM-DD (UTC); overrides --days")
+    ap.add_argument("--until", help="last day to read, YYYY-MM-DD (UTC, inclusive); default now")
+    ap.add_argument("--dry-run", action="store_true",
+                    help="print what would be added; write no file")
+    return ap.parse_args(argv)
+
+
+def report_dry_run(new_deals, existing, status):
+    """Each round once, with every source that carried it, and whether
+    DEAL_TRACKER already has it."""
+    rounds = {}
+    for d in new_deals:
+        r = rounds.setdefault(_loose_key(d), dict(d, sources=[]))
+        if d["source"] not in r["sources"]:
+            r["sources"].append(d["source"])
+        if _is_generic(r["round"]) and not _is_generic(d["round"]):
+            r["round"] = d["round"]
+    # What the real merge would append, on copies so no label is filled in.
+    merged, _ = deduplicate_deals([dict(e) for e in existing], new_deals)
+    fresh = {_loose_key(e) for e in merged[len(existing):]}
+    print(f"\nRounds credited to tracked companies: {len(rounds)} "
+          f"({len(set(rounds) & fresh)} not yet in DEAL_TRACKER)")
+    for r in sorted(rounds.values(), key=lambda r: (r["date"], r["company"])):
+        mark = "NEW" if _loose_key(r) in fresh else "known"
+        print(f"  [{mark:>5}] {r['date']}  {r['company']:<28} {r['amount']:>7} {r['round']:<14} "
+              f"{', '.join(r['sources'])}")
+        print(f"          \"{r['headline']}\"")
+    dead = [s for s in status if s["error"]]
+    print(f"\nSources: {len(status)}, failed: {len(dead)}")
+
+
+def main(argv=None):
+    args = parse_args(argv)
+    now = datetime.now(timezone.utc)
+    until = _day(args.until) + timedelta(days=1) if args.until else now
+    since = _day(args.since) if args.since else until - timedelta(days=args.days)
+
     print("=" * 60)
     print("Deal Flow Fetcher for The Innovators League")
     print("=" * 60)
-    print(f"Date: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+    print(f"Date: {now.strftime('%Y-%m-%d %H:%M:%S')} UTC")
+    print(f"Window: {since:%Y-%m-%d %H:%M} to {until:%Y-%m-%d %H:%M} UTC"
+          + ("   DRY RUN: nothing is written" if args.dry_run else ""))
     print("=" * 60)
 
     # Company aliases from the master list; status/totalRaised from data.js;
@@ -1164,46 +1504,27 @@ def main():
           f"{len(DB_COMPANIES)} data.js records for the status/size guards, "
           f"{len(CONTEXT_GUARDS)} context guards, {len(DIFFERENT)} known name collisions")
 
-    all_articles = []
+    # 1. Funding articles from every source
+    print("\nSources:")
+    all_articles, status = collect_articles(since, until)
+    print(f"\nTotal funding articles to process: {len(all_articles)}")
+    for s in status:
+        if s["error"]:
+            # A GitHub Actions annotation: shown on the run, no failure email.
+            print(f"::warning::deal source {s['source']} failed: {s['error']}")
+    if not any(s["funding"] for s in status):
+        print("::warning::no deal source returned a funding article this run")
 
-    # 1. Load articles from news_raw.json (already fetched by aggregate_news.js)
-    news_raw_path = DATA_DIR / "news_raw.json"
-    if news_raw_path.exists():
-        with open(news_raw_path) as f:
-            news_articles = json.load(f)
-        funding_articles = [a for a in news_articles if a.get("type") == "funding"]
-        all_articles.extend(funding_articles)
-        print(f"Found {len(funding_articles)} funding articles from news_raw.json")
-    else:
-        print("news_raw.json not found — skipping")
-
-    # 2. Fetch funding-specific RSS feeds
-    for feed_name, feed_url in FUNDING_FEEDS:
-        print(f"Fetching: {feed_name}...")
-        articles = fetch_rss(feed_url, feed_name)
-        funding = [a for a in articles if is_funding_article(a.get("title", ""), a.get("description", ""))]
-        all_articles.extend(funding)
-        print(f"  Found {len(funding)} funding articles out of {len(articles)} total")
-
-    # Deduplicate articles by URL (same article appears in multiple feeds)
-    seen_urls = set()
-    deduplicated = []
-    for article in all_articles:
-        url = article.get("link", "") or article.get("url", "")
-        if url and url in seen_urls:
-            continue
-        if url:
-            seen_urls.add(url)
-        deduplicated.append(article)
-    print(f"\nTotal funding articles to process: {len(deduplicated)} ({len(all_articles) - len(deduplicated)} duplicates removed)")
-    all_articles = deduplicated
-
-    # 3. Extract deals from articles
+    # 2. Extract deals from articles
     new_deals = []
     for article in all_articles:
         deal = extract_deal_from_article(article)
         if deal:
+            deal["roundup"] = bool(article.get("roundup"))
             new_deals.append(deal)
+
+    existing = load_existing_deals()
+    new_deals = drop_restated_rounds(new_deals, existing)
 
     print(f"Extracted {len(new_deals)} deals from articles")
     if SKIPPED:
@@ -1212,23 +1533,26 @@ def main():
         for s in list(seen_skips.values())[:40]:
             print(f"  SKIP {s['company']}: {s['reason']} — \"{s['headline']}\"")
 
-    # 4. Discovery pipeline — log unknown companies for manual review
+    print(f"\nExisting deals in DEAL_TRACKER: {len(existing)}")
+    if args.dry_run:
+        report_dry_run(new_deals, existing, status)
+        return
+
+    # 3. Discovery pipeline — log unknown companies for manual review
     print("\nRunning discovery pipeline...")
     save_discovered_companies(all_articles)
 
-    # 5. Load existing deals and merge
-    existing = load_existing_deals()
-    print(f"\nExisting deals in DEAL_TRACKER: {len(existing)}")
-
+    # 4. Merge with existing deals
     merged, added = deduplicate_deals(existing, new_deals)
     print(f"New deals added: {added}")
     print(f"Total deals after merge: {len(merged)}")
 
-    # 6. Sort by date (most recent first)
+    # 5. Sort by date (most recent first)
     merged.sort(key=lambda d: d.get("date", ""), reverse=True)
 
-    # 7. Save
+    # 6. Save
     save_deals_json(merged)
+    save_source_status(status, since, until)
 
     # Summary
     if new_deals:
