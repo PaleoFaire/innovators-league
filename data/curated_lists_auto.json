@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-07T21:53:37.435069+00:00",
-  "total_candidates": 16,
+  "generated_at": "2026-12-15T05:06:38.958623+00:00",
+  "total_candidates": 1,
   "sources": {
     "buildlist": {
       "url": "https://buildlist.xyz/companies",
@@ -515,7 +515,9 @@
           "our_sector": "Climate & Energy",
           "source_list": "buildlist"
         }
-      ]
+      ],
+      "error": "parsed 0 companies (last run: 803); the page layout or URL has probably changed",
+      "stale_since": "2026-12-15T05:06:38.958623+00:00"
     },
     "blackflag": {
       "url": "https://www.blackflag.vc/100-2",
