@@ -56,6 +56,15 @@
    "last_contract": null
   },
   {
+   "company": "Gravitics",
+   "bucket": "Space & Aerospace",
+   "score": 61.7,
+   "roles": 20,
+   "in_hiring_panel": true,
+   "last_capital": "2026-09",
+   "last_contract": "2026-09"
+  },
+  {
    "company": "Velaura AI",
    "bucket": "Chips & Quantum",
    "score": 60.6,
@@ -281,15 +290,6 @@
    "last_contract": null
   },
   {
-   "company": "Twenty",
-   "bucket": "Defence",
-   "score": 46.4,
-   "roles": 39,
-   "in_hiring_panel": true,
-   "last_capital": "2026-07",
-   "last_contract": "2025-12"
-  },
-  {
    "company": "Aslan",
    "bucket": "Defence",
    "score": 45.1,
@@ -306,15 +306,6 @@
    "in_hiring_panel": false,
    "last_capital": "2026-09",
    "last_contract": "2026-09"
-  },
-  {
-   "company": "Castelion",
-   "bucket": "Defence",
-   "score": 45.0,
-   "roles": 0,
-   "in_hiring_panel": false,
-   "last_capital": "2026-08",
-   "last_contract": "2026-08"
   },
   {
    "company": "Fortem Technologies",
@@ -349,7 +340,7 @@
    "score": 43.9,
    "roles": 54,
    "in_hiring_panel": true,
-   "last_capital": "2026-05",
+   "last_capital": "2026-12",
    "last_contract": null
   },
   {
@@ -425,21 +416,21 @@
    "last_contract": "2026-03"
   },
   {
+   "company": "Twenty",
+   "bucket": "Defence",
+   "score": 42.4,
+   "roles": 39,
+   "in_hiring_panel": true,
+   "last_capital": "2026-07",
+   "last_contract": null
+  },
+  {
    "company": "Lydian",
    "bucket": "Power & Grid",
    "score": 41.9,
    "roles": 6,
    "in_hiring_panel": true,
    "last_capital": "2026-08",
-   "last_contract": null
-  },
-  {
-   "company": "Gravitics",
-   "bucket": "Space & Aerospace",
-   "score": 41.7,
-   "roles": 20,
-   "in_hiring_panel": true,
-   "last_capital": "2026-09",
    "last_contract": null
   },
   {
@@ -450,6 +441,15 @@
    "in_hiring_panel": true,
    "last_capital": "2026-10",
    "last_contract": null
+  },
+  {
+   "company": "Allen Control Systems",
+   "bucket": "Defence",
+   "score": 40.5,
+   "roles": 68,
+   "in_hiring_panel": true,
+   "last_capital": "2026-06",
+   "last_contract": "2026-01"
   }
  ]
 }

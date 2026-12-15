@@ -83,15 +83,6 @@
    "last_contract": "2026-07"
   },
   {
-   "company": "Castelion",
-   "bucket": "Defence",
-   "score": 45.0,
-   "roles": 0,
-   "in_hiring_panel": false,
-   "last_capital": "2026-08",
-   "last_contract": "2026-08"
-  },
-  {
    "company": "Andrenam",
    "bucket": "Defence",
    "score": 45.0,
@@ -196,7 +187,7 @@
    "score": 38.4,
    "roles": 36,
    "in_hiring_panel": true,
-   "last_capital": "2026-05",
+   "last_capital": "2026-12",
    "last_contract": null
   },
   {
@@ -335,15 +326,6 @@
    "last_contract": "2025-12"
   },
   {
-   "company": "Twenty",
-   "bucket": "Defence",
-   "score": 29.0,
-   "roles": 0,
-   "in_hiring_panel": false,
-   "last_capital": "2026-07",
-   "last_contract": "2025-12"
-  },
-  {
    "company": "Quaise Energy",
    "bucket": "Power & Grid",
    "score": 28.8,
@@ -444,6 +426,24 @@
   },
   {
    "company": "Smack Technologies",
+   "bucket": "Defence",
+   "score": 25.0,
+   "roles": 0,
+   "in_hiring_panel": false,
+   "last_capital": "2026-08",
+   "last_contract": null
+  },
+  {
+   "company": "Twenty",
+   "bucket": "Defence",
+   "score": 25.0,
+   "roles": 0,
+   "in_hiring_panel": false,
+   "last_capital": "2026-07",
+   "last_contract": null
+  },
+  {
+   "company": "Castelion",
    "bucket": "Defence",
    "score": 25.0,
    "roles": 0,

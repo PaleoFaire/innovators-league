@@ -2,43 +2,13 @@
  "month": "2026-12",
  "primes": [
   {
-   "prime": "Raytheon / RTX",
-   "ticker": "RTX",
-   "partners_tracked": 5,
-   "on_panel": 4,
-   "diffusion_4w": 87.5,
-   "roles_now": 225,
-   "roles_4w_ago": 213,
-   "partners": [
-    "Divergent",
-    "Epirus",
-    "Observable Space",
-    "Volund Manufacturing"
-   ]
-  },
-  {
-   "prime": "Northrop Grumman",
-   "ticker": "NOC",
-   "partners_tracked": 5,
-   "on_panel": 4,
-   "diffusion_4w": 75.0,
-   "roles_now": 102,
-   "roles_4w_ago": 83,
-   "partners": [
-    "Integrate",
-    "Observable Space",
-    "Picogrid",
-    "Scout AI"
-   ]
-  },
-  {
    "prime": "General Dynamics",
    "ticker": "GD",
    "partners_tracked": 6,
    "on_panel": 3,
    "diffusion_4w": 66.7,
-   "roles_now": 55,
-   "roles_4w_ago": 49,
+   "roles_now": 63,
+   "roles_4w_ago": 55,
    "partners": [
     "Integrate",
     "Span",
@@ -51,8 +21,8 @@
    "partners_tracked": 8,
    "on_panel": 4,
    "diffusion_4w": 62.5,
-   "roles_now": 233,
-   "roles_4w_ago": 229,
+   "roles_now": 238,
+   "roles_4w_ago": 235,
    "partners": [
     "Anello Photonics",
     "Divergent",
@@ -61,16 +31,33 @@
    ]
   },
   {
-   "prime": "SAIC",
-   "ticker": "SAIC",
-   "partners_tracked": 2,
-   "on_panel": 2,
-   "diffusion_4w": 50.0,
-   "roles_now": 223,
-   "roles_4w_ago": 226,
+   "prime": "Northrop Grumman",
+   "ticker": "NOC",
+   "partners_tracked": 5,
+   "on_panel": 4,
+   "diffusion_4w": 62.5,
+   "roles_now": 99,
+   "roles_4w_ago": 91,
    "partners": [
     "Integrate",
-    "True Anomaly"
+    "Observable Space",
+    "Picogrid",
+    "Scout AI"
+   ]
+  },
+  {
+   "prime": "Raytheon / RTX",
+   "ticker": "RTX",
+   "partners_tracked": 5,
+   "on_panel": 4,
+   "diffusion_4w": 50.0,
+   "roles_now": 226,
+   "roles_4w_ago": 224,
+   "partners": [
+    "Divergent",
+    "Epirus",
+    "Observable Space",
+    "Volund Manufacturing"
    ]
   },
   {
@@ -80,10 +67,23 @@
    "on_panel": 2,
    "diffusion_4w": 25.0,
    "roles_now": 16,
-   "roles_4w_ago": 19,
+   "roles_4w_ago": 21,
    "partners": [
     "Integrate",
     "Shift5"
+   ]
+  },
+  {
+   "prime": "SAIC",
+   "ticker": "SAIC",
+   "partners_tracked": 2,
+   "on_panel": 2,
+   "diffusion_4w": 25.0,
+   "roles_now": 214,
+   "roles_4w_ago": 225,
+   "partners": [
+    "Integrate",
+    "True Anomaly"
    ]
   }
  ]

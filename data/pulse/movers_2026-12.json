@@ -2,94 +2,94 @@
  "month": "2026-12",
  "up": [
   {
-   "company": "The Lumber Manufactory",
-   "bucket": "Manufacturing & Materials",
-   "roles_prev": 5,
-   "roles_now": 11,
-   "change": 6,
-   "change_pct": 120.0
-  },
-  {
    "company": "Rangeview",
    "bucket": "Manufacturing & Materials",
+   "roles_prev": 7,
+   "roles_now": 19,
+   "change": 12,
+   "change_pct": 171.4
+  },
+  {
+   "company": "Starfish Space",
+   "bucket": "Space & Aerospace",
    "roles_prev": 7,
    "roles_now": 15,
    "change": 8,
    "change_pct": 114.3
   },
   {
-   "company": "Starfish Space",
-   "bucket": "Space & Aerospace",
-   "roles_prev": 7,
-   "roles_now": 14,
-   "change": 7,
-   "change_pct": 100.0
-  },
-  {
    "company": "LeoLabs",
    "bucket": "Space & Aerospace",
    "roles_prev": 22,
-   "roles_now": 41,
-   "change": 19,
-   "change_pct": 86.4
+   "roles_now": 43,
+   "change": 21,
+   "change_pct": 95.5
   },
   {
-   "company": "Voya Energy",
-   "bucket": "Power & Grid",
-   "roles_prev": 7,
-   "roles_now": 10,
-   "change": 3,
-   "change_pct": 42.9
+   "company": "The Lumber Manufactory",
+   "bucket": "Manufacturing & Materials",
+   "roles_prev": 5,
+   "roles_now": 9,
+   "change": 4,
+   "change_pct": 80.0
   },
   {
-   "company": "Quaise Energy",
-   "bucket": "Power & Grid",
-   "roles_prev": 7,
-   "roles_now": 10,
-   "change": 3,
-   "change_pct": 42.9
-  },
-  {
-   "company": "Coco Robotics",
+   "company": "Outrider",
    "bucket": "Autonomy & Robotics",
-   "roles_prev": 8,
-   "roles_now": 11,
-   "change": 3,
-   "change_pct": 37.5
-  },
-  {
-   "company": "Blue Energy",
-   "bucket": "Nuclear",
-   "roles_prev": 16,
-   "roles_now": 21,
-   "change": 5,
-   "change_pct": 31.2
+   "roles_prev": 9,
+   "roles_now": 16,
+   "change": 7,
+   "change_pct": 77.8
   },
   {
    "company": "Podium Automation",
    "bucket": "Manufacturing & Materials",
    "roles_prev": 7,
-   "roles_now": 9,
-   "change": 2,
-   "change_pct": 28.6
+   "roles_now": 12,
+   "change": 5,
+   "change_pct": 71.4
   },
   {
-   "company": "Bluecore Energy",
-   "bucket": "Nuclear",
+   "company": "Critical Energy",
+   "bucket": "Power & Grid",
+   "roles_prev": 6,
+   "roles_now": 10,
+   "change": 4,
+   "change_pct": 66.7
+  },
+  {
+   "company": "Lumotive",
+   "bucket": "Chips & Quantum",
+   "roles_prev": 8,
+   "roles_now": 13,
+   "change": 5,
+   "change_pct": 62.5
+  },
+  {
+   "company": "Fortera",
+   "bucket": "Power & Grid",
+   "roles_prev": 5,
+   "roles_now": 8,
+   "change": 3,
+   "change_pct": 60.0
+  },
+  {
+   "company": "Voya Energy",
+   "bucket": "Power & Grid",
    "roles_prev": 7,
-   "roles_now": 9,
-   "change": 2,
-   "change_pct": 28.6
+   "roles_now": 11,
+   "change": 4,
+   "change_pct": 57.1
   }
  ],
  "down": [
   {
-   "company": "Amca",
-   "bucket": "Manufacturing & Materials",
-   "roles_prev": 49,
-   "roles_now": 5,
-   "change": -44,
-   "change_pct": -89.8
+   "company": "Biofire",
+   "bucket": "Defence",
+   "roles_prev": 9,
+   "roles_now": 1,
+   "change": -8,
+   "change_pct": -88.9
   },
   {
    "company": "Bedrock Energy",
@@ -103,17 +103,17 @@
    "company": "Havoc AI",
    "bucket": "Autonomy & Robotics",
    "roles_prev": 19,
-   "roles_now": 4,
-   "change": -15,
-   "change_pct": -78.9
+   "roles_now": 6,
+   "change": -13,
+   "change_pct": -68.4
   },
   {
-   "company": "Zoo",
+   "company": "Ironstead",
    "bucket": "Manufacturing & Materials",
-   "roles_prev": 7,
-   "roles_now": 3,
+   "roles_prev": 8,
+   "roles_now": 4,
    "change": -4,
-   "change_pct": -57.1
+   "change_pct": -50.0
   },
   {
    "company": "Shift5",
@@ -125,13 +125,22 @@
   }
  ],
  "factory_flags": [
+  "Aeon Industrial",
+  "Anduril Industries",
+  "Antora Energy",
   "CesiumAstro",
   "Coco Robotics",
+  "Figure AI",
+  "GITAI",
   "Kairos Power",
   "Lightmatter",
-  "Mind Robotics",
+  "Outrider",
   "Overland AI",
   "Path Robotics",
-  "Relativity Space"
+  "Persona AI",
+  "Relativity Space",
+  "Skydio",
+  "Valar Atomics",
+  "Xona Space Systems"
  ]
 }

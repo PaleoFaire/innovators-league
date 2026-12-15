@@ -1,4 +1,4 @@
-# Pulse validation — generated 2026-12-08 (method v1.2, taxonomy v1.1)
+# Pulse validation — generated 2026-12-15 (method v1.2, taxonomy v1.1)
 
 Known events to reproduce: Valar critical 18 Jun 2026; Antares critical at INL Jul 2026; Oklo Groves 5 Aug 2026 (public co., outside panel).
 
@@ -12,10 +12,10 @@ Known events to reproduce: Valar critical 18 Jun 2026; Antares critical at INL J
 | 2026-09 | 5 | 80.0 | 352 | 211 | 37 | 4 |
 | 2026-10 | 16 | 59.4 | 731 | 468 | 58 | 5 |
 | 2026-11 | 23 | 56.5 | 1144 | 739 | 80 | 10 |
-| 2026-12 | 24 | 66.7 | 1198 | 772 | 83 | 11 |
+| 2026-12 | 23 | 58.7 | 1193 | 770 | 81 | 9 |
 
-Capital sources merged: {'deals': 250, 'form_d': 8, 'vc_first_funded': 179, 'announcements': 3}
+Capital sources merged: {'deals': 259, 'form_d': 8, 'vc_first_funded': 179, 'announcements': 3}
 Mortality: {'db_dead_or_acquired': 0, 'liveness_checked': 983, 'liveness_confirmed_dead_or_acquired': 19, 'liveness_suspects': 20, 'confirmed_rate_pct': 1.9}
-Review queue size: 29
+Review queue size: 31
 Board checks (latest): 0
 Revisions logged: 21
