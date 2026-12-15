@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-07T20:59:45.217731+00:00",
-  "count": 63,
+  "generated_at": "2026-12-15T04:01:42.758053+00:00",
+  "count": 64,
   "note": "COMPANIES whose investors field lacks a fund that lists them on its portfolio page. Domain matches are exact; name matches deserve a glance.",
   "items": [
     {
@@ -10,6 +10,14 @@
       "matched_by": "domain",
       "evidence": "https://jobs.a16z.com/companies",
       "first_funded": "2018-06-01"
+    },
+    {
+      "company": "Isomorphic Labs",
+      "add": "Andreessen Horowitz",
+      "fund": "a16z",
+      "matched_by": "domain",
+      "evidence": "https://jobs.a16z.com/companies",
+      "first_funded": ""
     },
     {
       "company": "Specter",

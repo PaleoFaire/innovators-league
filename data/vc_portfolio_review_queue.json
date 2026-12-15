@@ -109,34 +109,6 @@
     "source_list": "vc-portfolio-watcher"
   },
   {
-    "name": "1st Avenue Power",
-    "domain": "1ap.com",
-    "website": "https://1ap.com",
-    "tagline": "Solar power’s overtime shift. Big Picture AI, EVs, and the electrification of heavy industry are going to need a whole lot of power that the grid currently doesn’t have. Yet while gas turbines are sold out into the 2030s, solar is a ready-and-waiting generation source that can come online at the spe",
-    "founders": "",
-    "founded": "2025",
-    "city": "Mountain View, CA",
-    "funds": [
-      {
-        "fund": "Lowercarbon",
-        "first_funded": "2026-09-30",
-        "focus": "",
-        "source_url": "https://lowercarbon.com/company/1ap/",
-        "new_this_run": false
-      }
-    ],
-    "fund_overlap": 0.578,
-    "needs_check": false,
-    "possible_match": [],
-    "listed_by": 1,
-    "since": "2026-09-30",
-    "detected_at": "2026-10-19T14:57:48.866169+00:00",
-    "status": "rejected",
-    "source_list": "vc-portfolio-watcher",
-    "review_note": "1ap.com is now 1 Arc Power LLC; no verified funding, Form D or contracts",
-    "reviewed": "2026-12-08"
-  },
-  {
     "name": "Air Co",
     "domain": "aircompany.com",
     "website": "https://aircompany.com",
@@ -241,6 +213,33 @@
     "source_list": "vc-portfolio-watcher"
   },
   {
+    "name": "Beacon Photonics",
+    "domain": "beaconphotonics.com",
+    "website": "https://www.beaconphotonics.com/",
+    "tagline": "High-performance lasers, designed to scale.",
+    "founders": "",
+    "founded": "",
+    "city": "",
+    "funds": [
+      {
+        "fund": "Playground",
+        "first_funded": "",
+        "focus": "",
+        "source_url": "https://playground.global/portfolio/",
+        "new_this_run": true
+      }
+    ],
+    "fund_overlap": 0.556,
+    "needs_check": false,
+    "software_for_hard_tech": false,
+    "possible_match": [],
+    "listed_by": 1,
+    "since": "2026-12-15",
+    "detected_at": "2026-12-15T04:01:42.758053+00:00",
+    "status": "pending",
+    "source_list": "vc-portfolio-watcher"
+  },
+  {
     "name": "Chaos",
     "domain": "",
     "website": "",
@@ -294,7 +293,7 @@
     "source_list": "vc-portfolio-watcher"
   },
   {
-    "name": "Autoinference B25E7",
+    "name": "Ludwig",
     "domain": "",
     "website": "",
     "tagline": "",
@@ -306,21 +305,73 @@
         "fund": "Congruent",
         "first_funded": "",
         "focus": "",
-        "source_url": "https://www.congruentvc.com/portfolio/autoinference-b25e7",
+        "source_url": "https://www.congruentvc.com/portfolio/ludwig",
         "new_this_run": true
       }
     ],
-    "fund_overlap": 0.156,
+    "fund_overlap": 0.152,
     "needs_check": true,
     "software_for_hard_tech": false,
     "possible_match": [],
     "listed_by": 1,
-    "since": "2026-12-07",
-    "detected_at": "2026-12-07T20:59:45.217731+00:00",
-    "status": "rejected",
-    "source_list": "vc-portfolio-watcher",
-    "review_note": "AI inference-as-a-service software (out of scope)",
-    "reviewed": "2026-12-08"
+    "since": "2026-12-15",
+    "detected_at": "2026-12-15T04:01:42.758053+00:00",
+    "status": "pending",
+    "source_list": "vc-portfolio-watcher"
+  },
+  {
+    "name": "Sirona Medical",
+    "domain": "sironamedical.com",
+    "website": "https://sironamedical.com",
+    "tagline": "Sirona Medical is a healthcare software company that develops cloud-native radiology workflow technology for medical imaging practices. Its RadOS platform integrates diagnostic image viewing, radiology reporting, Picture Archiving and Communication Systems (PACS), worklist management, and artificial",
+    "founders": "",
+    "founded": "",
+    "city": "Union Street, San Francisco, CA, USA",
+    "funds": [
+      {
+        "fund": "8VC",
+        "first_funded": "",
+        "focus": "Artificial Intelligence (AI), Health Care, Medical, Software, Software Development",
+        "source_url": "https://jobs.8vc.com/companies/sirona-medical",
+        "new_this_run": false
+      }
+    ],
+    "fund_overlap": 0.129,
+    "needs_check": false,
+    "software_for_hard_tech": false,
+    "possible_match": [],
+    "listed_by": 1,
+    "since": "2026-12-15",
+    "detected_at": "2026-12-15T04:01:42.758053+00:00",
+    "status": "pending",
+    "source_list": "vc-portfolio-watcher"
+  },
+  {
+    "name": "Tigris Data",
+    "domain": "tigrisdata.com",
+    "website": "https://tigrisdata.com",
+    "tagline": "Tigris develops a globally distributed cloud object storage platform designed for software development, artificial intelligence, and machine learning workloads. Its service provides S3-compatible storage that allows developers to store, retrieve, and manage unstructured data across cloud environment",
+    "founders": "",
+    "founded": "",
+    "city": "Sunnyvale, CA, USA",
+    "funds": [
+      {
+        "fund": "8VC",
+        "first_funded": "",
+        "focus": "AI Infrastructure, Artificial Intelligence (AI), Cloud Computing, Cloud Storage, Data Storage, Database",
+        "source_url": "https://jobs.8vc.com/companies/tigris-data",
+        "new_this_run": false
+      }
+    ],
+    "fund_overlap": 0.129,
+    "needs_check": false,
+    "software_for_hard_tech": false,
+    "possible_match": [],
+    "listed_by": 1,
+    "since": "2026-12-15",
+    "detected_at": "2026-12-15T04:01:42.758053+00:00",
+    "status": "pending",
+    "source_list": "vc-portfolio-watcher"
   },
   {
     "name": "Andean Inc",
@@ -2070,6 +2121,34 @@
     "source_list": "vc-portfolio-watcher",
     "reviewed": "2026-11-06",
     "review_note": "screen: software / services / consumer / therapeutics-only / acquired, public-and-not-hard-tech or defunct / not a company"
+  },
+  {
+    "name": "1st Avenue Power",
+    "domain": "1ap.com",
+    "website": "https://1ap.com",
+    "tagline": "Solar power’s overtime shift. Big Picture AI, EVs, and the electrification of heavy industry are going to need a whole lot of power that the grid currently doesn’t have. Yet while gas turbines are sold out into the 2030s, solar is a ready-and-waiting generation source that can come online at the spe",
+    "founders": "",
+    "founded": "2025",
+    "city": "Mountain View, CA",
+    "funds": [
+      {
+        "fund": "Lowercarbon",
+        "first_funded": "2026-09-30",
+        "focus": "",
+        "source_url": "https://lowercarbon.com/company/1ap/",
+        "new_this_run": false
+      }
+    ],
+    "fund_overlap": 0.578,
+    "needs_check": false,
+    "possible_match": [],
+    "listed_by": 1,
+    "since": "2026-09-30",
+    "detected_at": "2026-10-19T14:57:48.866169+00:00",
+    "status": "rejected",
+    "source_list": "vc-portfolio-watcher",
+    "review_note": "1ap.com is now 1 Arc Power LLC; no verified funding, Form D or contracts",
+    "reviewed": "2026-12-08"
   },
   {
     "name": "Breathe",
@@ -11516,6 +11595,35 @@
     "review_note": "Same company as the tracked record: the fund links an older or alternate domain that redirects to, or belongs to, ours."
   },
   {
+    "name": "Autoinference B25E7",
+    "domain": "",
+    "website": "",
+    "tagline": "",
+    "founders": "",
+    "founded": "",
+    "city": "",
+    "funds": [
+      {
+        "fund": "Congruent",
+        "first_funded": "",
+        "focus": "",
+        "source_url": "https://www.congruentvc.com/portfolio/autoinference-b25e7",
+        "new_this_run": true
+      }
+    ],
+    "fund_overlap": 0.156,
+    "needs_check": true,
+    "software_for_hard_tech": false,
+    "possible_match": [],
+    "listed_by": 1,
+    "since": "2026-12-07",
+    "detected_at": "2026-12-07T20:59:45.217731+00:00",
+    "status": "rejected",
+    "source_list": "vc-portfolio-watcher",
+    "review_note": "AI inference-as-a-service software (out of scope)",
+    "reviewed": "2026-12-08"
+  },
+  {
     "name": "Alloy Therapeutics",
     "domain": "alloytx.com",
     "website": "https://www.alloytx.com/",
@@ -14806,7 +14914,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.078,
+    "fund_overlap": 0.079,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -14834,7 +14942,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.078,
+    "fund_overlap": 0.079,
     "needs_check": true,
     "possible_match": [],
     "listed_by": 1,
@@ -14862,7 +14970,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.078,
+    "fund_overlap": 0.079,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -14890,7 +14998,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.078,
+    "fund_overlap": 0.079,
     "needs_check": false,
     "software_for_hard_tech": true,
     "possible_match": [],
@@ -14901,6 +15009,35 @@
     "source_list": "vc-portfolio-watcher",
     "reviewed": "2026-11-17",
     "review_note": "screen 17 Nov: company-building studio, not a product company"
+  },
+  {
+    "name": "Kaizen",
+    "domain": "kaizenlabs.co",
+    "website": "https://kaizenlabs.co",
+    "tagline": "Kaizen builds and runs the application layer for America's mission-critical services, helping federal agencies replace legacy systems with AI-native applications that warfighters, public servants, Veterans, and citizens rely on to complete essential work.",
+    "founders": "Nikhil Reddy, KJ Shah",
+    "founded": "2022",
+    "city": "New York, United States",
+    "funds": [
+      {
+        "fund": "a16z",
+        "first_funded": "",
+        "focus": "American Dynamism",
+        "source_url": "https://jobs.a16z.com/companies",
+        "new_this_run": false
+      }
+    ],
+    "fund_overlap": 0.079,
+    "needs_check": false,
+    "software_for_hard_tech": false,
+    "possible_match": [],
+    "listed_by": 1,
+    "since": "2026-11-23",
+    "detected_at": "2026-11-23T19:28:21.619425+00:00",
+    "status": "rejected",
+    "source_list": "vc-portfolio-watcher",
+    "reviewed": "2026-11-24",
+    "review_note": "general federal IT modernisation (Army workflow-app platform, up to $49M); not defence-operations software"
   },
   {
     "name": "Method Security",
@@ -14919,7 +15056,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.078,
+    "fund_overlap": 0.079,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -14947,7 +15084,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.078,
+    "fund_overlap": 0.079,
     "needs_check": false,
     "possible_match": [],
     "listed_by": 1,
@@ -14975,7 +15112,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.078,
+    "fund_overlap": 0.079,
     "needs_check": true,
     "possible_match": [],
     "listed_by": 1,
@@ -15003,7 +15140,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.078,
+    "fund_overlap": 0.079,
     "needs_check": true,
     "possible_match": [],
     "listed_by": 1,
@@ -15031,7 +15168,7 @@
         "new_this_run": false
       }
     ],
-    "fund_overlap": 0.078,
+    "fund_overlap": 0.079,
     "needs_check": false,
     "possible_match": [
       "Zipline"
@@ -15043,35 +15180,6 @@
     "source_list": "vc-portfolio-watcher",
     "reviewed": "2026-11-06",
     "review_note": "already in the database as Zipline"
-  },
-  {
-    "name": "Kaizen",
-    "domain": "kaizenlabs.co",
-    "website": "https://kaizenlabs.co",
-    "tagline": "Kaizen builds and runs the application layer for America's mission-critical services, helping federal agencies replace legacy systems with AI-native applications that warfighters, public servants, Veterans, and citizens rely on to complete essential work.",
-    "founders": "Nikhil Reddy, KJ Shah",
-    "founded": "2022",
-    "city": "New York, United States",
-    "funds": [
-      {
-        "fund": "a16z",
-        "first_funded": "",
-        "focus": "American Dynamism",
-        "source_url": "https://jobs.a16z.com/companies",
-        "new_this_run": false
-      }
-    ],
-    "fund_overlap": 0.077,
-    "needs_check": false,
-    "software_for_hard_tech": false,
-    "possible_match": [],
-    "listed_by": 1,
-    "since": "2026-11-23",
-    "detected_at": "2026-11-23T19:28:21.619425+00:00",
-    "status": "rejected",
-    "source_list": "vc-portfolio-watcher",
-    "reviewed": "2026-11-24",
-    "review_note": "general federal IT modernisation (Army workflow-app platform, up to $49M); not defence-operations software"
   },
   {
     "name": "Kaizen",

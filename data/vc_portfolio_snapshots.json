@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T20:59:45.217731+00:00",
+ "generated_at": "2026-12-15T04:01:42.758053+00:00",
  "funds": {
   "a16z": {
    "name": "Andreessen Horowitz",
@@ -7,24 +7,27 @@
    "kind": "a16z_board+a16z",
    "note": "jobs.a16z.com (678 with domain and HQ) + portfolio JSON (focus areas, first-investment dates)",
    "partial": "",
-   "fetched_at": "2026-12-07T20:59:45.217731+00:00",
-   "count": 959,
-   "tracked": 74,
-   "overlap": 0.077,
-   "new_this_run": 6,
+   "fetched_at": "2026-12-15T04:01:42.758053+00:00",
+   "count": 968,
+   "tracked": 76,
+   "overlap": 0.079,
+   "new_this_run": 9,
    "baseline": false,
    "new_names": [
-    "Pangram",
-    "Calder",
-    "Pure",
-    "Variadic",
-    "Palmstreet",
-    "Petual"
+    "Kaon",
+    "Valkai",
+    "World Mechanics",
+    "Formal",
+    "Tacit Labs Inc",
+    "Isomorphic Labs",
+    "Kaon",
+    "Concept",
+    "Formal"
    ],
    "candidates": 12,
    "rejected_by_bar": {
     "megacap / mega-private, deliberately untracked": 17,
-    "focus outside American Dynamism": 828,
+    "focus outside American Dynamism": 835,
     "software with no hard-tech field named": 2,
     "description shows no physical product": 13,
     "a co-investor, not a company": 6,
@@ -95,11 +98,11 @@
      "known_as": "Saronic"
     },
     {
-     "id": "appliedintuition.com",
-     "name": "Applied Intuition",
-     "domain": "appliedintuition.com",
-     "first_funded": "2017-08-18",
-     "known_as": "Applied Intuition"
+     "id": "mistral.ai",
+     "name": "Mistral",
+     "domain": "mistral.ai",
+     "first_funded": "2023-12-05",
+     "known_as": null
     },
     {
      "id": "flyzipline.com",
@@ -109,10 +112,17 @@
      "known_as": null
     },
     {
-     "id": "mistral.ai",
-     "name": "Mistral",
-     "domain": "mistral.ai",
-     "first_funded": "2023-12-05",
+     "id": "appliedintuition.com",
+     "name": "Applied Intuition",
+     "domain": "appliedintuition.com",
+     "first_funded": "2017-08-18",
+     "known_as": "Applied Intuition"
+    },
+    {
+     "id": "flexport.com",
+     "name": "Flexport",
+     "domain": "flexport.com",
+     "first_funded": "2022-01-24",
      "known_as": null
     },
     {
@@ -130,25 +140,11 @@
      "known_as": null
     },
     {
-     "id": "flexport.com",
-     "name": "Flexport",
-     "domain": "flexport.com",
-     "first_funded": "2022-01-24",
-     "known_as": null
-    },
-    {
      "id": "revolut.com",
      "name": "Revolut",
      "domain": "revolut.com",
      "first_funded": "2025-09-02",
      "known_as": null
-    },
-    {
-     "id": "hadrian.co",
-     "name": "Hadrian",
-     "domain": "hadrian.co",
-     "first_funded": "2022-03-29",
-     "known_as": "Hadrian"
     },
     {
      "id": "basepowercompany.com",
@@ -158,11 +154,11 @@
      "known_as": "Base Power"
     },
     {
-     "id": "talkiatry.com",
-     "name": "Talkiatry",
-     "domain": "talkiatry.com",
-     "first_funded": "2024-04-01",
-     "known_as": null
+     "id": "hadrian.co",
+     "name": "Hadrian",
+     "domain": "hadrian.co",
+     "first_funded": "2022-03-29",
+     "known_as": "Hadrian"
     },
     {
      "id": "skydio.com",
@@ -172,17 +168,24 @@
      "known_as": "Skydio"
     },
     {
-     "id": "fivetran.com",
-     "name": "Fivetran",
-     "domain": "fivetran.com",
-     "first_funded": "2019-08-27",
-     "known_as": null
-    },
-    {
      "id": "redditinc.com",
      "name": "Reddit",
      "domain": "redditinc.com",
      "first_funded": "2014-09-19",
+     "known_as": null
+    },
+    {
+     "id": "talkiatry.com",
+     "name": "Talkiatry",
+     "domain": "talkiatry.com",
+     "first_funded": "2024-04-01",
+     "known_as": null
+    },
+    {
+     "id": "fivetran.com",
+     "name": "Fivetran",
+     "domain": "fivetran.com",
+     "first_funded": "2019-08-27",
      "known_as": null
     },
     {
@@ -193,38 +196,10 @@
      "known_as": "Astranis"
     },
     {
-     "id": "atoms.co",
-     "name": "Atoms",
-     "domain": "atoms.co",
+     "id": "cognition-labs.com",
+     "name": "Cognition",
+     "domain": "cognition-labs.com",
      "first_funded": "",
-     "known_as": "Atoms"
-    },
-    {
-     "id": "lyft.com",
-     "name": "Lyft",
-     "domain": "lyft.com",
-     "first_funded": "2013-05-22",
-     "known_as": null
-    },
-    {
-     "id": "pinterest.com",
-     "name": "Pinterest",
-     "domain": "pinterest.com",
-     "first_funded": "2011-10-03",
-     "known_as": null
-    },
-    {
-     "id": "apexspace.com",
-     "name": "Apex Space",
-     "domain": "apexspace.com",
-     "first_funded": "2022-10-17",
-     "known_as": "Apex Space"
-    },
-    {
-     "id": "box.com",
-     "name": "Box",
-     "domain": "box.com",
-     "first_funded": "2011-02-14",
      "known_as": null
     },
     {
@@ -235,17 +210,45 @@
      "known_as": null
     },
     {
-     "id": "cognition-labs.com",
-     "name": "Cognition",
-     "domain": "cognition-labs.com",
-     "first_funded": "",
+     "id": "lyft.com",
+     "name": "Lyft",
+     "domain": "lyft.com",
+     "first_funded": "2013-05-22",
      "known_as": null
     },
     {
-     "id": "whatnot.com",
-     "name": "Whatnot",
-     "domain": "whatnot.com",
-     "first_funded": "2021-01-28",
+     "id": "atoms.co",
+     "name": "Atoms",
+     "domain": "atoms.co",
+     "first_funded": "",
+     "known_as": "Atoms"
+    },
+    {
+     "id": "apexspace.com",
+     "name": "Apex Space",
+     "domain": "apexspace.com",
+     "first_funded": "2022-10-17",
+     "known_as": "Apex Space"
+    },
+    {
+     "id": "konghq.com",
+     "name": "Kong",
+     "domain": "konghq.com",
+     "first_funded": "2016-12-22",
+     "known_as": null
+    },
+    {
+     "id": "pinterest.com",
+     "name": "Pinterest",
+     "domain": "pinterest.com",
+     "first_funded": "2011-10-03",
+     "known_as": null
+    },
+    {
+     "id": "box.com",
+     "name": "Box",
+     "domain": "box.com",
+     "first_funded": "2011-02-14",
      "known_as": null
     },
     {
@@ -256,17 +259,10 @@
      "known_as": "Radiant"
     },
     {
-     "id": "konghq.com",
-     "name": "Kong",
-     "domain": "konghq.com",
-     "first_funded": "2016-12-22",
-     "known_as": null
-    },
-    {
-     "id": "cursor.com",
-     "name": "Cursor",
-     "domain": "cursor.com",
-     "first_funded": "2024-06-28",
+     "id": "whatnot.com",
+     "name": "Whatnot",
+     "domain": "whatnot.com",
+     "first_funded": "2021-01-28",
      "known_as": null
     },
     {
@@ -274,6 +270,13 @@
      "name": "EliseAI",
      "domain": "eliseai.com",
      "first_funded": "2025-08-05",
+     "known_as": null
+    },
+    {
+     "id": "cursor.com",
+     "name": "Cursor",
+     "domain": "cursor.com",
+     "first_funded": "2024-06-28",
      "known_as": null
     },
     {
@@ -291,17 +294,17 @@
      "known_as": "Castelion"
     },
     {
-     "id": "instacart.com",
-     "name": "Instacart",
-     "domain": "instacart.com",
-     "first_funded": "2014-06-10",
-     "known_as": null
-    },
-    {
      "id": "temporal.io",
      "name": "Temporal",
      "domain": "temporal.io",
      "first_funded": "2026-02-17",
+     "known_as": null
+    },
+    {
+     "id": "instacart.com",
+     "name": "Instacart",
+     "domain": "instacart.com",
+     "first_funded": "2014-06-10",
      "known_as": null
     },
     {
@@ -310,6 +313,20 @@
      "domain": "marianaminerals.com",
      "first_funded": "2025-06-09",
      "known_as": "Mariana Minerals"
+    },
+    {
+     "id": "illumio.com",
+     "name": "Illumio",
+     "domain": "illumio.com",
+     "first_funded": "2013-01-14",
+     "known_as": null
+    },
+    {
+     "id": "elevenlabs.io",
+     "name": "ElevenLabs",
+     "domain": "elevenlabs.io",
+     "first_funded": "2023-05-01",
+     "known_as": null
     },
     {
      "id": "tryjeeves.com",
@@ -326,45 +343,10 @@
      "known_as": null
     },
     {
-     "id": "elevenlabs.io",
-     "name": "ElevenLabs",
-     "domain": "elevenlabs.io",
-     "first_funded": "2023-05-01",
-     "known_as": null
-    },
-    {
-     "id": "illumio.com",
-     "name": "Illumio",
-     "domain": "illumio.com",
-     "first_funded": "2013-01-14",
-     "known_as": null
-    },
-    {
      "id": "devoted.com",
      "name": "Devoted Health",
      "domain": "devoted.com",
      "first_funded": "2018-09-07",
-     "known_as": null
-    },
-    {
-     "id": "headway.co",
-     "name": "Headway",
-     "domain": "headway.co",
-     "first_funded": "2021-03-08",
-     "known_as": null
-    },
-    {
-     "id": "carta.com",
-     "name": "Carta",
-     "domain": "carta.com",
-     "first_funded": "2019-05-03",
-     "known_as": null
-    },
-    {
-     "id": "exa.ai",
-     "name": "Exa",
-     "domain": "exa.ai",
-     "first_funded": "2026-05-20",
      "known_as": null
     },
     {
@@ -375,38 +357,17 @@
      "known_as": null
     },
     {
-     "id": "cowboyspace.com",
-     "name": "Cowboy Space Corporation",
-     "domain": "cowboyspace.com",
-     "first_funded": "2025-01-14",
-     "known_as": "Cowboy Space Corporation"
-    },
-    {
-     "id": "shopcider.com",
-     "name": "Cider",
-     "domain": "shopcider.com",
-     "first_funded": "2020-09-17",
+     "id": "exa.ai",
+     "name": "Exa",
+     "domain": "exa.ai",
+     "first_funded": "2026-05-20",
      "known_as": null
     },
     {
-     "id": "cresta.com",
-     "name": "Cresta",
-     "domain": "cresta.com",
-     "first_funded": "2018-06-12",
-     "known_as": null
-    },
-    {
-     "id": "tanium.com",
-     "name": "Tanium",
-     "domain": "tanium.com",
-     "first_funded": "2014-05-23",
-     "known_as": null
-    },
-    {
-     "id": "mercury.com",
-     "name": "Mercury",
-     "domain": "mercury.com",
-     "first_funded": "2017-10-04",
+     "id": "headway.co",
+     "name": "Headway",
+     "domain": "headway.co",
+     "first_funded": "2021-03-08",
      "known_as": null
     },
     {
@@ -417,24 +378,45 @@
      "known_as": "Northwood Space"
     },
     {
-     "id": "benchling.com",
-     "name": "Benchling",
-     "domain": "benchling.com",
-     "first_funded": "2015-01-16",
+     "id": "shopcider.com",
+     "name": "Cider",
+     "domain": "shopcider.com",
+     "first_funded": "2020-09-17",
      "known_as": null
     },
     {
-     "id": "heronpower.com",
-     "name": "Heron Power",
-     "domain": "heronpower.com",
-     "first_funded": "2026-02-18",
-     "known_as": "Heron Power"
+     "id": "tanium.com",
+     "name": "Tanium",
+     "domain": "tanium.com",
+     "first_funded": "2014-05-23",
+     "known_as": null
     },
     {
-     "id": "thinkingmachines.ai",
-     "name": "Thinking Machines Lab",
-     "domain": "thinkingmachines.ai",
-     "first_funded": "2025-03-10",
+     "id": "cowboyspace.com",
+     "name": "Cowboy Space Corporation",
+     "domain": "cowboyspace.com",
+     "first_funded": "2025-01-14",
+     "known_as": "Cowboy Space Corporation"
+    },
+    {
+     "id": "mercury.com",
+     "name": "Mercury",
+     "domain": "mercury.com",
+     "first_funded": "2017-10-04",
+     "known_as": null
+    },
+    {
+     "id": "carta.com",
+     "name": "Carta",
+     "domain": "carta.com",
+     "first_funded": "2019-05-03",
+     "known_as": null
+    },
+    {
+     "id": "cresta.com",
+     "name": "Cresta",
+     "domain": "cresta.com",
+     "first_funded": "2018-06-12",
      "known_as": null
     },
     {
@@ -443,6 +425,13 @@
      "domain": "foodology.com.co",
      "first_funded": "2021-10-12",
      "known_as": null
+    },
+    {
+     "id": "heronpower.com",
+     "name": "Heron Power",
+     "domain": "heronpower.com",
+     "first_funded": "2026-02-18",
+     "known_as": "Heron Power"
     },
     {
      "id": "opendoor.com",
@@ -459,17 +448,24 @@
      "known_as": null
     },
     {
-     "id": "clickup.com",
-     "name": "ClickUp",
-     "domain": "clickup.com",
-     "first_funded": "2021-10-21",
+     "id": "sentilink.com",
+     "name": "SentiLink",
+     "domain": "sentilink.com",
+     "first_funded": "2018-12-14",
      "known_as": null
     },
     {
-     "id": "rappi.com",
-     "name": "Rappi",
-     "domain": "rappi.com",
-     "first_funded": "2016-05-02",
+     "id": "thinkingmachines.ai",
+     "name": "Thinking Machines Lab",
+     "domain": "thinkingmachines.ai",
+     "first_funded": "2025-03-10",
+     "known_as": null
+    },
+    {
+     "id": "benchling.com",
+     "name": "Benchling",
+     "domain": "benchling.com",
+     "first_funded": "2015-01-16",
      "known_as": null
     },
     {
@@ -480,11 +476,25 @@
      "known_as": null
     },
     {
-     "id": "arcboats.com",
-     "name": "Arc",
-     "domain": "arcboats.com",
-     "first_funded": "2021-02-12",
-     "known_as": "Arc Boats"
+     "id": "rappi.com",
+     "name": "Rappi",
+     "domain": "rappi.com",
+     "first_funded": "2016-05-02",
+     "known_as": null
+    },
+    {
+     "id": "clickup.com",
+     "name": "ClickUp",
+     "domain": "clickup.com",
+     "first_funded": "2021-10-21",
+     "known_as": null
+    },
+    {
+     "id": "volta.com",
+     "name": "Volta",
+     "domain": "volta.com",
+     "first_funded": "2026-08-04",
+     "known_as": null
     },
     {
      "id": "astromecha.co",
@@ -501,25 +511,11 @@
      "known_as": null
     },
     {
-     "id": "volta.com",
-     "name": "Volta",
-     "domain": "volta.com",
-     "first_funded": "2026-08-04",
-     "known_as": null
-    },
-    {
-     "id": "rillet.com",
-     "name": "Rillet",
-     "domain": "rillet.com",
-     "first_funded": "2025-08-04",
-     "known_as": null
-    },
-    {
-     "id": "tesseralabs.ai",
-     "name": "Tessera Labs",
-     "domain": "tesseralabs.ai",
-     "first_funded": "2026-05-05",
-     "known_as": null
+     "id": "arcboats.com",
+     "name": "Arc",
+     "domain": "arcboats.com",
+     "first_funded": "2021-02-12",
+     "known_as": "Arc Boats"
     },
     {
      "id": "kalshi.com",
@@ -529,10 +525,10 @@
      "known_as": null
     },
     {
-     "id": "sentilink.com",
-     "name": "SentiLink",
-     "domain": "sentilink.com",
-     "first_funded": "2018-12-14",
+     "id": "thymecare.com",
+     "name": "Thyme Care",
+     "domain": "thymecare.com",
+     "first_funded": "2021-02-18",
      "known_as": null
     },
     {
@@ -543,6 +539,13 @@
      "known_as": null
     },
     {
+     "id": "mixpanel.com",
+     "name": "Mixpanel",
+     "domain": "mixpanel.com",
+     "first_funded": "2012-04-27",
+     "known_as": null
+    },
+    {
      "id": "nexthop.ai",
      "name": "Nexthop",
      "domain": "nexthop.ai",
@@ -550,46 +553,18 @@
      "known_as": "Nexthop AI"
     },
     {
-     "id": "thymecare.com",
-     "name": "Thyme Care",
-     "domain": "thymecare.com",
-     "first_funded": "2021-02-18",
+     "id": "dynamic.xyz",
+     "name": "Dynamic Labs, Inc.",
+     "domain": "dynamic.xyz",
+     "first_funded": "2022-01-21",
      "known_as": null
     },
     {
-     "id": "everlaw.com",
-     "name": "Everlaw",
-     "domain": "everlaw.com",
-     "first_funded": "2015-12-22",
+     "id": "rillet.com",
+     "name": "Rillet",
+     "domain": "rillet.com",
+     "first_funded": "2025-08-04",
      "known_as": null
-    },
-    {
-     "id": "reducto.ai",
-     "name": "Reducto",
-     "domain": "reducto.ai",
-     "first_funded": "2025-09-05",
-     "known_as": null
-    },
-    {
-     "id": "airspace-intelligence.com",
-     "name": "ASI",
-     "domain": "airspace-intelligence.com",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "crossriver.com",
-     "name": "Cross River Bank",
-     "domain": "crossriver.com",
-     "first_funded": "2016-10-05",
-     "known_as": null
-    },
-    {
-     "id": "mindrobotics.com",
-     "name": "Mind Robotics",
-     "domain": "mindrobotics.com",
-     "first_funded": "2026-03-11",
-     "known_as": "Mind Robotics"
     },
     {
      "id": "hyperexponential.com",
@@ -606,10 +581,38 @@
      "known_as": null
     },
     {
+     "id": "reducto.ai",
+     "name": "Reducto",
+     "domain": "reducto.ai",
+     "first_funded": "2025-09-05",
+     "known_as": null
+    },
+    {
+     "id": "crossriver.com",
+     "name": "Cross River Bank",
+     "domain": "crossriver.com",
+     "first_funded": "2016-10-05",
+     "known_as": null
+    },
+    {
      "id": "felixpago.com",
      "name": "Felix Pago",
      "domain": "felixpago.com",
      "first_funded": "2026-10-22",
+     "known_as": null
+    },
+    {
+     "id": "airspace-intelligence.com",
+     "name": "ASI",
+     "domain": "airspace-intelligence.com",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "everlaw.com",
+     "name": "Everlaw",
+     "domain": "everlaw.com",
+     "first_funded": "2015-12-22",
      "known_as": null
     },
     {
@@ -620,80 +623,24 @@
      "known_as": null
     },
     {
-     "id": "replit.com",
-     "name": "Replit",
-     "domain": "replit.com",
-     "first_funded": "2018-05-22",
+     "id": "inferact.ai",
+     "name": "Inferact",
+     "domain": "inferact.ai",
+     "first_funded": "2026-01-22",
      "known_as": null
     },
     {
-     "id": "sardine.ai",
-     "name": "Sardine",
-     "domain": "sardine.ai",
-     "first_funded": "2021-10-29",
-     "known_as": null
-    },
-    {
-     "id": "dynamic.xyz",
-     "name": "Dynamic Labs, Inc.",
-     "domain": "dynamic.xyz",
-     "first_funded": "2022-01-21",
-     "known_as": null
-    },
-    {
-     "id": "mixpanel.com",
-     "name": "Mixpanel",
-     "domain": "mixpanel.com",
-     "first_funded": "2012-04-27",
-     "known_as": null
-    },
-    {
-     "id": "starburst.io",
-     "name": "Starburst",
-     "domain": "starburst.io",
-     "first_funded": "2020-12-18",
-     "known_as": null
-    },
-    {
-     "id": "covenant.com",
-     "name": "Covenant",
-     "domain": "covenant.com",
-     "first_funded": "",
-     "known_as": "Covenant"
+     "id": "mindrobotics.com",
+     "name": "Mind Robotics",
+     "domain": "mindrobotics.com",
+     "first_funded": "2026-03-11",
+     "known_as": "Mind Robotics"
     },
     {
      "id": "sandboxvr.com",
      "name": "Sandbox VR",
      "domain": "sandboxvr.com",
      "first_funded": "2018-09-07",
-     "known_as": null
-    },
-    {
-     "id": "xdof.ai",
-     "name": "XDOF",
-     "domain": "xdof.ai",
-     "first_funded": "2026-06-01",
-     "known_as": "XDOF"
-    },
-    {
-     "id": "abridge.com",
-     "name": "Abridge",
-     "domain": "abridge.com",
-     "first_funded": "2025-06-16",
-     "known_as": null
-    },
-    {
-     "id": "happyrobot.ai",
-     "name": "HappyRobot",
-     "domain": "happyrobot.ai",
-     "first_funded": "2024-09-06",
-     "known_as": null
-    },
-    {
-     "id": "inferact.ai",
-     "name": "Inferact",
-     "domain": "inferact.ai",
-     "first_funded": "2026-01-22",
      "known_as": null
     },
     {
@@ -704,6 +651,83 @@
      "known_as": null
     },
     {
+     "id": "happyrobot.ai",
+     "name": "HappyRobot",
+     "domain": "happyrobot.ai",
+     "first_funded": "2024-09-06",
+     "known_as": null
+    },
+    {
+     "id": "replit.com",
+     "name": "Replit",
+     "domain": "replit.com",
+     "first_funded": "2018-05-22",
+     "known_as": null
+    },
+    {
+     "id": "tesseralabs.ai",
+     "name": "Tessera Labs",
+     "domain": "tesseralabs.ai",
+     "first_funded": "2026-05-05",
+     "known_as": null
+    },
+    {
+     "id": "abridge.com",
+     "name": "Abridge",
+     "domain": "abridge.com",
+     "first_funded": "2025-06-16",
+     "known_as": null
+    },
+    {
+     "id": "amca.co",
+     "name": "Amca",
+     "domain": "amca.co",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "covenant.com",
+     "name": "Covenant",
+     "domain": "covenant.com",
+     "first_funded": "",
+     "known_as": "Covenant"
+    },
+    {
+     "id": "echo.bio",
+     "name": "Kaon",
+     "domain": "echo.bio",
+     "first_funded": "",
+     "known_as": "Echo Neurotechnologies"
+    },
+    {
+     "id": "sardine.ai",
+     "name": "Sardine",
+     "domain": "sardine.ai",
+     "first_funded": "2021-10-29",
+     "known_as": null
+    },
+    {
+     "id": "xdof.ai",
+     "name": "XDOF",
+     "domain": "xdof.ai",
+     "first_funded": "2026-06-01",
+     "known_as": "XDOF"
+    },
+    {
+     "id": "starburst.io",
+     "name": "Starburst",
+     "domain": "starburst.io",
+     "first_funded": "2020-12-18",
+     "known_as": null
+    },
+    {
+     "id": "addi.com",
+     "name": "Addi",
+     "domain": "addi.com",
+     "first_funded": "2018-10-04",
+     "known_as": null
+    },
+    {
      "id": "senrasystems.us",
      "name": "Senra Systems",
      "domain": "senrasystems.us",
@@ -711,17 +735,17 @@
      "known_as": "Senra Systems"
     },
     {
-     "id": "thatch.ai",
-     "name": "Thatch Health",
-     "domain": "thatch.ai",
-     "first_funded": "2022-03-18",
+     "id": "airgarage.com",
+     "name": "AirGarage",
+     "domain": "airgarage.com",
+     "first_funded": "2021-10-15",
      "known_as": null
     },
     {
-     "id": "ambient.ai",
-     "name": "Ambient.ai",
-     "domain": "ambient.ai",
-     "first_funded": "2018-11-28",
+     "id": "earnin.com",
+     "name": "Earnin",
+     "domain": "earnin.com",
+     "first_funded": "2017-06-28",
      "known_as": null
     },
     {
@@ -732,24 +756,10 @@
      "known_as": null
     },
     {
-     "id": "omadahealth.com",
-     "name": "Omada Health",
-     "domain": "omadahealth.com",
-     "first_funded": "2014-04-04",
-     "known_as": null
-    },
-    {
-     "id": "unconv.ai",
-     "name": "Unconventional AI",
-     "domain": "unconv.ai",
-     "first_funded": "2025-09-29",
-     "known_as": "Unconventional AI"
-    },
-    {
-     "id": "earnin.com",
-     "name": "Earnin",
-     "domain": "earnin.com",
-     "first_funded": "2017-06-28",
+     "id": "thatch.ai",
+     "name": "Thatch Health",
+     "domain": "thatch.ai",
+     "first_funded": "2022-03-18",
      "known_as": null
     },
     {
@@ -767,20 +777,6 @@
      "known_as": null
     },
     {
-     "id": "valon.ai",
-     "name": "Valon",
-     "domain": "valon.ai",
-     "first_funded": "2020-07-13",
-     "known_as": null
-    },
-    {
-     "id": "addi.com",
-     "name": "Addi",
-     "domain": "addi.com",
-     "first_funded": "2018-10-04",
-     "known_as": null
-    },
-    {
      "id": "embo.com",
      "name": "Embo",
      "domain": "embo.com",
@@ -788,59 +784,10 @@
      "known_as": null
     },
     {
-     "id": "cape.co",
-     "name": "Cape",
-     "domain": "cape.co",
-     "first_funded": "2022-02-14",
-     "known_as": "Cape"
-    },
-    {
-     "id": "atlys.com",
-     "name": "Atlys",
-     "domain": "atlys.com",
-     "first_funded": "2021-08-24",
-     "known_as": null
-    },
-    {
-     "id": "groupon.com",
-     "name": "Groupon, Inc.",
-     "domain": "groupon.com",
-     "first_funded": "2011-01-21",
-     "known_as": null
-    },
-    {
-     "id": "koboldmetals.com",
-     "name": "KoBold Metals",
-     "domain": "koboldmetals.com",
-     "first_funded": "2018-09-28",
-     "known_as": "KoBold Metals"
-    },
-    {
-     "id": "unitedmasters.com",
-     "name": "UnitedMasters",
-     "domain": "unitedmasters.com",
-     "first_funded": "2016-02-19",
-     "known_as": null
-    },
-    {
-     "id": "airgarage.com",
-     "name": "AirGarage",
-     "domain": "airgarage.com",
-     "first_funded": "2021-10-15",
-     "known_as": null
-    },
-    {
-     "id": "freenome.com",
-     "name": "Freenome",
-     "domain": "freenome.com",
-     "first_funded": "2016-05-23",
-     "known_as": "Freenome"
-    },
-    {
-     "id": "hilberts.ai",
-     "name": "Hilbert",
-     "domain": "hilberts.ai",
-     "first_funded": "2026-04-15",
+     "id": "omadahealth.com",
+     "name": "Omada Health",
+     "domain": "omadahealth.com",
+     "first_funded": "2014-04-04",
      "known_as": null
     },
     {
@@ -851,45 +798,80 @@
      "known_as": null
     },
     {
-     "id": "doppel.com",
-     "name": "Doppel",
-     "domain": "doppel.com",
-     "first_funded": "2023-12-21",
+     "id": "valon.ai",
+     "name": "Valon",
+     "domain": "valon.ai",
+     "first_funded": "2020-07-13",
      "known_as": null
     },
     {
-     "id": "formation.bio",
-     "name": "Formation Bio",
-     "domain": "formation.bio",
-     "first_funded": "2024-05-21",
+     "id": "ambient.ai",
+     "name": "Ambient.ai",
+     "domain": "ambient.ai",
+     "first_funded": "2018-11-28",
      "known_as": null
     },
     {
-     "id": "kaizenlabs.co",
-     "name": "Kaizen",
-     "domain": "kaizenlabs.co",
-     "first_funded": "2023-11-15",
+     "id": "unconv.ai",
+     "name": "Unconventional AI",
+     "domain": "unconv.ai",
+     "first_funded": "2025-09-29",
+     "known_as": "Unconventional AI"
+    },
+    {
+     "id": "cape.co",
+     "name": "Cape",
+     "domain": "cape.co",
+     "first_funded": "2022-02-14",
+     "known_as": "Cape"
+    },
+    {
+     "id": "forwardnetworks.com",
+     "name": "Forward",
+     "domain": "forwardnetworks.com",
+     "first_funded": "2014-10-17",
      "known_as": null
+    },
+    {
+     "id": "freenome.com",
+     "name": "Freenome",
+     "domain": "freenome.com",
+     "first_funded": "2016-05-23",
+     "known_as": "Freenome"
+    },
+    {
+     "id": "stuut.co",
+     "name": "Stuut",
+     "domain": "stuut.co",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "current.com",
+     "name": "Current",
+     "domain": "current.com",
+     "first_funded": "2021-04-15",
+     "known_as": null
+    },
+    {
+     "id": "hebbia.com",
+     "name": "Hebbia",
+     "domain": "hebbia.com",
+     "first_funded": "2024-04-29",
+     "known_as": null
+    },
+    {
+     "id": "koboldmetals.com",
+     "name": "KoBold Metals",
+     "domain": "koboldmetals.com",
+     "first_funded": "2018-09-28",
+     "known_as": "KoBold Metals"
     },
     {
      "id": "nash.ai",
      "name": "Nash",
      "domain": "nash.ai",
      "first_funded": "2021-10-01",
-     "known_as": null
-    },
-    {
-     "id": "pindrop.com",
-     "name": "Pindrop",
-     "domain": "pindrop.com",
-     "first_funded": "2012-01-18",
-     "known_as": null
-    },
-    {
-     "id": "withprotege.ai",
-     "name": "Protege",
-     "domain": "withprotege.ai",
-     "first_funded": "2026-01-08",
      "known_as": null
     },
     {
@@ -900,10 +882,59 @@
      "known_as": null
     },
     {
-     "id": "arena.ai",
-     "name": "Arena",
-     "domain": "arena.ai",
-     "first_funded": "2024-12-13",
+     "id": "doppel.com",
+     "name": "Doppel",
+     "domain": "doppel.com",
+     "first_funded": "2023-12-21",
+     "known_as": null
+    },
+    {
+     "id": "envoy.com",
+     "name": "Envoy",
+     "domain": "envoy.com",
+     "first_funded": "2015-05-19",
+     "known_as": null
+    },
+    {
+     "id": "formation.bio",
+     "name": "Formation Bio",
+     "domain": "formation.bio",
+     "first_funded": "2024-05-21",
+     "known_as": null
+    },
+    {
+     "id": "groupon.com",
+     "name": "Groupon, Inc.",
+     "domain": "groupon.com",
+     "first_funded": "2011-01-21",
+     "known_as": null
+    },
+    {
+     "id": "atlys.com",
+     "name": "Atlys",
+     "domain": "atlys.com",
+     "first_funded": "2021-08-24",
+     "known_as": null
+    },
+    {
+     "id": "hilberts.ai",
+     "name": "Hilbert",
+     "domain": "hilberts.ai",
+     "first_funded": "2026-04-15",
+     "known_as": null
+    },
+    {
+     "id": "kaizenlabs.co",
+     "name": "Kaizen",
+     "domain": "kaizenlabs.co",
+     "first_funded": "2023-11-15",
+     "known_as": null
+    },
+    {
+     "id": "withprotege.ai",
+     "name": "Protege",
+     "domain": "withprotege.ai",
+     "first_funded": "2026-01-08",
      "known_as": null
     },
     {
@@ -911,6 +942,13 @@
      "name": "Andreessen Horowitz",
      "domain": "a16z.com",
      "first_funded": "2012-02-13",
+     "known_as": null
+    },
+    {
+     "id": "arena.ai",
+     "name": "Arena",
+     "domain": "arena.ai",
+     "first_funded": "2024-12-13",
      "known_as": null
     },
     {
@@ -928,136 +966,17 @@
      "known_as": null
     },
     {
-     "id": "digitalasset.com",
-     "name": "Digital Asset Holdings",
-     "domain": "digitalasset.com",
-     "first_funded": "2026-10-22",
+     "id": "gimletlabs.ai",
+     "name": "Gimlet Labs",
+     "domain": "gimletlabs.ai",
+     "first_funded": "2026-09-04",
      "known_as": null
     },
     {
-     "id": "endra.ai",
-     "name": "Endra",
-     "domain": "endra.ai",
-     "first_funded": "2026-06-01",
-     "known_as": null
-    },
-    {
-     "id": "envoy.com",
-     "name": "Envoy",
-     "domain": "envoy.com",
-     "first_funded": "2015-05-19",
-     "known_as": null
-    },
-    {
-     "id": "forwardnetworks.com",
-     "name": "Forward",
-     "domain": "forwardnetworks.com",
-     "first_funded": "2014-10-17",
-     "known_as": null
-    },
-    {
-     "id": "gamma.app",
-     "name": "Gamma.app",
-     "domain": "gamma.app",
-     "first_funded": "2023-05-03",
-     "known_as": null
-    },
-    {
-     "id": "hebbia.com",
-     "name": "Hebbia",
-     "domain": "hebbia.com",
-     "first_funded": "2024-04-29",
-     "known_as": null
-    },
-    {
-     "id": "substack.com",
-     "name": "Substack",
-     "domain": "substack.com",
-     "first_funded": "2019-07-08",
-     "known_as": null
-    },
-    {
-     "id": "ultimagenomics.com",
-     "name": "Ultima Genomics",
-     "domain": "ultimagenomics.com",
-     "first_funded": "2021-05-27",
-     "known_as": "Ultima Genomics"
-    },
-    {
-     "id": "blackforestlabs.ai",
-     "name": "Black Forest Labs",
-     "domain": "blackforestlabs.ai",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "current.com",
-     "name": "Current",
-     "domain": "current.com",
-     "first_funded": "2021-04-15",
-     "known_as": null
-    },
-    {
-     "id": "dialpad.com",
-     "name": "Dialpad",
-     "domain": "dialpad.com",
-     "first_funded": "2012-07-17",
-     "known_as": null
-    },
-    {
-     "id": "standardnuclear.com",
-     "name": "Standard Nuclear",
-     "domain": "standardnuclear.com",
-     "first_funded": "2025-02-19",
-     "known_as": "Standard Nuclear"
-    },
-    {
-     "id": "stuut.co",
-     "name": "Stuut",
-     "domain": "stuut.co",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "talos.com",
-     "name": "Talos",
-     "domain": "talos.com",
-     "first_funded": "2021-04-05",
-     "known_as": null
-    },
-    {
-     "id": "town.com",
-     "name": "Town",
-     "domain": "town.com",
-     "first_funded": "2026-06-03",
-     "known_as": null
-    },
-    {
-     "id": "theoceancompany.com",
-     "name": "Ulysses",
-     "domain": "theoceancompany.com",
-     "first_funded": "2026-04-16",
-     "known_as": "Ulysses Robotics"
-    },
-    {
-     "id": "loft.com.br",
-     "name": "Loft",
-     "domain": "loft.com.br",
-     "first_funded": "2018-07-12",
-     "known_as": null
-    },
-    {
-     "id": "mirendil.com",
-     "name": "Mirendil",
-     "domain": "mirendil.com",
-     "first_funded": "2026-06-24",
-     "known_as": null
-    },
-    {
-     "id": "phantom.app",
-     "name": "Phantom",
-     "domain": "phantom.app",
-     "first_funded": "",
+     "id": "pindrop.com",
+     "name": "Pindrop",
+     "domain": "pindrop.com",
+     "first_funded": "2012-01-18",
      "known_as": null
     },
     {
@@ -1068,10 +987,31 @@
      "known_as": null
     },
     {
-     "id": "typesafe.ai",
-     "name": "TypeSafe AI",
-     "domain": "typesafe.ai",
-     "first_funded": "2026-10-09",
+     "id": "ultimagenomics.com",
+     "name": "Ultima Genomics",
+     "domain": "ultimagenomics.com",
+     "first_funded": "2021-05-27",
+     "known_as": "Ultima Genomics"
+    },
+    {
+     "id": "endra.ai",
+     "name": "Endra",
+     "domain": "endra.ai",
+     "first_funded": "2026-06-01",
+     "known_as": null
+    },
+    {
+     "id": "standardnuclear.com",
+     "name": "Standard Nuclear",
+     "domain": "standardnuclear.com",
+     "first_funded": "2025-02-19",
+     "known_as": "Standard Nuclear"
+    },
+    {
+     "id": "talos.com",
+     "name": "Talos",
+     "domain": "talos.com",
+     "first_funded": "2021-04-05",
      "known_as": null
     },
     {
@@ -1082,38 +1022,17 @@
      "known_as": null
     },
     {
-     "id": "gimletlabs.ai",
-     "name": "Gimlet Labs",
-     "domain": "gimletlabs.ai",
-     "first_funded": "2026-09-04",
+     "id": "yubico.com",
+     "name": "Yubico",
+     "domain": "yubico.com",
+     "first_funded": "2017-09-22",
      "known_as": null
     },
     {
-     "id": "komodohealth.com",
-     "name": "Komodo Health",
-     "domain": "komodohealth.com",
-     "first_funded": "2019-08-23",
-     "known_as": null
-    },
-    {
-     "id": "stoik.io",
-     "name": "Stoik",
-     "domain": "stoik.io",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "ambiencehealthcare.com",
-     "name": "Ambience Healthcare",
-     "domain": "ambiencehealthcare.com",
-     "first_funded": "2020-09-08",
-     "known_as": null
-    },
-    {
-     "id": "cyngn.com",
-     "name": "Cyngn",
-     "domain": "cyngn.com",
-     "first_funded": "2013-11-22",
+     "id": "dialpad.com",
+     "name": "Dialpad",
+     "domain": "dialpad.com",
+     "first_funded": "2012-07-17",
      "known_as": null
     },
     {
@@ -1124,10 +1043,73 @@
      "known_as": null
     },
     {
-     "id": "joinhonor.com",
-     "name": "Honor",
-     "domain": "joinhonor.com",
-     "first_funded": "2014-10-29",
+     "id": "mirendil.com",
+     "name": "Mirendil",
+     "domain": "mirendil.com",
+     "first_funded": "2026-06-24",
+     "known_as": null
+    },
+    {
+     "id": "substack.com",
+     "name": "Substack",
+     "domain": "substack.com",
+     "first_funded": "2019-07-08",
+     "known_as": null
+    },
+    {
+     "id": "typesafe.ai",
+     "name": "TypeSafe AI",
+     "domain": "typesafe.ai",
+     "first_funded": "2026-10-09",
+     "known_as": null
+    },
+    {
+     "id": "unitedmasters.com",
+     "name": "UnitedMasters",
+     "domain": "unitedmasters.com",
+     "first_funded": "2016-02-19",
+     "known_as": null
+    },
+    {
+     "id": "ambiencehealthcare.com",
+     "name": "Ambience Healthcare",
+     "domain": "ambiencehealthcare.com",
+     "first_funded": "2020-09-08",
+     "known_as": null
+    },
+    {
+     "id": "gamma.app",
+     "name": "Gamma.app",
+     "domain": "gamma.app",
+     "first_funded": "2023-05-03",
+     "known_as": null
+    },
+    {
+     "id": "phantom.app",
+     "name": "Phantom",
+     "domain": "phantom.app",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "theoceancompany.com",
+     "name": "Ulysses",
+     "domain": "theoceancompany.com",
+     "first_funded": "2026-04-16",
+     "known_as": "Ulysses Robotics"
+    },
+    {
+     "id": "komodohealth.com",
+     "name": "Komodo Health",
+     "domain": "komodohealth.com",
+     "first_funded": "2019-08-23",
+     "known_as": null
+    },
+    {
+     "id": "getprosper.ai",
+     "name": "Prosper AI",
+     "domain": "getprosper.ai",
+     "first_funded": "2026-06-22",
      "known_as": null
     },
     {
@@ -1145,52 +1127,31 @@
      "known_as": null
     },
     {
-     "id": "pangram.com",
-     "name": "Pangram",
-     "domain": "pangram.com",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "getprosper.ai",
-     "name": "Prosper AI",
-     "domain": "getprosper.ai",
-     "first_funded": "2026-06-22",
-     "known_as": null
-    },
-    {
-     "id": "lassie.ai",
-     "name": "Lassie",
-     "domain": "lassie.ai",
+     "id": "town.com",
+     "name": "Town",
+     "domain": "town.com",
      "first_funded": "2026-06-03",
      "known_as": null
     },
     {
-     "id": "pave.com",
-     "name": "Pave",
-     "domain": "pave.com",
-     "first_funded": "2020-09-02",
+     "id": "valkai.com",
+     "name": "Valkai",
+     "domain": "valkai.com",
+     "first_funded": "2026-12-09",
      "known_as": null
     },
     {
-     "id": "yubico.com",
-     "name": "Yubico",
-     "domain": "yubico.com",
-     "first_funded": "2017-09-22",
+     "id": "wrapbook.com",
+     "name": "Wrapbook",
+     "domain": "wrapbook.com",
+     "first_funded": "2021-02-22",
      "known_as": null
     },
     {
-     "id": "alchemy.com",
-     "name": "Alchemy",
-     "domain": "alchemy.com",
-     "first_funded": "2021-10-28",
-     "known_as": null
-    },
-    {
-     "id": "anchorage.com",
-     "name": "Anchorage",
-     "domain": "anchorage.com",
-     "first_funded": "2017-12-06",
+     "id": "blackforestlabs.ai",
+     "name": "Black Forest Labs",
+     "domain": "blackforestlabs.ai",
+     "first_funded": "",
      "known_as": null
     },
     {
@@ -1208,6 +1169,27 @@
      "known_as": null
     },
     {
+     "id": "pave.com",
+     "name": "Pave",
+     "domain": "pave.com",
+     "first_funded": "2020-09-02",
+     "known_as": null
+    },
+    {
+     "id": "stoik.io",
+     "name": "Stoik",
+     "domain": "stoik.io",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "cyngn.com",
+     "name": "Cyngn",
+     "domain": "cyngn.com",
+     "first_funded": "2013-11-22",
+     "known_as": null
+    },
+    {
      "id": "labelbox.com",
      "name": "Labelbox",
      "domain": "labelbox.com",
@@ -1215,73 +1197,10 @@
      "known_as": null
     },
     {
-     "id": "mirage.app",
-     "name": "Mirage",
-     "domain": "mirage.app",
-     "first_funded": "2021-01-28",
-     "known_as": null
-    },
-    {
-     "id": "raspberry.ai",
-     "name": "Raspberry AI",
-     "domain": "raspberry.ai",
-     "first_funded": "2024-11-08",
-     "known_as": null
-    },
-    {
-     "id": "wrapbook.com",
-     "name": "Wrapbook",
-     "domain": "wrapbook.com",
-     "first_funded": "2021-02-22",
-     "known_as": null
-    },
-    {
-     "id": "boku.com",
-     "name": "Boku",
-     "domain": "boku.com",
-     "first_funded": "2010-04-22",
-     "known_as": null
-    },
-    {
-     "id": "camber.health",
-     "name": "Camber",
-     "domain": "camber.health",
-     "first_funded": "2022-06-29",
-     "known_as": null
-    },
-    {
-     "id": "character.ai",
-     "name": "Character.AI",
-     "domain": "character.ai",
-     "first_funded": "2023-03-06",
-     "known_as": null
-    },
-    {
-     "id": "easehealth.com",
-     "name": "Ease Health",
-     "domain": "easehealth.com",
-     "first_funded": "2026-03-02",
-     "known_as": null
-    },
-    {
-     "id": "ekarobotics.com",
-     "name": "Eka Robotics",
-     "domain": "ekarobotics.com",
-     "first_funded": "2026-10-20",
-     "known_as": "Eka Robotics"
-    },
-    {
-     "id": "lightfield.app",
-     "name": "Lightfield",
-     "domain": "lightfield.app",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "loopcrypto.xyz",
-     "name": "Loop",
-     "domain": "loopcrypto.xyz",
-     "first_funded": "2022-03-09",
+     "id": "lassie.ai",
+     "name": "Lassie",
+     "domain": "lassie.ai",
+     "first_funded": "2026-06-03",
      "known_as": null
     },
     {
@@ -1292,11 +1211,102 @@
      "known_as": null
     },
     {
+     "id": "pangram.com",
+     "name": "Pangram",
+     "domain": "pangram.com",
+     "first_funded": "2026-12-03",
+     "known_as": null
+    },
+    {
+     "id": "raspberry.ai",
+     "name": "Raspberry AI",
+     "domain": "raspberry.ai",
+     "first_funded": "2024-11-08",
+     "known_as": null
+    },
+    {
+     "id": "alchemy.com",
+     "name": "Alchemy",
+     "domain": "alchemy.com",
+     "first_funded": "2021-10-28",
+     "known_as": null
+    },
+    {
+     "id": "digitalasset.com",
+     "name": "Digital Asset Holdings",
+     "domain": "digitalasset.com",
+     "first_funded": "2026-10-22",
+     "known_as": null
+    },
+    {
+     "id": "easehealth.com",
+     "name": "Ease Health",
+     "domain": "easehealth.com",
+     "first_funded": "2026-03-02",
+     "known_as": null
+    },
+    {
+     "id": "insitro.com",
+     "name": "Insitro",
+     "domain": "insitro.com",
+     "first_funded": "2018-05-01",
+     "known_as": "Insitro"
+    },
+    {
+     "id": "mirage.app",
+     "name": "Mirage",
+     "domain": "mirage.app",
+     "first_funded": "2021-01-28",
+     "known_as": null
+    },
+    {
+     "id": "verygoodsecurity.com",
+     "name": "Very Good Security",
+     "domain": "verygoodsecurity.com",
+     "first_funded": "2017-04-21",
+     "known_as": null
+    },
+    {
+     "id": "character.ai",
+     "name": "Character.AI",
+     "domain": "character.ai",
+     "first_funded": "2023-03-06",
+     "known_as": null
+    },
+    {
+     "id": "descript.com",
+     "name": "Descript",
+     "domain": "descript.com",
+     "first_funded": "2017-10-11",
+     "known_as": null
+    },
+    {
+     "id": "ekarobotics.com",
+     "name": "Eka Robotics",
+     "domain": "ekarobotics.com",
+     "first_funded": "2026-10-20",
+     "known_as": "Eka Robotics"
+    },
+    {
+     "id": "joinhonor.com",
+     "name": "Honor",
+     "domain": "joinhonor.com",
+     "first_funded": "2014-10-29",
+     "known_as": null
+    },
+    {
      "id": "withmoment.com",
      "name": "Moment",
      "domain": "withmoment.com",
      "first_funded": "",
      "known_as": null
+    },
+    {
+     "id": "rigetti.com",
+     "name": "Rigetti Quantum Computing",
+     "domain": "rigetti.com",
+     "first_funded": "2016-03-01",
+     "known_as": "Rigetti Computing"
     },
     {
      "id": "trysalient.com",
@@ -1320,10 +1330,10 @@
      "known_as": null
     },
     {
-     "id": "adaptivesecurity.com",
-     "name": "Adaptive Security",
-     "domain": "adaptivesecurity.com",
-     "first_funded": "2025-02-27",
+     "id": "worldmechanics.ai",
+     "name": "World Mechanics",
+     "domain": "worldmechanics.ai",
+     "first_funded": "2026-12-09",
      "known_as": null
     },
     {
@@ -1334,59 +1344,66 @@
      "known_as": null
     },
     {
-     "id": "calder.ai",
-     "name": "Calder",
-     "domain": "calder.ai",
+     "id": "boku.com",
+     "name": "Boku",
+     "domain": "boku.com",
+     "first_funded": "2010-04-22",
+     "known_as": null
+    },
+    {
+     "id": "eclypsium.com",
+     "name": "Eclypsium",
+     "domain": "eclypsium.com",
+     "first_funded": "2017-09-21",
+     "known_as": null
+    },
+    {
+     "id": "generalmedicine.co",
+     "name": "General Medicine",
+     "domain": "generalmedicine.co",
+     "first_funded": "2026-10-06",
+     "known_as": null
+    },
+    {
+     "id": "lightfield.app",
+     "name": "Lightfield",
+     "domain": "lightfield.app",
      "first_funded": "",
      "known_as": null
     },
     {
-     "id": "withclutch.com",
-     "name": "Clutch",
-     "domain": "withclutch.com",
-     "first_funded": "2020-07-24",
+     "id": "loopcrypto.xyz",
+     "name": "Loop",
+     "domain": "loopcrypto.xyz",
+     "first_funded": "2022-03-09",
      "known_as": null
     },
     {
-     "id": "exowatt.com",
-     "name": "Exowatt",
-     "domain": "exowatt.com",
-     "first_funded": "2024-03-08",
-     "known_as": "Exowatt"
-    },
-    {
-     "id": "functionhealth.com",
-     "name": "Function Health",
-     "domain": "functionhealth.com",
-     "first_funded": "2022-12-09",
-     "known_as": null
-    },
-    {
-     "id": "morpho.xyz",
-     "name": "Morpho",
-     "domain": "morpho.xyz",
-     "first_funded": "2022-03-22",
-     "known_as": null
-    },
-    {
-     "id": "rigetti.com",
-     "name": "Rigetti Quantum Computing",
-     "domain": "rigetti.com",
-     "first_funded": "2016-03-01",
-     "known_as": "Rigetti Computing"
-    },
-    {
-     "id": "verygoodsecurity.com",
-     "name": "Very Good Security",
-     "domain": "verygoodsecurity.com",
-     "first_funded": "2017-04-21",
-     "known_as": null
+     "id": "podiumautomation.com",
+     "name": "Podium Automation",
+     "domain": "podiumautomation.com",
+     "first_funded": "2025-02-14",
+     "known_as": "Podium Automation"
     },
     {
      "id": "zenefits.com",
      "name": "Zenefits",
      "domain": "zenefits.com",
      "first_funded": "2014-01-10",
+     "known_as": null
+    },
+    {
+     "id": "adaptivesecurity.com",
+     "name": "Adaptive Security",
+     "domain": "adaptivesecurity.com",
+     "first_funded": "2025-02-27",
+     "known_as": null
+    },
+    {
+     "id": "boltz.bio",
+     "name": "Boltz",
+     "domain": "boltz.bio",
+     "first_funded": "",
      "known_as": null
     },
     {
@@ -1411,6 +1428,13 @@
      "known_as": "Chariot Defense"
     },
     {
+     "id": "withclutch.com",
+     "name": "Clutch",
+     "domain": "withclutch.com",
+     "first_funded": "2020-07-24",
+     "known_as": null
+    },
+    {
      "id": "comma.ai",
      "name": "Comma.ai",
      "domain": "comma.ai",
@@ -1418,18 +1442,25 @@
      "known_as": null
     },
     {
-     "id": "descript.com",
-     "name": "Descript",
-     "domain": "descript.com",
-     "first_funded": "2017-10-11",
+     "id": "exowatt.com",
+     "name": "Exowatt",
+     "domain": "exowatt.com",
+     "first_funded": "2024-03-08",
+     "known_as": "Exowatt"
+    },
+    {
+     "id": "joinformal.com",
+     "name": "Formal",
+     "domain": "joinformal.com",
+     "first_funded": "",
      "known_as": null
     },
     {
-     "id": "flocksafety.com",
-     "name": "Flock",
-     "domain": "flocksafety.com",
-     "first_funded": "2021-06-30",
-     "known_as": "Flock Safety"
+     "id": "functionhealth.com",
+     "name": "Function Health",
+     "domain": "functionhealth.com",
+     "first_funded": "2022-12-09",
+     "known_as": null
     },
     {
      "id": "greenlightcard.com",
@@ -1437,13 +1468,6 @@
      "domain": "greenlightcard.com",
      "first_funded": "",
      "known_as": null
-    },
-    {
-     "id": "insitro.com",
-     "name": "Insitro",
-     "domain": "insitro.com",
-     "first_funded": "2018-05-01",
-     "known_as": "Insitro"
     },
     {
      "id": "lumalabs.ai",
@@ -1460,24 +1484,10 @@
      "known_as": null
     },
     {
-     "id": "ornnai.com",
-     "name": "Ornn",
-     "domain": "ornnai.com",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "usevesta.com",
-     "name": "Vesta",
-     "domain": "usevesta.com",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "worldcoin.org",
-     "name": "Worldcoin",
-     "domain": "worldcoin.org",
-     "first_funded": "2021-02-12",
+     "id": "point.com",
+     "name": "Point",
+     "domain": "point.com",
+     "first_funded": "2014-12-08",
      "known_as": null
     },
     {
@@ -1509,10 +1519,24 @@
      "known_as": "Airbase"
     },
     {
-     "id": "boltz.bio",
-     "name": "Boltz",
-     "domain": "boltz.bio",
-     "first_funded": "",
+     "id": "anchorage.com",
+     "name": "Anchorage",
+     "domain": "anchorage.com",
+     "first_funded": "2017-12-06",
+     "known_as": null
+    },
+    {
+     "id": "avax.network",
+     "name": "Avalanche",
+     "domain": "avax.network",
+     "first_funded": "2019-02-08",
+     "known_as": null
+    },
+    {
+     "id": "blackore.ai",
+     "name": "Black Ore Technologies",
+     "domain": "blackore.ai",
+     "first_funded": "2022-01-13",
      "known_as": null
     },
     {
@@ -1520,20 +1544,6 @@
      "name": "Bounce",
      "domain": "usebounce.com",
      "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "convex.dev",
-     "name": "Convex",
-     "domain": "convex.dev",
-     "first_funded": "2021-12-22",
-     "known_as": null
-    },
-    {
-     "id": "eclypsium.com",
-     "name": "Eclypsium",
-     "domain": "eclypsium.com",
-     "first_funded": "2017-09-21",
      "known_as": null
     },
     {
@@ -1551,10 +1561,17 @@
      "known_as": null
     },
     {
-     "id": "infinitus.ai",
-     "name": "Infinitus",
-     "domain": "infinitus.ai",
-     "first_funded": "2022-05-10",
+     "id": "flocksafety.com",
+     "name": "Flock",
+     "domain": "flocksafety.com",
+     "first_funded": "2021-06-30",
+     "known_as": "Flock Safety"
+    },
+    {
+     "id": "loft.com.br",
+     "name": "Loft",
+     "domain": "loft.com.br",
+     "first_funded": "2018-07-12",
      "known_as": null
     },
     {
@@ -1565,6 +1582,20 @@
      "known_as": null
     },
     {
+     "id": "midstream.health",
+     "name": "Midstream Health",
+     "domain": "midstream.health",
+     "first_funded": "2023-12-11",
+     "known_as": null
+    },
+    {
+     "id": "morpho.xyz",
+     "name": "Morpho",
+     "domain": "morpho.xyz",
+     "first_funded": "2022-03-22",
+     "known_as": null
+    },
+    {
      "id": "neighbor.com",
      "name": "Neighbor",
      "domain": "neighbor.com",
@@ -1572,24 +1603,52 @@
      "known_as": null
     },
     {
-     "id": "point.com",
-     "name": "Point",
-     "domain": "point.com",
-     "first_funded": "2014-12-08",
+     "id": "octant.bio",
+     "name": "Octant Bio",
+     "domain": "octant.bio",
+     "first_funded": "2019-01-11",
+     "known_as": "Octant"
+    },
+    {
+     "id": "ornnai.com",
+     "name": "Ornn",
+     "domain": "ornnai.com",
+     "first_funded": "",
      "known_as": null
     },
     {
-     "id": "setpoint.io",
-     "name": "Setpoint.io",
-     "domain": "setpoint.io",
-     "first_funded": "2022-11-23",
+     "id": "petual.ai",
+     "name": "Petual",
+     "domain": "petual.ai",
+     "first_funded": "",
      "known_as": null
     },
     {
-     "id": "sourcegraph.com",
-     "name": "Sourcegraph",
-     "domain": "sourcegraph.com",
-     "first_funded": "2021-06-24",
+     "id": "snaplogic.com",
+     "name": "SnapLogic",
+     "domain": "snaplogic.com",
+     "first_funded": "2009-10-27",
+     "known_as": null
+    },
+    {
+     "id": "sola.ai",
+     "name": "Sola",
+     "domain": "sola.ai",
+     "first_funded": "2023-09-07",
+     "known_as": null
+    },
+    {
+     "id": "usevesta.com",
+     "name": "Vesta",
+     "domain": "usevesta.com",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "worldcoin.org",
+     "name": "Worldcoin",
+     "domain": "worldcoin.org",
+     "first_funded": "2021-02-12",
      "known_as": null
     },
     {
@@ -1607,13 +1666,6 @@
      "known_as": null
     },
     {
-     "id": "aktisoncology.com",
-     "name": "Aktis Oncology",
-     "domain": "aktisoncology.com",
-     "first_funded": "2026-01-09",
-     "known_as": null
-    },
-    {
      "id": "asimov.com",
      "name": "Asimov",
      "domain": "asimov.com",
@@ -1621,24 +1673,24 @@
      "known_as": "Asimov"
     },
     {
-     "id": "avax.network",
-     "name": "Avalanche",
-     "domain": "avax.network",
-     "first_funded": "2019-02-08",
-     "known_as": null
-    },
-    {
-     "id": "blackore.ai",
-     "name": "Black Ore Technologies",
-     "domain": "blackore.ai",
-     "first_funded": "2022-01-13",
-     "known_as": null
-    },
-    {
      "id": "braveheart.bio",
      "name": "Braveheart",
      "domain": "braveheart.bio",
      "first_funded": "2025-09-04",
+     "known_as": null
+    },
+    {
+     "id": "calder.ai",
+     "name": "Calder",
+     "domain": "calder.ai",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "convex.dev",
+     "name": "Convex",
+     "domain": "convex.dev",
+     "first_funded": "2021-12-22",
      "known_as": null
     },
     {
@@ -1663,17 +1715,24 @@
      "known_as": null
     },
     {
+     "id": "highstock.com",
+     "name": "Highstock",
+     "domain": "highstock.com",
+     "first_funded": "2026-09-10",
+     "known_as": null
+    },
+    {
+     "id": "infinitus.ai",
+     "name": "Infinitus",
+     "domain": "infinitus.ai",
+     "first_funded": "2022-05-10",
+     "known_as": null
+    },
+    {
      "id": "intro.co",
      "name": "Intro",
      "domain": "intro.co",
      "first_funded": "2021-04-05",
-     "known_as": null
-    },
-    {
-     "id": "midstream.health",
-     "name": "Midstream Health",
-     "domain": "midstream.health",
-     "first_funded": "2023-12-11",
      "known_as": null
     },
     {
@@ -1684,24 +1743,10 @@
      "known_as": null
     },
     {
-     "id": "mystenlabs.com",
-     "name": "Mysten Labs",
-     "domain": "mystenlabs.com",
-     "first_funded": "2021-11-19",
-     "known_as": null
-    },
-    {
      "id": "overtime.tv",
      "name": "Overtime",
      "domain": "overtime.tv",
      "first_funded": "2017-12-22",
-     "known_as": null
-    },
-    {
-     "id": "petual.ai",
-     "name": "Petual",
-     "domain": "petual.ai",
-     "first_funded": "",
      "known_as": null
     },
     {
@@ -1712,24 +1757,10 @@
      "known_as": null
     },
     {
-     "id": "podiumautomation.com",
-     "name": "Podium Automation",
-     "domain": "podiumautomation.com",
-     "first_funded": "2025-02-14",
-     "known_as": "Podium Automation"
-    },
-    {
-     "id": "snaplogic.com",
-     "name": "SnapLogic",
-     "domain": "snaplogic.com",
-     "first_funded": "2009-10-27",
-     "known_as": null
-    },
-    {
-     "id": "turquoise.health",
-     "name": "Turquoise Health",
-     "domain": "turquoise.health",
-     "first_funded": "2021-06-08",
+     "id": "sourcegraph.com",
+     "name": "Sourcegraph",
+     "domain": "sourcegraph.com",
+     "first_funded": "2021-06-24",
      "known_as": null
     },
     {
@@ -1740,10 +1771,17 @@
      "known_as": "Unlimited Industries"
     },
     {
-     "id": "adaptive.build",
-     "name": "Adaptive",
-     "domain": "adaptive.build",
-     "first_funded": "2022-04-13",
+     "id": "camber.health",
+     "name": "Camber",
+     "domain": "camber.health",
+     "first_funded": "2022-06-29",
+     "known_as": null
+    },
+    {
+     "id": "conductorai.co",
+     "name": "ConductorAI",
+     "domain": "conductorai.co",
+     "first_funded": "",
      "known_as": null
     },
     {
@@ -1754,13 +1792,6 @@
      "known_as": "Endeavor Optical Networks"
     },
     {
-     "id": "fu.do",
-     "name": "Fudo",
-     "domain": "fu.do",
-     "first_funded": "2022-05-27",
-     "known_as": null
-    },
-    {
      "id": "furtherai.com",
      "name": "FurtherAI",
      "domain": "furtherai.com",
@@ -1768,10 +1799,17 @@
      "known_as": null
     },
     {
-     "id": "generalmedicine.co",
-     "name": "General Medicine",
-     "domain": "generalmedicine.co",
-     "first_funded": "2026-10-06",
+     "id": "inceptive.life",
+     "name": "Inceptive",
+     "domain": "inceptive.life",
+     "first_funded": "2021-12-17",
+     "known_as": null
+    },
+    {
+     "id": "modernfi.com",
+     "name": "ModernFi",
+     "domain": "modernfi.com",
+     "first_funded": "2022-05-24",
      "known_as": null
     },
     {
@@ -1782,17 +1820,17 @@
      "known_as": null
     },
     {
-     "id": "overwolf.com",
-     "name": "Overwolf",
-     "domain": "overwolf.com",
-     "first_funded": "2021-09-23",
+     "id": "palmstreet.app",
+     "name": "Palmstreet",
+     "domain": "palmstreet.app",
+     "first_funded": "",
      "known_as": null
     },
     {
-     "id": "phylo.bio",
-     "name": "Phylo",
-     "domain": "phylo.bio",
-     "first_funded": "2026-02-03",
+     "id": "pearlhealth.com",
+     "name": "Pearl Health",
+     "domain": "pearlhealth.com",
+     "first_funded": "2021-06-29",
      "known_as": null
     },
     {
@@ -1810,24 +1848,17 @@
      "known_as": null
     },
     {
-     "id": "quora.com",
-     "name": "Quora",
-     "domain": "quora.com",
-     "first_funded": "2023-11-17",
+     "id": "setpoint.io",
+     "name": "Setpoint.io",
+     "domain": "setpoint.io",
+     "first_funded": "2022-11-23",
      "known_as": null
     },
     {
-     "id": "resend.com",
-     "name": "Resend",
-     "domain": "resend.com",
-     "first_funded": "2023-04-04",
-     "known_as": null
-    },
-    {
-     "id": "sola.ai",
-     "name": "Sola",
-     "domain": "sola.ai",
-     "first_funded": "2023-09-07",
+     "id": "sprig.com",
+     "name": "Sprig",
+     "domain": "sprig.com",
+     "first_funded": "2021-05-03",
      "known_as": null
     },
     {
@@ -1852,13 +1883,6 @@
      "known_as": null
     },
     {
-     "id": "vals.ai",
-     "name": "Vals AI",
-     "domain": "vals.ai",
-     "first_funded": "2026-08-13",
-     "known_as": null
-    },
-    {
      "id": "worldlabs.ai",
      "name": "World Labs",
      "domain": "worldlabs.ai",
@@ -1870,6 +1894,20 @@
      "name": "favorited",
      "domain": "favorited.com",
      "first_funded": "2023-06-02",
+     "known_as": null
+    },
+    {
+     "id": "adaptive.build",
+     "name": "Adaptive",
+     "domain": "adaptive.build",
+     "first_funded": "2022-04-13",
+     "known_as": null
+    },
+    {
+     "id": "aktisoncology.com",
+     "name": "Aktis Oncology",
+     "domain": "aktisoncology.com",
+     "first_funded": "2026-01-09",
      "known_as": null
     },
     {
@@ -1915,17 +1953,10 @@
      "known_as": null
     },
     {
-     "id": "inceptive.life",
-     "name": "Inceptive",
-     "domain": "inceptive.life",
-     "first_funded": "2021-12-17",
-     "known_as": null
-    },
-    {
-     "id": "keycard.ai",
-     "name": "Keycard",
-     "domain": "keycard.ai",
-     "first_funded": "2024-12-20",
+     "id": "knownwell.co",
+     "name": "Knownwell",
+     "domain": "knownwell.co",
+     "first_funded": "2023-12-04",
      "known_as": null
     },
     {
@@ -1943,24 +1974,10 @@
      "known_as": null
     },
     {
-     "id": "modernfi.com",
-     "name": "ModernFi",
-     "domain": "modernfi.com",
-     "first_funded": "2022-05-24",
-     "known_as": null
-    },
-    {
-     "id": "octant.bio",
-     "name": "Octant Bio",
-     "domain": "octant.bio",
-     "first_funded": "2019-01-11",
-     "known_as": "Octant"
-    },
-    {
-     "id": "palmstreet.app",
-     "name": "Palmstreet",
-     "domain": "palmstreet.app",
-     "first_funded": "",
+     "id": "motherduck.com",
+     "name": "Motherduck",
+     "domain": "motherduck.com",
+     "first_funded": "2022-08-23",
      "known_as": null
     },
     {
@@ -1971,10 +1988,17 @@
      "known_as": null
     },
     {
-     "id": "sequencehq.com",
-     "name": "Sequence",
-     "domain": "sequencehq.com",
-     "first_funded": "2021-12-22",
+     "id": "quora.com",
+     "name": "Quora",
+     "domain": "quora.com",
+     "first_funded": "2023-11-17",
+     "known_as": null
+    },
+    {
+     "id": "resend.com",
+     "name": "Resend",
+     "domain": "resend.com",
+     "first_funded": "2023-04-04",
      "known_as": null
     },
     {
@@ -1982,13 +2006,6 @@
      "name": "Sharp Performance",
      "domain": "sharpperformance.com",
      "first_funded": "2025-05-01",
-     "known_as": null
-    },
-    {
-     "id": "sprig.com",
-     "name": "Sprig",
-     "domain": "sprig.com",
-     "first_funded": "2021-05-03",
      "known_as": null
     },
     {
@@ -2006,6 +2023,13 @@
      "known_as": null
     },
     {
+     "id": "turquoise.health",
+     "name": "Turquoise Health",
+     "domain": "turquoise.health",
+     "first_funded": "2021-06-08",
+     "known_as": null
+    },
+    {
      "id": "uniswap.org",
      "name": "Uniswap",
      "domain": "uniswap.org",
@@ -2013,10 +2037,10 @@
      "known_as": null
     },
     {
-     "id": "conductorai.co",
-     "name": "ConductorAI",
-     "domain": "conductorai.co",
-     "first_funded": "",
+     "id": "vals.ai",
+     "name": "Vals AI",
+     "domain": "vals.ai",
+     "first_funded": "2026-08-13",
      "known_as": null
     },
     {
@@ -2027,17 +2051,17 @@
      "known_as": null
     },
     {
+     "id": "fu.do",
+     "name": "Fudo",
+     "domain": "fu.do",
+     "first_funded": "2022-05-27",
+     "known_as": null
+    },
+    {
      "id": "tryglimpse.com",
      "name": "Glimpse",
      "domain": "tryglimpse.com",
      "first_funded": "2026-03-25",
-     "known_as": null
-    },
-    {
-     "id": "highstock.com",
-     "name": "Highstock",
-     "domain": "highstock.com",
-     "first_funded": "2026-09-10",
      "known_as": null
     },
     {
@@ -2048,17 +2072,10 @@
      "known_as": null
     },
     {
-     "id": "knownwell.co",
-     "name": "Knownwell",
-     "domain": "knownwell.co",
-     "first_funded": "2023-12-04",
-     "known_as": null
-    },
-    {
-     "id": "kodexglobal.com",
-     "name": "Kodex",
-     "domain": "kodexglobal.com",
-     "first_funded": "2022-10-19",
+     "id": "keycard.ai",
+     "name": "Keycard",
+     "domain": "keycard.ai",
+     "first_funded": "2024-12-20",
      "known_as": null
     },
     {
@@ -2067,6 +2084,13 @@
      "domain": "material.security",
      "first_funded": "2018-08-20",
      "known_as": "MATERIAL"
+    },
+    {
+     "id": "mintlify.com",
+     "name": "Mintlify",
+     "domain": "mintlify.com",
+     "first_funded": "2024-09-05",
+     "known_as": null
     },
     {
      "id": "neo.ai",
@@ -2080,6 +2104,13 @@
      "name": "OfferUp",
      "domain": "offerup.com",
      "first_funded": "2014-06-16",
+     "known_as": null
+    },
+    {
+     "id": "overwolf.com",
+     "name": "Overwolf",
+     "domain": "overwolf.com",
+     "first_funded": "2021-09-23",
      "known_as": null
     },
     {
@@ -2104,17 +2135,17 @@
      "known_as": null
     },
     {
+     "id": "tacitlabs.co",
+     "name": "Tacit Labs Inc",
+     "domain": "tacitlabs.co",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
      "id": "treeline.ai",
      "name": "Treeline",
      "domain": "treeline.ai",
      "first_funded": "2026-03-31",
-     "known_as": null
-    },
-    {
-     "id": "vantage.sh",
-     "name": "Vantage",
-     "domain": "vantage.sh",
-     "first_funded": "2021-05-21",
      "known_as": null
     },
     {
@@ -2125,25 +2156,11 @@
      "known_as": null
     },
     {
-     "id": "zushealth.com",
-     "name": "Zus Health",
-     "domain": "zushealth.com",
-     "first_funded": "2021-06-16",
-     "known_as": null
-    },
-    {
      "id": "alephsurgical.com",
      "name": "Aleph Surgical",
      "domain": "alephsurgical.com",
      "first_funded": "2026-09-30",
      "known_as": "Aleph Surgical"
-    },
-    {
-     "id": "amca.co",
-     "name": "Amca",
-     "domain": "amca.co",
-     "first_funded": "",
-     "known_as": null
     },
     {
      "id": "backstory.ai",
@@ -2188,13 +2205,6 @@
      "known_as": null
     },
     {
-     "id": "catenalabs.com",
-     "name": "Catena Labs",
-     "domain": "catenalabs.com",
-     "first_funded": "2025-05-20",
-     "known_as": null
-    },
-    {
      "id": "godaylight.com",
      "name": "Daylight",
      "domain": "godaylight.com",
@@ -2206,13 +2216,6 @@
      "name": "Espresso (Translucence Research Inc)",
      "domain": "espressosys.com",
      "first_funded": "2024-03-21",
-     "known_as": null
-    },
-    {
-     "id": "fortunahealth.com",
-     "name": "Fortuna Health",
-     "domain": "fortunahealth.com",
-     "first_funded": "2023-09-08",
      "known_as": null
     },
     {
@@ -2230,31 +2233,17 @@
      "known_as": null
     },
     {
-     "id": "motherduck.com",
-     "name": "Motherduck",
-     "domain": "motherduck.com",
-     "first_funded": "2022-08-23",
+     "id": "kodexglobal.com",
+     "name": "Kodex",
+     "domain": "kodexglobal.com",
+     "first_funded": "2022-10-19",
      "known_as": null
     },
     {
-     "id": "ng.cash",
-     "name": "NG.CASH",
-     "domain": "ng.cash",
-     "first_funded": "2022-04-07",
-     "known_as": null
-    },
-    {
-     "id": "netlify.com",
-     "name": "Netlify",
-     "domain": "netlify.com",
-     "first_funded": "2017-06-14",
-     "known_as": null
-    },
-    {
-     "id": "pearlhealth.com",
-     "name": "Pearl Health",
-     "domain": "pearlhealth.com",
-     "first_funded": "2021-06-29",
+     "id": "phylo.bio",
+     "name": "Phylo",
+     "domain": "phylo.bio",
+     "first_funded": "2026-02-03",
      "known_as": null
     },
     {
@@ -2262,6 +2251,13 @@
      "name": "PlanetScale",
      "domain": "planetscale.com",
      "first_funded": "2019-05-10",
+     "known_as": null
+    },
+    {
+     "id": "prismsvr.com",
+     "name": "Prisms",
+     "domain": "prismsvr.com",
+     "first_funded": "2022-03-31",
      "known_as": null
     },
     {
@@ -2314,13 +2310,6 @@
      "known_as": null
     },
     {
-     "id": "viggle.ai",
-     "name": "Viggle",
-     "domain": "viggle.ai",
-     "first_funded": "2024-08-12",
-     "known_as": null
-    },
-    {
      "id": "a9oncology.com",
      "name": "Alpha-9 Oncology",
      "domain": "a9oncology.com",
@@ -2328,10 +2317,24 @@
      "known_as": null
     },
     {
+     "id": "bayesianhealth.com",
+     "name": "Bayesian Health",
+     "domain": "bayesianhealth.com",
+     "first_funded": "2018-11-09",
+     "known_as": null
+    },
+    {
      "id": "bioagelabs.com",
      "name": "BioAge Labs",
      "domain": "bioagelabs.com",
      "first_funded": "2017-06-14",
+     "known_as": null
+    },
+    {
+     "id": "catenalabs.com",
+     "name": "Catena Labs",
+     "domain": "catenalabs.com",
+     "first_funded": "2025-05-20",
      "known_as": null
     },
     {
@@ -2370,6 +2373,13 @@
      "known_as": null
     },
     {
+     "id": "elegenbio.com",
+     "name": "Elegen",
+     "domain": "elegenbio.com",
+     "first_funded": "2017-10-17",
+     "known_as": "Elegen"
+    },
+    {
      "id": "end.gg",
      "name": "End Game",
      "domain": "end.gg",
@@ -2377,17 +2387,17 @@
      "known_as": null
     },
     {
-     "id": "ferry.health",
-     "name": "Ferry Health",
-     "domain": "ferry.health",
-     "first_funded": "2026-09-16",
-     "known_as": null
-    },
-    {
      "id": "flyhomes.com",
      "name": "FlyHomes",
      "domain": "flyhomes.com",
      "first_funded": "2018-05-23",
+     "known_as": null
+    },
+    {
+     "id": "fortunahealth.com",
+     "name": "Fortuna Health",
+     "domain": "fortunahealth.com",
+     "first_funded": "2023-09-08",
      "known_as": null
     },
     {
@@ -2402,13 +2412,6 @@
      "name": "Improbable",
      "domain": "improbable.io",
      "first_funded": "2015-03-19",
-     "known_as": null
-    },
-    {
-     "id": "kavak.com",
-     "name": "Kavak",
-     "domain": "kavak.com",
-     "first_funded": "2026-02-17",
      "known_as": null
     },
     {
@@ -2433,13 +2436,6 @@
      "known_as": null
     },
     {
-     "id": "matter-labs.io",
-     "name": "Matter Labs",
-     "domain": "matter-labs.io",
-     "first_funded": "2021-09-20",
-     "known_as": null
-    },
-    {
      "id": "merit.systems",
      "name": "Merit Systems",
      "domain": "merit.systems",
@@ -2447,10 +2443,38 @@
      "known_as": null
     },
     {
-     "id": "mintlify.com",
-     "name": "Mintlify",
-     "domain": "mintlify.com",
-     "first_funded": "2024-09-05",
+     "id": "mystenlabs.com",
+     "name": "Mysten Labs",
+     "domain": "mystenlabs.com",
+     "first_funded": "2021-11-19",
+     "known_as": null
+    },
+    {
+     "id": "ng.cash",
+     "name": "NG.CASH",
+     "domain": "ng.cash",
+     "first_funded": "2022-04-07",
+     "known_as": null
+    },
+    {
+     "id": "nx.app",
+     "name": "NX",
+     "domain": "nx.app",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "netlify.com",
+     "name": "Netlify",
+     "domain": "netlify.com",
+     "first_funded": "2017-06-14",
+     "known_as": null
+    },
+    {
+     "id": "withodyssey.com",
+     "name": "Odyssey",
+     "domain": "withodyssey.com",
+     "first_funded": "2022-06-15",
      "known_as": null
     },
     {
@@ -2465,13 +2489,6 @@
      "name": "Payrails",
      "domain": "payrails.com",
      "first_funded": "2021-11-09",
-     "known_as": null
-    },
-    {
-     "id": "prismsvr.com",
-     "name": "Prisms",
-     "domain": "prismsvr.com",
-     "first_funded": "2022-03-31",
      "known_as": null
     },
     {
@@ -2510,6 +2527,20 @@
      "known_as": null
     },
     {
+     "id": "rigup.com",
+     "name": "Rigup",
+     "domain": "rigup.com",
+     "first_funded": "2019-10-04",
+     "known_as": null
+    },
+    {
+     "id": "sequencehq.com",
+     "name": "Sequence",
+     "domain": "sequencehq.com",
+     "first_funded": "2021-12-22",
+     "known_as": null
+    },
+    {
      "id": "shef.com",
      "name": "Shef",
      "domain": "shef.com",
@@ -2538,10 +2569,31 @@
      "known_as": null
     },
     {
+     "id": "vantage.sh",
+     "name": "Vantage",
+     "domain": "vantage.sh",
+     "first_funded": "2021-05-21",
+     "known_as": null
+    },
+    {
+     "id": "viggle.ai",
+     "name": "Viggle",
+     "domain": "viggle.ai",
+     "first_funded": "2024-08-12",
+     "known_as": null
+    },
+    {
      "id": "workboard.com",
      "name": "WorkBoard",
      "domain": "workboard.com",
      "first_funded": "2019-12-18",
+     "known_as": null
+    },
+    {
+     "id": "zushealth.com",
+     "name": "Zus Health",
+     "domain": "zushealth.com",
+     "first_funded": "2021-06-16",
      "known_as": null
     },
     {
@@ -2587,13 +2639,6 @@
      "known_as": null
     },
     {
-     "id": "bayesianhealth.com",
-     "name": "Bayesian Health",
-     "domain": "bayesianhealth.com",
-     "first_funded": "2018-11-09",
-     "known_as": null
-    },
-    {
      "id": "biodock.ai",
      "name": "Biodock",
      "domain": "biodock.ai",
@@ -2629,11 +2674,11 @@
      "known_as": null
     },
     {
-     "id": "elegenbio.com",
-     "name": "Elegen",
-     "domain": "elegenbio.com",
-     "first_funded": "2017-10-17",
-     "known_as": "Elegen"
+     "id": "ferry.health",
+     "name": "Ferry Health",
+     "domain": "ferry.health",
+     "first_funded": "2026-09-16",
+     "known_as": null
     },
     {
      "id": "fly.io",
@@ -2664,13 +2709,6 @@
      "known_as": null
     },
     {
-     "id": "inngest.com",
-     "name": "Inngest",
-     "domain": "inngest.com",
-     "first_funded": "2023-12-18",
-     "known_as": null
-    },
-    {
      "id": "kairos.trade",
      "name": "Kairos",
      "domain": "kairos.trade",
@@ -2682,6 +2720,13 @@
      "name": "Longeye",
      "domain": "longeye.com",
      "first_funded": "2025-09-30",
+     "known_as": null
+    },
+    {
+     "id": "matter-labs.io",
+     "name": "Matter Labs",
+     "domain": "matter-labs.io",
+     "first_funded": "2021-09-20",
      "known_as": null
     },
     {
@@ -2699,13 +2744,6 @@
      "known_as": null
     },
     {
-     "id": "withodyssey.com",
-     "name": "Odyssey",
-     "domain": "withodyssey.com",
-     "first_funded": "2022-06-15",
-     "known_as": null
-    },
-    {
      "id": "orchestra.bio",
      "name": "Orchestra Bio",
      "domain": "orchestra.bio",
@@ -2717,13 +2755,6 @@
      "name": "Proof Holdings",
      "domain": "proof.xyz",
      "first_funded": "2022-06-17",
-     "known_as": null
-    },
-    {
-     "id": "rigup.com",
-     "name": "Rigup",
-     "domain": "rigup.com",
-     "first_funded": "2019-10-04",
      "known_as": null
     },
     {
@@ -2773,6 +2804,13 @@
      "name": "Ventrilo",
      "domain": "ventrilo.ai",
      "first_funded": "2023-03-16",
+     "known_as": null
+    },
+    {
+     "id": "voldex.com",
+     "name": "Voldex",
+     "domain": "voldex.com",
+     "first_funded": "2022-05-12",
      "known_as": null
     },
     {
@@ -2867,6 +2905,20 @@
      "known_as": null
     },
     {
+     "id": "inngest.com",
+     "name": "Inngest",
+     "domain": "inngest.com",
+     "first_funded": "2023-12-18",
+     "known_as": null
+    },
+    {
+     "id": "kavak.com",
+     "name": "Kavak",
+     "domain": "kavak.com",
+     "first_funded": "2026-02-17",
+     "known_as": null
+    },
+    {
      "id": "larridin.com",
      "name": "Larridin",
      "domain": "larridin.com",
@@ -2902,23 +2954,9 @@
      "known_as": null
     },
     {
-     "id": "medium.com",
-     "name": "Medium",
-     "domain": "medium.com",
-     "first_funded": "2015-09-08",
-     "known_as": null
-    },
-    {
      "id": "mem.ai",
      "name": "Mem",
      "domain": "mem.ai",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "nx.app",
-     "name": "NX",
-     "domain": "nx.app",
      "first_funded": "",
      "known_as": null
     },
@@ -2941,13 +2979,6 @@
      "name": "Rasa",
      "domain": "rasa.com",
      "first_funded": "2020-06-08",
-     "known_as": null
-    },
-    {
-     "id": "reface.ai",
-     "name": "Reface",
-     "domain": "reface.ai",
-     "first_funded": "2020-12-02",
      "known_as": null
     },
     {
@@ -3018,13 +3049,6 @@
      "name": "Vaas",
      "domain": "getvaas.com",
      "first_funded": "2022-02-14",
-     "known_as": null
-    },
-    {
-     "id": "voldex.com",
-     "name": "Voldex",
-     "domain": "voldex.com",
-     "first_funded": "2022-05-12",
      "known_as": null
     },
     {
@@ -3294,6 +3318,13 @@
      "known_as": null
     },
     {
+     "id": "reface.ai",
+     "name": "Reface",
+     "domain": "reface.ai",
+     "first_funded": "2020-12-02",
+     "known_as": null
+    },
+    {
      "id": "sceneinfrastructure.com",
      "name": "Scene Infrastructure Co",
      "domain": "sceneinfrastructure.com",
@@ -3326,13 +3357,6 @@
      "name": "Wealthmore",
      "domain": "wealthmore.net",
      "first_funded": "2024-03-01",
-     "known_as": null
-    },
-    {
-     "id": "wingspan.app",
-     "name": "Wingspan",
-     "domain": "wingspan.app",
-     "first_funded": "2023-01-05",
      "known_as": null
     },
     {
@@ -3875,6 +3899,13 @@
      "known_as": null
     },
     {
+     "id": "isomorphiclabs.com",
+     "name": "Isomorphic Labs",
+     "domain": "isomorphiclabs.com",
+     "first_funded": "",
+     "known_as": "Isomorphic Labs"
+    },
+    {
      "id": "heyjarvie.com",
      "name": "Jarvie AI",
      "domain": "heyjarvie.com",
@@ -4026,6 +4057,13 @@
      "name": "Mayvenn",
      "domain": "mayvenn.com",
      "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "medium.com",
+     "name": "Medium",
+     "domain": "medium.com",
+     "first_funded": "2015-09-08",
      "known_as": null
     },
     {
@@ -4925,6 +4963,13 @@
      "known_as": "Westmag"
     },
     {
+     "id": "wingspan.app",
+     "name": "Wingspan",
+     "domain": "wingspan.app",
+     "first_funded": "2023-01-05",
+     "known_as": null
+    },
+    {
      "id": "world.org",
      "name": "World",
      "domain": "world.org",
@@ -5006,6 +5051,27 @@
      "name": "ternwheel",
      "domain": "ternwheel.com",
      "first_funded": "2025-03-04",
+     "known_as": null
+    },
+    {
+     "id": "kaon.bio",
+     "name": "Kaon",
+     "domain": "kaon.bio",
+     "first_funded": "2026-12-09",
+     "known_as": null
+    },
+    {
+     "id": "concept.dev",
+     "name": "Concept",
+     "domain": "concept.dev",
+     "first_funded": "2026-12-08",
+     "known_as": null
+    },
+    {
+     "id": "formal.ai",
+     "name": "Formal",
+     "domain": "formal.ai",
+     "first_funded": "2026-12-08",
      "known_as": null
     },
     {
@@ -6752,7 +6818,7 @@
    "kind": "wp_company",
    "note": "WordPress company feed with dates and founders",
    "partial": "",
-   "fetched_at": "2026-12-07T20:59:45.217731+00:00",
+   "fetched_at": "2026-12-15T04:01:42.758053+00:00",
    "count": 64,
    "tracked": 17,
    "overlap": 0.266,
@@ -7224,7 +7290,7 @@
    "kind": "wp_company",
    "note": "WordPress company feed; HQ and founding year in the body",
    "partial": "",
-   "fetched_at": "2026-12-07T20:59:45.217731+00:00",
+   "fetched_at": "2026-12-15T04:01:42.758053+00:00",
    "count": 102,
    "tracked": 58,
    "overlap": 0.569,
@@ -7960,7 +8026,7 @@
    "kind": "sanity",
    "note": "Public Sanity dataset: websiteURL, foundedYear, founder",
    "partial": "",
-   "fetched_at": "2026-12-07T20:59:45.217731+00:00",
+   "fetched_at": "2026-12-15T04:01:42.758053+00:00",
    "count": 55,
    "tracked": 39,
    "overlap": 0.709,
@@ -8367,7 +8433,7 @@
    "kind": "getro",
    "note": "Getro job board (~375); fallback: Webflow cards with the site in a hidden anchor",
    "partial": "",
-   "fetched_at": "2026-12-07T20:59:45.217731+00:00",
+   "fetched_at": "2026-12-15T04:01:42.758053+00:00",
    "count": 379,
    "tracked": 49,
    "overlap": 0.129,
@@ -8376,10 +8442,10 @@
    "new_names": [],
    "candidates": 80,
    "rejected_by_bar": {
-    "software or services outside hard tech": 37,
+    "software or services outside hard tech": 38,
     "the board's industry tags show no physical product": 108,
     "description shows no physical product": 49,
-    "software with no hard-tech field named": 45,
+    "software with no hard-tech field named": 44,
     "a co-investor, not a company": 8,
     "megacap / mega-private, deliberately untracked": 3
    },
@@ -11045,18 +11111,18 @@
    "kind": "getro",
    "note": "Getro job board (~189); fallback: 28 featured cards, names only",
    "partial": "",
-   "fetched_at": "2026-12-07T20:59:45.217731+00:00",
+   "fetched_at": "2026-12-15T04:01:42.758053+00:00",
    "count": 188,
    "tracked": 39,
    "overlap": 0.207,
    "new_this_run": 0,
    "baseline": false,
    "new_names": [],
-   "candidates": 57,
+   "candidates": 56,
    "rejected_by_bar": {
-    "description shows no physical product": 23,
+    "description shows no physical product": 25,
     "the board's industry tags show no physical product": 35,
-    "software with no hard-tech field named": 14,
+    "software with no hard-tech field named": 13,
     "a co-investor, not a company": 1,
     "software or services outside hard tech": 12,
     "megacap / mega-private, deliberately untracked": 7
@@ -12386,7 +12452,7 @@
    "kind": "getro",
    "note": "Getro job board (~50); fallback: homepage grid (13)",
    "partial": "",
-   "fetched_at": "2026-12-07T20:59:45.217731+00:00",
+   "fetched_at": "2026-12-15T04:01:42.758053+00:00",
    "count": 50,
    "tracked": 32,
    "overlap": 0.64,
@@ -12397,8 +12463,8 @@
    "rejected_by_bar": {
     "software with no hard-tech field named": 2,
     "the board's industry tags show no physical product": 2,
-    "description shows no physical product": 3,
-    "software or services outside hard tech": 1
+    "description shows no physical product": 2,
+    "software or services outside hard tech": 2
    },
    "holdings": [
     {
@@ -12452,7 +12518,7 @@
     },
     {
      "id": "asymmlabs.com",
-     "name": "Asymm",
+     "name": "Asymm Labs",
      "domain": "asymmlabs.com",
      "first_funded": "",
      "known_as": "Asymm"
@@ -12759,7 +12825,7 @@
    "kind": "links",
    "note": "",
    "partial": "",
-   "fetched_at": "2026-12-07T20:59:45.217731+00:00",
+   "fetched_at": "2026-12-15T04:01:42.758053+00:00",
    "count": 27,
    "tracked": 15,
    "overlap": 0.556,
@@ -12982,7 +13048,7 @@
     "a co-investor, not a company": 11,
     "description shows no physical product": 1
    },
-   "error": "parsed 22 holdings (last run: 55); the page or feed has probably changed",
+   "error": "parsed 20 holdings (last run: 55); the page or feed has probably changed",
    "stale_since": "2026-10-19T14:57:48.866169+00:00"
   },
   "Pax Ventures": {
@@ -12991,7 +13057,7 @@
    "kind": "links",
    "note": "",
    "partial": "",
-   "fetched_at": "2026-12-07T20:59:45.217731+00:00",
+   "fetched_at": "2026-12-15T04:01:42.758053+00:00",
    "count": 26,
    "tracked": 18,
    "overlap": 0.692,
@@ -13193,7 +13259,7 @@
    "kind": "links",
    "note": "",
    "partial": "",
-   "fetched_at": "2026-12-07T20:59:45.217731+00:00",
+   "fetched_at": "2026-12-15T04:01:42.758053+00:00",
    "count": 29,
    "tracked": 21,
    "overlap": 0.724,
@@ -13416,14 +13482,16 @@
    "kind": "links",
    "note": "",
    "partial": "",
-   "fetched_at": "2026-12-07T20:59:45.217731+00:00",
-   "count": 53,
+   "fetched_at": "2026-12-15T04:01:42.758053+00:00",
+   "count": 54,
    "tracked": 30,
-   "overlap": 0.566,
-   "new_this_run": 0,
+   "overlap": 0.556,
+   "new_this_run": 1,
    "baseline": false,
-   "new_names": [],
-   "candidates": 11,
+   "new_names": [
+    "beaconphotonics.com"
+   ],
+   "candidates": 12,
    "rejected_by_bar": {
     "description shows no physical product": 10,
     "megacap / mega-private, deliberately untracked": 1,
@@ -13478,6 +13546,13 @@
      "domain": "ayarlabs.com",
      "first_funded": "",
      "known_as": "Ayar Labs"
+    },
+    {
+     "id": "beaconphotonics.com",
+     "name": "",
+     "domain": "beaconphotonics.com",
+     "first_funded": "",
+     "known_as": null
     },
     {
      "id": "bodyport.com",
@@ -13809,7 +13884,7 @@
    "kind": "links",
    "note": "Space-only fund; ~100 companies",
    "partial": "",
-   "fetched_at": "2026-12-07T20:59:45.217731+00:00",
+   "fetched_at": "2026-12-15T04:01:42.758053+00:00",
    "count": 105,
    "tracked": 36,
    "overlap": 0.343,
@@ -14566,7 +14641,7 @@
    "kind": "links",
    "note": "",
    "partial": "",
-   "fetched_at": "2026-12-07T20:59:45.217731+00:00",
+   "fetched_at": "2026-12-15T04:01:42.758053+00:00",
    "count": 24,
    "tracked": 19,
    "overlap": 0.792,
@@ -14752,7 +14827,7 @@
    "kind": "links",
    "note": "",
    "partial": "",
-   "fetched_at": "2026-12-07T20:59:45.217731+00:00",
+   "fetched_at": "2026-12-15T04:01:42.758053+00:00",
    "count": 30,
    "tracked": 15,
    "overlap": 0.5,
@@ -14983,7 +15058,7 @@
    "kind": "links",
    "note": "Page shows the first 15 only; the rest load on click",
    "partial": "",
-   "fetched_at": "2026-12-07T20:59:45.217731+00:00",
+   "fetched_at": "2026-12-15T04:01:42.758053+00:00",
    "count": 15,
    "tracked": 9,
    "overlap": 0.6,
@@ -15108,7 +15183,7 @@
    "kind": "links",
    "note": "",
    "partial": "",
-   "fetched_at": "2026-12-07T20:59:45.217731+00:00",
+   "fetched_at": "2026-12-15T04:01:42.758053+00:00",
    "count": 14,
    "tracked": 4,
    "overlap": 0.286,
@@ -15236,15 +15311,8 @@
    "new_names": [],
    "candidates": 1,
    "rejected_by_bar": {},
-   "holdings": [
-    {
-     "id": "nscale.com",
-     "name": "Nscale Acquires AIP\u2019s Monarch Compute Campus",
-     "domain": "nscale.com",
-     "first_funded": "",
-     "known_as": null
-    }
-   ]
+   "error": "ValueError: parsed 0 holdings",
+   "stale_since": "2026-12-15T04:01:42.758053+00:00"
   },
   "Harpoon": {
    "name": "Harpoon Ventures",
@@ -15252,7 +15320,7 @@
    "kind": "slugs",
    "note": "Subpage slugs only",
    "partial": "",
-   "fetched_at": "2026-12-07T20:59:45.217731+00:00",
+   "fetched_at": "2026-12-15T04:01:42.758053+00:00",
    "count": 72,
    "tracked": 22,
    "overlap": 0.306,
@@ -15776,7 +15844,7 @@
    "kind": "slugs",
    "note": "Subpage slugs only",
    "partial": "",
-   "fetched_at": "2026-12-07T20:59:45.217731+00:00",
+   "fetched_at": "2026-12-15T04:01:42.758053+00:00",
    "count": 8,
    "tracked": 3,
    "overlap": 0.375,
@@ -15850,16 +15918,16 @@
    "kind": "slugs",
    "note": "",
    "partial": "",
-   "fetched_at": "2026-12-07T20:59:45.217731+00:00",
-   "count": 32,
+   "fetched_at": "2026-12-15T04:01:42.758053+00:00",
+   "count": 33,
    "tracked": 5,
-   "overlap": 0.156,
+   "overlap": 0.152,
    "new_this_run": 1,
    "baseline": false,
    "new_names": [
-    "Autoinference B25E7"
+    "Ludwig"
    ],
-   "candidates": 27,
+   "candidates": 28,
    "rejected_by_bar": {},
    "holdings": [
     {
@@ -16066,6 +16134,13 @@
      "known_as": null
     },
     {
+     "id": "n:ludwig",
+     "name": "Ludwig",
+     "domain": "",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
      "id": "n:muonspace",
      "name": "Muon Space",
      "domain": "",
@@ -16094,7 +16169,7 @@
    "kind": "cos_json",
    "note": "Bilal Zuberi's Menlo Park seed fund (AI x the physical world); 'PRIOR INVESTMENT' rows are the partners' deals at earlier firms and are skipped",
    "partial": "",
-   "fetched_at": "2026-12-07T20:59:45.217731+00:00",
+   "fetched_at": "2026-12-15T04:01:42.758053+00:00",
    "count": 8,
    "tracked": 5,
    "overlap": 0.625,
@@ -16170,7 +16245,7 @@
    "kind": "portfolio_cards",
    "note": "$100M pre-seed/seed fund anchored by OpenAI alumni; two public holdings in Nov 2026",
    "partial": "",
-   "fetched_at": "2026-12-07T20:59:45.217731+00:00",
+   "fetched_at": "2026-12-15T04:01:42.758053+00:00",
    "count": 2,
    "tracked": 1,
    "overlap": 0.5,
@@ -16204,18 +16279,18 @@
    "kind": "getro",
    "note": "Getro job board (~400); fallback: portfolio page links",
    "partial": "",
-   "fetched_at": "2026-12-07T20:59:45.217731+00:00",
-   "count": 330,
+   "fetched_at": "2026-12-15T04:01:42.758053+00:00",
+   "count": 331,
    "tracked": 47,
    "overlap": 0.142,
    "new_this_run": 1,
    "baseline": false,
    "new_names": [
-    "NOX METALS"
+    "Rex"
    ],
    "candidates": 0,
    "rejected_by_bar": {
-    "generalist fund: holdings only": 283
+    "generalist fund: holdings only": 284
    },
    "holdings": [
     {
@@ -17899,6 +17974,13 @@
      "known_as": null
     },
     {
+     "id": "getrex.app",
+     "name": "Rex",
+     "domain": "getrex.app",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
      "id": "rhoda.ai",
      "name": "Rhoda AI",
      "domain": "rhoda.ai",
@@ -18235,18 +18317,18 @@
      "known_as": null
     },
     {
-     "id": "tempo.fit",
-     "name": "Tempo",
-     "domain": "tempo.fit",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
      "id": "tempoenergy.com",
      "name": "Tempo",
      "domain": "tempoenergy.com",
      "first_funded": "",
      "known_as": "Tempo"
+    },
+    {
+     "id": "tempo.fit",
+     "name": "Tempo",
+     "domain": "tempo.fit",
+     "first_funded": "",
+     "known_as": null
     },
     {
      "id": "terawatt-technology.com",
@@ -18536,16 +18618,18 @@
    "kind": "consider",
    "note": "Consider job board (~255 with domains); fallback: sitemap company pages, domain-only",
    "partial": "",
-   "fetched_at": "2026-12-07T20:59:45.217731+00:00",
-   "count": 209,
+   "fetched_at": "2026-12-15T04:01:42.758053+00:00",
+   "count": 210,
    "tracked": 12,
    "overlap": 0.057,
-   "new_this_run": 0,
+   "new_this_run": 1,
    "baseline": false,
-   "new_names": [],
+   "new_names": [
+    "Serval"
+   ],
    "candidates": 0,
    "rejected_by_bar": {
-    "generalist fund: holdings only": 197
+    "generalist fund: holdings only": 198
    },
    "holdings": [
     {
@@ -18570,16 +18654,16 @@
      "known_as": null
     },
     {
-     "id": "harvey.ai",
-     "name": "Harvey",
-     "domain": "harvey.ai",
+     "id": "verkada.com",
+     "name": "Verkada",
+     "domain": "verkada.com",
      "first_funded": "",
      "known_as": null
     },
     {
-     "id": "verkada.com",
-     "name": "Verkada",
-     "domain": "verkada.com",
+     "id": "harvey.ai",
+     "name": "Harvey",
+     "domain": "harvey.ai",
      "first_funded": "",
      "known_as": null
     },
@@ -18619,9 +18703,9 @@
      "known_as": "Mach Industries"
     },
     {
-     "id": "cohesity.com",
-     "name": "Cohesity",
-     "domain": "cohesity.com",
+     "id": "reddit.com",
+     "name": "reddit",
+     "domain": "reddit.com",
      "first_funded": "",
      "known_as": null
     },
@@ -18633,11 +18717,18 @@
      "known_as": null
     },
     {
-     "id": "reddit.com",
-     "name": "reddit",
-     "domain": "reddit.com",
+     "id": "figma.com",
+     "name": "Figma",
+     "domain": "figma.com",
      "first_funded": "",
      "known_as": null
+    },
+    {
+     "id": "boringcompany.com",
+     "name": "The Boring Company",
+     "domain": "boringcompany.com",
+     "first_funded": "",
+     "known_as": "The Boring Company"
     },
     {
      "id": "graphcore.ai",
@@ -18654,16 +18745,9 @@
      "known_as": null
     },
     {
-     "id": "boringcompany.com",
-     "name": "The Boring Company",
-     "domain": "boringcompany.com",
-     "first_funded": "",
-     "known_as": "The Boring Company"
-    },
-    {
-     "id": "figma.com",
-     "name": "Figma",
-     "domain": "figma.com",
+     "id": "instacart.com",
+     "name": "Instacart",
+     "domain": "instacart.com",
      "first_funded": "",
      "known_as": null
     },
@@ -18675,44 +18759,9 @@
      "known_as": null
     },
     {
-     "id": "rogo.com",
-     "name": "Rogo",
-     "domain": "rogo.com",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "instacart.com",
-     "name": "Instacart",
-     "domain": "instacart.com",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "fireworks.ai",
-     "name": "Fireworks AI",
-     "domain": "fireworks.ai",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
      "id": "langchain.com",
      "name": "LangChain",
      "domain": "langchain.com",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "chainguard.dev",
-     "name": "Chainguard",
-     "domain": "chainguard.dev",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "wiz.io",
-     "name": "Wiz",
-     "domain": "wiz.io",
      "first_funded": "",
      "known_as": null
     },
@@ -18724,16 +18773,23 @@
      "known_as": null
     },
     {
-     "id": "servicetitan.com",
-     "name": "ServiceTitan",
-     "domain": "servicetitan.com",
+     "id": "fireworks.ai",
+     "name": "Fireworks AI",
+     "domain": "fireworks.ai",
      "first_funded": "",
      "known_as": null
     },
     {
-     "id": "n8n.io",
-     "name": "n8n.io",
-     "domain": "n8n.io",
+     "id": "rogo.com",
+     "name": "Rogo",
+     "domain": "rogo.com",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "chainguard.dev",
+     "name": "Chainguard",
+     "domain": "chainguard.dev",
      "first_funded": "",
      "known_as": null
     },
@@ -18745,9 +18801,9 @@
      "known_as": null
     },
     {
-     "id": "upway.shop",
-     "name": "Upway",
-     "domain": "upway.shop",
+     "id": "wiz.io",
+     "name": "Wiz",
+     "domain": "wiz.io",
      "first_funded": "",
      "known_as": null
     },
@@ -18759,9 +18815,23 @@
      "known_as": "Aurora Innovation"
     },
     {
-     "id": "gong.io",
-     "name": "Gong",
-     "domain": "gong.io",
+     "id": "n8n.io",
+     "name": "n8n.io",
+     "domain": "n8n.io",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "upway.shop",
+     "name": "Upway",
+     "domain": "upway.shop",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "servicetitan.com",
+     "name": "ServiceTitan",
+     "domain": "servicetitan.com",
      "first_funded": "",
      "known_as": null
     },
@@ -18769,13 +18839,6 @@
      "id": "commure.com",
      "name": "Commure",
      "domain": "commure.com",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "faire.com",
-     "name": "Faire Wholesale, Inc.",
-     "domain": "faire.com",
      "first_funded": "",
      "known_as": null
     },
@@ -18794,9 +18857,23 @@
      "known_as": null
     },
     {
-     "id": "cresta.com",
-     "name": "Cresta",
-     "domain": "cresta.com",
+     "id": "serval.com",
+     "name": "Serval",
+     "domain": "serval.com",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "gong.io",
+     "name": "Gong",
+     "domain": "gong.io",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "faire.com",
+     "name": "Faire Wholesale, Inc.",
+     "domain": "faire.com",
      "first_funded": "",
      "known_as": null
     },
@@ -18815,23 +18892,9 @@
      "known_as": null
     },
     {
-     "id": "benchling.com",
-     "name": "Benchling",
-     "domain": "benchling.com",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "vanta.com",
-     "name": "Vanta",
-     "domain": "vanta.com",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "alkira.com",
-     "name": "Alkira",
-     "domain": "alkira.com",
+     "id": "cresta.com",
+     "name": "Cresta",
+     "domain": "cresta.com",
      "first_funded": "",
      "known_as": null
     },
@@ -18843,9 +18906,23 @@
      "known_as": null
     },
     {
-     "id": "thumbtack.com",
-     "name": "Thumbtack",
-     "domain": "thumbtack.com",
+     "id": "benchling.com",
+     "name": "Benchling",
+     "domain": "benchling.com",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "alkira.com",
+     "name": "Alkira",
+     "domain": "alkira.com",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "vanta.com",
+     "name": "Vanta",
+     "domain": "vanta.com",
      "first_funded": "",
      "known_as": null
     },
@@ -18857,9 +18934,16 @@
      "known_as": null
     },
     {
-     "id": "rox.com",
-     "name": "Rox",
-     "domain": "rox.com",
+     "id": "kalshi.com",
+     "name": "Kalshi",
+     "domain": "kalshi.com",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "hex.tech",
+     "name": "Hex Technologies",
+     "domain": "hex.tech",
      "first_funded": "",
      "known_as": null
     },
@@ -18871,27 +18955,6 @@
      "known_as": null
     },
     {
-     "id": "kalshi.com",
-     "name": "Kalshi",
-     "domain": "kalshi.com",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "thatgamecompany.com",
-     "name": "thatgamecompany",
-     "domain": "thatgamecompany.com",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "traderepublic.com",
-     "name": "Trade Republic",
-     "domain": "traderepublic.com",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
      "id": "flowengineering.com",
      "name": "Flow Engineering",
      "domain": "flowengineering.com",
@@ -18899,16 +18962,9 @@
      "known_as": null
     },
     {
-     "id": "apollo.io",
-     "name": "Apollo",
-     "domain": "apollo.io",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "arqfinance.com",
-     "name": "ARQ",
-     "domain": "arqfinance.com",
+     "id": "rox.com",
+     "name": "Rox",
+     "domain": "rox.com",
      "first_funded": "",
      "known_as": null
     },
@@ -18920,37 +18976,16 @@
      "known_as": null
     },
     {
-     "id": "rappi.com",
-     "name": "Rappi",
-     "domain": "rappi.com",
+     "id": "thumbtack.com",
+     "name": "Thumbtack",
+     "domain": "thumbtack.com",
      "first_funded": "",
      "known_as": null
     },
     {
-     "id": "listenlabs.ai",
-     "name": "Listen Labs",
-     "domain": "listenlabs.ai",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "rob.co",
-     "name": "RobCo",
-     "domain": "rob.co",
-     "first_funded": "",
-     "known_as": "RobCo"
-    },
-    {
-     "id": "mavenclinic.com",
-     "name": "Maven Clinic",
-     "domain": "mavenclinic.com",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "dust.tt",
-     "name": "Dust",
-     "domain": "dust.tt",
+     "id": "thatgamecompany.com",
+     "name": "thatgamecompany",
+     "domain": "thatgamecompany.com",
      "first_funded": "",
      "known_as": null
     },
@@ -18962,6 +18997,34 @@
      "known_as": null
     },
     {
+     "id": "apollo.io",
+     "name": "Apollo",
+     "domain": "apollo.io",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "listenlabs.ai",
+     "name": "Listen Labs",
+     "domain": "listenlabs.ai",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "rappi.com",
+     "name": "Rappi",
+     "domain": "rappi.com",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "traderepublic.com",
+     "name": "Trade Republic",
+     "domain": "traderepublic.com",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
      "id": "finchlegal.com",
      "name": "Finch",
      "domain": "finchlegal.com",
@@ -18969,9 +19032,16 @@
      "known_as": null
     },
     {
-     "id": "clipboardhealth.com",
-     "name": "Clipboard Health",
-     "domain": "clipboardhealth.com",
+     "id": "arqfinance.com",
+     "name": "ARQ",
+     "domain": "arqfinance.com",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "dust.tt",
+     "name": "Dust",
+     "domain": "dust.tt",
      "first_funded": "",
      "known_as": null
     },
@@ -18983,25 +19053,25 @@
      "known_as": null
     },
     {
-     "id": "linear.app",
-     "name": "Linear",
-     "domain": "linear.app",
+     "id": "mavenclinic.com",
+     "name": "Maven Clinic",
+     "domain": "mavenclinic.com",
      "first_funded": "",
      "known_as": null
     },
     {
-     "id": "getenter.ai",
-     "name": "Enter",
-     "domain": "getenter.ai",
+     "id": "clipboardhealth.com",
+     "name": "Clipboard Health",
+     "domain": "clipboardhealth.com",
      "first_funded": "",
      "known_as": null
     },
     {
-     "id": "traversal.com",
-     "name": "Traversal",
-     "domain": "traversal.com",
+     "id": "rob.co",
+     "name": "RobCo",
+     "domain": "rob.co",
      "first_funded": "",
-     "known_as": null
+     "known_as": "RobCo"
     },
     {
      "id": "tacto.ai",
@@ -19011,37 +19081,9 @@
      "known_as": null
     },
     {
-     "id": "versa-networks.com",
-     "name": "Versa Networks",
-     "domain": "versa-networks.com",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "eon.io",
-     "name": "Eon.io",
-     "domain": "eon.io",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "zafran.io",
-     "name": "Zafran Security",
-     "domain": "zafran.io",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "productboard.com",
-     "name": "Productboard",
-     "domain": "productboard.com",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "strava.com",
-     "name": "Strava",
-     "domain": "strava.com",
+     "id": "linear.app",
+     "name": "Linear",
+     "domain": "linear.app",
      "first_funded": "",
      "known_as": null
     },
@@ -19053,16 +19095,72 @@
      "known_as": null
     },
     {
-     "id": "crosby.ai",
-     "name": "Crosby",
-     "domain": "crosby.ai",
+     "id": "ridezum.com",
+     "name": "Zum",
+     "domain": "ridezum.com",
      "first_funded": "",
      "known_as": null
     },
     {
-     "id": "island.io",
-     "name": "Island",
-     "domain": "island.io",
+     "id": "zafran.io",
+     "name": "Zafran Security",
+     "domain": "zafran.io",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "versa-networks.com",
+     "name": "Versa Networks",
+     "domain": "versa-networks.com",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "getenter.ai",
+     "name": "Enter",
+     "domain": "getenter.ai",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "productboard.com",
+     "name": "Productboard",
+     "domain": "productboard.com",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "eon.io",
+     "name": "Eon.io",
+     "domain": "eon.io",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "ironcladapp.com",
+     "name": "Ironclad",
+     "domain": "ironcladapp.com",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "traversal.com",
+     "name": "Traversal",
+     "domain": "traversal.com",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "strava.com",
+     "name": "Strava",
+     "domain": "strava.com",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "crosby.ai",
+     "name": "Crosby",
+     "domain": "crosby.ai",
      "first_funded": "",
      "known_as": null
     },
@@ -19081,20 +19179,6 @@
      "known_as": null
     },
     {
-     "id": "ridezum.com",
-     "name": "Zum",
-     "domain": "ridezum.com",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "ironcladapp.com",
-     "name": "Ironclad",
-     "domain": "ironcladapp.com",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
      "id": "forter.com",
      "name": "Forter",
      "domain": "forter.com",
@@ -19102,16 +19186,16 @@
      "known_as": null
     },
     {
-     "id": "cultureamp.com",
-     "name": "Culture AMP",
-     "domain": "cultureamp.com",
+     "id": "island.io",
+     "name": "Island",
+     "domain": "island.io",
      "first_funded": "",
      "known_as": null
     },
     {
-     "id": "bigpanda.io",
-     "name": "BigPanda",
-     "domain": "bigpanda.io",
+     "id": "dashlane.com",
+     "name": "Dashlane",
+     "domain": "dashlane.com",
      "first_funded": "",
      "known_as": null
     },
@@ -19130,9 +19214,16 @@
      "known_as": null
     },
     {
-     "id": "middesk.com",
-     "name": "Middesk",
-     "domain": "middesk.com",
+     "id": "cultureamp.com",
+     "name": "Culture AMP",
+     "domain": "cultureamp.com",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "bigpanda.io",
+     "name": "BigPanda",
+     "domain": "bigpanda.io",
      "first_funded": "",
      "known_as": null
     },
@@ -19144,46 +19235,11 @@
      "known_as": null
     },
     {
-     "id": "outreach.io",
-     "name": "Outreach.io",
-     "domain": "outreach.io",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
      "id": "reflectorbital.com",
      "name": "Reflect Orbital",
      "domain": "reflectorbital.com",
      "first_funded": "",
      "known_as": "Reflect Orbital"
-    },
-    {
-     "id": "dashlane.com",
-     "name": "Dashlane",
-     "domain": "dashlane.com",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "ricursive.com",
-     "name": "Ricursive Intelligence",
-     "domain": "ricursive.com",
-     "first_funded": "",
-     "known_as": "Ricursive Intelligence"
-    },
-    {
-     "id": "dominodatalab.com",
-     "name": "Domino Data Lab",
-     "domain": "dominodatalab.com",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "zefir.fr",
-     "name": "Zefir",
-     "domain": "zefir.fr",
-     "first_funded": "",
-     "known_as": null
     },
     {
      "id": "semgrep.dev",
@@ -19193,16 +19249,9 @@
      "known_as": null
     },
     {
-     "id": "salt.security",
-     "name": "Salt Security",
-     "domain": "salt.security",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "glossier.com",
-     "name": "Glossier",
-     "domain": "glossier.com",
+     "id": "middesk.com",
+     "name": "Middesk",
+     "domain": "middesk.com",
      "first_funded": "",
      "known_as": null
     },
@@ -19214,9 +19263,37 @@
      "known_as": null
     },
     {
-     "id": "anrok.com",
-     "name": "Anrok",
-     "domain": "anrok.com",
+     "id": "salt.security",
+     "name": "Salt Security",
+     "domain": "salt.security",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "ricursive.com",
+     "name": "Ricursive Intelligence",
+     "domain": "ricursive.com",
+     "first_funded": "",
+     "known_as": "Ricursive Intelligence"
+    },
+    {
+     "id": "zefir.fr",
+     "name": "Zefir",
+     "domain": "zefir.fr",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "wonolo.com",
+     "name": "Wonolo",
+     "domain": "wonolo.com",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "vise.com",
+     "name": "Vise",
+     "domain": "vise.com",
      "first_funded": "",
      "known_as": null
     },
@@ -19228,16 +19305,16 @@
      "known_as": null
     },
     {
-     "id": "pydantic.dev",
-     "name": "Pydantic",
-     "domain": "pydantic.dev",
+     "id": "outreach.io",
+     "name": "Outreach.io",
+     "domain": "outreach.io",
      "first_funded": "",
      "known_as": null
     },
     {
-     "id": "draftea.com",
-     "name": "Draftea",
-     "domain": "draftea.com",
+     "id": "dominodatalab.com",
+     "name": "Domino Data Lab",
+     "domain": "dominodatalab.com",
      "first_funded": "",
      "known_as": null
     },
@@ -19256,9 +19333,23 @@
      "known_as": null
     },
     {
-     "id": "wonolo.com",
-     "name": "Wonolo",
-     "domain": "wonolo.com",
+     "id": "remote.com",
+     "name": "Remote",
+     "domain": "remote.com",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "pydantic.dev",
+     "name": "Pydantic",
+     "domain": "pydantic.dev",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "draftea.com",
+     "name": "Draftea",
+     "domain": "draftea.com",
      "first_funded": "",
      "known_as": null
     },
@@ -19270,23 +19361,9 @@
      "known_as": null
     },
     {
-     "id": "sourcegraph.com",
-     "name": "Sourcegraph",
-     "domain": "sourcegraph.com",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
      "id": "prelude.org",
      "name": "Prelude",
      "domain": "prelude.org",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "dollskill.com",
-     "name": "Dolls Kill",
-     "domain": "dollskill.com",
      "first_funded": "",
      "known_as": null
     },
@@ -19298,30 +19375,9 @@
      "known_as": null
     },
     {
-     "id": "huggingface.co",
-     "name": "Hugging Face",
-     "domain": "huggingface.co",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "two.inc",
-     "name": "Two (FKA Tillit)",
-     "domain": "two.inc",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "squint.ai",
-     "name": "Squint",
-     "domain": "squint.ai",
-     "first_funded": "",
-     "known_as": "Squint"
-    },
-    {
-     "id": "remote.com",
-     "name": "Remote",
-     "domain": "remote.com",
+     "id": "sourcegraph.com",
+     "name": "Sourcegraph",
+     "domain": "sourcegraph.com",
      "first_funded": "",
      "known_as": null
     },
@@ -19333,11 +19389,60 @@
      "known_as": null
     },
     {
+     "id": "glossier.com",
+     "name": "Glossier",
+     "domain": "glossier.com",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "dollskill.com",
+     "name": "Dolls Kill",
+     "domain": "dollskill.com",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "ledgy.com",
+     "name": "Ledgy",
+     "domain": "ledgy.com",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "houzz.com",
+     "name": "Houzz",
+     "domain": "houzz.com",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "anrok.com",
+     "name": "Anrok",
+     "domain": "anrok.com",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
      "id": "evervault.com",
      "name": "Evervault",
      "domain": "evervault.com",
      "first_funded": "",
      "known_as": null
+    },
+    {
+     "id": "xbow.com",
+     "name": "XBOW",
+     "domain": "xbow.com",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "squint.ai",
+     "name": "Squint",
+     "domain": "squint.ai",
+     "first_funded": "",
+     "known_as": "Squint"
     },
     {
      "id": "privy.io",
@@ -19361,16 +19466,9 @@
      "known_as": null
     },
     {
-     "id": "ledgy.com",
-     "name": "Ledgy",
-     "domain": "ledgy.com",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "houzz.com",
-     "name": "Houzz",
-     "domain": "houzz.com",
+     "id": "huggingface.co",
+     "name": "Hugging Face",
+     "domain": "huggingface.co",
      "first_funded": "",
      "known_as": null
     },
@@ -19389,23 +19487,16 @@
      "known_as": null
     },
     {
-     "id": "xentral.com",
-     "name": "Xentral",
-     "domain": "xentral.com",
+     "id": "bolt.eu",
+     "name": "Bolt",
+     "domain": "bolt.eu",
      "first_funded": "",
      "known_as": null
     },
     {
-     "id": "zapier.com",
-     "name": "Zapier",
-     "domain": "zapier.com",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "xbow.com",
-     "name": "XBOW",
-     "domain": "xbow.com",
+     "id": "two.inc",
+     "name": "Two (FKA Tillit)",
+     "domain": "two.inc",
      "first_funded": "",
      "known_as": null
     },
@@ -19424,16 +19515,16 @@
      "known_as": null
     },
     {
-     "id": "frontapp.com",
-     "name": "Front",
-     "domain": "frontapp.com",
+     "id": "fintual.cl",
+     "name": "Fintual",
+     "domain": "fintual.cl",
      "first_funded": "",
      "known_as": null
     },
     {
-     "id": "delphi.ai",
-     "name": "Delphi",
-     "domain": "delphi.ai",
+     "id": "cortex.io",
+     "name": "Cortex",
+     "domain": "cortex.io",
      "first_funded": "",
      "known_as": null
     },
@@ -19445,23 +19536,16 @@
      "known_as": null
     },
     {
-     "id": "ampsortation.com",
-     "name": "AMP Sortation",
-     "domain": "ampsortation.com",
+     "id": "zapier.com",
+     "name": "Zapier",
+     "domain": "zapier.com",
      "first_funded": "",
-     "known_as": "AMP Robotics"
+     "known_as": null
     },
     {
      "id": "warp.dev",
      "name": "Warp",
      "domain": "warp.dev",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "pilot.com",
-     "name": "Pilot",
-     "domain": "pilot.com",
      "first_funded": "",
      "known_as": null
     },
@@ -19480,6 +19564,13 @@
      "known_as": null
     },
     {
+     "id": "frontapp.com",
+     "name": "Front",
+     "domain": "frontapp.com",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
      "id": "getfreed.ai",
      "name": "Freed",
      "domain": "getfreed.ai",
@@ -19487,9 +19578,9 @@
      "known_as": null
     },
     {
-     "id": "doppler.com",
-     "name": "Doppler",
-     "domain": "doppler.com",
+     "id": "pilot.com",
+     "name": "Pilot",
+     "domain": "pilot.com",
      "first_funded": "",
      "known_as": null
     },
@@ -19501,23 +19592,16 @@
      "known_as": null
     },
     {
-     "id": "noom.com",
-     "name": "Noom",
-     "domain": "noom.com",
+     "id": "ampsortation.com",
+     "name": "AMP Sortation",
+     "domain": "ampsortation.com",
      "first_funded": "",
-     "known_as": null
+     "known_as": "AMP Robotics"
     },
     {
-     "id": "fintual.cl",
-     "name": "Fintual",
-     "domain": "fintual.cl",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "cortex.io",
-     "name": "Cortex",
-     "domain": "cortex.io",
+     "id": "xentral.com",
+     "name": "Xentral",
+     "domain": "xentral.com",
      "first_funded": "",
      "known_as": null
     },
@@ -19543,37 +19627,9 @@
      "known_as": null
     },
     {
-     "id": "jitx.com",
-     "name": "JITx",
-     "domain": "jitx.com",
-     "first_funded": "",
-     "known_as": "JITX"
-    },
-    {
-     "id": "biomodal.com",
-     "name": "biomodal",
-     "domain": "biomodal.com",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "veed.io",
-     "name": "VEED.IO",
-     "domain": "veed.io",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "summerhealth.com",
-     "name": "Summer Health",
-     "domain": "summerhealth.com",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "starkware.co",
-     "name": "StarkWare",
-     "domain": "starkware.co",
+     "id": "noom.com",
+     "name": "Noom",
+     "domain": "noom.com",
      "first_funded": "",
      "known_as": null
     },
@@ -19585,9 +19641,44 @@
      "known_as": null
     },
     {
+     "id": "jitx.com",
+     "name": "JITx",
+     "domain": "jitx.com",
+     "first_funded": "",
+     "known_as": "JITX"
+    },
+    {
+     "id": "doppler.com",
+     "name": "Doppler",
+     "domain": "doppler.com",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "tourlane.com",
+     "name": "Tourlane",
+     "domain": "tourlane.com",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "summerhealth.com",
+     "name": "Summer Health",
+     "domain": "summerhealth.com",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
      "id": "layerzero.network",
      "name": "LayerZero Labs",
      "domain": "layerzero.network",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "graphiant.com",
+     "name": "Graphiant",
+     "domain": "graphiant.com",
      "first_funded": "",
      "known_as": null
     },
@@ -19606,6 +19697,20 @@
      "known_as": null
     },
     {
+     "id": "delphi.ai",
+     "name": "Delphi",
+     "domain": "delphi.ai",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "clickatell.com",
+     "name": "Clickatell",
+     "domain": "clickatell.com",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
      "id": "100thieves.com",
      "name": "100 Thieves",
      "domain": "100thieves.com",
@@ -19620,13 +19725,6 @@
      "known_as": null
     },
     {
-     "id": "tourlane.com",
-     "name": "Tourlane",
-     "domain": "tourlane.com",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
      "id": "getsunday.com",
      "name": "Sunday",
      "domain": "getsunday.com",
@@ -19634,23 +19732,9 @@
      "known_as": null
     },
     {
-     "id": "picsart.com",
-     "name": "PicsArt",
-     "domain": "picsart.com",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
      "id": "thecommons.earth",
      "name": "Commons",
      "domain": "thecommons.earth",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "graphiant.com",
-     "name": "Graphiant",
-     "domain": "graphiant.com",
      "first_funded": "",
      "known_as": null
     },
@@ -19669,9 +19753,9 @@
      "known_as": null
     },
     {
-     "id": "clickatell.com",
-     "name": "Clickatell",
-     "domain": "clickatell.com",
+     "id": "biomodal.com",
+     "name": "biomodal",
+     "domain": "biomodal.com",
      "first_funded": "",
      "known_as": null
     },
@@ -19679,6 +19763,13 @@
      "id": "meeno.com",
      "name": "Meeno",
      "domain": "meeno.com",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "247.ai",
+     "name": "[24]7.ai",
+     "domain": "247.ai",
      "first_funded": "",
      "known_as": null
     },
@@ -19697,9 +19788,9 @@
      "known_as": null
     },
     {
-     "id": "vise.com",
-     "name": "Vise",
-     "domain": "vise.com",
+     "id": "veed.io",
+     "name": "VEED.IO",
+     "domain": "veed.io",
      "first_funded": "",
      "known_as": null
     },
@@ -19739,6 +19830,13 @@
      "known_as": null
     },
     {
+     "id": "starkware.co",
+     "name": "StarkWare",
+     "domain": "starkware.co",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
      "id": "stairwell.com",
      "name": "Stairwell",
      "domain": "stairwell.com",
@@ -19770,6 +19868,13 @@
      "id": "pocketgems.com",
      "name": "Pocket Gems",
      "domain": "pocketgems.com",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
+     "id": "picsart.com",
+     "name": "PicsArt",
+     "domain": "picsart.com",
      "first_funded": "",
      "known_as": null
     },
@@ -19865,13 +19970,6 @@
      "known_as": null
     },
     {
-     "id": "hex.tech",
-     "name": "Hex Technologies",
-     "domain": "hex.tech",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
      "id": "goodeggs.com",
      "name": "Good Eggs",
      "domain": "goodeggs.com",
@@ -19921,6 +20019,13 @@
      "known_as": null
     },
     {
+     "id": "cohesity.com",
+     "name": "Cohesity",
+     "domain": "cohesity.com",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
      "id": "clari.com",
      "name": "Clari",
      "domain": "clari.com",
@@ -19945,13 +20050,6 @@
      "id": "supernova.ai",
      "name": "Supernova AI",
      "domain": "supernova.ai",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "bolt.eu",
-     "name": "Bolt",
-     "domain": "bolt.eu",
      "first_funded": "",
      "known_as": null
     },
@@ -20003,13 +20101,6 @@
      "domain": "aalto.com",
      "first_funded": "",
      "known_as": null
-    },
-    {
-     "id": "247.ai",
-     "name": "[24]7.ai",
-     "domain": "247.ai",
-     "first_funded": "",
-     "known_as": null
     }
    ]
   },
@@ -20019,7 +20110,7 @@
    "kind": "links",
    "note": "",
    "partial": "",
-   "fetched_at": "2026-12-07T20:59:45.217731+00:00",
+   "fetched_at": "2026-12-15T04:01:42.758053+00:00",
    "count": 36,
    "tracked": 8,
    "overlap": 0.222,
@@ -20291,10 +20382,10 @@
    "kind": "links",
    "note": "",
    "partial": "",
-   "fetched_at": "2026-12-07T20:59:45.217731+00:00",
-   "count": 46,
-   "tracked": 12,
-   "overlap": 0.261,
+   "fetched_at": "2026-12-15T04:01:42.758053+00:00",
+   "count": 45,
+   "tracked": 11,
+   "overlap": 0.244,
    "new_this_run": 0,
    "baseline": false,
    "new_names": [],
@@ -20514,13 +20605,6 @@
      "known_as": "The Bot Company"
     },
     {
-     "id": "flocksafety.com",
-     "name": "",
-     "domain": "flocksafety.com",
-     "first_funded": "",
-     "known_as": "Flock Safety"
-    },
-    {
      "id": "crusoe.ai",
      "name": "",
      "domain": "crusoe.ai",
@@ -20633,7 +20717,7 @@
    "kind": "links",
    "note": "",
    "partial": "",
-   "fetched_at": "2026-12-07T20:59:45.217731+00:00",
+   "fetched_at": "2026-12-15T04:01:42.758053+00:00",
    "count": 93,
    "tracked": 9,
    "overlap": 0.097,
@@ -21304,15 +21388,13 @@
    "kind": "links",
    "note": "Kevin Ryan's NYC studio; ~140 cards (aria-label names), mostly software and healthcare",
    "partial": "",
-   "fetched_at": "2026-12-07T20:59:45.217731+00:00",
+   "fetched_at": "2026-12-15T04:01:42.758053+00:00",
    "count": 148,
    "tracked": 11,
    "overlap": 0.074,
-   "new_this_run": 1,
+   "new_this_run": 0,
    "baseline": false,
-   "new_names": [
-    "368 Broome"
-   ],
+   "new_names": [],
    "candidates": 0,
    "rejected_by_bar": {
     "generalist fund: holdings only": 137
@@ -28941,6 +29023,13 @@
    "description": "Variadic is an open-source company building best-in-class tooling for humans and agents.",
    "fetched": "2026-12-07",
    "final_url": "https://variadic.sh/",
+   "status": 200
+  },
+  "beaconphotonics.com": {
+   "title": "Beacon Photonics",
+   "description": "High-performance lasers, designed to scale.",
+   "fetched": "2026-12-15",
+   "final_url": "https://www.beaconphotonics.com/",
    "status": 200
   }
  }
