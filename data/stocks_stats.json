@@ -1,115 +1,115 @@
 {
-  "totalMarketCap": "$5.74T",
+  "totalMarketCap": "$5.60T",
   "companiesTracked": 34,
   "sectorPerformance": {
     "ai": {
       "gainers": 1,
       "losers": 0,
-      "avg_change": 1.41,
+      "avg_change": 1.18,
       "count": 1
     },
     "space": {
-      "gainers": 8,
-      "losers": 0,
-      "avg_change": 1.67,
+      "gainers": 2,
+      "losers": 6,
+      "avg_change": -3.25,
       "count": 8
     },
     "autonomous": {
-      "gainers": 1,
-      "losers": 6,
-      "avg_change": -0.89,
+      "gainers": 2,
+      "losers": 5,
+      "avg_change": -3.97,
       "count": 7
     },
     "nuclear": {
-      "gainers": 1,
-      "losers": 2,
-      "avg_change": -1.22,
+      "gainers": 0,
+      "losers": 3,
+      "avg_change": -2.96,
       "count": 3
     },
     "climate": {
-      "gainers": 3,
-      "losers": 1,
-      "avg_change": 2.08,
+      "gainers": 0,
+      "losers": 4,
+      "avg_change": -2.58,
       "count": 4
     },
     "quantum": {
       "gainers": 3,
       "losers": 0,
-      "avg_change": 2.19,
+      "avg_change": 4.55,
       "count": 3
     },
     "biotech": {
-      "gainers": 2,
-      "losers": 1,
-      "avg_change": 0.86,
+      "gainers": 1,
+      "losers": 2,
+      "avg_change": -1.11,
       "count": 3
     },
     "transportation": {
-      "gainers": 2,
-      "losers": 0,
-      "avg_change": 2.45,
+      "gainers": 1,
+      "losers": 1,
+      "avg_change": -0.8,
       "count": 2
     },
     "chips": {
       "gainers": 2,
       "losers": 1,
-      "avg_change": 2.04,
+      "avg_change": 0.03,
       "count": 3
     }
   },
   "topGainers": [
     [
-      "277810.KQ",
-      "Rainbow Robotics",
-      7.98
-    ],
-    [
-      "TE",
-      "T1 Energy",
-      5.02
-    ],
-    [
-      "ALAB",
-      "Astera Labs",
-      4.61
-    ],
-    [
-      "TSLA",
-      "Tesla",
-      3.93
-    ],
-    [
-      "RKLB",
-      "Rocket Lab",
-      3.46
-    ]
-  ],
-  "topLosers": [
-    [
-      "SMR",
-      "NuScale Power",
-      -1.29
-    ],
-    [
-      "OKLO",
-      "Oklo",
-      -2.5
-    ],
-    [
-      "IDEAFORGE.NS",
-      "ideaForge",
-      -2.53
-    ],
-    [
-      "EVTL",
-      "Vertical Aerospace",
-      -3.0
+      "RGTI",
+      "Rigetti Computing",
+      7.11
     ],
     [
       "DRSHF",
       "DroneShield",
-      -6.92
+      4.88
+    ],
+    [
+      "IONQ",
+      "IonQ",
+      4.79
+    ],
+    [
+      "IDEAFORGE.NS",
+      "ideaForge",
+      2.62
+    ],
+    [
+      "ALAB",
+      "Astera Labs",
+      1.88
     ]
   ],
-  "lastUpdated": "2026-12-15 14:46:02"
+  "topLosers": [
+    [
+      "JOBY",
+      "Joby Aviation",
+      -7.12
+    ],
+    [
+      "EVTL",
+      "Vertical Aerospace",
+      -7.71
+    ],
+    [
+      "277810.KQ",
+      "Rainbow Robotics",
+      -8.05
+    ],
+    [
+      "ACHR",
+      "Archer Aviation",
+      -8.08
+    ],
+    [
+      "ASRHF",
+      "Astroscale",
+      -12.46
+    ]
+  ],
+  "lastUpdated": "2026-12-16 09:00:12"
 }
