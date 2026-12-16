@@ -2,7 +2,7 @@
   {
     "company": "SpaceX",
     "type": "media_buzz",
-    "detail": "13 recent articles",
+    "detail": "11 recent articles",
     "strength": 4,
     "date": "2026-12-16"
   },
@@ -43,6 +43,13 @@
   },
   {
     "company": "Intuitive Machines",
+    "type": "stock_movement",
+    "detail": "-4.0% down",
+    "strength": 2,
+    "date": "2026-12-16"
+  },
+  {
+    "company": "Intuitive Machines",
     "type": "gov_traction",
     "detail": "14 contracts",
     "strength": 2,
@@ -70,9 +77,9 @@
     "date": "2026-12-16"
   },
   {
-    "company": "Rainbow Robotics",
+    "company": "Rigetti Computing",
     "type": "stock_movement",
-    "detail": "+8.0% up",
+    "detail": "+7.1% up",
     "strength": 2,
     "date": "2026-12-16"
   },
@@ -94,13 +101,6 @@
     "company": "Skydio",
     "type": "gov_traction",
     "detail": "64 contracts",
-    "strength": 2,
-    "date": "2026-12-16"
-  },
-  {
-    "company": "T1 Energy",
-    "type": "stock_movement",
-    "detail": "+5.0% up",
     "strength": 2,
     "date": "2026-12-16"
   },
@@ -154,16 +154,9 @@
     "date": "2026-12-16"
   },
   {
-    "company": "Mimic Robotics",
-    "type": "news_activity",
-    "detail": "1 recent article",
-    "strength": 1,
-    "date": "2026-12-16"
-  },
-  {
     "company": "OpenAI",
     "type": "news_activity",
-    "detail": "1 recent article",
+    "detail": "2 recent articles",
     "strength": 1,
     "date": "2026-12-16"
   },
@@ -171,13 +164,6 @@
     "company": "TerraPower",
     "type": "news_activity",
     "detail": "1 recent article",
-    "strength": 1,
-    "date": "2026-12-16"
-  },
-  {
-    "company": "Waymo",
-    "type": "news_activity",
-    "detail": "2 recent articles",
     "strength": 1,
     "date": "2026-12-16"
   },
@@ -245,6 +231,13 @@
     "date": "2026-12-16"
   },
   {
+    "company": "Archer Aviation",
+    "type": "stock_movement",
+    "detail": "-8.1% down",
+    "strength": 0,
+    "date": "2026-12-16"
+  },
+  {
     "company": "Argo Space",
     "type": "gov_traction",
     "detail": "2 contracts",
@@ -262,13 +255,6 @@
     "company": "AscendArc",
     "type": "gov_traction",
     "detail": "1 contract",
-    "strength": 0,
-    "date": "2026-12-16"
-  },
-  {
-    "company": "Astera Labs",
-    "type": "stock_movement",
-    "detail": "+4.6% up",
     "strength": 0,
     "date": "2026-12-16"
   },
@@ -296,7 +282,7 @@
   {
     "company": "Astroscale",
     "type": "stock_movement",
-    "detail": "+3.1% up",
+    "detail": "-12.5% down",
     "strength": 0,
     "date": "2026-12-16"
   },
@@ -311,6 +297,13 @@
     "company": "Auriga Space",
     "type": "gov_traction",
     "detail": "2 contracts",
+    "strength": 0,
+    "date": "2026-12-16"
+  },
+  {
+    "company": "Aurora Innovation",
+    "type": "stock_movement",
+    "detail": "-4.3% down",
     "strength": 0,
     "date": "2026-12-16"
   },
@@ -478,7 +471,7 @@
   {
     "company": "DroneShield",
     "type": "stock_movement",
-    "detail": "-6.9% down",
+    "detail": "+4.9% up",
     "strength": 0,
     "date": "2026-12-16"
   },
@@ -722,6 +715,13 @@
   },
   {
     "company": "IonQ",
+    "type": "stock_movement",
+    "detail": "+4.8% up",
+    "strength": 0,
+    "date": "2026-12-16"
+  },
+  {
+    "company": "IonQ",
     "type": "gov_traction",
     "detail": "1 contract",
     "strength": 0,
@@ -731,6 +731,13 @@
     "company": "Irradiant Technologies",
     "type": "gov_traction",
     "detail": "1 contract",
+    "strength": 0,
+    "date": "2026-12-16"
+  },
+  {
+    "company": "Joby Aviation",
+    "type": "stock_movement",
+    "detail": "-7.1% down",
     "strength": 0,
     "date": "2026-12-16"
   },
@@ -871,6 +878,20 @@
     "company": "NODA AI",
     "type": "gov_traction",
     "detail": "1 contract",
+    "strength": 0,
+    "date": "2026-12-16"
+  },
+  {
+    "company": "NVIDIA",
+    "type": "stock_movement",
+    "detail": "-3.6% down",
+    "strength": 0,
+    "date": "2026-12-16"
+  },
+  {
+    "company": "Nano Nuclear Energy",
+    "type": "stock_movement",
+    "detail": "-5.8% down",
     "strength": 0,
     "date": "2026-12-16"
   },
@@ -1078,6 +1099,13 @@
     "date": "2026-12-16"
   },
   {
+    "company": "QuantumScape",
+    "type": "stock_movement",
+    "detail": "-3.4% down",
+    "strength": 0,
+    "date": "2026-12-16"
+  },
+  {
     "company": "Quindar",
     "type": "gov_traction",
     "detail": "3 contracts",
@@ -1102,6 +1130,13 @@
     "company": "Radical AI",
     "type": "gov_traction",
     "detail": "1 contract",
+    "strength": 0,
+    "date": "2026-12-16"
+  },
+  {
+    "company": "Rainbow Robotics",
+    "type": "stock_movement",
+    "detail": "-8.1% down",
     "strength": 0,
     "date": "2026-12-16"
   },
@@ -1191,13 +1226,6 @@
   },
   {
     "company": "Rocket Lab",
-    "type": "stock_movement",
-    "detail": "+3.5% up",
-    "strength": 0,
-    "date": "2026-12-16"
-  },
-  {
-    "company": "Rocket Lab",
     "type": "gov_traction",
     "detail": "7 contracts",
     "strength": 0,
@@ -1221,6 +1249,13 @@
     "company": "Saronic",
     "type": "gov_traction",
     "detail": "3 contracts",
+    "strength": 0,
+    "date": "2026-12-16"
+  },
+  {
+    "company": "Satellogic",
+    "type": "stock_movement",
+    "detail": "-5.3% down",
     "strength": 0,
     "date": "2026-12-16"
   },
@@ -1277,6 +1312,13 @@
     "company": "Sofar Ocean",
     "type": "gov_traction",
     "detail": "5 contracts",
+    "strength": 0,
+    "date": "2026-12-16"
+  },
+  {
+    "company": "Solid Power",
+    "type": "stock_movement",
+    "detail": "-3.5% down",
     "strength": 0,
     "date": "2026-12-16"
   },
@@ -1386,13 +1428,6 @@
     "date": "2026-12-16"
   },
   {
-    "company": "Tesla",
-    "type": "stock_movement",
-    "detail": "+3.9% up",
-    "strength": 0,
-    "date": "2026-12-16"
-  },
-  {
     "company": "ThinkOrbital",
     "type": "gov_traction",
     "detail": "6 contracts",
@@ -1493,7 +1528,7 @@
   {
     "company": "Vertical Aerospace",
     "type": "stock_movement",
-    "detail": "-3.0% down",
+    "detail": "-7.7% down",
     "strength": 0,
     "date": "2026-12-16"
   },

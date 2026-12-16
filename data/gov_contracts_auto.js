@@ -1,46 +1,46 @@
 // Auto-generated government contracts data
-// Last updated: 2026-12-16 02:58:28 UTC
+// Last updated: 2026-12-16 18:10:08 UTC
 const GOV_CONTRACTS_AUTO = [
   {
     company: "Anduril",
     totalGovValue: "$4.2B+",
     contractCount: 198,
-    agencies: ["Department of Energy", "Department of Defense", "National Aeronautics and Space Administration", "Department of Homeland Security"],
+    agencies: ["National Aeronautics and Space Administration", "Department of Homeland Security", "Department of Energy", "Department of Defense"],
     lastUpdated: "2026-12-16"
   },
   {
     company: "Formlabs",
     totalGovValue: "$941K",
     contractCount: 100,
-    agencies: ["Department of Defense", "Department of Justice", "General Services Administration", "Department of Commerce", "Department of Veterans Affairs"],
+    agencies: ["Department of Justice", "General Services Administration", "Department of Commerce", "Department of Veterans Affairs", "Department of Health and Human Services"],
     lastUpdated: "2026-12-16"
   },
   {
     company: "Palantir",
     totalGovValue: "$1.7B+",
     contractCount: 90,
-    agencies: ["Department of Defense", "Department of Housing and Urban Development", "Department of Homeland Security", "Department of Justice", "Department of Energy"],
+    agencies: ["Department of Justice", "General Services Administration", "Department of Transportation", "Department of Energy", "Department of Veterans Affairs"],
     lastUpdated: "2026-12-16"
   },
   {
     company: "SpaceX",
     totalGovValue: "$13.8B+",
     contractCount: 85,
-    agencies: ["Department of Defense", "Department of Justice", "Department of Homeland Security", "National Aeronautics and Space Administration", "Department of State"],
+    agencies: ["Department of Justice", "Department of Transportation", "National Aeronautics and Space Administration", "Department of the Interior", "Department of Veterans Affairs"],
     lastUpdated: "2026-12-16"
   },
   {
     company: "Skydio",
     totalGovValue: "$5M+",
     contractCount: 64,
-    agencies: ["Department of Defense", "Department of Justice", "Department of State", "Department of Agriculture", "Department of the Interior"],
+    agencies: ["Department of Labor", "Department of Justice", "Department of the Interior", "Department of State", "Department of Agriculture"],
     lastUpdated: "2026-12-16"
   },
   {
     company: "Neros",
     totalGovValue: "$20M+",
     contractCount: 20,
-    agencies: ["Department of Defense", "Department of Homeland Security"],
+    agencies: ["Department of Homeland Security", "Department of Defense"],
     lastUpdated: "2026-12-16"
   },
   {
@@ -61,7 +61,7 @@ const GOV_CONTRACTS_AUTO = [
     company: "Shield AI",
     totalGovValue: "$65M+",
     contractCount: 12,
-    agencies: ["Department of Defense", "Department of Homeland Security"],
+    agencies: ["Department of Homeland Security", "Department of Defense"],
     lastUpdated: "2026-12-16"
   },
   {
@@ -89,7 +89,7 @@ const GOV_CONTRACTS_AUTO = [
     company: "Saildrone",
     totalGovValue: "$42M+",
     contractCount: 9,
-    agencies: ["Department of Commerce", "Department of Homeland Security"],
+    agencies: ["Department of Homeland Security", "Department of Commerce"],
     lastUpdated: "2026-12-16"
   },
   {
@@ -117,21 +117,21 @@ const GOV_CONTRACTS_AUTO = [
     company: "Impulse Space",
     totalGovValue: "$119M+",
     contractCount: 8,
-    agencies: ["Department of Defense", "National Aeronautics and Space Administration"],
+    agencies: ["National Aeronautics and Space Administration", "Department of Defense"],
     lastUpdated: "2026-12-16"
   },
   {
     company: "Muon Space",
     totalGovValue: "$12M+",
     contractCount: 8,
-    agencies: ["Department of Commerce", "National Aeronautics and Space Administration", "Department of Defense"],
+    agencies: ["National Aeronautics and Space Administration", "Department of Commerce", "Department of Defense"],
     lastUpdated: "2026-12-16"
   },
   {
     company: "Viken Detection",
     totalGovValue: "$5M+",
     contractCount: 8,
-    agencies: ["Department of State", "Department of Justice", "Department of Defense", "Department of Homeland Security"],
+    agencies: ["Department of Justice", "Department of Homeland Security", "Department of State", "Department of Defense"],
     lastUpdated: "2026-12-16"
   },
   {
@@ -145,7 +145,7 @@ const GOV_CONTRACTS_AUTO = [
     company: "Rocket Lab",
     totalGovValue: "$193M+",
     contractCount: 7,
-    agencies: ["Department of Defense", "National Aeronautics and Space Administration"],
+    agencies: ["National Aeronautics and Space Administration", "Department of Defense"],
     lastUpdated: "2026-12-16"
   },
   {
@@ -166,7 +166,7 @@ const GOV_CONTRACTS_AUTO = [
     company: "Nooks",
     totalGovValue: "$56M+",
     contractCount: 7,
-    agencies: ["General Services Administration", "Executive Office of the President", "Department of Defense"],
+    agencies: ["Executive Office of the President", "General Services Administration", "Department of Defense"],
     lastUpdated: "2026-12-16"
   },
   {
@@ -180,21 +180,21 @@ const GOV_CONTRACTS_AUTO = [
     company: "Umbra",
     totalGovValue: "$5M+",
     contractCount: 6,
-    agencies: ["Department of Defense", "National Aeronautics and Space Administration"],
+    agencies: ["National Aeronautics and Space Administration", "Department of Defense"],
     lastUpdated: "2026-12-16"
   },
   {
     company: "Starfish Space",
     totalGovValue: "$98M+",
     contractCount: 6,
-    agencies: ["Department of Defense", "National Aeronautics and Space Administration"],
+    agencies: ["National Aeronautics and Space Administration", "Department of Defense"],
     lastUpdated: "2026-12-16"
   },
   {
     company: "ThinkOrbital",
     totalGovValue: "$7M+",
     contractCount: 6,
-    agencies: ["Department of Defense", "National Aeronautics and Space Administration"],
+    agencies: ["National Aeronautics and Space Administration", "Department of Defense"],
     lastUpdated: "2026-12-16"
   },
   {
@@ -208,7 +208,7 @@ const GOV_CONTRACTS_AUTO = [
     company: "GelSight",
     totalGovValue: "$4M+",
     contractCount: 6,
-    agencies: ["Department of Commerce", "Department of Defense", "National Aeronautics and Space Administration"],
+    agencies: ["National Aeronautics and Space Administration", "Department of Commerce", "Department of Defense"],
     lastUpdated: "2026-12-16"
   },
   {
@@ -229,14 +229,14 @@ const GOV_CONTRACTS_AUTO = [
     company: "Capella Space",
     totalGovValue: "$14M+",
     contractCount: 5,
-    agencies: ["Department of Defense", "National Aeronautics and Space Administration"],
+    agencies: ["National Aeronautics and Space Administration", "Department of Defense"],
     lastUpdated: "2026-12-16"
   },
   {
     company: "Boston Dynamics",
     totalGovValue: "$2M+",
     contractCount: 5,
-    agencies: ["Department of Homeland Security", "Department of Justice", "Department of Commerce", "Department of Agriculture", "Department of Health and Human Services"],
+    agencies: ["Department of Justice", "Department of Commerce", "Department of Health and Human Services", "Department of Homeland Security", "Department of Agriculture"],
     lastUpdated: "2026-12-16"
   },
   {
@@ -264,7 +264,7 @@ const GOV_CONTRACTS_AUTO = [
     company: "Aalyria",
     totalGovValue: "$3M+",
     contractCount: 5,
-    agencies: ["Department of Defense", "National Aeronautics and Space Administration"],
+    agencies: ["National Aeronautics and Space Administration", "Department of Defense"],
     lastUpdated: "2026-12-16"
   },
   {
@@ -285,7 +285,7 @@ const GOV_CONTRACTS_AUTO = [
     company: "Inversion Space",
     totalGovValue: "$20M+",
     contractCount: 5,
-    agencies: ["Department of Defense", "National Aeronautics and Space Administration"],
+    agencies: ["National Aeronautics and Space Administration", "Department of Defense"],
     lastUpdated: "2026-12-16"
   },
   {
@@ -306,7 +306,7 @@ const GOV_CONTRACTS_AUTO = [
     company: "CesiumAstro",
     totalGovValue: "$5M+",
     contractCount: 5,
-    agencies: ["Department of Defense", "National Aeronautics and Space Administration"],
+    agencies: ["National Aeronautics and Space Administration", "Department of Defense"],
     lastUpdated: "2026-12-16"
   },
   {
@@ -348,7 +348,7 @@ const GOV_CONTRACTS_AUTO = [
     company: "Viridian Space",
     totalGovValue: "$4M+",
     contractCount: 4,
-    agencies: ["Department of Defense", "National Aeronautics and Space Administration"],
+    agencies: ["National Aeronautics and Space Administration", "Department of Defense"],
     lastUpdated: "2026-12-16"
   },
   {
@@ -383,7 +383,7 @@ const GOV_CONTRACTS_AUTO = [
     company: "Gravitics",
     totalGovValue: "$9M+",
     contractCount: 4,
-    agencies: ["Department of Defense", "National Aeronautics and Space Administration"],
+    agencies: ["National Aeronautics and Space Administration", "Department of Defense"],
     lastUpdated: "2026-12-16"
   },
   {
@@ -397,7 +397,7 @@ const GOV_CONTRACTS_AUTO = [
     company: "Odys Aviation",
     totalGovValue: "$4M+",
     contractCount: 4,
-    agencies: ["Department of Defense", "National Aeronautics and Space Administration"],
+    agencies: ["National Aeronautics and Space Administration", "Department of Defense"],
     lastUpdated: "2026-12-16"
   },
   {
@@ -418,7 +418,7 @@ const GOV_CONTRACTS_AUTO = [
     company: "RaySecur",
     totalGovValue: "$2M+",
     contractCount: 4,
-    agencies: ["Department of Justice", "Department of Defense", "Department of Homeland Security"],
+    agencies: ["Department of Justice", "Department of Homeland Security", "Department of Defense"],
     lastUpdated: "2026-12-16"
   },
   {
@@ -474,7 +474,7 @@ const GOV_CONTRACTS_AUTO = [
     company: "Astranis",
     totalGovValue: "$9M+",
     contractCount: 3,
-    agencies: ["Department of Defense", "National Aeronautics and Space Administration"],
+    agencies: ["National Aeronautics and Space Administration", "Department of Defense"],
     lastUpdated: "2026-12-16"
   },
   {
@@ -509,7 +509,7 @@ const GOV_CONTRACTS_AUTO = [
     company: "Fortem Technologies",
     totalGovValue: "$3M+",
     contractCount: 3,
-    agencies: ["Department of Defense", "Department of Homeland Security"],
+    agencies: ["Department of Homeland Security", "Department of Defense"],
     lastUpdated: "2026-12-16"
   },
   {
@@ -586,7 +586,7 @@ const GOV_CONTRACTS_AUTO = [
     company: "Elve",
     totalGovValue: "$4M+",
     contractCount: 2,
-    agencies: ["Department of Defense", "Department of the Interior"],
+    agencies: ["Department of the Interior", "Department of Defense"],
     lastUpdated: "2026-12-16"
   },
   {
@@ -635,7 +635,7 @@ const GOV_CONTRACTS_AUTO = [
     company: "SkySafe",
     totalGovValue: "$1M+",
     contractCount: 2,
-    agencies: ["Department of Transportation", "Department of Justice"],
+    agencies: ["Department of Justice", "Department of Transportation"],
     lastUpdated: "2026-12-16"
   },
   {
@@ -670,21 +670,21 @@ const GOV_CONTRACTS_AUTO = [
     company: "Gecko Robotics",
     totalGovValue: "$4M+",
     contractCount: 2,
-    agencies: ["General Services Administration", "Department of Homeland Security"],
+    agencies: ["Department of Homeland Security", "General Services Administration"],
     lastUpdated: "2026-12-16"
   },
   {
     company: "Whisper Aero",
     totalGovValue: "$2M+",
     contractCount: 2,
-    agencies: ["Department of Defense", "National Aeronautics and Space Administration"],
+    agencies: ["National Aeronautics and Space Administration", "Department of Defense"],
     lastUpdated: "2026-12-16"
   },
   {
     company: "Orbital Composites",
     totalGovValue: "$2M+",
     contractCount: 2,
-    agencies: ["Department of Defense", "National Aeronautics and Space Administration"],
+    agencies: ["National Aeronautics and Space Administration", "Department of Defense"],
     lastUpdated: "2026-12-16"
   },
   {
@@ -712,7 +712,7 @@ const GOV_CONTRACTS_AUTO = [
     company: "Biobot Analytics",
     totalGovValue: "$3M+",
     contractCount: 2,
-    agencies: ["Executive Office of the President", "Department of Health and Human Services"],
+    agencies: ["Department of Health and Human Services", "Executive Office of the President"],
     lastUpdated: "2026-12-16"
   },
   {
@@ -810,7 +810,7 @@ const GOV_CONTRACTS_AUTO = [
     company: "Easy Aerial",
     totalGovValue: "$1M+",
     contractCount: 2,
-    agencies: ["Department of Defense", "Department of the Interior"],
+    agencies: ["Department of the Interior", "Department of Defense"],
     lastUpdated: "2026-12-16"
   },
   {
@@ -831,7 +831,7 @@ const GOV_CONTRACTS_AUTO = [
     company: "Overwatch Imaging",
     totalGovValue: "$1M+",
     contractCount: 2,
-    agencies: ["Department of Defense", "Department of Homeland Security"],
+    agencies: ["Department of Homeland Security", "Department of Defense"],
     lastUpdated: "2026-12-16"
   },
   {

@@ -1,11 +1,21 @@
 {
-  "generated_at": "2026-12-16T03:00:13.486280Z",
+  "generated_at": "2026-12-16T18:11:21.019182Z",
   "takes": [
+    {
+      "author": "Sifted",
+      "role": "Industry signal",
+      "company": "SpaceX",
+      "text": "SpaceX alum raises $10m pre-seed to launch low-cost missions to Mars",
+      "date": "Wed, 16 De",
+      "source": "news",
+      "source_url": "https://sifted.eu/articles/lore-space-spacex-alum-pre-seed-round/",
+      "signal_type": "funding"
+    },
     {
       "author": "TechCrunch",
       "role": "Industry signal",
       "company": "OpenAI",
-      "text": "Goodfire, one of OpenAI&#8217;s safety auditors,  raises $200M at $2.1B valuation",
+      "text": "Goodfire, one of OpenAI&#8217;s safety auditors, raises $200M at $2.1B valuation",
       "date": "Tue, 15 De",
       "source": "news",
       "source_url": "https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/",
@@ -35,7 +45,7 @@
   "insights": [],
   "counts": {
     "from_earnings": 0,
-    "from_news": 3,
+    "from_news": 4,
     "from_press": 0
   }
 }

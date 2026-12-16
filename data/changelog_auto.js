@@ -2,7 +2,7 @@
 // Rendered by changes.html (This Week in the League).
 const CHANGELOG_WEEKLY = {
   "generated": "2026-12-16",
-  "windowDays": 7,
+  "windowDays": 8,
   "baselineSha": "b859b0174060",
   "companiesTracked": 1435,
   "added": [
