@@ -7146,6 +7146,36 @@
       "thesisCluster": ""
     },
     {
+      "id": "Beacon Photonics",
+      "sector": "Chips & Semiconductors",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Arondite",
+      "sector": "Defense & Security",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Nomadic",
+      "sector": "Drones & Autonomous",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Grid Aero",
+      "sector": "Drones & Autonomous",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Starforge",
+      "sector": "Nuclear Energy",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Ludwig Computing",
+      "sector": "Chips & Semiconductors",
+      "thesisCluster": ""
+    },
+    {
       "id": "SpaceX-alumni-hub",
       "sector": "alumni",
       "thesisCluster": ""
@@ -12362,7 +12392,7 @@
     }
   ],
   "counts": {
-    "total_nodes": 1435,
+    "total_nodes": 1441,
     "total_edges": 904,
     "competitor_edges": 187,
     "thesis_edges": 663,

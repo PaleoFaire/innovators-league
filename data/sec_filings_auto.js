@@ -1,6 +1,11 @@
 // Auto-updated SEC filings from EDGAR
-// Last updated: 2026-12-15 01:01:33 UTC
+// Last updated: 2026-12-16 02:03:20 UTC
 const SEC_FILINGS_LIVE = [
+  { company: "Rocket Lab", form: "8-K", date: "2026-12-15", description: "g086076_8k.htm", isIPO: false, ticker: "RKLB" },
+  { company: "Oklo", form: "4", date: "2026-12-15", description: "xslF345X06/wk-form4_1797370685.xml", isIPO: false, ticker: "OKLO" },
+  { company: "Oklo", form: "4", date: "2026-12-15", description: "xslF345X06/wk-form4_1797370370.xml", isIPO: false, ticker: "OKLO" },
+  { company: "Oklo", form: "4", date: "2026-12-15", description: "xslF345X06/wk-form4_1797369904.xml", isIPO: false, ticker: "OKLO" },
+  { company: "C3.ai", form: "4", date: "2026-12-15", description: "xslF345X06/wk-form4_1797382430.xml", isIPO: false, ticker: "AI" },
   { company: "Virgin Galactic", form: "8-K", date: "2026-12-14", description: "spce-20261214.htm", isIPO: false, ticker: "SPCE" },
   { company: "Oklo", form: "4", date: "2026-12-14", description: "xslF345X06/wk-form4_1797282874.xml", isIPO: false, ticker: "OKLO" },
   { company: "Oklo", form: "4", date: "2026-12-14", description: "xslF345X06/wk-form4_1797282755.xml", isIPO: false, ticker: "OKLO" },
@@ -46,9 +51,4 @@ const SEC_FILINGS_LIVE = [
   { company: "Satellogic", form: "8-K", date: "2026-12-01", description: "zcar-20261130_8k.htm", isIPO: false, ticker: "SATL" },
   { company: "Rigetti Computing", form: "8-K", date: "2026-11-30", description: "tm2630817d1_8k.htm", isIPO: false, ticker: "RGTI" },
   { company: "Rocket Lab", form: "4", date: "2026-11-27", description: "xslF345X06/edgardoc.xml", isIPO: false, ticker: "RKLB" },
-  { company: "Rocket Lab", form: "4", date: "2026-11-27", description: "xslF345X06/edgardoc.xml", isIPO: false, ticker: "RKLB" },
-  { company: "Aurora Innovation", form: "4", date: "2026-11-27", description: "xslF345X06/wk-form4_1795818623.xml", isIPO: false, ticker: "AUR" },
-  { company: "LanzaTech", form: "4", date: "2026-11-27", description: "xslF345X06/wk-form4_1795787087.xml", isIPO: false, ticker: "LNZA" },
-  { company: "LanzaTech", form: "4", date: "2026-11-27", description: "xslF345X06/wk-form4_1795787081.xml", isIPO: false, ticker: "LNZA" },
-  { company: "LanzaTech", form: "4", date: "2026-11-27", description: "xslF345X06/wk-form4_1795787076.xml", isIPO: false, ticker: "LNZA" },
 ];

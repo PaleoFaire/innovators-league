@@ -1,6 +1,26 @@
 {
-  "generated_at": "2026-12-15T02:19:07.100733Z",
+  "generated_at": "2026-12-16T03:00:13.486280Z",
   "takes": [
+    {
+      "author": "TechCrunch",
+      "role": "Industry signal",
+      "company": "OpenAI",
+      "text": "Goodfire, one of OpenAI&#8217;s safety auditors,  raises $200M at $2.1B valuation",
+      "date": "Tue, 15 De",
+      "source": "news",
+      "source_url": "https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/",
+      "signal_type": "funding"
+    },
+    {
+      "author": "Crunchbase News",
+      "role": "Industry signal",
+      "company": "SpaceX",
+      "text": "Where Are They Now? SpaceX And Anthropic Up As 2026 Winds Down, But Other IPO Newcomers Posted Mixed Results",
+      "date": "Tue, 15 De",
+      "source": "news",
+      "source_url": "https://news.crunchbase.com/public/ipo/top-2026-listings-spacex-anthropic-ant-spcx-nasdaq/",
+      "signal_type": "hire"
+    },
     {
       "author": "Sifted",
       "role": "Industry signal",
@@ -10,22 +30,12 @@
       "source": "news",
       "source_url": "https://sifted.eu/articles/nscale-pauses-anthropic-data-centre-build-drops-1-65bn-acquisition/",
       "signal_type": "news"
-    },
-    {
-      "author": "TechCrunch",
-      "role": "Industry signal",
-      "company": "Antares",
-      "text": "Antares Nuclear has raised $935M in less than 5 months as AI power demand continues to rise",
-      "date": "Mon, 14 De",
-      "source": "news",
-      "source_url": "https://techcrunch.com/2026/12/14/antares-nuclear-has-raised-935m-in-less-than-5-months-as-ai-power-demand-continues-to-rise/",
-      "signal_type": "funding"
     }
   ],
   "insights": [],
   "counts": {
     "from_earnings": 0,
-    "from_news": 2,
+    "from_news": 3,
     "from_press": 0
   }
 }

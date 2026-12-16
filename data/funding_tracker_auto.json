@@ -348,6 +348,20 @@
     "roundCount": 1
   },
   {
+    "company": "Amca",
+    "totalRaised": "$376.5M",
+    "totalRaisedRaw": 1260.0,
+    "lastRound": "Series C",
+    "lastRoundAmount": "$960M",
+    "lastRoundDate": "2026-12",
+    "valuation": "$1B+",
+    "leadInvestors": [
+      "Andreessen Horowitz",
+      "Caffeinated Capital"
+    ],
+    "roundCount": 2
+  },
+  {
     "company": "Castelion",
     "totalRaised": "$1.25B+",
     "totalRaisedRaw": 1250.0,
@@ -717,6 +731,19 @@
     "roundCount": 2
   },
   {
+    "company": "Antares",
+    "totalRaised": "$596M",
+    "totalRaisedRaw": 596.0,
+    "lastRound": "Series D",
+    "lastRoundAmount": "$465M",
+    "lastRoundDate": "2026-12",
+    "valuation": "",
+    "leadInvestors": [
+      "Paradigm"
+    ],
+    "roundCount": 1
+  },
+  {
     "company": "Harbinger",
     "totalRaised": "$358M",
     "totalRaisedRaw": 580.0,
@@ -805,6 +832,19 @@
     "valuation": "$3.7B",
     "leadInvestors": [
       "Fundomo"
+    ],
+    "roundCount": 1
+  },
+  {
+    "company": "Covenant",
+    "totalRaised": "$250M+",
+    "totalRaisedRaw": 500.0,
+    "lastRound": "Series C",
+    "lastRoundAmount": "$500M",
+    "lastRoundDate": "2026-12",
+    "valuation": "$4B",
+    "leadInvestors": [
+      "Andreessen Horowitz"
     ],
     "roundCount": 1
   },
@@ -900,6 +940,20 @@
       "Lightspeed Venture Partners"
     ],
     "roundCount": 1
+  },
+  {
+    "company": "Overland AI",
+    "totalRaised": "$140M+",
+    "totalRaisedRaw": 460.0,
+    "lastRound": "Series B",
+    "lastRoundAmount": "$360M",
+    "lastRoundDate": "2026-12",
+    "valuation": "$1.5B",
+    "leadInvestors": [
+      "Benchmark",
+      "8VC"
+    ],
+    "roundCount": 2
   },
   {
     "company": "Velaura AI",
@@ -1095,19 +1149,6 @@
     "roundCount": 1
   },
   {
-    "company": "Amca",
-    "totalRaised": "$376.5M",
-    "totalRaisedRaw": 376.5,
-    "lastRound": "Series B",
-    "lastRoundAmount": "$300M",
-    "lastRoundDate": "2026-05",
-    "valuation": "$1B+",
-    "leadInvestors": [
-      "Caffeinated Capital"
-    ],
-    "roundCount": 1
-  },
-  {
     "company": "Endurosat",
     "totalRaised": "$372M+",
     "totalRaisedRaw": 372.0,
@@ -1161,6 +1202,19 @@
     "roundCount": 1
   },
   {
+    "company": "Atom Computing",
+    "totalRaised": "$300M+",
+    "totalRaisedRaw": 355.0,
+    "lastRound": "Series D",
+    "lastRoundAmount": "$355M",
+    "lastRoundDate": "2026-12",
+    "valuation": "",
+    "leadInvestors": [
+      "USIT"
+    ],
+    "roundCount": 1
+  },
+  {
     "company": "Silicon Box",
     "totalRaised": "$350M+",
     "totalRaisedRaw": 350.0,
@@ -1183,6 +1237,19 @@
     "valuation": "",
     "leadInvestors": [
       "Mare Liberum"
+    ],
+    "roundCount": 1
+  },
+  {
+    "company": "Karman Industries",
+    "totalRaised": "$30M+",
+    "totalRaisedRaw": 320.0,
+    "lastRound": "Series B",
+    "lastRoundAmount": "$320M",
+    "lastRoundDate": "2026-12",
+    "valuation": "",
+    "leadInvestors": [
+      "Interlagos"
     ],
     "roundCount": 1
   },
@@ -1225,6 +1292,19 @@
       "Xora Innovation"
     ],
     "roundCount": 2
+  },
+  {
+    "company": "TerraFirma",
+    "totalRaised": "$115M",
+    "totalRaisedRaw": 290.0,
+    "lastRound": "Series B",
+    "lastRoundAmount": "$290M",
+    "lastRoundDate": "2026-12",
+    "valuation": "$2.9B",
+    "leadInvestors": [
+      "Felicis"
+    ],
+    "roundCount": 1
   },
   {
     "company": "Quaise Energy",
@@ -1275,6 +1355,19 @@
     "valuation": "$850M",
     "leadInvestors": [
       "OpenAI"
+    ],
+    "roundCount": 1
+  },
+  {
+    "company": "Panthalassa",
+    "totalRaised": "$140M+",
+    "totalRaisedRaw": 250.0,
+    "lastRound": "Series B Plus",
+    "lastRoundAmount": "$250M",
+    "lastRoundDate": "2026-12",
+    "valuation": "$2B",
+    "leadInvestors": [
+      "Resilience Reserve"
     ],
     "roundCount": 1
   },
@@ -1435,6 +1528,19 @@
     "roundCount": 1
   },
   {
+    "company": "ZaiNar",
+    "totalRaised": "$100M+",
+    "totalRaisedRaw": 190.0,
+    "lastRound": "Series A2",
+    "lastRoundAmount": "$190M",
+    "lastRoundDate": "2026-12",
+    "valuation": "$1B+",
+    "leadInvestors": [
+      "Steve Jurvetson"
+    ],
+    "roundCount": 1
+  },
+  {
     "company": "Zanskar",
     "totalRaised": "$180M",
     "totalRaisedRaw": 180.0,
@@ -1561,19 +1667,6 @@
     "valuation": "$2.2B",
     "leadInvestors": [
       "BNW Investment"
-    ],
-    "roundCount": 1
-  },
-  {
-    "company": "Overland AI",
-    "totalRaised": "$140M+",
-    "totalRaisedRaw": 140.0,
-    "lastRound": "Funding Round",
-    "lastRoundAmount": "$100M",
-    "lastRoundDate": "2026-02",
-    "valuation": "$1.5B",
-    "leadInvestors": [
-      "8VC"
     ],
     "roundCount": 1
   },

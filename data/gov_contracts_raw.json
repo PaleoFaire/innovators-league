@@ -457,18 +457,6 @@
   },
   {
     "company": "Anduril",
-    "awardId": "FA875024CB011",
-    "recipientName": "ANDURIL INDUSTRIES, INC.",
-    "amount": 10719926.0,
-    "agency": "Department of Defense",
-    "subAgency": "Department of the Air Force",
-    "awardType": null,
-    "startDate": "2024-02-20",
-    "endDate": "2026-02-11",
-    "description": "YELLOWSTONE"
-  },
-  {
-    "company": "Anduril",
     "awardId": "H9240225FE032",
     "recipientName": "ANDURIL INDUSTRIES, INC.",
     "amount": 10575232.16,
@@ -1186,6 +1174,18 @@
     "startDate": "2026-08-12",
     "endDate": "2027-08-12",
     "description": "DO #7 LARGE SPRINT TO SUPPORT COLLABORATION FOR INTEGRATING SOLUTIONS IN SUPPORT OF A2E."
+  },
+  {
+    "company": "Anduril",
+    "awardId": "80GRC026C0009",
+    "recipientName": "ANDURIL INDUSTRIES, INC.",
+    "amount": 997753.0,
+    "agency": "National Aeronautics and Space Administration",
+    "subAgency": "National Aeronautics and Space Administration",
+    "awardType": null,
+    "startDate": "2026-08-03",
+    "endDate": "2027-02-05",
+    "description": "DAMASCUS"
   },
   {
     "company": "Anduril Industries",
@@ -1645,18 +1645,6 @@
   },
   {
     "company": "Anduril Industries",
-    "awardId": "FA875024CB011",
-    "recipientName": "ANDURIL INDUSTRIES, INC.",
-    "amount": 10719926.0,
-    "agency": "Department of Defense",
-    "subAgency": "Department of the Air Force",
-    "awardType": null,
-    "startDate": "2024-02-20",
-    "endDate": "2026-02-11",
-    "description": "YELLOWSTONE"
-  },
-  {
-    "company": "Anduril Industries",
     "awardId": "H9240225FE032",
     "recipientName": "ANDURIL INDUSTRIES, INC.",
     "amount": 10575232.16,
@@ -2374,6 +2362,18 @@
     "startDate": "2026-08-12",
     "endDate": "2027-08-12",
     "description": "DO #7 LARGE SPRINT TO SUPPORT COLLABORATION FOR INTEGRATING SOLUTIONS IN SUPPORT OF A2E."
+  },
+  {
+    "company": "Anduril Industries",
+    "awardId": "80GRC026C0009",
+    "recipientName": "ANDURIL INDUSTRIES, INC.",
+    "amount": 997753.0,
+    "agency": "National Aeronautics and Space Administration",
+    "subAgency": "National Aeronautics and Space Administration",
+    "awardType": null,
+    "startDate": "2026-08-03",
+    "endDate": "2027-02-05",
+    "description": "DAMASCUS"
   },
   {
     "company": "Shield AI",
@@ -5569,18 +5569,6 @@
   },
   {
     "company": "Neros",
-    "awardId": "W911S226FA023",
-    "recipientName": "NEROS, INC.",
-    "amount": 65770.0,
-    "agency": "Department of Defense",
-    "subAgency": "Department of the Army",
-    "awardType": null,
-    "startDate": "2025-12-15",
-    "endDate": "2026-02-12",
-    "description": "S2P2: UAS: W911S225U2148"
-  },
-  {
-    "company": "Neros",
     "awardId": "M2710026P0056",
     "recipientName": "NEROS, INC.",
     "amount": 56768.0,
@@ -7666,18 +7654,6 @@
     "startDate": "2024-06-27",
     "endDate": "2026-11-30",
     "description": "SBIR DIRECT-TO-PHASE II ROBOTIC INCREMENTAL METAL FORMING"
-  },
-  {
-    "company": "Machina Labs",
-    "awardId": "FA239423CB025",
-    "recipientName": "MACHINA LABS INC",
-    "amount": 1597089.0,
-    "agency": "Department of Defense",
-    "subAgency": "Department of the Air Force",
-    "awardType": null,
-    "startDate": "2023-07-18",
-    "endDate": "2026-12-31",
-    "description": "RAPID METAL TOOLING"
   },
   {
     "company": "Machina Labs",
@@ -12205,18 +12181,6 @@
   },
   {
     "company": "Formlabs",
-    "awardId": "N6449826FG015",
-    "recipientName": "FORMLABS INC.",
-    "amount": 3718.39,
-    "agency": "Department of Defense",
-    "subAgency": "Department of the Navy",
-    "awardType": null,
-    "startDate": "2025-12-15",
-    "endDate": "2025-12-17",
-    "description": "GREY RESIN V4 (FORM 3) 6LTR (6EA)"
-  },
-  {
-    "company": "Formlabs",
     "awardId": "SPE2D626F0BUP",
     "recipientName": "FORMLABS INC.",
     "amount": 3638.25,
@@ -13092,6 +13056,18 @@
     "description": "4571124734!FAST MODEL RESIN (FORM 4) 1 L"
   },
   {
+    "company": "Formlabs",
+    "awardId": "SPE2D626F4H4C",
+    "recipientName": "FORMLABS INC.",
+    "amount": 1112.33,
+    "agency": "Department of Defense",
+    "subAgency": "Defense Logistics Agency",
+    "awardType": null,
+    "startDate": "2026-04-30",
+    "endDate": "2026-05-07",
+    "description": "4571679716!BEGO VARSEOSMILE TRINIQ A2 RESIN 750 G ("
+  },
+  {
     "company": "York Space Systems",
     "awardId": "HQ085020C0008",
     "recipientName": "YORK SPACE SYSTEMS LLC",
@@ -13510,5 +13486,89 @@
     "startDate": "2025-08-27",
     "endDate": "2025-10-20",
     "description": "REMOTE CONTROL KITS"
+  },
+  {
+    "company": "Beacon Photonics",
+    "awardId": "W5170126CA099",
+    "recipientName": "BEACON PHOTONICS INC",
+    "amount": 2094978.36,
+    "agency": "Department of Defense",
+    "subAgency": "Department of the Army",
+    "awardType": null,
+    "startDate": "2026-04-06",
+    "endDate": "2028-04-06",
+    "description": "DEVELOP A MODE LOCKED LASER ON CHIP THAT WILL COMBINE THE ROBUSTNESS OF THE FIBER LASER APPROACH AND THE MINIATURIZATION AND FABRICATION ADVANTAGES OF PHOTONICS INTEGRATED CIRCUITS (PICS)."
+  },
+  {
+    "company": "Beacon Photonics",
+    "awardId": "FA875026CB037",
+    "recipientName": "BEACON PHOTONICS INC",
+    "amount": 2094977.0,
+    "agency": "Department of Defense",
+    "subAgency": "Department of the Air Force",
+    "awardType": null,
+    "startDate": "2026-04-06",
+    "endDate": "2028-07-06",
+    "description": "BASILICA: BARIUM ATOMIC SPECTROSCOPY WITH INTEGRATED LASERS FOR ION COMPUTING APPLICATIONS: TO FABRICATE A NARROW BANDWIDTH, ON-CHIP 1762 NM LASER WITH AN AMPLIFIER TO ADDRESS THE 6S1/2 TO 5D5/2 QUADR"
+  },
+  {
+    "company": "Beacon Photonics",
+    "awardId": "N6426726C7454",
+    "recipientName": "BEACON PHOTONICS INC",
+    "amount": 899964.15,
+    "agency": "Department of Defense",
+    "subAgency": "Department of the Navy",
+    "awardType": null,
+    "startDate": "2026-04-02",
+    "endDate": "2027-10-04",
+    "description": "873AUTHORITY"
+  },
+  {
+    "company": "Beacon Photonics",
+    "awardId": "N6426726C7020",
+    "recipientName": "BEACON PHOTONICS INC",
+    "amount": 899943.8,
+    "agency": "Department of Defense",
+    "subAgency": "Department of the Navy",
+    "awardType": null,
+    "startDate": "2026-04-02",
+    "endDate": "2027-10-04",
+    "description": "873AUTHORITY"
+  },
+  {
+    "company": "Beacon Photonics",
+    "awardId": "HR001126CE088",
+    "recipientName": "BEACON PHOTONICS INC",
+    "amount": 349960.0,
+    "agency": "Department of Defense",
+    "subAgency": "Defense Advanced Research Projects Agency",
+    "awardType": null,
+    "startDate": "2026-09-04",
+    "endDate": "2027-09-03",
+    "description": "EMBEDDED ENTREPRENEUR INITIATIVE FOR (EEI)  - CERBERUS: COMMERCIALIZING ERBIUM EMITTERS FOR ROBUST ULTRAFAST SYSTEMS"
+  },
+  {
+    "company": "Beacon Photonics",
+    "awardId": "W5170126CA105",
+    "recipientName": "BEACON PHOTONICS INC",
+    "amount": 314324.35,
+    "agency": "Department of Defense",
+    "subAgency": "Department of the Army",
+    "awardType": null,
+    "startDate": "2026-04-13",
+    "endDate": "2027-04-13",
+    "description": "SMALL BUSINESS INNOVATION RESEARCH PHASE I, TOPIC O254-007: PHOTONIC INTEGRATED NV CENTER IN DIAMOND VECTOR MAGNETOMETERS. PROPOSAL O254-007-0529: COMPASS: COMPACT OPTICAL MAGNETOMETER FOR POSITIONING"
+  },
+  {
+    "company": "Grid Aero",
+    "awardId": "FA864926P0042",
+    "recipientName": "GRID AERO, INC.",
+    "amount": 74887.0,
+    "agency": "Department of Defense",
+    "subAgency": "Department of the Air Force",
+    "awardType": null,
+    "startDate": "2026-06-25",
+    "endDate": "2026-09-25",
+    "description": "ATAK INTEGRATION FOR REAL TIME RE-TASKING OF HEAVY CARGO UAS FORMATIONS IN CONTESTED BATTLESPACES"
   }
 ]

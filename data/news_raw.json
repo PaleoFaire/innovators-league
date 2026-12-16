@@ -1,5 +1,83 @@
 [
   {
+    "title": "Goodfire, one of OpenAI&#8217;s safety auditors,  raises $200M at $2.1B valuation",
+    "link": "https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/",
+    "description": "Goodfire, launched in 2024, was one  of a handful just hired by OpenAI to help it better understand (and control) the powerful models that it creates.",
+    "pubDate": "Tue, 15 Dec 2026 23:35:00 +0000",
+    "category": "AI",
+    "source": "TechCrunch",
+    "feedCategory": "tech",
+    "matchedCompany": "OpenAI",
+    "matchedCompanies": [
+      "OpenAI"
+    ],
+    "sectors": [
+      "ai"
+    ],
+    "type": "funding",
+    "impact": "high",
+    "time": "2h ago"
+  },
+  {
+    "title": "DIU awards Hermeus $921 million for high-speed aircraft work",
+    "link": "https://breakingdefense.com/2026/12/diu-awards-hermeus-921-million-for-high-speed-aircraft-work/",
+    "description": "The contract modification brings the cumulative value of Hermeus’ contract ceiling to $1.15 billion, which the company says is the largest in the Defense Innovation Unit’s history.",
+    "pubDate": "Tue, 15 Dec 2026 18:44:05 +0000",
+    "category": "Air Warfare",
+    "source": "Breaking Defense",
+    "feedCategory": "defense",
+    "matchedCompany": "Hermeus",
+    "matchedCompanies": [
+      "Hermeus"
+    ],
+    "sectors": [
+      "space"
+    ],
+    "type": "contract",
+    "impact": "medium",
+    "time": "7h ago"
+  },
+  {
+    "title": "Buick Electra is going global – but will this Chinese-built EV come to the US?",
+    "link": "https://electrek.co/2026/12/15/buick-electra-is-going-global-but-will-this-chinese-built-ev-come-to-the-us/",
+    "description": "GM announced plans to launch its Buick Electra plug-in vehicles globally this morning, marking the start of the global expansion of the company’s Made-in-China electric cars and ultimately begging the question: will America get a taste?\n\n\n\n more…",
+    "pubDate": "Tue, 15 Dec 2026 12:46:18 +0000",
+    "category": "News",
+    "source": "Electrek",
+    "feedCategory": "autonomous",
+    "matchedCompany": "Electra",
+    "matchedCompanies": [
+      "Electra"
+    ],
+    "sectors": [
+      "climate"
+    ],
+    "type": "milestone",
+    "impact": "low",
+    "time": "13h ago"
+  },
+  {
+    "title": "Where Are They Now? SpaceX And Anthropic Up As 2026 Winds Down, But Other IPO Newcomers Posted Mixed Results",
+    "link": "https://news.crunchbase.com/public/ipo/top-2026-listings-spacex-anthropic-ant-spcx-nasdaq/",
+    "description": "Though SpaceX and Anthropic shares are up since their debuts, aftermarket performance of more traditionally-sized offerings, is more of a mixed bag. We saw a few stellar performers among this year’s startup IPOs, but several of the larger offerings posted disappointing returns.",
+    "pubDate": "Tue, 15 Dec 2026 12:00:50 +0000",
+    "category": "Artificial intelligence",
+    "source": "Crunchbase News",
+    "feedCategory": "funding",
+    "matchedCompany": "SpaceX",
+    "matchedCompanies": [
+      "SpaceX",
+      "Anthropic"
+    ],
+    "sectors": [
+      "space",
+      "ai"
+    ],
+    "type": "hire",
+    "impact": "high",
+    "time": "14h ago"
+  },
+  {
     "title": "Looped Transformers for XAI Grok 1.8T Model",
     "link": "https://www.nextbigfuture.com/2026/12/looped-transformers-for-xai-grok-1-8t-model.html",
     "description": "Elon Musk just revealed that SpaceXSI&#8217;s best model is an unreleased 1.7T model that beats the 2.5T Grok 4.8 by a significant margin, despite having 32% fewer parameters. This is using looped transformer models. Over the last three months looped recursive transformers moved from research papers",
@@ -17,46 +95,7 @@
     ],
     "type": "ipo",
     "impact": "low",
-    "time": "1h ago"
-  },
-  {
-    "title": "Kodiak AI makes the leap to commercial driverless trucking on public highways",
-    "link": "https://techcrunch.com/2026/12/14/kodiak-ai-makes-the-leap-to-commercial-driverless-trucking-on-public-highways/",
-    "description": "A driverless big rig is carrying goods daily for Ikea on a stretch of highway in Texas without a human safety operator behind the wheel.",
-    "pubDate": "Mon, 14 Dec 2026 23:13:28 +0000",
-    "category": "Transportation",
-    "source": "TechCrunch",
-    "feedCategory": "tech",
-    "matchedCompany": "Kodiak AI",
-    "matchedCompanies": [
-      "Kodiak AI"
-    ],
-    "sectors": [
-      "defense"
-    ],
-    "type": "ipo",
-    "impact": "low",
-    "time": "1h ago"
-  },
-  {
-    "title": "Antares Nuclear has raised $935M in less than 5 months as AI power demand continues to rise",
-    "link": "https://techcrunch.com/2026/12/14/antares-nuclear-has-raised-935m-in-less-than-5-months-as-ai-power-demand-continues-to-rise/",
-    "description": "Fission startup Antares Nuclear just announced a $465 million Series D, fueling its plans to build small modular reactors for the U.S. military.",
-    "pubDate": "Mon, 14 Dec 2026 19:13:47 +0000",
-    "category": "Climate",
-    "source": "TechCrunch",
-    "feedCategory": "tech",
-    "matchedCompany": "Antares",
-    "matchedCompanies": [
-      "Antares",
-      "Standard Nuclear"
-    ],
-    "sectors": [
-      "nuclear"
-    ],
-    "type": "funding",
-    "impact": "high",
-    "time": "5h ago"
+    "time": "1d ago"
   },
   {
     "title": "Elon Musk promised Tesla shareholders an AWS. He built it at SpaceX instead",
@@ -75,7 +114,7 @@
     ],
     "type": "ipo",
     "impact": "low",
-    "time": "10h ago"
+    "time": "1d ago"
   },
   {
     "title": "Tesla Investors Are Jumping To SpaceX Just As Tesla&#8217;s Good News Piles Up",
@@ -94,7 +133,7 @@
     ],
     "type": "ipo",
     "impact": "low",
-    "time": "1d ago"
+    "time": "2d ago"
   },
   {
     "title": "AI Debt Crisis Handing SPACEX a $2 Trillion Monopoly",
@@ -113,7 +152,7 @@
     ],
     "type": "ipo",
     "impact": "low",
-    "time": "1d ago"
+    "time": "2d ago"
   },
   {
     "title": "AI is Speeding Up SpaceX Engineering",
@@ -129,25 +168,6 @@
     ],
     "sectors": [
       "space"
-    ],
-    "type": "ipo",
-    "impact": "low",
-    "time": "1d ago"
-  },
-  {
-    "title": "OpenAI GPT 6.3 Astra Will Force Anthropic to Release an Internal Model",
-    "link": "https://www.nextbigfuture.com/2026/12/openai-gpt-6-3-astra-will-force-anthropic-to-release-an-internal-model.html",
-    "description": "OpenAI is eyeing a 1H27 IPO. GPT-6.3 Astra can build things end to end that no model could before. It sets the frontier across coding, visual design, and professional work—and is a better collaborator along the way. OpenAI must release all of its internal models over the next few months to have stro",
-    "pubDate": "Sat, 12 Dec 2026 01:44:57 +0000",
-    "category": "Artificial intelligence",
-    "source": "Next Big Future",
-    "feedCategory": "tech",
-    "matchedCompany": "OpenAI",
-    "matchedCompanies": [
-      "OpenAI"
-    ],
-    "sectors": [
-      "ai"
     ],
     "type": "ipo",
     "impact": "low",
@@ -170,7 +190,7 @@
     ],
     "type": "ipo",
     "impact": "low",
-    "time": "3d ago"
+    "time": "4d ago"
   },
   {
     "title": "‘We call the shots’: SpaceX can’t limit Pentagon’s service, Space Command nom says",
@@ -189,7 +209,7 @@
     ],
     "type": "contract",
     "impact": "low",
-    "time": "4d ago"
+    "time": "5d ago"
   },
   {
     "title": "Over 220 Million Miles Later: New Swiss Re Study Shows Waymo’s Safety Advantage Sharpened at Commercial Scale",
@@ -208,7 +228,7 @@
     ],
     "type": "news",
     "impact": "medium",
-    "time": "4d ago"
+    "time": "5d ago"
   },
   {
     "title": "Even Elon Musk&#8217;s SpaceX wouldn&#8217;t pay up for Tesla (TSLA) stock",
@@ -227,7 +247,7 @@
     ],
     "type": "ipo",
     "impact": "low",
-    "time": "4d ago"
+    "time": "5d ago"
   },
   {
     "title": "Nscale pauses Anthropic data centre build, drops $1.65bn acquisition",
@@ -246,7 +266,7 @@
     ],
     "type": "news",
     "impact": "high",
-    "time": "4d ago"
+    "time": "5d ago"
   },
   {
     "title": "Black Forest Labs acquires ETH spinout Mimic Robotics to bolster its physical AI bet",
@@ -264,25 +284,6 @@
       "robotics"
     ],
     "type": "news",
-    "impact": "low",
-    "time": "4d ago"
-  },
-  {
-    "title": "Is Tesla&#8217;s Sky-High Valuation The Reason Tesla &#038; SpaceX Aren&#8217;t Merging? Or Is It SpaceX&#8217;s?",
-    "link": "https://cleantechnica.com/2026/12/09/is-wild-tesla-valuation-the-reason-tesla-spacex-arent-merging-or-spacexs/",
-    "description": "Foolishly, apparently, I wrote on Sunday that I couldn&#8217;t see the Tesla–SpaceX merger not going through. That&#8217;s what Elon Musk wanted, and Elon typically gets his way at the companies he runs. Yes, he was supposedly not aware at all of the details of the discussions taking place amongst f",
-    "pubDate": "Wed, 09 Dec 2026 14:55:41 +0000",
-    "category": "Autonomous Vehicles",
-    "source": "CleanTechnica",
-    "feedCategory": "energy",
-    "matchedCompany": "SpaceX",
-    "matchedCompanies": [
-      "SpaceX"
-    ],
-    "sectors": [
-      "space"
-    ],
-    "type": "funding",
     "impact": "low",
     "time": "5d ago"
   },
@@ -308,7 +309,7 @@
     ],
     "type": "ipo",
     "impact": "medium",
-    "time": "5d ago"
+    "time": "6d ago"
   },
   {
     "title": "Tesla (TSLA) stock crashes 10% as SpaceX merger talks collapse",
@@ -426,25 +427,6 @@
       "space"
     ],
     "type": "ipo",
-    "impact": "low",
-    "time": "12/3/2026"
-  },
-  {
-    "title": "Terran Orbital Expands Ground Network with New S- and X-Band Antenna in Italy",
-    "link": "https://spacenews.com/terran-orbital-expands-ground-network-with-new-s-and-x-band-antenna-in-italy/",
-    "description": "\nIRVINE, Calif. — Terran Orbital announced that its subsidiary, Tyvak International, has supported MapSat with the installation of new S-band and X-band antenna, expanding the capacity of the Terran Orbital [&#8230;]\nThe post Terran Orbital Expands Ground Network with New S- and X-Band Antenna in It",
-    "pubDate": "Thu, 03 Dec 2026 02:00:00 +0000",
-    "category": "Press Release",
-    "source": "SpaceNews",
-    "feedCategory": "space",
-    "matchedCompany": "Terran Orbital",
-    "matchedCompanies": [
-      "Terran Orbital"
-    ],
-    "sectors": [
-      "space"
-    ],
-    "type": "news",
     "impact": "low",
     "time": "12/3/2026"
   },

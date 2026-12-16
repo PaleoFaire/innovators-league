@@ -245,6 +245,15 @@
   {
     "company": "Rocket Lab",
     "ticker": "RKLB",
+    "form": "8-K",
+    "date": "2026-12-15",
+    "description": "g086076_8k.htm",
+    "accessionNumber": "0001753926-26-002424",
+    "isIPO": false
+  },
+  {
+    "company": "Rocket Lab",
+    "ticker": "RKLB",
     "form": "4",
     "date": "2026-12-04",
     "description": "xslF345X06/edgardoc.xml",
@@ -693,15 +702,6 @@
     "isIPO": false
   },
   {
-    "company": "Intuitive Machines",
-    "ticker": "LUNR",
-    "form": "8-K",
-    "date": "2026-09-16",
-    "description": "tm2625564d1_8k.htm",
-    "accessionNumber": "0001104659-26-108302",
-    "isIPO": false
-  },
-  {
     "company": "Momentus",
     "ticker": "MNTS",
     "form": "8-K",
@@ -852,6 +852,33 @@
     "date": "2026-10-02",
     "description": "xslF345X06/wk-form4_1790971909.xml",
     "accessionNumber": "0001197571-26-000002",
+    "isIPO": false
+  },
+  {
+    "company": "Oklo",
+    "ticker": "OKLO",
+    "form": "4",
+    "date": "2026-12-15",
+    "description": "xslF345X06/wk-form4_1797370685.xml",
+    "accessionNumber": "0002147680-26-000026",
+    "isIPO": false
+  },
+  {
+    "company": "Oklo",
+    "ticker": "OKLO",
+    "form": "4",
+    "date": "2026-12-15",
+    "description": "xslF345X06/wk-form4_1797370370.xml",
+    "accessionNumber": "0002146828-26-000018",
+    "isIPO": false
+  },
+  {
+    "company": "Oklo",
+    "ticker": "OKLO",
+    "form": "4",
+    "date": "2026-12-15",
+    "description": "xslF345X06/wk-form4_1797369904.xml",
+    "accessionNumber": "0002147680-26-000024",
     "isIPO": false
   },
   {
@@ -1044,24 +1071,6 @@
     "isIPO": false
   },
   {
-    "company": "Oklo",
-    "ticker": "OKLO",
-    "form": "4",
-    "date": "2026-11-10",
-    "description": "xslF345X06/wk-form4_1794347507.xml",
-    "accessionNumber": "0002146790-26-000027",
-    "isIPO": false
-  },
-  {
-    "company": "Oklo",
-    "ticker": "OKLO",
-    "form": "10-Q",
-    "date": "2026-11-06",
-    "description": "oklo-20260930.htm",
-    "accessionNumber": "0001628280-26-071319",
-    "isIPO": false
-  },
-  {
     "company": "Centrus Energy",
     "ticker": "LEU",
     "form": "4",
@@ -1158,6 +1167,15 @@
     "date": "2026-09-17",
     "description": "leu-20260917.htm",
     "accessionNumber": "0001628280-26-062535",
+    "isIPO": false
+  },
+  {
+    "company": "C3.ai",
+    "ticker": "AI",
+    "form": "4",
+    "date": "2026-12-15",
+    "description": "xslF345X06/wk-form4_1797382430.xml",
+    "accessionNumber": "0001577526-26-000204",
     "isIPO": false
   },
   {
@@ -1989,33 +2007,6 @@
     "isIPO": false
   },
   {
-    "company": "D-Wave Quantum",
-    "ticker": "QBTS",
-    "form": "4",
-    "date": "2026-09-16",
-    "description": "xslF345X06/wk-form4_1789596570.xml",
-    "accessionNumber": "0002128527-26-000004",
-    "isIPO": false
-  },
-  {
-    "company": "D-Wave Quantum",
-    "ticker": "QBTS",
-    "form": "4",
-    "date": "2026-09-16",
-    "description": "xslF345X06/wk-form4_1789596512.xml",
-    "accessionNumber": "0002129321-26-000015",
-    "isIPO": false
-  },
-  {
-    "company": "D-Wave Quantum",
-    "ticker": "QBTS",
-    "form": "4",
-    "date": "2026-09-16",
-    "description": "xslF345X06/wk-form4_1789596456.xml",
-    "accessionNumber": "0001974777-26-000018",
-    "isIPO": false
-  },
-  {
     "company": "Recursion Pharmaceuticals",
     "ticker": "RXRX",
     "form": "4",
@@ -2142,15 +2133,6 @@
     "isIPO": false
   },
   {
-    "company": "Recursion Pharmaceuticals",
-    "ticker": "RXRX",
-    "form": "4",
-    "date": "2026-09-16",
-    "description": "xslF345X06/wk-form4_1789595520.xml",
-    "accessionNumber": "0001601830-26-000110",
-    "isIPO": false
-  },
-  {
     "company": "Ginkgo Bioworks",
     "ticker": "DNA",
     "form": "10-Q",
@@ -2220,15 +2202,6 @@
     "date": "2026-10-07",
     "description": "xslF345X06/wk-form4_1791406827.xml",
     "accessionNumber": "0001628280-26-065349",
-    "isIPO": false
-  },
-  {
-    "company": "Ginkgo Bioworks",
-    "ticker": "DNA",
-    "form": "4",
-    "date": "2026-09-16",
-    "description": "xslF345X06/wk-form4_1789589178.xml",
-    "accessionNumber": "0001628280-26-062239",
     "isIPO": false
   },
   {
@@ -2814,15 +2787,6 @@
     "date": "2026-10-02",
     "description": "rivn-20261002.htm",
     "accessionNumber": "0001874178-26-000057",
-    "isIPO": false
-  },
-  {
-    "company": "Rivian",
-    "ticker": "RIVN",
-    "form": "4",
-    "date": "2026-09-16",
-    "description": "xslF345X06/wk-form4_1789552810.xml",
-    "accessionNumber": "0001262742-26-000014",
     "isIPO": false
   },
   {

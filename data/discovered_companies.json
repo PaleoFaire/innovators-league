@@ -1,5 +1,27 @@
 [
   {
+    "name": "Freebuff",
+    "amount": "$15M",
+    "round": "Funding Round",
+    "investors": [],
+    "source": "TechCrunch Startups",
+    "date": "2026-12",
+    "headline": "Freebuff raises $15M as it bets ads can pay for free AI tools",
+    "discoveredAt": "2026-12-16"
+  },
+  {
+    "name": "Three former Sequoia investors",
+    "amount": "$335M",
+    "round": "Funding Round",
+    "investors": [
+      "Sequoia"
+    ],
+    "source": "TechCrunch Venture",
+    "date": "2026-12",
+    "headline": "Three former Sequoia investors raise $335M to make 20 bets on Indian founders",
+    "discoveredAt": "2026-12-16"
+  },
+  {
     "name": "ClickHouse",
     "amount": "$500M",
     "round": "Funding Round",
@@ -491,27 +513,5 @@
     "date": "2026-07",
     "headline": "Synthetic-user startup Simile raises $200M at $2B valuation 5 months after $100M Series A",
     "discoveredAt": "2026-07-31"
-  },
-  {
-    "name": "Enigma",
-    "amount": "$71M",
-    "round": "Seed",
-    "investors": [
-      "Index Ventures"
-    ],
-    "source": "TechCrunch Startups",
-    "date": "2026-07",
-    "headline": "Enigma raises $71M to make controlling a robot as easy as adjusting the volume",
-    "discoveredAt": "2026-07-29"
-  },
-  {
-    "name": "Edtech platform",
-    "amount": "$4.5M",
-    "round": "Seed",
-    "investors": [],
-    "source": "TechCrunch Startups",
-    "date": "2026-07",
-    "headline": "Edtech platform raises $4.5M to help teach students how to vibe code",
-    "discoveredAt": "2026-07-24"
   }
 ]
