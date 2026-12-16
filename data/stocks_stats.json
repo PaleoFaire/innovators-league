@@ -1,99 +1,104 @@
 {
-  "totalMarketCap": "$5.60T",
+  "totalMarketCap": "$5.76T",
   "companiesTracked": 34,
   "sectorPerformance": {
     "ai": {
       "gainers": 1,
       "losers": 0,
-      "avg_change": 1.18,
+      "avg_change": 2.81,
       "count": 1
     },
     "space": {
       "gainers": 2,
       "losers": 6,
-      "avg_change": -3.25,
+      "avg_change": -3.1,
       "count": 8
     },
     "autonomous": {
       "gainers": 2,
       "losers": 5,
-      "avg_change": -3.97,
+      "avg_change": -2.16,
       "count": 7
     },
     "nuclear": {
-      "gainers": 0,
-      "losers": 3,
-      "avg_change": -2.96,
+      "gainers": 1,
+      "losers": 2,
+      "avg_change": -0.59,
       "count": 3
     },
     "climate": {
-      "gainers": 0,
-      "losers": 4,
-      "avg_change": -2.58,
+      "gainers": 3,
+      "losers": 1,
+      "avg_change": 2.0,
       "count": 4
     },
     "quantum": {
-      "gainers": 3,
-      "losers": 0,
-      "avg_change": 4.55,
+      "gainers": 1,
+      "losers": 2,
+      "avg_change": -0.91,
       "count": 3
     },
     "biotech": {
-      "gainers": 1,
-      "losers": 2,
-      "avg_change": -1.11,
+      "gainers": 3,
+      "losers": 0,
+      "avg_change": 2.65,
       "count": 3
     },
     "transportation": {
       "gainers": 1,
       "losers": 1,
-      "avg_change": -0.8,
+      "avg_change": -0.19,
       "count": 2
     },
     "chips": {
-      "gainers": 2,
-      "losers": 1,
-      "avg_change": 0.03,
+      "gainers": 3,
+      "losers": 0,
+      "avg_change": 7.72,
       "count": 3
     }
   },
   "topGainers": [
     [
-      "RGTI",
-      "Rigetti Computing",
-      7.11
+      "ALAB",
+      "Astera Labs",
+      10.44
+    ],
+    [
+      "AMD",
+      "AMD",
+      9.3
+    ],
+    [
+      "TE",
+      "T1 Energy",
+      8.0
+    ],
+    [
+      "TEM",
+      "Tempus AI",
+      6.3
     ],
     [
       "DRSHF",
       "DroneShield",
-      4.88
-    ],
-    [
-      "IONQ",
-      "IonQ",
-      4.79
-    ],
-    [
-      "IDEAFORGE.NS",
-      "ideaForge",
-      2.62
-    ],
-    [
-      "ALAB",
-      "Astera Labs",
-      1.88
+      4.05
     ]
   ],
   "topLosers": [
     [
-      "JOBY",
-      "Joby Aviation",
-      -7.12
+      "AUR",
+      "Aurora Innovation",
+      -5.12
     ],
     [
-      "EVTL",
-      "Vertical Aerospace",
-      -7.71
+      "FLY",
+      "Firefly Aerospace",
+      -5.2
+    ],
+    [
+      "RKLB",
+      "Rocket Lab",
+      -5.66
     ],
     [
       "277810.KQ",
@@ -101,15 +106,10 @@
       -8.05
     ],
     [
-      "ACHR",
-      "Archer Aviation",
-      -8.08
-    ],
-    [
       "ASRHF",
       "Astroscale",
       -12.46
     ]
   ],
-  "lastUpdated": "2026-12-16 09:00:12"
+  "lastUpdated": "2026-12-16 21:50:29"
 }
