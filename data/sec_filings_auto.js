@@ -1,7 +1,10 @@
 // Auto-updated SEC filings from EDGAR
-// Last updated: 2026-12-16 16:53:16 UTC
+// Last updated: 2026-12-17 12:39:47 UTC
 const SEC_FILINGS_LIVE = [
+  { company: "IonQ", form: "4", date: "2026-12-16", description: "xslF345X06/wk-form4_1797456147.xml", isIPO: false, ticker: "IONQ" },
   { company: "D-Wave Quantum", form: "8-K", date: "2026-12-16", description: "qbts-20261216.htm", isIPO: false, ticker: "QBTS" },
+  { company: "Recursion Pharmaceuticals", form: "4", date: "2026-12-16", description: "xslF345X06/wk-form4_1797458403.xml", isIPO: false, ticker: "RXRX" },
+  { company: "Ginkgo Bioworks", form: "4", date: "2026-12-16", description: "xslF345X06/wk-form4_1797455145.xml", isIPO: false, ticker: "DNA" },
   { company: "Rocket Lab", form: "8-K", date: "2026-12-15", description: "g086076_8k.htm", isIPO: false, ticker: "RKLB" },
   { company: "Oklo", form: "4", date: "2026-12-15", description: "xslF345X06/wk-form4_1797370685.xml", isIPO: false, ticker: "OKLO" },
   { company: "Oklo", form: "4", date: "2026-12-15", description: "xslF345X06/wk-form4_1797370370.xml", isIPO: false, ticker: "OKLO" },
@@ -48,7 +51,4 @@ const SEC_FILINGS_LIVE = [
   { company: "Oklo", form: "4", date: "2026-12-01", description: "xslF345X06/wk-form4_1796160612.xml", isIPO: false, ticker: "OKLO" },
   { company: "Oklo", form: "4", date: "2026-12-01", description: "xslF345X06/wk-form4_1796160550.xml", isIPO: false, ticker: "OKLO" },
   { company: "Oklo", form: "4", date: "2026-12-01", description: "xslF345X06/wk-form4_1796160499.xml", isIPO: false, ticker: "OKLO" },
-  { company: "Oklo", form: "4", date: "2026-12-01", description: "xslF345X06/wk-form4_1796160461.xml", isIPO: false, ticker: "OKLO" },
-  { company: "Satellogic", form: "8-K", date: "2026-12-01", description: "zcar-20261130_8k.htm", isIPO: false, ticker: "SATL" },
-  { company: "Rigetti Computing", form: "8-K", date: "2026-11-30", description: "tm2630817d1_8k.htm", isIPO: false, ticker: "RGTI" },
 ];

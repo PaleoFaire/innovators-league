@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T18:11:21.019182Z",
+  "generated_at": "2026-12-17T13:13:15.858637Z",
   "takes": [
     {
       "author": "Sifted",
@@ -12,16 +12,6 @@
       "signal_type": "funding"
     },
     {
-      "author": "TechCrunch",
-      "role": "Industry signal",
-      "company": "OpenAI",
-      "text": "Goodfire, one of OpenAI&#8217;s safety auditors, raises $200M at $2.1B valuation",
-      "date": "Tue, 15 De",
-      "source": "news",
-      "source_url": "https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/",
-      "signal_type": "funding"
-    },
-    {
       "author": "Crunchbase News",
       "role": "Industry signal",
       "company": "SpaceX",
@@ -30,22 +20,12 @@
       "source": "news",
       "source_url": "https://news.crunchbase.com/public/ipo/top-2026-listings-spacex-anthropic-ant-spcx-nasdaq/",
       "signal_type": "hire"
-    },
-    {
-      "author": "Sifted",
-      "role": "Industry signal",
-      "company": "Anthropic",
-      "text": "Nscale pauses Anthropic data centre build, drops $1.65bn acquisition",
-      "date": "Thu, 10 De",
-      "source": "news",
-      "source_url": "https://sifted.eu/articles/nscale-pauses-anthropic-data-centre-build-drops-1-65bn-acquisition/",
-      "signal_type": "news"
     }
   ],
   "insights": [],
   "counts": {
     "from_earnings": 0,
-    "from_news": 4,
+    "from_news": 2,
     "from_press": 0
   }
 }
