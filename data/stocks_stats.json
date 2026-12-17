@@ -1,115 +1,115 @@
 {
-  "totalMarketCap": "$5.76T",
+  "totalMarketCap": "$6.28T",
   "companiesTracked": 34,
   "sectorPerformance": {
     "ai": {
       "gainers": 1,
       "losers": 0,
-      "avg_change": 2.81,
+      "avg_change": 5.53,
       "count": 1
     },
     "space": {
-      "gainers": 4,
-      "losers": 4,
-      "avg_change": -1.28,
+      "gainers": 8,
+      "losers": 0,
+      "avg_change": 3.65,
       "count": 8
     },
     "autonomous": {
-      "gainers": 2,
-      "losers": 5,
-      "avg_change": -1.95,
+      "gainers": 6,
+      "losers": 1,
+      "avg_change": 2.09,
       "count": 7
     },
     "nuclear": {
-      "gainers": 1,
-      "losers": 2,
-      "avg_change": -0.59,
+      "gainers": 3,
+      "losers": 0,
+      "avg_change": 5.4,
       "count": 3
     },
     "climate": {
-      "gainers": 3,
-      "losers": 1,
-      "avg_change": 2.0,
+      "gainers": 2,
+      "losers": 2,
+      "avg_change": -2.58,
       "count": 4
     },
     "quantum": {
-      "gainers": 1,
-      "losers": 2,
-      "avg_change": -0.91,
+      "gainers": 3,
+      "losers": 0,
+      "avg_change": 6.82,
       "count": 3
     },
     "biotech": {
       "gainers": 3,
       "losers": 0,
-      "avg_change": 2.65,
+      "avg_change": 11.44,
       "count": 3
     },
     "transportation": {
-      "gainers": 1,
-      "losers": 1,
-      "avg_change": -0.19,
+      "gainers": 2,
+      "losers": 0,
+      "avg_change": 3.29,
       "count": 2
     },
     "chips": {
       "gainers": 3,
       "losers": 0,
-      "avg_change": 7.72,
+      "avg_change": 12.17,
       "count": 3
     }
   },
   "topGainers": [
     [
+      "LNZA",
+      "LanzaTech",
+      15.27
+    ],
+    [
       "ALAB",
       "Astera Labs",
-      10.44
+      14.24
     ],
     [
-      "AMD",
-      "AMD",
-      9.3
-    ],
-    [
-      "TE",
-      "T1 Energy",
-      8.0
+      "RXRX",
+      "Recursion Pharmaceuticals",
+      12.45
     ],
     [
       "TEM",
       "Tempus AI",
-      6.3
+      12.18
     ],
     [
       "NVDA",
       "NVIDIA",
-      3.41
+      11.92
     ]
   ],
   "topLosers": [
     [
-      "EVTL",
-      "Vertical Aerospace",
-      -3.52
+      "ASRHF",
+      "Astroscale",
+      0.2
     ],
     [
-      "ACHR",
-      "Archer Aviation",
-      -4.03
+      "DRSHF",
+      "DroneShield",
+      0.0
     ],
     [
-      "AUR",
-      "Aurora Innovation",
-      -5.12
+      "277810.KQ",
+      "Rainbow Robotics",
+      -1.43
     ],
     [
-      "FLY",
-      "Firefly Aerospace",
-      -5.2
+      "SLDP",
+      "Solid Power",
+      -2.17
     ],
     [
-      "RKLB",
-      "Rocket Lab",
-      -5.66
+      "TE",
+      "T1 Energy",
+      -27.31
     ]
   ],
-  "lastUpdated": "2026-12-17 07:24:55"
+  "lastUpdated": "2026-12-17 18:32:28"
 }
