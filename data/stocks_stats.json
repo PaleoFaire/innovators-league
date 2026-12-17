@@ -1,87 +1,87 @@
 {
-  "totalMarketCap": "$6.28T",
+  "totalMarketCap": "$6.29T",
   "companiesTracked": 34,
   "sectorPerformance": {
     "ai": {
       "gainers": 1,
       "losers": 0,
-      "avg_change": 5.53,
+      "avg_change": 6.47,
       "count": 1
     },
     "space": {
       "gainers": 8,
       "losers": 0,
-      "avg_change": 3.65,
+      "avg_change": 5.84,
       "count": 8
     },
     "autonomous": {
-      "gainers": 6,
-      "losers": 1,
-      "avg_change": 2.09,
+      "gainers": 5,
+      "losers": 2,
+      "avg_change": 1.49,
       "count": 7
     },
     "nuclear": {
       "gainers": 3,
       "losers": 0,
-      "avg_change": 5.4,
+      "avg_change": 6.16,
       "count": 3
     },
     "climate": {
       "gainers": 2,
       "losers": 2,
-      "avg_change": -2.58,
+      "avg_change": -3.15,
       "count": 4
     },
     "quantum": {
       "gainers": 3,
       "losers": 0,
-      "avg_change": 6.82,
+      "avg_change": 8.5,
       "count": 3
     },
     "biotech": {
       "gainers": 3,
       "losers": 0,
-      "avg_change": 11.44,
+      "avg_change": 11.68,
       "count": 3
     },
     "transportation": {
       "gainers": 2,
       "losers": 0,
-      "avg_change": 3.29,
+      "avg_change": 2.45,
       "count": 2
     },
     "chips": {
       "gainers": 3,
       "losers": 0,
-      "avg_change": 12.17,
+      "avg_change": 12.67,
       "count": 3
     }
   },
   "topGainers": [
     [
-      "LNZA",
-      "LanzaTech",
-      15.27
-    ],
-    [
       "ALAB",
       "Astera Labs",
-      14.24
+      14.66
     ],
     [
-      "RXRX",
-      "Recursion Pharmaceuticals",
-      12.45
+      "LNZA",
+      "LanzaTech",
+      12.98
+    ],
+    [
+      "ASTS",
+      "AST SpaceMobile",
+      12.77
     ],
     [
       "TEM",
       "Tempus AI",
-      12.18
+      12.71
     ],
     [
-      "NVDA",
-      "NVIDIA",
-      11.92
+      "RXRX",
+      "Recursion Pharmaceuticals",
+      12.64
     ]
   ],
   "topLosers": [
@@ -91,9 +91,9 @@
       0.2
     ],
     [
-      "DRSHF",
-      "DroneShield",
-      0.0
+      "SLDP",
+      "Solid Power",
+      -0.72
     ],
     [
       "277810.KQ",
@@ -101,15 +101,15 @@
       -1.43
     ],
     [
-      "SLDP",
-      "Solid Power",
-      -2.17
+      "DRSHF",
+      "DroneShield",
+      -6.74
     ],
     [
       "TE",
       "T1 Energy",
-      -27.31
+      -27.96
     ]
   ],
-  "lastUpdated": "2026-12-17 18:32:28"
+  "lastUpdated": "2026-12-17 22:55:04"
 }
