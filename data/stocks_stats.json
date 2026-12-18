@@ -11,13 +11,13 @@
     "space": {
       "gainers": 8,
       "losers": 0,
-      "avg_change": 5.84,
+      "avg_change": 6.08,
       "count": 8
     },
     "autonomous": {
-      "gainers": 5,
-      "losers": 2,
-      "avg_change": 1.49,
+      "gainers": 4,
+      "losers": 3,
+      "avg_change": 0.69,
       "count": 7
     },
     "nuclear": {
@@ -86,9 +86,9 @@
   ],
   "topLosers": [
     [
-      "ASRHF",
-      "Astroscale",
-      0.2
+      "IDEAFORGE.NS",
+      "ideaForge",
+      -0.63
     ],
     [
       "SLDP",
@@ -98,7 +98,7 @@
     [
       "277810.KQ",
       "Rainbow Robotics",
-      -1.43
+      -3.62
     ],
     [
       "DRSHF",
@@ -111,5 +111,5 @@
       -27.96
     ]
   ],
-  "lastUpdated": "2026-12-17 22:55:04"
+  "lastUpdated": "2026-12-18 06:43:01"
 }
