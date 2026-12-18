@@ -250,6 +250,11 @@ FUNDS = {
                       alias=r"alley ?corp", kind="links", urls=["https://alleycorp.com/companies/"],
                       discover=False,
                       note="Kevin Ryan's NYC studio; ~140 cards (aria-label names), mostly software and healthcare"),
+    "Nebular": dict(name="Nebular", short="Nebular", investor="Nebular", alias=r"\bnebular\b",
+                    kind="sanity_nebular",
+                    urls=["https://vvyks1bt.api.sanity.io/v2021-10-21/data/query/production"],
+                    discover=True,
+                    note="Finn Murphy's NYC early-stage fund (added 18 Dec 2026); public Sanity dataset, 44 cos then, about half vertical-AI software"),
     # Not readable without a browser (JS-only pages), kept here so the gap is
     # on record: General Catalyst, DCVC, Breakthrough Energy, Initialized,
     # Interlagos, Point72 Ventures (TLS 1.0 only).
@@ -654,6 +659,21 @@ def extract_sanity(fund: dict) -> list[dict]:
     return out
 
 
+def extract_sanity_nebular(fund: dict) -> list[dict]:
+    """Nebular: public Sanity dataset (project vvyks1bt). Each company doc has
+    name, website, a one-line summary and a description; the site shows no
+    portfolio page, so _createdAt is the only date (when Nebular listed it)."""
+    q = '*[_type=="company"]{name, website, summary, description, _createdAt}'
+    data = get(fund["urls"][0] + "?query=" + quote(q, safe="")).json().get("result", [])
+    out = []
+    for c in data:
+        blurb = " ".join(x.strip() for x in (c.get("summary") or "", c.get("description") or "") if x and x.strip())
+        out.append(holding(name=c.get("name") or "", website=c.get("website") or "",
+                           first_funded=c.get("_createdAt") or "", blurb=blurb,
+                           source_url="https://www.nebular.vc/"))
+    return out
+
+
 def extract_cards_8vc(fund: dict) -> list[dict]:
     html = get(fund["urls"][0]).text
     out = []
@@ -941,6 +961,7 @@ def extract_portfolio_cards(fund: dict) -> list[dict]:
 
 
 EXTRACTORS = {"a16z": extract_a16z, "wp_company": extract_wp_company, "sanity": extract_sanity,
+              "sanity_nebular": extract_sanity_nebular,
               "cards_8vc": extract_cards_8vc, "cards_lux": extract_cards_lux,
               "links": extract_links, "slugs": extract_slugs, "getro": extract_getro,
               "a16z_board": extract_a16z_board, "consider": extract_consider,

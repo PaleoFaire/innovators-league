@@ -246,6 +246,7 @@ OVERRIDES = {
     "Tensr": "Advanced Manufacturing",                  # robotic contract micro-factory
     "Kyber Labs": "Industrial Automation",              # dexterous robot hands for assembly
     "Edgerun": "General",                               # soldier exoskeletons
+    "Instinct Robotics": "Industrial Automation",       # robotic grinding cells for foundries; "casting" text hits Advanced Manufacturing
 }
 
 
