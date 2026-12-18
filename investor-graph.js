@@ -297,6 +297,11 @@
 
   const MIN_PORTFOLIO = 3; // directory shows investors with ≥ 3 portfolio companies
 
+  // Firms taken off the investors page on 18 Dec 2026. Hidden in this directory
+  // only: company profiles and the "Backed by" filter still name them.
+  const HIDDEN_ON_PAGE = new Set(['Engine Ventures', 'AlleyCorp', 'Reservoir'].map(rawToKey));
+  const onPage = list => list.filter(x => !HIDDEN_ON_PAGE.has(x.key));
+
   let INDEX = null, COMPANY_BY_NAME = null, LIST = [];
   let uiState = { search: '', sortKey: 'count', sortDir: -1, openKey: null };
 
@@ -342,7 +347,7 @@
         '<span class="ai-sector" title="' + esc(s) + ' ×' + n + '">' + esc(s) + '</span>').join('');
       const notable = e.notable.map(n =>
         '<a class="ai-chip ai-chip-co" href="' + companyHref(n) + '" title="Open ' + esc(n) + '">' + esc(n) + '</a>').join('');
-      const coinv = e.coInvestors.slice(0, 3).map(c =>
+      const coinv = onPage(e.coInvestors).slice(0, 3).map(c =>
         '<button class="ai-chip ai-chip-inv" data-inv="' + esc(c.key) + '" title="' + esc(c.name) + ' — ' + c.overlap + ' shared companies">' + esc(c.name) + ' <span class="ai-x">×' + c.overlap + '</span></button>').join('');
       return '<tr class="ai-row' + (uiState.openKey === e.key ? ' ai-row-open' : '') + '" data-inv="' + esc(e.key) + '">' +
         '<td class="ai-td-name">' + esc(e.name) + '</td>' +
@@ -378,7 +383,7 @@
         '<span class="ai-port-name">' + esc(name) + (led ? ' <span class="ai-lead-badge">LEAD</span>' : '') + '</span>' +
         '<span class="ai-port-meta">' + esc(meta) + '</span></a>';
     }).join('');
-    const coinv = e.coInvestors.map(c =>
+    const coinv = onPage(e.coInvestors).map(c =>
       '<button class="ai-chip ai-chip-inv" data-inv="' + esc(c.key) + '">' + esc(c.name) + ' <span class="ai-x">×' + c.overlap + '</span></button>').join('') || '<span class="ai-empty">No co-investors on record.</span>';
 
     panel.innerHTML =
@@ -404,7 +409,7 @@
   }
 
   function openInvestor(key, viaChip) {
-    if (!INDEX.has(key)) return;
+    if (!INDEX.has(key) || HIDDEN_ON_PAGE.has(key)) return;
     uiState.openKey = key;
     if (viaChip) {
       // "filter to" behavior: chip clicks narrow the table to that investor too
@@ -471,9 +476,10 @@
     const { index, companyByName } = buildInvestorIndex(COMPANIES);
     INDEX = index;
     COMPANY_BY_NAME = companyByName;
-    LIST = [...index.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+    const all = [...index.values()].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+    LIST = onPage(all);
     window.INVESTOR_INDEX = INDEX;
-    window.INVESTOR_LIST = LIST;
+    window.INVESTOR_LIST = all;
     initDirectory();
   }
 
