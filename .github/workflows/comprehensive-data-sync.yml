@@ -565,12 +565,13 @@ jobs:
         run: python scripts/fetch_form_d_filings.py
         continue-on-error: true
 
-      - name: Form D via EDGAR daily index (catches the 68% with no CIK)
+      - name: Form D via EDGAR full-text search (catches the 68% with no CIK)
         # The fetcher above joins through data/cik_map.json, which holds a real
         # CIK for 377 of 1,181 companies — so two-thirds of the database could
         # never produce a filing, and every newly added company started blind.
-        # This reads EDGAR's daily index instead (every Form D accepted that
-        # day) and asks which filers we recognise, so coverage no longer
+        # This lists every Form D filed in the window instead (EDGAR full-text
+        # search; the daily index it used to read stopped after 4 Dec 2026)
+        # and asks which filers we recognise, so coverage no longer
         # depends on map maintenance. Only CIK- and founder-confirmed matches
         # go live; name-only matches land in data/form_d_daily_review.json.
         run: python scripts/fetch_form_d_daily_index.py --days 8 --merge
