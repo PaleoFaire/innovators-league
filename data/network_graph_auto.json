@@ -7176,6 +7176,41 @@
       "thesisCluster": ""
     },
     {
+      "id": "Crewline",
+      "sector": "Robotics & Manufacturing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Federated Biologics",
+      "sector": "Biotech & Health",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Icarus Robotics",
+      "sector": "Space & Aerospace",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Instinct Robotics",
+      "sector": "Robotics & Manufacturing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Tekton Dynamics",
+      "sector": "Robotics & Manufacturing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Teton.ai",
+      "sector": "Biotech & Health",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Trace.Space",
+      "sector": "Robotics & Manufacturing",
+      "thesisCluster": ""
+    },
+    {
       "id": "SpaceX-alumni-hub",
       "sector": "alumni",
       "thesisCluster": ""
@@ -12392,7 +12427,7 @@
     }
   ],
   "counts": {
-    "total_nodes": 1441,
+    "total_nodes": 1448,
     "total_edges": 904,
     "competitor_edges": 187,
     "thesis_edges": 663,

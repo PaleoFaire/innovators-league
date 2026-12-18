@@ -3,6 +3,15 @@
     "company": "Palantir Technologies",
     "ticker": "PLTR",
     "form": "4",
+    "date": "2026-12-17",
+    "description": "xslF345X06/wk-form4_1797555703.xml",
+    "accessionNumber": "0001823952-26-000028",
+    "isIPO": false
+  },
+  {
+    "company": "Palantir Technologies",
+    "ticker": "PLTR",
+    "form": "4",
     "date": "2026-12-03",
     "description": "xslF345X06/wk-form4_1796346326.xml",
     "accessionNumber": "0001840244-26-000025",
@@ -231,6 +240,15 @@
     "date": "2026-10-01",
     "description": "xslF345X06/wk-form4_1790899206.xml",
     "accessionNumber": "0001705189-26-000017",
+    "isIPO": false
+  },
+  {
+    "company": "Rocket Lab",
+    "ticker": "RKLB",
+    "form": "8-K",
+    "date": "2026-12-17",
+    "description": "g086077_8k.htm",
+    "accessionNumber": "0001753926-26-002444",
     "isIPO": false
   },
   {
@@ -1137,6 +1155,15 @@
     "company": "C3.ai",
     "ticker": "AI",
     "form": "4",
+    "date": "2026-12-17",
+    "description": "xslF345X06/wk-form4_1797551706.xml",
+    "accessionNumber": "0001577526-26-000206",
+    "isIPO": false
+  },
+  {
+    "company": "C3.ai",
+    "ticker": "AI",
+    "form": "4",
     "date": "2026-12-15",
     "description": "xslF345X06/wk-form4_1797382430.xml",
     "accessionNumber": "0001577526-26-000204",
@@ -1703,6 +1730,15 @@
   {
     "company": "Rigetti Computing",
     "ticker": "RGTI",
+    "form": "4",
+    "date": "2026-12-17",
+    "description": "xslF345X06/form4.xml",
+    "accessionNumber": "0001123292-26-001705",
+    "isIPO": false
+  },
+  {
+    "company": "Rigetti Computing",
+    "ticker": "RGTI",
     "form": "8-K",
     "date": "2026-12-07",
     "description": "tm2631351d1_8k.htm",
@@ -1761,6 +1797,42 @@
     "date": "2026-11-10",
     "description": "rgti-20261110x8k.htm",
     "accessionNumber": "0001104659-26-125152",
+    "isIPO": false
+  },
+  {
+    "company": "D-Wave Quantum",
+    "ticker": "QBTS",
+    "form": "4",
+    "date": "2026-12-17",
+    "description": "xslF345X06/wk-form4_1797548103.xml",
+    "accessionNumber": "0001907982-26-000205",
+    "isIPO": false
+  },
+  {
+    "company": "D-Wave Quantum",
+    "ticker": "QBTS",
+    "form": "4",
+    "date": "2026-12-17",
+    "description": "xslF345X06/wk-form4_1797548030.xml",
+    "accessionNumber": "0001907982-26-000203",
+    "isIPO": false
+  },
+  {
+    "company": "D-Wave Quantum",
+    "ticker": "QBTS",
+    "form": "4",
+    "date": "2026-12-17",
+    "description": "xslF345X06/wk-form4_1797547996.xml",
+    "accessionNumber": "0001907982-26-000201",
+    "isIPO": false
+  },
+  {
+    "company": "D-Wave Quantum",
+    "ticker": "QBTS",
+    "form": "4",
+    "date": "2026-12-17",
+    "description": "xslF345X06/wk-form4_1797547964.xml",
+    "accessionNumber": "0001907982-26-000199",
     "isIPO": false
   },
   {
@@ -2832,15 +2904,6 @@
     "date": "2026-10-08",
     "description": "ea0308059-8k_zoomcar.htm",
     "accessionNumber": "0001213900-26-107954",
-    "isIPO": false
-  },
-  {
-    "company": "Satellogic",
-    "ticker": "SATL",
-    "form": "8-K",
-    "date": "2026-09-18",
-    "description": "ea0305994-8k_zoomcar.htm",
-    "accessionNumber": "0001213900-26-101398",
     "isIPO": false
   }
 ]

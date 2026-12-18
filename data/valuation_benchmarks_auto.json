@@ -1,17 +1,17 @@
 [
   {
     "company": "NVIDIA",
-    "valuation": "$2.96T",
-    "valuationRaw": 2958719975424,
+    "valuation": "$3.31T",
+    "valuationRaw": 3306480205824,
     "source": "market_cap",
     "sourceLabel": "Live market cap",
     "confidence": "high",
     "ticker": "NVDA",
-    "dayChange": "+3.4%",
+    "dayChange": "+11.8%",
     "sector": "Chips & Semiconductors",
     "stage": "Public",
-    "lastUpdated": "2026-12-17",
-    "revenueMultiple": "13.7x",
+    "lastUpdated": "2026-12-18",
+    "revenueMultiple": "15.3x",
     "revenue": "$215.9B"
   },
   {
@@ -25,53 +25,53 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Public",
-    "lastUpdated": "2026-12-17",
+    "lastUpdated": "2026-12-18",
     "revenueMultiple": "133.6x",
     "revenue": "$14B+"
   },
   {
     "company": "Tesla",
-    "valuation": "$1.44T",
-    "valuationRaw": 1437064757248,
+    "valuation": "$1.49T",
+    "valuationRaw": 1486355562496,
     "source": "market_cap",
     "sourceLabel": "Live market cap",
     "confidence": "high",
     "ticker": "TSLA",
-    "dayChange": "-0.7%",
+    "dayChange": "+3.4%",
     "sector": "",
     "stage": "Public",
-    "lastUpdated": "2026-12-17",
-    "revenueMultiple": "15.2x",
+    "lastUpdated": "2026-12-18",
+    "revenueMultiple": "15.7x",
     "revenue": "$94.8B"
   },
   {
     "company": "AMD",
-    "valuation": "$752.1B",
-    "valuationRaw": 752144613376,
+    "valuation": "$839.4B",
+    "valuationRaw": 839416152064,
     "source": "market_cap",
     "sourceLabel": "Live market cap",
     "confidence": "high",
     "ticker": "AMD",
-    "dayChange": "+9.3%",
+    "dayChange": "+11.6%",
     "sector": "",
     "stage": "Public",
-    "lastUpdated": "2026-12-17",
-    "revenueMultiple": "21.7x",
+    "lastUpdated": "2026-12-18",
+    "revenueMultiple": "24.3x",
     "revenue": "$34.6B"
   },
   {
     "company": "Palantir",
-    "valuation": "$440.8B",
-    "valuationRaw": 440841699328,
+    "valuation": "$469.4B",
+    "valuationRaw": 469370142720,
     "source": "market_cap",
     "sourceLabel": "Live market cap",
     "confidence": "high",
     "ticker": "PLTR",
-    "dayChange": "+2.8%",
+    "dayChange": "+6.5%",
     "sector": "AI & Software",
     "stage": "Public",
-    "lastUpdated": "2026-12-17",
-    "revenueMultiple": "98.0x",
+    "lastUpdated": "2026-12-18",
+    "revenueMultiple": "104.3x",
     "revenue": "$4.5B"
   },
   {
@@ -85,7 +85,7 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Private",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Waymo",
@@ -98,7 +98,7 @@
     "dayChange": null,
     "sector": "Drones & Autonomous",
     "stage": "Private",
-    "lastUpdated": "2026-12-17",
+    "lastUpdated": "2026-12-18",
     "revenueMultiple": "126.0x",
     "revenue": "$1B+"
   },
@@ -113,9 +113,24 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Series H",
-    "lastUpdated": "2026-12-17",
+    "lastUpdated": "2026-12-18",
     "revenueMultiple": "40.7x",
     "revenue": "$1.5B+"
+  },
+  {
+    "company": "Astera Labs",
+    "valuation": "$41.6B",
+    "valuationRaw": 41564925952,
+    "source": "market_cap",
+    "sourceLabel": "Live market cap",
+    "confidence": "high",
+    "ticker": "ALAB",
+    "dayChange": "+14.7%",
+    "sector": "Chips & Semiconductors",
+    "stage": "Public",
+    "lastUpdated": "2026-12-18",
+    "revenueMultiple": "23.1x",
+    "revenue": "$1.8B"
   },
   {
     "company": "Project Prometheus",
@@ -128,7 +143,7 @@
     "dayChange": null,
     "sector": "AI & Software",
     "stage": "Series B",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Figure AI",
@@ -141,36 +156,21 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
-  },
-  {
-    "company": "Astera Labs",
-    "valuation": "$36.3B",
-    "valuationRaw": 36251553792,
-    "source": "market_cap",
-    "sourceLabel": "Live market cap",
-    "confidence": "high",
-    "ticker": "ALAB",
-    "dayChange": "+10.4%",
-    "sector": "Chips & Semiconductors",
-    "stage": "Public",
-    "lastUpdated": "2026-12-17",
-    "revenueMultiple": "20.1x",
-    "revenue": "$1.8B"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Rocket Lab",
-    "valuation": "$36.2B",
-    "valuationRaw": 36199174144,
+    "valuation": "$38.2B",
+    "valuationRaw": 38191169536,
     "source": "market_cap",
     "sourceLabel": "Live market cap",
     "confidence": "high",
     "ticker": "RKLB",
-    "dayChange": "-5.7%",
+    "dayChange": "+5.5%",
     "sector": "Space & Aerospace",
     "stage": "Public",
-    "lastUpdated": "2026-12-17",
-    "revenueMultiple": "60.1x",
+    "lastUpdated": "2026-12-18",
+    "revenueMultiple": "63.4x",
     "revenue": "$602M"
   },
   {
@@ -184,7 +184,7 @@
     "dayChange": null,
     "sector": "Chips & Semiconductors",
     "stage": "Public",
-    "lastUpdated": "2026-12-17",
+    "lastUpdated": "2026-12-18",
     "revenueMultiple": "128.8x",
     "revenue": "$200M+"
   },
@@ -199,7 +199,7 @@
     "dayChange": null,
     "sector": "Transportation",
     "stage": "Series D",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Etched",
@@ -212,7 +212,7 @@
     "dayChange": null,
     "sector": "Chips & Semiconductors",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Helsing",
@@ -225,7 +225,7 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Series E",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Credo Semiconductor",
@@ -238,20 +238,20 @@
     "dayChange": null,
     "sector": "Chips & Semiconductors",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Rivian",
-    "valuation": "$17.2B",
-    "valuationRaw": 17240739840,
+    "valuation": "$17.5B",
+    "valuationRaw": 17492320256,
     "source": "market_cap",
     "sourceLabel": "Live market cap",
     "confidence": "high",
     "ticker": "RIVN",
-    "dayChange": "+0.3%",
+    "dayChange": "+1.5%",
     "sector": "",
     "stage": "Public",
-    "lastUpdated": "2026-12-17",
+    "lastUpdated": "2026-12-18",
     "revenueMultiple": "3.2x",
     "revenue": "$5.4B"
   },
@@ -266,7 +266,22 @@
     "dayChange": null,
     "sector": "Nuclear Energy",
     "stage": "Series G",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
+  },
+  {
+    "company": "IonQ",
+    "valuation": "$15.3B",
+    "valuationRaw": 15298245632,
+    "source": "market_cap",
+    "sourceLabel": "Live market cap",
+    "confidence": "high",
+    "ticker": "IONQ",
+    "dayChange": "+10.3%",
+    "sector": "Quantum Computing",
+    "stage": "Public",
+    "lastUpdated": "2026-12-18",
+    "revenueMultiple": "6.7x",
+    "revenue": "$2.3B"
   },
   {
     "company": "Applied Intuition",
@@ -279,7 +294,7 @@
     "dayChange": null,
     "sector": "AI & Software",
     "stage": "Series F",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Quantinuum",
@@ -292,7 +307,7 @@
     "dayChange": null,
     "sector": "Quantum Computing",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Skild AI",
@@ -305,22 +320,22 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
-    "company": "IonQ",
-    "valuation": "$13.9B",
-    "valuationRaw": 13872570368,
+    "company": "Tempus AI",
+    "valuation": "$13.2B",
+    "valuationRaw": 13155435520,
     "source": "market_cap",
     "sourceLabel": "Live market cap",
     "confidence": "high",
-    "ticker": "IONQ",
-    "dayChange": "+0.7%",
-    "sector": "Quantum Computing",
+    "ticker": "TEM",
+    "dayChange": "+12.7%",
+    "sector": "",
     "stage": "Public",
-    "lastUpdated": "2026-12-17",
-    "revenueMultiple": "6.0x",
-    "revenue": "$2.3B"
+    "lastUpdated": "2026-12-18",
+    "revenueMultiple": "4.2x",
+    "revenue": "$3.1B"
   },
   {
     "company": "Castelion",
@@ -333,7 +348,7 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Base Power",
@@ -346,7 +361,7 @@
     "dayChange": null,
     "sector": "Climate & Energy",
     "stage": "Series D",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Shield AI",
@@ -359,24 +374,9 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Series G",
-    "lastUpdated": "2026-12-17",
+    "lastUpdated": "2026-12-18",
     "revenueMultiple": "25.4x",
     "revenue": "$500M+"
-  },
-  {
-    "company": "Tempus AI",
-    "valuation": "$11.7B",
-    "valuationRaw": 11671725056,
-    "source": "market_cap",
-    "sourceLabel": "Live market cap",
-    "confidence": "high",
-    "ticker": "TEM",
-    "dayChange": "+6.3%",
-    "sector": "",
-    "stage": "Public",
-    "lastUpdated": "2026-12-17",
-    "revenueMultiple": "3.8x",
-    "revenue": "$3.1B"
   },
   {
     "company": "ICEYE",
@@ -389,7 +389,7 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Series F",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "SambaNova Systems",
@@ -402,7 +402,22 @@
     "dayChange": null,
     "sector": "Chips & Semiconductors",
     "stage": "Series F",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
+  },
+  {
+    "company": "AST SpaceMobile",
+    "valuation": "$10.4B",
+    "valuationRaw": 10402898944,
+    "source": "market_cap",
+    "sourceLabel": "Live market cap",
+    "confidence": "high",
+    "ticker": "ASTS",
+    "dayChange": "+12.8%",
+    "sector": "Space & Aerospace",
+    "stage": "Public",
+    "lastUpdated": "2026-12-18",
+    "revenueMultiple": "2600.7x",
+    "revenue": "$4M"
   },
   {
     "company": "Colossal Biosciences",
@@ -415,7 +430,7 @@
     "dayChange": null,
     "sector": "Biotech & Health",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Crusoe Energy",
@@ -428,7 +443,7 @@
     "dayChange": null,
     "sector": "AI & Software",
     "stage": "Series F",
-    "lastUpdated": "2026-12-17",
+    "lastUpdated": "2026-12-18",
     "revenueMultiple": "10.0x",
     "revenue": "$1B+"
   },
@@ -443,7 +458,7 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Series E",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Neuralink",
@@ -456,7 +471,7 @@
     "dayChange": null,
     "sector": "Biotech & Health",
     "stage": "Series E",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Saronic",
@@ -469,24 +484,9 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Series D",
-    "lastUpdated": "2026-12-17",
+    "lastUpdated": "2026-12-18",
     "revenueMultiple": "185.0x",
     "revenue": "$50M+"
-  },
-  {
-    "company": "AST SpaceMobile",
-    "valuation": "$9.2B",
-    "valuationRaw": 9224758272,
-    "source": "market_cap",
-    "sourceLabel": "Live market cap",
-    "confidence": "high",
-    "ticker": "ASTS",
-    "dayChange": "+0.2%",
-    "sector": "Space & Aerospace",
-    "stage": "Public",
-    "lastUpdated": "2026-12-17",
-    "revenueMultiple": "2306.2x",
-    "revenue": "$4M"
   },
   {
     "company": "Wayve",
@@ -499,7 +499,7 @@
     "dayChange": null,
     "sector": "Drones & Autonomous",
     "stage": "Series D",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Agile Robots",
@@ -512,7 +512,7 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Flock Safety",
@@ -525,7 +525,7 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Series G",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Quantum-Systems",
@@ -538,7 +538,7 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Series D",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Sierra Space",
@@ -551,20 +551,20 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Rainbow Robotics",
-    "valuation": "$8.0B",
-    "valuationRaw": 7961164431,
+    "valuation": "$7.7B",
+    "valuationRaw": 7695256355,
     "source": "market_cap",
     "sourceLabel": "Live market cap",
     "confidence": "high",
     "ticker": "277810.KQ",
-    "dayChange": "-1.4%",
+    "dayChange": "-3.6%",
     "sector": "",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Zipline",
@@ -577,7 +577,7 @@
     "dayChange": null,
     "sector": "Drones & Autonomous",
     "stage": "Series H",
-    "lastUpdated": "2026-12-17",
+    "lastUpdated": "2026-12-18",
     "revenueMultiple": "25.3x",
     "revenue": "$300M+"
   },
@@ -592,7 +592,7 @@
     "dayChange": null,
     "sector": "Quantum Computing",
     "stage": "Private",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Neko Health",
@@ -605,7 +605,7 @@
     "dayChange": null,
     "sector": "Biotech & Health",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Neura Robotics",
@@ -618,7 +618,22 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
+  },
+  {
+    "company": "Aurora Innovation",
+    "valuation": "$6.8B",
+    "valuationRaw": 6808909312,
+    "source": "market_cap",
+    "sourceLabel": "Live market cap",
+    "confidence": "high",
+    "ticker": "AUR",
+    "dayChange": "+7.0%",
+    "sector": "Drones & Autonomous",
+    "stage": "Public",
+    "lastUpdated": "2026-12-18",
+    "revenueMultiple": "2269.6x",
+    "revenue": "$3M"
   },
   {
     "company": "K2 Space",
@@ -631,7 +646,7 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Series D",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Fractile",
@@ -644,7 +659,7 @@
     "dayChange": null,
     "sector": "Chips & Semiconductors",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Tekever",
@@ -657,22 +672,7 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Series D",
-    "lastUpdated": "2026-12-17"
-  },
-  {
-    "company": "Aurora Innovation",
-    "valuation": "$6.4B",
-    "valuationRaw": 6364410880,
-    "source": "market_cap",
-    "sourceLabel": "Live market cap",
-    "confidence": "high",
-    "ticker": "AUR",
-    "dayChange": "-5.1%",
-    "sector": "Drones & Autonomous",
-    "stage": "Public",
-    "lastUpdated": "2026-12-17",
-    "revenueMultiple": "2121.5x",
-    "revenue": "$3M"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Tenstorrent",
@@ -685,7 +685,7 @@
     "dayChange": null,
     "sector": "Chips & Semiconductors",
     "stage": "Series E",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "General Intuition",
@@ -698,7 +698,7 @@
     "dayChange": null,
     "sector": "AI & Software",
     "stage": "Undisclosed",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Oxide Computer Company",
@@ -711,7 +711,7 @@
     "dayChange": null,
     "sector": "Chips & Semiconductors",
     "stage": "Series D",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Redwood Materials",
@@ -724,7 +724,7 @@
     "dayChange": null,
     "sector": "Climate & Energy",
     "stage": "Series E",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Nuro",
@@ -737,7 +737,7 @@
     "dayChange": null,
     "sector": "Drones & Autonomous",
     "stage": "Series E",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "UFORCE",
@@ -750,7 +750,7 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Seed",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "SandboxAQ",
@@ -763,7 +763,7 @@
     "dayChange": null,
     "sector": "Quantum Computing",
     "stage": "Series E",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Physical Intelligence",
@@ -776,7 +776,7 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Series B",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Lumilens",
@@ -789,7 +789,7 @@
     "dayChange": null,
     "sector": "Chips & Semiconductors",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Oratomic",
@@ -802,7 +802,7 @@
     "dayChange": null,
     "sector": "Quantum Computing",
     "stage": "Series A",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Positron AI",
@@ -815,7 +815,7 @@
     "dayChange": null,
     "sector": "Chips & Semiconductors",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Apptronik",
@@ -828,7 +828,7 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Series A",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Source Foundry",
@@ -841,7 +841,7 @@
     "dayChange": null,
     "sector": "Chips & Semiconductors",
     "stage": "Growth",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Kratos Defense",
@@ -854,7 +854,22 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
+  },
+  {
+    "company": "Planet Labs",
+    "valuation": "$4.5B",
+    "valuationRaw": 4511707136,
+    "source": "market_cap",
+    "sourceLabel": "Live market cap",
+    "confidence": "high",
+    "ticker": "PL",
+    "dayChange": "+4.2%",
+    "sector": "Space & Aerospace",
+    "stage": "Public",
+    "lastUpdated": "2026-12-18",
+    "revenueMultiple": "18.5x",
+    "revenue": "$244M"
   },
   {
     "company": "CesiumAstro",
@@ -867,7 +882,7 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Series D",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Unconventional AI",
@@ -880,7 +895,7 @@
     "dayChange": null,
     "sector": "Chips & Semiconductors",
     "stage": "Seed",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Chaos Industries",
@@ -893,7 +908,7 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Series D",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Skydio",
@@ -906,7 +921,7 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Series G",
-    "lastUpdated": "2026-12-17",
+    "lastUpdated": "2026-12-18",
     "revenueMultiple": "14.7x",
     "revenue": "$300M+"
   },
@@ -921,22 +936,7 @@
     "dayChange": null,
     "sector": "Chips & Semiconductors",
     "stage": "Series D",
-    "lastUpdated": "2026-12-17"
-  },
-  {
-    "company": "Planet Labs",
-    "valuation": "$4.3B",
-    "valuationRaw": 4331826176,
-    "source": "market_cap",
-    "sourceLabel": "Live market cap",
-    "confidence": "high",
-    "ticker": "PL",
-    "dayChange": "-0.2%",
-    "sector": "Space & Aerospace",
-    "stage": "Public",
-    "lastUpdated": "2026-12-17",
-    "revenueMultiple": "17.8x",
-    "revenue": "$244M"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Impulse Space",
@@ -949,7 +949,7 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Series D",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Nexthop AI",
@@ -962,7 +962,7 @@
     "dayChange": null,
     "sector": "Chips & Semiconductors",
     "stage": "Series B",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "The Bot Company",
@@ -975,7 +975,7 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Series B",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Covenant",
@@ -988,7 +988,7 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Stark Defence",
@@ -1001,7 +1001,7 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Ricursive Intelligence",
@@ -1014,7 +1014,35 @@
     "dayChange": null,
     "sector": "Chips & Semiconductors",
     "stage": "Series A",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
+  },
+  {
+    "company": "Oklo",
+    "valuation": "$3.9B",
+    "valuationRaw": 3948755456,
+    "source": "market_cap",
+    "sourceLabel": "Live market cap",
+    "confidence": "high",
+    "ticker": "OKLO",
+    "dayChange": "+8.7%",
+    "sector": "Nuclear Energy",
+    "stage": "Public",
+    "lastUpdated": "2026-12-18"
+  },
+  {
+    "company": "Rigetti Computing",
+    "valuation": "$3.9B",
+    "valuationRaw": 3856308736,
+    "source": "market_cap",
+    "sourceLabel": "Live market cap",
+    "confidence": "high",
+    "ticker": "RGTI",
+    "dayChange": "+8.0%",
+    "sector": "Quantum Computing",
+    "stage": "Public",
+    "lastUpdated": "2026-12-18",
+    "revenueMultiple": "296.6x",
+    "revenue": "$13M"
   },
   {
     "company": "AbCellera",
@@ -1027,7 +1055,7 @@
     "dayChange": null,
     "sector": "Biotech & Health",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Chai Discovery",
@@ -1040,7 +1068,7 @@
     "dayChange": null,
     "sector": "Biotech & Health",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Fervo Energy",
@@ -1053,7 +1081,7 @@
     "dayChange": null,
     "sector": "Climate & Energy",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Ayar Labs",
@@ -1066,7 +1094,7 @@
     "dayChange": null,
     "sector": "Chips & Semiconductors",
     "stage": "Series E",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "HistoSonics",
@@ -1079,7 +1107,7 @@
     "dayChange": null,
     "sector": "Biotech & Health",
     "stage": "Growth",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "fab2",
@@ -1092,7 +1120,7 @@
     "dayChange": null,
     "sector": "Chips & Semiconductors",
     "stage": "Series A",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "SiFive",
@@ -1105,35 +1133,22 @@
     "dayChange": null,
     "sector": "Chips & Semiconductors",
     "stage": "Growth",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
-    "company": "Oklo",
-    "valuation": "$3.6B",
-    "valuationRaw": 3632386560,
+    "company": "D-Wave Quantum",
+    "valuation": "$3.5B",
+    "valuationRaw": 3542187008,
     "source": "market_cap",
     "sourceLabel": "Live market cap",
     "confidence": "high",
-    "ticker": "OKLO",
-    "dayChange": "+2.0%",
-    "sector": "Nuclear Energy",
-    "stage": "Public",
-    "lastUpdated": "2026-12-17"
-  },
-  {
-    "company": "Rigetti Computing",
-    "valuation": "$3.6B",
-    "valuationRaw": 3571799040,
-    "source": "market_cap",
-    "sourceLabel": "Live market cap",
-    "confidence": "high",
-    "ticker": "RGTI",
-    "dayChange": "-2.5%",
+    "ticker": "QBTS",
+    "dayChange": "+7.2%",
     "sector": "Quantum Computing",
     "stage": "Public",
-    "lastUpdated": "2026-12-17",
-    "revenueMultiple": "274.8x",
-    "revenue": "$13M"
+    "lastUpdated": "2026-12-18",
+    "revenueMultiple": "141.7x",
+    "revenue": "$25M"
   },
   {
     "company": "Groq",
@@ -1146,7 +1161,7 @@
     "dayChange": null,
     "sector": "Chips & Semiconductors",
     "stage": "Private",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Science Corporation",
@@ -1159,7 +1174,7 @@
     "dayChange": null,
     "sector": "Biotech & Health",
     "stage": "Series B",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Genesis AI",
@@ -1172,20 +1187,20 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Series A",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Joby Aviation",
     "valuation": "$3.4B",
-    "valuationRaw": 3405751296,
+    "valuationRaw": 3415917824,
     "source": "market_cap",
     "sourceLabel": "Live market cap",
     "confidence": "high",
     "ticker": "JOBY",
-    "dayChange": "-1.2%",
+    "dayChange": "+0.3%",
     "sector": "Drones & Autonomous",
     "stage": "Public",
-    "lastUpdated": "2026-12-17",
+    "lastUpdated": "2026-12-18",
     "revenueMultiple": "7.7x",
     "revenue": "$442M"
   },
@@ -1200,22 +1215,7 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
-  },
-  {
-    "company": "D-Wave Quantum",
-    "valuation": "$3.3B",
-    "valuationRaw": 3302747392,
-    "source": "market_cap",
-    "sourceLabel": "Live market cap",
-    "confidence": "high",
-    "ticker": "QBTS",
-    "dayChange": "-0.9%",
-    "sector": "Quantum Computing",
-    "stage": "Public",
-    "lastUpdated": "2026-12-17",
-    "revenueMultiple": "132.1x",
-    "revenue": "$25M"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "OLIX",
@@ -1228,7 +1228,22 @@
     "dayChange": null,
     "sector": "Chips & Semiconductors",
     "stage": "Series B",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
+  },
+  {
+    "company": "Firefly Aerospace",
+    "valuation": "$3.3B",
+    "valuationRaw": 3254773248,
+    "source": "market_cap",
+    "sourceLabel": "Live market cap",
+    "confidence": "high",
+    "ticker": "FLY",
+    "dayChange": "+6.2%",
+    "sector": "Space & Aerospace",
+    "stage": "Public",
+    "lastUpdated": "2026-12-18",
+    "revenueMultiple": "24.5x",
+    "revenue": "$133M\u2013$145M"
   },
   {
     "company": "Space42",
@@ -1241,7 +1256,7 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Public (ADX)",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "X-Energy",
@@ -1254,7 +1269,7 @@
     "dayChange": null,
     "sector": "Nuclear Energy",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "New Limit",
@@ -1267,22 +1282,7 @@
     "dayChange": null,
     "sector": "Biotech & Health",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
-  },
-  {
-    "company": "Firefly Aerospace",
-    "valuation": "$3.1B",
-    "valuationRaw": 3065841920,
-    "source": "market_cap",
-    "sourceLabel": "Live market cap",
-    "confidence": "high",
-    "ticker": "FLY",
-    "dayChange": "-5.2%",
-    "sector": "Space & Aerospace",
-    "stage": "Public",
-    "lastUpdated": "2026-12-17",
-    "revenueMultiple": "23.1x",
-    "revenue": "$133M\u2013$145M"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "ASI",
@@ -1295,7 +1295,7 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Generalist AI",
@@ -1308,7 +1308,7 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Series B",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Mind Robotics",
@@ -1321,7 +1321,7 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Growth",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Nominal",
@@ -1334,7 +1334,7 @@
     "dayChange": null,
     "sector": "AI & Software",
     "stage": "Series B-2",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Dream Security",
@@ -1347,7 +1347,7 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Series B",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "KoBold Metals",
@@ -1360,7 +1360,7 @@
     "dayChange": null,
     "sector": "Climate & Energy",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "FuriosaAI",
@@ -1373,7 +1373,7 @@
     "dayChange": null,
     "sector": "Chips & Semiconductors",
     "stage": "Series D",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "TerraFirma",
@@ -1386,7 +1386,22 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Series B",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
+  },
+  {
+    "company": "Oxford Nanopore Technologies",
+    "valuation": "$2.9B",
+    "valuationRaw": 2872272367,
+    "source": "market_cap",
+    "sourceLabel": "Live market cap",
+    "confidence": "high",
+    "ticker": "ONT.L",
+    "dayChange": "+9.7%",
+    "sector": "Biotech & Health",
+    "stage": "Public",
+    "lastUpdated": "2026-12-18",
+    "revenueMultiple": "9.9x",
+    "revenue": "$290M"
   },
   {
     "company": "Xsight Labs",
@@ -1399,7 +1414,7 @@
     "dayChange": null,
     "sector": "Chips & Semiconductors",
     "stage": "Growth",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Astranis",
@@ -1412,7 +1427,7 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Series E",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Lightelligence",
@@ -1425,7 +1440,7 @@
     "dayChange": null,
     "sector": "Chips & Semiconductors",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Proxima Fusion",
@@ -1438,36 +1453,21 @@
     "dayChange": null,
     "sector": "Nuclear Energy",
     "stage": "Series A",
-    "lastUpdated": "2026-12-17"
-  },
-  {
-    "company": "Oxford Nanopore Technologies",
-    "valuation": "$2.6B",
-    "valuationRaw": 2610653780,
-    "source": "market_cap",
-    "sourceLabel": "Live market cap",
-    "confidence": "high",
-    "ticker": "ONT.L",
-    "dayChange": "+1.7%",
-    "sector": "Biotech & Health",
-    "stage": "Public",
-    "lastUpdated": "2026-12-17",
-    "revenueMultiple": "9.0x",
-    "revenue": "$290M"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Archer Aviation",
-    "valuation": "$2.5B",
-    "valuationRaw": 2510379776,
+    "valuation": "$2.6B",
+    "valuationRaw": 2606195968,
     "source": "market_cap",
     "sourceLabel": "Live market cap",
     "confidence": "high",
     "ticker": "ACHR",
-    "dayChange": "-4.0%",
+    "dayChange": "+3.8%",
     "sector": "Drones & Autonomous",
     "stage": "Public",
-    "lastUpdated": "2026-12-17",
-    "revenueMultiple": "8367.9x",
+    "lastUpdated": "2026-12-18",
+    "revenueMultiple": "8687.3x",
     "revenue": "$300K"
   },
   {
@@ -1481,7 +1481,7 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Series B",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Neros",
@@ -1494,7 +1494,7 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Form Energy",
@@ -1507,7 +1507,7 @@
     "dayChange": null,
     "sector": "Climate & Energy",
     "stage": "Series G",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Telesat Lightspeed",
@@ -1520,7 +1520,7 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Jetti Resources",
@@ -1533,7 +1533,7 @@
     "dayChange": null,
     "sector": "Climate & Energy",
     "stage": "Series D",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Xona Space Systems",
@@ -1546,7 +1546,7 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Series D",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Path Robotics",
@@ -1559,7 +1559,7 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Series D",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Agility Robotics",
@@ -1572,7 +1572,7 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Rebellions",
@@ -1585,7 +1585,7 @@
     "dayChange": null,
     "sector": "Chips & Semiconductors",
     "stage": "Pre-IPO",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Starcloud",
@@ -1598,7 +1598,7 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Series A",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Apex Space",
@@ -1611,7 +1611,7 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Late Stage",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Divergent",
@@ -1624,7 +1624,7 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Series E",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Ursa Major Technologies",
@@ -1637,7 +1637,7 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Series E",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Isar Aerospace",
@@ -1650,7 +1650,7 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "DEEPX",
@@ -1663,7 +1663,7 @@
     "dayChange": null,
     "sector": "Chips & Semiconductors",
     "stage": "Series D",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Allen Control Systems",
@@ -1676,7 +1676,7 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Series B",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "True Anomaly",
@@ -1689,7 +1689,7 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Series D",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Ouster",
@@ -1702,7 +1702,7 @@
     "dayChange": null,
     "sector": "Chips & Semiconductors",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Onebrief",
@@ -1715,7 +1715,7 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Series D",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "SendCutSend",
@@ -1728,7 +1728,7 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Series B",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Infleqtion",
@@ -1741,7 +1741,7 @@
     "dayChange": null,
     "sector": "Quantum Computing",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "ABL Bio",
@@ -1754,7 +1754,7 @@
     "dayChange": null,
     "sector": "Biotech & Health",
     "stage": "Public (KOSDAQ)",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Valar Atomics",
@@ -1767,7 +1767,7 @@
     "dayChange": null,
     "sector": "Nuclear Energy",
     "stage": "Series B",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Photonic Inc",
@@ -1780,7 +1780,7 @@
     "dayChange": null,
     "sector": "Quantum Computing",
     "stage": "Series E",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Northwood Space",
@@ -1793,7 +1793,7 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Field AI",
@@ -1806,7 +1806,7 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Series B",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Armada",
@@ -1819,7 +1819,7 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Series B",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Cowboy Space Corporation",
@@ -1832,7 +1832,7 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Series B",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "d-Matrix",
@@ -1845,7 +1845,7 @@
     "dayChange": null,
     "sector": "Chips & Semiconductors",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Exotec",
@@ -1858,7 +1858,7 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Series D",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Locus Robotics",
@@ -1871,7 +1871,7 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Series F",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Sila Nanotechnologies",
@@ -1884,7 +1884,7 @@
     "dayChange": null,
     "sector": "Climate & Energy",
     "stage": "Late Stage",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Panthalassa",
@@ -1897,7 +1897,7 @@
     "dayChange": null,
     "sector": "Climate & Energy",
     "stage": "Series B",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Halter",
@@ -1910,7 +1910,7 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Series E",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Apeel",
@@ -1923,7 +1923,7 @@
     "dayChange": null,
     "sector": "Biotech & Health",
     "stage": "Late Stage",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Upscale AI",
@@ -1936,7 +1936,7 @@
     "dayChange": null,
     "sector": "Chips & Semiconductors",
     "stage": "Series A",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Enveda",
@@ -1949,7 +1949,7 @@
     "dayChange": null,
     "sector": "Biotech & Health",
     "stage": "Series E",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Gradiant",
@@ -1962,7 +1962,7 @@
     "dayChange": null,
     "sector": "Climate & Energy",
     "stage": "Series E",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Atlas Atomics",
@@ -1975,7 +1975,22 @@
     "dayChange": null,
     "sector": "Nuclear Energy",
     "stage": "Series A",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
+  },
+  {
+    "company": "Recursion Pharmaceuticals",
+    "valuation": "$1.9B",
+    "valuationRaw": 1888804608,
+    "source": "market_cap",
+    "sourceLabel": "Live market cap",
+    "confidence": "high",
+    "ticker": "RXRX",
+    "dayChange": "+12.6%",
+    "sector": "Biotech & Health",
+    "stage": "Public",
+    "lastUpdated": "2026-12-18",
+    "revenueMultiple": "25.2x",
+    "revenue": "$75M"
   },
   {
     "company": "HawkEye 360",
@@ -1988,7 +2003,7 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Mach Industries",
@@ -2001,7 +2016,7 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Radiant",
@@ -2014,7 +2029,7 @@
     "dayChange": null,
     "sector": "Nuclear Energy",
     "stage": "Series D",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Retro Biosciences",
@@ -2027,7 +2042,7 @@
     "dayChange": null,
     "sector": "Biotech & Health",
     "stage": "Series A",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Bedrock Robotics",
@@ -2040,7 +2055,7 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Rhoda AI",
@@ -2053,22 +2068,7 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Series A",
-    "lastUpdated": "2026-12-17"
-  },
-  {
-    "company": "Recursion Pharmaceuticals",
-    "valuation": "$1.7B",
-    "valuationRaw": 1676859648,
-    "source": "market_cap",
-    "sourceLabel": "Live market cap",
-    "confidence": "high",
-    "ticker": "RXRX",
-    "dayChange": "+0.0%",
-    "sector": "Biotech & Health",
-    "stage": "Public",
-    "lastUpdated": "2026-12-17",
-    "revenueMultiple": "22.4x",
-    "revenue": "$75M"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "IQM Quantum Computers",
@@ -2081,7 +2081,37 @@
     "dayChange": null,
     "sector": "Quantum Computing",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
+  },
+  {
+    "company": "Intuitive Machines",
+    "valuation": "$1.7B",
+    "valuationRaw": 1662187520,
+    "source": "market_cap",
+    "sourceLabel": "Live market cap",
+    "confidence": "high",
+    "ticker": "LUNR",
+    "dayChange": "+8.7%",
+    "sector": "Space & Aerospace",
+    "stage": "Public",
+    "lastUpdated": "2026-12-18",
+    "revenueMultiple": "0.9x",
+    "revenue": "$1.9B"
+  },
+  {
+    "company": "QuantumScape",
+    "valuation": "$1.7B",
+    "valuationRaw": 1654676480,
+    "source": "market_cap",
+    "sourceLabel": "Live market cap",
+    "confidence": "high",
+    "ticker": "QS",
+    "dayChange": "+3.1%",
+    "sector": "Climate & Energy",
+    "stage": "Public",
+    "lastUpdated": "2026-12-18",
+    "revenueMultiple": "34.5x",
+    "revenue": "$48M"
   },
   {
     "company": "Dexterity",
@@ -2094,7 +2124,7 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Series B",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Inari",
@@ -2107,7 +2137,7 @@
     "dayChange": null,
     "sector": "Biotech & Health",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Frore Systems",
@@ -2120,22 +2150,7 @@
     "dayChange": null,
     "sector": "Chips & Semiconductors",
     "stage": "Series D",
-    "lastUpdated": "2026-12-17"
-  },
-  {
-    "company": "QuantumScape",
-    "valuation": "$1.6B",
-    "valuationRaw": 1604911744,
-    "source": "market_cap",
-    "sourceLabel": "Live market cap",
-    "confidence": "high",
-    "ticker": "QS",
-    "dayChange": "-0.8%",
-    "sector": "Climate & Energy",
-    "stage": "Public",
-    "lastUpdated": "2026-12-17",
-    "revenueMultiple": "33.4x",
-    "revenue": "$48M"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Hubble Network",
@@ -2148,7 +2163,7 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Hadrian",
@@ -2161,7 +2176,7 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Series D",
-    "lastUpdated": "2026-12-17",
+    "lastUpdated": "2026-12-18",
     "revenueMultiple": "16.0x",
     "revenue": "$100M+"
   },
@@ -2176,7 +2191,7 @@
     "dayChange": null,
     "sector": "Chips & Semiconductors",
     "stage": "Series D",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Varda Space Industries",
@@ -2189,7 +2204,7 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Series D",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "NextSilicon",
@@ -2202,7 +2217,7 @@
     "dayChange": null,
     "sector": "Chips & Semiconductors",
     "stage": "Series B",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Lyte",
@@ -2215,22 +2230,7 @@
     "dayChange": null,
     "sector": "Chips & Semiconductors",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
-  },
-  {
-    "company": "Intuitive Machines",
-    "valuation": "$1.5B",
-    "valuationRaw": 1529141504,
-    "source": "market_cap",
-    "sourceLabel": "Live market cap",
-    "confidence": "high",
-    "ticker": "LUNR",
-    "dayChange": "-1.0%",
-    "sector": "Space & Aerospace",
-    "stage": "Public",
-    "lastUpdated": "2026-12-17",
-    "revenueMultiple": "0.8x",
-    "revenue": "$1.9B"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Vinci",
@@ -2243,7 +2243,7 @@
     "dayChange": null,
     "sector": "AI & Software",
     "stage": "Series B",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Arda",
@@ -2256,7 +2256,7 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Series A",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Boom Supersonic",
@@ -2269,7 +2269,7 @@
     "dayChange": null,
     "sector": "Supersonic & Hypersonic",
     "stage": "Private",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Overland AI",
@@ -2282,7 +2282,7 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Growth",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Muon Space",
@@ -2295,7 +2295,7 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Mariana Minerals",
@@ -2308,7 +2308,7 @@
     "dayChange": null,
     "sector": "Climate & Energy",
     "stage": "Series B",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "SiMa.ai",
@@ -2321,7 +2321,7 @@
     "dayChange": null,
     "sector": "Chips & Semiconductors",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Eka Robotics",
@@ -2334,7 +2334,7 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Series A",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Firehawk Defense",
@@ -2347,7 +2347,7 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Series D",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "ICON",
@@ -2360,7 +2360,7 @@
     "dayChange": null,
     "sector": "Housing & Construction",
     "stage": "Series D",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Nord Quantique",
@@ -2373,7 +2373,7 @@
     "dayChange": null,
     "sector": "Quantum Computing",
     "stage": "Growth",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Harmattan AI",
@@ -2386,7 +2386,7 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Series B",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Tractian",
@@ -2399,7 +2399,7 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Series D",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "ROBOTERA",
@@ -2412,7 +2412,7 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Undisclosed",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Humanoid",
@@ -2425,7 +2425,7 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Series A",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Voyager Technologies",
@@ -2438,7 +2438,7 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Aalyria",
@@ -2451,7 +2451,7 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Series B",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Onodrim Industries",
@@ -2464,7 +2464,7 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Seed",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "24M",
@@ -2477,7 +2477,7 @@
     "dayChange": null,
     "sector": "Climate & Energy",
     "stage": "Growth",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Gecko Robotics",
@@ -2490,7 +2490,7 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Series D",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Code Metal",
@@ -2503,7 +2503,7 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Series B",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Twenty",
@@ -2516,7 +2516,7 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Series B",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Quantum Space",
@@ -2529,7 +2529,7 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Pre-IPO",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Kela",
@@ -2542,7 +2542,7 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Series A",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Riverlane",
@@ -2555,7 +2555,7 @@
     "dayChange": null,
     "sector": "Quantum Computing",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Warhound",
@@ -2568,7 +2568,7 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Seed",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Alto Neuroscience",
@@ -2581,7 +2581,7 @@
     "dayChange": null,
     "sector": "Biotech & Health",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "CMBlu Energy",
@@ -2594,7 +2594,7 @@
     "dayChange": null,
     "sector": "Climate & Energy",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Skyryse",
@@ -2607,7 +2607,7 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Sunday Robotics",
@@ -2620,7 +2620,22 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Series B",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
+  },
+  {
+    "company": "NuScale Power",
+    "valuation": "$1.1B",
+    "valuationRaw": 1100322816,
+    "source": "market_cap",
+    "sourceLabel": "Live market cap",
+    "confidence": "high",
+    "ticker": "SMR",
+    "dayChange": "+1.1%",
+    "sector": "Nuclear Energy",
+    "stage": "Public",
+    "lastUpdated": "2026-12-18",
+    "revenueMultiple": "3.2x",
+    "revenue": "$349M"
   },
   {
     "company": "Skyroot Aerospace",
@@ -2633,7 +2648,7 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Walden Robotics",
@@ -2646,7 +2661,7 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Seed",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Standard Nuclear",
@@ -2659,22 +2674,7 @@
     "dayChange": null,
     "sector": "Nuclear Energy",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
-  },
-  {
-    "company": "NuScale Power",
-    "valuation": "$1.1B",
-    "valuationRaw": 1088005888,
-    "source": "market_cap",
-    "sourceLabel": "Live market cap",
-    "confidence": "high",
-    "ticker": "SMR",
-    "dayChange": "-2.6%",
-    "sector": "Nuclear Energy",
-    "stage": "Public",
-    "lastUpdated": "2026-12-17",
-    "revenueMultiple": "3.1x",
-    "revenue": "$349M"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Verkor",
@@ -2687,7 +2687,7 @@
     "dayChange": null,
     "sector": "Climate & Energy",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Emerald AI",
@@ -2700,7 +2700,7 @@
     "dayChange": null,
     "sector": "Climate & Energy",
     "stage": "Series A",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Pasqal",
@@ -2713,7 +2713,7 @@
     "dayChange": null,
     "sector": "Quantum Computing",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Skeleton Technologies",
@@ -2726,7 +2726,7 @@
     "dayChange": null,
     "sector": "Climate & Energy",
     "stage": "Pre-IPO",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Velaura AI",
@@ -2739,7 +2739,7 @@
     "dayChange": null,
     "sector": "Chips & Semiconductors",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Standard Bots",
@@ -2752,7 +2752,7 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Amca",
@@ -2765,7 +2765,7 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Hermeus",
@@ -2778,7 +2778,7 @@
     "dayChange": null,
     "sector": "Supersonic & Hypersonic",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Forterra",
@@ -2791,7 +2791,7 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Thatch",
@@ -2804,7 +2804,7 @@
     "dayChange": null,
     "sector": "Biotech & Health",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Tiberius Aerospace",
@@ -2817,7 +2817,7 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Seed",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Epirus",
@@ -2830,7 +2830,7 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Series D",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "RobCo",
@@ -2843,7 +2843,7 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Endurosat",
@@ -2856,7 +2856,7 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Electric Hydrogen",
@@ -2869,7 +2869,7 @@
     "dayChange": null,
     "sector": "Climate & Energy",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Q-CTRL",
@@ -2882,7 +2882,7 @@
     "dayChange": null,
     "sector": "Quantum Computing",
     "stage": "Series B",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Augury",
@@ -2895,7 +2895,7 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Series F",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Defense Unicorns",
@@ -2908,7 +2908,7 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Series B",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Reliable Robotics",
@@ -2921,7 +2921,7 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Series D",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Precision Neuroscience",
@@ -2934,7 +2934,7 @@
     "dayChange": null,
     "sector": "Biotech & Health",
     "stage": "Series D",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Nyobolt",
@@ -2947,7 +2947,7 @@
     "dayChange": null,
     "sector": "Climate & Energy",
     "stage": "Series B",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Heven AeroTech",
@@ -2960,7 +2960,7 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Series B",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Nimble Robotics",
@@ -2973,7 +2973,7 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Air (formerly Govini)",
@@ -2986,7 +2986,7 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Growth",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Revel",
@@ -2999,7 +2999,7 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Series B",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "ALSO",
@@ -3012,7 +3012,7 @@
     "dayChange": null,
     "sector": "Transportation",
     "stage": "Series D",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Mavria",
@@ -3025,7 +3025,7 @@
     "dayChange": null,
     "sector": "Infrastructure & Logistics",
     "stage": "Seed",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Eliyan",
@@ -3038,7 +3038,7 @@
     "dayChange": null,
     "sector": "Chips & Semiconductors",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Gravis Robotics",
@@ -3051,7 +3051,7 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Series A",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "ZaiNar",
@@ -3064,7 +3064,7 @@
     "dayChange": null,
     "sector": "Infrastructure & Logistics",
     "stage": "Undisclosed",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Startorus Fusion",
@@ -3077,7 +3077,7 @@
     "dayChange": null,
     "sector": "Nuclear Energy",
     "stage": "Series A",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Tonbo Imaging",
@@ -3090,7 +3090,7 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Freenome",
@@ -3103,7 +3103,7 @@
     "dayChange": null,
     "sector": "Biotech & Health",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Evolv Technology",
@@ -3116,7 +3116,7 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Cape",
@@ -3129,7 +3129,7 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Merge Labs",
@@ -3142,7 +3142,20 @@
     "dayChange": null,
     "sector": "Biotech & Health",
     "stage": "Seed",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
+  },
+  {
+    "company": "DroneShield",
+    "valuation": "$842.8M",
+    "valuationRaw": 842844974,
+    "source": "market_cap",
+    "sourceLabel": "Live market cap",
+    "confidence": "high",
+    "ticker": "DRSHF",
+    "dayChange": "-6.7%",
+    "sector": "Defense & Security",
+    "stage": "Public",
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Kraken Robotics",
@@ -3155,7 +3168,7 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Iambic Therapeutics",
@@ -3168,7 +3181,7 @@
     "dayChange": null,
     "sector": "Biotech & Health",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Basecamp Research",
@@ -3181,7 +3194,7 @@
     "dayChange": null,
     "sector": "Biotech & Health",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Elroy Air",
@@ -3194,7 +3207,7 @@
     "dayChange": null,
     "sector": "Drones & Autonomous",
     "stage": "Pre-IPO",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Terra Drone",
@@ -3207,20 +3220,22 @@
     "dayChange": null,
     "sector": "Drones & Autonomous",
     "stage": "Public (Tokyo)",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
-    "company": "DroneShield",
-    "valuation": "$783.8M",
-    "valuationRaw": 783783077,
+    "company": "Astroscale",
+    "valuation": "$764.2M",
+    "valuationRaw": 764199352,
     "source": "market_cap",
     "sourceLabel": "Live market cap",
     "confidence": "high",
-    "ticker": "DRSHF",
-    "dayChange": "+0.0%",
-    "sector": "Defense & Security",
+    "ticker": "ASRHF",
+    "dayChange": "+0.2%",
+    "sector": "Space & Aerospace",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18",
+    "revenueMultiple": "26.4x",
+    "revenue": "$29M"
   },
   {
     "company": "Xanadu Quantum Technologies",
@@ -3233,7 +3248,7 @@
     "dayChange": null,
     "sector": "Quantum Computing",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Xtend",
@@ -3246,22 +3261,7 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
-  },
-  {
-    "company": "Astroscale",
-    "valuation": "$747.3M",
-    "valuationRaw": 747282014,
-    "source": "market_cap",
-    "sourceLabel": "Live market cap",
-    "confidence": "high",
-    "ticker": "ASRHF",
-    "dayChange": "+0.2%",
-    "sector": "Space & Aerospace",
-    "stage": "Public",
-    "lastUpdated": "2026-12-17",
-    "revenueMultiple": "25.8x",
-    "revenue": "$29M"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Newcleo",
@@ -3274,7 +3274,7 @@
     "dayChange": null,
     "sector": "Nuclear Energy",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Forge Nano",
@@ -3287,7 +3287,7 @@
     "dayChange": null,
     "sector": "Climate & Energy",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Amogy",
@@ -3300,7 +3300,7 @@
     "dayChange": null,
     "sector": "Climate & Energy",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Aeva Technologies",
@@ -3313,7 +3313,7 @@
     "dayChange": null,
     "sector": "Chips & Semiconductors",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Quantum Machines",
@@ -3326,7 +3326,7 @@
     "dayChange": null,
     "sector": "Quantum Computing",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Efficient Computer",
@@ -3339,7 +3339,7 @@
     "dayChange": null,
     "sector": "Chips & Semiconductors",
     "stage": "Series B",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Heaviside",
@@ -3352,7 +3352,7 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Series B",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Dyna Robotics",
@@ -3365,7 +3365,7 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Series A",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Synspective",
@@ -3378,7 +3378,7 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Thunder Tiger",
@@ -3391,7 +3391,7 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Horizon Quantum Computing",
@@ -3404,7 +3404,7 @@
     "dayChange": null,
     "sector": "Quantum Computing",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Fleet Space Technologies",
@@ -3417,7 +3417,7 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Series D",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "York Space Systems",
@@ -3430,7 +3430,7 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Collaborative Robotics",
@@ -3443,7 +3443,7 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Series B",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Creotech Instruments",
@@ -3456,21 +3456,21 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "ideaForge",
-    "valuation": "$470.3M",
-    "valuationRaw": 470261638,
+    "valuation": "$472.2M",
+    "valuationRaw": 472189392,
     "source": "market_cap",
     "sourceLabel": "Live market cap",
     "confidence": "high",
     "ticker": "IDEAFORGE.NS",
-    "dayChange": "+1.7%",
+    "dayChange": "-0.6%",
     "sector": "Defense & Security",
     "stage": "Public",
-    "lastUpdated": "2026-12-17",
-    "revenueMultiple": "36.2x",
+    "lastUpdated": "2026-12-18",
+    "revenueMultiple": "36.3x",
     "revenue": "$13M"
   },
   {
@@ -3484,7 +3484,7 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Series A",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Pixxel",
@@ -3497,7 +3497,7 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Singularity",
@@ -3510,7 +3510,20 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Series A",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
+  },
+  {
+    "company": "Nano Nuclear Energy",
+    "valuation": "$380.0M",
+    "valuationRaw": 380027712,
+    "source": "market_cap",
+    "sourceLabel": "Live market cap",
+    "confidence": "high",
+    "ticker": "NNE",
+    "dayChange": "+8.6%",
+    "sector": "Nuclear Energy",
+    "stage": "Public",
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "T1 Energy (formerly FREYR Battery)",
@@ -3523,7 +3536,22 @@
     "dayChange": null,
     "sector": "Climate & Energy",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
+  },
+  {
+    "company": "Satellogic",
+    "valuation": "$354.4M",
+    "valuationRaw": 354413344,
+    "source": "market_cap",
+    "sourceLabel": "Live market cap",
+    "confidence": "high",
+    "ticker": "SATL",
+    "dayChange": "+8.0%",
+    "sector": "Space & Aerospace",
+    "stage": "Public",
+    "lastUpdated": "2026-12-18",
+    "revenueMultiple": "19.7x",
+    "revenue": "$18M"
   },
   {
     "company": "iQPS",
@@ -3536,7 +3564,7 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Seurat Technologies",
@@ -3549,20 +3577,7 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Series C",
-    "lastUpdated": "2026-12-17"
-  },
-  {
-    "company": "Nano Nuclear Energy",
-    "valuation": "$349.8M",
-    "valuationRaw": 349798240,
-    "source": "market_cap",
-    "sourceLabel": "Live market cap",
-    "confidence": "high",
-    "ticker": "NNE",
-    "dayChange": "-1.2%",
-    "sector": "Nuclear Energy",
-    "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Steady Energy",
@@ -3575,35 +3590,7 @@
     "dayChange": null,
     "sector": "Nuclear Energy",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
-  },
-  {
-    "company": "T1 Energy",
-    "valuation": "$332.2M",
-    "valuationRaw": 332209664,
-    "source": "market_cap",
-    "sourceLabel": "Live market cap",
-    "confidence": "high",
-    "ticker": "TE",
-    "dayChange": "+8.0%",
-    "sector": "",
-    "stage": "Public",
-    "lastUpdated": "2026-12-17"
-  },
-  {
-    "company": "Satellogic",
-    "valuation": "$328.2M",
-    "valuationRaw": 328217600,
-    "source": "market_cap",
-    "sourceLabel": "Live market cap",
-    "confidence": "high",
-    "ticker": "SATL",
-    "dayChange": "+0.2%",
-    "sector": "Space & Aerospace",
-    "stage": "Public",
-    "lastUpdated": "2026-12-17",
-    "revenueMultiple": "18.2x",
-    "revenue": "$18M"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Neuromeka",
@@ -3616,21 +3603,21 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Public (KOSDAQ)",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Solid Power",
-    "valuation": "$316.3M",
-    "valuationRaw": 316279904,
+    "valuation": "$314.0M",
+    "valuationRaw": 313988032,
     "source": "market_cap",
     "sourceLabel": "Live market cap",
     "confidence": "high",
     "ticker": "SLDP",
-    "dayChange": "+0.0%",
+    "dayChange": "-0.7%",
     "sector": "Climate & Energy",
     "stage": "Public",
-    "lastUpdated": "2026-12-17",
-    "revenueMultiple": "13.8x",
+    "lastUpdated": "2026-12-18",
+    "revenueMultiple": "13.7x",
     "revenue": "$23M"
   },
   {
@@ -3644,7 +3631,22 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Series B",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
+  },
+  {
+    "company": "ispace",
+    "valuation": "$295.7M",
+    "valuationRaw": 295673538,
+    "source": "market_cap",
+    "sourceLabel": "Live market cap",
+    "confidence": "high",
+    "ticker": "9348.T",
+    "dayChange": "+3.2%",
+    "sector": "Space & Aerospace",
+    "stage": "Public",
+    "lastUpdated": "2026-12-18",
+    "revenueMultiple": "9.2x",
+    "revenue": "$32M"
   },
   {
     "company": "Terrestrial Energy",
@@ -3657,22 +3659,7 @@
     "dayChange": null,
     "sector": "Nuclear Energy",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
-  },
-  {
-    "company": "ispace",
-    "valuation": "$284.5M",
-    "valuationRaw": 284507714,
-    "source": "market_cap",
-    "sourceLabel": "Live market cap",
-    "confidence": "high",
-    "ticker": "9348.T",
-    "dayChange": "+1.3%",
-    "sector": "Space & Aerospace",
-    "stage": "Public",
-    "lastUpdated": "2026-12-17",
-    "revenueMultiple": "8.9x",
-    "revenue": "$32M"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Eikon Therapeutics",
@@ -3685,7 +3672,7 @@
     "dayChange": null,
     "sector": "Biotech & Health",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Kodiak AI",
@@ -3698,7 +3685,7 @@
     "dayChange": null,
     "sector": "Drones & Autonomous",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Enovix",
@@ -3711,7 +3698,20 @@
     "dayChange": null,
     "sector": "Climate & Energy",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
+  },
+  {
+    "company": "T1 Energy",
+    "valuation": "$239.3M",
+    "valuationRaw": 239314000,
+    "source": "market_cap",
+    "sourceLabel": "Live market cap",
+    "confidence": "high",
+    "ticker": "TE",
+    "dayChange": "-28.0%",
+    "sector": "",
+    "stage": "Public",
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Deep Fission",
@@ -3724,7 +3724,7 @@
     "dayChange": null,
     "sector": "Nuclear Energy",
     "stage": "IPO",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Fuse Energy",
@@ -3737,7 +3737,7 @@
     "dayChange": null,
     "sector": "Nuclear Energy",
     "stage": "Series A",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Solar Foods",
@@ -3750,7 +3750,7 @@
     "dayChange": null,
     "sector": "Biotech & Health",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "ACSL",
@@ -3763,7 +3763,7 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Public (Tokyo)",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Einride",
@@ -3776,7 +3776,7 @@
     "dayChange": null,
     "sector": "Transportation",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Innospace",
@@ -3789,7 +3789,7 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "NODA AI",
@@ -3802,7 +3802,7 @@
     "dayChange": null,
     "sector": "Defense & Security",
     "stage": "Series A",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Contec",
@@ -3815,7 +3815,7 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Public (KOSDAQ)",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Velo3D",
@@ -3828,7 +3828,7 @@
     "dayChange": null,
     "sector": "Robotics & Manufacturing",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Nara Space Technology",
@@ -3841,7 +3841,7 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Axelspace",
@@ -3854,7 +3854,7 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Merlin",
@@ -3867,7 +3867,7 @@
     "dayChange": null,
     "sector": "Drones & Autonomous",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Nano One Materials",
@@ -3880,7 +3880,20 @@
     "dayChange": null,
     "sector": "Climate & Energy",
     "stage": "Public (TSX)",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
+  },
+  {
+    "company": "Vertical Aerospace",
+    "valuation": "$46.5M",
+    "valuationRaw": 46494304,
+    "source": "market_cap",
+    "sourceLabel": "Live market cap",
+    "confidence": "high",
+    "ticker": "EVTL",
+    "dayChange": "+4.7%",
+    "sector": "Drones & Autonomous",
+    "stage": "Public",
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Arbe Robotics",
@@ -3893,20 +3906,7 @@
     "dayChange": null,
     "sector": "Drones & Autonomous",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
-  },
-  {
-    "company": "Vertical Aerospace",
-    "valuation": "$44.4M",
-    "valuationRaw": 44403156,
-    "source": "market_cap",
-    "sourceLabel": "Live market cap",
-    "confidence": "high",
-    "ticker": "EVTL",
-    "dayChange": "-3.5%",
-    "sector": "Drones & Autonomous",
-    "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Archer Materials",
@@ -3919,7 +3919,7 @@
     "dayChange": null,
     "sector": "Quantum Computing",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Momentus",
@@ -3932,7 +3932,7 @@
     "dayChange": null,
     "sector": "Space & Aerospace",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Innoviz Technologies",
@@ -3945,7 +3945,7 @@
     "dayChange": null,
     "sector": "Drones & Autonomous",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "Enapter",
@@ -3958,21 +3958,21 @@
     "dayChange": null,
     "sector": "Climate & Energy",
     "stage": "Public",
-    "lastUpdated": "2026-12-17"
+    "lastUpdated": "2026-12-18"
   },
   {
     "company": "LanzaTech",
-    "valuation": "$17.1M",
-    "valuationRaw": 17146848,
+    "valuation": "$19.4M",
+    "valuationRaw": 19372012,
     "source": "market_cap",
     "sourceLabel": "Live market cap",
     "confidence": "high",
     "ticker": "LNZA",
-    "dayChange": "+0.8%",
+    "dayChange": "+13.0%",
     "sector": "Climate & Energy",
     "stage": "Public",
-    "lastUpdated": "2026-12-17",
-    "revenueMultiple": "0.4x",
+    "lastUpdated": "2026-12-18",
+    "revenueMultiple": "0.5x",
     "revenue": "$41M"
   }
 ]

@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-17T13:13:16.270016Z",
+  "generated_at": "2026-12-18T12:47:18.100675Z",
   "platform": {
-    "companiesTracked": 1435,
+    "companiesTracked": 1442,
     "sectorsMonitored": 16,
-    "totalCapitalRaisedTracked": "$501.4B",
+    "totalCapitalRaisedTracked": "$501.5B",
     "totalValuationTracked": "$1869.6B",
     "companiesWithValuation": 292,
-    "govContractsTracked": 207,
+    "govContractsTracked": 212,
     "sbirAwardsTracked": 340,
     "dealsTracked": 260,
-    "newsItemsTracked": 25,
-    "dataPointsUpdated": "57,400+"
+    "newsItemsTracked": 22,
+    "dataPointsUpdated": "57,680+"
   },
   "topFunds": [
     {
@@ -173,6 +173,21 @@
       ]
     },
     {
+      "fund": "Valor Equity",
+      "portfolio_count": 9,
+      "companies": [
+        "Alta Resource Technologies",
+        "CScale",
+        "Chaos Industries",
+        "Fortell",
+        "General Intuition",
+        "Instinct Robotics",
+        "Remora",
+        "Uplift",
+        "Zipline"
+      ]
+    },
+    {
       "fund": "Lightspeed",
       "portfolio_count": 9,
       "companies": [
@@ -199,20 +214,6 @@
         "Terra Industries",
         "Traysar",
         "Varda Space Industries"
-      ]
-    },
-    {
-      "fund": "Valor Equity",
-      "portfolio_count": 8,
-      "companies": [
-        "Alta Resource Technologies",
-        "CScale",
-        "Chaos Industries",
-        "Fortell",
-        "General Intuition",
-        "Remora",
-        "Uplift",
-        "Zipline"
       ]
     },
     {
@@ -293,11 +294,11 @@
     }
   ],
   "sectorConcentration": {
+    "Space & Aerospace": 235,
     "Climate & Energy": 234,
-    "Space & Aerospace": 234,
-    "Robotics & Manufacturing": 228,
+    "Robotics & Manufacturing": 232,
     "Defense & Security": 194,
-    "Biotech & Health": 139,
+    "Biotech & Health": 141,
     "Chips & Semiconductors": 119,
     "Nuclear Energy": 76,
     "Quantum Computing": 58,

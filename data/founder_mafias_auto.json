@@ -188,7 +188,7 @@
   },
   {
     "mafia": "Y Combinator",
-    "count": 32,
+    "count": 33,
     "companies": [
       {
         "company": "Revoy",
@@ -371,7 +371,7 @@
         "valuation": ""
       }
     ],
-    "description": "32 companies with founding-team links to Y Combinator."
+    "description": "33 companies with founding-team links to Y Combinator."
   },
   {
     "mafia": "Google/DeepMind",
@@ -601,6 +601,37 @@
     "description": "5 companies with founding-team links to Palantir."
   },
   {
+    "mafia": "Amazon/AWS Mafia",
+    "count": 4,
+    "companies": [
+      {
+        "company": "Lux Aeterna",
+        "sector": "Space & Aerospace",
+        "totalRaised": "$14M",
+        "valuation": ""
+      },
+      {
+        "company": "Dominion Dynamics",
+        "sector": "Defense & Security",
+        "totalRaised": "C$164M (~US$120M)",
+        "valuation": ""
+      },
+      {
+        "company": "Gallatin AI",
+        "sector": "Defense & Security",
+        "totalRaised": "$70M",
+        "valuation": ""
+      },
+      {
+        "company": "Crewline",
+        "sector": "Robotics & Manufacturing",
+        "totalRaised": "$7.1M",
+        "valuation": ""
+      }
+    ],
+    "description": "4 companies with founding-team links to Amazon/AWS."
+  },
+  {
     "mafia": "NASA / JPL",
     "count": 4,
     "companies": [
@@ -630,31 +661,6 @@
       }
     ],
     "description": "4 companies with founding-team links to NASA / JPL."
-  },
-  {
-    "mafia": "Amazon/AWS Mafia",
-    "count": 3,
-    "companies": [
-      {
-        "company": "Lux Aeterna",
-        "sector": "Space & Aerospace",
-        "totalRaised": "$14M",
-        "valuation": ""
-      },
-      {
-        "company": "Dominion Dynamics",
-        "sector": "Defense & Security",
-        "totalRaised": "C$164M (~US$120M)",
-        "valuation": ""
-      },
-      {
-        "company": "Gallatin AI",
-        "sector": "Defense & Security",
-        "totalRaised": "$70M",
-        "valuation": ""
-      }
-    ],
-    "description": "3 companies with founding-team links to Amazon/AWS."
   },
   {
     "mafia": "OpenAI Mafia",
