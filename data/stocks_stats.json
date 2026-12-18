@@ -11,13 +11,13 @@
     "space": {
       "gainers": 8,
       "losers": 0,
-      "avg_change": 6.08,
+      "avg_change": 6.04,
       "count": 8
     },
     "autonomous": {
       "gainers": 4,
       "losers": 3,
-      "avg_change": 0.69,
+      "avg_change": 1.23,
       "count": 7
     },
     "nuclear": {
@@ -39,9 +39,9 @@
       "count": 3
     },
     "biotech": {
-      "gainers": 3,
-      "losers": 0,
-      "avg_change": 11.68,
+      "gainers": 2,
+      "losers": 1,
+      "avg_change": 7.49,
       "count": 3
     },
     "transportation": {
@@ -86,24 +86,24 @@
   ],
   "topLosers": [
     [
-      "IDEAFORGE.NS",
-      "ideaForge",
-      -0.63
+      "DRSHF",
+      "DroneShield",
+      -1.19
     ],
     [
-      "SLDP",
-      "Solid Power",
-      -0.72
+      "IDEAFORGE.NS",
+      "ideaForge",
+      -1.49
+    ],
+    [
+      "ONT.L",
+      "Oxford Nanopore Technologies",
+      -2.89
     ],
     [
       "277810.KQ",
       "Rainbow Robotics",
-      -3.62
-    ],
-    [
-      "DRSHF",
-      "DroneShield",
-      -6.74
+      -4.53
     ],
     [
       "TE",
@@ -111,5 +111,5 @@
       -27.96
     ]
   ],
-  "lastUpdated": "2026-12-18 06:43:01"
+  "lastUpdated": "2026-12-18 13:59:31"
 }
