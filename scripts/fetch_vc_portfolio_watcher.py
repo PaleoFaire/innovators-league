@@ -659,6 +659,10 @@ def extract_sanity(fund: dict) -> list[dict]:
     return out
 
 
+# Addresses Nebular's CMS still lists after the company moved (old one redirects).
+NEBULAR_MOVED = {"stardust-initiative.com": "https://stardustsrt.com"}
+
+
 def extract_sanity_nebular(fund: dict) -> list[dict]:
     """Nebular: public Sanity dataset (project vvyks1bt). Each company doc has
     name, website, a one-line summary and a description; the site shows no
@@ -668,7 +672,8 @@ def extract_sanity_nebular(fund: dict) -> list[dict]:
     out = []
     for c in data:
         blurb = " ".join(x.strip() for x in (c.get("summary") or "", c.get("description") or "") if x and x.strip())
-        out.append(holding(name=c.get("name") or "", website=c.get("website") or "",
+        site = c.get("website") or ""
+        out.append(holding(name=c.get("name") or "", website=NEBULAR_MOVED.get(dom(site), site),
                            first_funded=c.get("_createdAt") or "", blurb=blurb,
                            source_url="https://www.nebular.vc/"))
     return out

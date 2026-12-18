@@ -38252,7 +38252,7 @@ const COMPANIES = [
     signal: "hot",
     addedDate: "2026-06",
     website: "https://monarchquantum.com",
-    investors: ["Serendipity Capital", "55 North", "Global Innovation Labs"]
+    investors: ["Serendipity Capital", "55 North", "Global Innovation Labs", "Nebular"]
   },
   {
     name: "Spaceium",
@@ -48683,7 +48683,7 @@ const COMPANIES = [
     lng: -118.4121,
     founded: 2023,
     keyPeople: [],
-    investors: ["Harpoon Ventures", "Refactor Capital", "Pathbreaker Ventures", "BoxGroup", "Seraphim Space", "Plug and Play", "Impact First", "Climate Capital"],
+    investors: ["Harpoon Ventures", "Refactor Capital", "Pathbreaker Ventures", "BoxGroup", "Seraphim Space", "Plug and Play", "Impact First", "Climate Capital", "Nebular"],
     fundingStage: "Seed",
     totalRaised: "$10M",
     valuation: "",
@@ -48744,7 +48744,7 @@ const COMPANIES = [
     lng: -122.1215,
     founded: 2024,
     keyPeople: [],
-    investors: ["Benchmark", "NVIDIA", "DCVC", "Khosla Ventures", "Y Combinator", "Harpoon Ventures", "Manhattan West (lead, Series A extension)", "Cisco Investments", "Cedar", "Goanna Capital", "Standard Capital", "EQT Ventures", "Soma Capital", "NFX", "Seven Seven Six"],
+    investors: ["Benchmark", "NVIDIA", "DCVC", "Khosla Ventures", "Y Combinator", "Harpoon Ventures", "Manhattan West (lead, Series A extension)", "Cisco Investments", "Cedar", "Goanna Capital", "Standard Capital", "EQT Ventures", "Soma Capital", "NFX", "Seven Seven Six", "Nebular (lead, Pre-Seed)"],
     fundingStage: "Series A",
     totalRaised: "$420M+",
     valuation: "$2.3B",
@@ -53789,7 +53789,7 @@ const COMPANIES = [
     addedDate: "2026-04",
     international: true,
     website: "https://www.fractile.ai/",
-    investors: ["Accel", "Factorial Funds", "Founders Fund", "Gigascale Capital"]
+    investors: ["Accel", "Factorial Funds", "Founders Fund", "Gigascale Capital", "Nebular"]
   },
   {
     name: "Pragmatic Semiconductor",
@@ -61336,7 +61336,7 @@ const COMPANIES = [
     totalRaised: "$75M",
     keyCustomers: "Pre-deployment (climate intervention research community)",
     techApproach: "Proprietary stratospheric aerosol particle delivery hardware — designed for reproducible SRM deployment, sidestepping the materials-science and atmospheric-residence-time challenges that have blocked prior geoengineering attempts.",
-    investors: ["Lowercarbon Capital"],
+    investors: ["Lowercarbon Capital", "Nebular"],
     source: "Sourcing shortlist: Heatmap Climate 50 (single-list but Lowercarbon-led; only well-funded private SRM hardware program)",
     addedDate: "2026-06-04",
     tags: ["frontier-tech", "climate", "geoengineering", "moonshot", "lowercarbon-portfolio"]
@@ -65030,7 +65030,7 @@ const COMPANIES = [
     totalRaised: "$7.7M",
     valuation: "Undisclosed",
     valuationType: "undisclosed",
-    investors: [],
+    investors: ["Nebular"],
     website: "https://www.azora.space",
     tags: ["aerospace", "black-flag-100"],
     signal: "watch",
@@ -70426,7 +70426,7 @@ const COMPANIES = [
     valuationType: "tracker-estimate",
     valuationAsOf: "Series B, Oct 2026 (reported, WSJ)",
     website: "https://www.oratomic.com",
-    investors: ["ARCH Venture Partners (co-lead, Series A)", "Spark Capital (co-lead, Series A)", "Khosla Ventures (co-lead, Series A)", "Index Ventures", "General Catalyst", "Lowercarbon Capital", "Bezos Expeditions", "Bain Capital"],
+    investors: ["ARCH Venture Partners (co-lead, Series A)", "Spark Capital (co-lead, Series A)", "Khosla Ventures (co-lead, Series A)", "Index Ventures", "General Catalyst", "Lowercarbon Capital", "Bezos Expeditions", "Bain Capital", "Nebular"],
     tags: ["neutral atoms", "quantum error correction", "fault tolerance", "caltech spinout"],
     techApproach: "Individual atoms held in place by laser optical tweezers serve as qubits, and a new, more efficient error-correction scheme ('using only light and atoms') aims to reach fault tolerance with far fewer physical qubits than previously thought necessary.",
     insight: "A credible path to useful machines at tens of thousands of qubits would undercut million-qubit roadmaps such as PsiQuantum's and bring forward cryptographic risk. The claim rests on new error-correction results that still have to be shown at scale in hardware.",
@@ -74523,6 +74523,21 @@ const VC_FIRMS = [
     signal: "hot",
     website: "https://silentvc.com",
     insight: "The clearest pure-play defense-tech seed picker on the list: 33 of the 45 portfolio logos on their site are companies we already track — including Pilgrim and Galadyne, where ROS has direct deal involvement. Moses sources for 8VC, Founders Fund and a16z, which makes this portfolio a leading indicator of where the bigger checks land next."
+  },
+  {
+    name: "Nebular",
+    shortName: "Nebular",
+    aum: "$110M+",
+    flagshipFund: "Nebular Fund II ($61.3M, Sep 2026)",
+    founded: 2022,
+    hq: "New York, NY",
+    thesis: "Backs founders very early, often on ideas that still sound strange: data centers in orbit, particles that reflect sunlight, free-flying robots for space stations. Its site says \"We write lead checks.\" It also joins large later rounds, including Oratomic's $300M Series A and Fractile's $720M Series C.",
+    keyPartners: ["Finn Murphy (Founder & General Partner)", "Robbie Osborne (CFO & Operating Partner)"],
+    sectorFocus: ["Space & Aerospace", "Robotics & Manufacturing", "Quantum Computing", "Biotech & Health"],
+    portfolioCompanies: ["Starcloud", "Oratomic", "Fractile", "Monarch Quantum", "Stardust Solutions", "Delian Alliance Industries", "General Galactic", "Azora", "Icarus Robotics", "Crewline", "Instinct Robotics", "Federated Biologics", "Tekton Dynamics", "Teton.ai", "Trace.Space"],
+    signal: "rising",
+    website: "https://www.nebular.vc",
+    insight: "In March 2024 Nebular led a $2.4M round for a startup that wanted to put data centers in orbit. That company is now Starcloud, valued at $2.3B in August 2026. Nebular's second fund closed at $61.3M a month later, twice the size of its first. Of the 44 companies on its site, 15 are in this database. Most of the others sell software."
   }
 ];
 

@@ -305,6 +305,10 @@
     "Revel": {
       "not_if": "\\bNFTs?\\b|crypto|rideshare|mopeds?|Revel Systems|point-of-sale|\\bPOS\\b|restaurants?",
       "note": "Ours builds hardware-test software (revel.io); Revel the NYC EV rideshare, Revel Systems (POS) and an NFT Revel are others."
+    },
+    "Icarus": {
+      "not_if": "\\brobot|space station|\\bISS\\b|microgravity|\\bJOY\\b|therapeutic|\\bbiotech",
+      "note": "icarus.one builds solar-powered stratospheric aircraft in El Segundo. Icarus Robotics (New York, icarusrobotics.com, robots for space stations) has had its own data.js record since 18 Dec 2026."
     }
   },
   "different_companies": [
@@ -320,7 +324,8 @@
     {"name": "Parallel Bio", "not": ["Parallel Systems"], "note": "Immune-organoid biotech; 'Bio' is a corporate suffix to the deal matcher, so without this entry its rounds would land on Parallel Systems."},
     {"name": "Parallel Web Systems", "not": ["Parallel Systems"], "note": "Parag Agrawal's AI web-search company."},
     {"name": "Twelve Labs", "not": ["Twelve"], "note": "Video-understanding AI company; Twelve is the Berkeley CO2-to-fuels company (twelve.co). Both reduce to the stem 'twelve'."},
-    {"name": "Parallax Worlds", "not": ["Parallax"], "note": "Not in data.js (removed 29 May 2026): robot reliability testing in simulation. Parallax is the San Francisco gas-turbine company (parallax.ai)."}
+    {"name": "Parallax Worlds", "not": ["Parallax"], "note": "Not in data.js (removed 29 May 2026): robot reliability testing in simulation. Parallax is the San Francisco gas-turbine company (parallax.ai)."},
+    {"name": "Icarus Robotics", "not": ["Icarus"], "note": "Its own data.js record (New York, robots for space stations, icarusrobotics.com). Icarus is the El Segundo stratospheric-aircraft maker (icarus.one)."}
   ],
   "common_word_names": [
     "Abridge", "Agility", "AIR", "Airship", "ALSO", "Ample", "Anode", "Anthropic", "Arbor", "Armada", "ASI", "ATLAS",

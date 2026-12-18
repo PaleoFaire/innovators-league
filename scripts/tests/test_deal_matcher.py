@@ -428,6 +428,14 @@ def test_bare_key_belongs_to_the_exact_name():
     check(fd._DB_BY_KEY.get(fd._squash("Air (formerly Govini)")), "Air (formerly Govini)", "renamed one by full name")
 
 
+def test_icarus_robotics_is_not_the_stratospheric_icarus():
+    fd.init_matcher()
+    for title in ("Icarus raises $6.1M to put robots on the space station", "Icarus Therapeutics raises $40M Series A"):
+        assert company(title) != "Icarus", title
+    check(company("Icarus Robotics raises $20M Series A"), "Icarus Robotics", "full name")
+    check(company("Icarus raises $12M for its solar-powered stratospheric aircraft"), "Icarus", "the aircraft maker still matches")
+
+
 if __name__ == "__main__":
     tests = [(n, f) for n, f in list(globals().items()) if n.startswith("test_") and callable(f)]
     failed = 0
