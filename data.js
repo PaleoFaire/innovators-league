@@ -74234,21 +74234,6 @@ const VC_FIRMS = [
     insight: "Bill Gates' Breakthrough Energy Ventures (~$4B AUM) remains an active, patient climate investor; for example, it led Lydian's $43M Series A in Aug 2026. Its 500M-ton CO2 threshold still targets planetary-scale impact. The wider platform has shrunk: policy teams were cut in Mar 2025, and Catalyst halted new investments and laid off staff in Feb 2026."
   },
   {
-    name: "Engine Ventures",
-    shortName: "Engine",
-    aum: "$1.1B",
-    flagshipFund: "Engine Ventures Fund III ($398M, Jun 2024)",
-    founded: 2023,
-    hq: "Cambridge, Massachusetts",
-    thesis: "Engine Ventures invests in early-stage Tough Tech companies solving the world's most important challenges through breakthrough science and engineering. The firm focuses on transformational technology that solves the world's most important challenges through the convergence of breakthrough science, engineering and entrepreneurship.",
-    keyPartners: ["Katie Rae", "Israel Ruiz"],
-    sectorFocus: ["Advanced Computing & Quantum Systems", "Advanced Engineering & Manufacturing", "Advanced Materials & Critical Minerals", "AI-Enabled Physical Systems", "Artificial Intelligence & Deep Software", "Biotech, Life Sciences & TechBio", "Energy & Grid Technologies", "Fuels & Chemicals", "Infrastructure, Mobility & the Built Environment", "Robotics & Industrial Automation"],
-    portfolioCompanies: ["Blue Energy", "Boston Metal", "Commonwealth Fusion Systems", "DG Matrix", "Finwave Semiconductor", "Form Energy", "ISEE", "Lilac Solutions", "Overview Energy", "Quaise Energy", "RISE Robotics", "Sublime Systems", "Teradar", "VEIR", "Cellino", "OpenStar", "Aclarity", "Biobot Analytics"],
-    signal: "rising",
-    website: "https://engineventures.com",
-    insight: "Engine (formerly The Engine at MIT) pioneered the Tough Tech investing category. Their proximity to MIT and deep science networks give them first access to breakthrough technologies that take years to commercialize but create massive moats."
-  },
-  {
     name: "Playground Global",
     shortName: "Playground",
     aum: "$1.7B",
@@ -74367,36 +74352,6 @@ const VC_FIRMS = [
     signal: "hot",
     website: "https://silentvc.com",
     insight: "The clearest pure-play defense-tech seed picker on the list: 33 of the 45 portfolio logos on their site are companies we already track — including Pilgrim and Galadyne, where ROS has direct deal involvement. Moses sources for 8VC, Founders Fund and a16z, which makes this portfolio a leading indicator of where the bigger checks land next."
-  },
-  {
-    name: "Reservoir",
-    shortName: "Reservoir",
-    aum: "Undisclosed",
-    flagshipFund: "Reservoir VC (evergreen pre-seed fund, Oct 2025)",
-    founded: 2025,
-    hq: "Salinas Valley, California",
-    thesis: "Reservoir Farms is an on-farm technology incubator paired with Reservoir VC, a pre-seed vehicle launched Oct 2025 that invests in 'rugged AI' for automation, robotics and precision agriculture (average check now ~$750K). Its working farms in the Salinas Valley and California wine country, plus a Yuma, AZ hub (2026), let portfolio and resident startups test rugged AI in commercial crop fields. Partners include John Deere ($10M multi-year partnership, Aug 2026), Driscoll's, Netafim, Nutrien, Taylor Farms, Tanimura & Antle, Western Growers and the City of Salinas.",
-    keyPartners: ["Danny Bernstein (Founder & CEO, Reservoir; Managing Partner, Reservoir VC)", "Nicola Kerslake, CFA (General Partner, Reservoir VC)"],
-    sectorFocus: ["Agriculture Robotics", "Rugged AI", "Precision Agriculture", "Automation"],
-    portfolioCompanies: ["Bonsai Robotics", "Farm-ng"],
-    signal: "emerging",
-    website: "https://reservoir.co",
-    insight: "Not a fund with a testbed attached — a testbed that grew a fund. The 40-acre working farm is the moat: Reservoir can watch a robot fail in real dirt before writing the cheque, which is diligence no Sand Hill firm can replicate. Worth watching as the deal source for the ag-robotics vertical we track 19 companies in."
-  },
-  {
-    name: "AlleyCorp",
-    shortName: "AlleyCorp",
-    aum: "$585M+",
-    flagshipFund: "AlleyCorp Fund II ($335M, Jul 2026); first outside fund $250M (Apr 2024)",
-    founded: 2008,
-    hq: "New York, NY",
-    thesis: "AlleyCorp builds and invests in transformative companies in New York, from incubation through pre-seed and seed. Founded by Kevin Ryan, it incubated MongoDB, Business Insider, Gilt and Zola, and now invests across three areas: deep tech and robotics (energy, space, industrial systems, advanced manufacturing and materials), enterprise and consumer technology, and healthcare.",
-    keyPartners: ["Kevin Ryan", "Jay Hass", "Marshall Porter", "Alexi Nazem", "Abe Murray"],
-    sectorFocus: ["Deep Tech & Robotics", "Enterprise & Consumer Technology", "Healthcare"],
-    portfolioCompanies: ["Radical AI", "Viam", "Portal Space Systems", "Glacier", "Valar Atomics", "Transmutex", "Archer Aviation", "Avatar Robotics", "EnCharge AI", "Aon3D", "Queue"],
-    signal: "rising",
-    website: "https://alleycorp.com",
-    insight: "Kevin Ryan's New York studio built MongoDB and Business Insider before it took any outside money. Its first outside fund ($250M, 2024) and Fund II ($335M, 2026) now push it into hard tech, which it calls an increasingly important focus. It first invested in Valar Atomics at a $20M pre-money valuation, wrote what it called its largest pre-seed check ever into Radical AI, and backs Portal Space Systems."
   }
 ];
 

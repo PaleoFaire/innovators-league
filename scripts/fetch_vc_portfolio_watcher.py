@@ -246,7 +246,7 @@ FUNDS = {
     "Draper": dict(name="Draper Associates", short=None, investor="Draper Associates",
                    alias=r"draper", kind="links", urls=["https://draper.vc/companies"],
                    discover=False),
-    "AlleyCorp": dict(name="AlleyCorp", short="AlleyCorp", investor="AlleyCorp",
+    "AlleyCorp": dict(name="AlleyCorp", short=None, investor="AlleyCorp",  # VC_FIRMS profile removed 18 Dec 2026 (Stephen)
                       alias=r"alley ?corp", kind="links", urls=["https://alleycorp.com/companies/"],
                       discover=False,
                       note="Kevin Ryan's NYC studio; ~140 cards (aria-label names), mostly software and healthcare"),
