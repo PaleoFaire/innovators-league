@@ -1,43 +1,7 @@
 [
   {
-    "sector": "Space & Aerospace",
-    "momentum": 55,
-    "trend": "steady",
-    "catalysts": [
-      "Rocket Lab wraps up Iridium buy, solidifying vertical integr",
-      "Waymo Partners with San Francisco 49ers",
-      "SpaceX alum raises $10m pre-seed to launch low-cost missions"
-    ],
-    "fundingQ": "$1.2B",
-    "components": {
-      "funding": 51,
-      "news": 70,
-      "hiring": 0,
-      "market": 100
-    },
-    "lastUpdated": "2026-12-18"
-  },
-  {
-    "sector": "AI & Software",
-    "momentum": 50,
-    "trend": "steady",
-    "catalysts": [
-      "Anthropic Wants to Solve Biology. It Needs Scientists\u2019 Help",
-      "\u2018I Didn\u2019t Betray Anyone\u2019: Mira Murati on Building an OpenAI",
-      "Where Are They Now? SpaceX And Anthropic Up As 2026 Winds Do"
-    ],
-    "fundingQ": "$11.0B",
-    "components": {
-      "funding": 100,
-      "news": 20,
-      "hiring": 0,
-      "market": 50
-    },
-    "lastUpdated": "2026-12-18"
-  },
-  {
     "sector": "Transportation",
-    "momentum": 50,
+    "momentum": 56,
     "trend": "steady",
     "catalysts": [
       "Podcast: Rivian autonomy, Lucid Gravity GT-S, Tesla-SpaceX m"
@@ -47,43 +11,79 @@
       "funding": 100,
       "news": 5,
       "hiring": 0,
-      "market": 69
+      "market": 100
     },
-    "lastUpdated": "2026-12-18"
+    "lastUpdated": "2026-12-19"
+  },
+  {
+    "sector": "Space & Aerospace",
+    "momentum": 54,
+    "trend": "steady",
+    "catalysts": [
+      "Rocket Lab wraps up Iridium buy, solidifying vertical integr",
+      "Waymo Partners with San Francisco 49ers",
+      "SpaceX alum raises $10m pre-seed to launch low-cost missions"
+    ],
+    "fundingQ": "$1.2B",
+    "components": {
+      "funding": 51,
+      "news": 65,
+      "hiring": 0,
+      "market": 100
+    },
+    "lastUpdated": "2026-12-19"
+  },
+  {
+    "sector": "AI & Software",
+    "momentum": 52,
+    "trend": "steady",
+    "catalysts": [
+      "Anthropic wants to pace AI development. Wall Street is betti",
+      "OpenAI adds live video chat to ChatGPT",
+      "Anthropic Wants to Solve Biology. It Needs Scientists\u2019 Help"
+    ],
+    "fundingQ": "$11.0B",
+    "components": {
+      "funding": 100,
+      "news": 30,
+      "hiring": 0,
+      "market": 50
+    },
+    "lastUpdated": "2026-12-19"
   },
   {
     "sector": "Robotics & Manufacturing",
-    "momentum": 48,
+    "momentum": 50,
     "trend": "steady",
     "catalysts": [
       "Tesla claims zero Robotaxi injuries, but Waymo&#8217;s rules",
-      "Waymo Partners with San Francisco 49ers"
+      "Waymo Partners with San Francisco 49ers",
+      "Agility Robotics expects $183M in expenses in 2026, with &#8"
     ],
     "fundingQ": "$5.6B",
     "components": {
       "funding": 100,
-      "news": 10,
+      "news": 20,
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-18"
+    "lastUpdated": "2026-12-19"
   },
   {
     "sector": "Nuclear Energy",
-    "momentum": 46,
+    "momentum": 45,
     "trend": "rising",
     "catalysts": [
-      "Marathon Fusion wants to build a gold-spewing power plant, b",
       "TerraPower&#039;s novel reactor is a big test for the nuclea"
     ],
     "fundingQ": "$643M",
     "components": {
       "funding": 67,
-      "news": 10,
+      "news": 5,
       "hiring": 0,
-      "market": 99
+      "market": 100
     },
-    "lastUpdated": "2026-12-18"
+    "lastUpdated": "2026-12-19"
   },
   {
     "sector": "Supersonic & Hypersonic",
@@ -100,29 +100,11 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-18"
-  },
-  {
-    "sector": "Defense & Security",
-    "momentum": 33,
-    "trend": "declining",
-    "catalysts": [
-      "Rocket Lab wraps up Iridium buy, solidifying vertical integr",
-      "Marathon Fusion wants to build a gold-spewing power plant, b",
-      "\u2018We call the shots\u2019: SpaceX can\u2019t limit Pentagon\u2019s service,"
-    ],
-    "fundingQ": "$600M",
-    "components": {
-      "funding": 18,
-      "news": 25,
-      "hiring": 0,
-      "market": 100
-    },
-    "lastUpdated": "2026-12-18"
+    "lastUpdated": "2026-12-19"
   },
   {
     "sector": "Climate & Energy",
-    "momentum": 29,
+    "momentum": 32,
     "trend": "declining",
     "catalysts": [
       "Where Are They Now? SpaceX And Anthropic Up As 2026 Winds Do"
@@ -132,9 +114,27 @@
       "funding": 32,
       "news": 5,
       "hiring": 0,
-      "market": 81
+      "market": 100
     },
-    "lastUpdated": "2026-12-18"
+    "lastUpdated": "2026-12-19"
+  },
+  {
+    "sector": "Defense & Security",
+    "momentum": 31,
+    "trend": "declining",
+    "catalysts": [
+      "Rocket Lab wraps up Iridium buy, solidifying vertical integr",
+      "\u2018We call the shots\u2019: SpaceX can\u2019t limit Pentagon\u2019s service,",
+      "AnySignal Launches AstroModem S1, the First SDN-Compatible R"
+    ],
+    "fundingQ": "$600M",
+    "components": {
+      "funding": 18,
+      "news": 20,
+      "hiring": 0,
+      "market": 99
+    },
+    "lastUpdated": "2026-12-19"
   },
   {
     "sector": "Biotech & Health",
@@ -151,23 +151,7 @@
       "hiring": 0,
       "market": 100
     },
-    "lastUpdated": "2026-12-18"
-  },
-  {
-    "sector": "Chips & Semiconductors",
-    "momentum": 20,
-    "trend": "declining",
-    "catalysts": [
-      "Active chips & semiconductors ecosystem"
-    ],
-    "fundingQ": "$0M",
-    "components": {
-      "funding": 0,
-      "news": 0,
-      "hiring": 0,
-      "market": 100
-    },
-    "lastUpdated": "2026-12-18"
+    "lastUpdated": "2026-12-19"
   },
   {
     "sector": "Quantum Computing",
@@ -183,24 +167,41 @@
       "hiring": 0,
       "market": 100
     },
-    "lastUpdated": "2026-12-18"
+    "lastUpdated": "2026-12-19"
   },
   {
     "sector": "Consumer Tech",
-    "momentum": 12,
+    "momentum": 15,
     "trend": "declining",
     "catalysts": [
       "Candela raises another \u20ac25 million to scale its flying elect",
+      "Agility Robotics expects $183M in expenses in 2026, with &#8",
       "Where Are They Now? SpaceX And Anthropic Up As 2026 Winds Do"
     ],
     "fundingQ": "$0M",
     "components": {
       "funding": 0,
-      "news": 10,
+      "news": 20,
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-18"
+    "lastUpdated": "2026-12-19"
+  },
+  {
+    "sector": "Chips & Semiconductors",
+    "momentum": 13,
+    "trend": "declining",
+    "catalysts": [
+      "Active chips & semiconductors ecosystem"
+    ],
+    "fundingQ": "$0M",
+    "components": {
+      "funding": 0,
+      "news": 0,
+      "hiring": 0,
+      "market": 66
+    },
+    "lastUpdated": "2026-12-19"
   },
   {
     "sector": "Drones & Autonomous",
@@ -216,7 +217,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-18"
+    "lastUpdated": "2026-12-19"
   },
   {
     "sector": "Housing & Construction",
@@ -232,7 +233,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-18"
+    "lastUpdated": "2026-12-19"
   },
   {
     "sector": "Ocean & Maritime",
@@ -248,7 +249,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-18"
+    "lastUpdated": "2026-12-19"
   },
   {
     "sector": "Infrastructure & Logistics",
@@ -264,6 +265,6 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-18"
+    "lastUpdated": "2026-12-19"
   }
 ]

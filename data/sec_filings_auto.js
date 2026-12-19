@@ -1,6 +1,9 @@
 // Auto-updated SEC filings from EDGAR
-// Last updated: 2026-12-18 12:15:38 UTC
+// Last updated: 2026-12-19 11:41:53 UTC
 const SEC_FILINGS_LIVE = [
+  { company: "AST SpaceMobile", form: "8-K", date: "2026-12-18", description: "form8-k.htm", isIPO: false, ticker: "ASTS" },
+  { company: "LanzaTech", form: "4", date: "2026-12-18", description: "xslF345X06/wk-form4_1797627813.xml", isIPO: false, ticker: "LNZA" },
+  { company: "Astera Labs", form: "4", date: "2026-12-18", description: "xslF345X06/primary_doc.xml", isIPO: false, ticker: "ALAB" },
   { company: "Palantir Technologies", form: "4", date: "2026-12-17", description: "xslF345X06/wk-form4_1797555703.xml", isIPO: false, ticker: "PLTR" },
   { company: "Rocket Lab", form: "8-K", date: "2026-12-17", description: "g086077_8k.htm", isIPO: false, ticker: "RKLB" },
   { company: "C3.ai", form: "4", date: "2026-12-17", description: "xslF345X06/wk-form4_1797551706.xml", isIPO: false, ticker: "AI" },
@@ -48,7 +51,4 @@ const SEC_FILINGS_LIVE = [
   { company: "Palantir Technologies", form: "4", date: "2026-12-03", description: "xslF345X06/wk-form4_1796346326.xml", isIPO: false, ticker: "PLTR" },
   { company: "Palantir Technologies", form: "4", date: "2026-12-03", description: "xslF345X06/wk-form4_1796346242.xml", isIPO: false, ticker: "PLTR" },
   { company: "Oklo", form: "4", date: "2026-12-03", description: "xslF345X06/wk-form4_1796332223.xml", isIPO: false, ticker: "OKLO" },
-  { company: "C3.ai", form: "4", date: "2026-12-03", description: "xslF345X06/wk-form4_1796340711.xml", isIPO: false, ticker: "AI" },
-  { company: "UiPath", form: "8-K", date: "2026-12-03", description: "path-20261203.htm", isIPO: false, ticker: "PATH" },
-  { company: "Rocket Lab", form: "4", date: "2026-12-02", description: "xslF345X06/edgardoc.xml", isIPO: false, ticker: "RKLB" },
 ];
