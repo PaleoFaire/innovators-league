@@ -15,9 +15,9 @@
       "count": 8
     },
     "autonomous": {
-      "gainers": 3,
-      "losers": 4,
-      "avg_change": 2.58,
+      "gainers": 4,
+      "losers": 3,
+      "avg_change": 3.39,
       "count": 7
     },
     "nuclear": {
@@ -86,14 +86,14 @@
   ],
   "topLosers": [
     [
-      "DRSHF",
-      "DroneShield",
-      -1.19
+      "EVTL",
+      "Vertical Aerospace",
+      -0.87
     ],
     [
       "IDEAFORGE.NS",
       "ideaForge",
-      -1.49
+      -1.18
     ],
     [
       "ONT.L",
@@ -111,5 +111,5 @@
       -5.53
     ]
   ],
-  "lastUpdated": "2026-12-18 22:56:18"
+  "lastUpdated": "2026-12-19 06:21:22"
 }
