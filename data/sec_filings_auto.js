@@ -1,5 +1,5 @@
 // Auto-updated SEC filings from EDGAR
-// Last updated: 2026-12-19 11:41:53 UTC
+// Last updated: 2026-12-20 11:49:46 UTC
 const SEC_FILINGS_LIVE = [
   { company: "AST SpaceMobile", form: "8-K", date: "2026-12-18", description: "form8-k.htm", isIPO: false, ticker: "ASTS" },
   { company: "LanzaTech", form: "4", date: "2026-12-18", description: "xslF345X06/wk-form4_1797627813.xml", isIPO: false, ticker: "LNZA" },

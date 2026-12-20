@@ -493,6 +493,18 @@
   },
   {
     "company": "Anduril",
+    "awardId": "70B02C27F00000035",
+    "recipientName": "ANDURIL INDUSTRIES, INC.",
+    "amount": 10000000.0,
+    "agency": "Department of Homeland Security",
+    "subAgency": "U.S. Customs and Border Protection",
+    "awardType": null,
+    "startDate": "2026-12-18",
+    "endDate": "2027-12-17",
+    "description": "DO #25 LATTICE INTEGRATION"
+  },
+  {
+    "company": "Anduril",
     "awardId": "FA882025FB003",
     "recipientName": "ANDURIL INDUSTRIES, INC.",
     "amount": 9849988.0,
@@ -1174,18 +1186,6 @@
     "startDate": "2026-04-27",
     "endDate": "2027-04-26",
     "description": "IVY MASS AND PCC6 DEVELOPMENT AND EVENT EXECUTION"
-  },
-  {
-    "company": "Anduril",
-    "awardId": "W56KGY26FA007",
-    "recipientName": "ANDURIL INDUSTRIES, INC.",
-    "amount": 1500000.0,
-    "agency": "Department of Defense",
-    "subAgency": "Department of the Army",
-    "awardType": null,
-    "startDate": "2026-08-31",
-    "endDate": "2027-08-30",
-    "description": "THIS CONTRACT IS FOR THE PROCUREMENT OF A LIGHTWEIGHT MANPACK CEMA PLATFORM."
   },
   {
     "company": "Anduril Industries",
@@ -1681,6 +1681,18 @@
   },
   {
     "company": "Anduril Industries",
+    "awardId": "70B02C27F00000035",
+    "recipientName": "ANDURIL INDUSTRIES, INC.",
+    "amount": 10000000.0,
+    "agency": "Department of Homeland Security",
+    "subAgency": "U.S. Customs and Border Protection",
+    "awardType": null,
+    "startDate": "2026-12-18",
+    "endDate": "2027-12-17",
+    "description": "DO #25 LATTICE INTEGRATION"
+  },
+  {
+    "company": "Anduril Industries",
     "awardId": "FA882025FB003",
     "recipientName": "ANDURIL INDUSTRIES, INC.",
     "amount": 9849988.0,
@@ -2362,18 +2374,6 @@
     "startDate": "2026-04-27",
     "endDate": "2027-04-26",
     "description": "IVY MASS AND PCC6 DEVELOPMENT AND EVENT EXECUTION"
-  },
-  {
-    "company": "Anduril Industries",
-    "awardId": "W56KGY26FA007",
-    "recipientName": "ANDURIL INDUSTRIES, INC.",
-    "amount": 1500000.0,
-    "agency": "Department of Defense",
-    "subAgency": "Department of the Army",
-    "awardType": null,
-    "startDate": "2026-08-31",
-    "endDate": "2027-08-30",
-    "description": "THIS CONTRACT IS FOR THE PROCUREMENT OF A LIGHTWEIGHT MANPACK CEMA PLATFORM."
   },
   {
     "company": "Shield AI",
@@ -4054,18 +4054,6 @@
     "startDate": "2025-04-30",
     "endDate": "2028-09-06",
     "description": "NATIONAL SECURITY SPACE LAUNCH (NSSL) PHASE 3 LANE 2 LAUNCH SERVICES"
-  },
-  {
-    "company": "Space Exploration Technologies",
-    "awardId": "FA881126FB002",
-    "recipientName": "SPACE EXPLORATION TECHNOLOGIES CORP.",
-    "amount": 77095704.0,
-    "agency": "Department of Defense",
-    "subAgency": "Department of the Air Force",
-    "awardType": null,
-    "startDate": "2025-12-08",
-    "endDate": "2027-10-31",
-    "description": "PHASE 3 LANE 1 LAUNCH SERVICE TASK ORDER (LSTO) FOR SDA-3"
   },
   {
     "company": "Space Exploration Technologies",
@@ -5823,7 +5811,7 @@
     "company": "Rocket Lab USA",
     "awardId": "80KSC023FA107",
     "recipientName": "ROCKET LAB USA INC",
-    "amount": 51598522.0,
+    "amount": 53438522.0,
     "agency": "National Aeronautics and Space Administration",
     "subAgency": "National Aeronautics and Space Administration",
     "awardType": null,
@@ -7632,6 +7620,18 @@
     "description": "SCALABLE HOMELAND INNOVATIVE ENTERPRISE LAYERED DEFENSE (SHIELD) INITIAL ORDER."
   },
   {
+    "company": "Firefly Aerospace",
+    "awardId": "80JSC027F0014",
+    "recipientName": "FIREFLY AEROSPACE INC.",
+    "amount": 0.0,
+    "agency": "National Aeronautics and Space Administration",
+    "subAgency": "National Aeronautics and Space Administration",
+    "awardType": null,
+    "startDate": "2026-11-09",
+    "endDate": "2027-02-09",
+    "description": "TASK ORDER 1E"
+  },
+  {
     "company": "Intuitive Machines",
     "awardId": "80JSC024F0079",
     "recipientName": "INTUITIVE MACHINES, LLC",
@@ -8758,18 +8758,6 @@
     "startDate": "2026-08-18",
     "endDate": "2026-09-09",
     "description": "DOW SBIR ART PROGRAM PH II EFFORT OVERLAND AI, SBIR TOPIC A244-003 PMT N68335-26-NORFP-A0T0000-0558"
-  },
-  {
-    "company": "Overland AI",
-    "awardId": "M6785425C6532",
-    "recipientName": "OVERLAND AI INC",
-    "amount": 2241642.0,
-    "agency": "Department of Defense",
-    "subAgency": "Department of the Navy",
-    "awardType": null,
-    "startDate": "2025-05-16",
-    "endDate": "2026-11-18",
-    "description": "SMALL BUSINESS INNOVATION RESEARCH PHASE II"
   },
   {
     "company": "Overland AI",
@@ -10776,18 +10764,6 @@
     "description": "COMMERCIAL RADIO FREQUENCY (RF) DATA TASK ORDER UNDER HE360 IDIQ CONTRACT."
   },
   {
-    "company": "HawkEye 360",
-    "awardId": "FA864924P0509",
-    "recipientName": "HAWKEYE 360, INC.",
-    "amount": 1188070.0,
-    "agency": "Department of Defense",
-    "subAgency": "Department of the Air Force",
-    "awardType": null,
-    "startDate": "2024-06-26",
-    "endDate": "2026-04-27",
-    "description": "SPACE ORDER OF BATTLE / SPACE DOMAIN AWARENESS VIA COMMERCIAL, LOW EARTH ORBIT (LEO) RADIO FREQUENCY (RF)-INTELLIGENCE SATELLITES"
-  },
-  {
     "company": "Orbital Operations",
     "awardId": "FA230426C0039",
     "recipientName": "ORBITAL OPERATIONS INCORPORATED",
@@ -11230,6 +11206,18 @@
     "startDate": "2025-09-25",
     "endDate": "2026-05-22",
     "description": "S2P2 - UAS - W911S225U2112"
+  },
+  {
+    "company": "Vantage Robotics",
+    "awardId": "W911S226FA242",
+    "recipientName": "VANTAGE ROBOTICS, INC.",
+    "amount": 72948.0,
+    "agency": "Department of Defense",
+    "subAgency": "Department of the Army",
+    "awardType": null,
+    "startDate": "2026-09-20",
+    "endDate": "2026-12-21",
+    "description": "S2P2 : UAS SOLICITATION # W911S226U4461"
   },
   {
     "company": "Vantage Robotics",
@@ -11907,7 +11895,7 @@
     "company": "Nooks",
     "awardId": "47QFCA26F0031",
     "recipientName": "NOOKS LLC",
-    "amount": 803980.0,
+    "amount": 2017539.0,
     "agency": "General Services Administration",
     "subAgency": "Federal Acquisition Service",
     "awardType": null,
@@ -13762,6 +13750,18 @@
     "startDate": "2026-11-30",
     "endDate": "2027-11-29",
     "description": "ELEMENT BIOSCIENCES, INC. 12 MONTH SUPPORT PLAN FOR AVITI 24 SEQUENCER, SKU 992-00063"
+  },
+  {
+    "company": "Element Biosciences",
+    "awardId": "124PSA27F0191",
+    "recipientName": "ELEMENT BIOSCIENCES, INC.",
+    "amount": 28000.0,
+    "agency": "Department of Agriculture",
+    "subAgency": "Office of the Chief Financial Officer",
+    "awardType": null,
+    "startDate": "2026-12-22",
+    "endDate": "2027-12-21",
+    "description": "AVITI ANNUAL SERVICE PLAN, BASIC LEVEL; 12 MONTHS SERVICE COVERAGE FOR AVITI OR AVITI LT. BASIC ANNUAL SERVICE PLAN"
   },
   {
     "company": "Element Biosciences",
