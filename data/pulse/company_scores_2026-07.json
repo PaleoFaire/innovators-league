@@ -35,7 +35,7 @@
    "roles": 169,
    "in_hiring_panel": true,
    "last_capital": "2026-03",
-   "last_contract": "2026-02"
+   "last_contract": "2026-12"
   },
   {
    "company": "Valar Atomics",
@@ -92,15 +92,6 @@
    "last_contract": "2026-09"
   },
   {
-   "company": "Axiom Space",
-   "bucket": "Space & Aerospace",
-   "score": 45.0,
-   "roles": 0,
-   "in_hiring_panel": false,
-   "last_capital": "2026-06",
-   "last_contract": "2026-10"
-  },
-  {
    "company": "Standard Bots",
    "bucket": "Autonomy & Robotics",
    "score": 45.0,
@@ -134,7 +125,7 @@
    "roles": 62,
    "in_hiring_panel": true,
    "last_capital": "2025-10",
-   "last_contract": "2025-12"
+   "last_contract": "2026-09"
   },
   {
    "company": "The Nuclear Company",
@@ -272,13 +263,22 @@
    "last_contract": "2026-08"
   },
   {
+   "company": "Axiom Space",
+   "bucket": "Space & Aerospace",
+   "score": 29.0,
+   "roles": 0,
+   "in_hiring_panel": false,
+   "last_capital": "2026-06",
+   "last_contract": "2026-10"
+  },
+  {
    "company": "Array Labs",
    "bucket": "Space & Aerospace",
    "score": 29.0,
    "roles": 0,
    "in_hiring_panel": false,
    "last_capital": "2026-07",
-   "last_contract": "2025-08"
+   "last_contract": "2026-09"
   },
   {
    "company": "Armada",
@@ -362,6 +362,15 @@
    "last_contract": null
   },
   {
+   "company": "Monarch Quantum",
+   "bucket": "Chips & Quantum",
+   "score": 25.0,
+   "roles": 0,
+   "in_hiring_panel": false,
+   "last_capital": "2026-05",
+   "last_contract": "2025-04"
+  },
+  {
    "company": "Twenty",
    "bucket": "Defence",
    "score": 25.0,
@@ -441,15 +450,6 @@
    "in_hiring_panel": false,
    "last_capital": "2026-10",
    "last_contract": "2026-07"
-  },
-  {
-   "company": "Tomorrow.io",
-   "bucket": "Space & Aerospace",
-   "score": 25.0,
-   "roles": 0,
-   "in_hiring_panel": false,
-   "last_capital": "2026-05",
-   "last_contract": null
   }
  ]
 }

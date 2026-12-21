@@ -1,387 +1,192 @@
 {
- "week": "2026-W51",
- "generated": "2026-12-15",
- "count": 29,
+ "week": "2026-W52",
+ "generated": "2026-12-21",
+ "count": 14,
  "by_type": {
-  "hiring_pullback": 7,
-  "hiring_surge": 8,
-  "production_turn": 14
+  "hiring_surge": 3,
+  "production_turn": 5,
+  "hiring_pullback": 6
  },
  "signals": [
   {
-   "company": "Exowatt",
-   "bucket": "Power & Grid",
-   "state": "FL",
-   "type": "hiring_pullback",
-   "week": "2026-W51",
-   "evidence": {
-    "roles_4w_ago": 16,
-    "roles_now": 10,
-    "change_pct": -37.5
-   },
-   "last_capital_event": "2024-03"
-  },
-  {
-   "company": "Onebrief",
-   "bucket": "Defence",
-   "state": "HI",
-   "type": "hiring_surge",
-   "week": "2026-W51",
-   "evidence": {
-    "roles_4w_ago": 32,
-    "roles_now": 45,
-    "change_pct": 40.6
-   },
-   "last_capital_event": null
-  },
-  {
-   "company": "Vatn Systems",
-   "bucket": "Defence",
-   "state": "RI",
-   "type": "hiring_pullback",
-   "week": "2026-W51",
-   "evidence": {
-    "roles_4w_ago": 20,
-    "roles_now": 13,
-    "change_pct": -35.0
-   },
-   "last_capital_event": null
-  },
-  {
-   "company": "Sierra Space",
+   "company": "CesiumAstro",
    "bucket": "Space & Aerospace",
-   "state": "CO",
-   "type": "production_turn",
-   "week": "2026-W51",
-   "evidence": {
-    "atoms_share_now_pct": 45.0,
-    "atoms_share_12w_ago_pct": 2.1,
-    "roles_now": 20
-   },
-   "last_capital_event": null
-  },
-  {
-   "company": "Persona AI",
-   "bucket": "Autonomy & Robotics",
    "state": "TX",
-   "type": "production_turn",
-   "week": "2026-W51",
+   "type": "hiring_surge",
+   "week": "2026-W52",
    "evidence": {
-    "atoms_share_now_pct": 67.9,
-    "atoms_share_12w_ago_pct": 51.9,
-    "roles_now": 28
+    "roles_4w_ago": 376,
+    "roles_now": 491,
+    "change_pct": 30.6
    },
-   "last_capital_event": "2026-09"
+   "last_capital_event": "2026-11"
   },
   {
-   "company": "Karman Industries",
+   "company": "Fortera",
    "bucket": "Power & Grid",
    "state": "CA",
-   "type": "hiring_surge",
-   "week": "2026-W51",
+   "type": "production_turn",
+   "week": "2026-W52",
    "evidence": {
-    "roles_4w_ago": 49,
-    "roles_now": 66,
-    "change_pct": 34.7
+    "atoms_share_now_pct": 72.7,
+    "atoms_share_12w_ago_pct": 0.0,
+    "roles_now": 11
    },
-   "last_capital_event": "2026-12"
+   "last_capital_event": null
   },
   {
-   "company": "Terranova",
+   "company": "Layup Parts",
    "bucket": "Manufacturing & Materials",
    "state": "CA",
    "type": "hiring_surge",
-   "week": "2026-W51",
-   "evidence": {
-    "roles_4w_ago": 10,
-    "roles_now": 13,
-    "change_pct": 30.0
-   },
-   "last_capital_event": null
-  },
-  {
-   "company": "Arbor Energy",
-   "bucket": "Power & Grid",
-   "state": "CA",
-   "type": "hiring_surge",
-   "week": "2026-W51",
+   "week": "2026-W52",
    "evidence": {
     "roles_4w_ago": 20,
-    "roles_now": 26,
-    "change_pct": 30.0
-   },
-   "last_capital_event": "2024-04"
-  },
-  {
-   "company": "Atoms",
-   "bucket": "Autonomy & Robotics",
-   "state": "CA",
-   "type": "production_turn",
-   "week": "2026-W51",
-   "evidence": {
-    "atoms_share_now_pct": 42.1,
-    "atoms_share_12w_ago_pct": 26.9,
-    "roles_now": 19
+    "roles_now": 31,
+    "change_pct": 55.0
    },
    "last_capital_event": null
   },
   {
-   "company": "Atom Computing",
-   "bucket": "Chips & Quantum",
-   "state": "CA",
-   "type": "hiring_surge",
-   "week": "2026-W51",
-   "evidence": {
-    "roles_4w_ago": 38,
-    "roles_now": 51,
-    "change_pct": 34.2
-   },
-   "last_capital_event": "2026-12"
-  },
-  {
-   "company": "Parallel Systems",
-   "bucket": "Autonomy & Robotics",
-   "state": "CA",
+   "company": "MaverickX",
+   "bucket": "Manufacturing & Materials",
+   "state": "TX",
    "type": "production_turn",
-   "week": "2026-W51",
+   "week": "2026-W52",
    "evidence": {
-    "atoms_share_now_pct": 61.9,
-    "atoms_share_12w_ago_pct": 27.8,
-    "roles_now": 21
-   },
-   "last_capital_event": "2026-10"
-  },
-  {
-   "company": "Peak Energy",
-   "bucket": "Power & Grid",
-   "state": "CA",
-   "type": "hiring_surge",
-   "week": "2026-W51",
-   "evidence": {
-    "roles_4w_ago": 21,
-    "roles_now": 30,
-    "change_pct": 42.9
-   },
-   "last_capital_event": "2026-10"
-  },
-  {
-   "company": "Albedo",
-   "bucket": "Space & Aerospace",
-   "state": "CO",
-   "type": "production_turn",
-   "week": "2026-W51",
-   "evidence": {
-    "atoms_share_now_pct": 58.3,
+    "atoms_share_now_pct": 66.7,
     "atoms_share_12w_ago_pct": 42.9,
     "roles_now": 12
    },
    "last_capital_event": null
   },
   {
-   "company": "Armadin",
-   "bucket": "Defence",
-   "state": "CA",
-   "type": "hiring_surge",
-   "week": "2026-W51",
-   "evidence": {
-    "roles_4w_ago": 24,
-    "roles_now": 34,
-    "change_pct": 41.7
-   },
-   "last_capital_event": "2026-10"
-  },
-  {
-   "company": "Outpost Space",
-   "bucket": "Space & Aerospace",
-   "state": "CA",
-   "type": "hiring_pullback",
-   "week": "2026-W51",
-   "evidence": {
-    "roles_4w_ago": 14,
-    "roles_now": 9,
-    "change_pct": -35.7
-   },
-   "last_capital_event": null
-  },
-  {
-   "company": "Standard Bots",
-   "bucket": "Autonomy & Robotics",
-   "state": "NY",
-   "type": "production_turn",
-   "week": "2026-W51",
-   "evidence": {
-    "atoms_share_now_pct": 63.6,
-    "atoms_share_12w_ago_pct": 41.7,
-    "roles_now": 22
-   },
-   "last_capital_event": "2026-06"
-  },
-  {
-   "company": "Beyond Reach Labs",
-   "bucket": "Space & Aerospace",
-   "state": "NY",
-   "type": "production_turn",
-   "week": "2026-W51",
-   "evidence": {
-    "atoms_share_now_pct": 90.9,
-    "atoms_share_12w_ago_pct": 57.1,
-    "roles_now": 11
-   },
-   "last_capital_event": "2026-07"
-  },
-  {
-   "company": "MatX",
+   "company": "Velaura AI",
    "bucket": "Chips & Quantum",
    "state": "CA",
-   "type": "hiring_surge",
-   "week": "2026-W51",
-   "evidence": {
-    "roles_4w_ago": 34,
-    "roles_now": 48,
-    "change_pct": 41.2
-   },
-   "last_capital_event": null
-  },
-  {
-   "company": "Emerald AI",
-   "bucket": "Power & Grid",
-   "state": "DC",
    "type": "production_turn",
-   "week": "2026-W51",
+   "week": "2026-W52",
    "evidence": {
-    "atoms_share_now_pct": 18.2,
-    "atoms_share_12w_ago_pct": 0.0,
-    "roles_now": 11
+    "atoms_share_now_pct": 60.8,
+    "atoms_share_12w_ago_pct": 44.4,
+    "roles_now": 51
    },
    "last_capital_event": "2026-08"
   },
   {
-   "company": "Scout Space",
-   "bucket": "Space & Aerospace",
-   "state": "VA",
-   "type": "hiring_pullback",
-   "week": "2026-W51",
-   "evidence": {
-    "roles_4w_ago": 16,
-    "roles_now": 10,
-    "change_pct": -37.5
-   },
-   "last_capital_event": null
-  },
-  {
-   "company": "Heven AeroTech",
-   "bucket": "Defence",
-   "state": "VA",
-   "type": "production_turn",
-   "week": "2026-W51",
-   "evidence": {
-    "atoms_share_now_pct": 73.7,
-    "atoms_share_12w_ago_pct": 57.1,
-    "roles_now": 19
-   },
-   "last_capital_event": null
-  },
-  {
-   "company": "Shift5",
-   "bucket": "Defence",
-   "state": "VA",
-   "type": "hiring_pullback",
-   "week": "2026-W51",
-   "evidence": {
-    "roles_4w_ago": 10,
-    "roles_now": 6,
-    "change_pct": -40.0
-   },
-   "last_capital_event": null
-  },
-  {
-   "company": "Eclipse Space",
-   "bucket": "Space & Aerospace",
-   "state": "WA",
-   "type": "production_turn",
-   "week": "2026-W51",
-   "evidence": {
-    "atoms_share_now_pct": 56.2,
-    "atoms_share_12w_ago_pct": 0.0,
-    "roles_now": 16
-   },
-   "last_capital_event": null
-  },
-  {
-   "company": "VEIR",
-   "bucket": "Power & Grid",
-   "state": "MA",
-   "type": "hiring_pullback",
-   "week": "2026-W51",
-   "evidence": {
-    "roles_4w_ago": 11,
-    "roles_now": 6,
-    "change_pct": -45.5
-   },
-   "last_capital_event": "2026-10"
-  },
-  {
-   "company": "Odin Dynamics",
-   "bucket": "Autonomy & Robotics",
-   "state": "CA",
-   "type": "production_turn",
-   "week": "2026-W51",
-   "evidence": {
-    "atoms_share_now_pct": 63.2,
-    "atoms_share_12w_ago_pct": 40.0,
-    "roles_now": 19
-   },
-   "last_capital_event": null
-  },
-  {
-   "company": "Fulfil",
-   "bucket": "Autonomy & Robotics",
-   "state": "CA",
-   "type": "hiring_pullback",
-   "week": "2026-W51",
-   "evidence": {
-    "roles_4w_ago": 10,
-    "roles_now": 7,
-    "change_pct": -30.0
-   },
-   "last_capital_event": null
-  },
-  {
-   "company": "Unlimited Industries",
+   "company": "Augury",
    "bucket": "Manufacturing & Materials",
-   "state": "CA",
-   "type": "production_turn",
-   "week": "2026-W51",
+   "state": "NY",
+   "type": "hiring_pullback",
+   "week": "2026-W52",
    "evidence": {
-    "atoms_share_now_pct": 60.0,
-    "atoms_share_12w_ago_pct": 33.3,
-    "roles_now": 10
+    "roles_4w_ago": 12,
+    "roles_now": 8,
+    "change_pct": -33.3
    },
-   "last_capital_event": "2025-12"
+   "last_capital_event": "2025-10"
   },
   {
-   "company": "Heliux",
-   "bucket": "Manufacturing & Materials",
-   "state": "CA",
-   "type": "production_turn",
-   "week": "2026-W51",
+   "company": "Union",
+   "bucket": "Defence",
+   "state": "TX",
+   "type": "hiring_surge",
+   "week": "2026-W52",
    "evidence": {
-    "atoms_share_now_pct": 27.3,
-    "atoms_share_12w_ago_pct": 8.3,
+    "roles_4w_ago": 14,
+    "roles_now": 22,
+    "change_pct": 57.1
+   },
+   "last_capital_event": null
+  },
+  {
+   "company": "Havoc AI",
+   "bucket": "Autonomy & Robotics",
+   "state": "RI",
+   "type": "production_turn",
+   "week": "2026-W52",
+   "evidence": {
+    "atoms_share_now_pct": 81.8,
+    "atoms_share_12w_ago_pct": 20.8,
     "roles_now": 11
    },
+   "last_capital_event": "2026-05"
+  },
+  {
+   "company": "Swarm Aero",
+   "bucket": "Defence",
+   "state": "CA",
+   "type": "hiring_pullback",
+   "week": "2026-W52",
+   "evidence": {
+    "roles_4w_ago": 41,
+    "roles_now": 26,
+    "change_pct": -36.6
+   },
    "last_capital_event": null
   },
   {
-   "company": "Walden Robotics",
-   "bucket": "Autonomy & Robotics",
-   "state": "MA",
-   "type": "production_turn",
-   "week": "2026-W51",
+   "company": "Lunar Energy",
+   "bucket": "Power & Grid",
+   "state": "CA",
+   "type": "hiring_pullback",
+   "week": "2026-W52",
    "evidence": {
-    "atoms_share_now_pct": 41.9,
-    "atoms_share_12w_ago_pct": 24.4,
-    "roles_now": 31
+    "roles_4w_ago": 20,
+    "roles_now": 10,
+    "change_pct": -50.0
+   },
+   "last_capital_event": null
+  },
+  {
+   "company": "Poseidon Aerospace",
+   "bucket": "Space & Aerospace",
+   "state": "CA",
+   "type": "production_turn",
+   "week": "2026-W52",
+   "evidence": {
+    "atoms_share_now_pct": 68.2,
+    "atoms_share_12w_ago_pct": 50.0,
+    "roles_now": 22
+   },
+   "last_capital_event": "2026-09"
+  },
+  {
+   "company": "Kunin",
+   "bucket": "Manufacturing & Materials",
+   "state": "TN",
+   "type": "hiring_pullback",
+   "week": "2026-W52",
+   "evidence": {
+    "roles_4w_ago": 27,
+    "roles_now": 16,
+    "change_pct": -40.7
+   },
+   "last_capital_event": null
+  },
+  {
+   "company": "Foundation Robotics",
+   "bucket": "Autonomy & Robotics",
+   "state": "CA",
+   "type": "hiring_pullback",
+   "week": "2026-W52",
+   "evidence": {
+    "roles_4w_ago": 26,
+    "roles_now": 5,
+    "change_pct": -80.8
+   },
+   "last_capital_event": null
+  },
+  {
+   "company": "Performance Drone Works",
+   "bucket": "Defence",
+   "state": "AL",
+   "type": "hiring_pullback",
+   "week": "2026-W52",
+   "evidence": {
+    "roles_4w_ago": 34,
+    "roles_now": 21,
+    "change_pct": -38.2
    },
    "last_capital_event": null
   }

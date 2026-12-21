@@ -6,28 +6,13 @@
    "ticker": "GD",
    "partners_tracked": 6,
    "on_panel": 3,
-   "diffusion_4w": 66.7,
-   "roles_now": 63,
+   "diffusion_4w": 83.3,
+   "roles_now": 70,
    "roles_4w_ago": 55,
    "partners": [
     "Integrate",
     "Span",
     "Union"
-   ]
-  },
-  {
-   "prime": "Lockheed Martin",
-   "ticker": "LMT",
-   "partners_tracked": 8,
-   "on_panel": 4,
-   "diffusion_4w": 62.5,
-   "roles_now": 238,
-   "roles_4w_ago": 235,
-   "partners": [
-    "Anello Photonics",
-    "Divergent",
-    "Hermeus",
-    "Integrate"
    ]
   },
   {
@@ -37,7 +22,7 @@
    "on_panel": 4,
    "diffusion_4w": 62.5,
    "roles_now": 99,
-   "roles_4w_ago": 91,
+   "roles_4w_ago": 97,
    "partners": [
     "Integrate",
     "Observable Space",
@@ -46,13 +31,28 @@
    ]
   },
   {
+   "prime": "Lockheed Martin",
+   "ticker": "LMT",
+   "partners_tracked": 8,
+   "on_panel": 4,
+   "diffusion_4w": 37.5,
+   "roles_now": 230,
+   "roles_4w_ago": 235,
+   "partners": [
+    "Anello Photonics",
+    "Divergent",
+    "Hermeus",
+    "Integrate"
+   ]
+  },
+  {
    "prime": "Raytheon / RTX",
    "ticker": "RTX",
    "partners_tracked": 5,
    "on_panel": 4,
-   "diffusion_4w": 50.0,
-   "roles_now": 226,
-   "roles_4w_ago": 224,
+   "diffusion_4w": 37.5,
+   "roles_now": 221,
+   "roles_4w_ago": 226,
    "partners": [
     "Divergent",
     "Epirus",
@@ -66,8 +66,8 @@
    "partners_tracked": 3,
    "on_panel": 2,
    "diffusion_4w": 25.0,
-   "roles_now": 16,
-   "roles_4w_ago": 21,
+   "roles_now": 14,
+   "roles_4w_ago": 20,
    "partners": [
     "Integrate",
     "Shift5"
@@ -79,7 +79,7 @@
    "partners_tracked": 2,
    "on_panel": 2,
    "diffusion_4w": 25.0,
-   "roles_now": 214,
+   "roles_now": 208,
    "roles_4w_ago": 225,
    "partners": [
     "Integrate",

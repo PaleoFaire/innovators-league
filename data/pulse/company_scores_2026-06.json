@@ -26,7 +26,7 @@
    "roles": 157,
    "in_hiring_panel": true,
    "last_capital": "2026-03",
-   "last_contract": "2026-02"
+   "last_contract": "2026-12"
   },
   {
    "company": "Zipline",
@@ -107,7 +107,7 @@
    "roles": 43,
    "in_hiring_panel": true,
    "last_capital": "2025-10",
-   "last_contract": "2025-12"
+   "last_contract": "2026-09"
   },
   {
    "company": "Divergent",
@@ -116,7 +116,7 @@
    "roles": 59,
    "in_hiring_panel": true,
    "last_capital": null,
-   "last_contract": "2026-01"
+   "last_contract": "2026-09"
   },
   {
    "company": "Salient Motion",
@@ -171,6 +171,15 @@
    "in_hiring_panel": true,
    "last_capital": null,
    "last_contract": null
+  },
+  {
+   "company": "Axiom Space",
+   "bucket": "Space & Aerospace",
+   "score": 37.0,
+   "roles": 0,
+   "in_hiring_panel": false,
+   "last_capital": "2026-06",
+   "last_contract": "2026-10"
   },
   {
    "company": "General Matter",
@@ -299,6 +308,15 @@
    "last_contract": null
   },
   {
+   "company": "Monarch Quantum",
+   "bucket": "Chips & Quantum",
+   "score": 25.0,
+   "roles": 0,
+   "in_hiring_panel": false,
+   "last_capital": "2026-05",
+   "last_contract": "2025-04"
+  },
+  {
    "company": "Anduril Industries",
    "bucket": "Defence",
    "score": 25.0,
@@ -333,15 +351,6 @@
    "in_hiring_panel": false,
    "last_capital": "2026-04",
    "last_contract": null
-  },
-  {
-   "company": "Axiom Space",
-   "bucket": "Space & Aerospace",
-   "score": 25.0,
-   "roles": 0,
-   "in_hiring_panel": false,
-   "last_capital": "2026-06",
-   "last_contract": "2026-10"
   },
   {
    "company": "Boston Metal",
@@ -440,15 +449,6 @@
    "roles": 0,
    "in_hiring_panel": false,
    "last_capital": "2026-06",
-   "last_contract": null
-  },
-  {
-   "company": "Generalist AI",
-   "bucket": "Autonomy & Robotics",
-   "score": 25.0,
-   "roles": 0,
-   "in_hiring_panel": false,
-   "last_capital": "2026-08",
    "last_contract": null
   }
  ]

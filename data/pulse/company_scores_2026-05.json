@@ -62,7 +62,7 @@
    "roles": 141,
    "in_hiring_panel": true,
    "last_capital": "2026-03",
-   "last_contract": "2026-02"
+   "last_contract": "2026-12"
   },
   {
    "company": "Epirus",
@@ -206,7 +206,7 @@
    "roles": 9,
    "in_hiring_panel": true,
    "last_capital": "2026-09",
-   "last_contract": null
+   "last_contract": "2026-09"
   },
   {
    "company": "Outrider",
@@ -272,15 +272,6 @@
    "last_contract": "2025-12"
   },
   {
-   "company": "Ursa Major Technologies",
-   "bucket": "Space & Aerospace",
-   "score": 26.5,
-   "roles": 35,
-   "in_hiring_panel": true,
-   "last_capital": "2025-10",
-   "last_contract": "2025-12"
-  },
-  {
    "company": "Nuro",
    "bucket": "Autonomy & Robotics",
    "score": 25.9,
@@ -315,6 +306,15 @@
    "in_hiring_panel": false,
    "last_capital": "2026-03",
    "last_contract": null
+  },
+  {
+   "company": "Monarch Quantum",
+   "bucket": "Chips & Quantum",
+   "score": 25.0,
+   "roles": 0,
+   "in_hiring_panel": false,
+   "last_capital": "2026-05",
+   "last_contract": "2025-04"
   },
   {
    "company": "Anduril Industries",

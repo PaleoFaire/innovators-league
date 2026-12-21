@@ -2,6 +2,15 @@
  "month": "2026-09",
  "top": [
   {
+   "company": "Hubble Network",
+   "bucket": "Space & Aerospace",
+   "score": 81.2,
+   "roles": 16,
+   "in_hiring_panel": true,
+   "last_capital": "2026-09",
+   "last_contract": "2026-09"
+  },
+  {
    "company": "Mach Industries",
    "bucket": "Defence",
    "score": 76.6,
@@ -22,20 +31,20 @@
   {
    "company": "Astranis",
    "bucket": "Space & Aerospace",
-   "score": 64.9,
+   "score": 72.9,
    "roles": 172,
    "in_hiring_panel": true,
    "last_capital": "2026-05",
    "last_contract": "2026-11"
   },
   {
-   "company": "Hubble Network",
-   "bucket": "Space & Aerospace",
-   "score": 61.2,
-   "roles": 16,
+   "company": "Divergent",
+   "bucket": "Manufacturing & Materials",
+   "score": 57.1,
+   "roles": 115,
    "in_hiring_panel": true,
-   "last_capital": "2026-09",
-   "last_contract": null
+   "last_capital": null,
+   "last_contract": "2026-09"
   },
   {
    "company": "Valar Atomics",
@@ -45,6 +54,15 @@
    "in_hiring_panel": true,
    "last_capital": "2026-08",
    "last_contract": null
+  },
+  {
+   "company": "Ursa Major Technologies",
+   "bucket": "Space & Aerospace",
+   "score": 52.1,
+   "roles": 109,
+   "in_hiring_panel": true,
+   "last_capital": "2025-10",
+   "last_contract": "2026-09"
   },
   {
    "company": "Amca",
@@ -71,7 +89,7 @@
    "roles": 97,
    "in_hiring_panel": false,
    "last_capital": "2026-08",
-   "last_contract": "2026-07"
+   "last_contract": "2026-09"
   },
   {
    "company": "Gravitics",
@@ -110,6 +128,15 @@
    "last_contract": "2026-08"
   },
   {
+   "company": "Array Labs",
+   "bucket": "Space & Aerospace",
+   "score": 45.0,
+   "roles": 0,
+   "in_hiring_panel": false,
+   "last_capital": "2026-07",
+   "last_contract": "2026-09"
+  },
+  {
    "company": "Fortem Technologies",
    "bucket": "Defence",
    "score": 45.0,
@@ -134,15 +161,6 @@
    "roles": 89,
    "in_hiring_panel": true,
    "last_capital": "2026-10",
-   "last_contract": "2026-01"
-  },
-  {
-   "company": "Divergent",
-   "bucket": "Manufacturing & Materials",
-   "score": 41.1,
-   "roles": 115,
-   "in_hiring_panel": true,
-   "last_capital": null,
    "last_contract": "2026-01"
   },
   {
@@ -179,7 +197,7 @@
    "roles": 200,
    "in_hiring_panel": true,
    "last_capital": "2026-03",
-   "last_contract": "2026-02"
+   "last_contract": "2026-12"
   },
   {
    "company": "Allen Control Systems",
@@ -209,15 +227,6 @@
    "last_contract": "2026-06"
   },
   {
-   "company": "Ursa Major Technologies",
-   "bucket": "Space & Aerospace",
-   "score": 36.1,
-   "roles": 109,
-   "in_hiring_panel": true,
-   "last_capital": "2025-10",
-   "last_contract": "2025-12"
-  },
-  {
    "company": "Kairos Power",
    "bucket": "Nuclear",
    "score": 35.4,
@@ -233,15 +242,6 @@
    "roles": 0,
    "in_hiring_panel": false,
    "last_capital": "2026-04",
-   "last_contract": "2026-10"
-  },
-  {
-   "company": "Axiom Space",
-   "bucket": "Space & Aerospace",
-   "score": 35.0,
-   "roles": 0,
-   "in_hiring_panel": false,
-   "last_capital": "2026-06",
    "last_contract": "2026-10"
   },
   {

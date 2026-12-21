@@ -1,27 +1,29 @@
 {
  "month": "2026-12",
- "n_postings_with_ranges": 8201,
+ "n_postings_with_ranges": 8227,
  "median_midpoint_by_class": {
-  "manufacturing": 149407,
+  "software": 195000,
   "hardware": 171500,
-  "commercial": 167250,
-  "other": 175000,
-  "software": 195000
+  "commercial": 166400,
+  "manufacturing": 150000,
+  "other": 175000
  },
  "median_midpoint_by_state": {
-  "CA": 171500,
-  "MA": 162500,
-  "WA": 196750,
+  "CA": 172500,
+  "MA": 160000,
+  "WA": 196500,
   "CO": 151500,
-  "TX": 170000,
-  "VA": 181500,
-  "OH": 147250,
-  "NY": 175000,
-  "GA": 139000,
-  "AL": 165000,
-  "FL": 130000,
+  "TX": 175000,
+  "VA": 193000,
+  "OH": 147750,
+  "NY": 178750,
+  "GA": 139312,
+  "FL": 136000,
+  "AL": 163000,
   "MS": 148500,
-  "DC": 170000
+  "DC": 170000,
+  "RI": 152750,
+  "IL": 135000
  },
  "top_paid_titles": [
   {
@@ -31,13 +33,23 @@
   },
   {
    "title": "general counsel",
-   "n": 4,
+   "n": 5,
    "median_midpoint": 300000
   },
   {
    "title": "vp of engineering",
    "n": 4,
    "median_midpoint": 287500
+  },
+  {
+   "title": "ai engineer",
+   "n": 5,
+   "median_midpoint": 256000
+  },
+  {
+   "title": "chief engineer",
+   "n": 5,
+   "median_midpoint": 250000
   },
   {
    "title": "machine learning engineer, driver refinement & validation",
@@ -60,9 +72,9 @@
    "median_midpoint": 230000
   },
   {
-   "title": "director, business development, integrated air & missile defense",
+   "title": "hardware engineer",
    "n": 4,
-   "median_midpoint": 227000
+   "median_midpoint": 225600
   },
   {
    "title": "software engineer, robotics tracking and fusion",
@@ -75,51 +87,41 @@
    "median_midpoint": 223009
   },
   {
-   "title": "mission software engineer",
-   "n": 4,
-   "median_midpoint": 222500
-  },
-  {
-   "title": "software engineer, robotics",
-   "n": 9,
-   "median_midpoint": 222500
-  },
-  {
    "title": "software security engineer",
    "n": 5,
    "median_midpoint": 222500
   },
   {
-   "title": "software engineer, vehicle management systems",
-   "n": 4,
-   "median_midpoint": 222250
-  },
-  {
    "title": "multinational digital infrastructure - full stack sw eng. (us)",
    "n": 5,
+   "median_midpoint": 222000
+  },
+  {
+   "title": "software engineer, full stack",
+   "n": 4,
    "median_midpoint": 222000
   }
  ],
  "most_common_paid_titles": [
   {
    "title": "mechanical engineer",
-   "n": 75,
-   "median_midpoint": 157695
+   "n": 86,
+   "median_midpoint": 158847
   },
   {
    "title": "electrical engineer",
-   "n": 58,
-   "median_midpoint": 174250
-  },
-  {
-   "title": "manufacturing engineer",
-   "n": 37,
-   "median_midpoint": 153500
+   "n": 63,
+   "median_midpoint": 175000
   },
   {
    "title": "technical recruiter",
-   "n": 33,
+   "n": 39,
    "median_midpoint": 145000
+  },
+  {
+   "title": "manufacturing engineer",
+   "n": 34,
+   "median_midpoint": 153500
   },
   {
    "title": "software engineer",
@@ -132,29 +134,39 @@
    "median_midpoint": 155000
   },
   {
-   "title": "flight software engineer",
+   "title": "technical program manager",
    "n": 25,
-   "median_midpoint": 189500
+   "median_midpoint": 191529
   },
   {
    "title": "embedded software engineer",
+   "n": 25,
+   "median_midpoint": 170000
+  },
+  {
+   "title": "flight software engineer",
    "n": 24,
-   "median_midpoint": 167500
+   "median_midpoint": 190750
   },
   {
    "title": "power electronics engineer",
-   "n": 23,
-   "median_midpoint": 173500
+   "n": 21,
+   "median_midpoint": 169500
   },
   {
    "title": "test engineer",
-   "n": 22,
-   "median_midpoint": 152000
+   "n": 21,
+   "median_midpoint": 147500
   },
   {
-   "title": "technical program manager",
-   "n": 21,
-   "median_midpoint": 192500
+   "title": "thermal engineer",
+   "n": 18,
+   "median_midpoint": 165000
+  },
+  {
+   "title": "quality engineer",
+   "n": 18,
+   "median_midpoint": 137500
   },
   {
    "title": "accountant",
@@ -162,19 +174,9 @@
    "median_midpoint": 118750
   },
   {
-   "title": "forward deployed engineer",
+   "title": "reliability engineer",
    "n": 17,
-   "median_midpoint": 194218
-  },
-  {
-   "title": "quality engineer",
-   "n": 17,
-   "median_midpoint": 135000
-  },
-  {
-   "title": "fpga engineer",
-   "n": 16,
-   "median_midpoint": 152000
+   "median_midpoint": 170000
   }
  ],
  "note": "Greenhouse postings with a published USD range (pay-transparency states over-represented: CA, CO, NY, WA). Midpoint of the range."
