@@ -5,111 +5,111 @@
     "ai": {
       "gainers": 1,
       "losers": 0,
-      "avg_change": 4.86,
+      "avg_change": 1.36,
       "count": 1
     },
     "space": {
       "gainers": 8,
       "losers": 0,
-      "avg_change": 9.58,
+      "avg_change": 7.44,
       "count": 8
     },
     "autonomous": {
-      "gainers": 6,
-      "losers": 1,
-      "avg_change": 5.06,
+      "gainers": 7,
+      "losers": 0,
+      "avg_change": 5.36,
       "count": 7
     },
     "nuclear": {
-      "gainers": 3,
-      "losers": 0,
-      "avg_change": 12.71,
+      "gainers": 0,
+      "losers": 3,
+      "avg_change": -2.02,
       "count": 3
     },
     "climate": {
-      "gainers": 3,
-      "losers": 1,
-      "avg_change": 4.38,
+      "gainers": 1,
+      "losers": 3,
+      "avg_change": -5.24,
       "count": 4
     },
     "quantum": {
-      "gainers": 3,
-      "losers": 0,
-      "avg_change": 13.44,
+      "gainers": 1,
+      "losers": 2,
+      "avg_change": -1.31,
       "count": 3
     },
     "biotech": {
       "gainers": 2,
       "losers": 1,
-      "avg_change": 2.34,
+      "avg_change": 2.2,
       "count": 3
     },
     "transportation": {
-      "gainers": 2,
-      "losers": 0,
-      "avg_change": 5.47,
+      "gainers": 1,
+      "losers": 1,
+      "avg_change": 4.9,
       "count": 2
     },
     "chips": {
-      "gainers": 3,
-      "losers": 0,
-      "avg_change": 1.6,
+      "gainers": 1,
+      "losers": 2,
+      "avg_change": -2.69,
       "count": 3
     }
   },
   "topGainers": [
     [
-      "SATL",
-      "Satellogic",
-      23.48
+      "ASTS",
+      "AST SpaceMobile",
+      16.75
     ],
     [
-      "RGTI",
-      "Rigetti Computing",
-      17.42
-    ],
-    [
-      "SMR",
-      "NuScale Power",
-      15.67
-    ],
-    [
-      "LUNR",
-      "Intuitive Machines",
-      15.47
-    ],
-    [
-      "NNE",
-      "Nano Nuclear Energy",
-      14.2
-    ]
-  ],
-  "topLosers": [
-    [
-      "AMD",
-      "AMD",
-      1.12
+      "DRSHF",
+      "DroneShield",
+      14.46
     ],
     [
       "ASRHF",
       "Astroscale",
-      0.2
+      14.23
     ],
     [
       "EVTL",
       "Vertical Aerospace",
-      -0.87
+      12.48
     ],
     [
-      "ONT.L",
-      "Oxford Nanopore Technologies",
-      -3.15
+      "RIVN",
+      "Rivian",
+      10.26
+    ]
+  ],
+  "topLosers": [
+    [
+      "NNE",
+      "Nano Nuclear Energy",
+      -3.11
+    ],
+    [
+      "RGTI",
+      "Rigetti Computing",
+      -3.26
+    ],
+    [
+      "ALAB",
+      "Astera Labs",
+      -6.7
+    ],
+    [
+      "LNZA",
+      "LanzaTech",
+      -7.93
     ],
     [
       "TE",
       "T1 Energy",
-      -5.53
+      -15.38
     ]
   ],
-  "lastUpdated": "2026-12-21 07:21:16"
+  "lastUpdated": "2026-12-21 21:44:54"
 }
