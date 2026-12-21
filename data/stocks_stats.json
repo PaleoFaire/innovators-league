@@ -11,13 +11,13 @@
     "space": {
       "gainers": 8,
       "losers": 0,
-      "avg_change": 9.48,
+      "avg_change": 9.58,
       "count": 8
     },
     "autonomous": {
-      "gainers": 4,
-      "losers": 3,
-      "avg_change": 3.39,
+      "gainers": 6,
+      "losers": 1,
+      "avg_change": 5.06,
       "count": 7
     },
     "nuclear": {
@@ -86,14 +86,19 @@
   ],
   "topLosers": [
     [
+      "AMD",
+      "AMD",
+      1.12
+    ],
+    [
+      "ASRHF",
+      "Astroscale",
+      0.2
+    ],
+    [
       "EVTL",
       "Vertical Aerospace",
       -0.87
-    ],
-    [
-      "IDEAFORGE.NS",
-      "ideaForge",
-      -1.18
     ],
     [
       "ONT.L",
@@ -101,15 +106,10 @@
       -3.15
     ],
     [
-      "277810.KQ",
-      "Rainbow Robotics",
-      -4.53
-    ],
-    [
       "TE",
       "T1 Energy",
       -5.53
     ]
   ],
-  "lastUpdated": "2026-12-20 22:29:23"
+  "lastUpdated": "2026-12-21 07:21:16"
 }
