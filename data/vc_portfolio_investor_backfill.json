@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-15T04:01:42.758053+00:00",
-  "count": 64,
+  "generated_at": "2026-12-21T17:11:36.055983+00:00",
+  "count": 67,
   "note": "COMPANIES whose investors field lacks a fund that lists them on its portfolio page. Domain matches are exact; name matches deserve a glance.",
   "items": [
     {
@@ -396,14 +396,6 @@
       "first_funded": ""
     },
     {
-      "company": "FononTech",
-      "add": "In-Q-Tel",
-      "fund": "IQT",
-      "matched_by": "domain",
-      "evidence": "https://www.iqt.org/portfolio/",
-      "first_funded": ""
-    },
-    {
       "company": "Merlin",
       "add": "Harpoon Ventures",
       "fund": "Harpoon",
@@ -436,11 +428,51 @@
       "first_funded": ""
     },
     {
+      "company": "Asymm",
+      "add": "Khosla Ventures",
+      "fund": "KV",
+      "matched_by": "domain",
+      "evidence": "https://jobs.khoslaventures.com/companies/asymm-labs",
+      "first_funded": ""
+    },
+    {
+      "company": "Blue Origin",
+      "add": "Khosla Ventures",
+      "fund": "KV",
+      "matched_by": "domain",
+      "evidence": "https://jobs.khoslaventures.com/companies/blue-origin",
+      "first_funded": ""
+    },
+    {
+      "company": "Fulfil",
+      "add": "Khosla Ventures",
+      "fund": "KV",
+      "matched_by": "domain",
+      "evidence": "https://jobs.khoslaventures.com/companies/fulfil-2-75aa66df-5a41-442f-bb48-12653bc80954",
+      "first_funded": ""
+    },
+    {
+      "company": "Hyperscale Power",
+      "add": "Khosla Ventures",
+      "fund": "KV",
+      "matched_by": "domain",
+      "evidence": "https://jobs.khoslaventures.com/companies/hyperscale-power",
+      "first_funded": ""
+    },
+    {
       "company": "LuxWall",
       "add": "Khosla Ventures",
       "fund": "KV",
       "matched_by": "domain",
       "evidence": "https://jobs.khoslaventures.com/companies/luxwall-2",
+      "first_funded": ""
+    },
+    {
+      "company": "Merlin",
+      "add": "Khosla Ventures",
+      "fund": "KV",
+      "matched_by": "domain",
+      "evidence": "https://jobs.khoslaventures.com/companies/merlin-labs-2",
       "first_funded": ""
     },
     {
@@ -457,14 +489,6 @@
       "fund": "KV",
       "matched_by": "domain",
       "evidence": "https://jobs.khoslaventures.com/companies/swarm-aero-2",
-      "first_funded": ""
-    },
-    {
-      "company": "Velo3D",
-      "add": "Khosla Ventures",
-      "fund": "KV",
-      "matched_by": "domain",
-      "evidence": "https://jobs.khoslaventures.com/companies/velo3d",
       "first_funded": ""
     },
     {

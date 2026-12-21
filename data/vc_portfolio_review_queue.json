@@ -213,33 +213,301 @@
     "source_list": "vc-portfolio-watcher"
   },
   {
-    "name": "Beacon Photonics",
-    "domain": "beaconphotonics.com",
-    "website": "https://www.beaconphotonics.com/",
-    "tagline": "High-performance lasers, designed to scale.",
+    "name": "Jmem Tek",
+    "domain": "jmemtek.com",
+    "website": "https://www.jmemtek.com/",
+    "tagline": "Jmem Tek operates within the upstream semiconductor industry and specializes in Application-Specific Integrated Circuit (ASIC) solutions for quantum-resilient",
     "founders": "",
     "founded": "",
     "city": "",
     "funds": [
       {
-        "fund": "Playground",
+        "fund": "IQT",
         "first_funded": "",
         "focus": "",
-        "source_url": "https://playground.global/portfolio/",
+        "source_url": "https://www.iqt.org/portfolio/",
         "new_this_run": true
       }
     ],
-    "fund_overlap": 0.556,
+    "fund_overlap": 0.533,
     "needs_check": false,
     "software_for_hard_tech": false,
     "possible_match": [],
     "listed_by": 1,
-    "since": "2026-12-15",
-    "detected_at": "2026-12-15T04:01:42.758053+00:00",
-    "status": "added",
-    "source_list": "vc-portfolio-watcher",
-    "review_note": "added 15 Dec 2026 weekly review",
-    "reviewed": "2026-12-15"
+    "since": "2026-12-21",
+    "detected_at": "2026-12-21T17:11:36.055983+00:00",
+    "status": "pending",
+    "source_list": "vc-portfolio-watcher"
+  },
+  {
+    "name": "Alchemi",
+    "domain": "alchemi.bio",
+    "website": "https://www.alchemi.bio/",
+    "tagline": "AI for Laboratories Drug development is slowed by heavy documentation and review. Alchemi builds AI agents for pharma, biotech and CROs that draft regulatory and study reports and automate QC and QA review against guidelines and SOPs, all within compliant, validated workflows that shorten developmen",
+    "founders": "",
+    "founded": "",
+    "city": "",
+    "funds": [
+      {
+        "fund": "Nebular",
+        "first_funded": "2025-07-18",
+        "focus": "",
+        "source_url": "https://www.nebular.vc/",
+        "new_this_run": false
+      }
+    ],
+    "fund_overlap": 0.341,
+    "needs_check": false,
+    "software_for_hard_tech": true,
+    "possible_match": [],
+    "listed_by": 1,
+    "since": "2025-07-18",
+    "detected_at": "2026-12-21T17:11:36.055983+00:00",
+    "status": "pending",
+    "source_list": "vc-portfolio-watcher"
+  },
+  {
+    "name": "Alquist",
+    "domain": "alquistrobotics.com",
+    "website": "https://www.alquistrobotics.com/",
+    "tagline": "Data Center Robotics Alquist builds and deploys autonomous robots that patrol, inspect and track equipment across data-centers and facilities, giving ops teams continuous asset intelligence, maintenance monitoring and security.",
+    "founders": "",
+    "founded": "",
+    "city": "",
+    "funds": [
+      {
+        "fund": "Nebular",
+        "first_funded": "2025-07-18",
+        "focus": "",
+        "source_url": "https://www.nebular.vc/",
+        "new_this_run": false
+      }
+    ],
+    "fund_overlap": 0.341,
+    "needs_check": false,
+    "software_for_hard_tech": false,
+    "possible_match": [],
+    "listed_by": 1,
+    "since": "2025-07-18",
+    "detected_at": "2026-12-21T17:11:36.055983+00:00",
+    "status": "pending",
+    "source_list": "vc-portfolio-watcher"
+  },
+  {
+    "name": "Annora",
+    "domain": "annora.ai",
+    "website": "https://annora.ai/",
+    "tagline": "AI native operating system for independent manufacturers Annora builds a private AI operating system from faster, more accurate quotes to better customer service, for independent manufacturers.",
+    "founders": "",
+    "founded": "",
+    "city": "",
+    "funds": [
+      {
+        "fund": "Nebular",
+        "first_funded": "2026-10-28",
+        "focus": "",
+        "source_url": "https://www.nebular.vc/",
+        "new_this_run": false
+      }
+    ],
+    "fund_overlap": 0.341,
+    "needs_check": false,
+    "software_for_hard_tech": false,
+    "possible_match": [],
+    "listed_by": 1,
+    "since": "2026-10-28",
+    "detected_at": "2026-12-21T17:11:36.055983+00:00",
+    "status": "pending",
+    "source_list": "vc-portfolio-watcher"
+  },
+  {
+    "name": "C5R",
+    "domain": "c5r.net",
+    "website": "https://c5r.net/",
+    "tagline": "Research facilities for frontier models Every scientist has a lab, and C5R believes models need one too. It operates physical research facilities where frontier models can run the full scientific process, from designing experiments as code to operating instruments and analyzing results, across biolo",
+    "founders": "",
+    "founded": "",
+    "city": "",
+    "funds": [
+      {
+        "fund": "Nebular",
+        "first_funded": "2026-10-28",
+        "focus": "",
+        "source_url": "https://www.nebular.vc/",
+        "new_this_run": false
+      }
+    ],
+    "fund_overlap": 0.341,
+    "needs_check": false,
+    "software_for_hard_tech": false,
+    "possible_match": [],
+    "listed_by": 1,
+    "since": "2026-10-28",
+    "detected_at": "2026-12-21T17:11:36.055983+00:00",
+    "status": "pending",
+    "source_list": "vc-portfolio-watcher"
+  },
+  {
+    "name": "Efference",
+    "domain": "efference.ai",
+    "website": "https://efference.ai/",
+    "tagline": "Helping robots see like humans do Efference is re-defining robotic vision by building the most intelligent cameras on the market.",
+    "founders": "",
+    "founded": "",
+    "city": "",
+    "funds": [
+      {
+        "fund": "Nebular",
+        "first_funded": "2026-05-20",
+        "focus": "",
+        "source_url": "https://www.nebular.vc/",
+        "new_this_run": false
+      }
+    ],
+    "fund_overlap": 0.341,
+    "needs_check": false,
+    "software_for_hard_tech": false,
+    "possible_match": [],
+    "listed_by": 1,
+    "since": "2026-05-20",
+    "detected_at": "2026-12-21T17:11:36.055983+00:00",
+    "status": "pending",
+    "source_list": "vc-portfolio-watcher"
+  },
+  {
+    "name": "Moses",
+    "domain": "unplastic.co",
+    "website": "https://unplastic.co/",
+    "tagline": "Edible retainers Moses makes custom, clear, edible retainers made from PHA, a material made from microbes for people who want an alternative to conventional plastic.",
+    "founders": "",
+    "founded": "",
+    "city": "",
+    "funds": [
+      {
+        "fund": "Nebular",
+        "first_funded": "2026-01-13",
+        "focus": "",
+        "source_url": "https://www.nebular.vc/",
+        "new_this_run": false
+      }
+    ],
+    "fund_overlap": 0.341,
+    "needs_check": false,
+    "software_for_hard_tech": false,
+    "possible_match": [],
+    "listed_by": 1,
+    "since": "2026-01-13",
+    "detected_at": "2026-12-21T17:11:36.055983+00:00",
+    "status": "pending",
+    "source_list": "vc-portfolio-watcher"
+  },
+  {
+    "name": "Paper",
+    "domain": "paper.design",
+    "website": "https://paper.design/",
+    "tagline": "Next Gen Design Tooling Designers need tools that match the sophistication of their ideas. Paper sets a new bar for what's possible in digital design, blending intuitive interfaces with the power and flexibility required for professional work. The result: workflows that are as beautiful as the creat",
+    "founders": "",
+    "founded": "",
+    "city": "",
+    "funds": [
+      {
+        "fund": "Nebular",
+        "first_funded": "2025-07-18",
+        "focus": "",
+        "source_url": "https://www.nebular.vc/",
+        "new_this_run": false
+      }
+    ],
+    "fund_overlap": 0.341,
+    "needs_check": false,
+    "software_for_hard_tech": false,
+    "possible_match": [],
+    "listed_by": 1,
+    "since": "2025-07-18",
+    "detected_at": "2026-12-21T17:11:36.055983+00:00",
+    "status": "pending",
+    "source_list": "vc-portfolio-watcher"
+  },
+  {
+    "name": "Project Eleven",
+    "domain": "projecteleven.com",
+    "website": "https://www.projecteleven.com/",
+    "tagline": "Quantum computing and crypto Project Eleven stands at the frontier of quantum technology and blockchain. Solving problems previously thought impossible, this team is exploring the future where cryptography, computation, and security collide.",
+    "founders": "",
+    "founded": "",
+    "city": "",
+    "funds": [
+      {
+        "fund": "Nebular",
+        "first_funded": "2025-07-18",
+        "focus": "",
+        "source_url": "https://www.nebular.vc/",
+        "new_this_run": false
+      }
+    ],
+    "fund_overlap": 0.341,
+    "needs_check": false,
+    "software_for_hard_tech": false,
+    "possible_match": [],
+    "listed_by": 1,
+    "since": "2025-07-18",
+    "detected_at": "2026-12-21T17:11:36.055983+00:00",
+    "status": "pending",
+    "source_list": "vc-portfolio-watcher"
+  },
+  {
+    "name": "Seamflow",
+    "domain": "seamflow.com",
+    "website": "https://www.seamflow.com/",
+    "tagline": "AI for Product Certification Seamflow is removing one of the last great barriers to progress in the physical world. While software moves fast, industries like aerospace, healthcare, and energy are still slowed by outdated, manual systems. We’re building the AI infrastructure to fix that and accelera",
+    "founders": "",
+    "founded": "",
+    "city": "",
+    "funds": [
+      {
+        "fund": "Nebular",
+        "first_funded": "2025-08-06",
+        "focus": "",
+        "source_url": "https://www.nebular.vc/",
+        "new_this_run": false
+      }
+    ],
+    "fund_overlap": 0.341,
+    "needs_check": false,
+    "software_for_hard_tech": false,
+    "possible_match": [],
+    "listed_by": 1,
+    "since": "2025-08-06",
+    "detected_at": "2026-12-21T17:11:36.055983+00:00",
+    "status": "pending",
+    "source_list": "vc-portfolio-watcher"
+  },
+  {
+    "name": "Tachyon",
+    "domain": "tachyonindustrial.com",
+    "website": "https://www.tachyonindustrial.com/",
+    "tagline": "Next-generation particle accelerators Tachyon engineers more efficient and powerful particle accelerators, first to test the most critical electronics, then to unlock the fuel needed to launch our future beyond Earth's orbit.",
+    "founders": "",
+    "founded": "",
+    "city": "",
+    "funds": [
+      {
+        "fund": "Nebular",
+        "first_funded": "2026-10-28",
+        "focus": "",
+        "source_url": "https://www.nebular.vc/",
+        "new_this_run": false
+      }
+    ],
+    "fund_overlap": 0.341,
+    "needs_check": false,
+    "software_for_hard_tech": false,
+    "possible_match": [],
+    "listed_by": 1,
+    "since": "2026-10-28",
+    "detected_at": "2026-12-21T17:11:36.055983+00:00",
+    "status": "pending",
+    "source_list": "vc-portfolio-watcher"
   },
   {
     "name": "Chaos",
@@ -293,93 +561,6 @@
     "detected_at": "2026-11-16T17:25:38.049038+00:00",
     "status": "pending",
     "source_list": "vc-portfolio-watcher"
-  },
-  {
-    "name": "Ludwig",
-    "domain": "",
-    "website": "",
-    "tagline": "",
-    "founders": "",
-    "founded": "",
-    "city": "",
-    "funds": [
-      {
-        "fund": "Congruent",
-        "first_funded": "",
-        "focus": "",
-        "source_url": "https://www.congruentvc.com/portfolio/ludwig",
-        "new_this_run": true
-      }
-    ],
-    "fund_overlap": 0.152,
-    "needs_check": true,
-    "software_for_hard_tech": false,
-    "possible_match": [],
-    "listed_by": 1,
-    "since": "2026-12-15",
-    "detected_at": "2026-12-15T04:01:42.758053+00:00",
-    "status": "added",
-    "source_list": "vc-portfolio-watcher",
-    "review_note": "added 15 Dec 2026 as Ludwig Computing",
-    "reviewed": "2026-12-15"
-  },
-  {
-    "name": "Sirona Medical",
-    "domain": "sironamedical.com",
-    "website": "https://sironamedical.com",
-    "tagline": "Sirona Medical is a healthcare software company that develops cloud-native radiology workflow technology for medical imaging practices. Its RadOS platform integrates diagnostic image viewing, radiology reporting, Picture Archiving and Communication Systems (PACS), worklist management, and artificial",
-    "founders": "",
-    "founded": "",
-    "city": "Union Street, San Francisco, CA, USA",
-    "funds": [
-      {
-        "fund": "8VC",
-        "first_funded": "",
-        "focus": "Artificial Intelligence (AI), Health Care, Medical, Software, Software Development",
-        "source_url": "https://jobs.8vc.com/companies/sirona-medical",
-        "new_this_run": false
-      }
-    ],
-    "fund_overlap": 0.129,
-    "needs_check": false,
-    "software_for_hard_tech": false,
-    "possible_match": [],
-    "listed_by": 1,
-    "since": "2026-12-15",
-    "detected_at": "2026-12-15T04:01:42.758053+00:00",
-    "status": "rejected",
-    "source_list": "vc-portfolio-watcher",
-    "review_note": "radiology workflow software; not hard tech",
-    "reviewed": "2026-12-15"
-  },
-  {
-    "name": "Tigris Data",
-    "domain": "tigrisdata.com",
-    "website": "https://tigrisdata.com",
-    "tagline": "Tigris develops a globally distributed cloud object storage platform designed for software development, artificial intelligence, and machine learning workloads. Its service provides S3-compatible storage that allows developers to store, retrieve, and manage unstructured data across cloud environment",
-    "founders": "",
-    "founded": "",
-    "city": "Sunnyvale, CA, USA",
-    "funds": [
-      {
-        "fund": "8VC",
-        "first_funded": "",
-        "focus": "AI Infrastructure, Artificial Intelligence (AI), Cloud Computing, Cloud Storage, Data Storage, Database",
-        "source_url": "https://jobs.8vc.com/companies/tigris-data",
-        "new_this_run": false
-      }
-    ],
-    "fund_overlap": 0.129,
-    "needs_check": false,
-    "software_for_hard_tech": false,
-    "possible_match": [],
-    "listed_by": 1,
-    "since": "2026-12-15",
-    "detected_at": "2026-12-15T04:01:42.758053+00:00",
-    "status": "rejected",
-    "source_list": "vc-portfolio-watcher",
-    "review_note": "cloud storage software; not hard tech",
-    "reviewed": "2026-12-15"
   },
   {
     "name": "Andean Inc",
@@ -2890,6 +3071,64 @@
     "review_note": "screen: software / services / consumer / therapeutics-only / acquired, public-and-not-hard-tech or defunct / not a company"
   },
   {
+    "name": "Rapidsos",
+    "domain": "rapidsos.com",
+    "website": "https://rapidsos.com/",
+    "tagline": "As the leading public safety AI company, RapidSOS unlocks mission-critical intelligence for first responders and security teams.",
+    "founders": "",
+    "founded": "",
+    "city": "",
+    "funds": [
+      {
+        "fund": "Playground",
+        "first_funded": "",
+        "focus": "",
+        "source_url": "https://playground.global/portfolio/",
+        "new_this_run": false
+      }
+    ],
+    "fund_overlap": 0.574,
+    "needs_check": false,
+    "software_for_hard_tech": false,
+    "possible_match": [],
+    "listed_by": 1,
+    "since": "2026-11-16",
+    "detected_at": "2026-11-16T17:25:38.049038+00:00",
+    "status": "rejected",
+    "source_list": "vc-portfolio-watcher",
+    "reviewed": "2026-11-17",
+    "review_note": "screen 17 Nov: software (public-safety data)"
+  },
+  {
+    "name": "프레이저테라퓨틱스",
+    "domain": "prazertx.com",
+    "website": "https://prazertx.com/",
+    "tagline": "PRAZER THERAPEUTICS",
+    "founders": "",
+    "founded": "",
+    "city": "",
+    "funds": [
+      {
+        "fund": "Playground",
+        "first_funded": "",
+        "focus": "",
+        "source_url": "https://playground.global/portfolio/",
+        "new_this_run": true
+      }
+    ],
+    "fund_overlap": 0.574,
+    "needs_check": false,
+    "software_for_hard_tech": false,
+    "possible_match": [],
+    "listed_by": 1,
+    "since": "2026-11-23",
+    "detected_at": "2026-11-23T19:28:21.619425+00:00",
+    "status": "rejected",
+    "source_list": "vc-portfolio-watcher",
+    "reviewed": "2026-11-24",
+    "review_note": "screen: therapeutics developer (Prazer Therapeutics), not hard tech"
+  },
+  {
     "name": "Apiphany AI",
     "domain": "apiphany.ai",
     "website": "https://www.apiphany.ai",
@@ -3173,35 +3412,6 @@
     "review_note": "Added 25 Sept 2026 after primary-source checks (founders, HQ, round); see the record source field."
   },
   {
-    "name": "Rapidsos",
-    "domain": "rapidsos.com",
-    "website": "https://rapidsos.com/",
-    "tagline": "As the leading public safety AI company, RapidSOS unlocks mission-critical intelligence for first responders and security teams.",
-    "founders": "",
-    "founded": "",
-    "city": "",
-    "funds": [
-      {
-        "fund": "Playground",
-        "first_funded": "",
-        "focus": "",
-        "source_url": "https://playground.global/portfolio/",
-        "new_this_run": false
-      }
-    ],
-    "fund_overlap": 0.566,
-    "needs_check": false,
-    "software_for_hard_tech": false,
-    "possible_match": [],
-    "listed_by": 1,
-    "since": "2026-11-16",
-    "detected_at": "2026-11-16T17:25:38.049038+00:00",
-    "status": "rejected",
-    "source_list": "vc-portfolio-watcher",
-    "reviewed": "2026-11-17",
-    "review_note": "screen 17 Nov: software (public-safety data)"
-  },
-  {
     "name": "Reframe Systems",
     "domain": "reframe.systems",
     "website": "https://www.reframe.systems/",
@@ -3262,35 +3472,6 @@
     "review_note": "Same company as the tracked record: the fund links an older or alternate domain that redirects to, or belongs to, ours."
   },
   {
-    "name": "프레이저테라퓨틱스",
-    "domain": "prazertx.com",
-    "website": "https://prazertx.com/",
-    "tagline": "PRAZER THERAPEUTICS",
-    "founders": "",
-    "founded": "",
-    "city": "",
-    "funds": [
-      {
-        "fund": "Playground",
-        "first_funded": "",
-        "focus": "",
-        "source_url": "https://playground.global/portfolio/",
-        "new_this_run": true
-      }
-    ],
-    "fund_overlap": 0.566,
-    "needs_check": false,
-    "software_for_hard_tech": false,
-    "possible_match": [],
-    "listed_by": 1,
-    "since": "2026-11-23",
-    "detected_at": "2026-11-23T19:28:21.619425+00:00",
-    "status": "rejected",
-    "source_list": "vc-portfolio-watcher",
-    "reviewed": "2026-11-24",
-    "review_note": "screen: therapeutics developer (Prazer Therapeutics), not hard tech"
-  },
-  {
     "name": "Mesa Quantum",
     "domain": "mesaquantum.com",
     "website": "https://mesaquantum.com/",
@@ -3318,6 +3499,35 @@
     "source_list": "vc-portfolio-watcher",
     "reviewed": "2026-11-17",
     "review_note": "added as Mesa Quantum"
+  },
+  {
+    "name": "Beacon Photonics",
+    "domain": "beaconphotonics.com",
+    "website": "https://www.beaconphotonics.com/",
+    "tagline": "High-performance lasers, designed to scale.",
+    "founders": "",
+    "founded": "",
+    "city": "",
+    "funds": [
+      {
+        "fund": "Playground",
+        "first_funded": "",
+        "focus": "",
+        "source_url": "https://playground.global/portfolio/",
+        "new_this_run": true
+      }
+    ],
+    "fund_overlap": 0.556,
+    "needs_check": false,
+    "software_for_hard_tech": false,
+    "possible_match": [],
+    "listed_by": 1,
+    "since": "2026-12-15",
+    "detected_at": "2026-12-15T04:01:42.758053+00:00",
+    "status": "added",
+    "source_list": "vc-portfolio-watcher",
+    "review_note": "added 15 Dec 2026 weekly review",
+    "reviewed": "2026-12-15"
   },
   {
     "name": "Queue",
@@ -11632,6 +11842,35 @@
     "reviewed": "2026-12-08"
   },
   {
+    "name": "Ludwig",
+    "domain": "",
+    "website": "",
+    "tagline": "",
+    "founders": "",
+    "founded": "",
+    "city": "",
+    "funds": [
+      {
+        "fund": "Congruent",
+        "first_funded": "",
+        "focus": "",
+        "source_url": "https://www.congruentvc.com/portfolio/ludwig",
+        "new_this_run": true
+      }
+    ],
+    "fund_overlap": 0.152,
+    "needs_check": true,
+    "software_for_hard_tech": false,
+    "possible_match": [],
+    "listed_by": 1,
+    "since": "2026-12-15",
+    "detected_at": "2026-12-15T04:01:42.758053+00:00",
+    "status": "added",
+    "source_list": "vc-portfolio-watcher",
+    "review_note": "added 15 Dec 2026 as Ludwig Computing",
+    "reviewed": "2026-12-15"
+  },
+  {
     "name": "Alloy Therapeutics",
     "domain": "alloytx.com",
     "website": "https://www.alloytx.com/",
@@ -14310,6 +14549,35 @@
     "review_note": "screen: software / services / consumer / therapeutics-only / acquired, public-and-not-hard-tech or defunct / not a company"
   },
   {
+    "name": "Sirona Medical",
+    "domain": "sironamedical.com",
+    "website": "https://sironamedical.com",
+    "tagline": "Sirona Medical is a healthcare software company that develops cloud-native radiology workflow technology for medical imaging practices. Its RadOS platform integrates diagnostic image viewing, radiology reporting, Picture Archiving and Communication Systems (PACS), worklist management, and artificial",
+    "founders": "",
+    "founded": "",
+    "city": "Union Street, San Francisco, CA, USA",
+    "funds": [
+      {
+        "fund": "8VC",
+        "first_funded": "",
+        "focus": "Artificial Intelligence (AI), Health Care, Medical, Software, Software Development",
+        "source_url": "https://jobs.8vc.com/companies/sirona-medical",
+        "new_this_run": false
+      }
+    ],
+    "fund_overlap": 0.129,
+    "needs_check": false,
+    "software_for_hard_tech": false,
+    "possible_match": [],
+    "listed_by": 1,
+    "since": "2026-12-15",
+    "detected_at": "2026-12-15T04:01:42.758053+00:00",
+    "status": "rejected",
+    "source_list": "vc-portfolio-watcher",
+    "review_note": "radiology workflow software; not hard tech",
+    "reviewed": "2026-12-15"
+  },
+  {
     "name": "Somana",
     "domain": "somana.tech",
     "website": "https://somana.tech",
@@ -14478,6 +14746,35 @@
     "source_list": "vc-portfolio-watcher",
     "reviewed": "2026-11-06",
     "review_note": "screen: software / services / consumer / therapeutics-only / acquired, public-and-not-hard-tech or defunct / not a company"
+  },
+  {
+    "name": "Tigris Data",
+    "domain": "tigrisdata.com",
+    "website": "https://tigrisdata.com",
+    "tagline": "Tigris develops a globally distributed cloud object storage platform designed for software development, artificial intelligence, and machine learning workloads. Its service provides S3-compatible storage that allows developers to store, retrieve, and manage unstructured data across cloud environment",
+    "founders": "",
+    "founded": "",
+    "city": "Sunnyvale, CA, USA",
+    "funds": [
+      {
+        "fund": "8VC",
+        "first_funded": "",
+        "focus": "AI Infrastructure, Artificial Intelligence (AI), Cloud Computing, Cloud Storage, Data Storage, Database",
+        "source_url": "https://jobs.8vc.com/companies/tigris-data",
+        "new_this_run": false
+      }
+    ],
+    "fund_overlap": 0.129,
+    "needs_check": false,
+    "software_for_hard_tech": false,
+    "possible_match": [],
+    "listed_by": 1,
+    "since": "2026-12-15",
+    "detected_at": "2026-12-15T04:01:42.758053+00:00",
+    "status": "rejected",
+    "source_list": "vc-portfolio-watcher",
+    "review_note": "cloud storage software; not hard tech",
+    "reviewed": "2026-12-15"
   },
   {
     "name": "Valius Sciences",

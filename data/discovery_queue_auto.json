@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-15T04:02:50+00:00",
-  "knownCompaniesCount": 2335,
+  "generatedAt": "2026-12-21T17:13:09+00:00",
+  "knownCompaniesCount": 2354,
   "summary": {
-    "totalCandidates": 65,
+    "totalCandidates": 72,
     "fromFormD": 0,
-    "fromVcPortfolios": 12,
+    "fromVcPortfolios": 19,
     "fromNewsletters": 23,
     "fromLlmExtraction": 33,
     "multiSource": 1
@@ -258,17 +258,17 @@
       "suggestedSector": "Climate & Energy"
     },
     {
-      "name": "Beacon Photonics",
+      "name": "Jmem Tek",
       "score": 35,
       "signals": [
         {
-          "name": "Beacon Photonics",
-          "source": "VC portfolio: Playground",
+          "name": "Jmem Tek",
+          "source": "VC portfolio: IQT",
           "sourceWeight": 35,
-          "vc": "Playground",
-          "date": "2026-12-15",
-          "verifyUrl": "https://www.beaconphotonics.com/",
-          "context": "Listed by Playground: High-performance lasers, designed to scale."
+          "vc": "IQT",
+          "date": "2026-12-21",
+          "verifyUrl": "https://www.jmemtek.com/",
+          "context": "Listed by IQT: Jmem Tek operates within the upstream semiconductor industry and specializes in Application-Specific Integrated Circuit (ASIC) solutions for quantum-resilient"
         }
       ],
       "sources": [
@@ -276,7 +276,7 @@
       ],
       "multiSource": false,
       "confidence": "high",
-      "suggestedSector": null
+      "suggestedSector": "Chips & Semiconductors"
     },
     {
       "name": "Arena",
@@ -617,6 +617,216 @@
       "suggestedSector": "AI & Compute"
     },
     {
+      "name": "Alchemi",
+      "score": 25,
+      "signals": [
+        {
+          "name": "Alchemi",
+          "source": "VC portfolio: Nebular",
+          "sourceWeight": 25,
+          "vc": "Nebular",
+          "date": "2025-07-18",
+          "verifyUrl": "https://www.alchemi.bio/",
+          "context": "Listed by Nebular, first funded 2025-07-18: AI for Laboratories Drug development is slowed by heavy documentation and review. Alchemi builds AI agents for pharma, biotech and CROs that draft regulatory and study reports and automate QC and QA r"
+        }
+      ],
+      "sources": [
+        "VC portfolio"
+      ],
+      "multiSource": false,
+      "confidence": "high",
+      "suggestedSector": "Biotech & Health"
+    },
+    {
+      "name": "Alquist",
+      "score": 25,
+      "signals": [
+        {
+          "name": "Alquist",
+          "source": "VC portfolio: Nebular",
+          "sourceWeight": 25,
+          "vc": "Nebular",
+          "date": "2025-07-18",
+          "verifyUrl": "https://www.alquistrobotics.com/",
+          "context": "Listed by Nebular, first funded 2025-07-18: Data Center Robotics Alquist builds and deploys autonomous robots that patrol, inspect and track equipment across data-centers and facilities, giving ops teams continuous asset intelligence, maintenan"
+        }
+      ],
+      "sources": [
+        "VC portfolio"
+      ],
+      "multiSource": false,
+      "confidence": "high",
+      "suggestedSector": "AI & Compute"
+    },
+    {
+      "name": "Annora",
+      "score": 25,
+      "signals": [
+        {
+          "name": "Annora",
+          "source": "VC portfolio: Nebular",
+          "sourceWeight": 25,
+          "vc": "Nebular",
+          "date": "2026-10-28",
+          "verifyUrl": "https://annora.ai/",
+          "context": "Listed by Nebular, first funded 2026-10-28: AI native operating system for independent manufacturers Annora builds a private AI operating system from faster, more accurate quotes to better customer service, for independent manufacturers."
+        }
+      ],
+      "sources": [
+        "VC portfolio"
+      ],
+      "multiSource": false,
+      "confidence": "high",
+      "suggestedSector": "AI & Compute"
+    },
+    {
+      "name": "C5R",
+      "score": 25,
+      "signals": [
+        {
+          "name": "C5R",
+          "source": "VC portfolio: Nebular",
+          "sourceWeight": 25,
+          "vc": "Nebular",
+          "date": "2026-10-28",
+          "verifyUrl": "https://c5r.net/",
+          "context": "Listed by Nebular, first funded 2026-10-28: Research facilities for frontier models Every scientist has a lab, and C5R believes models need one too. It operates physical research facilities where frontier models can run the full scientific proc"
+        }
+      ],
+      "sources": [
+        "VC portfolio"
+      ],
+      "multiSource": false,
+      "confidence": "high",
+      "suggestedSector": null
+    },
+    {
+      "name": "Efference",
+      "score": 25,
+      "signals": [
+        {
+          "name": "Efference",
+          "source": "VC portfolio: Nebular",
+          "sourceWeight": 25,
+          "vc": "Nebular",
+          "date": "2026-05-20",
+          "verifyUrl": "https://efference.ai/",
+          "context": "Listed by Nebular, first funded 2026-05-20: Helping robots see like humans do Efference is re-defining robotic vision by building the most intelligent cameras on the market."
+        }
+      ],
+      "sources": [
+        "VC portfolio"
+      ],
+      "multiSource": false,
+      "confidence": "high",
+      "suggestedSector": "Robotics & Manufacturing"
+    },
+    {
+      "name": "Moses",
+      "score": 25,
+      "signals": [
+        {
+          "name": "Moses",
+          "source": "VC portfolio: Nebular",
+          "sourceWeight": 25,
+          "vc": "Nebular",
+          "date": "2026-01-13",
+          "verifyUrl": "https://unplastic.co/",
+          "context": "Listed by Nebular, first funded 2026-01-13: Edible retainers Moses makes custom, clear, edible retainers made from PHA, a material made from microbes for people who want an alternative to conventional plastic."
+        }
+      ],
+      "sources": [
+        "VC portfolio"
+      ],
+      "multiSource": false,
+      "confidence": "high",
+      "suggestedSector": "AI & Compute"
+    },
+    {
+      "name": "Paper",
+      "score": 25,
+      "signals": [
+        {
+          "name": "Paper",
+          "source": "VC portfolio: Nebular",
+          "sourceWeight": 25,
+          "vc": "Nebular",
+          "date": "2025-07-18",
+          "verifyUrl": "https://paper.design/",
+          "context": "Listed by Nebular, first funded 2025-07-18: Next Gen Design Tooling Designers need tools that match the sophistication of their ideas. Paper sets a new bar for what's possible in digital design, blending intuitive interfaces with the power and "
+        }
+      ],
+      "sources": [
+        "VC portfolio"
+      ],
+      "multiSource": false,
+      "confidence": "high",
+      "suggestedSector": null
+    },
+    {
+      "name": "Project Eleven",
+      "score": 25,
+      "signals": [
+        {
+          "name": "Project Eleven",
+          "source": "VC portfolio: Nebular",
+          "sourceWeight": 25,
+          "vc": "Nebular",
+          "date": "2025-07-18",
+          "verifyUrl": "https://www.projecteleven.com/",
+          "context": "Listed by Nebular, first funded 2025-07-18: Quantum computing and crypto Project Eleven stands at the frontier of quantum technology and blockchain. Solving problems previously thought impossible, this team is exploring the future where cryptog"
+        }
+      ],
+      "sources": [
+        "VC portfolio"
+      ],
+      "multiSource": false,
+      "confidence": "high",
+      "suggestedSector": "AI & Compute"
+    },
+    {
+      "name": "Seamflow",
+      "score": 25,
+      "signals": [
+        {
+          "name": "Seamflow",
+          "source": "VC portfolio: Nebular",
+          "sourceWeight": 25,
+          "vc": "Nebular",
+          "date": "2025-08-06",
+          "verifyUrl": "https://www.seamflow.com/",
+          "context": "Listed by Nebular, first funded 2025-08-06: AI for Product Certification Seamflow is removing one of the last great barriers to progress in the physical world. While software moves fast, industries like aerospace, healthcare, and energy are sti"
+        }
+      ],
+      "sources": [
+        "VC portfolio"
+      ],
+      "multiSource": false,
+      "confidence": "high",
+      "suggestedSector": "Space & Aerospace"
+    },
+    {
+      "name": "Tachyon",
+      "score": 25,
+      "signals": [
+        {
+          "name": "Tachyon",
+          "source": "VC portfolio: Nebular",
+          "sourceWeight": 25,
+          "vc": "Nebular",
+          "date": "2026-10-28",
+          "verifyUrl": "https://www.tachyonindustrial.com/",
+          "context": "Listed by Nebular, first funded 2026-10-28: Next-generation particle accelerators Tachyon engineers more efficient and powerful particle accelerators, first to test the most critical electronics, then to unlock the fuel needed to launch our fut"
+        }
+      ],
+      "sources": [
+        "VC portfolio"
+      ],
+      "multiSource": false,
+      "confidence": "high",
+      "suggestedSector": "Space & Aerospace"
+    },
+    {
       "name": "Chaos",
       "score": 25,
       "signals": [
@@ -657,69 +867,6 @@
       "multiSource": false,
       "confidence": "high",
       "suggestedSector": "Defense & Security"
-    },
-    {
-      "name": "Ludwig",
-      "score": 18,
-      "signals": [
-        {
-          "name": "Ludwig",
-          "source": "VC portfolio: Congruent",
-          "sourceWeight": 18,
-          "vc": "Congruent",
-          "date": "2026-12-15",
-          "verifyUrl": "https://www.congruentvc.com/portfolio/ludwig",
-          "context": "Listed by Congruent"
-        }
-      ],
-      "sources": [
-        "VC portfolio"
-      ],
-      "multiSource": false,
-      "confidence": "high",
-      "suggestedSector": null
-    },
-    {
-      "name": "Sirona Medical",
-      "score": 18,
-      "signals": [
-        {
-          "name": "Sirona Medical",
-          "source": "VC portfolio: 8VC",
-          "sourceWeight": 18,
-          "vc": "8VC",
-          "date": "2026-12-15",
-          "verifyUrl": "https://sironamedical.com",
-          "context": "Listed by 8VC: Sirona Medical is a healthcare software company that develops cloud-native radiology workflow technology for medical imaging practices. Its RadOS platform integrates diagnostic image viewing, radiolog"
-        }
-      ],
-      "sources": [
-        "VC portfolio"
-      ],
-      "multiSource": false,
-      "confidence": "high",
-      "suggestedSector": null
-    },
-    {
-      "name": "Tigris Data",
-      "score": 18,
-      "signals": [
-        {
-          "name": "Tigris Data",
-          "source": "VC portfolio: 8VC",
-          "sourceWeight": 18,
-          "vc": "8VC",
-          "date": "2026-12-15",
-          "verifyUrl": "https://tigrisdata.com",
-          "context": "Listed by 8VC: Tigris develops a globally distributed cloud object storage platform designed for software development, artificial intelligence, and machine learning workloads. Its service provides S3-compatible stor"
-        }
-      ],
-      "sources": [
-        "VC portfolio"
-      ],
-      "multiSource": false,
-      "confidence": "high",
-      "suggestedSector": null
     },
     {
       "name": "Cere",
