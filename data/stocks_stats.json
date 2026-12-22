@@ -11,13 +11,13 @@
     "space": {
       "gainers": 8,
       "losers": 0,
-      "avg_change": 7.44,
+      "avg_change": 7.39,
       "count": 8
     },
     "autonomous": {
-      "gainers": 7,
-      "losers": 0,
-      "avg_change": 5.36,
+      "gainers": 6,
+      "losers": 1,
+      "avg_change": 4.09,
       "count": 7
     },
     "nuclear": {
@@ -86,14 +86,14 @@
   ],
   "topLosers": [
     [
-      "NNE",
-      "Nano Nuclear Energy",
-      -3.11
-    ],
-    [
       "RGTI",
       "Rigetti Computing",
       -3.26
+    ],
+    [
+      "277810.KQ",
+      "Rainbow Robotics",
+      -4.74
     ],
     [
       "ALAB",
@@ -111,5 +111,5 @@
       -15.38
     ]
   ],
-  "lastUpdated": "2026-12-21 21:44:54"
+  "lastUpdated": "2026-12-22 07:39:22"
 }
