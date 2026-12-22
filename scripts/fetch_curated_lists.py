@@ -197,6 +197,8 @@ EXCLUDE = {
     "swiftbeat",
     # Cut 2026-11-27 after the database quality review (acquired or being acquired, shut down, not independent, or below the bar); never re-queue them. Restore with scripts/restore_cut_company.py.
     "adasi", "admares", "aidash", "alifsemiconductor", "ample", "arxlight", "atmo", "blackseatechnologies", "botbuilt", "carbyon", "claros", "classiq", "dragonflyaerospace", "droneforge", "echodyne", "electricsheep", "exolaunch", "faunarobotics", "ferganispace", "ghostrobotics", "greenroomrobotics", "hailo", "lightmill", "miftifusion", "meshopticaltechnologies", "modulargenetics", "nascentmaterials", "naotechnologies", "numenormaritime", "orchardrobotics", "polarium", "radifymetals", "runetechnologies", "stratolaunch", "stratumai", "wiskaero",
+    # Cut 2026-12-22 (acquired by Black Forest Labs); restore with scripts/restore_cut_company.py.
+    "mimicrobotics",
 }
 
 SUFFIX = re.compile(

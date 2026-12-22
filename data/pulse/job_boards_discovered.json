@@ -18563,37 +18563,6 @@
   "candidates": []
  },
  {
-  "company": "Mimic Robotics",
-  "checked": "2026-12-03",
-  "site": {
-   "reachable": true,
-   "careers_pages": [
-    "https://www.mimicrobotics.com/careers"
-   ],
-   "jsonld": false,
-   "unsupported": [
-    [
-     "gem",
-     "mimicrobotics-com",
-     "https://www.mimicrobotics.com/careers"
-    ]
-   ],
-   "pages_scanned": 2
-  },
-  "candidates": [
-   {
-    "platform": "lever",
-    "slug": "mimic",
-    "confidence": "rejected",
-    "how": "domain-slug",
-    "evidence": "lever:mimic",
-    "jobs_seen": 1,
-    "org": "Mimic",
-    "reason": "org 'Mimic' is part of the name, but posting never mentions 'robotics'"
-   }
-  ]
- },
- {
   "company": "Mind Robotics",
   "checked": "2026-09-26",
   "candidates": [

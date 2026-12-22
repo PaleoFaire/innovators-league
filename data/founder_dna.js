@@ -16001,33 +16001,6 @@ const FOUNDER_DNA = [
     "sector": "Space & Aerospace"
   },
   {
-    "company": "Mimic Robotics",
-    "founderCount": 5,
-    "teamStructure": "squad",
-    "founders": [
-      "Stefan Weirich",
-      "Stephan-Daniel Gravert",
-      "Elvis Nava",
-      "Benedek Forrai",
-      "Robert Katzschmann"
-    ],
-    "mafiaConnections": [],
-    "mafiaCount": 0,
-    "serialFounders": [],
-    "hasSerialFounder": false,
-    "totalRaisedM": 16.0,
-    "capitalPerFounderM": 3.2,
-    "scores": {
-      "mafiaPedigree": 0,
-      "capitalEfficiency": 3,
-      "serialBonus": 0,
-      "teamSizeSignal": 7,
-      "teamPedigree": 9
-    },
-    "dnaScore": 39,
-    "sector": "Robotics & Manufacturing"
-  },
-  {
     "company": "SiFly",
     "founderCount": 1,
     "teamStructure": "solo",

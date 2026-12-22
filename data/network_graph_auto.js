@@ -3884,11 +3884,6 @@ const NETWORK_GRAPH_AUTO = {
       "thesisCluster": "surgical-robotics"
     },
     {
-      "id": "Mimic Robotics",
-      "sector": "Robotics & Manufacturing",
-      "thesisCluster": "dexterous-manipulation"
-    },
-    {
       "id": "DeepDrive",
       "sector": "Transportation",
       "thesisCluster": "ev-motors"

@@ -7,7 +7,7 @@
  * python3 scripts/sync_master_list.py (--check reports drift).
  *
  * Coverage: 100% of companies in data.js
- * Total companies: 1569
+ * Total companies: 1568
  * Last updated: 2026-12-22
  * 
  * Each company has:
@@ -1145,7 +1145,6 @@ const MASTER_COMPANY_LIST = [
   { name: "Lumaril", aliases: [], sector: "robotics", ticker: null },
   { name: "Maglut Heavy Industries", aliases: ["MaglutHeavyIndustries", "Maglut"], sector: "robotics", ticker: null },
   { name: "Maven Robotics", aliases: ["MavenRobotics"], sector: "robotics", ticker: null },
-  { name: "Mimic Robotics", aliases: ["MimicRobotics"], sector: "robotics", ticker: null },
   { name: "Mind Robotics", aliases: ["MindRobotics"], sector: "robotics", ticker: null },
   { name: "Molten Industries", aliases: ["MoltenIndustries"], sector: "robotics", ticker: null },
   { name: "Mytra", aliases: [], sector: "robotics", ticker: null },
