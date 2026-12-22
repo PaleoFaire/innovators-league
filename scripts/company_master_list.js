@@ -7,8 +7,8 @@
  * python3 scripts/sync_master_list.py (--check reports drift).
  *
  * Coverage: 100% of companies in data.js
- * Total companies: 1544
- * Last updated: 2026-12-18
+ * Total companies: 1569
+ * Last updated: 2026-12-22
  * 
  * Each company has:
  *   - name: Official company name
@@ -1630,6 +1630,33 @@ const MASTER_COMPANY_LIST = [
   { name: "Tekton Dynamics", aliases: ["TektonDynamics"], sector: "robotics", ticker: null },
   { name: "Trace.Space", aliases: ["TraceSpace"], sector: "robotics", ticker: null },
   { name: "Icarus Robotics", aliases: ["IcarusRobotics"], sector: "space", ticker: null },
+  // ─── 22 Dec 2026 sync: data.js companies the list lacked (scripts/sync_master_list.py) ───
+  { name: "Tera AI", aliases: ["TeraAI"], sector: "autonomous", ticker: null },
+  { name: "Eagle Wireless", aliases: ["EagleWireless"], sector: "chips", ticker: null },
+  { name: "Folio Photonics", aliases: ["FolioPhotonics"], sector: "chips", ticker: null },
+  { name: "American Advanced Materials", aliases: ["AmericanAdvancedMaterials"], sector: "climate", ticker: null },
+  { name: "Catharos", aliases: [], sector: "climate", ticker: null },
+  { name: "Endolith", aliases: [], sector: "climate", ticker: null },
+  { name: "General Flash", aliases: ["GeneralFlash"], sector: "climate", ticker: null },
+  { name: "Modvion", aliases: [], sector: "climate", ticker: null },
+  { name: "Optivolt", aliases: [], sector: "climate", ticker: null },
+  { name: "Princeton Critical Minerals", aliases: ["PrincetonCriticalMinerals"], sector: "climate", ticker: null },
+  { name: "Terrion", aliases: [], sector: "climate", ticker: null },
+  { name: "1AU Technologies", aliases: ["1AUTechnologies"], sector: "defense", ticker: null },
+  { name: "The Fourth Law", aliases: ["TheFourthLaw"], sector: "defense", ticker: null },
+  { name: "Foundation Alloy", aliases: ["FoundationAlloy"], sector: "manufacturing", ticker: null },
+  { name: "IonKraft", aliases: [], sector: "manufacturing", ticker: null },
+  { name: "Ocean Atomics", aliases: ["OceanAtomics"], sector: "nuclear", ticker: null },
+  { name: "Tesser Atomics", aliases: ["TesserAtomics"], sector: "nuclear", ticker: null },
+  { name: "ORCA Computing", aliases: ["ORCAComputing"], sector: "quantum", ticker: null },
+  { name: "QphoX", aliases: [], sector: "quantum", ticker: null },
+  { name: "Feather Robotics", aliases: ["FeatherRobotics"], sector: "robotics", ticker: null },
+  { name: "LionsBot", aliases: [], sector: "robotics", ticker: null },
+  { name: "Minoic Intelligence", aliases: ["MinoicIntelligence"], sector: "robotics", ticker: null },
+  { name: "Reflection Robotics", aliases: ["ReflectionRobotics"], sector: "robotics", ticker: null },
+  { name: "Lore Space", aliases: ["LoreSpace"], sector: "space", ticker: null },
+  // ─── 22 Dec 2026 sync: data.js companies the list lacked (scripts/sync_master_list.py) ───
+  { name: "Impact Space Expedition & Exploration", aliases: ["ImpactSpaceExpeditionExploration"], sector: "space", ticker: null },
 ];
 
 // ═══════════════════════════════════════════════════════════════════════════
