@@ -1,72 +1,67 @@
 {
-  "totalMarketCap": "$6.48T",
+  "totalMarketCap": "$6.25T",
   "companiesTracked": 34,
   "sectorPerformance": {
     "ai": {
-      "gainers": 1,
-      "losers": 0,
-      "avg_change": 1.36,
+      "gainers": 0,
+      "losers": 1,
+      "avg_change": -1.34,
       "count": 1
     },
     "space": {
-      "gainers": 8,
-      "losers": 0,
-      "avg_change": 7.39,
+      "gainers": 2,
+      "losers": 6,
+      "avg_change": -2.63,
       "count": 8
     },
     "autonomous": {
-      "gainers": 6,
-      "losers": 1,
-      "avg_change": 4.09,
+      "gainers": 2,
+      "losers": 5,
+      "avg_change": -0.16,
       "count": 7
     },
     "nuclear": {
       "gainers": 0,
       "losers": 3,
-      "avg_change": -2.02,
+      "avg_change": -7.35,
       "count": 3
     },
     "climate": {
       "gainers": 1,
       "losers": 3,
-      "avg_change": -5.24,
+      "avg_change": -4.19,
       "count": 4
     },
     "quantum": {
-      "gainers": 1,
-      "losers": 2,
-      "avg_change": -1.31,
+      "gainers": 0,
+      "losers": 3,
+      "avg_change": -9.35,
       "count": 3
     },
     "biotech": {
-      "gainers": 2,
-      "losers": 1,
-      "avg_change": 2.2,
+      "gainers": 0,
+      "losers": 3,
+      "avg_change": -3.9,
       "count": 3
     },
     "transportation": {
       "gainers": 1,
       "losers": 1,
-      "avg_change": 4.9,
+      "avg_change": -2.08,
       "count": 2
     },
     "chips": {
-      "gainers": 1,
-      "losers": 2,
-      "avg_change": -2.69,
+      "gainers": 0,
+      "losers": 3,
+      "avg_change": -6.27,
       "count": 3
     }
   },
   "topGainers": [
     [
-      "ASTS",
-      "AST SpaceMobile",
-      16.75
-    ],
-    [
       "DRSHF",
       "DroneShield",
-      14.46
+      14.29
     ],
     [
       "ASRHF",
@@ -74,42 +69,47 @@
       14.23
     ],
     [
-      "EVTL",
-      "Vertical Aerospace",
-      12.48
+      "LNZA",
+      "LanzaTech",
+      3.97
     ],
     [
-      "RIVN",
-      "Rivian",
-      10.26
+      "9348.T",
+      "ispace",
+      3.27
+    ],
+    [
+      "IDEAFORGE.NS",
+      "ideaForge",
+      2.76
     ]
   ],
   "topLosers": [
     [
+      "ASTS",
+      "AST SpaceMobile",
+      -7.92
+    ],
+    [
+      "LUNR",
+      "Intuitive Machines",
+      -8.15
+    ],
+    [
+      "IONQ",
+      "IonQ",
+      -9.24
+    ],
+    [
+      "QBTS",
+      "D-Wave Quantum",
+      -9.39
+    ],
+    [
       "RGTI",
       "Rigetti Computing",
-      -3.26
-    ],
-    [
-      "277810.KQ",
-      "Rainbow Robotics",
-      -4.74
-    ],
-    [
-      "ALAB",
-      "Astera Labs",
-      -6.7
-    ],
-    [
-      "LNZA",
-      "LanzaTech",
-      -7.93
-    ],
-    [
-      "TE",
-      "T1 Energy",
-      -15.38
+      -9.43
     ]
   ],
-  "lastUpdated": "2026-12-22 07:39:22"
+  "lastUpdated": "2026-12-22 19:59:56"
 }
