@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-21T15:13:27.313867Z",
+  "generated_at": "2026-12-22T14:34:03.247901Z",
   "platform": {
-    "companiesTracked": 1442,
+    "companiesTracked": 1466,
     "sectorsMonitored": 16,
-    "totalCapitalRaisedTracked": "$502.0B",
+    "totalCapitalRaisedTracked": "$503.1B",
     "totalValuationTracked": "$1869.6B",
     "companiesWithValuation": 292,
-    "govContractsTracked": 213,
+    "govContractsTracked": 214,
     "sbirAwardsTracked": 340,
     "dealsTracked": 260,
-    "newsItemsTracked": 21,
-    "dataPointsUpdated": "57,680+"
+    "newsItemsTracked": 26,
+    "dataPointsUpdated": "58,640+"
   },
   "topFunds": [
     {
@@ -294,15 +294,15 @@
     }
   ],
   "sectorConcentration": {
-    "Space & Aerospace": 235,
-    "Climate & Energy": 234,
-    "Robotics & Manufacturing": 232,
-    "Defense & Security": 194,
+    "Climate & Energy": 242,
+    "Robotics & Manufacturing": 237,
+    "Space & Aerospace": 237,
+    "Defense & Security": 196,
     "Biotech & Health": 141,
-    "Chips & Semiconductors": 119,
-    "Nuclear Energy": 76,
-    "Quantum Computing": 58,
-    "Drones & Autonomous": 48,
+    "Chips & Semiconductors": 121,
+    "Nuclear Energy": 78,
+    "Quantum Computing": 60,
+    "Drones & Autonomous": 49,
     "Transportation": 31,
     "AI & Software": 20,
     "Housing & Construction": 17,

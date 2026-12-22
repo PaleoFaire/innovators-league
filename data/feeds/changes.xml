@@ -5,10 +5,18 @@
   <link>https://paleofaire.github.io/innovators-league/changes.html</link>
   <description>New companies, status changes and funding updates in the ROS Innovators League database, from the daily data sync.</description>
   <language>en-us</language>
-  <lastBuildDate>Mon, 21 Dec 2026 06:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Tue, 22 Dec 2026 06:00:00 GMT</lastBuildDate>
   <atom:link href="https://paleofaire.github.io/innovators-league/data/feeds/changes.xml" rel="self" type="application/rss+xml"/>
   <docs>https://www.rssboard.org/rss-specification</docs>
   <generator>scripts/build_feeds.py</generator>
+  <item>
+    <title>25 companies added to the database</title>
+    <link>https://paleofaire.github.io/innovators-league/changes.html</link>
+    <description>Includes 1AU Technologies, American Advanced Materials, Catharos, Eagle Wireless, Endolith, Feather Robotics, Folio Photonics, Foundation Alloy, General Flash, Impact Space Expedition &amp;amp; Exploration (iSEE), IonKraft, LionsBot, Lore Space, Minoic Intelligence, Modvion, ORCA Computing, Ocean Atomics, Optivolt, Princeton Critical Minerals, QphoX, Reflection Robotics, Tera AI, Terrion, Tesser Atomics and The Fourth Law.</description>
+    <category>New company</category>
+    <guid isPermaLink="false">tag:paleofaire.github.io,2026:innovators-league/changes/added-batch/2026-12-22</guid>
+    <pubDate>Tue, 22 Dec 2026 06:00:00 GMT</pubDate>
+  </item>
   <item>
     <title>Monarch Quantum raised a $40M convertible note from Quantinuum, with an option for $20M more, taking equity…</title>
     <link>https://paleofaire.github.io/innovators-league/company.html?slug=monarch-quantum</link>
@@ -868,15 +876,6 @@
     <category>New company</category>
     <category>Defense &amp; Security</category>
     <guid isPermaLink="false">tag:paleofaire.github.io,2026:innovators-league/changes/added/Firehawk%20Defense/2026-11-05</guid>
-    <pubDate>Thu, 05 Nov 2026 06:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>NVision Quantum added to the database (Biotech &amp; Health)</title>
-    <link>https://paleofaire.github.io/innovators-league/company.html?slug=nvision-quantum</link>
-    <description>MRI shows anatomy; hyperpolarization shows metabolism, amplifying molecular signals thousands of times. Watching tumors eat in real time could catch cancer w...</description>
-    <category>New company</category>
-    <category>Biotech &amp; Health</category>
-    <guid isPermaLink="false">tag:paleofaire.github.io,2026:innovators-league/changes/added/NVision%20Quantum/2026-11-05</guid>
     <pubDate>Thu, 05 Nov 2026 06:00:00 GMT</pubDate>
   </item>
 </channel>

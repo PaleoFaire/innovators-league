@@ -7206,6 +7206,131 @@
       "thesisCluster": ""
     },
     {
+      "id": "Lore Space",
+      "sector": "Space & Aerospace",
+      "thesisCluster": ""
+    },
+    {
+      "id": "1AU Technologies",
+      "sector": "Defense & Security",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Terrion",
+      "sector": "Climate & Energy",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Catharos",
+      "sector": "Climate & Energy",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Tera AI",
+      "sector": "Drones & Autonomous",
+      "thesisCluster": ""
+    },
+    {
+      "id": "QphoX",
+      "sector": "Quantum Computing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "ORCA Computing",
+      "sector": "Quantum Computing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Impact Space Expedition & Exploration (iSEE)",
+      "sector": "Space & Aerospace",
+      "thesisCluster": ""
+    },
+    {
+      "id": "LionsBot",
+      "sector": "Robotics & Manufacturing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Modvion",
+      "sector": "Climate & Energy",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Folio Photonics",
+      "sector": "Chips & Semiconductors",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Eagle Wireless",
+      "sector": "Chips & Semiconductors",
+      "thesisCluster": ""
+    },
+    {
+      "id": "IonKraft",
+      "sector": "Robotics & Manufacturing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Reflection Robotics",
+      "sector": "Robotics & Manufacturing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Minoic Intelligence",
+      "sector": "Robotics & Manufacturing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "General Flash",
+      "sector": "Climate & Energy",
+      "thesisCluster": ""
+    },
+    {
+      "id": "American Advanced Materials",
+      "sector": "Climate & Energy",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Princeton Critical Minerals",
+      "sector": "Climate & Energy",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Foundation Alloy",
+      "sector": "Robotics & Manufacturing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Endolith",
+      "sector": "Climate & Energy",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Feather Robotics",
+      "sector": "Robotics & Manufacturing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Tesser Atomics",
+      "sector": "Nuclear Energy",
+      "thesisCluster": ""
+    },
+    {
+      "id": "The Fourth Law",
+      "sector": "Defense & Security",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Optivolt",
+      "sector": "Climate & Energy",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Ocean Atomics",
+      "sector": "Nuclear Energy",
+      "thesisCluster": ""
+    },
+    {
       "id": "SpaceX-alumni-hub",
       "sector": "alumni",
       "thesisCluster": ""
@@ -7964,6 +8089,11 @@
     },
     {
       "src": "PsiQuantum",
+      "dst": "QuiX Quantum",
+      "type": "competitor"
+    },
+    {
+      "src": "ORCA Computing",
       "dst": "QuiX Quantum",
       "type": "competitor"
     },
@@ -12422,9 +12552,9 @@
     }
   ],
   "counts": {
-    "total_nodes": 1448,
-    "total_edges": 904,
-    "competitor_edges": 187,
+    "total_nodes": 1472,
+    "total_edges": 905,
+    "competitor_edges": 188,
     "thesis_edges": 663,
     "alumni_edges": 54
   }

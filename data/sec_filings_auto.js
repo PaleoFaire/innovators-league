@@ -1,6 +1,10 @@
 // Auto-updated SEC filings from EDGAR
-// Last updated: 2026-12-21 14:39:20 UTC
+// Last updated: 2026-12-22 13:43:09 UTC
 const SEC_FILINGS_LIVE = [
+  { company: "Palantir Technologies", form: "4", date: "2026-12-21", description: "xslF345X06/wk-form4_1797901421.xml", isIPO: false, ticker: "PLTR" },
+  { company: "Oklo", form: "4", date: "2026-12-21", description: "xslF345X06/wk-form4_1797887452.xml", isIPO: false, ticker: "OKLO" },
+  { company: "IonQ", form: "8-K", date: "2026-12-21", description: "bakkt_amendedxandxrestat.htm", isIPO: false, ticker: "IONQ" },
+  { company: "D-Wave Quantum", form: "4", date: "2026-12-21", description: "xslF345X06/wk-form4_1797900554.xml", isIPO: false, ticker: "QBTS" },
   { company: "AST SpaceMobile", form: "8-K", date: "2026-12-18", description: "form8-k.htm", isIPO: false, ticker: "ASTS" },
   { company: "LanzaTech", form: "4", date: "2026-12-18", description: "xslF345X06/wk-form4_1797627813.xml", isIPO: false, ticker: "LNZA" },
   { company: "Astera Labs", form: "4", date: "2026-12-18", description: "xslF345X06/primary_doc.xml", isIPO: false, ticker: "ALAB" },
@@ -47,8 +51,4 @@ const SEC_FILINGS_LIVE = [
   { company: "Momentus", form: "8-K", date: "2026-12-04", description: "tm2631214d1_8k.htm", isIPO: false, ticker: "MNTS" },
   { company: "IonQ", form: "4", date: "2026-12-04", description: "xslF345X06/wk-form4_1796415424.xml", isIPO: false, ticker: "IONQ" },
   { company: "D-Wave Quantum", form: "4", date: "2026-12-04", description: "xslF345X06/wk-form4_1796420411.xml", isIPO: false, ticker: "QBTS" },
-  { company: "Archer Aviation", form: "8-K", date: "2026-12-04", description: "achr-20261203.htm", isIPO: false, ticker: "ACHR" },
-  { company: "Palantir Technologies", form: "4", date: "2026-12-03", description: "xslF345X06/wk-form4_1796346326.xml", isIPO: false, ticker: "PLTR" },
-  { company: "Palantir Technologies", form: "4", date: "2026-12-03", description: "xslF345X06/wk-form4_1796346242.xml", isIPO: false, ticker: "PLTR" },
-  { company: "Oklo", form: "4", date: "2026-12-03", description: "xslF345X06/wk-form4_1796332223.xml", isIPO: false, ticker: "OKLO" },
 ];
