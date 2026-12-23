@@ -1,115 +1,115 @@
 {
-  "totalMarketCap": "$6.25T",
+  "totalMarketCap": "$6.26T",
   "companiesTracked": 34,
   "sectorPerformance": {
     "ai": {
       "gainers": 0,
       "losers": 1,
-      "avg_change": -1.34,
+      "avg_change": -0.62,
       "count": 1
     },
     "space": {
       "gainers": 2,
       "losers": 6,
-      "avg_change": -2.63,
+      "avg_change": -3.44,
       "count": 8
     },
     "autonomous": {
-      "gainers": 2,
-      "losers": 5,
-      "avg_change": -0.16,
+      "gainers": 3,
+      "losers": 4,
+      "avg_change": -0.7,
       "count": 7
     },
     "nuclear": {
       "gainers": 0,
       "losers": 3,
-      "avg_change": -7.35,
+      "avg_change": -8.32,
       "count": 3
     },
     "climate": {
       "gainers": 1,
       "losers": 3,
-      "avg_change": -4.19,
+      "avg_change": -5.96,
       "count": 4
     },
     "quantum": {
       "gainers": 0,
       "losers": 3,
-      "avg_change": -9.35,
+      "avg_change": -10.4,
       "count": 3
     },
     "biotech": {
       "gainers": 0,
       "losers": 3,
-      "avg_change": -3.9,
+      "avg_change": -3.99,
       "count": 3
     },
     "transportation": {
       "gainers": 1,
       "losers": 1,
-      "avg_change": -2.08,
+      "avg_change": -2.52,
       "count": 2
     },
     "chips": {
       "gainers": 0,
       "losers": 3,
-      "avg_change": -6.27,
+      "avg_change": -5.86,
       "count": 3
     }
   },
   "topGainers": [
-    [
-      "DRSHF",
-      "DroneShield",
-      14.29
-    ],
     [
       "ASRHF",
       "Astroscale",
       14.23
     ],
     [
+      "DRSHF",
+      "DroneShield",
+      10.29
+    ],
+    [
       "LNZA",
       "LanzaTech",
-      3.97
+      1.99
+    ],
+    [
+      "277810.KQ",
+      "Rainbow Robotics",
+      0.57
     ],
     [
       "9348.T",
       "ispace",
-      3.27
-    ],
-    [
-      "IDEAFORGE.NS",
-      "ideaForge",
-      2.76
+      0.29
     ]
   ],
   "topLosers": [
     [
-      "ASTS",
-      "AST SpaceMobile",
-      -7.92
+      "SLDP",
+      "Solid Power",
+      -9.21
     ],
     [
-      "LUNR",
-      "Intuitive Machines",
-      -8.15
+      "SMR",
+      "NuScale Power",
+      -9.3
     ],
     [
       "IONQ",
       "IonQ",
-      -9.24
+      -9.74
     ],
     [
       "QBTS",
       "D-Wave Quantum",
-      -9.39
+      -10.58
     ],
     [
       "RGTI",
       "Rigetti Computing",
-      -9.43
+      -10.88
     ]
   ],
-  "lastUpdated": "2026-12-22 19:59:56"
+  "lastUpdated": "2026-12-23 07:21:17"
 }
