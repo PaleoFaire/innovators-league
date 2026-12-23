@@ -1,6 +1,12 @@
 // Auto-updated SEC filings from EDGAR
-// Last updated: 2026-12-22 13:43:09 UTC
+// Last updated: 2026-12-23 13:23:00 UTC
 const SEC_FILINGS_LIVE = [
+  { company: "BlackSky Technology", form: "4", date: "2026-12-22", description: "xslF345X06/wk-form4_1797977010.xml", isIPO: false, ticker: "BKSY" },
+  { company: "BlackSky Technology", form: "4", date: "2026-12-22", description: "xslF345X06/wk-form4_1797976943.xml", isIPO: false, ticker: "BKSY" },
+  { company: "BlackSky Technology", form: "4", date: "2026-12-22", description: "xslF345X06/wk-form4_1797976875.xml", isIPO: false, ticker: "BKSY" },
+  { company: "Oklo", form: "4", date: "2026-12-22", description: "xslF345X06/wk-form4_1797974386.xml", isIPO: false, ticker: "OKLO" },
+  { company: "C3.ai", form: "4", date: "2026-12-22", description: "xslF345X06/wk-form4_1797983942.xml", isIPO: false, ticker: "AI" },
+  { company: "UiPath", form: "4", date: "2026-12-22", description: "xslF345X06/primarydocument.xml", isIPO: false, ticker: "PATH" },
   { company: "Palantir Technologies", form: "4", date: "2026-12-21", description: "xslF345X06/wk-form4_1797901421.xml", isIPO: false, ticker: "PLTR" },
   { company: "Oklo", form: "4", date: "2026-12-21", description: "xslF345X06/wk-form4_1797887452.xml", isIPO: false, ticker: "OKLO" },
   { company: "IonQ", form: "8-K", date: "2026-12-21", description: "bakkt_amendedxandxrestat.htm", isIPO: false, ticker: "IONQ" },
@@ -45,10 +51,4 @@ const SEC_FILINGS_LIVE = [
   { company: "D-Wave Quantum", form: "8-K", date: "2026-12-08", description: "qbts-20261204.htm", isIPO: false, ticker: "QBTS" },
   { company: "Recursion Pharmaceuticals", form: "4", date: "2026-12-08", description: "xslF345X06/wk-form4_1796772505.xml", isIPO: false, ticker: "RXRX" },
   { company: "Oklo", form: "4", date: "2026-12-07", description: "xslF345X06/wk-form4_1796679057.xml", isIPO: false, ticker: "OKLO" },
-  { company: "Centrus Energy", form: "8-K", date: "2026-12-07", description: "leu-20261207.htm", isIPO: false, ticker: "LEU" },
-  { company: "Rigetti Computing", form: "8-K", date: "2026-12-07", description: "tm2631351d1_8k.htm", isIPO: false, ticker: "RGTI" },
-  { company: "Rocket Lab", form: "4", date: "2026-12-04", description: "xslF345X06/edgardoc.xml", isIPO: false, ticker: "RKLB" },
-  { company: "Momentus", form: "8-K", date: "2026-12-04", description: "tm2631214d1_8k.htm", isIPO: false, ticker: "MNTS" },
-  { company: "IonQ", form: "4", date: "2026-12-04", description: "xslF345X06/wk-form4_1796415424.xml", isIPO: false, ticker: "IONQ" },
-  { company: "D-Wave Quantum", form: "4", date: "2026-12-04", description: "xslF345X06/wk-form4_1796420411.xml", isIPO: false, ticker: "QBTS" },
 ];

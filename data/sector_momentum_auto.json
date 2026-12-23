@@ -1,72 +1,39 @@
 [
   {
     "sector": "AI & Software",
-    "momentum": 55,
-    "trend": "accelerating",
+    "momentum": 50,
+    "trend": "steady",
     "catalysts": [
       "OpenAI is loosening restrictions on its models for cybersecu",
       "OpenAI wants partners for GPT-Ada, a powerful unreleased AI",
-      "OpenAI\u2019s AI agents were told to optimize chips \u2014 they tried"
+      "Where Are They Now? SpaceX And Anthropic Up As 2026 Winds Do"
     ],
     "fundingQ": "$11.0B",
     "components": {
       "funding": 100,
-      "news": 40,
+      "news": 20,
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-22"
-  },
-  {
-    "sector": "Space & Aerospace",
-    "momentum": 55,
-    "trend": "steady",
-    "catalysts": [
-      "Spacex starship flight 16 booster catch success",
-      "SpaceX Super Heavy Booster Heads to Launch Pad",
-      "ALL SPACEX Investors Must Know Elon\u2019s Grok 5 Master Plan (10"
-    ],
-    "fundingQ": "$1.2B",
-    "components": {
-      "funding": 51,
-      "news": 70,
-      "hiring": 0,
-      "market": 100
-    },
-    "lastUpdated": "2026-12-22"
-  },
-  {
-    "sector": "Transportation",
-    "momentum": 54,
-    "trend": "steady",
-    "catalysts": [
-      "Podcast: Rivian autonomy, Lucid Gravity GT-S, Tesla-SpaceX m"
-    ],
-    "fundingQ": "$3.0B",
-    "components": {
-      "funding": 100,
-      "news": 5,
-      "hiring": 0,
-      "market": 90
-    },
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-23"
   },
   {
     "sector": "Robotics & Manufacturing",
-    "momentum": 48,
+    "momentum": 49,
     "trend": "steady",
     "catalysts": [
-      "Tesla claims zero Robotaxi injuries, but Waymo&#8217;s rules",
-      "Waymo Partners with San Francisco 49ers"
+      "The Waymo Wars Are Just Beginning",
+      "From 5 Cities to 15: How Waymo Scaled in 2026",
+      "Tesla claims zero Robotaxi injuries, but Waymo&#8217;s rules"
     ],
     "fundingQ": "$5.6B",
     "components": {
       "funding": 100,
-      "news": 10,
+      "news": 15,
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-23"
   },
   {
     "sector": "Supersonic & Hypersonic",
@@ -83,11 +50,45 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-23"
+  },
+  {
+    "sector": "Transportation",
+    "momentum": 36,
+    "trend": "steady",
+    "catalysts": [
+      "Podcast: Rivian autonomy, Lucid Gravity GT-S, Tesla-SpaceX m"
+    ],
+    "fundingQ": "$3.0B",
+    "components": {
+      "funding": 100,
+      "news": 5,
+      "hiring": 0,
+      "market": 0
+    },
+    "lastUpdated": "2026-12-23"
+  },
+  {
+    "sector": "Space & Aerospace",
+    "momentum": 29,
+    "trend": "steady",
+    "catalysts": [
+      "NASA to Cover US Spacewalks to Fix Thermal Issue, Replace Pu",
+      "SpaceX recovered Starship and its booster together for the f",
+      "Can the US leash Elon Musk before SpaceX eats the Pentagon?"
+    ],
+    "fundingQ": "$1.2B",
+    "components": {
+      "funding": 51,
+      "news": 45,
+      "hiring": 0,
+      "market": 0
+    },
+    "lastUpdated": "2026-12-23"
   },
   {
     "sector": "Nuclear Energy",
-    "momentum": 32,
+    "momentum": 25,
     "trend": "rising",
     "catalysts": [
       "TerraPower&#039;s novel reactor is a big test for the nuclea"
@@ -97,30 +98,48 @@
       "funding": 67,
       "news": 5,
       "hiring": 0,
-      "market": 35
+      "market": 0
     },
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-23"
   },
   {
     "sector": "Defense & Security",
-    "momentum": 22,
+    "momentum": 19,
     "trend": "declining",
     "catalysts": [
+      "Can the US leash Elon Musk before SpaceX eats the Pentagon?",
       "\u2018We call the shots\u2019: SpaceX can\u2019t limit Pentagon\u2019s service,",
       "Spending Isn\u2019t Deterrence: Fixing Germany\u2019s Procurement Mach"
     ],
     "fundingQ": "$600M",
     "components": {
       "funding": 18,
+      "news": 15,
+      "hiring": 0,
+      "market": 44
+    },
+    "lastUpdated": "2026-12-23"
+  },
+  {
+    "sector": "Drones & Autonomous",
+    "momentum": 12,
+    "trend": "declining",
+    "catalysts": [
+      "From 5 Cities to 15: How Waymo Scaled in 2026",
+      "Can the US leash Elon Musk before SpaceX eats the Pentagon?"
+    ],
+    "fundingQ": "$0M",
+    "components": {
+      "funding": 0,
       "news": 10,
       "hiring": 0,
-      "market": 64
+      "market": 50
     },
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-23"
   },
   {
     "sector": "Climate & Energy",
-    "momentum": 17,
+    "momentum": 12,
     "trend": "declining",
     "catalysts": [
       "Where Are They Now? SpaceX And Anthropic Up As 2026 Winds Do"
@@ -130,25 +149,26 @@
       "funding": 32,
       "news": 5,
       "hiring": 0,
-      "market": 25
+      "market": 0
     },
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-23"
   },
   {
-    "sector": "Biotech & Health",
-    "momentum": 14,
+    "sector": "Housing & Construction",
+    "momentum": 12,
     "trend": "declining",
     "catalysts": [
-      "Anthropic\u2019s Claude Still Falls for Old Jailbreak Exploits"
+      "NASA to Cover US Spacewalks to Fix Thermal Issue, Replace Pu",
+      "SpaceX recovered Starship and its booster together for the f"
     ],
     "fundingQ": "$0M",
     "components": {
       "funding": 0,
-      "news": 5,
+      "news": 10,
       "hiring": 0,
-      "market": 64
+      "market": 50
     },
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-23"
   },
   {
     "sector": "Consumer Tech",
@@ -165,39 +185,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-22"
-  },
-  {
-    "sector": "Drones & Autonomous",
-    "momentum": 11,
-    "trend": "declining",
-    "catalysts": [
-      "OpenAI\u2019s AI agents were told to optimize chips \u2014 they tried"
-    ],
-    "fundingQ": "$0M",
-    "components": {
-      "funding": 0,
-      "news": 5,
-      "hiring": 0,
-      "market": 50
-    },
-    "lastUpdated": "2026-12-22"
-  },
-  {
-    "sector": "Housing & Construction",
-    "momentum": 10,
-    "trend": "declining",
-    "catalysts": [
-      "Active housing & construction ecosystem"
-    ],
-    "fundingQ": "$0M",
-    "components": {
-      "funding": 0,
-      "news": 0,
-      "hiring": 0,
-      "market": 50
-    },
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-23"
   },
   {
     "sector": "Ocean & Maritime",
@@ -213,7 +201,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-23"
   },
   {
     "sector": "Infrastructure & Logistics",
@@ -229,29 +217,43 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-23"
   },
   {
-    "sector": "Chips & Semiconductors",
-    "momentum": 8,
+    "sector": "Biotech & Health",
+    "momentum": 1,
     "trend": "declining",
     "catalysts": [
-      "OpenAI\u2019s AI agents were told to optimize chips \u2014 they tried",
-      "ALL SPACEX Investors Must Know These TeraFab Shocking SECRET",
-      "Spacex Wins by Nearly Monopolizing Latest and Greatest Chips"
+      "Anthropic\u2019s Claude Still Falls for Old Jailbreak Exploits"
     ],
     "fundingQ": "$0M",
     "components": {
       "funding": 0,
-      "news": 15,
+      "news": 5,
       "hiring": 0,
-      "market": 23
+      "market": 0
     },
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-23"
+  },
+  {
+    "sector": "Chips & Semiconductors",
+    "momentum": 0,
+    "trend": "declining",
+    "catalysts": [
+      "Active chips & semiconductors ecosystem"
+    ],
+    "fundingQ": "$0M",
+    "components": {
+      "funding": 0,
+      "news": 0,
+      "hiring": 0,
+      "market": 0
+    },
+    "lastUpdated": "2026-12-23"
   },
   {
     "sector": "Quantum Computing",
-    "momentum": 7,
+    "momentum": 0,
     "trend": "declining",
     "catalysts": [
       "Active quantum computing ecosystem"
@@ -261,8 +263,8 @@
       "funding": 0,
       "news": 0,
       "hiring": 0,
-      "market": 37
+      "market": 0
     },
-    "lastUpdated": "2026-12-22"
+    "lastUpdated": "2026-12-23"
   }
 ]

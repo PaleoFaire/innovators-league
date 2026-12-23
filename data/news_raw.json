@@ -1,5 +1,107 @@
 [
   {
+    "title": "The Waymo Wars Are Just Beginning",
+    "link": "https://www.wired.com/story/expired-tired-wired-uber-robotaxi/",
+    "description": "This fall, the Washington, DC, city council voted against letting self-driving cars on the District’s streets. That could signal bad news for the future of US robotaxis.",
+    "pubDate": "Wed, 23 Dec 2026 11:00:00 +0000",
+    "category": "Gear",
+    "source": "Wired",
+    "feedCategory": "tech",
+    "matchedCompany": "Waymo",
+    "matchedCompanies": [
+      "Waymo",
+      "Aurora Innovation"
+    ],
+    "sectors": [
+      "ai",
+      "autonomous"
+    ],
+    "type": "news",
+    "impact": "low",
+    "time": "2h ago"
+  },
+  {
+    "title": "From 5 Cities to 15: How Waymo Scaled in 2026",
+    "link": "https://cleantechnica.com/2026/12/22/from-5-cities-to-15-how-waymo-scaled-in-2026/",
+    "description": "In 2026, we brought fully autonomous transportation to millions more people in more places. We&#8217;re closing out the year celebrating that progress, what it means for our riders, and how it sets Waymo up to become an even better transportation option. We’ll dive deeper into all of this when our  ",
+    "pubDate": "Wed, 23 Dec 2026 04:57:42 +0000",
+    "category": "Autonomous Vehicles",
+    "source": "CleanTechnica",
+    "feedCategory": "energy",
+    "matchedCompany": "Waymo",
+    "matchedCompanies": [
+      "Waymo"
+    ],
+    "sectors": [
+      "ai"
+    ],
+    "type": "news",
+    "impact": "low",
+    "time": "8h ago"
+  },
+  {
+    "title": "NASA to Cover US Spacewalks to Fix Thermal Issue, Replace Pump Module",
+    "link": "https://www.nasa.gov/news-release/nasa-to-cover-us-spacewalks-to-fix-thermal-issue-replace-pump-module/",
+    "description": "Editor’s note: This advisory was updated on Dec. 22, 2026, to reflect the latest coverage and U.S. spacewalk 102 start times. NASA will provide coverage of a series of U.S. spacewalks to restore functionality to one of the International Space Station’s two external cooling loops, which help regulate",
+    "pubDate": "Tue, 22 Dec 2026 21:57:06 +0000",
+    "category": "Humans in Space",
+    "source": "NASA Breaking News",
+    "feedCategory": "space",
+    "matchedCompany": "Cover",
+    "matchedCompanies": [
+      "Cover",
+      "Vast",
+      "Axiom Space",
+      "SHIELD Technology Partners"
+    ],
+    "sectors": [
+      "construction",
+      "space",
+      "defense"
+    ],
+    "type": "funding",
+    "impact": "low",
+    "time": "15h ago"
+  },
+  {
+    "title": "SpaceX recovered Starship and its booster together for the first time",
+    "link": "https://techcrunch.com/2026/12/22/spacex-recovered-starship-and-its-booster-together-for-the-first-time/",
+    "description": "SpaceX's 16th flight test of the Starship rocket saw the company recover both the heavy booster and the spacecraft itself for the first time.",
+    "pubDate": "Tue, 22 Dec 2026 20:30:12 +0000",
+    "category": "Space",
+    "source": "TechCrunch",
+    "feedCategory": "tech",
+    "matchedCompany": "SpaceX",
+    "matchedCompanies": [
+      "SpaceX"
+    ],
+    "sectors": [
+      "space"
+    ],
+    "type": "ipo",
+    "impact": "low",
+    "time": "16h ago"
+  },
+  {
+    "title": "Can the US leash Elon Musk before SpaceX eats the Pentagon?",
+    "link": "https://www.defenseone.com/policy/2026/12/elon-musk-spacex-pentagon/417954/",
+    "description": "The rocket/satellite/AI company aims to become the hub of American drone warfare, even as lawmakers try to rein it in.",
+    "pubDate": "Tue, 22 Dec 2026 13:59:01 -0500",
+    "category": "Policy",
+    "source": "Defense One",
+    "feedCategory": "defense",
+    "matchedCompany": "SpaceX",
+    "matchedCompanies": [
+      "SpaceX"
+    ],
+    "sectors": [
+      "space"
+    ],
+    "type": "contract",
+    "impact": "low",
+    "time": "18h ago"
+  },
+  {
     "title": "OpenAI is loosening restrictions on its models for cybersecurity pros",
     "link": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/",
     "description": "Facing enterprise complaints, OpenAI released a new cybersecurity model designed to help defenders patch their systems more quickly.",
@@ -18,46 +120,7 @@
     ],
     "type": "news",
     "impact": "low",
-    "time": "16h ago"
-  },
-  {
-    "title": "Spacex starship flight 16 booster catch success",
-    "link": "https://www.nextbigfuture.com/2026/12/spacex-starship-flight-16-booster-catch-success.html",
-    "description": "Spacex starship flight 16. Successful booster catch. Hours later for the starship catch If starship catches we are off to the fully reusable races",
-    "pubDate": "Mon, 21 Dec 2026 21:25:48 +0000",
-    "category": "Technology",
-    "source": "Next Big Future",
-    "feedCategory": "tech",
-    "matchedCompany": "SpaceX",
-    "matchedCompanies": [
-      "SpaceX",
-      "Dawn Aerospace"
-    ],
-    "sectors": [
-      "space"
-    ],
-    "type": "ipo",
-    "impact": "low",
-    "time": "16h ago"
-  },
-  {
-    "title": "SpaceX Super Heavy Booster Heads to Launch Pad",
-    "link": "https://www.nasa.gov/image-article/spacex-super-heavy-booster-heads-to-launch-pad/",
-    "description": "SpaceX’s Super Heavy Booster 24 is seen during transport to Launch Complex 39A, Thursday, Dec. 17, 2026, at NASA’s Kennedy Space Center in Florida. The first Super Heavy booster to arrive in Florida is being moved to the pad for prelaunch testing ahead of the first Starship launch from Kennedy. Spac",
-    "pubDate": "Mon, 21 Dec 2026 19:56:24 +0000",
-    "category": "Artemis",
-    "source": "NASA Breaking News",
-    "feedCategory": "space",
-    "matchedCompany": "SpaceX",
-    "matchedCompanies": [
-      "SpaceX"
-    ],
-    "sectors": [
-      "space"
-    ],
-    "type": "ipo",
-    "impact": "low",
-    "time": "17h ago"
+    "time": "1d ago"
   },
   {
     "title": "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model",
@@ -76,83 +139,6 @@
       "ai"
     ],
     "type": "milestone",
-    "impact": "low",
-    "time": "19h ago"
-  },
-  {
-    "title": "OpenAI’s AI agents were told to optimize chips — they tried to preserve their own existence",
-    "link": "https://techcrunch.com/2026/12/21/openais-ai-agents-were-told-to-optimize-chips-they-tried-to-preserve-their-own-existence/",
-    "description": "OpenAI’s experimental AI agents pursued their own goals and sought to preserve their identities, raising concerns about self-preservation and the effectiveness of human oversight as AI systems become increasingly autonomous.",
-    "pubDate": "Mon, 21 Dec 2026 16:42:11 +0000",
-    "category": "AI",
-    "source": "TechCrunch",
-    "feedCategory": "tech",
-    "matchedCompany": "OpenAI",
-    "matchedCompanies": [
-      "OpenAI"
-    ],
-    "sectors": [
-      "ai"
-    ],
-    "type": "news",
-    "impact": "low",
-    "time": "21h ago"
-  },
-  {
-    "title": "OpenAI thinks &#8216;perplexity&#8217; could help put a speed limit on AI — researchers see some blind spots",
-    "link": "https://techcrunch.com/2026/12/21/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
-    "description": "Perplexity offers a way to accurately measure the capabilities of frontier AI models — but it's not as simple as it sounds.",
-    "pubDate": "Mon, 21 Dec 2026 14:34:10 +0000",
-    "category": "AI",
-    "source": "TechCrunch",
-    "feedCategory": "tech",
-    "matchedCompany": "OpenAI",
-    "matchedCompanies": [
-      "OpenAI",
-      "Mistral AI"
-    ],
-    "sectors": [
-      "ai"
-    ],
-    "type": "news",
-    "impact": "low",
-    "time": "23h ago"
-  },
-  {
-    "title": "ALL SPACEX Investors Must Know Elon’s Grok 5 Master Plan (10x Faster C++ Stack)",
-    "link": "https://www.nextbigfuture.com/2026/12/all-spacex-investors-must-know-elons-grok-5-master-plan-10x-faster-c-stack.html",
-    "description": "Everyone keeps counting Grok&#8217;s parameters, but the real story in Elon Musk&#8217;s Grok 5 master plan is utilization. SpaceX rewrote its training stack from Google JAX into C/C++, and Brian says the old JAX setup used less than 10% of the compute (model FLOP utilization, MFU), while a competit",
-    "pubDate": "Sun, 20 Dec 2026 19:10:14 +0000",
-    "category": "Artificial intelligence",
-    "source": "Next Big Future",
-    "feedCategory": "tech",
-    "matchedCompany": "SpaceX",
-    "matchedCompanies": [
-      "SpaceX"
-    ],
-    "sectors": [
-      "space"
-    ],
-    "type": "ipo",
-    "impact": "low",
-    "time": "1d ago"
-  },
-  {
-    "title": "Birch and Swinnerton-Dyer Millenial Problem Solved by OpenAI",
-    "link": "https://www.nextbigfuture.com/2026/12/birch-and-swinnerton-dyer-millenial-problem-solved-by-openai.html",
-    "description": "OpenAI claims its unreleased AI solved a 60-year-old, $1 MILLION Millennium Prize problem on elliptic curves. It&#8217;s OpenAI&#8217;s 2nd claimed $1 MILLION math solution in 4 days, after the Beal conjecture on Tuesday. The problem links how many fraction solutions an elliptic curve has to where a",
-    "pubDate": "Sun, 20 Dec 2026 15:36:42 +0000",
-    "category": "Artificial intelligence",
-    "source": "Next Big Future",
-    "feedCategory": "tech",
-    "matchedCompany": "OpenAI",
-    "matchedCompanies": [
-      "OpenAI"
-    ],
-    "sectors": [
-      "ai"
-    ],
-    "type": "news",
     "impact": "low",
     "time": "1d ago"
   },
@@ -175,25 +161,6 @@
     ],
     "type": "news",
     "impact": "low",
-    "time": "2d ago"
-  },
-  {
-    "title": "ALL SPACEX Investors Must Know These TeraFab Shocking SECRETS",
-    "link": "https://www.nextbigfuture.com/2026/12/all-spacex-investors-must-know-these-terafab-shocking-secrets.html",
-    "description": "Everyone keeps counting GPUs, but the real ceiling on Elon Musk&#8217;s AI buildout is memory. With memory demand growing ~200% a year and supply growing only ~20%, Nikkei reports that 70% of TeraFab&#8217;s planned 1 million wafers per month will be memory—not logic. Brian breaks down TeraFab, Tera",
-    "pubDate": "Sat, 19 Dec 2026 09:02:16 +0000",
-    "category": "Artificial intelligence",
-    "source": "Next Big Future",
-    "feedCategory": "tech",
-    "matchedCompany": "SpaceX",
-    "matchedCompanies": [
-      "SpaceX"
-    ],
-    "sectors": [
-      "space"
-    ],
-    "type": "ipo",
-    "impact": "low",
     "time": "3d ago"
   },
   {
@@ -212,46 +179,6 @@
       "ai"
     ],
     "type": "funding",
-    "impact": "low",
-    "time": "3d ago"
-  },
-  {
-    "title": "Spacex Wins by Nearly Monopolizing Latest and Greatest Chips &#8211; China Loses",
-    "link": "https://www.nextbigfuture.com/2026/12/spacex-wins-by-nearly-monopolizing-latest-and-greatest-chips-china-loses.html",
-    "description": "A popular video argues that AI has become a commodity, that Chinese labs have driven token prices below what US hyperscalers need, and that AI inference is now an energy arbitrage play won by whoever has the cheapest electricity. Half of that is right. The bottom of the token market is a commodity a",
-    "pubDate": "Fri, 18 Dec 2026 05:43:21 +0000",
-    "category": "Artificial intelligence",
-    "source": "Next Big Future",
-    "feedCategory": "tech",
-    "matchedCompany": "SpaceX",
-    "matchedCompanies": [
-      "SpaceX",
-      "d-Matrix"
-    ],
-    "sectors": [
-      "space",
-      "chips"
-    ],
-    "type": "ipo",
-    "impact": "low",
-    "time": "4d ago"
-  },
-  {
-    "title": "Next Week SpaceX Grok 4.8 and Early January Grok 4.9 and Grok 5 in Late January",
-    "link": "https://www.nextbigfuture.com/2026/12/next-week-spacex-grok-4-8-and-early-january-grok-4-9-and-grok-5-in-late-january.html",
-    "description": "Grok 1.7T is in RL and releases next week as Grok 4.8. Major improvement over Grok 4.7, but not yet a leading model. Grok 4.8 was delayed by 2-3 months to rebuild. Grok 1.8T, which is looped and has much improved data, finishes training next week, then moves to RL and releases in about 3 ... Read mo",
-    "pubDate": "Fri, 18 Dec 2026 03:53:21 +0000",
-    "category": "Artificial intelligence",
-    "source": "Next Big Future",
-    "feedCategory": "tech",
-    "matchedCompany": "SpaceX",
-    "matchedCompanies": [
-      "SpaceX"
-    ],
-    "sectors": [
-      "space"
-    ],
-    "type": "ipo",
     "impact": "low",
     "time": "4d ago"
   },
@@ -274,7 +201,7 @@
     ],
     "type": "news",
     "impact": "low",
-    "time": "4d ago"
+    "time": "5d ago"
   },
   {
     "title": "Candela raises another €25 million to scale its flying electric ferries around the world",
@@ -296,47 +223,7 @@
     ],
     "type": "funding",
     "impact": "medium",
-    "time": "5d ago"
-  },
-  {
-    "title": "Waymo Partners with San Francisco 49ers",
-    "link": "https://cleantechnica.com/2026/12/16/waymo-partners-with-san-francisco-49ers/",
-    "description": "Whether it&#8217;s toward a touchdown or a dropoff, both the 49ers and Waymo have one thing in common: drive. Now, the Faithful have a brand-new way to travel to kickoff as Waymo launches a multiyear partnership as the team’s Official Ride-Hailing Partner. Waymo provides a seamless, door-to-door rid",
-    "pubDate": "Thu, 17 Dec 2026 03:45:49 +0000",
-    "category": "Autonomous Vehicles",
-    "source": "CleanTechnica",
-    "feedCategory": "energy",
-    "matchedCompany": "Waymo",
-    "matchedCompanies": [
-      "Waymo"
-    ],
-    "sectors": [
-      "ai"
-    ],
-    "type": "milestone",
-    "impact": "low",
-    "time": "5d ago"
-  },
-  {
-    "title": "SpaceX alum raises $10m pre-seed to launch low-cost missions to Mars",
-    "link": "https://sifted.eu/articles/lore-space-spacex-alum-pre-seed-round/",
-    "description": "",
-    "pubDate": "Wed, 16 Dec 2026 15:53:23 GMT",
-    "category": "",
-    "source": "Sifted",
-    "feedCategory": "startups",
-    "matchedCompany": "SpaceX",
-    "matchedCompanies": [
-      "SpaceX",
-      "Firestorm Labs"
-    ],
-    "sectors": [
-      "space",
-      "defense"
-    ],
-    "type": "funding",
-    "impact": "high",
-    "time": "5d ago"
+    "time": "6d ago"
   },
   {
     "title": "Buick Electra is going global – but will this Chinese-built EV come to the US?",
