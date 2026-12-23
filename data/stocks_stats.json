@@ -1,59 +1,59 @@
 {
-  "totalMarketCap": "$6.26T",
+  "totalMarketCap": "$6.37T",
   "companiesTracked": 34,
   "sectorPerformance": {
     "ai": {
-      "gainers": 0,
-      "losers": 1,
-      "avg_change": -0.62,
+      "gainers": 1,
+      "losers": 0,
+      "avg_change": 0.86,
       "count": 1
     },
     "space": {
-      "gainers": 2,
-      "losers": 6,
-      "avg_change": -3.44,
+      "gainers": 5,
+      "losers": 3,
+      "avg_change": 0.72,
       "count": 8
     },
     "autonomous": {
-      "gainers": 3,
-      "losers": 4,
-      "avg_change": -0.7,
+      "gainers": 4,
+      "losers": 3,
+      "avg_change": -0.08,
       "count": 7
     },
     "nuclear": {
-      "gainers": 0,
-      "losers": 3,
-      "avg_change": -8.32,
+      "gainers": 3,
+      "losers": 0,
+      "avg_change": 3.95,
       "count": 3
     },
     "climate": {
-      "gainers": 1,
-      "losers": 3,
-      "avg_change": -5.96,
+      "gainers": 2,
+      "losers": 2,
+      "avg_change": -1.52,
       "count": 4
     },
     "quantum": {
       "gainers": 0,
       "losers": 3,
-      "avg_change": -10.4,
+      "avg_change": -5.11,
       "count": 3
     },
     "biotech": {
       "gainers": 0,
       "losers": 3,
-      "avg_change": -3.99,
+      "avg_change": -2.25,
       "count": 3
     },
     "transportation": {
-      "gainers": 1,
-      "losers": 1,
-      "avg_change": -2.52,
+      "gainers": 2,
+      "losers": 0,
+      "avg_change": 0.97,
       "count": 2
     },
     "chips": {
-      "gainers": 0,
-      "losers": 3,
-      "avg_change": -5.86,
+      "gainers": 2,
+      "losers": 1,
+      "avg_change": 1.0,
       "count": 3
     }
   },
@@ -64,52 +64,52 @@
       14.23
     ],
     [
-      "DRSHF",
-      "DroneShield",
-      10.29
-    ],
-    [
-      "LNZA",
-      "LanzaTech",
-      1.99
-    ],
-    [
-      "277810.KQ",
-      "Rainbow Robotics",
-      0.57
-    ],
-    [
-      "9348.T",
-      "ispace",
-      0.29
-    ]
-  ],
-  "topLosers": [
-    [
-      "SLDP",
-      "Solid Power",
-      -9.21
+      "NNE",
+      "Nano Nuclear Energy",
+      8.38
     ],
     [
       "SMR",
       "NuScale Power",
-      -9.3
+      3.26
+    ],
+    [
+      "NVDA",
+      "NVIDIA",
+      2.89
+    ],
+    [
+      "ACHR",
+      "Archer Aviation",
+      2.77
+    ]
+  ],
+  "topLosers": [
+    [
+      "ASTS",
+      "AST SpaceMobile",
+      -4.98
+    ],
+    [
+      "SATL",
+      "Satellogic",
+      -5.1
     ],
     [
       "IONQ",
       "IonQ",
-      -9.74
+      -5.15
     ],
     [
-      "QBTS",
-      "D-Wave Quantum",
-      -10.58
+      "TE",
+      "T1 Energy",
+      -5.17
     ],
     [
       "RGTI",
       "Rigetti Computing",
-      -10.88
+      -5.93
     ]
   ],
-  "lastUpdated": "2026-12-23 07:21:17"
+  "lastUpdated": "2026-12-23 19:40:55"
 }
