@@ -91,10 +91,8 @@
     renderCompetitiveSection(currentCompany);
     renderIntelligenceSection(currentCompany);
     renderMarketIntelSection(currentCompany);
-    // Valuation box hidden 24 Dec 2026 at Stephen's request. Its numbers date from
-    // 13 Sep 2026 and its formula misprices companies even on current data (Zipline
-    // about $7B right after a $21.5B round). Fix the method in
-    // scripts/build_comp_sets.py before turning this back on.
+    // Valuation box hidden 24 Dec 2026 until its method is updated
+    // (scripts/build_comp_sets.py).
     // renderCompSetSection(currentCompany);
     renderFounderInsightsFeed(currentCompany);  // 🎙️ Founder Insights — verbatim quotes
     renderRelatedSection(currentCompany);
