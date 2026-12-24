@@ -121,6 +121,19 @@
     "roundCount": 2
   },
   {
+    "company": "Zipline",
+    "totalRaised": "$3.1B+",
+    "totalRaisedRaw": 3100.0,
+    "lastRound": "Funding Round",
+    "lastRoundAmount": "$1.5B",
+    "lastRoundDate": "2026-11",
+    "valuation": "$21.5B",
+    "leadInvestors": [
+      "Paradigm"
+    ],
+    "roundCount": 2
+  },
+  {
     "company": "Re:Build Manufacturing",
     "totalRaised": "$2.6B+",
     "totalRaisedRaw": 2600.0,
@@ -252,19 +265,6 @@
       "Lux Capital"
     ],
     "roundCount": 2
-  },
-  {
-    "company": "Zipline",
-    "totalRaised": "$1.63B",
-    "totalRaisedRaw": 1630.0,
-    "lastRound": "Series H",
-    "lastRoundAmount": "$200M",
-    "lastRoundDate": "2026-03",
-    "valuation": "$7.6B",
-    "leadInvestors": [
-      "Paradigm"
-    ],
-    "roundCount": 1
   },
   {
     "company": "Valar Atomics",
@@ -425,6 +425,19 @@
     "valuation": "$3.75B",
     "leadInvestors": [
       "Undisclosed"
+    ],
+    "roundCount": 1
+  },
+  {
+    "company": "Antares",
+    "totalRaised": "$1B+",
+    "totalRaisedRaw": 1000.0,
+    "lastRound": "Series D",
+    "lastRoundAmount": "$465M",
+    "lastRoundDate": "2026-12",
+    "valuation": "",
+    "leadInvestors": [
+      "Paradigm"
     ],
     "roundCount": 1
   },
@@ -729,19 +742,6 @@
       "Lux Capital"
     ],
     "roundCount": 2
-  },
-  {
-    "company": "Antares",
-    "totalRaised": "$596M",
-    "totalRaisedRaw": 596.0,
-    "lastRound": "Series D",
-    "lastRoundAmount": "$465M",
-    "lastRoundDate": "2026-12",
-    "valuation": "",
-    "leadInvestors": [
-      "Paradigm"
-    ],
-    "roundCount": 1
   },
   {
     "company": "Harbinger",
@@ -2242,6 +2242,19 @@
     "valuation": "",
     "leadInvestors": [
       "Undisclosed"
+    ],
+    "roundCount": 1
+  },
+  {
+    "company": "Rangeview",
+    "totalRaised": "$43M+",
+    "totalRaisedRaw": 43.0,
+    "lastRound": "Series A",
+    "lastRoundAmount": "$43M",
+    "lastRoundDate": "2026-12",
+    "valuation": "",
+    "leadInvestors": [
+      "Sequoia Capital"
     ],
     "roundCount": 1
   },

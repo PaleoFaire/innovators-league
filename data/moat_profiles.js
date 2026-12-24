@@ -2405,7 +2405,7 @@ const MOAT_PROFILES = [
         "evidence": "Building specialized technical team"
       }
     },
-    "moatNarrative": "Reached $1. 75B valuation in under two years from founding. Platform effects create increasing switching costs as adoption deepens.",
+    "moatNarrative": "Valued at $4.1B in October 2026, up from $1.75B in February. Platform effects create increasing switching costs as adoption deepens.",
     "keyMilestone": "$270M Series B at $1.75B valuation",
     "scalePath": "Ocean floor mapping and mining robotics; niche but critical application for subsea infrastructure with growing blue economy tailwind"
   }
