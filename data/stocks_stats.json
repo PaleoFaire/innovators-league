@@ -1,59 +1,59 @@
 {
-  "totalMarketCap": "$6.37T",
+  "totalMarketCap": "$6.43T",
   "companiesTracked": 34,
   "sectorPerformance": {
     "ai": {
       "gainers": 1,
       "losers": 0,
-      "avg_change": 0.86,
+      "avg_change": 1.01,
       "count": 1
     },
     "space": {
-      "gainers": 5,
-      "losers": 3,
-      "avg_change": 0.72,
+      "gainers": 4,
+      "losers": 4,
+      "avg_change": 0.25,
       "count": 8
     },
     "autonomous": {
       "gainers": 4,
       "losers": 3,
-      "avg_change": -0.08,
+      "avg_change": 0.62,
       "count": 7
     },
     "nuclear": {
       "gainers": 3,
       "losers": 0,
-      "avg_change": 3.95,
+      "avg_change": 4.64,
       "count": 3
     },
     "climate": {
       "gainers": 2,
       "losers": 2,
-      "avg_change": -1.52,
+      "avg_change": 2.37,
       "count": 4
     },
     "quantum": {
       "gainers": 0,
       "losers": 3,
-      "avg_change": -5.11,
+      "avg_change": -5.13,
       "count": 3
     },
     "biotech": {
       "gainers": 0,
       "losers": 3,
-      "avg_change": -2.25,
+      "avg_change": -2.06,
       "count": 3
     },
     "transportation": {
-      "gainers": 2,
-      "losers": 0,
-      "avg_change": 0.97,
+      "gainers": 1,
+      "losers": 1,
+      "avg_change": 0.0,
       "count": 2
     },
     "chips": {
-      "gainers": 2,
-      "losers": 1,
-      "avg_change": 1.0,
+      "gainers": 3,
+      "losers": 0,
+      "avg_change": 2.87,
       "count": 3
     }
   },
@@ -64,52 +64,52 @@
       14.23
     ],
     [
+      "LNZA",
+      "LanzaTech",
+      10.39
+    ],
+    [
       "NNE",
       "Nano Nuclear Energy",
-      8.38
+      8.73
     ],
     [
       "SMR",
       "NuScale Power",
-      3.26
+      4.76
     ],
     [
-      "NVDA",
-      "NVIDIA",
-      2.89
-    ],
-    [
-      "ACHR",
-      "Archer Aviation",
-      2.77
+      "DRSHF",
+      "DroneShield",
+      4.66
     ]
   ],
   "topLosers": [
     [
-      "ASTS",
-      "AST SpaceMobile",
-      -4.98
-    ],
-    [
-      "SATL",
-      "Satellogic",
-      -5.1
+      "QBTS",
+      "D-Wave Quantum",
+      -4.42
     ],
     [
       "IONQ",
       "IonQ",
-      -5.15
+      -4.56
     ],
     [
-      "TE",
-      "T1 Energy",
-      -5.17
+      "ASTS",
+      "AST SpaceMobile",
+      -5.18
     ],
     [
       "RGTI",
       "Rigetti Computing",
-      -5.93
+      -6.41
+    ],
+    [
+      "SATL",
+      "Satellogic",
+      -8.55
     ]
   ],
-  "lastUpdated": "2026-12-23 19:40:55"
+  "lastUpdated": "2026-12-24 07:32:01"
 }
