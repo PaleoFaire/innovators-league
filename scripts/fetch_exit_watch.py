@@ -42,6 +42,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 import time
@@ -56,10 +57,13 @@ DATA_JS = ROOT / "data.js"
 OUT = DATA / "exit_watch_raw.json"
 CACHE = DATA / ".exit_watch_cache.json"
 
-# SEC requires a descriptive UA with a contact address; unidentified traffic
-# gets blocked at the edge. Published limit is 10 req/sec — we stay well under.
+# SEC asks for a descriptive UA with a contact address; unidentified traffic
+# gets blocked at the edge. Generic on purpose: no person's name or address
+# goes out in a request. Set SEC_USER_AGENT to give SEC a real contact. The
+# daily index and primary_doc.xml answered this UA on 15 Dec 2026. Published
+# limit is 10 req/sec — we stay well under.
 HEADERS = {
-    "User-Agent": "Rational Optimist Society stephen@rationaloptimistsociety.com",
+    "User-Agent": os.environ.get("SEC_USER_AGENT") or "research-script contact@example.com",
     "Accept-Encoding": "gzip, deflate",
 }
 THROTTLE = 0.15
