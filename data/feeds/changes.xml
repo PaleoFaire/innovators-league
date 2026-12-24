@@ -5,10 +5,42 @@
   <link>https://paleofaire.github.io/innovators-league/changes.html</link>
   <description>New companies, status changes and funding updates in the ROS Innovators League database, from the daily data sync.</description>
   <language>en-us</language>
-  <lastBuildDate>Tue, 22 Dec 2026 06:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 24 Dec 2026 06:00:00 GMT</lastBuildDate>
   <atom:link href="https://paleofaire.github.io/innovators-league/data/feeds/changes.xml" rel="self" type="application/rss+xml"/>
   <docs>https://www.rssboard.org/rss-specification</docs>
   <generator>scripts/build_feeds.py</generator>
+  <item>
+    <title>Antares: total raised now $1B+</title>
+    <link>https://paleofaire.github.io/innovators-league/company.html?slug=antares</link>
+    <description>Total raised revised from $596M to $1B+.</description>
+    <category>Funding update</category>
+    <guid isPermaLink="false">tag:paleofaire.github.io,2026:innovators-league/changes/funding/Antares/2026-12-24</guid>
+    <pubDate>Thu, 24 Dec 2026 06:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Picogrid: total raised now $57M+</title>
+    <link>https://paleofaire.github.io/innovators-league/company.html?slug=picogrid</link>
+    <description>Total raised revised from $45M+ to $57M+.</description>
+    <category>Funding update</category>
+    <guid isPermaLink="false">tag:paleofaire.github.io,2026:innovators-league/changes/funding/Picogrid/2026-12-24</guid>
+    <pubDate>Thu, 24 Dec 2026 06:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Rangeview raised a $43M Series A led by Sequoia Capital to finish its El Segundo foundry and develop a…</title>
+    <link>https://paleofaire.github.io/innovators-league/company.html?slug=rangeview</link>
+    <description>Raised a $43M Series A led by Sequoia Capital to finish its El Segundo foundry and develop a second, larger one (Dec 2026); total raised now $43M+ and stage now Series A.</description>
+    <category>Funding update</category>
+    <guid isPermaLink="false">tag:paleofaire.github.io,2026:innovators-league/changes/funding/Rangeview/2026-12-24</guid>
+    <pubDate>Thu, 24 Dec 2026 06:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Zipline: total raised now $3.1B+</title>
+    <link>https://paleofaire.github.io/innovators-league/company.html?slug=zipline</link>
+    <description>Total raised revised from $1.63B to $3.1B+.</description>
+    <category>Funding update</category>
+    <guid isPermaLink="false">tag:paleofaire.github.io,2026:innovators-league/changes/funding/Zipline/2026-12-24</guid>
+    <pubDate>Thu, 24 Dec 2026 06:00:00 GMT</pubDate>
+  </item>
   <item>
     <title>25 companies added to the database</title>
     <link>https://paleofaire.github.io/innovators-league/changes.html</link>
@@ -841,41 +873,6 @@
     <description>Status changed from active to public: Completed its $2.5B SPAC merger with Churchill Capital Corp XI on 4 Nov 2026; listed on Nasdaq as AGLT from 5 Nov.</description>
     <category>Status change</category>
     <guid isPermaLink="false">tag:paleofaire.github.io,2026:innovators-league/changes/status/Agility%20Robotics/2026-11-05</guid>
-    <pubDate>Thu, 05 Nov 2026 06:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>Auriga Space: stage now Seed</title>
-    <link>https://paleofaire.github.io/innovators-league/company.html?slug=auriga-space</link>
-    <description>Stage revised from Series A to Seed.</description>
-    <category>Funding update</category>
-    <guid isPermaLink="false">tag:paleofaire.github.io,2026:innovators-league/changes/funding/Auriga%20Space/2026-11-05</guid>
-    <pubDate>Thu, 05 Nov 2026 06:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>Air (formerly Govini) added to the database (Defense &amp; Security)</title>
-    <link>https://paleofaire.github.io/innovators-league/company.html?slug=air-formerly-govini</link>
-    <description>A knowledge graph of the entire defense industrial base, at over $100M ARR with a $919M GSA vehicle. The Pentagon can't fix its supply chain until it can see...</description>
-    <category>New company</category>
-    <category>Defense &amp; Security</category>
-    <guid isPermaLink="false">tag:paleofaire.github.io,2026:innovators-league/changes/added/Air%20%28formerly%20Govini%29/2026-11-05</guid>
-    <pubDate>Thu, 05 Nov 2026 06:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>ATLAS added to the database (Biotech &amp; Health)</title>
-    <link>https://paleofaire.github.io/innovators-league/company.html?slug=atlas</link>
-    <description>EEG has been trapped in labs by gel electrodes and headcaps. A dry-sensor wearable behind the ear is the form factor that could take brain data where the sma...</description>
-    <category>New company</category>
-    <category>Biotech &amp; Health</category>
-    <guid isPermaLink="false">tag:paleofaire.github.io,2026:innovators-league/changes/added/ATLAS/2026-11-05</guid>
-    <pubDate>Thu, 05 Nov 2026 06:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>Firehawk Defense added to the database (Defense &amp; Security)</title>
-    <link>https://paleofaire.github.io/innovators-league/company.html?slug=firehawk-defense</link>
-    <description>Solid rocket motors are America's worst munitions bottleneck, locked up by two suppliers. 3D-printing fuel grains with custom internal geometries turns propu...</description>
-    <category>New company</category>
-    <category>Defense &amp; Security</category>
-    <guid isPermaLink="false">tag:paleofaire.github.io,2026:innovators-league/changes/added/Firehawk%20Defense/2026-11-05</guid>
     <pubDate>Thu, 05 Nov 2026 06:00:00 GMT</pubDate>
   </item>
 </channel>

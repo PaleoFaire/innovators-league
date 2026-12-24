@@ -1613,7 +1613,7 @@
     {
       "id": "Fortastra",
       "sector": "Space & Aerospace",
-      "thesisCluster": "logistics-supply-chain"
+      "thesisCluster": "space-maneuverability"
     },
     {
       "id": "Earth AI",
@@ -10535,12 +10535,6 @@
       "cluster": "logistics-supply-chain"
     },
     {
-      "src": "Fortastra",
-      "dst": "The Boring Company",
-      "type": "thesis",
-      "cluster": "logistics-supply-chain"
-    },
-    {
       "src": "The Boring Company",
       "dst": "Wardstone",
       "type": "thesis",
@@ -10565,12 +10559,6 @@
       "cluster": "logistics-supply-chain"
     },
     {
-      "src": "Fortastra",
-      "dst": "Pipedream",
-      "type": "thesis",
-      "cluster": "logistics-supply-chain"
-    },
-    {
       "src": "Pipedream",
       "dst": "Wardstone",
       "type": "thesis",
@@ -10591,30 +10579,6 @@
     {
       "src": "Parallel Systems",
       "dst": "Pipedream",
-      "type": "thesis",
-      "cluster": "logistics-supply-chain"
-    },
-    {
-      "src": "Fortastra",
-      "dst": "Wardstone",
-      "type": "thesis",
-      "cluster": "logistics-supply-chain"
-    },
-    {
-      "src": "Dexterity",
-      "dst": "Fortastra",
-      "type": "thesis",
-      "cluster": "logistics-supply-chain"
-    },
-    {
-      "src": "Fortastra",
-      "dst": "Outrider",
-      "type": "thesis",
-      "cluster": "logistics-supply-chain"
-    },
-    {
-      "src": "Fortastra",
-      "dst": "Parallel Systems",
       "type": "thesis",
       "cluster": "logistics-supply-chain"
     },
@@ -11837,6 +11801,12 @@
       "cluster": "quantum-superconducting"
     },
     {
+      "src": "Fortastra",
+      "dst": "Portal Space Systems",
+      "type": "thesis",
+      "cluster": "space-maneuverability"
+    },
+    {
       "src": "Quantum Brilliance",
       "dst": "Quantum Machines",
       "type": "thesis",
@@ -12553,9 +12523,9 @@
   ],
   "counts": {
     "total_nodes": 1472,
-    "total_edges": 905,
+    "total_edges": 900,
     "competitor_edges": 188,
-    "thesis_edges": 663,
+    "thesis_edges": 658,
     "alumni_edges": 54
   }
 }

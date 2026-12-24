@@ -1,5 +1,5 @@
 // Auto-updated SEC filings from EDGAR
-// Last updated: 2026-12-23 13:23:00 UTC
+// Last updated: 2026-12-24 13:30:37 UTC
 const SEC_FILINGS_LIVE = [
   { company: "BlackSky Technology", form: "4", date: "2026-12-22", description: "xslF345X06/wk-form4_1797977010.xml", isIPO: false, ticker: "BKSY" },
   { company: "BlackSky Technology", form: "4", date: "2026-12-22", description: "xslF345X06/wk-form4_1797976943.xml", isIPO: false, ticker: "BKSY" },
