@@ -9,15 +9,15 @@
       "count": 1
     },
     "space": {
-      "gainers": 2,
-      "losers": 6,
-      "avg_change": 0.57,
+      "gainers": 1,
+      "losers": 7,
+      "avg_change": 0.21,
       "count": 8
     },
     "autonomous": {
       "gainers": 4,
       "losers": 3,
-      "avg_change": 0.93,
+      "avg_change": 0.36,
       "count": 7
     },
     "nuclear": {
@@ -86,11 +86,6 @@
   ],
   "topLosers": [
     [
-      "ALAB",
-      "Astera Labs",
-      -2.32
-    ],
-    [
       "FLY",
       "Firefly Aerospace",
       -2.39
@@ -106,10 +101,15 @@
       -2.56
     ],
     [
+      "DRSHF",
+      "DroneShield",
+      -4.95
+    ],
+    [
       "TE",
       "T1 Energy",
       -5.1
     ]
   ],
-  "lastUpdated": "2026-12-24 19:35:11"
+  "lastUpdated": "2026-12-25 07:45:30"
 }
