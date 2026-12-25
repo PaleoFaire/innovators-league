@@ -1,39 +1,39 @@
 [
   {
     "sector": "AI & Software",
-    "momentum": 52,
+    "momentum": 50,
     "trend": "steady",
     "catalysts": [
+      "In defense of OpenAI&#8217;s anti-capitalist poet AI agents",
       "Inside Anthropic, AI agents run the show and humans try to c",
-      "OpenAI is loosening restrictions on its models for cybersecu",
-      "Birch and Swinnerton-Dyer Millenial Problem Solved by OpenAI"
+      "Where Are They Now? SpaceX And Anthropic Up As 2026 Winds Do"
     ],
     "fundingQ": "$11.0B",
     "components": {
       "funding": 100,
-      "news": 30,
+      "news": 20,
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-24"
+    "lastUpdated": "2026-12-25"
   },
   {
     "sector": "Robotics & Manufacturing",
-    "momentum": 49,
+    "momentum": 50,
     "trend": "steady",
     "catalysts": [
+      "Humanoid Robots Take a Step Back From Legs",
       "The Waymo Wars Are Just Beginning",
-      "From 5 Cities to 15: How Waymo Scaled in 2026",
-      "Tesla claims zero Robotaxi injuries, but Waymo&#8217;s rules"
+      "From 5 Cities to 15: How Waymo Scaled in 2026"
     ],
     "fundingQ": "$5.6B",
     "components": {
       "funding": 100,
-      "news": 15,
+      "news": 20,
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-24"
+    "lastUpdated": "2026-12-25"
   },
   {
     "sector": "Drones & Autonomous",
@@ -50,7 +50,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-24"
+    "lastUpdated": "2026-12-25"
   },
   {
     "sector": "Transportation",
@@ -64,27 +64,44 @@
       "funding": 100,
       "news": 5,
       "hiring": 0,
-      "market": 58
+      "market": 57
     },
-    "lastUpdated": "2026-12-24"
+    "lastUpdated": "2026-12-25"
+  },
+  {
+    "sector": "Nuclear Energy",
+    "momentum": 43,
+    "trend": "rising",
+    "catalysts": [
+      "Vistra, Amazon eye 960-MW X-energy SMR deployment in Pennsyl",
+      "TerraPower&#039;s novel reactor is a big test for the nuclea"
+    ],
+    "fundingQ": "$643M",
+    "components": {
+      "funding": 67,
+      "news": 10,
+      "hiring": 0,
+      "market": 86
+    },
+    "lastUpdated": "2026-12-25"
   },
   {
     "sector": "Space & Aerospace",
-    "momentum": 46,
+    "momentum": 43,
     "trend": "steady",
     "catalysts": [
       "SpaceX Statement On Ukraine Fails To Save CEO Elon Musk From",
       "SpaceX Starfall: Deliveries From Space",
-      "SpaceX acknowledges slowing Ukrainian Starshield speeds, cit"
+      "SpaceX acknowledges slowing Ukrainian satellite services, ci"
     ],
     "fundingQ": "$1.2B",
     "components": {
       "funding": 51,
-      "news": 85,
+      "news": 75,
       "hiring": 0,
-      "market": 36
+      "market": 34
     },
-    "lastUpdated": "2026-12-24"
+    "lastUpdated": "2026-12-25"
   },
   {
     "sector": "Supersonic & Hypersonic",
@@ -101,27 +118,11 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-24"
-  },
-  {
-    "sector": "Nuclear Energy",
-    "momentum": 40,
-    "trend": "rising",
-    "catalysts": [
-      "TerraPower&#039;s novel reactor is a big test for the nuclea"
-    ],
-    "fundingQ": "$643M",
-    "components": {
-      "funding": 67,
-      "news": 5,
-      "hiring": 0,
-      "market": 76
-    },
-    "lastUpdated": "2026-12-24"
+    "lastUpdated": "2026-12-25"
   },
   {
     "sector": "Climate & Energy",
-    "momentum": 26,
+    "momentum": 22,
     "trend": "declining",
     "catalysts": [
       "Where Are They Now? SpaceX And Anthropic Up As 2026 Winds Do"
@@ -131,43 +132,45 @@
       "funding": 32,
       "news": 5,
       "hiring": 0,
-      "market": 66
+      "market": 50
     },
-    "lastUpdated": "2026-12-24"
+    "lastUpdated": "2026-12-25"
   },
   {
     "sector": "Defense & Security",
-    "momentum": 21,
+    "momentum": 20,
     "trend": "declining",
     "catalysts": [
+      "In defense of OpenAI&#8217;s anti-capitalist poet AI agents",
       "Can the US leash Elon Musk before SpaceX eats the Pentagon?",
       "Spending Isn\u2019t Deterrence: Fixing Germany\u2019s Procurement Mach"
     ],
     "fundingQ": "$600M",
     "components": {
       "funding": 18,
-      "news": 10,
+      "news": 15,
       "hiring": 0,
-      "market": 60
+      "market": 52
     },
-    "lastUpdated": "2026-12-24"
+    "lastUpdated": "2026-12-25"
   },
   {
-    "sector": "Chips & Semiconductors",
-    "momentum": 18,
+    "sector": "Housing & Construction",
+    "momentum": 14,
     "trend": "declining",
     "catalysts": [
-      "ALL SPACEX Investors Must Know These TeraFab Shocking SECRET",
-      "Spacex Wins by Nearly Monopolizing Latest and Greatest Chips"
+      "NASA to Cover US Spacewalks to Fix Thermal Issue, Replace Pu",
+      "SpaceX recovered Starship and its booster together for the f",
+      "SpaceX Catches Starship and YesterdayCaught the Booster &#82"
     ],
     "fundingQ": "$0M",
     "components": {
       "funding": 0,
-      "news": 10,
+      "news": 15,
       "hiring": 0,
-      "market": 79
+      "market": 50
     },
-    "lastUpdated": "2026-12-24"
+    "lastUpdated": "2026-12-25"
   },
   {
     "sector": "Consumer Tech",
@@ -185,24 +188,39 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-24"
+    "lastUpdated": "2026-12-25"
   },
   {
-    "sector": "Housing & Construction",
+    "sector": "Biotech & Health",
     "momentum": 12,
     "trend": "declining",
     "catalysts": [
-      "SpaceX recovered Starship and its booster together for the f",
-      "SpaceX Catches Starship and YesterdayCaught the Booster &#82"
+      "Anthropic\u2019s Claude Still Falls for Old Jailbreak Exploits"
     ],
     "fundingQ": "$0M",
     "components": {
       "funding": 0,
-      "news": 10,
+      "news": 5,
       "hiring": 0,
-      "market": 50
+      "market": 52
     },
-    "lastUpdated": "2026-12-24"
+    "lastUpdated": "2026-12-25"
+  },
+  {
+    "sector": "Quantum Computing",
+    "momentum": 12,
+    "trend": "declining",
+    "catalysts": [
+      "Active quantum computing ecosystem"
+    ],
+    "fundingQ": "$0M",
+    "components": {
+      "funding": 0,
+      "news": 0,
+      "hiring": 0,
+      "market": 60
+    },
+    "lastUpdated": "2026-12-25"
   },
   {
     "sector": "Ocean & Maritime",
@@ -218,7 +236,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-24"
+    "lastUpdated": "2026-12-25"
   },
   {
     "sector": "Infrastructure & Logistics",
@@ -234,38 +252,22 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-24"
+    "lastUpdated": "2026-12-25"
   },
   {
-    "sector": "Biotech & Health",
+    "sector": "Chips & Semiconductors",
     "momentum": 8,
     "trend": "declining",
     "catalysts": [
-      "Anthropic\u2019s Claude Still Falls for Old Jailbreak Exploits"
-    ],
-    "fundingQ": "$0M",
-    "components": {
-      "funding": 0,
-      "news": 5,
-      "hiring": 0,
-      "market": 32
-    },
-    "lastUpdated": "2026-12-24"
-  },
-  {
-    "sector": "Quantum Computing",
-    "momentum": 0,
-    "trend": "declining",
-    "catalysts": [
-      "Active quantum computing ecosystem"
+      "Active chips & semiconductors ecosystem"
     ],
     "fundingQ": "$0M",
     "components": {
       "funding": 0,
       "news": 0,
       "hiring": 0,
-      "market": 0
+      "market": 40
     },
-    "lastUpdated": "2026-12-24"
+    "lastUpdated": "2026-12-25"
   }
 ]
