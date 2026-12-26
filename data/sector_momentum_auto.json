@@ -15,7 +15,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-25"
+    "lastUpdated": "2026-12-26"
   },
   {
     "sector": "Robotics & Manufacturing",
@@ -33,7 +33,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-25"
+    "lastUpdated": "2026-12-26"
   },
   {
     "sector": "Drones & Autonomous",
@@ -50,7 +50,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-25"
+    "lastUpdated": "2026-12-26"
   },
   {
     "sector": "Transportation",
@@ -66,7 +66,7 @@
       "hiring": 0,
       "market": 57
     },
-    "lastUpdated": "2026-12-25"
+    "lastUpdated": "2026-12-26"
   },
   {
     "sector": "Nuclear Energy",
@@ -83,25 +83,7 @@
       "hiring": 0,
       "market": 86
     },
-    "lastUpdated": "2026-12-25"
-  },
-  {
-    "sector": "Space & Aerospace",
-    "momentum": 43,
-    "trend": "steady",
-    "catalysts": [
-      "SpaceX Statement On Ukraine Fails To Save CEO Elon Musk From",
-      "SpaceX Starfall: Deliveries From Space",
-      "SpaceX acknowledges slowing Ukrainian satellite services, ci"
-    ],
-    "fundingQ": "$1.2B",
-    "components": {
-      "funding": 51,
-      "news": 75,
-      "hiring": 0,
-      "market": 34
-    },
-    "lastUpdated": "2026-12-25"
+    "lastUpdated": "2026-12-26"
   },
   {
     "sector": "Supersonic & Hypersonic",
@@ -118,7 +100,25 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-25"
+    "lastUpdated": "2026-12-26"
+  },
+  {
+    "sector": "Space & Aerospace",
+    "momentum": 40,
+    "trend": "steady",
+    "catalysts": [
+      "SpaceX Statement On Ukraine Fails To Save CEO Elon Musk From",
+      "SpaceX Starfall: Deliveries From Space",
+      "SpaceX acknowledges slowing Ukrainian satellite services, ci"
+    ],
+    "fundingQ": "$1.2B",
+    "components": {
+      "funding": 51,
+      "news": 60,
+      "hiring": 0,
+      "market": 34
+    },
+    "lastUpdated": "2026-12-26"
   },
   {
     "sector": "Climate & Energy",
@@ -134,7 +134,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-25"
+    "lastUpdated": "2026-12-26"
   },
   {
     "sector": "Defense & Security",
@@ -152,25 +152,7 @@
       "hiring": 0,
       "market": 52
     },
-    "lastUpdated": "2026-12-25"
-  },
-  {
-    "sector": "Housing & Construction",
-    "momentum": 14,
-    "trend": "declining",
-    "catalysts": [
-      "NASA to Cover US Spacewalks to Fix Thermal Issue, Replace Pu",
-      "SpaceX recovered Starship and its booster together for the f",
-      "SpaceX Catches Starship and YesterdayCaught the Booster &#82"
-    ],
-    "fundingQ": "$0M",
-    "components": {
-      "funding": 0,
-      "news": 15,
-      "hiring": 0,
-      "market": 50
-    },
-    "lastUpdated": "2026-12-25"
+    "lastUpdated": "2026-12-26"
   },
   {
     "sector": "Consumer Tech",
@@ -188,7 +170,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-25"
+    "lastUpdated": "2026-12-26"
   },
   {
     "sector": "Biotech & Health",
@@ -204,7 +186,7 @@
       "hiring": 0,
       "market": 52
     },
-    "lastUpdated": "2026-12-25"
+    "lastUpdated": "2026-12-26"
   },
   {
     "sector": "Quantum Computing",
@@ -220,7 +202,24 @@
       "hiring": 0,
       "market": 60
     },
-    "lastUpdated": "2026-12-25"
+    "lastUpdated": "2026-12-26"
+  },
+  {
+    "sector": "Housing & Construction",
+    "momentum": 12,
+    "trend": "declining",
+    "catalysts": [
+      "SpaceX recovered Starship and its booster together for the f",
+      "SpaceX Catches Starship and YesterdayCaught the Booster &#82"
+    ],
+    "fundingQ": "$0M",
+    "components": {
+      "funding": 0,
+      "news": 10,
+      "hiring": 0,
+      "market": 50
+    },
+    "lastUpdated": "2026-12-26"
   },
   {
     "sector": "Ocean & Maritime",
@@ -236,7 +235,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-25"
+    "lastUpdated": "2026-12-26"
   },
   {
     "sector": "Infrastructure & Logistics",
@@ -252,7 +251,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-12-25"
+    "lastUpdated": "2026-12-26"
   },
   {
     "sector": "Chips & Semiconductors",
@@ -268,6 +267,6 @@
       "hiring": 0,
       "market": 40
     },
-    "lastUpdated": "2026-12-25"
+    "lastUpdated": "2026-12-26"
   }
 ]
