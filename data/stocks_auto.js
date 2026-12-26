@@ -1,5 +1,5 @@
 // Auto-generated stock price data for The Innovators League
-// Last updated: 2026-12-26 07:20:01 UTC
+// Last updated: 2026-12-26 18:10:14 UTC
 // Companies tracked: 34
 
 const STOCK_PRICES = {
@@ -37,7 +37,7 @@ const STOCK_PRICES = {
     "operatingMarginsTTM": 0.45638,
     "ebitdaTTM": 3355290112,
     "fundamentalsSource": "Yahoo Finance \u00b7 yfinance.info",
-    "lastUpdated": "2026-12-26 07:19:36"
+    "lastUpdated": "2026-12-26 18:09:43"
   },
   "RKLB": {
     "company": "Rocket Lab",
@@ -73,7 +73,7 @@ const STOCK_PRICES = {
     "operatingMarginsTTM": -0.27635,
     "ebitdaTTM": -171928992,
     "fundamentalsSource": "Yahoo Finance \u00b7 yfinance.info",
-    "lastUpdated": "2026-12-26 07:19:36"
+    "lastUpdated": "2026-12-26 18:09:44"
   },
   "JOBY": {
     "company": "Joby Aviation",
@@ -109,7 +109,7 @@ const STOCK_PRICES = {
     "operatingMarginsTTM": -6.58112,
     "ebitdaTTM": -933328000,
     "fundamentalsSource": "Yahoo Finance \u00b7 yfinance.info",
-    "lastUpdated": "2026-12-26 07:19:37"
+    "lastUpdated": "2026-12-26 18:09:44"
   },
   "ACHR": {
     "company": "Archer Aviation",
@@ -145,7 +145,7 @@ const STOCK_PRICES = {
     "operatingMarginsTTM": -87.91667,
     "ebitdaTTM": -1019500032,
     "fundamentalsSource": "Yahoo Finance \u00b7 yfinance.info",
-    "lastUpdated": "2026-12-26 07:19:38"
+    "lastUpdated": "2026-12-26 18:09:45"
   },
   "PL": {
     "company": "Planet Labs",
@@ -181,7 +181,7 @@ const STOCK_PRICES = {
     "operatingMarginsTTM": -0.21722001,
     "ebitdaTTM": -49922000,
     "fundamentalsSource": "Yahoo Finance \u00b7 yfinance.info",
-    "lastUpdated": "2026-12-26 07:19:38"
+    "lastUpdated": "2026-12-26 18:09:46"
   },
   "LUNR": {
     "company": "Intuitive Machines",
@@ -217,7 +217,7 @@ const STOCK_PRICES = {
     "operatingMarginsTTM": -0.15867,
     "ebitdaTTM": -69905000,
     "fundamentalsSource": "Yahoo Finance \u00b7 yfinance.info",
-    "lastUpdated": "2026-12-26 07:19:39"
+    "lastUpdated": "2026-12-26 18:09:47"
   },
   "ASTS": {
     "company": "AST SpaceMobile",
@@ -253,7 +253,7 @@ const STOCK_PRICES = {
     "operatingMarginsTTM": -3.93346,
     "ebitdaTTM": -482939008,
     "fundamentalsSource": "Yahoo Finance \u00b7 yfinance.info",
-    "lastUpdated": "2026-12-26 07:19:40"
+    "lastUpdated": "2026-12-26 18:09:48"
   },
   "SATL": {
     "company": "Satellogic",
@@ -289,7 +289,7 @@ const STOCK_PRICES = {
     "operatingMarginsTTM": -0.35014,
     "ebitdaTTM": -10169000,
     "fundamentalsSource": "Yahoo Finance \u00b7 yfinance.info",
-    "lastUpdated": "2026-12-26 07:19:41"
+    "lastUpdated": "2026-12-26 18:09:49"
   },
   "OKLO": {
     "company": "Oklo",
@@ -325,7 +325,7 @@ const STOCK_PRICES = {
     "operatingMarginsTTM": -85.870735,
     "ebitdaTTM": -262375008,
     "fundamentalsSource": "Yahoo Finance \u00b7 yfinance.info",
-    "lastUpdated": "2026-12-26 07:19:41"
+    "lastUpdated": "2026-12-26 18:09:50"
   },
   "QS": {
     "company": "QuantumScape",
@@ -361,7 +361,7 @@ const STOCK_PRICES = {
     "operatingMarginsTTM": null,
     "ebitdaTTM": -383584992,
     "fundamentalsSource": "Yahoo Finance \u00b7 yfinance.info",
-    "lastUpdated": "2026-12-26 07:19:42"
+    "lastUpdated": "2026-12-26 18:09:51"
   },
   "IONQ": {
     "company": "IonQ",
@@ -397,7 +397,7 @@ const STOCK_PRICES = {
     "operatingMarginsTTM": -3.06345,
     "ebitdaTTM": -914553024,
     "fundamentalsSource": "Yahoo Finance \u00b7 yfinance.info",
-    "lastUpdated": "2026-12-26 07:19:43"
+    "lastUpdated": "2026-12-26 18:09:52"
   },
   "RGTI": {
     "company": "Rigetti Computing",
@@ -433,7 +433,7 @@ const STOCK_PRICES = {
     "operatingMarginsTTM": -8.56644,
     "ebitdaTTM": -98193000,
     "fundamentalsSource": "Yahoo Finance \u00b7 yfinance.info",
-    "lastUpdated": "2026-12-26 07:19:43"
+    "lastUpdated": "2026-12-26 18:09:52"
   },
   "QBTS": {
     "company": "D-Wave Quantum",
@@ -469,7 +469,7 @@ const STOCK_PRICES = {
     "operatingMarginsTTM": -14.8743105,
     "ebitdaTTM": -182362000,
     "fundamentalsSource": "Yahoo Finance \u00b7 yfinance.info",
-    "lastUpdated": "2026-12-26 07:19:44"
+    "lastUpdated": "2026-12-26 18:09:53"
   },
   "RXRX": {
     "company": "Recursion Pharmaceuticals",
@@ -505,7 +505,7 @@ const STOCK_PRICES = {
     "operatingMarginsTTM": -7.34169,
     "ebitdaTTM": -427084992,
     "fundamentalsSource": "Yahoo Finance \u00b7 yfinance.info",
-    "lastUpdated": "2026-12-26 07:19:45"
+    "lastUpdated": "2026-12-26 18:09:54"
   },
   "TEM": {
     "company": "Tempus AI",
@@ -541,7 +541,7 @@ const STOCK_PRICES = {
     "operatingMarginsTTM": -0.18472,
     "ebitdaTTM": -200066000,
     "fundamentalsSource": "Yahoo Finance \u00b7 yfinance.info",
-    "lastUpdated": "2026-12-26 07:19:46"
+    "lastUpdated": "2026-12-26 18:09:55"
   },
   "RIVN": {
     "company": "Rivian",
@@ -555,7 +555,7 @@ const STOCK_PRICES = {
     "volume": 17539448,
     "dayHigh": 13.255,
     "dayLow": 13.04,
-    "fiftyTwoWeekHigh": 21.55,
+    "fiftyTwoWeekHigh": 21.04,
     "fiftyTwoWeekLow": 10.284,
     "sparkline": [
       12.569999694824219,
@@ -577,7 +577,7 @@ const STOCK_PRICES = {
     "operatingMarginsTTM": -0.52948004,
     "ebitdaTTM": -2548000000,
     "fundamentalsSource": "Yahoo Finance \u00b7 yfinance.info",
-    "lastUpdated": "2026-12-26 07:19:46"
+    "lastUpdated": "2026-12-26 18:09:56"
   },
   "ALAB": {
     "company": "Astera Labs",
@@ -613,7 +613,7 @@ const STOCK_PRICES = {
     "operatingMarginsTTM": 0.25516,
     "ebitdaTTM": 412622016,
     "fundamentalsSource": "Yahoo Finance \u00b7 yfinance.info",
-    "lastUpdated": "2026-12-26 07:19:47"
+    "lastUpdated": "2026-12-26 18:09:57"
   },
   "NVDA": {
     "company": "NVIDIA",
@@ -649,7 +649,7 @@ const STOCK_PRICES = {
     "operatingMarginsTTM": 0.66082,
     "ebitdaTTM": 243280003072,
     "fundamentalsSource": "Yahoo Finance \u00b7 yfinance.info",
-    "lastUpdated": "2026-12-26 07:19:48"
+    "lastUpdated": "2026-12-26 18:09:58"
   },
   "AMD": {
     "company": "AMD",
@@ -685,7 +685,7 @@ const STOCK_PRICES = {
     "operatingMarginsTTM": 0.17820999,
     "ebitdaTTM": 11143000064,
     "fundamentalsSource": "Yahoo Finance \u00b7 yfinance.info",
-    "lastUpdated": "2026-12-26 07:19:48"
+    "lastUpdated": "2026-12-26 18:09:59"
   },
   "AUR": {
     "company": "Aurora Innovation",
@@ -721,7 +721,7 @@ const STOCK_PRICES = {
     "operatingMarginsTTM": -143.57143,
     "ebitdaTTM": -974000000,
     "fundamentalsSource": "Yahoo Finance \u00b7 yfinance.info",
-    "lastUpdated": "2026-12-26 07:19:49"
+    "lastUpdated": "2026-12-26 18:10:00"
   },
   "TE": {
     "company": "T1 Energy",
@@ -757,7 +757,7 @@ const STOCK_PRICES = {
     "operatingMarginsTTM": -0.21031,
     "ebitdaTTM": -102705000,
     "fundamentalsSource": "Yahoo Finance \u00b7 yfinance.info",
-    "lastUpdated": "2026-12-26 07:19:50"
+    "lastUpdated": "2026-12-26 18:10:01"
   },
   "LNZA": {
     "company": "LanzaTech",
@@ -793,7 +793,7 @@ const STOCK_PRICES = {
     "operatingMarginsTTM": -0.51202,
     "ebitdaTTM": -25780000,
     "fundamentalsSource": "Yahoo Finance \u00b7 yfinance.info",
-    "lastUpdated": "2026-12-26 07:19:51"
+    "lastUpdated": "2026-12-26 18:10:01"
   },
   "NNE": {
     "company": "Nano Nuclear Energy",
@@ -829,7 +829,7 @@ const STOCK_PRICES = {
     "operatingMarginsTTM": -51.529152,
     "ebitdaTTM": -60783984,
     "fundamentalsSource": "Yahoo Finance \u00b7 yfinance.info",
-    "lastUpdated": "2026-12-26 07:19:51"
+    "lastUpdated": "2026-12-26 18:10:02"
   },
   "SMR": {
     "company": "NuScale Power",
@@ -865,7 +865,7 @@ const STOCK_PRICES = {
     "operatingMarginsTTM": 90.9945,
     "ebitdaTTM": 249578000,
     "fundamentalsSource": "Yahoo Finance \u00b7 yfinance.info",
-    "lastUpdated": "2026-12-26 07:19:52"
+    "lastUpdated": "2026-12-26 18:10:03"
   },
   "SLDP": {
     "company": "Solid Power",
@@ -901,7 +901,7 @@ const STOCK_PRICES = {
     "operatingMarginsTTM": -28.95566,
     "ebitdaTTM": -94067000,
     "fundamentalsSource": "Yahoo Finance \u00b7 yfinance.info",
-    "lastUpdated": "2026-12-26 07:19:53"
+    "lastUpdated": "2026-12-26 18:10:04"
   },
   "EVTL": {
     "company": "Vertical Aerospace",
@@ -937,7 +937,7 @@ const STOCK_PRICES = {
     "operatingMarginsTTM": null,
     "ebitdaTTM": -152280992,
     "fundamentalsSource": "Yahoo Finance \u00b7 yfinance.info",
-    "lastUpdated": "2026-12-26 07:19:53"
+    "lastUpdated": "2026-12-26 18:10:05"
   },
   "FLY": {
     "company": "Firefly Aerospace",
@@ -973,7 +973,7 @@ const STOCK_PRICES = {
     "operatingMarginsTTM": -0.94722,
     "ebitdaTTM": -294734016,
     "fundamentalsSource": "Yahoo Finance \u00b7 yfinance.info",
-    "lastUpdated": "2026-12-26 07:19:54"
+    "lastUpdated": "2026-12-26 18:10:06"
   },
   "ASRHF": {
     "company": "Astroscale",
@@ -1005,7 +1005,7 @@ const STOCK_PRICES = {
     "operatingMarginsTTM": -2.4173598,
     "ebitdaTTM": -15806999552,
     "fundamentalsSource": "Yahoo Finance \u00b7 yfinance.info",
-    "lastUpdated": "2026-12-26 07:19:55"
+    "lastUpdated": "2026-12-26 18:10:07"
   },
   "DRSHF": {
     "company": "DroneShield",
@@ -1043,7 +1043,7 @@ const STOCK_PRICES = {
     "operatingMarginsTTM": -0.14025,
     "ebitdaTTM": -28568000,
     "fundamentalsSource": "Yahoo Finance \u00b7 yfinance.info",
-    "lastUpdated": "2026-12-26 07:19:56"
+    "lastUpdated": "2026-12-26 18:10:09"
   },
   "ONT.L": {
     "company": "Oxford Nanopore Technologies",
@@ -1081,7 +1081,7 @@ const STOCK_PRICES = {
     "operatingMarginsTTM": -0.46085,
     "ebitdaTTM": -92400000,
     "fundamentalsSource": "Yahoo Finance \u00b7 yfinance.info",
-    "lastUpdated": "2026-12-26 07:19:57"
+    "lastUpdated": "2026-12-26 18:10:10"
   },
   "277810.KQ": {
     "company": "Rainbow Robotics",
@@ -1094,7 +1094,7 @@ const STOCK_PRICES = {
     "marketCapRaw": 7801980196,
     "marketCapLocal": 10398323441664,
     "marketCapCurrency": "KRW",
-    "volume": 93046,
+    "volume": 94766,
     "dayHigh": 544000.0,
     "dayLow": 524000.0,
     "fiftyTwoWeekHigh": 979000.0,
@@ -1119,7 +1119,7 @@ const STOCK_PRICES = {
     "operatingMarginsTTM": -0.07595,
     "ebitdaTTM": -1925234176,
     "fundamentalsSource": "Yahoo Finance \u00b7 yfinance.info",
-    "lastUpdated": "2026-12-26 07:19:58"
+    "lastUpdated": "2026-12-26 18:10:11"
   },
   "IDEAFORGE.NS": {
     "company": "ideaForge",
@@ -1157,7 +1157,7 @@ const STOCK_PRICES = {
     "operatingMarginsTTM": 0.00834,
     "ebitdaTTM": 199050000,
     "fundamentalsSource": "Yahoo Finance \u00b7 yfinance.info",
-    "lastUpdated": "2026-12-26 07:19:59"
+    "lastUpdated": "2026-12-26 18:10:12"
   },
   "9348.T": {
     "company": "ispace",
@@ -1195,7 +1195,7 @@ const STOCK_PRICES = {
     "operatingMarginsTTM": -9.66726,
     "ebitdaTTM": -15928999936,
     "fundamentalsSource": "Yahoo Finance \u00b7 yfinance.info",
-    "lastUpdated": "2026-12-26 07:19:59"
+    "lastUpdated": "2026-12-26 18:10:13"
   },
   "TSLA": {
     "company": "Tesla",
@@ -1209,7 +1209,7 @@ const STOCK_PRICES = {
     "volume": 13762933,
     "dayHigh": 399.41,
     "dayLow": 393.0,
-    "fiftyTwoWeekHigh": 489.09,
+    "fiftyTwoWeekHigh": 469.4,
     "fiftyTwoWeekLow": 297.38,
     "sparkline": [
       393.3299865722656,
@@ -1231,7 +1231,7 @@ const STOCK_PRICES = {
     "operatingMarginsTTM": 0.03403,
     "ebitdaTTM": 10227999744,
     "fundamentalsSource": "Yahoo Finance \u00b7 yfinance.info",
-    "lastUpdated": "2026-12-26 07:20:00"
+    "lastUpdated": "2026-12-26 18:10:14"
   }
 };
 
@@ -1348,5 +1348,5 @@ const STOCK_STATS = {
       -5.1
     ]
   ],
-  "lastUpdated": "2026-12-26 07:20:01"
+  "lastUpdated": "2026-12-26 18:10:14"
 };
