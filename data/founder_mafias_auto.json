@@ -1,7 +1,7 @@
 [
   {
     "mafia": "SpaceX Mafia",
-    "count": 74,
+    "count": 73,
     "companies": [
       {
         "company": "Plantd Materials",
@@ -97,12 +97,12 @@
         "company": "Radiant",
         "sector": "Nuclear Energy",
         "totalRaised": "$465M+",
-        "valuation": ""
+        "valuation": "$1.8B+"
       },
       {
         "company": "Antares",
         "sector": "Nuclear Energy",
-        "totalRaised": "$596M",
+        "totalRaised": "$1B+",
         "valuation": ""
       },
       {
@@ -139,7 +139,7 @@
         "company": "Impulse Space",
         "sector": "Space & Aerospace",
         "totalRaised": "$1.3B",
-        "valuation": "$4.26B"
+        "valuation": "$5.4B"
       },
       {
         "company": "K2 Space",
@@ -157,7 +157,7 @@
         "company": "Firefly Aerospace",
         "sector": "Space & Aerospace",
         "totalRaised": "$868M IPO",
-        "valuation": "$3.35B"
+        "valuation": "$3.61B"
       },
       {
         "company": "Senra Systems",
@@ -184,11 +184,11 @@
         "valuation": ""
       }
     ],
-    "description": "74 companies with founding-team links to SpaceX."
+    "description": "73 companies with founding-team links to SpaceX."
   },
   {
     "mafia": "Y Combinator",
-    "count": 32,
+    "count": 33,
     "companies": [
       {
         "company": "Revoy",
@@ -317,12 +317,6 @@
         "valuation": ""
       },
       {
-        "company": "Atmo",
-        "sector": "AI & Software",
-        "totalRaised": "$29.1M",
-        "valuation": ""
-      },
-      {
         "company": "Aseon Labs",
         "sector": "Robotics & Manufacturing",
         "totalRaised": "$10M",
@@ -369,9 +363,15 @@
         "sector": "Defense & Security",
         "totalRaised": "Undisclosed",
         "valuation": ""
+      },
+      {
+        "company": "Carbon Crusher",
+        "sector": "Infrastructure & Logistics",
+        "totalRaised": "Undisclosed",
+        "valuation": ""
       }
     ],
-    "description": "32 companies with founding-team links to Y Combinator."
+    "description": "33 companies with founding-team links to Y Combinator."
   },
   {
     "mafia": "Google/DeepMind",
@@ -411,7 +411,7 @@
         "company": "Dyna Robotics",
         "sector": "Robotics & Manufacturing",
         "totalRaised": "$120M",
-        "valuation": ""
+        "valuation": "$600M+"
       },
       {
         "company": "Archetype AI",
@@ -515,7 +515,7 @@
         "company": "Lyte",
         "sector": "Chips & Semiconductors",
         "totalRaised": "$272M",
-        "valuation": ""
+        "valuation": "$1.6B"
       },
       {
         "company": "Our Next Energy",
@@ -565,7 +565,7 @@
   },
   {
     "mafia": "Palantir Mafia",
-    "count": 4,
+    "count": 5,
     "companies": [
       {
         "company": "NetworkOcean",
@@ -577,7 +577,7 @@
         "company": "Cape",
         "sector": "Defense & Security",
         "totalRaised": "$191M",
-        "valuation": ""
+        "valuation": "$900M"
       },
       {
         "company": "Gallatin AI",
@@ -589,10 +589,47 @@
         "company": "Air (formerly Govini)",
         "sector": "Defense & Security",
         "totalRaised": "$174M",
+        "valuation": "$1B+"
+      },
+      {
+        "company": "Valkryn",
+        "sector": "Defense & Security",
+        "totalRaised": "$17M",
         "valuation": ""
       }
     ],
-    "description": "4 companies with founding-team links to Palantir."
+    "description": "5 companies with founding-team links to Palantir."
+  },
+  {
+    "mafia": "Amazon/AWS Mafia",
+    "count": 4,
+    "companies": [
+      {
+        "company": "Lux Aeterna",
+        "sector": "Space & Aerospace",
+        "totalRaised": "$14M",
+        "valuation": ""
+      },
+      {
+        "company": "Dominion Dynamics",
+        "sector": "Defense & Security",
+        "totalRaised": "C$164M (~US$120M)",
+        "valuation": ""
+      },
+      {
+        "company": "Gallatin AI",
+        "sector": "Defense & Security",
+        "totalRaised": "$70M",
+        "valuation": ""
+      },
+      {
+        "company": "Crewline",
+        "sector": "Robotics & Manufacturing",
+        "totalRaised": "$7.1M",
+        "valuation": ""
+      }
+    ],
+    "description": "4 companies with founding-team links to Amazon/AWS."
   },
   {
     "mafia": "NASA / JPL",
@@ -626,31 +663,6 @@
     "description": "4 companies with founding-team links to NASA / JPL."
   },
   {
-    "mafia": "Amazon/AWS Mafia",
-    "count": 3,
-    "companies": [
-      {
-        "company": "Lux Aeterna",
-        "sector": "Space & Aerospace",
-        "totalRaised": "$14M",
-        "valuation": ""
-      },
-      {
-        "company": "Dominion Dynamics",
-        "sector": "Defense & Security",
-        "totalRaised": "C$164M (~US$120M)",
-        "valuation": ""
-      },
-      {
-        "company": "Gallatin AI",
-        "sector": "Defense & Security",
-        "totalRaised": "$70M",
-        "valuation": ""
-      }
-    ],
-    "description": "3 companies with founding-team links to Amazon/AWS."
-  },
-  {
     "mafia": "OpenAI Mafia",
     "count": 3,
     "companies": [
@@ -676,8 +688,27 @@
     "description": "3 companies with founding-team links to OpenAI."
   },
   {
+    "mafia": "Thiel Fellows",
+    "count": 2,
+    "companies": [
+      {
+        "company": "Orb Aerospace",
+        "sector": "Drones & Autonomous",
+        "totalRaised": "$4.5M+",
+        "valuation": ""
+      },
+      {
+        "company": "Volantis",
+        "sector": "Chips & Semiconductors",
+        "totalRaised": "$97M",
+        "valuation": ""
+      }
+    ],
+    "description": "2 companies with founding-team links to Thiel Fellows."
+  },
+  {
     "mafia": "Anduril Mafia",
-    "count": 3,
+    "count": 2,
     "companies": [
       {
         "company": "Volund Manufacturing",
@@ -690,15 +721,9 @@
         "sector": "Defense & Security",
         "totalRaised": "$6M",
         "valuation": ""
-      },
-      {
-        "company": "Arxlight",
-        "sector": "Defense & Security",
-        "totalRaised": "Undisclosed",
-        "valuation": "Undisclosed"
       }
     ],
-    "description": "3 companies with founding-team links to Anduril."
+    "description": "2 companies with founding-team links to Anduril."
   },
   {
     "mafia": "Blue Origin Mafia",

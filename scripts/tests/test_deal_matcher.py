@@ -264,7 +264,6 @@ def test_master_list_covers_every_data_js_company():
 
 def test_companies_added_in_the_sync_are_credited():
     for t, want in (("xLight raises $40M to build EUV lasers", "xLight"),
-                    ("Arxlight raises $9M", "Arxlight"),
                     ("American Terawatt raises $52.6M to build a national HVDC network", "American Terawatt"),
                     ("Chip startup Efficient Computer raises $97 million at $650 million valuation",
                      "Efficient Computer"),
@@ -273,6 +272,8 @@ def test_companies_added_in_the_sync_are_credited():
     # A one-word name only counts as written: "xlight" is not xLight, a bare number never matches.
     check(company("xlight raises $40M"), None, "lower-case xlight")
     check(company("Founded in 1872, Foo raises $10M"), None, "1872 is a year here")
+    # Arxlight was cut on 27 Nov 2026: its deals credit no one, and never fall through to xLight.
+    check((deal("Arxlight raises $9M") or {}).get("company"), None, "Arxlight (cut) credits no one")
 
 
 def test_title_case_headlines():
@@ -425,6 +426,14 @@ def test_bare_key_belongs_to_the_exact_name():
     fd.init_matcher()
     check(fd._DB_BY_KEY.get("air"), "AIR", "bare 'air' is the eVTOL maker, not Air (formerly Govini)")
     check(fd._DB_BY_KEY.get(fd._squash("Air (formerly Govini)")), "Air (formerly Govini)", "renamed one by full name")
+
+
+def test_icarus_robotics_is_not_the_stratospheric_icarus():
+    fd.init_matcher()
+    for title in ("Icarus raises $6.1M to put robots on the space station", "Icarus Therapeutics raises $40M Series A"):
+        assert company(title) != "Icarus", title
+    check(company("Icarus Robotics raises $20M Series A"), "Icarus Robotics", "full name")
+    check(company("Icarus raises $12M for its solar-powered stratospheric aircraft"), "Icarus", "the aircraft maker still matches")
 
 
 if __name__ == "__main__":

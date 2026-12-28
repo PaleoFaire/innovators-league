@@ -1,21 +1,21 @@
 {
-  "generated_at": "2026-11-19T15:43:52.941355Z",
+  "generated_at": "2026-12-27T13:36:21.508478Z",
   "platform": {
-    "companiesTracked": 1430,
+    "companiesTracked": 1466,
     "sectorsMonitored": 16,
-    "totalCapitalRaisedTracked": "$501.8B",
-    "totalValuationTracked": "$1808.1B",
-    "companiesWithValuation": 218,
-    "govContractsTracked": 205,
-    "sbirAwardsTracked": 341,
-    "dealsTracked": 248,
-    "newsItemsTracked": 32,
-    "dataPointsUpdated": "57,200+"
+    "totalCapitalRaisedTracked": "$505.1B",
+    "totalValuationTracked": "$1869.6B",
+    "companiesWithValuation": 292,
+    "govContractsTracked": 217,
+    "sbirAwardsTracked": 340,
+    "dealsTracked": 262,
+    "newsItemsTracked": 22,
+    "dataPointsUpdated": "58,640+"
   },
   "topFunds": [
     {
       "fund": "a16z",
-      "portfolio_count": 27,
+      "portfolio_count": 28,
       "companies": [
         "Anduril Industries",
         "Atlas Atomics",
@@ -31,7 +31,7 @@
     },
     {
       "fund": "NVIDIA",
-      "portfolio_count": 26,
+      "portfolio_count": 27,
       "companies": [
         "Ayar Labs",
         "Crusoe Energy",
@@ -47,7 +47,7 @@
     },
     {
       "fund": "Founders Fund",
-      "portfolio_count": 23,
+      "portfolio_count": 24,
       "companies": [
         "Amca",
         "American Terawatt",
@@ -63,7 +63,7 @@
     },
     {
       "fund": "General Catalyst",
-      "portfolio_count": 19,
+      "portfolio_count": 20,
       "companies": [
         "Alsym Energy",
         "Atlas Atomics",
@@ -111,7 +111,7 @@
     },
     {
       "fund": "Accel",
-      "portfolio_count": 12,
+      "portfolio_count": 13,
       "companies": [
         "Acceleron Fusion",
         "Algen Biotechnologies",
@@ -121,8 +121,8 @@
         "FononTech",
         "Lazarus Energy Systems",
         "Mind Robotics",
-        "Sora Fuel",
-        "Tensr"
+        "SE3",
+        "Sora Fuel"
       ]
     },
     {
@@ -142,19 +142,19 @@
       ]
     },
     {
-      "fund": "Lightspeed",
+      "fund": "8VC",
       "portfolio_count": 10,
       "companies": [
-        "Alif Semiconductor",
-        "Amca",
-        "Discovered Materials",
-        "Helsing",
-        "Hypersonica",
-        "Neko Health",
-        "Nexthop AI",
-        "Skyband",
-        "Telesat Lightspeed",
-        "Unconventional AI"
+        "Alva Energy",
+        "Cambium",
+        "Gallatin AI",
+        "Generalist AI",
+        "ICOMAT",
+        "Mendra",
+        "Mosaic Intelligence Labs",
+        "Overland AI",
+        "Stark Defence",
+        "Terra Industries"
       ]
     },
     {
@@ -173,57 +173,47 @@
       ]
     },
     {
-      "fund": "8VC",
-      "portfolio_count": 9,
-      "companies": [
-        "Alva Energy",
-        "Cambium",
-        "Gallatin AI",
-        "Generalist AI",
-        "ICOMAT",
-        "Mendra",
-        "Overland AI",
-        "Stark Defence",
-        "Terra Industries"
-      ]
-    },
-    {
       "fund": "Valor Equity",
-      "portfolio_count": 8,
+      "portfolio_count": 9,
       "companies": [
         "Alta Resource Technologies",
         "CScale",
         "Chaos Industries",
         "Fortell",
         "General Intuition",
+        "Instinct Robotics",
         "Remora",
         "Uplift",
         "Zipline"
       ]
     },
     {
+      "fund": "Lightspeed",
+      "portfolio_count": 9,
+      "companies": [
+        "Amca",
+        "Discovered Materials",
+        "Helsing",
+        "Hypersonica",
+        "Neko Health",
+        "Nexthop AI",
+        "Skyband",
+        "Telesat Lightspeed",
+        "Unconventional AI"
+      ]
+    },
+    {
       "fund": "Lux Capital",
-      "portfolio_count": 7,
+      "portfolio_count": 8,
       "companies": [
         "Lumaril",
         "Mendra",
         "Oligo Space",
+        "Parallax",
         "Resurgent Industries",
         "Terra Industries",
         "Traysar",
         "Varda Space Industries"
-      ]
-    },
-    {
-      "fund": "Kleiner Perkins",
-      "portfolio_count": 6,
-      "companies": [
-        "Alif Semiconductor",
-        "Fauna Robotics",
-        "K2 Space",
-        "Mind Robotics",
-        "Saronic",
-        "TerraFirma"
       ]
     },
     {
@@ -283,6 +273,16 @@
       ]
     },
     {
+      "fund": "Kleiner Perkins",
+      "portfolio_count": 4,
+      "companies": [
+        "K2 Space",
+        "Mind Robotics",
+        "Saronic",
+        "TerraFirma"
+      ]
+    },
+    {
       "fund": "NEA",
       "portfolio_count": 4,
       "companies": [
@@ -294,17 +294,17 @@
     }
   ],
   "sectorConcentration": {
-    "Space & Aerospace": 238,
-    "Climate & Energy": 237,
-    "Robotics & Manufacturing": 218,
-    "Defense & Security": 198,
-    "Biotech & Health": 138,
-    "Chips & Semiconductors": 115,
-    "Nuclear Energy": 75,
-    "Quantum Computing": 59,
-    "Drones & Autonomous": 46,
+    "Climate & Energy": 242,
+    "Robotics & Manufacturing": 237,
+    "Space & Aerospace": 237,
+    "Defense & Security": 196,
+    "Biotech & Health": 141,
+    "Chips & Semiconductors": 121,
+    "Nuclear Energy": 78,
+    "Quantum Computing": 60,
+    "Drones & Autonomous": 49,
     "Transportation": 31,
-    "AI & Software": 21,
+    "AI & Software": 20,
     "Housing & Construction": 17,
     "Ocean & Maritime": 15,
     "Infrastructure & Logistics": 12,

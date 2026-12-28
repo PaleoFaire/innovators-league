@@ -3,9 +3,9 @@
  "states": [
   {
    "state": "CA",
-   "roles": 1291,
-   "atoms": 683,
-   "sw": 265
+   "roles": 1268,
+   "atoms": 674,
+   "sw": 257
   },
   {
    "state": "TX",
@@ -15,9 +15,9 @@
   },
   {
    "state": "REMOTE",
-   "roles": 127,
+   "roles": 119,
    "atoms": 28,
-   "sw": 44
+   "sw": 40
   },
   {
    "state": "WA",
@@ -56,16 +56,16 @@
    "sw": 0
   },
   {
-   "state": "PA",
-   "roles": 19,
-   "atoms": 12,
-   "sw": 0
-  },
-  {
    "state": "NY",
    "roles": 19,
    "atoms": 14,
    "sw": 1
+  },
+  {
+   "state": "PA",
+   "roles": 16,
+   "atoms": 11,
+   "sw": 0
   },
   {
    "state": "AZ",

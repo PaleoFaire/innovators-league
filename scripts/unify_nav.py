@@ -77,6 +77,8 @@ NAV_GROUPS = [
              "The companies rebuilding America&rsquo;s industrial base.", None, None),
             ("il30.html", "il30", "Innovators League 30",
              "The 30 most important innovative companies of 2026, handpicked by ROS.", "il30", "companies"),
+            ("imagined.html", "imagined", "Who&rsquo;s building it",
+             "Ideas from old science fiction, where each stands today, and the companies building them.", "imagined", "ideas"),
         ],
         "foot": '<a href="lab.html#thesis-collision">Who else is building this?</a> &mdash; 76 thesis clusters in the Research lab.',
     },

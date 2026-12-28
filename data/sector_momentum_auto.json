@@ -1,191 +1,209 @@
 [
   {
     "sector": "AI & Software",
-    "momentum": 56,
-    "trend": "accelerating",
+    "momentum": 50,
+    "trend": "steady",
     "catalysts": [
-      "Anthropic&#8217;s IPO puts AI&#8217;s circular financing boo",
-      "Is AI in a bubble? Menlo Ventures\u2019 Deedy Das on Anthropic\u2019s",
-      "Anthropic\u2019s Record-Breaking IPO Highlights the AI Giant\u2019s Wo"
+      "In defense of OpenAI&#8217;s anti-capitalist poet AI agents",
+      "Inside Anthropic, AI agents run the show and humans try to c",
+      "Where Are They Now? SpaceX And Anthropic Up As 2026 Winds Do"
     ],
-    "fundingQ": "$12.1B",
+    "fundingQ": "$11.0B",
     "components": {
       "funding": 100,
-      "news": 45,
+      "news": 20,
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-11-19"
+    "lastUpdated": "2026-12-27"
   },
   {
     "sector": "Robotics & Manufacturing",
-    "momentum": 56,
-    "trend": "accelerating",
+    "momentum": 50,
+    "trend": "steady",
     "catalysts": [
-      "Defense Business Brief: Vantor\u2019s Raptor; Hadrian\u2019s foundry,",
-      "Zoox Partnering with Uber to Bring Autonomous Mobility to Mo",
-      "California DMV bars Waymo AVs from operating on the state&#8"
+      "Humanoid Robots Take a Step Back From Legs",
+      "The Waymo Wars Are Just Beginning",
+      "From 5 Cities to 15: How Waymo Scaled in 2026"
     ],
-    "fundingQ": "$7.0B",
+    "fundingQ": "$5.6B",
     "components": {
       "funding": 100,
-      "news": 45,
+      "news": 20,
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-11-19"
+    "lastUpdated": "2026-12-27"
   },
   {
-    "sector": "Defense & Security",
-    "momentum": 42,
+    "sector": "Drones & Autonomous",
+    "momentum": 48,
     "trend": "steady",
     "catalysts": [
-      "Defense Business Brief: Vantor\u2019s Raptor; Hadrian\u2019s foundry,",
-      "ICEYE makes $2B bid for Italian rocket firm Avio",
-      "Spending Isn\u2019t Deterrence: Fixing Germany\u2019s Procurement Mach"
+      "From 5 Cities to 15: How Waymo Scaled in 2026",
+      "Can the US leash Elon Musk before SpaceX eats the Pentagon?"
     ],
-    "fundingQ": "$4.1B",
+    "fundingQ": "$1.5B",
     "components": {
       "funding": 100,
-      "news": 30,
+      "news": 10,
       "hiring": 0,
-      "market": 0
+      "market": 50
     },
-    "lastUpdated": "2026-11-19"
+    "lastUpdated": "2026-12-27"
   },
   {
     "sector": "Transportation",
-    "momentum": 35,
+    "momentum": 48,
     "trend": "steady",
     "catalysts": [
-      "Active transportation ecosystem"
+      "Podcast: Rivian autonomy, Lucid Gravity GT-S, Tesla-SpaceX m"
     ],
     "fundingQ": "$3.0B",
     "components": {
       "funding": 100,
-      "news": 0,
+      "news": 5,
       "hiring": 0,
-      "market": 0
+      "market": 57
     },
-    "lastUpdated": "2026-11-19"
-  },
-  {
-    "sector": "Space & Aerospace",
-    "momentum": 28,
-    "trend": "steady",
-    "catalysts": [
-      "ICEYE makes $2B bid for Italian rocket firm Avio",
-      "Cosmo Bee to flight-test Honeybee Hall thruster with D-Orbit",
-      "Vulcan rocket fails during launch, dealing major blow to Spa"
-    ],
-    "fundingQ": "$1.2B",
-    "components": {
-      "funding": 51,
-      "news": 40,
-      "hiring": 0,
-      "market": 0
-    },
-    "lastUpdated": "2026-11-19"
+    "lastUpdated": "2026-12-27"
   },
   {
     "sector": "Nuclear Energy",
-    "momentum": 23,
+    "momentum": 43,
     "trend": "rising",
     "catalysts": [
-      "Active nuclear energy ecosystem"
+      "Vistra, Amazon eye 960-MW X-energy SMR deployment in Pennsyl",
+      "TerraPower&#039;s novel reactor is a big test for the nuclea"
     ],
     "fundingQ": "$643M",
     "components": {
       "funding": 67,
-      "news": 0,
+      "news": 10,
       "hiring": 0,
-      "market": 0
+      "market": 86
     },
-    "lastUpdated": "2026-11-19"
-  },
-  {
-    "sector": "Consumer Tech",
-    "momentum": 19,
-    "trend": "declining",
-    "catalysts": [
-      "A Muslim Author Is Suing xAI After People Used Grok to Strip",
-      "California DMV bars Waymo AVs from operating on the state&#8",
-      "Cosmo Bee to flight-test Honeybee Hall thruster with D-Orbit"
-    ],
-    "fundingQ": "$0M",
-    "components": {
-      "funding": 0,
-      "news": 35,
-      "hiring": 0,
-      "market": 50
-    },
-    "lastUpdated": "2026-11-19"
-  },
-  {
-    "sector": "Climate & Energy",
-    "momentum": 16,
-    "trend": "declining",
-    "catalysts": [
-      "Active climate & energy ecosystem"
-    ],
-    "fundingQ": "$550M",
-    "components": {
-      "funding": 46,
-      "news": 0,
-      "hiring": 0,
-      "market": 0
-    },
-    "lastUpdated": "2026-11-19"
+    "lastUpdated": "2026-12-27"
   },
   {
     "sector": "Supersonic & Hypersonic",
-    "momentum": 12,
-    "trend": "declining",
+    "momentum": 42,
+    "trend": "steady",
     "catalysts": [
-      "Spending Isn\u2019t Deterrence: Fixing Germany\u2019s Procurement Mach",
-      "Runway&#8217;s Praxis-1 world action model for robotics is n"
+      "Oxa NexSys physical AI becomes first to receive T\u00dcV S\u00dcD safe",
+      "Spending Isn\u2019t Deterrence: Fixing Germany\u2019s Procurement Mach"
     ],
-    "fundingQ": "$0M",
+    "fundingQ": "$320M",
     "components": {
-      "funding": 0,
+      "funding": 83,
       "news": 10,
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-11-19"
+    "lastUpdated": "2026-12-27"
   },
   {
-    "sector": "Infrastructure & Logistics",
-    "momentum": 12,
+    "sector": "Space & Aerospace",
+    "momentum": 36,
+    "trend": "steady",
+    "catalysts": [
+      "SpaceX Is Building Data Centers Faster Than Anyone \u2014 Are The",
+      "Everyone is Agreeing that 2027 Added AI Build Will Be 50 GW",
+      "SpaceX Statement On Ukraine Fails To Save CEO Elon Musk From"
+    ],
+    "fundingQ": "$1.2B",
+    "components": {
+      "funding": 51,
+      "news": 45,
+      "hiring": 0,
+      "market": 34
+    },
+    "lastUpdated": "2026-12-27"
+  },
+  {
+    "sector": "Climate & Energy",
+    "momentum": 24,
     "trend": "declining",
     "catalysts": [
-      "Anthropic&#8217;s IPO puts AI&#8217;s circular financing boo",
-      "Viam Launchpad aims to accelerate robotics deployments"
+      "SpaceX Is Building Data Centers Faster Than Anyone \u2014 Are The",
+      "Where Are They Now? SpaceX And Anthropic Up As 2026 Winds Do"
     ],
-    "fundingQ": "$0M",
+    "fundingQ": "$370M",
     "components": {
-      "funding": 0,
+      "funding": 32,
       "news": 10,
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-11-19"
+    "lastUpdated": "2026-12-27"
   },
   {
-    "sector": "Drones & Autonomous",
-    "momentum": 11,
+    "sector": "Defense & Security",
+    "momentum": 20,
     "trend": "declining",
     "catalysts": [
-      "Zoox Partnering with Uber to Bring Autonomous Mobility to Mo"
+      "In defense of OpenAI&#8217;s anti-capitalist poet AI agents",
+      "Can the US leash Elon Musk before SpaceX eats the Pentagon?",
+      "Spending Isn\u2019t Deterrence: Fixing Germany\u2019s Procurement Mach"
+    ],
+    "fundingQ": "$600M",
+    "components": {
+      "funding": 18,
+      "news": 15,
+      "hiring": 0,
+      "market": 52
+    },
+    "lastUpdated": "2026-12-27"
+  },
+  {
+    "sector": "Consumer Tech",
+    "momentum": 14,
+    "trend": "declining",
+    "catalysts": [
+      "SpaceX Statement On Ukraine Fails To Save CEO Elon Musk From",
+      "Candela raises another \u20ac25 million to scale its flying elect",
+      "Where Are They Now? SpaceX And Anthropic Up As 2026 Winds Do"
+    ],
+    "fundingQ": "$0M",
+    "components": {
+      "funding": 0,
+      "news": 15,
+      "hiring": 0,
+      "market": 50
+    },
+    "lastUpdated": "2026-12-27"
+  },
+  {
+    "sector": "Biotech & Health",
+    "momentum": 12,
+    "trend": "declining",
+    "catalysts": [
+      "Anthropic\u2019s Claude Still Falls for Old Jailbreak Exploits"
     ],
     "fundingQ": "$0M",
     "components": {
       "funding": 0,
       "news": 5,
       "hiring": 0,
-      "market": 50
+      "market": 52
     },
-    "lastUpdated": "2026-11-19"
+    "lastUpdated": "2026-12-27"
+  },
+  {
+    "sector": "Quantum Computing",
+    "momentum": 12,
+    "trend": "declining",
+    "catalysts": [
+      "Active quantum computing ecosystem"
+    ],
+    "fundingQ": "$0M",
+    "components": {
+      "funding": 0,
+      "news": 0,
+      "hiring": 0,
+      "market": 60
+    },
+    "lastUpdated": "2026-12-27"
   },
   {
     "sector": "Housing & Construction",
@@ -201,7 +219,7 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-11-19"
+    "lastUpdated": "2026-12-27"
   },
   {
     "sector": "Ocean & Maritime",
@@ -217,56 +235,38 @@
       "hiring": 0,
       "market": 50
     },
-    "lastUpdated": "2026-11-19"
+    "lastUpdated": "2026-12-27"
   },
   {
-    "sector": "Biotech & Health",
-    "momentum": 5,
+    "sector": "Infrastructure & Logistics",
+    "momentum": 10,
     "trend": "declining",
     "catalysts": [
-      "Robotics startup Genesis AI raises $500m backed by Nvidia",
-      "Genesis AI Raises $500M At $3.5B Valuation To Bring Its Robo",
-      "<a href=\"/biotech/isomorphic-labs-raises-5b-series-c-months-"
+      "Active infrastructure & logistics ecosystem"
     ],
     "fundingQ": "$0M",
     "components": {
       "funding": 0,
-      "news": 20,
+      "news": 0,
       "hiring": 0,
-      "market": 0
+      "market": 50
     },
-    "lastUpdated": "2026-11-19"
+    "lastUpdated": "2026-12-27"
   },
   {
     "sector": "Chips & Semiconductors",
-    "momentum": 1,
+    "momentum": 8,
     "trend": "declining",
     "catalysts": [
-      "Robotics startup Genesis AI raises $500m backed by Nvidia"
+      "Active chips & semiconductors ecosystem"
     ],
     "fundingQ": "$0M",
     "components": {
       "funding": 0,
-      "news": 5,
+      "news": 0,
       "hiring": 0,
-      "market": 0
+      "market": 40
     },
-    "lastUpdated": "2026-11-19"
-  },
-  {
-    "sector": "Quantum Computing",
-    "momentum": 1,
-    "trend": "declining",
-    "catalysts": [
-      "QuantumScape unveils Osprey all-solid-state cell: 1,000 cycl"
-    ],
-    "fundingQ": "$0M",
-    "components": {
-      "funding": 0,
-      "news": 5,
-      "hiring": 0,
-      "market": 0
-    },
-    "lastUpdated": "2026-11-19"
+    "lastUpdated": "2026-12-27"
   }
 ]

@@ -1,0 +1,116 @@
+{
+ "week": "2026-W50",
+ "generated": "2026-12-08",
+ "count": 8,
+ "by_type": {
+  "hiring_surge": 4,
+  "hiring_pullback": 3,
+  "production_turn": 1
+ },
+ "signals": [
+  {
+   "company": "Rivet Industries",
+   "bucket": "Defence",
+   "state": "DC",
+   "type": "hiring_surge",
+   "week": "2026-W50",
+   "evidence": {
+    "roles_4w_ago": 26,
+    "roles_now": 36,
+    "change_pct": 38.5
+   },
+   "last_capital_event": null
+  },
+  {
+   "company": "Span",
+   "bucket": "Power & Grid",
+   "state": "CA",
+   "type": "hiring_surge",
+   "week": "2026-W50",
+   "evidence": {
+    "roles_4w_ago": 26,
+    "roles_now": 34,
+    "change_pct": 30.8
+   },
+   "last_capital_event": null
+  },
+  {
+   "company": "GITAI",
+   "bucket": "Autonomy & Robotics",
+   "state": "CA",
+   "type": "hiring_surge",
+   "week": "2026-W50",
+   "evidence": {
+    "roles_4w_ago": 11,
+    "roles_now": 15,
+    "change_pct": 36.4
+   },
+   "last_capital_event": null
+  },
+  {
+   "company": "Havoc AI",
+   "bucket": "Autonomy & Robotics",
+   "state": "RI",
+   "type": "hiring_pullback",
+   "week": "2026-W50",
+   "evidence": {
+    "roles_4w_ago": 23,
+    "roles_now": 4,
+    "change_pct": -82.6
+   },
+   "last_capital_event": "2026-05"
+  },
+  {
+   "company": "LeoLabs",
+   "bucket": "Space & Aerospace",
+   "state": "CA",
+   "type": "hiring_surge",
+   "week": "2026-W50",
+   "evidence": {
+    "roles_4w_ago": 22,
+    "roles_now": 41,
+    "change_pct": 86.4
+   },
+   "last_capital_event": null
+  },
+  {
+   "company": "The Nuclear Company",
+   "bucket": "Nuclear",
+   "state": "KY",
+   "type": "production_turn",
+   "week": "2026-W50",
+   "evidence": {
+    "atoms_share_now_pct": 49.2,
+    "atoms_share_12w_ago_pct": 33.3,
+    "roles_now": 61
+   },
+   "last_capital_event": "2025-10"
+  },
+  {
+   "company": "Infinitum",
+   "bucket": "Power & Grid",
+   "state": "TX",
+   "type": "hiring_pullback",
+   "week": "2026-W50",
+   "evidence": {
+    "roles_4w_ago": 16,
+    "roles_now": 9,
+    "change_pct": -43.8
+   },
+   "last_capital_event": null
+  },
+  {
+   "company": "Amca",
+   "bucket": "Manufacturing & Materials",
+   "state": "CA",
+   "type": "hiring_pullback",
+   "week": "2026-W50",
+   "evidence": {
+    "roles_4w_ago": 52,
+    "roles_now": 5,
+    "change_pct": -90.4
+   },
+   "last_capital_event": "2026-05"
+  }
+ ]
+}

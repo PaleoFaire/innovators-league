@@ -1,0 +1,194 @@
+{
+ "week": "2026-W52",
+ "generated": "2026-12-21",
+ "count": 14,
+ "by_type": {
+  "hiring_surge": 3,
+  "production_turn": 5,
+  "hiring_pullback": 6
+ },
+ "signals": [
+  {
+   "company": "CesiumAstro",
+   "bucket": "Space & Aerospace",
+   "state": "TX",
+   "type": "hiring_surge",
+   "week": "2026-W52",
+   "evidence": {
+    "roles_4w_ago": 376,
+    "roles_now": 491,
+    "change_pct": 30.6
+   },
+   "last_capital_event": "2026-11"
+  },
+  {
+   "company": "Fortera",
+   "bucket": "Power & Grid",
+   "state": "CA",
+   "type": "production_turn",
+   "week": "2026-W52",
+   "evidence": {
+    "atoms_share_now_pct": 72.7,
+    "atoms_share_12w_ago_pct": 0.0,
+    "roles_now": 11
+   },
+   "last_capital_event": null
+  },
+  {
+   "company": "Layup Parts",
+   "bucket": "Manufacturing & Materials",
+   "state": "CA",
+   "type": "hiring_surge",
+   "week": "2026-W52",
+   "evidence": {
+    "roles_4w_ago": 20,
+    "roles_now": 31,
+    "change_pct": 55.0
+   },
+   "last_capital_event": null
+  },
+  {
+   "company": "MaverickX",
+   "bucket": "Manufacturing & Materials",
+   "state": "TX",
+   "type": "production_turn",
+   "week": "2026-W52",
+   "evidence": {
+    "atoms_share_now_pct": 66.7,
+    "atoms_share_12w_ago_pct": 42.9,
+    "roles_now": 12
+   },
+   "last_capital_event": null
+  },
+  {
+   "company": "Velaura AI",
+   "bucket": "Chips & Quantum",
+   "state": "CA",
+   "type": "production_turn",
+   "week": "2026-W52",
+   "evidence": {
+    "atoms_share_now_pct": 60.8,
+    "atoms_share_12w_ago_pct": 44.4,
+    "roles_now": 51
+   },
+   "last_capital_event": "2026-08"
+  },
+  {
+   "company": "Augury",
+   "bucket": "Manufacturing & Materials",
+   "state": "NY",
+   "type": "hiring_pullback",
+   "week": "2026-W52",
+   "evidence": {
+    "roles_4w_ago": 12,
+    "roles_now": 8,
+    "change_pct": -33.3
+   },
+   "last_capital_event": "2025-10"
+  },
+  {
+   "company": "Union",
+   "bucket": "Defence",
+   "state": "TX",
+   "type": "hiring_surge",
+   "week": "2026-W52",
+   "evidence": {
+    "roles_4w_ago": 14,
+    "roles_now": 22,
+    "change_pct": 57.1
+   },
+   "last_capital_event": null
+  },
+  {
+   "company": "Havoc AI",
+   "bucket": "Autonomy & Robotics",
+   "state": "RI",
+   "type": "production_turn",
+   "week": "2026-W52",
+   "evidence": {
+    "atoms_share_now_pct": 81.8,
+    "atoms_share_12w_ago_pct": 20.8,
+    "roles_now": 11
+   },
+   "last_capital_event": "2026-05"
+  },
+  {
+   "company": "Swarm Aero",
+   "bucket": "Defence",
+   "state": "CA",
+   "type": "hiring_pullback",
+   "week": "2026-W52",
+   "evidence": {
+    "roles_4w_ago": 41,
+    "roles_now": 26,
+    "change_pct": -36.6
+   },
+   "last_capital_event": null
+  },
+  {
+   "company": "Lunar Energy",
+   "bucket": "Power & Grid",
+   "state": "CA",
+   "type": "hiring_pullback",
+   "week": "2026-W52",
+   "evidence": {
+    "roles_4w_ago": 20,
+    "roles_now": 10,
+    "change_pct": -50.0
+   },
+   "last_capital_event": null
+  },
+  {
+   "company": "Poseidon Aerospace",
+   "bucket": "Space & Aerospace",
+   "state": "CA",
+   "type": "production_turn",
+   "week": "2026-W52",
+   "evidence": {
+    "atoms_share_now_pct": 68.2,
+    "atoms_share_12w_ago_pct": 50.0,
+    "roles_now": 22
+   },
+   "last_capital_event": "2026-09"
+  },
+  {
+   "company": "Kunin",
+   "bucket": "Manufacturing & Materials",
+   "state": "TN",
+   "type": "hiring_pullback",
+   "week": "2026-W52",
+   "evidence": {
+    "roles_4w_ago": 27,
+    "roles_now": 16,
+    "change_pct": -40.7
+   },
+   "last_capital_event": null
+  },
+  {
+   "company": "Foundation Robotics",
+   "bucket": "Autonomy & Robotics",
+   "state": "CA",
+   "type": "hiring_pullback",
+   "week": "2026-W52",
+   "evidence": {
+    "roles_4w_ago": 26,
+    "roles_now": 5,
+    "change_pct": -80.8
+   },
+   "last_capital_event": null
+  },
+  {
+   "company": "Performance Drone Works",
+   "bucket": "Defence",
+   "state": "AL",
+   "type": "hiring_pullback",
+   "week": "2026-W52",
+   "evidence": {
+    "roles_4w_ago": 34,
+    "roles_now": 21,
+    "change_pct": -38.2
+   },
+   "last_capital_event": null
+  }
+ ]
+}

@@ -216,11 +216,6 @@
       "thesisCluster": "nuclear-smr-advanced"
     },
     {
-      "id": "Lightmill",
-      "sector": "Robotics & Manufacturing",
-      "thesisCluster": "manufacturing-reshoring"
-    },
-    {
       "id": "Nine Fives",
       "sector": "Chips & Semiconductors",
       "thesisCluster": "hardware-test-equipment"
@@ -901,11 +896,6 @@
       "thesisCluster": "electrolysis-green-hydrogen"
     },
     {
-      "id": "Claros",
-      "sector": "Climate & Energy",
-      "thesisCluster": "data-center-infrastructure"
-    },
-    {
       "id": "Zipline",
       "sector": "Drones & Autonomous",
       "thesisCluster": "autonomy-delivery-logistics"
@@ -1059,11 +1049,6 @@
       "id": "Zeromark",
       "sector": "Defense & Security",
       "thesisCluster": "autonomy-counter-drone"
-    },
-    {
-      "id": "Rune Technologies",
-      "sector": "Defense & Security",
-      "thesisCluster": "ai-defense-intelligence"
     },
     {
       "id": "Biofire",
@@ -1628,7 +1613,7 @@
     {
       "id": "Fortastra",
       "sector": "Space & Aerospace",
-      "thesisCluster": "logistics-supply-chain"
+      "thesisCluster": "space-maneuverability"
     },
     {
       "id": "Earth AI",
@@ -1976,11 +1961,6 @@
       "thesisCluster": "space-launch-small-intl"
     },
     {
-      "id": "Dragonfly Aerospace",
-      "sector": "Space & Aerospace",
-      "thesisCluster": "satellite-earth-observation"
-    },
-    {
       "id": "Solinftec",
       "sector": "Robotics & Manufacturing",
       "thesisCluster": "robotics-agriculture"
@@ -2014,11 +1994,6 @@
       "id": "Deep Isolation",
       "sector": "Nuclear Energy",
       "thesisCluster": "nuclear-services-fuel"
-    },
-    {
-      "id": "Na\u00efo Technologies",
-      "sector": "Robotics & Manufacturing",
-      "thesisCluster": "robotics-agriculture"
     },
     {
       "id": "Delian Alliance Industries",
@@ -2066,11 +2041,6 @@
       "thesisCluster": "biotech-lab-automation"
     },
     {
-      "id": "AiDash",
-      "sector": "Infrastructure & Logistics",
-      "thesisCluster": "ai-computer-vision-sensing"
-    },
-    {
       "id": "Pano AI",
       "sector": "Climate & Energy",
       "thesisCluster": "ai-computer-vision-sensing"
@@ -2094,11 +2064,6 @@
       "id": "Starpath Robotics",
       "sector": "Space & Aerospace",
       "thesisCluster": "space-lunar-planetary"
-    },
-    {
-      "id": "DroneForge",
-      "sector": "Drones & Autonomous",
-      "thesisCluster": "autonomy-drone-military"
     },
     {
       "id": "Built Robotics",
@@ -2324,11 +2289,6 @@
       "id": "Poseidon Aerospace",
       "sector": "Space & Aerospace",
       "thesisCluster": "maritime-electric-transport"
-    },
-    {
-      "id": "Swift Beat",
-      "sector": "Defense & Security",
-      "thesisCluster": "autonomy-drone-military"
     },
     {
       "id": "Parry Labs",
@@ -2592,11 +2552,6 @@
     },
     {
       "id": "Forge Nano",
-      "sector": "Climate & Energy",
-      "thesisCluster": "battery-advanced-chemistry"
-    },
-    {
-      "id": "Nascent Materials",
       "sector": "Climate & Energy",
       "thesisCluster": "battery-advanced-chemistry"
     },
@@ -3021,11 +2976,6 @@
       "thesisCluster": "autonomous-logistics"
     },
     {
-      "id": "BotBuilt",
-      "sector": "Housing & Construction",
-      "thesisCluster": "construction-robotics"
-    },
-    {
       "id": "Precision AI",
       "sector": "Drones & Autonomous",
       "thesisCluster": "precision-agriculture"
@@ -3202,11 +3152,6 @@
     },
     {
       "id": "HyImpulse",
-      "sector": "Space & Aerospace",
-      "thesisCluster": ""
-    },
-    {
-      "id": "Exolaunch",
       "sector": "Space & Aerospace",
       "thesisCluster": ""
     },
@@ -3536,11 +3481,6 @@
       "thesisCluster": "battery-chemistry"
     },
     {
-      "id": "Carbyon",
-      "sector": "Climate & Energy",
-      "thesisCluster": "direct-air-capture"
-    },
-    {
       "id": "Synspective",
       "sector": "Space & Aerospace",
       "thesisCluster": "sar-satellites"
@@ -3721,11 +3661,6 @@
       "thesisCluster": "agri-autonomy"
     },
     {
-      "id": "Greenroom Robotics",
-      "sector": "Defense & Security",
-      "thesisCluster": "maritime-autonomy"
-    },
-    {
       "id": "Cortical Labs",
       "sector": "AI & Software",
       "thesisCluster": "bio-compute"
@@ -3766,11 +3701,6 @@
       "thesisCluster": "neutral-atom-quantum"
     },
     {
-      "id": "Classiq",
-      "sector": "Quantum Computing",
-      "thesisCluster": "quantum-software"
-    },
-    {
       "id": "Majestic Labs",
       "sector": "Chips & Semiconductors",
       "thesisCluster": "disaggregated-ai"
@@ -3779,11 +3709,6 @@
       "id": "Speedata",
       "sector": "Chips & Semiconductors",
       "thesisCluster": "analytics-silicon"
-    },
-    {
-      "id": "Hailo",
-      "sector": "Chips & Semiconductors",
-      "thesisCluster": "edge-ai-silicon"
     },
     {
       "id": "H2Pro",
@@ -3826,19 +3751,9 @@
       "thesisCluster": "uae-sovereign-space"
     },
     {
-      "id": "ADASI",
-      "sector": "Defense & Security",
-      "thesisCluster": "uae-defense"
-    },
-    {
       "id": "Baykar",
       "sector": "Defense & Security",
       "thesisCluster": "combat-drones"
-    },
-    {
-      "id": "Fergani Space",
-      "sector": "Space & Aerospace",
-      "thesisCluster": "turkish-space"
     },
     {
       "id": "Tritone Technologies",
@@ -3964,11 +3879,6 @@
       "id": "Distalmotion",
       "sector": "Robotics & Manufacturing",
       "thesisCluster": "surgical-robotics"
-    },
-    {
-      "id": "Mimic Robotics",
-      "sector": "Robotics & Manufacturing",
-      "thesisCluster": "dexterous-manipulation"
     },
     {
       "id": "DeepDrive",
@@ -4171,11 +4081,6 @@
       "thesisCluster": "space-maneuverability"
     },
     {
-      "id": "Stratolaunch",
-      "sector": "Space & Aerospace",
-      "thesisCluster": "hypersonic-testbed"
-    },
-    {
       "id": "Scout Space",
       "sector": "Space & Aerospace",
       "thesisCluster": "space-ssa"
@@ -4338,11 +4243,6 @@
     {
       "id": "Caelux",
       "sector": "Climate & Energy",
-      "thesisCluster": ""
-    },
-    {
-      "id": "Echodyne",
-      "sector": "Defense & Security",
       "thesisCluster": ""
     },
     {
@@ -4546,11 +4446,6 @@
       "thesisCluster": ""
     },
     {
-      "id": "Mesh Optical Technologies",
-      "sector": "Chips & Semiconductors",
-      "thesisCluster": ""
-    },
-    {
       "id": "Periodic Labs",
       "sector": "AI & Software",
       "thesisCluster": ""
@@ -4636,11 +4531,6 @@
       "thesisCluster": ""
     },
     {
-      "id": "BlackSea Technologies",
-      "sector": "Defense & Security",
-      "thesisCluster": ""
-    },
-    {
       "id": "HawkEye 360",
       "sector": "Space & Aerospace",
       "thesisCluster": ""
@@ -4698,11 +4588,6 @@
     {
       "id": "Maritime Fusion",
       "sector": "Nuclear Energy",
-      "thesisCluster": ""
-    },
-    {
-      "id": "Atmo",
-      "sector": "AI & Software",
       "thesisCluster": ""
     },
     {
@@ -4936,11 +4821,6 @@
       "thesisCluster": ""
     },
     {
-      "id": "Alif Semiconductor",
-      "sector": "Chips & Semiconductors",
-      "thesisCluster": ""
-    },
-    {
       "id": "Aigen",
       "sector": "Robotics & Manufacturing",
       "thesisCluster": ""
@@ -4968,16 +4848,6 @@
     {
       "id": "Inari",
       "sector": "Biotech & Health",
-      "thesisCluster": ""
-    },
-    {
-      "id": "Ample",
-      "sector": "Climate & Energy",
-      "thesisCluster": ""
-    },
-    {
-      "id": "Wisk Aero",
-      "sector": "Space & Aerospace",
       "thesisCluster": ""
     },
     {
@@ -5226,16 +5096,6 @@
       "thesisCluster": ""
     },
     {
-      "id": "Orchard Robotics",
-      "sector": "Robotics & Manufacturing",
-      "thesisCluster": ""
-    },
-    {
-      "id": "Electric Sheep",
-      "sector": "Robotics & Manufacturing",
-      "thesisCluster": ""
-    },
-    {
       "id": "Dimensional Energy",
       "sector": "Climate & Energy",
       "thesisCluster": ""
@@ -5416,11 +5276,6 @@
       "thesisCluster": ""
     },
     {
-      "id": "Modular Genetics",
-      "sector": "Biotech & Health",
-      "thesisCluster": ""
-    },
-    {
       "id": "VVater",
       "sector": "Climate & Energy",
       "thesisCluster": ""
@@ -5471,21 +5326,6 @@
       "thesisCluster": ""
     },
     {
-      "id": "Ghost Robotics",
-      "sector": "Defense & Security",
-      "thesisCluster": ""
-    },
-    {
-      "id": "ADMARES",
-      "sector": "Housing & Construction",
-      "thesisCluster": ""
-    },
-    {
-      "id": "Stratum AI",
-      "sector": "Climate & Energy",
-      "thesisCluster": ""
-    },
-    {
       "id": "Aleph Surgical",
       "sector": "Biotech & Health",
       "thesisCluster": ""
@@ -5493,11 +5333,6 @@
     {
       "id": "Ark Electronics",
       "sector": "Robotics & Manufacturing",
-      "thesisCluster": ""
-    },
-    {
-      "id": "Arxlight",
-      "sector": "Defense & Security",
       "thesisCluster": ""
     },
     {
@@ -5593,11 +5428,6 @@
     {
       "id": "Perseus Defense",
       "sector": "Defense & Security",
-      "thesisCluster": ""
-    },
-    {
-      "id": "Radify Metals",
-      "sector": "Robotics & Manufacturing",
       "thesisCluster": ""
     },
     {
@@ -5796,16 +5626,6 @@
       "thesisCluster": ""
     },
     {
-      "id": "Numenor Maritime",
-      "sector": "Defense & Security",
-      "thesisCluster": ""
-    },
-    {
-      "id": "MIFTI Fusion",
-      "sector": "Nuclear Energy",
-      "thesisCluster": ""
-    },
-    {
       "id": "Gridraven",
       "sector": "Climate & Energy",
       "thesisCluster": ""
@@ -5993,11 +5813,6 @@
     {
       "id": "Riven Systems",
       "sector": "Climate & Energy",
-      "thesisCluster": ""
-    },
-    {
-      "id": "Fauna Robotics",
-      "sector": "Robotics & Manufacturing",
       "thesisCluster": ""
     },
     {
@@ -6866,11 +6681,6 @@
       "thesisCluster": ""
     },
     {
-      "id": "Polarium",
-      "sector": "Climate & Energy",
-      "thesisCluster": ""
-    },
-    {
       "id": "Ohmium",
       "sector": "Climate & Energy",
       "thesisCluster": ""
@@ -7148,6 +6958,376 @@
     {
       "id": "Tagup",
       "sector": "Defense & Security",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Mosaic Intelligence Labs",
+      "sector": "Biotech & Health",
+      "thesisCluster": ""
+    },
+    {
+      "id": "SE3",
+      "sector": "Defense & Security",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Machenta",
+      "sector": "Robotics & Manufacturing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Mosaico",
+      "sector": "Robotics & Manufacturing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Alloy Robotics",
+      "sector": "Robotics & Manufacturing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Project Q",
+      "sector": "Defense & Security",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Bharat Semi",
+      "sector": "Chips & Semiconductors",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Parallax",
+      "sector": "Climate & Energy",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Viraj Aero",
+      "sector": "Climate & Energy",
+      "thesisCluster": ""
+    },
+    {
+      "id": "CCRAFT",
+      "sector": "Chips & Semiconductors",
+      "thesisCluster": ""
+    },
+    {
+      "id": "OpenLight",
+      "sector": "Chips & Semiconductors",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Dcubed",
+      "sector": "Space & Aerospace",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Hestus",
+      "sector": "Robotics & Manufacturing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "BrightAI",
+      "sector": "Infrastructure & Logistics",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Bioliberty",
+      "sector": "Biotech & Health",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Acumino",
+      "sector": "Robotics & Manufacturing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Striding AI",
+      "sector": "Robotics & Manufacturing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Bleu Robotics",
+      "sector": "Robotics & Manufacturing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Sancho",
+      "sector": "Robotics & Manufacturing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "MegaRobo",
+      "sector": "Robotics & Manufacturing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Valkryn",
+      "sector": "Defense & Security",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Agtonomy",
+      "sector": "Robotics & Manufacturing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "coprod",
+      "sector": "Robotics & Manufacturing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Volantis",
+      "sector": "Chips & Semiconductors",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Wave Photonics",
+      "sector": "Chips & Semiconductors",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Branch Energy",
+      "sector": "Climate & Energy",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Startorus Fusion",
+      "sector": "Nuclear Energy",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Promise Robotics",
+      "sector": "Housing & Construction",
+      "thesisCluster": ""
+    },
+    {
+      "id": "All3",
+      "sector": "Housing & Construction",
+      "thesisCluster": ""
+    },
+    {
+      "id": "ROBOTERA",
+      "sector": "Robotics & Manufacturing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Luxonis",
+      "sector": "Robotics & Manufacturing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Six Robotics",
+      "sector": "Defense & Security",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Beyond Vision",
+      "sector": "Drones & Autonomous",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Enact",
+      "sector": "Robotics & Manufacturing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "FORT Robotics",
+      "sector": "Robotics & Manufacturing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Xynova",
+      "sector": "Robotics & Manufacturing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Beacon Photonics",
+      "sector": "Chips & Semiconductors",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Arondite",
+      "sector": "Defense & Security",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Nomadic",
+      "sector": "Drones & Autonomous",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Grid Aero",
+      "sector": "Drones & Autonomous",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Starforge",
+      "sector": "Nuclear Energy",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Ludwig Computing",
+      "sector": "Chips & Semiconductors",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Crewline",
+      "sector": "Robotics & Manufacturing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Federated Biologics",
+      "sector": "Biotech & Health",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Icarus Robotics",
+      "sector": "Space & Aerospace",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Instinct Robotics",
+      "sector": "Robotics & Manufacturing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Tekton Dynamics",
+      "sector": "Robotics & Manufacturing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Teton.ai",
+      "sector": "Biotech & Health",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Trace.Space",
+      "sector": "Robotics & Manufacturing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Lore Space",
+      "sector": "Space & Aerospace",
+      "thesisCluster": ""
+    },
+    {
+      "id": "1AU Technologies",
+      "sector": "Defense & Security",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Terrion",
+      "sector": "Climate & Energy",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Catharos",
+      "sector": "Climate & Energy",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Tera AI",
+      "sector": "Drones & Autonomous",
+      "thesisCluster": ""
+    },
+    {
+      "id": "QphoX",
+      "sector": "Quantum Computing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "ORCA Computing",
+      "sector": "Quantum Computing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Impact Space Expedition & Exploration (iSEE)",
+      "sector": "Space & Aerospace",
+      "thesisCluster": ""
+    },
+    {
+      "id": "LionsBot",
+      "sector": "Robotics & Manufacturing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Modvion",
+      "sector": "Climate & Energy",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Folio Photonics",
+      "sector": "Chips & Semiconductors",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Eagle Wireless",
+      "sector": "Chips & Semiconductors",
+      "thesisCluster": ""
+    },
+    {
+      "id": "IonKraft",
+      "sector": "Robotics & Manufacturing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Reflection Robotics",
+      "sector": "Robotics & Manufacturing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Minoic Intelligence",
+      "sector": "Robotics & Manufacturing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "General Flash",
+      "sector": "Climate & Energy",
+      "thesisCluster": ""
+    },
+    {
+      "id": "American Advanced Materials",
+      "sector": "Climate & Energy",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Princeton Critical Minerals",
+      "sector": "Climate & Energy",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Foundation Alloy",
+      "sector": "Robotics & Manufacturing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Endolith",
+      "sector": "Climate & Energy",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Feather Robotics",
+      "sector": "Robotics & Manufacturing",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Tesser Atomics",
+      "sector": "Nuclear Energy",
+      "thesisCluster": ""
+    },
+    {
+      "id": "The Fourth Law",
+      "sector": "Defense & Security",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Optivolt",
+      "sector": "Climate & Energy",
+      "thesisCluster": ""
+    },
+    {
+      "id": "Ocean Atomics",
+      "sector": "Nuclear Energy",
       "thesisCluster": ""
     },
     {
@@ -7578,11 +7758,6 @@
       "type": "competitor"
     },
     {
-      "src": "Auterion",
-      "dst": "DroneForge",
-      "type": "competitor"
-    },
-    {
       "src": "Dexterity",
       "dst": "Nimble Robotics",
       "type": "competitor"
@@ -7730,16 +7905,6 @@
     {
       "src": "Ocean Infinity",
       "dst": "Ulysses Robotics",
-      "type": "competitor"
-    },
-    {
-      "src": "Anduril Industries",
-      "dst": "Swift Beat",
-      "type": "competitor"
-    },
-    {
-      "src": "Shield AI",
-      "dst": "Swift Beat",
       "type": "competitor"
     },
     {
@@ -7928,6 +8093,11 @@
       "type": "competitor"
     },
     {
+      "src": "ORCA Computing",
+      "dst": "QuiX Quantum",
+      "type": "competitor"
+    },
+    {
       "src": "Quandela",
       "dst": "QuiX Quantum",
       "type": "competitor"
@@ -7940,11 +8110,6 @@
     {
       "src": "Archer Materials",
       "dst": "Infleqtion",
-      "type": "competitor"
-    },
-    {
-      "src": "DEEPX",
-      "dst": "Hailo",
       "type": "competitor"
     },
     {
@@ -7985,11 +8150,6 @@
     {
       "src": "Palantir",
       "dst": "Strider Technologies",
-      "type": "competitor"
-    },
-    {
-      "src": "Hailo",
-      "dst": "Mythic",
       "type": "competitor"
     },
     {
@@ -8063,11 +8223,6 @@
       "type": "competitor"
     },
     {
-      "src": "Radian Aerospace",
-      "dst": "Stratolaunch",
-      "type": "competitor"
-    },
-    {
       "src": "Lunar Outpost",
       "dst": "ispace",
       "type": "competitor"
@@ -8110,11 +8265,6 @@
     {
       "src": "Natilus",
       "dst": "Reliable Robotics",
-      "type": "competitor"
-    },
-    {
-      "src": "BotBuilt",
-      "dst": "ICON",
       "type": "competitor"
     },
     {
@@ -8579,12 +8729,6 @@
       "cluster": "ai-defense-intelligence"
     },
     {
-      "src": "Rune Technologies",
-      "dst": "Vannevar Labs",
-      "type": "thesis",
-      "cluster": "ai-defense-intelligence"
-    },
-    {
       "src": "Helsing",
       "dst": "Vannevar Labs",
       "type": "thesis",
@@ -8609,12 +8753,6 @@
       "cluster": "ai-defense-intelligence"
     },
     {
-      "src": "Reveal Technology",
-      "dst": "Rune Technologies",
-      "type": "thesis",
-      "cluster": "ai-defense-intelligence"
-    },
-    {
       "src": "Helsing",
       "dst": "Reveal Technology",
       "type": "thesis",
@@ -8641,36 +8779,6 @@
     {
       "src": "Parry Labs",
       "dst": "Reveal Technology",
-      "type": "thesis",
-      "cluster": "ai-defense-intelligence"
-    },
-    {
-      "src": "Helsing",
-      "dst": "Rune Technologies",
-      "type": "thesis",
-      "cluster": "ai-defense-intelligence"
-    },
-    {
-      "src": "Rune Technologies",
-      "dst": "Second Front Systems",
-      "type": "thesis",
-      "cluster": "ai-defense-intelligence"
-    },
-    {
-      "src": "Primer AI",
-      "dst": "Rune Technologies",
-      "type": "thesis",
-      "cluster": "ai-defense-intelligence"
-    },
-    {
-      "src": "Modern Intelligence",
-      "dst": "Rune Technologies",
-      "type": "thesis",
-      "cluster": "ai-defense-intelligence"
-    },
-    {
-      "src": "Parry Labs",
-      "dst": "Rune Technologies",
       "type": "thesis",
       "cluster": "ai-defense-intelligence"
     },
@@ -10427,12 +10535,6 @@
       "cluster": "logistics-supply-chain"
     },
     {
-      "src": "Fortastra",
-      "dst": "The Boring Company",
-      "type": "thesis",
-      "cluster": "logistics-supply-chain"
-    },
-    {
       "src": "The Boring Company",
       "dst": "Wardstone",
       "type": "thesis",
@@ -10457,12 +10559,6 @@
       "cluster": "logistics-supply-chain"
     },
     {
-      "src": "Fortastra",
-      "dst": "Pipedream",
-      "type": "thesis",
-      "cluster": "logistics-supply-chain"
-    },
-    {
       "src": "Pipedream",
       "dst": "Wardstone",
       "type": "thesis",
@@ -10483,30 +10579,6 @@
     {
       "src": "Parallel Systems",
       "dst": "Pipedream",
-      "type": "thesis",
-      "cluster": "logistics-supply-chain"
-    },
-    {
-      "src": "Fortastra",
-      "dst": "Wardstone",
-      "type": "thesis",
-      "cluster": "logistics-supply-chain"
-    },
-    {
-      "src": "Dexterity",
-      "dst": "Fortastra",
-      "type": "thesis",
-      "cluster": "logistics-supply-chain"
-    },
-    {
-      "src": "Fortastra",
-      "dst": "Outrider",
-      "type": "thesis",
-      "cluster": "logistics-supply-chain"
-    },
-    {
-      "src": "Fortastra",
-      "dst": "Parallel Systems",
       "type": "thesis",
       "cluster": "logistics-supply-chain"
     },
@@ -10751,12 +10823,6 @@
       "cluster": "robotics-agriculture"
     },
     {
-      "src": "Na\u00efo Technologies",
-      "dst": "Shinkei",
-      "type": "thesis",
-      "cluster": "robotics-agriculture"
-    },
-    {
       "src": "Carbon Robotics",
       "dst": "Tevel Aerobotics",
       "type": "thesis",
@@ -10765,30 +10831,12 @@
     {
       "src": "Carbon Robotics",
       "dst": "Solinftec",
-      "type": "thesis",
-      "cluster": "robotics-agriculture"
-    },
-    {
-      "src": "Carbon Robotics",
-      "dst": "Na\u00efo Technologies",
       "type": "thesis",
       "cluster": "robotics-agriculture"
     },
     {
       "src": "Solinftec",
       "dst": "Tevel Aerobotics",
-      "type": "thesis",
-      "cluster": "robotics-agriculture"
-    },
-    {
-      "src": "Na\u00efo Technologies",
-      "dst": "Tevel Aerobotics",
-      "type": "thesis",
-      "cluster": "robotics-agriculture"
-    },
-    {
-      "src": "Na\u00efo Technologies",
-      "dst": "Solinftec",
       "type": "thesis",
       "cluster": "robotics-agriculture"
     },
@@ -11093,12 +11141,6 @@
       "cluster": "battery-advanced-chemistry"
     },
     {
-      "src": "Form Energy",
-      "dst": "Nascent Materials",
-      "type": "thesis",
-      "cluster": "battery-advanced-chemistry"
-    },
-    {
       "src": "QuantumScape",
       "dst": "Verkor",
       "type": "thesis",
@@ -11123,12 +11165,6 @@
       "cluster": "battery-advanced-chemistry"
     },
     {
-      "src": "Nascent Materials",
-      "dst": "Verkor",
-      "type": "thesis",
-      "cluster": "battery-advanced-chemistry"
-    },
-    {
       "src": "Ouros Energy",
       "dst": "QuantumScape",
       "type": "thesis",
@@ -11136,12 +11172,6 @@
     },
     {
       "src": "Forge Nano",
-      "dst": "QuantumScape",
-      "type": "thesis",
-      "cluster": "battery-advanced-chemistry"
-    },
-    {
-      "src": "Nascent Materials",
       "dst": "QuantumScape",
       "type": "thesis",
       "cluster": "battery-advanced-chemistry"
@@ -11159,26 +11189,8 @@
       "cluster": "battery-advanced-chemistry"
     },
     {
-      "src": "Nascent Materials",
-      "dst": "Solid Power",
-      "type": "thesis",
-      "cluster": "battery-advanced-chemistry"
-    },
-    {
       "src": "Forge Nano",
       "dst": "Ouros Energy",
-      "type": "thesis",
-      "cluster": "battery-advanced-chemistry"
-    },
-    {
-      "src": "Nascent Materials",
-      "dst": "Ouros Energy",
-      "type": "thesis",
-      "cluster": "battery-advanced-chemistry"
-    },
-    {
-      "src": "Forge Nano",
-      "dst": "Nascent Materials",
       "type": "thesis",
       "cluster": "battery-advanced-chemistry"
     },
@@ -11363,12 +11375,6 @@
       "cluster": "robotics-construction-mining"
     },
     {
-      "src": "AiDash",
-      "dst": "Flock Safety",
-      "type": "thesis",
-      "cluster": "ai-computer-vision-sensing"
-    },
-    {
       "src": "Flock Safety",
       "dst": "Pano AI",
       "type": "thesis",
@@ -11400,42 +11406,6 @@
     },
     {
       "src": "Flock Safety",
-      "dst": "Voyant Photonics",
-      "type": "thesis",
-      "cluster": "ai-computer-vision-sensing"
-    },
-    {
-      "src": "AiDash",
-      "dst": "Pano AI",
-      "type": "thesis",
-      "cluster": "ai-computer-vision-sensing"
-    },
-    {
-      "src": "AiDash",
-      "dst": "Floodbase",
-      "type": "thesis",
-      "cluster": "ai-computer-vision-sensing"
-    },
-    {
-      "src": "AiDash",
-      "dst": "Lumotive",
-      "type": "thesis",
-      "cluster": "ai-computer-vision-sensing"
-    },
-    {
-      "src": "AiDash",
-      "dst": "Ouster",
-      "type": "thesis",
-      "cluster": "ai-computer-vision-sensing"
-    },
-    {
-      "src": "Aeva Technologies",
-      "dst": "AiDash",
-      "type": "thesis",
-      "cluster": "ai-computer-vision-sensing"
-    },
-    {
-      "src": "AiDash",
       "dst": "Voyant Photonics",
       "type": "thesis",
       "cluster": "ai-computer-vision-sensing"
@@ -11831,6 +11801,12 @@
       "cluster": "quantum-superconducting"
     },
     {
+      "src": "Fortastra",
+      "dst": "Portal Space Systems",
+      "type": "thesis",
+      "cluster": "space-maneuverability"
+    },
+    {
       "src": "Quantum Brilliance",
       "dst": "Quantum Machines",
       "type": "thesis",
@@ -11999,20 +11975,8 @@
       "cluster": "defense-munitions"
     },
     {
-      "src": "BotBuilt",
-      "dst": "Rugged Robotics",
-      "type": "thesis",
-      "cluster": "construction-robotics"
-    },
-    {
       "src": "Apis Cor",
       "dst": "Rugged Robotics",
-      "type": "thesis",
-      "cluster": "construction-robotics"
-    },
-    {
-      "src": "Apis Cor",
-      "dst": "BotBuilt",
       "type": "thesis",
       "cluster": "construction-robotics"
     },
@@ -12131,12 +12095,6 @@
       "cluster": "synthetic-training"
     },
     {
-      "src": "Carbyon",
-      "dst": "Mission Zero Technologies",
-      "type": "thesis",
-      "cluster": "direct-air-capture"
-    },
-    {
       "src": "H2Pro",
       "dst": "Hystar",
       "type": "thesis",
@@ -12144,18 +12102,6 @@
     },
     {
       "src": "Axelera AI",
-      "dst": "Hailo",
-      "type": "thesis",
-      "cluster": "edge-ai-silicon"
-    },
-    {
-      "src": "Axelera AI",
-      "dst": "Kneron",
-      "type": "thesis",
-      "cluster": "edge-ai-silicon"
-    },
-    {
-      "src": "Hailo",
       "dst": "Kneron",
       "type": "thesis",
       "cluster": "edge-ai-silicon"
@@ -12197,18 +12143,6 @@
       "cluster": "quantum-software"
     },
     {
-      "src": "Classiq",
-      "dst": "QunaSys",
-      "type": "thesis",
-      "cluster": "quantum-software"
-    },
-    {
-      "src": "Classiq",
-      "dst": "Qedma",
-      "type": "thesis",
-      "cluster": "quantum-software"
-    },
-    {
       "src": "Digantara",
       "dst": "Vyoma",
       "type": "thesis",
@@ -12225,12 +12159,6 @@
       "dst": "Vyoma",
       "type": "thesis",
       "cluster": "space-ssa"
-    },
-    {
-      "src": "Greenroom Robotics",
-      "dst": "Sagar Defence Engineering",
-      "type": "thesis",
-      "cluster": "maritime-autonomy"
     },
     {
       "src": "Mindgrove Technologies",
@@ -12594,10 +12522,10 @@
     }
   ],
   "counts": {
-    "total_nodes": 1436,
-    "total_edges": 943,
-    "competitor_edges": 194,
-    "thesis_edges": 695,
+    "total_nodes": 1472,
+    "total_edges": 900,
+    "competitor_edges": 188,
+    "thesis_edges": 658,
     "alumni_edges": 54
   }
 }
