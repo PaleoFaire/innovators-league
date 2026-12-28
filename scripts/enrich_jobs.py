@@ -2023,7 +2023,8 @@ def enrich(today, fetch=True, force_fetch=False, fetch_limit=None, fetch_only=No
         print(f"[enrich] WARNING: {e}. Left untouched; this run dates jobs by the employers' own dates.")
         ledger, ledger_live = job_ledger.empty(), False
     if ledger_live:
-        seen = job_ledger.update(ledger, raw, today)
+        # a posting kept from an earlier read ("asOf", see fetch_jobs.carry_over) was not seen today
+        seen = job_ledger.update(ledger, [j for j in raw if isinstance(j, dict) and not j.get("asOf")], today)
         print(f"[enrich] first-seen record: {len(ledger['jobs'])} postings on {len(ledger['boards'])} boards · this read: {seen['new']} new "
               f"({seen['first_read']} on a board's first read, {seen['bulk']} unwatched, {seen['reposts']} an old role put up again, "
               f"{seen['renumbered']} renumbered) · {seen['back']} back after a gap · {seen['dropped']} old ones dropped")

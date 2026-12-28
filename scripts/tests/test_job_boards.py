@@ -158,7 +158,8 @@ def test_workday_id_is_the_requisition_not_the_posting_age():
             {"title": "B", "externalPath": "/job/Austin/B_R-101629", "bulletFields": ["Posted 12 Days Ago", "R-101629"]},
             {"title": "C", "externalPath": "/job/Austin/C_JR7", "bulletFields": ["JR7"]}]
     pages = iter([{"total": 3, "jobPostings": rows}])
-    jobs = _with(jb, "request", lambda *a, **k: None,
+    jb.start_workday_run()
+    jobs = _with(jb, "request", lambda *a, **k: _Resp(200),
                  lambda: _with(jb, "_json", lambda resp: next(pages), lambda: jb.fetch_workday("SiFive", "sifive.wd1/sifivecareers")))
     assert [j["id"] for j in jobs] == ["wd-sifive-R-101217", "wd-sifive-R-101629", "wd-sifive-JR7"]
 
@@ -360,6 +361,201 @@ def test_jazzhr_reads_the_place_after_its_map_marker():
     jobs = _with(jb, "http_get", lambda url, **kw: _Resp(200, page), lambda: jb.fetch_jazzhr("Alloy Therapeutics", "alloytherapeutics"))
     got = [(j["title"], j["location"], j["remote"]) for j in jobs]
     assert got == [("Associate Director, Business Development", "Waltham, MA", False), ("Scientist", "", False)], got
+
+
+# ─── A whole board or nothing ───
+# Until 28 Dec 2026 a reader that was refused midway returned the pages it had as the board. GitHub's
+# runners are refused by Workday on most runs, so Firefly's 216 jobs were published as 40, 120, 0, 216 ...
+class _Clock:
+    """Time that moves only when somebody sleeps."""
+
+    def __init__(self):
+        self.t, self.slept = 1000.0, []
+
+    def now(self):
+        return self.t
+
+    def sleep(self, seconds):
+        self.slept.append(round(seconds, 2))
+        self.t += seconds
+
+
+def _wd_page(total, offset, size=20):
+    rows = [{"title": f"Job {i}", "externalPath": f"/job/Austin-TX/Job-{i}_R{i}", "bulletFields": [f"R{i}"],
+             "locationsText": "Austin, TX", "postedOn": "Posted 3 Days Ago"} for i in range(offset, min(offset + size, total))]
+    return _Json({"total": total if offset == 0 else 0, "jobPostings": rows})      # Workday gives the count on the first page only
+
+
+def _workday(answer, slug="acme.wd5/Careers", clock=None, fresh_run=True):
+    """Read one Workday board against canned answers: answer(offset, which try at this page) -> a response or None
+    (None is what request() gives for a 429 or for no answer). Returns (jobs, [(host, offset) asked], clock)."""
+    clock, tries, asked = clock or _Clock(), {}, []
+
+    def fake(method, url, **kw):
+        off = kw["json"]["offset"]
+        tries[off] = tries.get(off, 0) + 1
+        asked.append((url.split("/")[2].split(".")[1], off))
+        return answer(off, tries[off])
+    if fresh_run:
+        jb.start_workday_run()
+    jobs = _with(jb, "_now", clock.now, lambda: _with(jb, "_sleep", clock.sleep, lambda: _with(jb, "request", fake, lambda: jb.fetch_workday("Acme", slug))))
+    return jobs, asked, clock
+
+
+def test_workday_board_read_in_full():
+    jobs, asked, clock = _workday(lambda off, n: _wd_page(45, off))
+    assert len(jobs) == 45 and [off for _, off in asked] == [0, 20, 40]
+    assert jobs[0]["id"] == "wd-acme-R0" and jobs[0]["location"] == "Austin, TX"
+    assert clock.slept == [jb.WORKDAY_PAUSE] * 2, "a short pause between pages, none before the first"
+
+
+def test_workday_never_returns_part_of_a_board():
+    """Two pages come, the third is refused for good: the answer is nothing, not the 40 jobs in hand."""
+    jobs, asked, _ = _workday(lambda off, n: _wd_page(45, off) if off < 40 else None)
+    assert jobs is None
+    assert [off for _, off in asked].count(40) == jb.WORKDAY_GIVE_UP
+
+
+def test_workday_waits_out_a_refusal():
+    jobs, asked, clock = _workday(lambda off, n: None if off == 20 and n <= 2 else _wd_page(45, off))
+    assert len(jobs) == 45 and [off for _, off in asked] == [0, 20, 20, 20, 40]
+    waits = [w for w in clock.slept if w >= jb.WORKDAY_WAIT]
+    assert waits == [jb.WORKDAY_WAIT, jb.WORKDAY_WAIT * 1.5], f"stays away longer after each refusal in a row: {clock.slept}"
+    assert clock.slept[-1] == 4 > jb.WORKDAY_PAUSE, f"and asks more slowly afterwards: {clock.slept}"
+
+
+def test_workday_does_not_wait_on_a_board_that_is_gone():
+    for code in (404, 403, 400):
+        jobs, asked, clock = _workday(lambda off, n: _Resp(code))
+        assert jobs is None and len(asked) == 1 and not clock.slept, code
+    jobs, asked, _ = _workday(lambda off, n: _Resp(503) if n == 1 else _wd_page(5, off))
+    assert len(jobs) == 5 and len(asked) == 2, "a server fault is waited out like a refusal"
+    jobs, asked, _ = _workday(lambda off, n: _Resp(429) if n == 1 else _wd_page(5, off))
+    assert len(jobs) == 5 and len(asked) == 2
+
+
+def test_a_data_centre_that_keeps_refusing_is_left_alone_for_the_run():
+    clock = _Clock()
+    jobs, asked, _ = _workday(lambda off, n: None, "axiom.wd5/Careers", clock)
+    assert jobs is None and len(asked) == jb.WORKDAY_GIVE_UP
+    jobs, asked, _ = _workday(lambda off, n: _wd_page(5, off), "blueorigin.wd5/BlueOrigin", clock, fresh_run=False)
+    assert jobs is None and not asked, "the next board on wd5 is not even asked for"
+    jobs, asked, _ = _workday(lambda off, n: _wd_page(5, off), "sifive.wd1/sifivecareers", clock, fresh_run=False)
+    assert len(jobs) == 5 and asked == [("wd1", 0)], "another data centre is unaffected"
+    jobs, asked, _ = _workday(lambda off, n: _wd_page(5, off), "blueorigin.wd5/BlueOrigin", clock)
+    assert len(jobs) == 5, "and the next run asks wd5 again"
+
+
+def test_workday_stops_when_the_run_has_no_time_left():
+    """Every other try is refused, so the reader never gives up on its own; the run's clock stops it."""
+    jobs, asked, clock = _with(jb, "WORKDAY_BUDGET", 100, lambda: _workday(lambda off, n: None if n % 2 else _wd_page(400, off)))
+    assert jobs is None and 0 < len(asked) < 40
+    assert clock.t - 1000.0 < 100 + jb.WORKDAY_WAIT_MAX, "it overshoots by one wait at most"
+
+
+def test_workday_pages_that_run_dry_early_are_not_the_board():
+    jobs, _, _ = _workday(lambda off, n: _wd_page(100, off) if off < 40 else _Json({"total": 0, "jobPostings": []}))
+    assert jobs is None, "the board said 100 jobs and gave 40"
+    short = lambda off, n: _Json({"total": 41 if off == 0 else 0, "jobPostings": _wd_page(40, off)._data["jobPostings"]})  # noqa: E731
+    jobs, _, _ = _workday(short)
+    assert len(jobs) == 40, "one short of the count is a job taken down while we read"
+    jobs, _, _ = _workday(lambda off, n: _wd_page(1790, off) if off else _Json(dict(_wd_page(1790, 0)._data, total=1803)))
+    assert jobs is None, "13 short of 1,803 is more than jobs taken down during one read"
+    jobs, _, _ = _workday(lambda off, n: _wd_page(1796, off) if off else _Json(dict(_wd_page(1796, 0)._data, total=1803)))
+    assert len(jobs) == 1796
+    jobs, _, _ = _workday(lambda off, n: _Json({"total": 0, "jobPostings": []}))
+    assert jobs == [], "a board with no jobs is a board read whole"
+
+
+def test_discovery_asks_workday_once():
+    calls = []
+
+    def fake(method, url, **kw):
+        calls.append(url)
+        return None
+    jb.start_workday_run()
+    out = _with(jb, "FAST_PROBES", True, lambda: _with(jb, "request", fake, lambda: jb.fetch_workday("Acme", "acme.wd5/Careers")))
+    assert out is None and len(calls) == 1
+
+
+def test_smartrecruiters_and_icims_never_return_part_of_a_board():
+    first = _Json({"totalFound": 150, "content": [{"id": i, "name": f"Job {i}", "location": {"city": "Austin"}} for i in range(100)]})
+    pages = iter([first, None])
+    assert _with(jb, "http_get", lambda url, **kw: next(pages), lambda: jb.fetch_smartrecruiters("Acme", "acme")) is None
+    card = ('<li class="iCIMS_JobCardItem"><a href="https://careers-acme.icims.com/jobs/{n}/welder/job"><h3>Welder {n}</h3></a>'
+            '<span>Job Locations</span> <span>US-CA-Hawthorne</span></li>')
+    pages = iter([_Resp(200, card.format(n=1) + card.format(n=2)), _Resp(503)])
+    assert _with(jb, "http_get", lambda url, **kw: next(pages), lambda: _with(jb.time, "sleep", lambda s: None,
+                 lambda: jb.fetch_icims("Acme", "careers-acme"))) is None
+    pages = iter([_Resp(200, card.format(n=1) + card.format(n=2)), _Resp(200, "")])
+    whole = _with(jb, "http_get", lambda url, **kw: next(pages), lambda: _with(jb.time, "sleep", lambda s: None,
+                  lambda: jb.fetch_icims("Acme", "careers-acme")))
+    assert [j["id"] for j in whole] == ["ic-careers-acme-1", "ic-careers-acme-2"]
+
+
+# ─── A board that cannot be read keeps its last whole read, for a while ───
+from datetime import date, timedelta  # noqa: E402
+
+
+def _posting(n, company="Blue Origin", source="workday", **more):
+    return dict({"id": f"wd-{company.lower().replace(' ', '')}-R{n}", "company": company, "source": source, "title": f"Job {n}"}, **more)
+
+
+def _health(*rows):
+    return [{"company": c, "platform": p, "slug": "x", "status": status, "jobs": n} for c, p, status, n in rows]
+
+
+def test_a_board_that_cannot_be_read_keeps_its_last_whole_read():
+    last = [_posting(1), _posting(2), _posting(1, "Anduril Industries", "greenhouse")]
+    jobs, health = [_posting(7, "Anduril Industries", "greenhouse")], _health(("Blue Origin", "workday", "error", 0), ("Anduril Industries", "greenhouse", "ok", 1))
+    assert fj.carry_over(jobs, health, last, "2026-12-28", date(2026, 12, 29)) == 1
+    kept = [j for j in jobs if j["company"] == "Blue Origin"]
+    assert [(j["id"], j["asOf"]) for j in kept] == [("wd-blueorigin-R1", "2026-12-28"), ("wd-blueorigin-R2", "2026-12-28")]
+    assert health[0]["status"] == "carried" and health[0]["jobs"] == 2 and health[0]["asOf"] == "2026-12-28"
+    assert [j["id"] for j in jobs if j["company"] == "Anduril Industries"] == ["wd-andurilindustries-R7"], "a board that was read keeps only what it shows now"
+    assert "asOf" not in last[0], "the last pull's own records are not written on"
+    stats = fj.aggregate_stats(jobs, health)
+    assert (stats["boardsOk"], stats["boardsCarried"], stats["boardsError"]) == (1, 1, 0)
+
+
+def test_a_kept_read_is_let_go_after_three_days():
+    """The day it was really read travels with each posting, so three days means three days, not three more each run."""
+    health = lambda: _health(("Blue Origin", "workday", "error", 0))  # noqa: E731
+    jobs = []
+    fj.carry_over(jobs, health(), [_posting(1)], "2026-12-28", date(2026, 12, 29))
+    again = []
+    fj.carry_over(again, health(), jobs, "2026-12-29", date(2026, 12, 31))
+    assert [j["asOf"] for j in again] == ["2026-12-28"], "still the day of the real read"
+    last_day, h = [], health()
+    assert fj.carry_over(last_day, h, again, "2026-12-31", date(2026, 12, 28) + timedelta(days=fj.CARRY_DAYS)) == 1
+    gone, h = [], health()
+    assert fj.carry_over(gone, h, again, "2026-12-31", date(2026, 12, 28) + timedelta(days=fj.CARRY_DAYS + 1)) == 0
+    assert gone == [] and h[0]["status"] == "error", "a day later the board shows as unreachable"
+
+
+def test_only_an_unreachable_board_is_kept():
+    last = [_posting(1), _posting(1, "Sierra Space"), _posting(1, "SiFive")]
+    health = _health(("Blue Origin", "workday", "empty", 0), ("Sierra Space", "workday", "held", 0), ("SiFive", "workday", "ok", 1))
+    jobs = [_posting(2, "SiFive")]
+    assert fj.carry_over(jobs, health, last, "2026-12-28", date(2026, 12, 28)) == 0 and len(jobs) == 1
+    # nothing to go on: no last pull, or a date that cannot be read
+    for prev, day in (([], "2026-12-28"), ([_posting(1)], ""), ([_posting(1)], "yesterday"), (None, "2026-12-28")):
+        h = _health(("Blue Origin", "workday", "error", 0))
+        assert fj.carry_over([], h, prev, day, date(2026, 12, 28)) == 0 and h[0]["status"] == "error"
+
+
+def test_workday_boards_are_fetched_last_smallest_first():
+    order = []
+    registry = [{"company": "Blue Origin", "platform": "workday", "slug": "blueorigin.wd5/BlueOrigin", "jobs_seen": 1803},
+                {"company": "Anduril Industries", "platform": "greenhouse", "slug": "anduril"},
+                {"company": "Inari", "platform": "workday", "slug": "inari.wd108/Inari_Careers", "jobs_seen": 3},
+                {"company": "Saronic", "platform": "ashby", "slug": "saronic"}]
+
+    def fake(platform, company, slug, sector="tech"):
+        order.append(company)
+        return []
+    _with(fj, "MAX_WORKERS", 1, lambda: _with(jb, "fetch_board", fake, lambda: _with(jb, "fix_apply_links", lambda *a: "", lambda: fj.fetch_all_jobs(registry))))
+    assert order == ["Anduril Industries", "Saronic", "Inari", "Blue Origin"], order
 
 
 if __name__ == "__main__":

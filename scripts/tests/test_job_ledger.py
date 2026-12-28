@@ -314,5 +314,104 @@ class OnDisk(unittest.TestCase):
         self.assertEqual((G.day_no(""), G.day_no("soon"), G.day_iso(0)), (0, 0, ""))
 
 
+def wd(n, title="Technician", company="Firefly Aerospace", posted=""):
+    """A posting on a Workday board, whose board is named by system and company."""
+    return {"id": f"wd-firefly-R{n}", "source": "workday", "company": company, "title": f"{title} {n}", "location": "Cedar Park, TX", "posted": posted}
+
+
+class ReadingFaults(unittest.TestCase):
+    """Until 28 Dec 2026 the Workday reader returned part of a board when it was refused midway.
+    The record took the missing part as taken down and its return as put back."""
+
+    BOARD = "workday:Firefly Aerospace"
+
+    def cut_short(self):
+        """Twelve postings; from day 10 to day 14 the reader returns only the first nine; on day 15
+        the other three are back in view with one more that was there all along (R13); on day 16 a
+        whole read finds R12 gone. An Acme board is read normally on every one of those days."""
+        led = G.empty()
+        whole = [wd(n) for n in range(1, 13)]
+        other = [job(1), job(2, "Machinist")]
+        daily(led, 0, 9, whole + other)
+        daily(led, 10, 14, whole[:9] + other)
+        read(led, 15, whole + [wd(13)] + other)
+        G.note_employer_date(led, "wd-firefly-R2", "2026-09-03")
+        G.note_employer_date(led, "wd-firefly-R12", "2026-09-10")
+        read(led, 16, whole[:11] + [wd(13)] + other + [job(3, "Planner")])
+        return led
+
+    def test_a_cut_short_read_is_taken_for_jobs_leaving_and_returning(self):
+        """What the fault did to the record, and why restart() exists."""
+        led = self.cut_short()
+        self.assertEqual(G.dating(led, "wd-firefly-R13")["kind"], "seen", "a job that only came into view is dated as an arrival")
+        self.assertTrue(G.dating(led, "wd-firefly-R13")["fresh"])
+        self.assertEqual(G.dating(led, "wd-firefly-R10")["back"], 1, "a job that was out of view counts as taken down and put back")
+        self.assertIn(self.BOARD, G.taken_down(led, day(16)))
+
+    def test_restart_keeps_what_is_true_and_drops_the_rest(self):
+        led = self.cut_short()
+        self.assertEqual(G.restart(led, [self.BOARD], day(16)), (12, 1, 0))
+        self.assertNotIn("wd-firefly-R12", led["jobs"], "not up now: taken down or never read, we cannot tell")
+        self.assertNotIn(self.BOARD, G.taken_down(led, day(16)))
+        d = G.dating(led, "wd-firefly-R13")
+        self.assertEqual((d["since"], d["kind"], d["fresh"], d["back"]), (day(15).isoformat(), "atleast", False, 0),
+                         "it was up at least since we first saw it; we did not watch it arrive")
+        d = G.dating(led, "wd-firefly-R2")
+        self.assertEqual((d["since"], d["kind"], d["fresh"]), ("2026-09-03", "employer", False), "the employer's earlier date still stands")
+        self.assertEqual(G.dating(led, "wd-firefly-R10")["back"], 0)
+        self.assertEqual(G.first_read(led)[self.BOARD], day(16).isoformat(), "the board counts as first read today")
+        self.assertFalse(G.appeared(led, day(16), 30).get(self.BOARD, {}).get(day(15).isoformat()), "and nothing on it counts as having gone up lately")
+
+    def test_restart_leaves_other_boards_alone(self):
+        led = self.cut_short()
+        before = {k: list(v) for k, v in led["jobs"].items() if k.startswith("gh-")}
+        G.restart(led, [self.BOARD], day(16))
+        self.assertEqual({k: v for k, v in led["jobs"].items() if k.startswith("gh-")}, before)
+        self.assertEqual((G.dating(led, "gh-acme-3")["kind"], G.dating(led, "gh-acme-3")["fresh"]), ("seen", True))
+
+    def test_after_a_restart_arrivals_are_watched_again(self):
+        led = self.cut_short()
+        G.restart(led, [self.BOARD], day(16))
+        up = [wd(n) for n in range(1, 12)] + [wd(13)]
+        read(led, 17, up + [wd(14)] + [job(1), job(2, "Machinist"), job(3, "Planner")])
+        d = G.dating(led, "wd-firefly-R14")
+        self.assertEqual((d["since"], d["kind"], d["fresh"]), (day(17).isoformat(), "seen", True))
+        self.assertEqual(G.dating(led, "wd-firefly-R1")["kind"], "atleast")
+        read(led, 18, up[1:] + [wd(14)] + [job(1), job(2, "Machinist"), job(3, "Planner")])
+        read(led, 19, up[1:] + [wd(14)] + [job(1), job(2, "Machinist"), job(3, "Planner")])
+        self.assertEqual(G.taken_down(led, day(19)).get(self.BOARD), None, "R1's start was never known, so it gives no days-up figure")
+
+    def test_restart_forgets_a_board_that_was_not_read_today(self):
+        led = self.cut_short()
+        read(led, 17, [job(1), job(2, "Machinist"), job(3, "Planner")])          # Workday refused us today
+        self.assertEqual(G.restart(led, [self.BOARD], day(17)), (0, 13, 1))
+        self.assertFalse([k for k in led["jobs"] if k.startswith("wd-")])
+        self.assertNotIn(self.BOARD, G.first_read(led))
+        self.assertEqual(G.dating(led, "gh-acme-3")["kind"], "seen", "postings on other boards still point at their own board")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, "seen.json")
+            G.save(path, led)
+            self.assertEqual(G.load(path), led)
+        read(led, 18, [wd(1), wd(2)] + [job(1), job(2, "Machinist"), job(3, "Planner")])
+        d = G.dating(led, "wd-firefly-R1")
+        self.assertEqual((d["kind"], d["fresh"]), ("atleast", False), "its next read is a first read")
+
+    def test_a_posting_kept_from_an_earlier_read_is_not_a_sighting(self):
+        """While a board cannot be read the page keeps its last whole read, and the build leaves
+        those postings out of update(). The record then shows a board that was not read: nothing
+        is taken down, and what it holds on its return was not watched arriving."""
+        led = G.empty()
+        whole = [wd(n) for n in range(1, 13)]
+        other = [job(1), job(2, "Machinist")]
+        daily(led, 0, 9, whole + other)
+        daily(led, 10, 14, other)                                                  # refused for five days
+        self.assertNotIn(self.BOARD, G.taken_down(led, day(14)))
+        counts = read(led, 15, whole + [wd(13)] + other)
+        self.assertEqual((counts["back"], counts["reading_faults"]), (0, 0))
+        self.assertEqual(G.dating(led, "wd-firefly-R5")["back"], 0)
+        d = G.dating(led, "wd-firefly-R13")
+        self.assertEqual((d["kind"], d["fresh"]), ("atleast", False), "it arrived while we could not look")
+
+
 if __name__ == "__main__":
     unittest.main()

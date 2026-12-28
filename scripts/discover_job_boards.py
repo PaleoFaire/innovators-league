@@ -84,7 +84,7 @@ def companies_needing_boards(companies, registry, health, only=None):
             h = health.get((r["platform"], r["slug"]))
             if h is None:
                 live = live or bool(r.get("jobs_seen"))   # never pulled yet: trust the registry
-            elif h.get("status") == "ok":
+            elif h.get("status") in ("ok", "carried"):    # carried: not readable in the last pull, its last whole read kept
                 live = True
         if not live:
             todo.append(c)
