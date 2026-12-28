@@ -583,15 +583,27 @@
       const p = iso.split('-'); const d = Math.max(0, Math.round((todayUTC - Date.UTC(+p[0], +p[1] - 1, +p[2])) / 86400000));
       return d === 0 ? 'Today' : d === 1 ? '1d' : d < 14 ? d + 'd' : d < 60 ? Math.round(d / 7) + 'w' : Math.round(d / 30) + 'mo';
     };
+    // The board's own record of when it first saw each posting (column "seen"; absent in older data).
+    // A posting that was already up when we first read its board has no known start: its date is only
+    // the latest day it can have gone up. It is listed 8 days deeper than that date, as on the jobs
+    // board, so it never leads the list as if it were new, and its age reads "6w+".
+    const SEEN = (D.jobFields || []).indexOf('seen');
+    const unseen = function (r) { return SEEN >= 0 && ((r[SEEN] || 0) & 3) === 3; };
+    const rank = function (r) {
+      if (!r[4] || !unseen(r)) return r[4] || '';
+      const p = r[4].split('-');
+      return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2]) - 8 * 86400000).toISOString().slice(0, 10);
+    };
+    const ageOf = function (r) { const a = age(r[4]); return unseen(r) ? (a && a !== 'Today' ? a + '+' : '') : a; };
     // primary rows only (group === -1); count the clones that point at each
     const primaries = [], clones = {};
     D.jobs.forEach(function (r, i) {
       if (!compIdx[r[1]]) return;
       if (r[15] >= 0) { clones[r[15]] = (clones[r[15]] || 0) + 1; return; }
-      if (r[12] & 2) return;                     // stale (no ATS activity in 90 days)
-      primaries.push({ i: i, r: r });
+      if (SEEN < 0 && (r[12] & 2)) return;       // older data: no ATS activity in 90 days. With the record, a posting open 90+ days is still an open posting
+      primaries.push({ i: i, r: r, rank: rank(r) });
     });
-    primaries.sort(function (a, b) { return a.r[4] === b.r[4] ? 0 : (a.r[4] < b.r[4] ? 1 : -1); });
+    primaries.sort(function (a, b) { return a.rank === b.rank ? 0 : (a.rank < b.rank ? 1 : -1); });
     if (!primaries.length) {
       list.innerHTML = '<div class="no-data"><p>No active postings right now.</p></div>';
       return;
@@ -614,7 +626,7 @@
           '<a class="open-role-title" href="' + escapeHtml(atsUrl(r[0], r[5])) + '" target="_blank" rel="noopener">' + escapeHtml(r[2]) + '</a>' +
           '<div class="open-role-meta">' + meta.join('') + '</div>' +
         '</div>' +
-        '<span class="open-role-age" title="' + escapeHtml(r[4] || 'Date not provided by the ATS') + '">' + escapeHtml(age(r[4])) + '</span>' +
+        '<span class="open-role-age" title="' + escapeHtml(r[4] ? (unseen(r) ? 'Up since at least ' + r[4] : r[4]) : 'Date not provided by the ATS') + '">' + escapeHtml(ageOf(r)) + '</span>' +
       '</article>';
     }).join('');
   }

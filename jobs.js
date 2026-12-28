@@ -284,10 +284,13 @@
   }
 
   // ─── Search state and the address bar ─────────────────────────────────────
+  // Postings open more than 90 days are shown, with their age on the card, unless the reader hides them.
+  // false = hidden unless the reader asks for them (the board's rule until December 2026).
+  var SHOW_OLDER = true;
   function defaultState() {
     return {
       q: '', family: [], metro: [], sector: [], level: [], stage: [], company: '',
-      remote: false, salary: false, clearance: '', intern: false, il30: false, hardtech: true, posted: 0, stale: false,
+      remote: false, salary: false, clearance: '', intern: false, il30: false, hardtech: true, posted: 0, stale: SHOW_OLDER,
       view: 'list', shelf: '',
       // family layer
       type: [],            // plain role types
@@ -318,6 +321,7 @@
     LIST_KEYS.forEach(function (k) { var v = p.get(k); s[k] = v ? v.split(',').filter(Boolean) : []; });
     s.company = p.get('company') || '';
     FLAG_KEYS.forEach(function (k) { s[k] = p.get(k) === '1'; });
+    if (p.get('stale') === null) s.stale = SHOW_OLDER;
     CHOICE_KEYS.forEach(function (k) { var v = p.get(k); s[k] = Object.prototype.hasOwnProperty.call(CHOICES[k], v) ? CHOICES[k][v] : ''; });
     s.hardtech = p.get('hardtech') !== '0';
     s.posted = parseInt(p.get('posted') || '0', 10) || 0;
@@ -350,7 +354,7 @@
     CHOICE_KEYS.forEach(function (k) { Object.keys(CHOICES[k]).forEach(function (v) { if (state[k] === CHOICES[k][v]) p.set(k, v); }); });
     if (!state.hardtech) p.set('hardtech', '0');
     if (state.posted) p.set('posted', String(state.posted));
-    if (state.stale) p.set('stale', '1');
+    if (state.stale !== SHOW_OLDER) p.set('stale', state.stale ? '1' : '0');
     if (state.view === 'company') p.set('view', 'company');
     if (state.sort) p.set('sort', state.sort);
     if (state.shelf) p.set('shelf', state.shelf);
@@ -417,7 +421,7 @@
   }
 
   var lib = {
-    WITHIN_CHOICES: WITHIN_CHOICES, WITHIN_DEFAULT: WITHIN_DEFAULT,
+    WITHIN_CHOICES: WITHIN_CHOICES, WITHIN_DEFAULT: WITHIN_DEFAULT, SHOW_OLDER: SHOW_OLDER,
     normPlace: normPlace, stateCode: stateCode, haversineMiles: haversineMiles, unpackZip: unpackZip,
     geoIndex: geoIndex, setHiring: setHiring, splitTown: splitTown, resolveNear: resolveNear, suggestPlaces: suggestPlaces, areaName: areaName,
     defaultState: defaultState, parseQuery: parseQuery, buildQuery: buildQuery,
@@ -453,6 +457,7 @@
   var F = { REMOTE: 1, STALE: 2, CLEARANCE: 4, USPERSON: 8, TRADES: 16, SUMMER27: 32, GENERAL: 64, SALTEXT: 128, SALHOURLY: 256, LVLDESC: 512, NODEGREE: 1024, HARDROLE: 2048, ABLE: 4096, CLEAR_OLD: 8192, CITIZEN_OLD: 16384, CAREERS: 32768 };
   var CF = { IL30: 1, HARDTECH: 2, INDB: 4, SURGE: 8 };
   var STALE_DAYS = D.staleAfterDays || 90;
+  var SHOW_OLDER = L.SHOW_OLDER;                         // postings open more than STALE_DAYS are shown unless the reader hides them
   var NEW_DAYS = D.newDays || 7;
   var CLOSING_DAYS = D.closingDays || 14;
   var SURGE_DAYS = D.surgeWindowDays || 14;
@@ -479,6 +484,7 @@
   // (the scheduled job regenerates it a few hours after a deploy) simply lacks the control.
   var JOB_FIELDS = D.jobFields || [], COMPANY_FIELDS = D.companyFields || [];
   var COL_PLACES = JOB_FIELDS.indexOf('places'), COL_TYPES = JOB_FIELDS.indexOf('roleTypes'), COL_CARD = COMPANY_FIELDS.indexOf('card'), COL_QUOTES = JOB_FIELDS.indexOf('quotes');
+  var COL_SEEN = JOB_FIELDS.indexOf('seen'), COL_UP = COMPANY_FIELDS.indexOf('typicalDaysUp');     // the board's own record of when it first saw each posting
   var ROLE_TYPES = Array.isArray(D.roleTypes) ? D.roleTypes : [];          // [code, label, about, bit, across]
   var PLACES = Array.isArray(D.places) ? D.places : [];                    // [name, state, lat, lng, approximate]
   var QUOTES = Array.isArray(D.quotes) ? D.quotes : [];                    // the sentences behind the clearance and citizenship labels
@@ -489,6 +495,7 @@
     types: COL_TYPES >= 0 && ROLE_TYPES.length > 0,
     places: COL_PLACES >= 0 && PLACES.length > 0,
     card: COL_CARD >= 0,
+    seen: COL_SEEN >= 0,
     entry: COL_TYPES >= 0 && ENTRY_BIT > 0,
     nodegree: !!(D.totals && D.totals.noDegree > 0)          // hidden until the pipeline has read real posting text
   };
@@ -573,7 +580,8 @@
       il30: !!(r[3] & CF.IL30), hardTech: !!(r[3] & CF.HARDTECH), inDb: !!(r[3] & CF.INDB), surge: !!(r[3] & CF.SURGE),
       raisedAmount: r[4] || '', raisedRound: r[5] || '', raisedMonth: r[6] || '', fundingStage: r[7] || '', jobs: r[8] || 0,
       canonical: r[9] || r[0], recent14: r[10] || 0, prior14: r[11] || 0, roles: r[12] || r[8] || 0,
-      card: HAS.card ? (r[COL_CARD] || 0) : null          // null: no card column in this data; 0: company not in the database
+      card: HAS.card ? (r[COL_CARD] || 0) : null,         // null: no card column in this data; 0: company not in the database
+      typicalDaysUp: COL_UP >= 0 ? (r[COL_UP] || 0) : 0   // postings here usually come down after about this many days; 0: too few to say
     };
   });
 
@@ -594,6 +602,13 @@
     return Math.max(0, Math.round((todayUTC - utcOf(posted)) / MS_DAY));
   }
   function daysUntil(iso) { return iso ? Math.round((utcOf(iso) - todayUTC) / MS_DAY) : null; }
+  // A posting that was already up when we first read its job board has no known start: its date is only the
+  // latest day it can have gone up. Newest-first order places it a week and a day deeper than that date, so it
+  // never sits among the week's new postings, and "posted within" leaves it out.
+  var UNSEEN = 3, UNSEEN_SHIFT = NEW_DAYS + 1;
+  function rankDay(posted, dated) {
+    return dated === UNSEEN && posted ? new Date(utcOf(posted) - UNSEEN_SHIFT * MS_DAY).toISOString().slice(0, 10) : posted;
+  }
   function placeList(v) {                               // -1 | 12 | [12, 40] -> [] | [12] | [12, 40]
     if (typeof v === 'number') return v >= 0 && PLACES[v] ? [v] : [];
     return Array.isArray(v) ? v.filter(function (p) { return !!PLACES[p]; }) : [];
@@ -608,11 +623,13 @@
     var days = daysSince(r[4], r[13]);
     var updDays = r[14] >= 0 ? r[14] + drift : -1;
     var flags = r[12];
+    var seen = HAS.seen ? (r[COL_SEEN] || 0) : 0;         // 1 we watched it appear | 2 the employer's earlier date | 3 up since at least; +4 may be called new; +8 x times back
     return {
       i: i, id: r[0], c: c, title: r[2], location: r[3], posted: r[4], url: atsUrl(r[0], r[5]),
       fam: fam, lvl: lvl, metros: metros, salMin: r[9], salMax: r[10], cur: D.currencies[r[11]] || 'USD',
       salText: !!(flags & F.SALTEXT), salHourly: !!(flags & F.SALHOURLY), lvlDesc: !!(flags & F.LVLDESC),
-      days: days, updDays: updDays, stale: !!(flags & F.STALE) || updDays > STALE_DAYS,
+      days: days, updDays: updDays, stale: seen & 3 ? days > STALE_DAYS : (!!(flags & F.STALE) || updDays > STALE_DAYS),
+      dated: seen & 3, fresh: !!(seen & 4), back: seen >> 3, rank: rankDay(r[4], seen & 3),
       remote: !!(flags & F.REMOTE), clearNow: !!(flags & F.CLEARANCE), clearAble: !!(flags & F.ABLE), clearOld: !!(flags & F.CLEAR_OLD),
       citizen: !!(flags & F.USPERSON), citizenOld: !!(flags & F.CITIZEN_OLD), quotes: COL_QUOTES >= 0 && Array.isArray(r[COL_QUOTES]) ? r[COL_QUOTES] : null,
       trades: !!(flags & F.TRADES), summer27: !!(flags & F.SUMMER27), general: !!(flags & F.GENERAL),
@@ -647,7 +664,9 @@
     r.allMetros = uniq([].concat.apply([], ms.map(function (m) { return m.metros; })));
     r.allPlaces = uniq([].concat.apply([], ms.map(function (m) { return m.places.map(function (p) { return 'p' + p; }); }))).map(function (k) { return +k.slice(1); });
     r.firstDays = -1;
-    ms.forEach(function (m) { if (m.days > r.firstDays) r.firstDays = m.days; });
+    r.first = r;                                         // the oldest posting of the role: what the role is dated from
+    ms.forEach(function (m) { if (m.days > r.firstDays) { r.firstDays = m.days; r.first = m; } });
+    r.timesBack = Math.max.apply(null, ms.map(function (m) { return m.back; }));
     r.anyStale = r.stale; r.stale = ms.every(function (m) { return m.stale; });
     r.remote = ms.some(function (m) { return m.remote; });
     r.said = SAID.map(function (k, at) {                 // [clearance required, able to get one, citizen]: the sentence, and whether every posting of the role has it
@@ -669,7 +688,8 @@
     var dd = null, dIso = '';
     ms.forEach(function (m) { if (m.deadlineDays !== null && m.deadlineDays >= 0 && (dd === null || m.deadlineDays < dd)) { dd = m.deadlineDays; dIso = m.deadline; } });
     r.deadlineDays = dd; r.deadline = dIso;
-    r.isNew = r.firstDays >= 0 && r.firstDays <= NEW_DAYS;
+    // new: first seen this week, a posting of its own (not an old role put up again), and not part of our first read of its board
+    r.isNew = r.firstDays >= 0 && r.firstDays <= NEW_DAYS && (!HAS.seen || ms.every(function (m) { return m.fresh; }));
     r.closing = dd !== null && dd <= CLOSING_DAYS;
     r.hay = (r.title + ' ' + r.c.name + ' ' + r.locations.join(' ') + ' ' + (famLabel[r.fam] || '') + ' ' + (lvlLabel[r.lvl] || '') + ' ' + r.c.sector + ' ' +
       r.allMetros.map(function (m) { return metroLabel[m] || ''; }).join(' ')).toLowerCase();
@@ -699,7 +719,7 @@
   function asksCitizen(j) { return j.citizen || j.citizenOld; }
 
   var SHELVES = [
-    { key: 'new', icon: '🆕', title: 'New this week', blurb: 'Roles first posted in the last ' + NEW_DAYS + ' days (a new location on an old role does not count)', test: function (j) { return j.isNew; }, apply: function (s) {} },
+    { key: 'new', icon: '🆕', title: 'New this week', blurb: 'Roles we first saw in the last ' + NEW_DAYS + ' days. An old role put up again does not count, and neither does a new location on an old role', test: function (j) { return j.isNew; }, apply: function (s) {} },
     { key: 'surge', icon: '📈', title: 'Hiring surge', blurb: 'Companies that posted 50%+ more roles in the last ' + SURGE_DAYS + ' days than in the ' + SURGE_DAYS + ' before', test: function (j) { return j.c.surge; }, apply: function (s) {} },
     { key: 'trades', icon: '🔧', title: 'Hard-tech trades', blurb: 'Technicians, welders, machinists, electricians', test: function (j) { return j.trades && j.hardTech; }, apply: function (s) { s.hardtech = true; } },
     { key: 'interns', icon: '🎓', title: 'Summer 2027 internships', blurb: 'Posted for next summer, newest first', test: function (j) { return j.summer27; }, apply: function (s) { s.intern = true; } },
@@ -751,7 +771,7 @@
   // Open roles per town, from the data already on the page: [[name, state, lat, lng, roles], ...]
   function hiringTowns() {
     var n = PLACES.map(function () { return 0; });
-    rows.forEach(function (r) { if (!r.stale) r.allPlaces.forEach(function (p) { n[p]++; }); });
+    rows.forEach(function (r) { if (SHOW_OLDER || !r.stale) r.allPlaces.forEach(function (p) { n[p]++; }); });
     return PLACES.map(function (p, i) { return [p[4] ? p[0].replace(/ area$/, '') : p[0], p[1], p[2], p[3], n[i]]; });
   }
 
@@ -902,7 +922,7 @@
     if (s.remote && !j.remote) return false;
     if (s.intern && j.lvl !== 'intern') return false;
     if (s.il30 && !j.c.il30) return false;
-    if (s.posted && (j.days < 0 || j.days > s.posted)) return false;
+    if (s.posted && (j.days < 0 || j.days > s.posted || j.dated === UNSEEN)) return false;   // a start nobody saw is not known to be inside any window
     if (!s.stale && j.stale) return false;
     if (s.shelf && shelfByKey[s.shelf] && !shelfByKey[s.shelf].test(j)) return false;
     if (s.type.length) {
@@ -922,7 +942,7 @@
   }
 
   function byNewest(a, b) {
-    if (a.posted !== b.posted) { if (!a.posted) return 1; if (!b.posted) return -1; return a.posted < b.posted ? 1 : -1; }
+    if (a.rank !== b.rank) { if (!a.rank) return 1; if (!b.rank) return -1; return a.rank < b.rank ? 1 : -1; }
     var ca = a.c.name.toLowerCase(), cb = b.c.name.toLowerCase();
     if (ca !== cb) return ca < cb ? -1 : 1;
     return a.title.toLowerCase() < b.title.toLowerCase() ? -1 : 1;
@@ -1025,10 +1045,10 @@
   function mixEmployers(list) {
     if (state.company || state.q || sortMode() === 'near') return list;
     var turn = {}, queue = list.map(function (j, i) {
-      var k = j.posted + '|' + j.c.i;
+      var k = j.rank + '|' + j.c.i;
       turn[k] = (turn[k] || 0) + 1;
       return { j: j, i: i, turn: turn[k] };
-    }).sort(function (a, b) { return a.j.posted !== b.j.posted ? a.i - b.i : (a.turn - b.turn || a.i - b.i); });
+    }).sort(function (a, b) { return a.j.rank !== b.j.rank ? a.i - b.i : (a.turn - b.turn || a.i - b.i); });
     var out = [];
     while (queue.length) {
       var onPage = {}, taken = [], wait = [];
@@ -1095,7 +1115,7 @@
   }
   function surgeTag(c) {
     if (!c.surge) return '';
-    return '<span class="jb-tag jb-tag-surge" title="' + fmtN(c.recent14) + ' roles posted in the last ' + SURGE_DAYS + ' days vs ' + fmtN(c.prior14) + ' in the ' + SURGE_DAYS + ' before">📈 hiring surge · ' + fmtN(c.recent14) + ' in ' + SURGE_DAYS + 'd</span>';
+    return '<span class="jb-tag jb-tag-surge" title="' + fmtN(c.recent14) + ' postings went up in the last ' + SURGE_DAYS + ' days vs ' + fmtN(c.prior14) + ' in the ' + SURGE_DAYS + ' before">📈 hiring surge · ' + fmtN(c.recent14) + ' in ' + SURGE_DAYS + 'd</span>';
   }
   function companyLink(c, cls) {
     if (!c.inDb) return '<span class="' + cls + '">' + esc(c.name) + '</span>';
@@ -1126,8 +1146,8 @@
     if (j.n < 2) return '';
     var items = j.members.slice().sort(function (a, b) { return a.posted === b.posted ? (a.location < b.location ? -1 : 1) : (a.posted < b.posted ? 1 : -1); }).map(function (m) {
       return '<li><span class="jb-clone-loc">📍 ' + esc(m.location || 'Location not given') + '</span>' +
-        (m.stale ? '<span class="jb-pill jb-pill-stale">Older</span>' : '') +
-        '<span class="jb-clone-age" title="' + esc(m.posted || 'Date not provided by the ATS') + '">' + esc(age(m.days)) + '</span>' +
+        (m.stale && !HAS.seen ? '<span class="jb-pill jb-pill-stale">Older</span>' : '') +
+        '<span class="jb-clone-age" title="' + esc(whenText(m)) + '">' + esc(ageOf(m)) + '</span>' +
         applyHtml(m, 'jb-clone-apply') + '</li>';
     });
     return '<ul class="jb-clones" id="jb-clones-' + j.i + '"' + (expanded[j.i] ? '' : ' hidden') + '>' + items.join('') + '</ul>';
@@ -1159,6 +1179,10 @@
   function cf(k, name) { return k && CARD_AT[name] !== undefined ? k[CARD_AT[name]] : undefined; }
 
   // Facts only, each from the repo's own records; a missing fact is said to be missing.
+  // From our own record of each job board. We see a posting leave; we cannot see why, so "taken down", never "filled".
+  function staysUpText(c) {
+    return 'Half of the postings taken down here in the last six months had been up for ' + fmtN(c.typicalDaysUp) + ' days or less. We see when a posting is taken down, not why.';
+  }
   function cardHtml(c, key) {
     var k = c.card, items = [], body;
     var add = function (label, text) { items.push('<div class="jb-card-row"><dt>' + esc(label) + '</dt><dd>' + esc(text) + '</dd></div>'); };
@@ -1175,8 +1199,10 @@
       add(fund[0], fund[1]);
       add('Backed by', backers.length ? backers.join(', ') + (total > backers.length ? ' and ' + fmtN(total - backers.length) + ' more' : '') : 'No investors on record.');
       add('Open jobs over about 90 days', L.trendText(cf(k, 'postings')));
+      if (c.typicalDaysUp) add('How long jobs stay up', staysUpText(c));
       body = '<dl>' + items.join('') + '</dl>';
     }
+    if (!k && c.typicalDaysUp) body += '<p>' + esc(staysUpText(c)) + '</p>';
     return '<div class="jb-card" id="jb-card-' + key + '"><h4>Facts about ' + esc(c.name) + '</h4>' + body +
       '<p class="jb-card-note">From our company database, funding records and monthly counts of each company’s job board. We do not rate employers.' +
       (c.inDb ? ' <a href="company.html?name=' + encodeURIComponent(c.canonical) + '">Full company profile</a>' : '') + '</p></div>';
@@ -1215,6 +1241,33 @@
     return out.join('');
   }
 
+  // ─── When the job went up: what our own record can say, and no more ───────
+  function datedDay(iso) { var y = +iso.split('-')[0]; return shortDate(iso) + (y !== now.getUTCFullYear() ? ', ' + y : ''); }
+  var SEEN_TEXT = [null,
+    ['First seen ', 'We read this employer’s job board several times a day. This is the day the posting first appeared on it.', 'Role first seen '],
+    ['Posted ', 'The employer’s own date. The posting was already up when we began reading this job board.', 'Role first posted '],
+    ['Up since at least ', 'The posting was already up on the day we first read this employer’s job board. We do not know how much older it is.', 'Role up since at least ']];
+  function whenText(m) {                                 // one posting: "First seen Nov 12"
+    var t = SEEN_TEXT[m.dated];
+    return t && m.posted ? t[0] + datedDay(m.posted) : (m.posted || 'Date not provided by the ATS');
+  }
+  function ageOf(m) {                                    // "6w"; "6w+" when the start is only the latest it can be
+    return m.dated === UNSEEN ? (m.days > 0 ? age(m.days) + '+' : '') : age(m.days);
+  }
+  function seenHtml(j) {
+    var f = j.first || j, t = SEEN_TEXT[f.dated];
+    if (!t || !f.posted) return '';
+    var older = j.n > 1 && j.firstDays > j.days;         // the card shows the role's newest posting; this is its oldest
+    return '<span class="jb-seen" title="' + esc(t[1] + (older ? ' This role has ' + j.n + ' postings: this is the oldest one.' : '')) + '">' +
+      esc((older ? t[2] : t[0]) + datedDay(f.posted)) + '</span>';
+  }
+  function backHtml(j) {
+    var n = j.timesBack || 0;
+    if (!n) return '';
+    return '<span class="jb-pill jb-pill-plain jb-pill-back" title="We saw this posting leave the employer’s job board and come back, or the same job put up again as a new posting. We cannot see why.">' +
+      'Taken down and put back ' + (n === 1 ? 'once' : n + ' times') + '</span>';
+  }
+
   // ─── Rendering ────────────────────────────────────────────────────────────
   function rowHtml(j, compact) {
     var c = j.c;
@@ -1223,18 +1276,20 @@
     var loc = locationHtml(j); if (loc) meta2.push(loc);
     var lt = levelHtml(j); if (lt) meta2.push(lt);
     var sal = salaryHtml(j); if (sal) meta2.push(sal);
-    if (j.isNew) meta2.push('<span class="jb-pill jb-pill-new" title="First posted ' + esc(age(j.firstDays) || 'this week') + ' ago">New</span>');
+    if (j.isNew) meta2.push('<span class="jb-pill jb-pill-new" title="' + (HAS.seen ? 'First seen ' : 'First posted ') + esc(age(j.firstDays) || 'this week') + ' ago">New</span>');
     if (j.remote) meta2.push('<span class="jb-pill jb-pill-remote">Remote</span>');
     if (HAS.nodegree && j.noDegree) meta2.push('<span class="jb-pill jb-pill-plain jb-pill-deg" title="The posting text says a college degree is not needed, or asks for a high-school diploma or GED">No degree required (likely)</span>');
     meta2 = meta2.concat(wordingPills(j));
     if (j.deadlineDays !== null && j.deadlineDays >= 0 && j.deadlineDays <= 60) meta2.push('<span class="jb-pill jb-pill-close' + (j.closing ? ' jb-pill-urgent' : '') + '" title="Application deadline stated in the posting">Closes ' + esc(shortDate(j.deadline)) + '</span>');
-    if (j.stale) meta2.push('<span class="jb-pill jb-pill-stale" title="No activity on the ATS for more than ' + STALE_DAYS + ' days">Older</span>');
+    if (j.stale && !HAS.seen) meta2.push('<span class="jb-pill jb-pill-stale" title="No activity on the ATS for more than ' + STALE_DAYS + ' days">Older</span>');
+    var back = backHtml(j); if (back) meta2.push(back);
+    var seenAt = seenHtml(j); if (seenAt) meta2.push(seenAt);
     var head = compact ? '' :
       '<div class="jb-meta">' + companyLink(c, 'jb-company') +
       '<span class="jb-sector">' + (SECTOR_ICON[c.sector] || '') + ' ' + esc(c.sector) + '</span>' +
       (c.il30 ? '<span class="jb-tag jb-tag-il30" title="Innovators League 30">🏆 IL30</span>' : '') +
       raisedTag(c) + surgeTag(c) + '</div>';
-    var ageTitle = (j.posted || 'Date not provided by the ATS') + (j.n > 1 && j.firstDays > j.days ? ' · first posted ' + age(j.firstDays) + ' ago' : '');
+    var ageTitle = whenText(j) + (j.n > 1 && j.firstDays > j.days ? ' · the newest of ' + j.n + ' postings of this role; the first went up ' + age(j.firstDays) + ' ago' : '');
     return '<article class="jb-row' + (compact ? ' jb-row-compact' : '') + (j.n > 1 ? ' jb-row-grouped' : '') + '" data-row="' + j.i + '">' +
       '<div class="jb-row-main">' +
         '<a class="jb-title" href="' + esc(j.url) + '" target="_blank" rel="noopener">' + esc(j.title) + '</a>' +
@@ -1243,7 +1298,7 @@
         clonesHtml(j) + actionsHtml(j, compact) +
       '</div>' +
       '<div class="jb-row-side">' +
-        '<span class="jb-age" title="' + esc(ageTitle) + '">' + esc(age(j.days)) + '</span>' +
+        '<span class="jb-age" title="' + esc(ageTitle) + '">' + esc(ageOf(j)) + '</span>' +
         applyHtml(j, 'jb-apply') +
       '</div>' +
     '</article>';
@@ -1259,7 +1314,7 @@
     if (state.job) return '<div class="jb-empty"><h3>This job is no longer listed</h3><p>The company may have filled it or taken the posting down.</p><button type="button" class="jb-btn" id="jb-empty-reset">See all jobs</button></div>';
     var tips = 'Try fewer filters or a broader search';
     if (origin && origin.kind !== 'hub' && state.within > 0) tips += ', a larger distance, or “Open to moving”';
-    return '<div class="jb-empty"><h3>No jobs match</h3><p>' + tips + '. Postings with no activity for ' + STALE_DAYS + ' days are hidden unless you switch on “Include postings idle for 90+ days”.</p><button type="button" class="jb-btn" id="jb-empty-reset">Clear all filters</button></div>';
+    return '<div class="jb-empty"><h3>No jobs match</h3><p>' + tips + '.' + (state.stale ? '' : ' Postings open more than ' + STALE_DAYS + ' days are hidden: switch on “Include postings open 90+ days” to see them.') + '</p><button type="button" class="jb-btn" id="jb-empty-reset">Clear all filters</button></div>';
   }
 
   function renderList(list) {
@@ -1286,7 +1341,7 @@
     var groups = [], byC = {};
     capped.rows.forEach(function (j) {
       var g = byC[j.c.i];
-      if (!g) { g = byC[j.c.i] = { c: j.c, rows: [], newest: j.posted || '' }; groups.push(g); }
+      if (!g) { g = byC[j.c.i] = { c: j.c, rows: [], newest: j.rank || '' }; groups.push(g); }
       g.rows.push(j);
     });
     if (sortMode() !== 'near') groups.sort(function (a, b) { return a.newest === b.newest ? a.c.name.localeCompare(b.c.name) : (a.newest < b.newest ? 1 : -1); });
@@ -1499,7 +1554,7 @@
     if (state.il30) pill('IL30 only', 'il30');
     if (!state.hardtech) pill('Including software jobs at software companies', 'hardtech');
     if (state.posted) pill('Posted ≤ ' + state.posted + ' days', 'posted');
-    if (state.stale) pill('Including older postings', 'stale');
+    if (state.stale !== SHOW_OLDER) pill(state.stale ? 'Including postings open 90+ days' : 'Hiding postings open 90+ days', 'stale');
     var el = $('jb-active'), count = $('jb-count');
     if (state.job) {
       el.innerHTML = '';
@@ -1763,6 +1818,7 @@
         if (Array.isArray(state[k])) toggleIn(state[k], v);
         else if (k === 'hardtech') state.hardtech = true;
         else if (k === 'posted') state.posted = 0;
+        else if (k === 'stale') state.stale = SHOW_OLDER;
         else if (typeof state[k] === 'boolean') state[k] = false;
         else state[k] = '';
         if (k === 'near') nearNote = { text: '', bad: false };

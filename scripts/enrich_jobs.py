@@ -23,8 +23,23 @@ Per job it adds:
                         database (hardTechByRole; see hard_tech_role() in
                         job_labels.py). False for the other jobs there (AI & Software,
                         Consumer Tech sectors; Stripe, Anthropic, ...)
-  postedDaysAgo, stale  posted = first-published date where the ATS gives
-                        one; stale = no ATS activity (update) in 90 days
+  posted, dated         posted = the day the job is dated from, by the best
+                        evidence there is. The employer's own date is not
+                        trusted alone (some move it forward every day, some
+                        give only the day of the last edit), so the board
+                        keeps its own record (job_ledger.py, written to
+                        data/jobs_first_seen.json) and dates each job by it:
+                          dated "seen"      we watched it appear
+                          dated "employer"  we did not, and the employer
+                                            gave an earlier date
+                          dated "atleast"   we did not, and nothing earlier
+                                            is known: up since at least then
+                        employerPosted keeps the employer's own date.
+  timesBack             times the posting was taken down and put back, under
+                        the same id or a new one
+  postedDaysAgo, stale  stale = dated more than 90 days ago, by the same rule
+                        for every job system (it was: no activity in 90 days,
+                        which one system reports and the others do not)
   companyRecentlyRaised a round in data/deals_auto.json or data.js
                         FUNDING_TRACKER within the last 90 days
   il30                  company is on the INNOVATORS_LEAGUE_30 list
@@ -51,7 +66,9 @@ Per job it adds:
   groupId, groupSize, groupPrimary, groupLocations   per-location clones of
                         one role at one company fold into the newest posting
   newThisWeek           the role's first posting is <= 7 days old (a new
-                        location added to an old role does not count)
+                        location added to an old role does not count), it is
+                        a posting of its own (not an old role put up again),
+                        and it was not part of our first read of its board
   companySurge          company posted >= 5 more roles in the last 14 days
                         than in the 14 before, and at least 1.5x as many
 
@@ -116,7 +133,9 @@ import unicodedata
 from collections import Counter, OrderedDict
 from datetime import date, datetime, timezone
 from pathlib import Path
+from statistics import median
 
+import job_ledger
 from job_labels import KIND_BY_FAMILY, SOFTWARE_SECTORS, hard_tech_role, job_level, level_from_years, names_a_trade, role_family, read_wording, title_level, role_scope_fits, title_wording, WORDING, work_type  # noqa: F401
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -129,6 +148,10 @@ DATA_JS_PATH = ROOT / "data.js"
 MASTER_LIST_PATH = ROOT / "scripts" / "company_master_list.js"
 CACHE_PATH = DATA / "jobs_desc_signals.json"
 HISTORY_PATH = DATA / "jobs_history.json"
+FIRST_SEEN_PATH = DATA / "jobs_first_seen.json"      # the board's own record of when it first saw each posting (job_ledger.py)
+SHOW_OLDER = True            # the board shows postings open more than STALE_DAYS unless the reader hides them (jobs.js has the same switch)
+TAKEN_DOWN_DAYS = 180        # "postings here usually come down after about N days": from those taken down in this long
+TAKEN_DOWN_MIN = 10          # ... and only where at least this many were
 OUT_JSON = DATA / "jobs_enriched.json"
 OUT_JS = DATA / "jobs_enriched.js"
 OUT_INDEX_JS = DATA / "jobs_company_index.js"
@@ -1695,6 +1718,18 @@ def update_history(history, out_jobs, today):
     return history
 
 
+def history_from_record(ledger, board_company, today):
+    """The first-seen record -> the same per-day, per-company series update_history() keeps."""
+    days = {}
+    for board, series in job_ledger.appeared(ledger, today, HISTORY_KEEP_DAYS + 1).items():
+        company = board_company.get(board)
+        if company:
+            for day, n in series.items():
+                row = days.setdefault(day, {})
+                row[company] = row.get(company, 0) + n
+    return {"version": 1, "days": OrderedDict(sorted(days.items()))}
+
+
 def surge_counts(history, today):
     """{company: (postings in the last 14 days, postings in the 14 before)} from the history."""
     recent_from = date.fromordinal(today.toordinal() - SURGE_WINDOW_DAYS).isoformat()
@@ -1979,6 +2014,19 @@ def enrich(today, fetch=True, force_fetch=False, fetch_limit=None, fetch_only=No
         raw = raw.get("data") or []
     rows_in = len(raw)
     raw = merge_repeats(raw)
+    # The board's own record of first sight. A re-run for an earlier day reads it and leaves it alone.
+    # A record that cannot be read is left as it is: this run dates jobs by the employers' own dates.
+    try:
+        ledger = job_ledger.load(FIRST_SEEN_PATH)
+        ledger_live = job_ledger.day_no(today) >= ledger["updated"]
+    except ValueError as e:
+        print(f"[enrich] WARNING: {e}. Left untouched; this run dates jobs by the employers' own dates.")
+        ledger, ledger_live = job_ledger.empty(), False
+    if ledger_live:
+        seen = job_ledger.update(ledger, raw, today)
+        print(f"[enrich] first-seen record: {len(ledger['jobs'])} postings on {len(ledger['boards'])} boards · this read: {seen['new']} new "
+              f"({seen['first_read']} on a board's first read, {seen['bulk']} unwatched, {seen['reposts']} an old role put up again, "
+              f"{seen['renumbered']} renumbered) · {seen['back']} back after a gap · {seen['dropped']} old ones dropped")
     stats = {}
     if STATS_PATH.exists():
         try:
@@ -2135,7 +2183,11 @@ def enrich(today, fetch=True, force_fetch=False, fetch_limit=None, fetch_only=No
         sig += [0, "", 0, 0, "", SAL_NONE, "", 0][len(sig):]
         updated = parse_date(j.get("posted"))           # the ATS "last activity" date the fetcher stores
         first_pub = parse_date(sig[1]) if sig[1] else None
-        posted = first_pub if first_pub and (not updated or first_pub < updated) else updated
+        said = first_pub if first_pub and (not updated or first_pub < updated) else updated      # the employer's own date
+        if said and ledger_live:
+            job_ledger.note_employer_date(ledger, j.get("id"), said)
+        when = job_ledger.dating(ledger, j.get("id"))   # None only when there is no record at all
+        posted = date.fromisoformat(when["since"]) if when else said
         days = (today - posted).days if posted else None
         if days is not None and days < 0:
             days = 0
@@ -2187,6 +2239,11 @@ def enrich(today, fetch=True, force_fetch=False, fetch_limit=None, fetch_only=No
             "location": (j.get("location") or "").strip(),
             "type": j.get("type") or "",
             "posted": posted.isoformat() if posted else "",
+            "dated": when["kind"] if when else "",       # how we know: "seen" | "employer" | "atleast"
+            "firstSeen": when["firstSeen"] if when else "",
+            "timesBack": when["back"] if when else 0,
+            "fresh": bool(when and when["fresh"]),      # may be called new while it is young
+            "employerPosted": said.isoformat() if said else "",
             "updated": updated.isoformat() if updated else "",
             "url": j.get("url") or "",
             **({"applyAt": j["applyAt"]} if j.get("applyAt") else {}),
@@ -2209,7 +2266,7 @@ def enrich(today, fetch=True, force_fetch=False, fetch_limit=None, fetch_only=No
             "hardTechByRole": not comp["isHardTech"] and comp["inDatabase"] and fam != "general" and hard_tech_role(title, fam),
             "postedDaysAgo": days,
             "updatedDaysAgo": upd_days,
-            "stale": bool(upd_days is not None and upd_days > STALE_DAYS),
+            "stale": bool(days is not None and days > STALE_DAYS) if when else bool(upd_days is not None and upd_days > STALE_DAYS),
             "companyRecentlyRaised": comp["raised"] is not None,
             "il30": comp["il30"],
             "wording": wording,                         # {"now" | "able" | "citizen": the posting's own sentence}
@@ -2259,26 +2316,45 @@ def enrich(today, fetch=True, force_fetch=False, fetch_limit=None, fetch_only=No
         first_posted = min((x["posted"] for x in members if x["posted"]), default="")
         for x in members:
             x["groupPrimary"] = x is primary
-            x["newThisWeek"] = bool(first_posted and (today - date.fromisoformat(first_posted)).days <= NEW_DAYS)
+            x["newThisWeek"] = bool(first_posted and (today - date.fromisoformat(first_posted)).days <= NEW_DAYS and all(m["fresh"] for m in members))
             if x is not primary:
                 x["groupId"] = primary["id"]          # clones point at their primary; primaries are their own group
         primary["groupSize"] = len(members)
         primary["groupFirstPosted"] = first_posted
         primary["groupLocations"] = sorted({m["location"] for m in members if m["location"]})
         primary["groupMetros"] = sorted({mm for m in members for mm in m["metros"]})
-        primary["groupStale"] = all(m["stale"] for m in members)     # the board hides a role only when every posting is stale
+        primary["groupStale"] = all(m["stale"] for m in members)     # a role counts as open 90+ days only when every posting of it is
     for x in out_jobs:
         del x["groupKey"]
 
-    # hiring surge: new postings per company in the last 14 days vs the 14 before, from the history file
-    history = update_history(load_history(), out_jobs, today)
+    # hiring surge: postings that went up at each company in the last 14 days vs the 14 before. The
+    # series comes from the first-seen record, so a board that re-dates its jobs every day counts for
+    # nothing, and neither does an old role put up again. No surge is called on a board we have read
+    # for less than the two windows: its earlier postings were never seen.
+    board_company = {job_ledger.board_of(j): companies[j.get("company") or ""]["name"] for j in raw if j.get("id")}
+    if ledger["jobs"]:
+        history = history_from_record(ledger, board_company, today)
+    else:
+        history = update_history(load_history(), out_jobs, today)
     surge = surge_counts(history, today)
+    first_read = job_ledger.first_read(ledger)
+    too_new = {company for board, company in board_company.items()
+               if board in first_read and (today - date.fromisoformat(first_read[board])).days < 2 * SURGE_WINDOW_DAYS}
+    # how long postings stay up at each company, from those taken down in the last six months
+    up_days = {}
+    for board, spans in job_ledger.taken_down(ledger, today, TAKEN_DOWN_DAYS).items():
+        if board in board_company:
+            up_days.setdefault(board_company[board], []).extend(spans)
     roles = Counter(x["company"] for x in out_jobs if x["groupPrimary"])
     for c in companies.values():
         rec, pri = surge.get(c["name"], (0, 0))
-        c["recent14"], c["prior14"], c["surge"] = rec, pri, is_surge(rec, pri)
+        c["recent14"], c["prior14"], c["surge"] = rec, pri, is_surge(rec, pri) and c["name"] not in too_new
+        spans = up_days.get(c["name"], [])
+        c["takenDown"] = len(spans)
+        c["typicalDaysUp"] = int(round(median(spans))) if len(spans) >= TAKEN_DOWN_MIN else 0
         c["roles"] = roles.get(c["name"], 0)
-        c["newestPosted"] = max((x["posted"] for x in out_jobs if x["company"] == c["name"]), default="")
+        # the newest posting whose start is known: "up since at least" is not a posting date
+        c["newestPosted"] = max((x["posted"] for x in out_jobs if x["company"] == c["name"] and x["dated"] != "atleast"), default="")
 
     totals = {
         "jobs": len(out_jobs),
@@ -2328,7 +2404,7 @@ def enrich(today, fetch=True, force_fetch=False, fetch_limit=None, fetch_only=No
                               and c["card"]["postings"]["then"] is not None and not c["card"]["postings"]["boardChanged"]),
     }
     # the board's default view: one row per role, hard-tech jobs, roles with a live posting, no open calls
-    on_board = [x for x in out_jobs if x["groupPrimary"] and x["isHardTech"] and not x["groupStale"] and not x["generalApplication"]]
+    on_board = [x for x in out_jobs if x["groupPrimary"] and x["isHardTech"] and (SHOW_OLDER or not x["groupStale"]) and not x["generalApplication"]]
     totals["boardRoles"] = len(on_board)
     totals["boardCompanies"] = len({x["company"] for x in on_board})
     coverage = {
@@ -2371,6 +2447,8 @@ def enrich(today, fetch=True, force_fetch=False, fetch_limit=None, fetch_only=No
     write_compact_js(enriched)
     write_company_index(enriched)
     HISTORY_PATH.write_text(json.dumps(history, separators=(",", ":"), sort_keys=True) + "\n", encoding="utf-8")
+    if ledger_live:
+        job_ledger.save(FIRST_SEEN_PATH, ledger)
     if cache_touched:
         cache["updated"] = today.isoformat()
         CACHE_PATH.write_text(json.dumps(cache, separators=(",", ":"), sort_keys=True) + "\n", encoding="utf-8")
@@ -2418,6 +2496,9 @@ def compact_card(card):
     ]
 
 
+SEEN_CODES = {"seen": 1, "employer": 2, "atleast": 3}
+
+
 def write_compact_js(enriched):
     fam_codes = list(FAMILIES)
     lvl_codes = list(LEVELS)
@@ -2433,7 +2514,9 @@ def write_compact_js(enriched):
         comp_rows.append([c["name"], sectors.index(c["sector"]), stage_codes.index(c["stageGroup"]), flags,
                           r.get("amount", ""), r.get("round", ""), r.get("month", ""), c["fundingStage"], c["jobs"],
                           c["canonical"] if c["canonical"] != c["name"] else "",
-                          c["recent14"], c["prior14"], c["roles"], compact_card(c["card"])])
+                          c["recent14"], c["prior14"], c["roles"], compact_card(c["card"]),
+                          # appended for the first-seen record; older readers stop at "card"
+                          c["typicalDaysUp"]])
     row_index = {}
     for i, j in enumerate(enriched["jobs"]):
         if j["groupPrimary"]:
@@ -2464,6 +2547,7 @@ def write_compact_js(enriched):
             -1 if not spots else (spots[0] if len(spots) == 1 else spots),
             j["roleTypeMask"],
             [quote_rows.setdefault(j["wording"][k], len(quote_rows)) if k in j["wording"] else -1 for k in WORDING] if j["wording"] else 0,
+            SEEN_CODES.get(j["dated"], 0) | (4 if j["fresh"] else 0) | (min(j["timesBack"], 31) << 3),
         ])
     payload = OrderedDict([
         ("generated", enriched["generated"]),
@@ -2487,9 +2571,9 @@ def write_compact_js(enriched):
         ("geo", enriched["geo"]),
         ("placeFields", ["name", "state", "lat", "lng", "approximate"]),
         ("places", [[p["name"], p["state"], p["lat"], p["lng"], 1 if p["approximate"] else 0] for p in enriched["places"]]),
-        ("companyFields", ["name", "sector", "stage", "flags", "raisedAmount", "raisedRound", "raisedMonth", "fundingStage", "jobs", "canonical", "recent14", "prior14", "roles", "card"]),
+        ("companyFields", ["name", "sector", "stage", "flags", "raisedAmount", "raisedRound", "raisedMonth", "fundingStage", "jobs", "canonical", "recent14", "prior14", "roles", "card", "typicalDaysUp"]),
         ("cardFields", CARD_FIELDS),
-        ("jobFields", ["id", "company", "title", "location", "posted", "url", "family", "level", "metros", "salaryMin", "salaryMax", "currency", "flags", "daysAgo", "updatedDaysAgo", "group", "deadline", "places", "roleTypes", "quotes"]),
+        ("jobFields", ["id", "company", "title", "location", "posted", "url", "family", "level", "metros", "salaryMin", "salaryMax", "currency", "flags", "daysAgo", "updatedDaysAgo", "group", "deadline", "places", "roleTypes", "quotes", "seen"]),
         ("quotes", list(quote_rows)),
         ("companies", comp_rows),
         ("jobs", job_rows),
@@ -2504,6 +2588,8 @@ def write_compact_js(enriched):
         "//   1024=posting text says no college degree is required 2048=hard-tech work at a software company 4096=must be able to get a clearance\n"
         "//   8192=some clearance wording 16384=some citizenship or export wording (boards not yet read under the current rules: no sentence).\n"
         "//   32768=url is the company's careers page, not the job itself.\n"
+        "// seen: how the job is dated (1 = we watched it appear, 2 = the employer's earlier date, 3 = up since at least then; 0 = no record)\n"
+        "//   + 4 when it may be called new while young + 8 x the times it was taken down and put back. typicalDaysUp: 0 = too few to say.\n"
         "// quotes: 0, or the rows in `quotes` that say [a clearance is required, able to get one, US citizen or US person]; -1 = says no such thing.\n"
         "// group: -1 for a role's primary row, else the index of the primary row this posting is a per-location clone of.\n"
         "// An empty url means the ATS default, rebuilt from the id on the page.\n"
