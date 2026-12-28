@@ -15,10 +15,14 @@
  * which town a posting is in) lives in the pipeline; this file only reads the
  * columns the pipeline wrote, and hides a control when its column is missing.
  *
- * Nothing a reader types, and nothing their browser says about where they
- * are, leaves the browser: places are looked up in data/geo/us_places.json
- * and distances are worked out here. A location from the browser is kept in
- * memory only. It is never written to the address bar, to storage or to a link.
+ * Places are looked up in data/geo/us_places.json and distances are worked
+ * out here, so no search is sent to a map service. What a reader types or
+ * picks, a town or ZIP code included, is written to the page address so the
+ * search can be saved and shared. Whatever sees that address sees the search:
+ * this site's host when a link is opened, and the visitor counter in
+ * analytics.js, which reports page addresses when it is switched on. A
+ * location from the browser is different: it is kept in memory only, and is
+ * never written to the address bar, to storage or to a link.
  *
  * Postings that are per-location clones of one role (same company, same
  * normalised title) arrive pre-grouped: the primary row carries the others
@@ -230,6 +234,9 @@
     return { ok: false, reason: 'unknown' };
   }
 
+  /** "SF Bay Area" -> "the SF Bay Area", "Seattle" -> "the Seattle area", for the middle of a sentence. */
+  function areaName(label) { return 'the ' + label + (/\barea$/i.test(label) ? '' : ' area'); }
+
   /** Suggestions for what has been typed so far: [{ value, label, kind }], towns first, then areas. */
   function suggestPlaces(text, idx, limit) {
     var t = String(text == null ? '' : text).trim();
@@ -270,7 +277,7 @@
     var out = found.slice(0, limit).map(function (q) { return { value: q.label, label: q.label, kind: 'place' }; });
     if (!stText) {
       idx.hubs.forEach(function (h) {
-        if (h.key.indexOf(key) >= 0 || h.code === key) out.push({ value: h.label + ' (whole area)', label: 'Every job in the ' + h.label + ' area', kind: 'hub' });
+        if (h.key.indexOf(key) >= 0 || h.code === key) out.push({ value: h.label + ' (whole area)', label: 'Every job in ' + areaName(h.label), kind: 'hub' });
       });
     }
     return out;
@@ -412,7 +419,7 @@
   var lib = {
     WITHIN_CHOICES: WITHIN_CHOICES, WITHIN_DEFAULT: WITHIN_DEFAULT,
     normPlace: normPlace, stateCode: stateCode, haversineMiles: haversineMiles, unpackZip: unpackZip,
-    geoIndex: geoIndex, setHiring: setHiring, splitTown: splitTown, resolveNear: resolveNear, suggestPlaces: suggestPlaces,
+    geoIndex: geoIndex, setHiring: setHiring, splitTown: splitTown, resolveNear: resolveNear, suggestPlaces: suggestPlaces, areaName: areaName,
     defaultState: defaultState, parseQuery: parseQuery, buildQuery: buildQuery,
     typeMasks: typeMasks, typeMatches: typeMatches, milesText: milesText, plainDate: plainDate,
     fundingLine: fundingLine, trendText: trendText
@@ -1413,7 +1420,7 @@
   }
   function nearPillText() {
     if (!origin) return 'Near ' + state.near;
-    if (origin.kind === 'hub') return 'In the ' + origin.label + ' area';
+    if (origin.kind === 'hub') return 'In ' + L.areaName(origin.label);
     var who = origin.kind === 'me' ? 'you' : origin.label;
     return state.within > 0 ? 'Within ' + state.within + ' miles of ' + who : 'Any distance from ' + who;
   }
@@ -1440,14 +1447,14 @@
     var parts = [];
     if (nearNote.text) parts.push('<span class="jb-near-err">' + esc(nearNote.text) + '</span>' + (nearNote.options || []).map(function (o) { return ' <button type="button" class="jb-link" data-near-act="' + esc(o) + '">' + esc(o) + '</button>'; }).join(''));
     else if (state.near && !origin) parts.push('Looking up “' + esc(state.near) + '”…');
-    else if (origin && origin.kind === 'hub') parts.push('Showing every job in the ' + esc(origin.label) + ' area.' + (state.plusremote ? ' Remote jobs in the US are included.' : ''));
+    else if (origin && origin.kind === 'hub') parts.push('Showing every job in ' + esc(L.areaName(origin.label)) + '.' + (state.plusremote ? ' Remote jobs in the US are included.' : ''));
     else if (origin) {
       var where = origin.kind === 'me' ? 'your location' : origin.label;
       var order = sortMode() === 'near' ? ', nearest first.' : ', newest first.';
       parts.push((state.within > 0 ? 'Showing jobs within ' + state.within + ' miles of ' : 'Open to moving: jobs at any distance from ') + esc(where) + order);
       var side = nearSideCounts(terms);
       if (side.remote && !state.plusremote) parts.push(fmtN(side.remote) + ' remote ' + plural(side.remote, 'job is', 'jobs are') + ' not included. <button type="button" class="jb-link" data-near-act="plusremote">Include remote jobs</button>');
-      if (side.hub && side.hubUnplaced) parts.push(fmtN(side.hubUnplaced) + ' ' + plural(side.hubUnplaced, 'job', 'jobs') + ' in the ' + esc(side.hub.label) + ' area name no town we can find on a map, so ' + plural(side.hubUnplaced, 'it is', 'they are') + ' not included. <button type="button" class="jb-link" data-near-act="hub:' + esc(side.hub.code) + '">Show every job in the ' + esc(side.hub.label) + ' area</button>');
+      if (side.hub && side.hubUnplaced) parts.push(fmtN(side.hubUnplaced) + ' ' + plural(side.hubUnplaced, 'job', 'jobs') + ' in ' + esc(L.areaName(side.hub.label)) + ' name no town we can find on a map, so ' + plural(side.hubUnplaced, 'it is', 'they are') + ' not included. <button type="button" class="jb-link" data-near-act="hub:' + esc(side.hub.code) + '">Show every job in ' + esc(L.areaName(side.hub.label)) + '</button>');
       else if (side.unplaced) parts.push('Jobs whose posting names no town we can find on a map are not included (' + fmtN(side.unplaced) + ' across the US).');
       if (origin.kind === 'me') parts.push('Your location stays in this browser. It is not saved and never put in a link.');
     }
@@ -1557,11 +1564,11 @@
   function changed() { state.job = ''; render(true); }      // any new choice leaves a shared single job
 
   // ─── Near home: typing, picking, the browser's location ───────────────────
-  var sugg = { items: [], active: -1 };
+  var sugg = { items: [], active: -1, searched: null };   // searched: the text already looked up, which needs no more suggestions
   function openSuggest() {
     var input = $('jb-near'), list = $('jb-near-list');
-    if (!input || !list) return;
-    if (!geo.idx) { loadGeo(function () { if (geo.idx && document.activeElement === input) openSuggest(); }); return; }
+    if (!input || !list || document.activeElement !== input || input.value === sugg.searched) return;   // the reader has moved on, or has searched
+    if (!geo.idx) { loadGeo(function () { if (geo.idx) openSuggest(); }); return; }
     var items = L.suggestPlaces(input.value, geo.idx, 8);
     sugg.items = items; sugg.active = -1;
     if (!items.length) { closeSuggest(); return; }
@@ -1579,7 +1586,7 @@
     input.removeAttribute('aria-activedescendant');
   }
   function moveSuggest(step) {
-    if (!sugg.items.length) { openSuggest(); return; }
+    if (!sugg.items.length) { sugg.searched = null; openSuggest(); return; }
     sugg.active = (sugg.active + step + sugg.items.length) % sugg.items.length;
     var opts = $('jb-near-list').children;
     for (var i = 0; i < opts.length; i++) opts[i].setAttribute('aria-selected', String(i === sugg.active));
@@ -1591,6 +1598,7 @@
     nearNote = { text: '', bad: false };
     if (text === ME_LABEL && myPoint) text = 'me';
     state.near = text;
+    sugg.searched = $('jb-near').value;
     closeSuggest();
     changed();
   }
@@ -1794,6 +1802,7 @@
     var ni = $('jb-near');
     if (ni) {
       ni.addEventListener('focus', function () { loadGeo(function () { renderNear(queryTerms(state.q)); }); });
+      ni.addEventListener('input', function () { sugg.searched = null; });
       ni.addEventListener('input', debounce(openSuggest, 120));
       ni.addEventListener('keydown', function (e) {
         if (e.key === 'ArrowDown') { e.preventDefault(); moveSuggest(1); }

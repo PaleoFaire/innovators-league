@@ -115,6 +115,13 @@ class KindOfWork(unittest.TestCase):
             self.assertEqual(got, family, title)
             self.assertEqual(E.work_type(title, got), kind, title)
 
+    def test_things_that_are_not_jobs(self):
+        for title in ["General Application", "General Submission", "Job Posting Template", "Head of Biscuits", "Rockstar", "<insert job you excel at>", "Don’t See Your Role?",
+                      "Join Our Talent Community", "Initiativbewerbung (m/w/d)", "Skillbridge Internship", "Future Opportunities - Technicians"]:
+            self.assertEqual(E.role_family(title, HARD), "general", title)
+        for title in ["DoW Skillbridge - Machinist II", "Production Technician - SkillBridge", "General Manager", "Talent Community Manager", "Application Engineer", "General Laborer"]:
+            self.assertNotEqual(E.role_family(title, HARD), "general", title)
+
     def test_foreign_titles(self):
         for title, family in self.FOREIGN:
             self.assertEqual(E.role_family(title, HARD), family, title)

@@ -138,6 +138,17 @@ test('suggestPlaces', () => {
   assert.deepStrictEqual(vals('portland, o', SYN), ['Portland, OR']);
 });
 
+test('no "area area"', () => {
+  assert.strictEqual(L.areaName('SF Bay Area'), 'the SF Bay Area');
+  assert.strictEqual(L.areaName('Seattle'), 'the Seattle area');
+  assert.ok(L.suggestPlaces('bay', idx).some((o) => o.label === 'Every job in the SF Bay Area'));
+});
+test('the words on the page about privacy and size stay true', () => {
+  const html = require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'jobs.html'), 'utf8');
+  assert.ok(!/\d[\d,]* (roles|companies|jobs)/.test(html.slice(0, html.indexOf('</head>'))), 'no count that goes stale in the sharing preview');
+  assert.ok(html.includes('including a town or ZIP code, becomes part of this page’s web address'));
+  assert.ok(!html.includes('a location you share stays in your browser'));
+});
 test('address-bar state round trip', () => {
   const s = Object.assign(L.defaultState(), {
     type: ['hands', 'early'], near: 'Austin, TX', within: 25, plusremote: true, nodegree: true, entry: true,

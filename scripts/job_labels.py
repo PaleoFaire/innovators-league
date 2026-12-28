@@ -350,7 +350,7 @@ def plain_title(title):
 def not_a_job(title):
     """The posting is an open call, a template or a joke, not a job with a name."""
     t = plain_title(title)
-    if NOT_A_JOB.search(t) or NOT_A_JOB_MARKS.search(t):
+    if NOT_A_JOB.search(t.replace("community manager", "manager")) or NOT_A_JOB_MARKS.search(t):   # "Talent Community Manager" is a job
         return True
     rest = re.sub(r"\b(?:internship|intern|fellowship|program|placement)s?\b|[^\w]+", " ", WRAPPER.sub(" ", t)).strip()
     return bool(SKILLBRIDGE.search(t)) and not rest
