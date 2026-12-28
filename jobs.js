@@ -449,6 +449,7 @@
   var GROUP_PAGE = 12;
   var COMPANY_CAP = 20;
   var PRINT_ROWS = 25;                 // what fits on one printed page, one line a job
+  var PAGE_COMPANY_CAP = 3;            // per page of 50, see mixEmployers
   var MS_DAY = 86400000;
   var GEO_URL = 'data/geo/us_places.json';
   var NEAREST_TOWN_MILES = 40;         // "the nearest town we know" is only named when it is this close
@@ -987,6 +988,33 @@
     return { rows: out, capped: capped };
   }
 
+  // Mix employers. Newest first with ties broken A–Z put 20 roles from one company at the top of the
+  // board. Two steps, both keeping newest first: roles posted on the same day take turns by company,
+  // then each page of 50 takes at most PAGE_COMPANY_CAP roles from one company. Roles over that limit
+  // wait at the front of the queue for the next page, so nothing is dropped. When only a few employers
+  // are left the page fills up anyway. A search or a single company keeps the plain order, and so
+  // does a search near home: there the order is distance, and the nearest job must stay first.
+  function mixEmployers(list) {
+    if (state.company || state.q || sortMode() === 'near') return list;
+    var turn = {}, queue = list.map(function (j, i) {
+      var k = j.posted + '|' + j.c.i;
+      turn[k] = (turn[k] || 0) + 1;
+      return { j: j, i: i, turn: turn[k] };
+    }).sort(function (a, b) { return a.j.posted !== b.j.posted ? a.i - b.i : (a.turn - b.turn || a.i - b.i); });
+    var out = [];
+    while (queue.length) {
+      var onPage = {}, taken = [], wait = [];
+      queue.forEach(function (q) {
+        var n = onPage[q.j.c.i] || 0;
+        if (taken.length < PAGE && n < PAGE_COMPANY_CAP) { onPage[q.j.c.i] = n + 1; taken.push(q); } else wait.push(q);
+      });
+      if (taken.length < PAGE) taken = taken.concat(wait.splice(0, PAGE - taken.length));
+      taken.forEach(function (q) { out.push(q.j); });
+      queue = wait;
+    }
+    return out;
+  }
+
   // ─── Formatting ───────────────────────────────────────────────────────────
   var CUR_SYMBOL = { USD: '$', GBP: '£', EUR: '€', CAD: 'C$', AUD: 'A$', SGD: 'S$', NZD: 'NZ$', INR: '₹', ILS: '₪', CHF: 'CHF ', PLN: 'zł', BRL: 'R$' };
   function money(v, cur) {
@@ -1182,7 +1210,7 @@
 
   function renderList(list) {
     var capped = capByCompany(list);
-    var out = capped.rows;
+    var out = mixEmployers(capped.rows);
     var el = $('jb-list');
     if (!out.length) { el.innerHTML = emptyHtml(); $('jb-more').style.display = 'none'; return; }
     var html = [], seen = {};
@@ -1426,7 +1454,7 @@
     el.innerHTML = pills.length ? pills.join('') + '<button type="button" class="jb-link jb-clear-all">Clear all</button>' : '';
     count.innerHTML = '<strong>' + fmtN(total) + '</strong> ' + (total === 1 ? 'job' : 'jobs') +
       (postings > total ? ' <span class="jb-count-note">(' + fmtN(postings) + ' postings)</span>' : '') +
-      (sortMode() === 'near' ? ' · nearest first' : state.view === 'company' ? ' · grouped by company' : ' · newest first') +
+      (sortMode() === 'near' ? ' · nearest first' : state.view === 'company' ? ' · grouped by company' : ' · newest first' + (state.company || state.q ? '' : ', employers mixed')) +
       (!state.stale && D.totals && D.totals.stale ? ' <span class="jb-count-note">(' + fmtN(D.totals.stale) + ' older than ' + STALE_DAYS + ' days hidden)</span>' : '');
   }
 
