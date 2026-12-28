@@ -473,13 +473,53 @@ def fetch_workday(company, slug, sector="tech"):
             jid = re.sub(r"[^A-Za-z0-9_.-]", "", str(jid))
             if not jid or not path:
                 continue
-            location = job.get("locationsText") or ""
+            location = _workday_place(job.get("locationsText"), path)
             jobs.append(_record("workday", f"{tenant}", jid, company, job.get("title"), location, "General", "Full-time",
                                 _workday_date(job.get("postedOn"), today), f"{base}/{site}{path}", _is_remote(location), sector))
         offset += len(postings)
         if not postings or offset >= total or offset >= 3000:
             break
     return jobs
+
+
+_WD_MANY = re.compile(r"^\s*(\d+)\s+Locations\s*$", re.I)
+_US_STATE_NAMES = (
+    "Alabama Alaska Arizona Arkansas California Colorado Connecticut Delaware Florida Georgia Hawaii Idaho Illinois Indiana Iowa "
+    "Kansas Kentucky Louisiana Maine Maryland Massachusetts Michigan Minnesota Mississippi Missouri Montana Nebraska Nevada Ohio "
+    "Oklahoma Oregon Pennsylvania Tennessee Texas Utah Vermont Virginia Washington Wisconsin Wyoming").split() + [
+    "New Hampshire", "New Jersey", "New Mexico", "New York", "North Carolina", "North Dakota", "Rhode Island", "South Carolina",
+    "South Dakota", "West Virginia"]
+
+
+def _workday_place(locations_text, path):
+    """Where a Workday job is. For a job in several places Workday says only "3 Locations", which is
+    not a place. Its link still names the first one: /job/Space-Coast-FL/Title_R1 becomes
+    "Space Coast, FL (+2 more)"."""
+    text = (locations_text or "").strip()
+    m = _WD_MANY.match(text)
+    if not m:
+        return text
+    seg = re.search(r"/job/([^/]+)/", path or "")
+    words = [w for w in (seg.group(1).split("---")[0] if seg else "").split("-") if w]
+    if not words:
+        return ""
+    if len(words) >= 2 and re.fullmatch(r"[A-Z]{2}", words[-1]):
+        place = " ".join(words[:-1]) + ", " + words[-1]                      # Space-Coast-FL
+    else:
+        place = " ".join(words)                                              # Greater-Seattle-Area
+        country = re.search(r" (United States|United Kingdom)$", place)       # Austin-Texas-United-States
+        if country:
+            place = place[:country.start()]
+        for state in sorted(_US_STATE_NAMES, key=len, reverse=True):
+            if place.endswith(" " + state):
+                town = place[:-len(state) - 1]
+                if town.lower() not in ("central", "northern", "southern", "eastern", "western", "north", "south", "east", "west", "upstate"):
+                    place = town + ", " + state                                # but "Central Texas" is a region: leave it
+                break
+        if country:
+            place += "," + country.group(0)
+    more = int(m.group(1)) - 1
+    return f"{place} (+{more} more)" if more > 0 else place
 
 
 def recruitee_host(slug):

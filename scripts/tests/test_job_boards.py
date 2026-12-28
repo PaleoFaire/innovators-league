@@ -332,6 +332,17 @@ def test_workable_reads_the_place_the_feed_gives():
                    ("Remote", True), ("", False), ("Hong Kong, Hong Kong SAR, China", False)], got
 
 
+def test_workday_names_the_first_place_when_the_feed_says_only_a_count():
+    place = jb._workday_place
+    assert place("2 Locations", "/job/Space-Coast-FL/New-Glenn-Engineer_R77503") == "Space Coast, FL (+1 more)"
+    assert place("3 Locations", "/job/Greater-Seattle-Area/Avionics-Architect_R1") == "Greater Seattle Area (+2 more)"
+    assert place("4 Locations", "/job/Santa-Clara-California-United-States/CPU-Engineer_R2") == "Santa Clara, California, United States (+3 more)"
+    assert place("2 Locations", "/job/Melbourne-FL---Remote/Contract-Specialist_JR1") == "Melbourne, FL (+1 more)"
+    assert place("9 Locations", "/job/Central-Texas/Technician_R3") == "Central Texas (+8 more)"
+    assert place("Denver, CO", "/job/Space-Coast-FL/X_R4") == "Denver, CO"          # a real place is left alone
+    assert place("2 Locations", "") == "" and place(None, "/job/Denver-CO/X_R5") == ""
+
+
 def test_jazzhr_reads_the_place_after_its_map_marker():
     # the markup of a real listing page (alloytherapeutics.applytojob.com), 28 Dec 2026
     page = """<ul class="list-group"><li class="list-group-item">
