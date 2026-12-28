@@ -13,7 +13,9 @@ The registry lives in data/pulse/job_boards.json, a list of records:
      "added": "2026-10-15",
      "employer": "Anduril Industries",    # the name the board gives itself (when it gives one)
      "employer_site": "anduril.com",      # the website the board gives itself, or that its postings name
-     "confirmed": "2026-12-28 …"}         # a person's or a reviewer's note; overrides the ownership guard
+     "confirmed": "2026-12-28 …",         # a person's or a reviewer's note; overrides the ownership guard
+     "careers_url": "https://…/careers",  # where the company shows this board on its own site
+     "link_style": "ashby_jid"}           # how to link a job there: see "Apply links" below
 
 A board is published only if board_belongs() agrees it is the company's own (see "The
 ownership guard" below). Boards that fail are listed in data/pulse/job_boards_held.json;
@@ -113,7 +115,7 @@ def save_registry(records, path=REGISTRY_PATH):
             continue
         seen.add(key)
         out.append({k: r[k] for k in ("company", "platform", "slug", "verified", "jobs_seen", "evidence", "added",
-                                      "employer", "employer_site", "confirmed") if k in r})
+                                      "employer", "employer_site", "confirmed", "careers_url", "link_style") if k in r})
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(out, f, indent=1, ensure_ascii=False)
@@ -655,6 +657,89 @@ FETCHERS = {
     "workday": fetch_workday, "recruitee": fetch_recruitee, "personio": fetch_personio, "breezy": fetch_breezy,
     "pinpoint": fetch_pinpoint, "teamtailor": fetch_teamtailor, "jazzhr": fetch_jazzhr, "icims": fetch_icims,
 }
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Apply links
+# ─────────────────────────────────────────────────────────────────────────────
+# An employer can switch off Ashby's hosted pages and show the board only on its own site. The feed keeps
+# giving the hosted address, which is then a 404 for every job. So each Ashby board's hosted page is asked
+# once per run, and when it is gone the jobs link to the company's site instead:
+#
+#   link_style "ashby_jid"     careers_url?ashby_jid=<job id> opens that job (checked on the real page)
+#   link_style "careers_page"  link to careers_url itself; the job carries "applyAt": "careers-page"
+#                              so the page can say the reader must find the role there
+#
+# When the hosted page answers again the feed's own link is used again; the registry needs no edit.
+
+LINK_STYLES = ("ashby_jid", "careers_page")
+
+
+def ashby_hosted_alive(slug):
+    """True: the hosted board answers. False: it is gone (404/410). None: could not tell."""
+    url = f"https://jobs.ashbyhq.com/{requests.utils.quote(slug)}"
+    for method in ("HEAD", "GET"):          # a 404 to HEAD is confirmed with a GET before links are moved
+        r = request(method, url, timeout=12, max_retries=1, headers=HTML_HEADERS)
+        if r is None:
+            return None
+        if r.status_code == 200:
+            return True
+        if r.status_code not in (404, 410):
+            return None
+    return False
+
+
+def ashby_careers_page(slug, job_id):
+    """The careers page the employer entered in Ashby, or ''. The embedded job page still names it when the hosted board is off."""
+    r = request("GET", f"https://jobs.ashbyhq.com/{requests.utils.quote(slug)}/{job_id}?embed=js",
+                timeout=12, max_retries=1, headers=HTML_HEADERS)
+    m = re.search(r'"customJobsPageUrl":("(?:[^"\\]|\\.)*")', r.text if r is not None and r.status_code == 200 else "")
+    url = json.loads(m.group(1)) if m else ""
+    return url if usable_careers_url(url) else ""
+
+
+def usable_careers_url(url):
+    p = urlparse(url or "")
+    host = (p.hostname or "").lower()
+    return p.scheme in ("http", "https") and "." in host and not (host == "ashbyhq.com" or host.endswith(".ashbyhq.com"))
+
+
+def apply_link(careers_url, link_style, job_id):
+    """(url, opens_the_job) for one job shown on the company's own careers page."""
+    if link_style != "ashby_jid" or not job_id:
+        return careers_url, False
+    p = urlparse(careers_url)
+    query = "&".join(x for x in (p.query, "ashby_jid=" + requests.utils.quote(str(job_id), safe="")) if x)
+    return p._replace(query=query).geturl(), True
+
+
+def fix_apply_links(rec, jobs, website=""):
+    """Point an Ashby board's jobs at the company's site when its hosted pages are gone. Edits jobs in place.
+
+    Returns "" (links left alone), or the style used: "ashby_jid", "careers_page", or "dead" when no
+    page of the company's is known and the 404 link had to stay.
+    """
+    if rec["platform"] != "ashby" or not jobs:
+        return ""
+    known = rec.get("careers_url") if usable_careers_url(rec.get("careers_url")) else ""
+    alive = ashby_hosted_alive(rec["slug"])
+    if alive or (alive is None and not known):
+        return ""                           # no answer: trust the registry's last word, else the feed
+    prefix = f"{PLATFORMS['ashby']}-{rec['slug']}-"
+    style = rec.get("link_style") if known else "careers_page"
+    if not known:                           # newly gone: ask Ashby for the careers page, else use the website
+        known = ashby_careers_page(rec["slug"], jobs[0]["id"][len(prefix):])
+    if not known:
+        site = (website or "").strip()
+        site = site if "://" in site or not site else "https://" + site
+        known = site if usable_careers_url(site) else ""
+    if not known:
+        return "dead"
+    for job in jobs:
+        job["url"], exact = apply_link(known, style, job["id"][len(prefix):])
+        if not exact:
+            job["applyAt"] = "careers-page"
+    return "ashby_jid" if style == "ashby_jid" else "careers_page"
 
 
 def fetch_board(platform, company, slug, sector="tech"):

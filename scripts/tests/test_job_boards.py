@@ -10,6 +10,7 @@ No network: every board identity below was read from the live boards on 28 Dec 2
 """
 import json
 import sys
+import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -187,6 +188,108 @@ def test_live_registry_agrees_with_the_guard_and_the_review_list():
         owners.setdefault((r["platform"], r["slug"].lower()), set()).add(r["company"])
     shared = {k: v for k, v in owners.items() if len(v) > 1}
     assert not shared, f"one board published under two companies: {shared}"
+
+
+class _Resp:
+    def __init__(self, status, text=""):
+        self.status_code, self.text = status, text
+
+
+JID = "081117fe-9d43-476a-994b-3e143771522d"
+
+
+def _ashby_jobs(slug="saronic"):
+    return [{"id": f"ab-{slug}-{JID}", "url": f"https://jobs.ashbyhq.com/{slug}/{JID}"}]
+
+
+def _fix(rec, answers, website=""):
+    """Run fix_apply_links with canned HTTP answers; returns (style, job, requests made)."""
+    jobs, calls = _ashby_jobs(rec["slug"]), []
+
+    def fake(method, url, **kw):
+        calls.append((method, url))
+        return answers(method, url)
+    return _with(jb, "request", fake, lambda: jb.fix_apply_links(rec, jobs, website)), jobs[0], calls
+
+
+SARONIC = {"company": "Saronic", "platform": "ashby", "slug": "saronic",
+           "careers_url": "https://www.saronic.com/careers/joblistings", "link_style": "ashby_jid"}
+
+
+def test_apply_link_builder():
+    q = "ashby_jid=" + JID
+    for base, want in (("https://a.com/careers", "https://a.com/careers?" + q),
+                       ("https://a.com/careers/", "https://a.com/careers/?" + q),
+                       ("https://a.com/careers?x=1", "https://a.com/careers?x=1&" + q),
+                       ("https://a.com/careers#open-roles", "https://a.com/careers?" + q + "#open-roles")):
+        assert jb.apply_link(base, "ashby_jid", JID) == (want, True)
+    assert jb.apply_link("https://a.com/careers", "careers_page", JID) == ("https://a.com/careers", False)
+    assert jb.apply_link("https://a.com/careers", None, JID) == ("https://a.com/careers", False)
+    assert jb.apply_link("https://a.com/careers", "ashby_jid", "") == ("https://a.com/careers", False)
+
+
+def test_dead_hosted_board_links_to_the_company_site():
+    style, job, calls = _fix(SARONIC, lambda m, u: _Resp(404))
+    assert style == "ashby_jid" and "applyAt" not in job
+    assert job["url"] == "https://www.saronic.com/careers/joblistings?ashby_jid=" + JID
+    assert [c[0] for c in calls] == ["HEAD", "GET"]
+
+
+def test_unconfirmed_pattern_links_to_the_careers_page_with_a_marker():
+    style, job, _ = _fix(dict(SARONIC, link_style="careers_page"), lambda m, u: _Resp(404))
+    assert (style, job["url"], job["applyAt"]) == ("careers_page", SARONIC["careers_url"], "careers-page")
+
+
+def test_hosted_board_that_comes_back_is_used_again():
+    style, job, calls = _fix(SARONIC, lambda m, u: _Resp(200))
+    assert style == "" and job == _ashby_jobs()[0] and len(calls) == 1
+
+
+def test_no_answer_from_ashby_keeps_the_last_known_state():
+    for answer in (None, _Resp(429), _Resp(503)):
+        assert _fix(SARONIC, lambda m, u: answer)[0] == "ashby_jid"
+        style, job, _ = _fix({"company": "X", "platform": "ashby", "slug": "x"}, lambda m, u: answer, "https://x.com")
+        assert style == "" and job["url"].startswith("https://jobs.ashbyhq.com/x/")
+
+
+def test_newly_dead_board_finds_its_careers_page():
+    rec = {"company": "X", "platform": "ashby", "slug": "x"}
+
+    def with_page(setting):
+        return lambda m, u: _Resp(200, '{"customJobsPageUrl":%s,"a":1}' % setting) if "embed=js" in u else _Resp(404)
+    for setting, site, want in (('"https://x.com/careers"', "https://x.com", ("careers_page", "https://x.com/careers")),
+                                ("null", "https://x.com", ("careers_page", "https://x.com")),
+                                ("null", "x.com", ("careers_page", "https://x.com")),
+                                ('"https://jobs.ashbyhq.com/x"', "https://x.com", ("careers_page", "https://x.com")),
+                                ('"javascript:alert(1)"', "https://x.com", ("careers_page", "https://x.com"))):
+        style, job, _ = _fix(rec, with_page(setting), site)
+        assert (style, job["url"]) == want and job["applyAt"] == "careers-page", (setting, job)
+    assert _fix(rec, with_page("null"), "")[0] == "dead"
+
+
+def test_other_platforms_and_empty_boards_cost_no_request():
+    calls = []
+    fake = lambda *a, **k: calls.append(a)  # noqa: E731
+    assert _with(jb, "request", fake, lambda: jb.fix_apply_links({"platform": "lever", "slug": "a", "company": "A"}, _ashby_jobs())) == ""
+    assert _with(jb, "request", fake, lambda: jb.fix_apply_links(SARONIC, [])) == ""
+    assert _with(jb, "request", fake, lambda: jb.fix_apply_links(SARONIC, None)) == ""
+    assert not calls
+
+
+def test_fetch_one_applies_the_link_fix():
+    out = _with(jb, "fetch_board", lambda *a: _ashby_jobs(),
+                lambda: _with(jb, "request", lambda *a, **k: _Resp(404), lambda: fj.fetch_one(dict(SARONIC))))
+    assert out[1][0]["url"].startswith(SARONIC["careers_url"]) and out[3] == "ashby_jid"
+
+
+def test_registry_link_records_are_complete_and_survive_a_save():
+    linked = [r for r in jb.load_registry() if r.get("careers_url") or r.get("link_style")]
+    assert {"saronic", "formenergy", "fortell", "swan"} <= {r["slug"] for r in linked}
+    for r in linked:
+        assert jb.usable_careers_url(r.get("careers_url")) and r.get("link_style") in jb.LINK_STYLES, r
+    with tempfile.TemporaryDirectory() as d:
+        saved = jb.save_registry(linked, Path(d) / "x.json")
+    assert all(r.get("careers_url") and r.get("link_style") for r in saved)
 
 
 if __name__ == "__main__":

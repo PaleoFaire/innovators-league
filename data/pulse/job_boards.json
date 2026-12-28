@@ -2620,7 +2620,9 @@
   "jobs_seen": 208,
   "evidence": "domain-slug ashby:formenergy",
   "added": "2026-10-15",
-  "confirmed": "2026-12-28: postings describe Form Energy batteries and formenergy.com"
+  "confirmed": "2026-12-28: postings describe Form Energy batteries and formenergy.com",
+  "careers_url": "https://formenergy.com/careers/open-jobs/",
+  "link_style": "careers_page"
  },
  {
   "company": "Formic",
@@ -2661,7 +2663,9 @@
   "verified": "2026-12-03",
   "jobs_seen": 18,
   "evidence": "embed https://www.fortell.com/careers",
-  "added": "2026-12-03"
+  "added": "2026-12-03",
+  "careers_url": "https://www.fortell.com/careers",
+  "link_style": "ashby_jid"
  },
  {
   "company": "Fortera",
@@ -6172,7 +6176,9 @@
   "jobs_seen": 232,
   "evidence": "manual check 2026-10-15",
   "added": "2026-10-15",
-  "confirmed": "2026-12-28: postings describe Saronic Technologies autonomous ships"
+  "confirmed": "2026-12-28: postings describe Saronic Technologies autonomous ships",
+  "careers_url": "https://www.saronic.com/careers/joblistings",
+  "link_style": "ashby_jid"
  },
  {
   "company": "Satellogic",
@@ -6951,7 +6957,9 @@
   "verified": "2026-10-15",
   "jobs_seen": 6,
   "evidence": "embed https://swan.tech/careers/",
-  "added": "2026-10-15"
+  "added": "2026-10-15",
+  "careers_url": "https://swan.tech/careers/",
+  "link_style": "ashby_jid"
  },
  {
   "company": "Swarm Aero",

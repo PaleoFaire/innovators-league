@@ -9,7 +9,8 @@ Personio, Breezy, Pinpoint, Teamtailor, JazzHR, iCIMS).
 
 Outputs (all consumed downstream — keep the shapes):
   data/jobs_raw.json    list of job records (id, company, title, location, department,
-                        type, posted, url, remote, sector, source, salary*)
+                        type, posted, url, remote, sector, source, salary*;
+                        applyAt "careers-page" when url is the company's careers page, not the job)
   data/jobs_stats.json  aggregate stats + a "boards" health list (one row per board:
                         company, platform, slug, status ok|empty|error, jobs) that the
                         discovery script reads to re-check boards that return nothing
@@ -97,26 +98,34 @@ def fetch_company_jobs(args):
 
 
 # ─── The pull ───
-def fetch_one(rec):
-    """Registry record -> (rec, jobs or None, seconds)."""
+def fetch_one(rec, website=""):
+    """Registry record -> (rec, jobs or None, seconds, link style). A moved board's links are fixed on the way (job_boards.fix_apply_links)."""
     t0 = time.time()
     try:
         jobs = jb.fetch_board(rec["platform"], rec["company"], rec["slug"], COMPANY_SECTORS.get(rec["company"], "tech"))
     except Exception as e:  # noqa: BLE001 — one bad board must not sink the pull
         log.warning(f"  {rec['company']} ({rec['platform']}/{rec['slug']}): error {e}")
         jobs = None
-    return rec, jobs, time.time() - t0
+    style = ""
+    try:
+        style = jb.fix_apply_links(rec, jobs, website)
+    except Exception as e:  # noqa: BLE001 — keep the jobs even if the link check breaks
+        log.warning(f"  {rec['company']}: link check failed: {e}")
+    if style:
+        log.warning(f"  LINKS {rec['company']}: hosted Ashby page is gone, {len(jobs)} jobs → {style} {rec.get('careers_url') or jobs[0]['url']}")
+    return rec, jobs, time.time() - t0, style
 
 
-def fetch_all_jobs(registry):
+def fetch_all_jobs(registry, websites=None):
+    websites = websites or {}
     all_jobs, health, seen_ids = [], [], set()
     log.info("=" * 60)
     log.info(f"Fetching jobs from {len(registry)} boards ({len({r['company'] for r in registry})} companies)...")
     log.info("=" * 60)
     with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
-        futures = [executor.submit(fetch_one, rec) for rec in registry]
+        futures = [executor.submit(fetch_one, rec, websites.get(rec["company"], "")) for rec in registry]
         for i, fut in enumerate(concurrent.futures.as_completed(futures), 1):
-            rec, jobs, secs = fut.result()
+            rec, jobs, secs, style = fut.result()
             row = {"company": rec["company"], "platform": rec["platform"], "slug": rec["slug"]}
             if jobs is None:
                 row.update(status="error", jobs=0)
@@ -127,6 +136,8 @@ def fetch_all_jobs(registry):
                 all_jobs.extend(fresh)
                 row.update(status="ok" if fresh else "empty", jobs=len(fresh))
                 log.info(f"  [{i}/{len(registry)}] {rec['company']}: {len(fresh)} jobs ({rec['platform']}, {secs:.1f}s)")
+            if style:
+                row["links"] = style
             health.append(row)
     health.sort(key=lambda r: (r["company"].lower(), r["platform"]))
     return all_jobs, health
@@ -141,6 +152,8 @@ def aggregate_stats(jobs, health):
         "boardsEmpty": sum(1 for b in health if b["status"] == "empty"),
         "boardsError": sum(1 for b in health if b["status"] == "error"),
         "boardsHeld": sum(1 for b in health if b["status"] == "held"),
+        "boardsLinkedToCompanySite": sum(1 for b in health if b.get("links") in jb.LINK_STYLES),
+        "boardsWithDeadLinks": sum(1 for b in health if b.get("links") == "dead"),
         "byCompany": {},
         "bySector": {},
         "bySource": {},
@@ -240,7 +253,7 @@ def main(argv=None):
     log.info(f"Total boards: {len(registry)} · companies: {len({r['company'] for r in registry})}")
 
     try:
-        jobs, health = fetch_all_jobs(registry)
+        jobs, health = fetch_all_jobs(registry, websites)
     except Exception as e:  # noqa: BLE001
         log.error(f"Fatal error: {e}")
         save_status_metadata("jobs_raw.json", "error", f"Fatal error during job aggregation: {e}")
