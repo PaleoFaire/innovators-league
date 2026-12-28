@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T05:05:02.357997+00:00",
+ "generated_at": "2026-12-28T18:09:36.264657+00:00",
  "funds": {
   "a16z": {
    "name": "Andreessen Horowitz",
@@ -7,18 +7,18 @@
    "kind": "a16z_board+a16z",
    "note": "jobs.a16z.com (678 with domain and HQ) + portfolio JSON (focus areas, first-investment dates)",
    "partial": "",
-   "fetched_at": "2026-12-28T05:05:02.357997+00:00",
+   "fetched_at": "2026-12-28T18:09:36.264657+00:00",
    "count": 971,
    "tracked": 76,
    "overlap": 0.078,
    "new_this_run": 0,
    "baseline": false,
    "new_names": [],
-   "candidates": 11,
+   "candidates": 9,
    "rejected_by_bar": {
     "megacap / mega-private, deliberately untracked": 17,
     "focus outside American Dynamism": 838,
-    "software with no hard-tech field named": 2,
+    "software with no hard-tech field named": 4,
     "description shows no physical product": 13,
     "a co-investor, not a company": 6,
     "exited": 8
@@ -186,17 +186,17 @@
      "known_as": null
     },
     {
-     "id": "lyft.com",
-     "name": "Lyft",
-     "domain": "lyft.com",
-     "first_funded": "2013-05-22",
-     "known_as": null
-    },
-    {
      "id": "figma.com",
      "name": "Figma",
      "domain": "figma.com",
      "first_funded": "2020-04-29",
+     "known_as": null
+    },
+    {
+     "id": "lyft.com",
+     "name": "Lyft",
+     "domain": "lyft.com",
+     "first_funded": "2013-05-22",
      "known_as": null
     },
     {
@@ -228,18 +228,18 @@
      "known_as": null
     },
     {
-     "id": "atoms.co",
-     "name": "Atoms",
-     "domain": "atoms.co",
-     "first_funded": "",
-     "known_as": "Atoms"
-    },
-    {
      "id": "box.com",
      "name": "Box",
      "domain": "box.com",
      "first_funded": "2011-02-14",
      "known_as": null
+    },
+    {
+     "id": "atoms.co",
+     "name": "Atoms",
+     "domain": "atoms.co",
+     "first_funded": "",
+     "known_as": "Atoms"
     },
     {
      "id": "radiantnuclear.com",
@@ -368,17 +368,17 @@
      "known_as": null
     },
     {
-     "id": "exa.ai",
-     "name": "Exa",
-     "domain": "exa.ai",
-     "first_funded": "2026-05-20",
-     "known_as": null
-    },
-    {
      "id": "instacart.com",
      "name": "Instacart",
      "domain": "instacart.com",
      "first_funded": "2014-06-10",
+     "known_as": null
+    },
+    {
+     "id": "exa.ai",
+     "name": "Exa",
+     "domain": "exa.ai",
+     "first_funded": "2026-05-20",
      "known_as": null
     },
     {
@@ -459,17 +459,17 @@
      "known_as": null
     },
     {
-     "id": "hippocraticai.com",
-     "name": "Hippocratic AI",
-     "domain": "hippocraticai.com",
-     "first_funded": "2023-03-21",
-     "known_as": null
-    },
-    {
      "id": "sentilink.com",
      "name": "SentiLink",
      "domain": "sentilink.com",
      "first_funded": "2018-12-14",
+     "known_as": null
+    },
+    {
+     "id": "hippocraticai.com",
+     "name": "Hippocratic AI",
+     "domain": "hippocraticai.com",
+     "first_funded": "2023-03-21",
      "known_as": null
     },
     {
@@ -606,13 +606,6 @@
      "known_as": null
     },
     {
-     "id": "dynamic.xyz",
-     "name": "Dynamic Labs, Inc.",
-     "domain": "dynamic.xyz",
-     "first_funded": "2022-01-21",
-     "known_as": null
-    },
-    {
      "id": "hex.tech",
      "name": "Hex",
      "domain": "hex.tech",
@@ -620,17 +613,17 @@
      "known_as": null
     },
     {
+     "id": "dynamic.xyz",
+     "name": "Dynamic Labs, Inc.",
+     "domain": "dynamic.xyz",
+     "first_funded": "2022-01-21",
+     "known_as": null
+    },
+    {
      "id": "sandboxvr.com",
      "name": "Sandbox VR",
      "domain": "sandboxvr.com",
      "first_funded": "2018-09-07",
-     "known_as": null
-    },
-    {
-     "id": "sardine.ai",
-     "name": "Sardine",
-     "domain": "sardine.ai",
-     "first_funded": "2021-10-29",
      "known_as": null
     },
     {
@@ -669,6 +662,13 @@
      "known_as": "Mind Robotics"
     },
     {
+     "id": "sardine.ai",
+     "name": "Sardine",
+     "domain": "sardine.ai",
+     "first_funded": "2021-10-29",
+     "known_as": null
+    },
+    {
      "id": "covenant.com",
      "name": "Covenant",
      "domain": "covenant.com",
@@ -704,17 +704,17 @@
      "known_as": null
     },
     {
-     "id": "tesseralabs.ai",
-     "name": "Tessera Labs",
-     "domain": "tesseralabs.ai",
-     "first_funded": "2026-05-05",
-     "known_as": null
-    },
-    {
      "id": "kaizenlabs.co",
      "name": "Kaizen",
      "domain": "kaizenlabs.co",
      "first_funded": "2023-11-15",
+     "known_as": null
+    },
+    {
+     "id": "tesseralabs.ai",
+     "name": "Tessera Labs",
+     "domain": "tesseralabs.ai",
+     "first_funded": "2026-05-05",
      "known_as": null
     },
     {
@@ -739,13 +739,6 @@
      "known_as": null
     },
     {
-     "id": "starburst.io",
-     "name": "Starburst",
-     "domain": "starburst.io",
-     "first_funded": "2020-12-18",
-     "known_as": null
-    },
-    {
      "id": "tennr.com",
      "name": "Tennr",
      "domain": "tennr.com",
@@ -764,6 +757,13 @@
      "name": "Pylon",
      "domain": "usepylon.com",
      "first_funded": "2024-06-17",
+     "known_as": null
+    },
+    {
+     "id": "starburst.io",
+     "name": "Starburst",
+     "domain": "starburst.io",
+     "first_funded": "2020-12-18",
      "known_as": null
     },
     {
@@ -1019,13 +1019,6 @@
      "known_as": null
     },
     {
-     "id": "sesame.com",
-     "name": "Sesame",
-     "domain": "sesame.com",
-     "first_funded": "2023-10-23",
-     "known_as": null
-    },
-    {
      "id": "typesafe.ai",
      "name": "TypeSafe AI",
      "domain": "typesafe.ai",
@@ -1075,10 +1068,10 @@
      "known_as": null
     },
     {
-     "id": "stoik.io",
-     "name": "Stoik",
-     "domain": "stoik.io",
-     "first_funded": "",
+     "id": "sesame.com",
+     "name": "Sesame",
+     "domain": "sesame.com",
+     "first_funded": "2023-10-23",
      "known_as": null
     },
     {
@@ -1087,6 +1080,13 @@
      "domain": "standardnuclear.com",
      "first_funded": "2025-02-19",
      "known_as": "Standard Nuclear"
+    },
+    {
+     "id": "stoik.io",
+     "name": "Stoik",
+     "domain": "stoik.io",
+     "first_funded": "",
+     "known_as": null
     },
     {
      "id": "town.com",
@@ -1150,13 +1150,6 @@
      "domain": "dialpad.com",
      "first_funded": "2012-07-17",
      "known_as": null
-    },
-    {
-     "id": "ekarobotics.com",
-     "name": "Eka Robotics",
-     "domain": "ekarobotics.com",
-     "first_funded": "2026-10-20",
-     "known_as": "Eka Robotics"
     },
     {
      "id": "lassie.ai",
@@ -1234,6 +1227,13 @@
      "domain": "easehealth.com",
      "first_funded": "2026-03-02",
      "known_as": null
+    },
+    {
+     "id": "ekarobotics.com",
+     "name": "Eka Robotics",
+     "domain": "ekarobotics.com",
+     "first_funded": "2026-10-20",
+     "known_as": "Eka Robotics"
     },
     {
      "id": "eve.legal",
@@ -1649,13 +1649,6 @@
      "known_as": null
     },
     {
-     "id": "overwolf.com",
-     "name": "Overwolf",
-     "domain": "overwolf.com",
-     "first_funded": "2021-09-23",
-     "known_as": null
-    },
-    {
      "id": "podiumautomation.com",
      "name": "Podium Automation",
      "domain": "podiumautomation.com",
@@ -1758,6 +1751,13 @@
      "name": "Original Games",
      "domain": "originalgames.io",
      "first_funded": "2024-07-24",
+     "known_as": null
+    },
+    {
+     "id": "overwolf.com",
+     "name": "Overwolf",
+     "domain": "overwolf.com",
+     "first_funded": "2021-09-23",
      "known_as": null
     },
     {
@@ -2342,13 +2342,6 @@
      "known_as": null
     },
     {
-     "id": "knownwell.co",
-     "name": "Knownwell",
-     "domain": "knownwell.co",
-     "first_funded": "2023-12-04",
-     "known_as": null
-    },
-    {
      "id": "leona.health",
      "name": "Leona Health",
      "domain": "leona.health",
@@ -2654,6 +2647,13 @@
      "name": "Kindred",
      "domain": "livekindred.com",
      "first_funded": "2022-01-14",
+     "known_as": null
+    },
+    {
+     "id": "knownwell.co",
+     "name": "Knownwell",
+     "domain": "knownwell.co",
+     "first_funded": "2023-12-04",
      "known_as": null
     },
     {
@@ -6829,7 +6829,7 @@
    "kind": "wp_company",
    "note": "WordPress company feed with dates and founders",
    "partial": "",
-   "fetched_at": "2026-12-28T05:05:02.357997+00:00",
+   "fetched_at": "2026-12-28T18:09:36.264657+00:00",
    "count": 64,
    "tracked": 17,
    "overlap": 0.266,
@@ -7301,7 +7301,7 @@
    "kind": "wp_company",
    "note": "WordPress company feed; HQ and founding year in the body",
    "partial": "",
-   "fetched_at": "2026-12-28T05:05:02.357997+00:00",
+   "fetched_at": "2026-12-28T18:09:36.264657+00:00",
    "count": 102,
    "tracked": 58,
    "overlap": 0.569,
@@ -8037,7 +8037,7 @@
    "kind": "sanity",
    "note": "Public Sanity dataset: websiteURL, foundedYear, founder",
    "partial": "",
-   "fetched_at": "2026-12-28T05:05:02.357997+00:00",
+   "fetched_at": "2026-12-28T18:09:36.264657+00:00",
    "count": 55,
    "tracked": 39,
    "overlap": 0.709,
@@ -8444,7 +8444,7 @@
    "kind": "getro",
    "note": "Getro job board (~375); fallback: Webflow cards with the site in a hidden anchor",
    "partial": "",
-   "fetched_at": "2026-12-28T05:05:02.357997+00:00",
+   "fetched_at": "2026-12-28T18:09:36.264657+00:00",
    "count": 379,
    "tracked": 49,
    "overlap": 0.129,
@@ -11122,7 +11122,7 @@
    "kind": "getro",
    "note": "Getro job board (~189); fallback: 28 featured cards, names only",
    "partial": "",
-   "fetched_at": "2026-12-28T05:05:02.357997+00:00",
+   "fetched_at": "2026-12-28T18:09:36.264657+00:00",
    "count": 189,
    "tracked": 39,
    "overlap": 0.206,
@@ -12470,7 +12470,7 @@
    "kind": "getro",
    "note": "Getro job board (~50); fallback: homepage grid (13)",
    "partial": "",
-   "fetched_at": "2026-12-28T05:05:02.357997+00:00",
+   "fetched_at": "2026-12-28T18:09:36.264657+00:00",
    "count": 50,
    "tracked": 32,
    "overlap": 0.64,
@@ -12843,7 +12843,7 @@
    "kind": "links",
    "note": "",
    "partial": "",
-   "fetched_at": "2026-12-28T05:05:02.357997+00:00",
+   "fetched_at": "2026-12-28T18:09:36.264657+00:00",
    "count": 27,
    "tracked": 15,
    "overlap": 0.556,
@@ -13054,12 +13054,12 @@
    "kind": "links",
    "note": "Full list on /portfolio since Oct 2026; the homepage shows about 15",
    "partial": "",
-   "fetched_at": "2026-12-28T05:05:02.357997+00:00",
+   "fetched_at": "2026-12-28T18:09:36.264657+00:00",
    "count": 59,
    "tracked": 50,
    "overlap": 0.847,
    "new_this_run": 0,
-   "baseline": true,
+   "baseline": false,
    "new_names": [],
    "candidates": 5,
    "rejected_by_bar": {
@@ -13488,7 +13488,7 @@
    "kind": "links",
    "note": "",
    "partial": "",
-   "fetched_at": "2026-12-28T05:05:02.357997+00:00",
+   "fetched_at": "2026-12-28T18:09:36.264657+00:00",
    "count": 26,
    "tracked": 18,
    "overlap": 0.692,
@@ -13690,7 +13690,7 @@
    "kind": "links",
    "note": "",
    "partial": "",
-   "fetched_at": "2026-12-28T05:05:02.357997+00:00",
+   "fetched_at": "2026-12-28T18:09:36.264657+00:00",
    "count": 29,
    "tracked": 21,
    "overlap": 0.724,
@@ -13913,7 +13913,7 @@
    "kind": "links",
    "note": "",
    "partial": "",
-   "fetched_at": "2026-12-28T05:05:02.357997+00:00",
+   "fetched_at": "2026-12-28T18:09:36.264657+00:00",
    "count": 54,
    "tracked": 31,
    "overlap": 0.574,
@@ -14313,7 +14313,7 @@
    "kind": "links",
    "note": "Space-only fund; ~100 companies",
    "partial": "",
-   "fetched_at": "2026-12-28T05:05:02.357997+00:00",
+   "fetched_at": "2026-12-28T18:09:36.264657+00:00",
    "count": 105,
    "tracked": 36,
    "overlap": 0.343,
@@ -15070,7 +15070,7 @@
    "kind": "links",
    "note": "",
    "partial": "",
-   "fetched_at": "2026-12-28T05:05:02.357997+00:00",
+   "fetched_at": "2026-12-28T18:09:36.264657+00:00",
    "count": 24,
    "tracked": 19,
    "overlap": 0.792,
@@ -15256,7 +15256,7 @@
    "kind": "links",
    "note": "",
    "partial": "",
-   "fetched_at": "2026-12-28T05:05:02.357997+00:00",
+   "fetched_at": "2026-12-28T18:09:36.264657+00:00",
    "count": 30,
    "tracked": 15,
    "overlap": 0.5,
@@ -15487,7 +15487,7 @@
    "kind": "links",
    "note": "Page shows the first 15 only; the rest load on click",
    "partial": "",
-   "fetched_at": "2026-12-28T05:05:02.357997+00:00",
+   "fetched_at": "2026-12-28T18:09:36.264657+00:00",
    "count": 15,
    "tracked": 8,
    "overlap": 0.533,
@@ -15612,7 +15612,7 @@
    "kind": "links",
    "note": "",
    "partial": "",
-   "fetched_at": "2026-12-28T05:05:02.357997+00:00",
+   "fetched_at": "2026-12-28T18:09:36.264657+00:00",
    "count": 14,
    "tracked": 4,
    "overlap": 0.286,
@@ -15731,12 +15731,12 @@
    "kind": "links",
    "note": "The homepage lists news, not holdings",
    "partial": "",
-   "fetched_at": "2026-12-28T05:05:02.357997+00:00",
+   "fetched_at": "2026-12-28T18:09:36.264657+00:00",
    "count": 34,
    "tracked": 26,
    "overlap": 0.765,
    "new_this_run": 0,
-   "baseline": true,
+   "baseline": false,
    "new_names": [],
    "candidates": 4,
    "rejected_by_bar": {
@@ -15989,7 +15989,7 @@
    "kind": "slugs",
    "note": "Subpage slugs only",
    "partial": "",
-   "fetched_at": "2026-12-28T05:05:02.357997+00:00",
+   "fetched_at": "2026-12-28T18:09:36.264657+00:00",
    "count": 72,
    "tracked": 22,
    "overlap": 0.306,
@@ -16513,7 +16513,7 @@
    "kind": "slugs",
    "note": "Subpage slugs only",
    "partial": "",
-   "fetched_at": "2026-12-28T05:05:02.357997+00:00",
+   "fetched_at": "2026-12-28T18:09:36.264657+00:00",
    "count": 8,
    "tracked": 3,
    "overlap": 0.375,
@@ -16587,7 +16587,7 @@
    "kind": "slugs",
    "note": "",
    "partial": "",
-   "fetched_at": "2026-12-28T05:05:02.357997+00:00",
+   "fetched_at": "2026-12-28T18:09:36.264657+00:00",
    "count": 33,
    "tracked": 5,
    "overlap": 0.152,
@@ -16836,7 +16836,7 @@
    "kind": "cos_json",
    "note": "Bilal Zuberi's Menlo Park seed fund (AI x the physical world); 'PRIOR INVESTMENT' rows are the partners' deals at earlier firms and are skipped",
    "partial": "",
-   "fetched_at": "2026-12-28T05:05:02.357997+00:00",
+   "fetched_at": "2026-12-28T18:09:36.264657+00:00",
    "count": 8,
    "tracked": 5,
    "overlap": 0.625,
@@ -16912,7 +16912,7 @@
    "kind": "portfolio_cards",
    "note": "$100M pre-seed/seed fund anchored by OpenAI alumni; two public holdings in Nov 2026",
    "partial": "",
-   "fetched_at": "2026-12-28T05:05:02.357997+00:00",
+   "fetched_at": "2026-12-28T18:09:36.264657+00:00",
    "count": 2,
    "tracked": 1,
    "overlap": 0.5,
@@ -16946,16 +16946,13 @@
    "kind": "getro",
    "note": "Getro job board (~400); fallback: portfolio page links",
    "partial": "",
-   "fetched_at": "2026-12-28T05:05:02.357997+00:00",
+   "fetched_at": "2026-12-28T18:09:36.264657+00:00",
    "count": 414,
    "tracked": 61,
    "overlap": 0.147,
-   "new_this_run": 2,
+   "new_this_run": 0,
    "baseline": false,
-   "new_names": [
-    "Etched",
-    "Even"
-   ],
+   "new_names": [],
    "candidates": 0,
    "rejected_by_bar": {
     "generalist fund: holdings only": 353
@@ -19867,7 +19864,7 @@
    "kind": "consider",
    "note": "Consider job board (~255 with domains); fallback: sitemap company pages, domain-only",
    "partial": "",
-   "fetched_at": "2026-12-28T05:05:02.357997+00:00",
+   "fetched_at": "2026-12-28T18:09:36.264657+00:00",
    "count": 210,
    "tracked": 12,
    "overlap": 0.057,
@@ -20013,16 +20010,16 @@
      "known_as": null
     },
     {
-     "id": "rogo.com",
-     "name": "Rogo",
-     "domain": "rogo.com",
+     "id": "langchain.com",
+     "name": "LangChain",
+     "domain": "langchain.com",
      "first_funded": "",
      "known_as": null
     },
     {
-     "id": "langchain.com",
-     "name": "LangChain",
-     "domain": "langchain.com",
+     "id": "rogo.com",
+     "name": "Rogo",
+     "domain": "rogo.com",
      "first_funded": "",
      "known_as": null
     },
@@ -20594,6 +20591,13 @@
      "known_as": null
     },
     {
+     "id": "safebreach.com",
+     "name": "SafeBreach",
+     "domain": "safebreach.com",
+     "first_funded": "",
+     "known_as": null
+    },
+    {
      "id": "dominodatalab.com",
      "name": "Domino Data Lab",
      "domain": "dominodatalab.com",
@@ -20604,13 +20608,6 @@
      "id": "securityscorecard.com",
      "name": "SecurityScorecard",
      "domain": "securityscorecard.com",
-     "first_funded": "",
-     "known_as": null
-    },
-    {
-     "id": "safebreach.com",
-     "name": "SafeBreach",
-     "domain": "safebreach.com",
      "first_funded": "",
      "known_as": null
     },
@@ -21357,7 +21354,7 @@
    "kind": "links",
    "note": "",
    "partial": "",
-   "fetched_at": "2026-12-28T05:05:02.357997+00:00",
+   "fetched_at": "2026-12-28T18:09:36.264657+00:00",
    "count": 36,
    "tracked": 8,
    "overlap": 0.222,
@@ -21629,7 +21626,7 @@
    "kind": "links",
    "note": "",
    "partial": "",
-   "fetched_at": "2026-12-28T05:05:02.357997+00:00",
+   "fetched_at": "2026-12-28T18:09:36.264657+00:00",
    "count": 45,
    "tracked": 11,
    "overlap": 0.244,
@@ -21964,7 +21961,7 @@
    "kind": "links",
    "note": "",
    "partial": "",
-   "fetched_at": "2026-12-28T05:05:02.357997+00:00",
+   "fetched_at": "2026-12-28T18:09:36.264657+00:00",
    "count": 93,
    "tracked": 9,
    "overlap": 0.097,
@@ -22635,7 +22632,7 @@
    "kind": "links",
    "note": "Kevin Ryan's NYC studio; ~140 cards (aria-label names), mostly software and healthcare",
    "partial": "",
-   "fetched_at": "2026-12-28T05:05:02.357997+00:00",
+   "fetched_at": "2026-12-28T18:09:36.264657+00:00",
    "count": 148,
    "tracked": 11,
    "overlap": 0.074,
@@ -23691,7 +23688,7 @@
    "kind": "sanity_nebular",
    "note": "Finn Murphy's NYC early-stage fund (added 18 Dec 2026); public Sanity dataset, 44 cos then, about half vertical-AI software",
    "partial": "",
-   "fetched_at": "2026-12-28T05:05:02.357997+00:00",
+   "fetched_at": "2026-12-28T18:09:36.264657+00:00",
    "count": 44,
    "tracked": 15,
    "overlap": 0.341,

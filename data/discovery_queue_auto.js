@@ -1,7 +1,7 @@
 // Auto-generated from discovery_queue_auto.json
-// Last updated: 2026-12-28T05:06:27+00:00
+// Last updated: 2026-12-28T18:10:51+00:00
 const DISCOVERY_QUEUE_AUTO = {
-  "generatedAt": "2026-12-28T05:06:27+00:00",
+  "generatedAt": "2026-12-28T18:10:51+00:00",
   "knownCompaniesCount": 2394,
   "summary": {
     "totalCandidates": 79,
