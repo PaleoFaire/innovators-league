@@ -108,8 +108,8 @@ function flagged(list) {
 test('clearance and citizenship: three labels, each with the sentence from the posting', () => {
   const { cards } = board(flagged([[4, [0, -1, -1]], [4096, [-1, 1, -1]], [8, [-1, -1, 2]], [8192 | 16384, 0], [0, 0]]));
   const [now, able, citizen, old, none] = cards.map(c => c.html);
-  assert.ok(now.includes('Must hold a security clearance') && now.includes('The posting says: “Active Secret clearance”'));
-  assert.ok(able.includes('Must be able to get a security clearance') && !able.includes('Must hold'));
+  assert.ok(now.includes('Security clearance required') && now.includes('The posting says: “Active Secret clearance”'));
+  assert.ok(able.includes('Must be able to get a security clearance') && !able.includes('clearance required'));
   assert.ok(able.includes('&lt;now&gt;') && !able.includes('<now>'), 'the quote is escaped');
   assert.ok(citizen.includes('US citizen or “US person” asked for') && citizen.includes('U.S. citizenship required'));
   assert.ok(old.includes('Mentions a security clearance') && old.includes('Mentions US citizenship or export rules') && !old.includes('jb-said'), 'no claim about which kind, and no quote');

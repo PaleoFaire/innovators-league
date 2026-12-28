@@ -650,7 +650,7 @@
     ms.forEach(function (m) { if (m.days > r.firstDays) r.firstDays = m.days; });
     r.anyStale = r.stale; r.stale = ms.every(function (m) { return m.stale; });
     r.remote = ms.some(function (m) { return m.remote; });
-    r.said = SAID.map(function (k, at) {                 // [must hold a clearance, able to get one, citizen]: the sentence, and whether every posting of the role has it
+    r.said = SAID.map(function (k, at) {                 // [clearance required, able to get one, citizen]: the sentence, and whether every posting of the role has it
       var by = ms.filter(function (m) { return m[k]; }), q = '';
       by.forEach(function (m) { if (!q && m.quotes && m.quotes[at] >= 0) q = QUOTES[m.quotes[at]] || ''; });
       return { quote: q, all: by.length === ms.length };
@@ -706,7 +706,7 @@
     { key: 'raised', icon: '💵', title: 'Raised this quarter', blurb: 'Companies that closed a round in the last ' + (D.raisedWindowDays || 90) + ' days', test: function (j) { return !!j.c.raisedMonth; }, apply: function (s) {} },
     { key: 'il30', icon: '🏆', title: 'IL30 hiring now', blurb: 'Open roles at the Innovators League 30', test: function (j) { return j.c.il30; }, apply: function (s) { s.il30 = true; } },
     { key: 'remote', icon: '🌐', title: 'Remote hard-tech', blurb: 'Remote-friendly roles in hard tech', test: function (j) { return j.remote && j.hardTech; }, apply: function (s) { s.remote = true; s.hardtech = true; } },
-    { key: 'cleared', icon: '🛡️', title: 'Security clearance roles', blurb: 'Postings that ask for a security clearance: held already, or one you can get', test: asksClearance, apply: function (s) { s.clearance = 'only'; } },
+    { key: 'cleared', icon: '🛡️', title: 'Security clearance roles', blurb: 'Postings that ask for a security clearance: one that is required, or one you can get', test: asksClearance, apply: function (s) { s.clearance = 'only'; } },
     { key: 'closing', icon: '⏳', title: 'Closing soon', blurb: 'Postings that state an application deadline within ' + CLOSING_DAYS + ' days (all sectors)', test: function (j) { return j.closing; }, apply: function (s) { s.hardtech = false; } }
   ];
   var shelfByKey = {};
@@ -867,8 +867,8 @@
     { key: 'entry', test: function (j) { return (j.mask & ENTRY_BIT) !== 0; } },
     { key: 'salary', test: function (j) { return !!(j.salMin || j.salMax); } },
     { key: 'citizen', test: asksCitizen, choices: [['', 'Show all jobs'], ['only', 'Only these jobs'], ['hide', 'Hide these jobs']] },
-    { key: 'clearance', test: asksClearance, choices: [['', 'Show all jobs'], ['only', 'Only jobs that mention one'], ['now', 'Only jobs where you must hold one already'],
-      ['able', 'Only jobs where you must be able to get one'], ['notnow', 'Hide jobs where you must hold one already'], ['hide', 'Hide every job that mentions one']] }
+    { key: 'clearance', test: asksClearance, choices: [['', 'Show all jobs'], ['only', 'Only jobs that mention one'], ['now', 'Only jobs that require one'],
+      ['able', 'Only jobs where you must be able to get one'], ['notnow', 'Hide jobs that require one'], ['hide', 'Hide every job that mentions one']] }
   ];
   function togglesOk(j, s, except) {
     for (var i = 0; i < TOGGLES.length; i++) {
@@ -1195,7 +1195,7 @@
 
   // ─── Clearance and citizenship: a label, and the posting's own sentence ────
   // The page repeats what the posting says and draws no conclusion about the reader.
-  var SAID_TEXT = [['Must hold a security clearance', 'jb-pill-clear'], ['Must be able to get a security clearance', 'jb-pill-clear'], ['US citizen or “US person” asked for', 'jb-pill-us']];
+  var SAID_TEXT = [['Security clearance required', 'jb-pill-clear'], ['Must be able to get a security clearance', 'jb-pill-clear'], ['US citizen or “US person” asked for', 'jb-pill-us']];
   function wordingPills(j) {
     var out = [];
     var add = function (text, cls, title) { out.push('<span class="jb-pill jb-pill-plain ' + cls + '" title="' + esc(title) + '">' + esc(text) + '</span>'); };
@@ -1365,7 +1365,7 @@
     entry: ['Entry level', 'Jobs for people starting out: new-graduate and junior jobs. Internships are under “Internships and first jobs”.'],
     salary: ['Pay shown', 'The posting gives the pay or a pay range.'],
     citizen: ['US citizen or “US person” asked for', 'The posting asks for a US citizen or a “US person”. A US person is usually a citizen, a green card holder, a refugee or someone granted asylum. The card quotes the posting. Read the posting for the exact rule.'],
-    clearance: ['Security clearance asked for', 'Some jobs need a government security clearance you already hold. Others only need you to be able to get one, and the employer applies for it. The card quotes the posting.']
+    clearance: ['Security clearance asked for', 'Some jobs require a government security clearance, and most of those ask for one you hold already. Others only need you to be able to get one, and the employer applies for it. The card quotes the posting, so you can read which.']
   };
   var FILTER_SHOWN = { nodegree: HAS.nodegree, entry: HAS.entry };
 
@@ -1486,8 +1486,8 @@
     if (state.entry) pill('Entry level', 'entry');
     if (state.salary) pill('Pay shown', 'salary');
     if (state.citizen) pill((state.citizen === 'only' ? 'Only' : 'Hiding') + ': US citizen or US person asked for', 'citizen');
-    if (state.clearance) pill({ only: 'Only: mentions a security clearance', hide: 'Hiding: mentions a security clearance', now: 'Only: must hold a clearance already',
-      able: 'Only: must be able to get a clearance', notnow: 'Hiding: must hold a clearance already' }[state.clearance] || 'Security clearance', 'clearance');
+    if (state.clearance) pill({ only: 'Only: mentions a security clearance', hide: 'Hiding: mentions a security clearance', now: 'Only: security clearance required',
+      able: 'Only: must be able to get a clearance', notnow: 'Hiding: security clearance required' }[state.clearance] || 'Security clearance', 'clearance');
     state.family.forEach(function (v) { pill(famLabel[v] || v, 'family', v); });
     state.metro.forEach(function (v) { pill(metroLabel[v] || v, 'metro', v); });
     state.sector.forEach(function (v) { pill(v, 'sector', v); });
