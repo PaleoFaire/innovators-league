@@ -143,6 +143,14 @@ test('clearance filter', () => {
   assert.strictEqual(at('?clearance=0'), 'Co 3');
 });
 
+test('a link that only reaches the careers page says so, and no other flag is mistaken for it', () => {
+  const { cards } = board(flagged([[32768, 0], [1024, 0], [0, 0]]));
+  const [careers, noDegree, plain] = cards.map(c => c.html);
+  assert.ok(careers.includes('Careers page ↗') && !careers.includes('>Apply ↗'), 'the careers-page link is named for what it is');
+  assert.ok(noDegree.includes('>Apply ↗') && !noDegree.includes('Careers page'), '"no degree asked" (1024) is not the careers-page flag');
+  assert.ok(plain.includes('>Apply ↗') && !plain.includes('Careers page'));
+});
+
 test('real data: no company has more than 3 of the first 50 cards', () => {
   const ctx = { window: {} };
   vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'data', 'jobs_enriched.js'), 'utf8'), ctx);

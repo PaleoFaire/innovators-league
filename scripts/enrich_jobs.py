@@ -2184,6 +2184,7 @@ def enrich(today, fetch=True, force_fetch=False, fetch_limit=None, fetch_only=No
             "posted": posted.isoformat() if posted else "",
             "updated": updated.isoformat() if updated else "",
             "url": j.get("url") or "",
+            **({"applyAt": j["applyAt"]} if j.get("applyAt") else {}),
             "source": j.get("source") or "",
             "remote": remote,
             "salaryMin": sal_min,
@@ -2442,7 +2443,8 @@ def write_compact_js(enriched):
                  | (128 if j["salarySource"].startswith("posting") else 0)
                  | (256 if j["salarySource"] in HOURLY_SOURCES else 0)
                  | (512 if j["levelSource"] == "description" else 0)
-                 | (1024 if j["noDegreeLikely"] else 0) | (2048 if j["hardTechByRole"] else 0))
+                 | (1024 if j["noDegreeLikely"] else 0) | (2048 if j["hardTechByRole"] else 0)
+                 | (32768 if j.get("applyAt") == "careers-page" else 0))
         spots = j["places"]
         job_rows.append([
             j["id"], comp_index[j["company"]], j["title"], j["location"], j["posted"], canonical_url(j),
@@ -2496,6 +2498,7 @@ def write_compact_js(enriched):
         "//   128=salary parsed from the posting text 256=salary annualised from an hourly rate (2,080 h) 512=level read from years of experience\n"
         "//   1024=posting text says no college degree is required 2048=hard-tech work at a software company 4096=must be able to get a clearance\n"
         "//   8192=some clearance wording 16384=some citizenship or export wording (boards not yet read under the current rules: no sentence).\n"
+        "//   32768=url is the company's careers page, not the job itself.\n"
         "// quotes: 0, or the rows in `quotes` that say [must hold a clearance, able to get one, US citizen or US person]; -1 = says no such thing.\n"
         "// group: -1 for a role's primary row, else the index of the primary row this posting is a per-location clone of.\n"
         "// An empty url means the ATS default, rebuilt from the id on the page.\n"
