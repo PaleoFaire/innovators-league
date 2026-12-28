@@ -11,13 +11,13 @@
     "space": {
       "gainers": 2,
       "losers": 6,
-      "avg_change": 0.53,
+      "avg_change": 0.64,
       "count": 8
     },
     "autonomous": {
       "gainers": 4,
       "losers": 3,
-      "avg_change": 0.28,
+      "avg_change": -0.81,
       "count": 7
     },
     "nuclear": {
@@ -86,11 +86,6 @@
   ],
   "topLosers": [
     [
-      "FLY",
-      "Firefly Aerospace",
-      -2.39
-    ],
-    [
       "SATL",
       "Satellogic",
       -2.52
@@ -109,7 +104,12 @@
       "TE",
       "T1 Energy",
       -5.1
+    ],
+    [
+      "IDEAFORGE.NS",
+      "ideaForge",
+      -7.88
     ]
   ],
-  "lastUpdated": "2026-12-28 03:25:59"
+  "lastUpdated": "2026-12-28 05:01:43"
 }
