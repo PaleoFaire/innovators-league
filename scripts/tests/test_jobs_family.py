@@ -53,7 +53,7 @@ class PlainRoleTypes(unittest.TestCase):
         ("Manager, Starship Build", ["business"]),
         ("Senior Principal Technologist – Memory", ["engineering"]),
         # a bare "tech" is not a trade
-        ("Tech Lead Manager, Backend", ["engineering"]),
+        ("Tech Lead Manager, Backend", ["software"]),
         ("American Tech Fellowship", []),
         # engineering
         ("GNC Engineer II", ["engineering"]),

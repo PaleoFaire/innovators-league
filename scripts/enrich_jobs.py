@@ -7,7 +7,8 @@ board filters on, because the ATS "department" field is useless (65% of
 rows say "General") while the titles carry the signal.
 
 Per job it adds:
-  roleFamily            ~22 families from title keywords (manufacturing,
+  roleFamily            ~22 families from the title, by the tables in
+                        scripts/job_labels.py (manufacturing,
                         software, ml, mechanical, electrical, firmware,
                         propulsion, systems, controls, test, science,
                         supply, program, operations, fde, it, product,
@@ -50,7 +51,7 @@ The family layer (for readers who do not know the trade names) adds:
   roleTypes, roleTypeMask   plain role types from the family, the title and
                         the level: hands | engineering | software | business,
                         plus "early" (intern or junior) across them. See
-                        ROLE_TYPES and work_type().
+                        ROLE_TYPES here and work_type() in job_labels.py.
   entryLevel            a regular job for someone starting out (junior level)
   places                the towns the location text names, as indexes into a
                         small `places` table with a point each, so the page
@@ -106,6 +107,8 @@ import unicodedata
 from collections import Counter, OrderedDict
 from datetime import date, datetime, timezone
 from pathlib import Path
+
+from job_labels import KIND_BY_FAMILY, SOFTWARE_SECTORS, names_a_trade, role_family, work_type
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -216,20 +219,10 @@ ROLE_TYPE_BITS = OrderedDict((code, 1 << i) for i, code in enumerate(ROLE_TYPES)
 ROLE_TYPES_ACROSS = ("early",)   # narrows the kinds of work (AND) instead of adding to them (OR)
 ENTRY_LEVEL_BIT = 32          # a regular job for someone starting out (not an internship)
 
-# Family -> kind of work, for titles that carry no stronger signal (see work_type).
-WORK_TYPE_BY_FAMILY = {
-    "manufacturing": "hands",
-    "mechanical": "engineering", "electrical": "engineering", "propulsion": "engineering",
-    "systems": "engineering", "controls": "engineering", "test": "engineering", "science": "engineering",
-    "software": "software", "ml": "software", "firmware": "software", "data": "software", "it": "software",
-    "supply": "business", "program": "business", "operations": "business", "fde": "business",
-    "product": "business", "sales": "business", "gna": "business", "leadership": "business",
-}
+# Family -> kind of work, and the tables that sort a title into a family and a kind: job_labels.py
+WORK_TYPE_BY_FAMILY = KIND_BY_FAMILY
 EARLY_LEVELS = ("intern", "junior")     # "Internships and first jobs"
 ENTRY_LEVELS = ("junior",)              # "Entry level": new-grad / junior by title, or two years of experience or less
-
-# Database sectors that mean "pure software" for the hard-tech switch.
-SOFTWARE_SECTORS = {"AI & Software", "Consumer Tech"}
 
 # Job-board companies that are not in data.js (removed, or never added):
 # sector label as data.js spells it, hard-tech flag, funding stage ("" = unknown).
@@ -282,68 +275,6 @@ def _rx(pattern):
     return re.compile(pattern, re.I)
 
 
-# Evaluated in order; first hit wins. Distinctive business functions first,
-# then the engineering domains (specific before generic), then catch-alls.
-FAMILY_RULES = [
-    ("general", _rx(r"general application|general interest|general (open )?call|general (job )?application|talent (network|pool|community)|future opportunit|open application|open applications|don'?t see (a role|what)|resume submi|speculative|not seeing (a|the) role|join our talent|evergreen|express(ion of)? interest|dream job|new adventure|future teammate|interested in (an? )?(internship|future)|skillbridge|join our team|pitch your own|career day|amazing candidate|opportunistic|open role|spontaneous application")),
-    ("leadership", _rx(r"\b(s?vp|evp|avp)\b|vice president|\bchief\b|\bc[a-z]{1,2}o\b|\bpresident\b|general manager|managing director|\bcountry manager|\bfounder")),
-    ("fde", _rx(r"forward[- ]deployed|\bfde\b|field (engineer|service|applications?|support|technician|deployment|ops|operations|rep|tech)|deployment (engineer|strategist|lead|manager|specialist|technician|operations)|customer engineer|solutions? engineer|implementation (engineer|manager|specialist|lead)|\bfsr\b|field (electrician|installer|commissioning)|commissioning engineer|install(ation)? (manager|technician|engineer|lead)|mission (lead|strategist)\b|applications? engineer")),
-    ("it", _rx(r"\bit\b|help ?desk|service desk|sysadmin|systems? administrator|desktop support|network (engineer|administrator|architect|technician|operations)|corporate (network|engineering|systems|security)|endpoint|workplace tech|client platform|saas admin|salesforce (admin|engineer|developer)|\berp\b|netsuite|\bjamf\b|\bmdm\b|identity (and|&) access|\biam\b|\bokta\b|intune|\bwindows (system|server)|linux (systems? )?administrator|security operations center|\bsoc analyst|\badministrator\b|enovia|teamcenter|\bplm (admin|specialist|engineer)|business systems")),
-    ("program", _rx(r"program manager|project manager|\btpm\b|technical program|program management|project management|\bpmo\b|project engineer|program (lead|director|analyst|coordinator|engineer|specialist|associate)|project (lead|coordinator|controls|director|delivery)|\bscrum|delivery manager|engineering manager|manager, engineering|\bprogram\b|capital projects?")),
-    ("supply", _rx(r"supply chain|procurement|sourcing|\bbuyer\b|logistic|\bplanner\b|\bplanning\b|inventory|material (manager|planner|coordinator|specialist|analyst|program|flow|control|handler)|materials (manager|planner|coordinator|specialist|analyst|program|management)|supplier|purchasing|warehouse|shipping|receiving|\bimport\b|\bexport\b|customs|\bfleet\b|fulfillment|\bscheduler|demand (planner|planning)|\bmrp\b|\bs&op\b|\bkitting|\bstockroom|supply (manager|lead|specialist|analyst)|global supply|order management|approvisionnement")),
-    ("operations", _rx(r"production support|ops support|engineering support|facilities support|manufacturing support")),
-    ("electrical", _rx(r"pcb designer|electrical designer|photonic|layout designer|\bic designer|circuit designer")),
-    ("mechanical", _rx(r"cad designer|bim designer|mechanical designer|piping designer|drafter")),
-    ("sales", _rx(r"account executive|\bsales\b(?! compensation)(?! tax)|business development|customer success|\bsdr\b|\bbdr\b|account manager|\bcampaign")),
-    ("gna", _rx(r"financ|accountant|accounting|\bfp&a\b|treasury|\btax\b|payroll|legal|counsel|paralegal|attorney|contracts? (manager|administrator|specialist|negotiator|analyst|management)|recruit|talent (acquisition|partner|sourcer|operations|programs)|\bsourcer\b|people (ops|operations|partner|team|experience|programs|analyst|generalist)|head of people|\bhr\b|human resources|office (manager|coordinator|assistant)|executive assistant|administrative|receptionist|\badmin\b|workplace|security (officer|guard|manager|specialist|analyst|operations|lead|director)|head of security|\bguard\b|regulatory affairs|compliance|\bgrc\b|\baudit|investor relations|benefits|compensation|learning (&|and) development|controller|bookkeep|\bbilling\b|\bequity (admin|plan)|stock (admin|plan)|\bcorporate development|\bstrategy\b|\bstrategic finance|\bbusiness operations|\bbizops|\bchief of staff|\bexecutive (business|operations)|\bimmigration|\bprivacy|\brisk (manager|operations|analyst|lead)|\binsurance|\bprotective (services|intelligence)|\bphysical security|\bsafety officer|\btrade compliance|\bexport compliance|\bgovernment contracts?|\bgrants?\b|\bfellow\b|\bphilanthrop|government (relations|affairs)|public (policy|affairs)|\bpolicy\b|advocacy|external affairs|\bassistant\b|\bexpense\b|\btrainer\b|\btraining (specialist|manager|coordinator)|transaction|buchhalt|\bcredit\b|onboarding|\bfraud|\btalent\b|\benablement\b|\bpeople\b|\blawyer|\bcost management")),
-    ("sales", _rx(r"\bsales\b|account (executive|manager|director|lead|strategist|specialist|management)|business development|\bbd\b|customer success|partnership|alliances|go[- ]to[- ]market|\bgtm\b|marketing|\bgrowth\b|\brevenue\b|solutions? (consultant|architect)|pre[- ]?sales|commercial|\bsdr\b|\bbdr\b|territory|\bchannel\b|customer (support|experience|service|operations|advocate|care|engineer)|communications?(?! ?(/|engineer|systems?|dsp|payload|link))|public relations|\bpr\b|\bbrand(ing)?\b|\bpartner\b|\bcontent\b|community|\bevents?\b|demand gen|evangelist|\bcapture\b|proposal|strategic (accounts?|partners)|\badvisory|\bconsultant|\bsupport (engineer|specialist|analyst)|technical (account|support)|\bcustomer|\bclient\b|\bpartner (manager|engineer|engagement)|strategist|developer (relations|education|advocate)|\bdevrel\b|\bsupport\b")),
-    ("product", _rx(r"product (manager|owner|lead|designer|design|marketing|management|operations|analyst|strategist|specialist|engineer|technical)|head of product|director of product|\bproduct$|human factors|\bdesigner\b|\bux\b|\bui\b|user experience|industrial design|creative|visual design|brand design|design (lead|manager|director)|technical writer|\bdocumentation|content designer|motion design")),
-    ("data", _rx(r"\bdata (engineer|scientist|analyst|science|analytics|platform|infrastructure|architect|quality|manager|operations|annotation|labeling|curator|ops)|analytics|\banalyst\b|business intelligence|\bbi\b|statistic|\binsights\b|\bgeospatial|\bgis\b")),
-    ("firmware", _rx(r"firmware|embedded|avionics|flight software|\brtos\b|bare[- ]metal|microcontroller|\bfpga\b|hardware/software|hw/sw|\bboard support|device driver|\bbsp\b")),
-    ("ml", _rx(r"machine learning|\bml\b|deep learning|computer vision|\bperception\b|\bautonomy\b|behavior (planning|prediction)|motion planning|\bnlp\b|\bllm|\bagents?\b|reinforcement|foundation model|neural|\bcv\b|research (scientist|engineer)|\bmts\b|member of technical staff|applied scientist|robot learning|robotics (engineer|software)|\bmlops\b|\balgorithm engineer|model (training|evaluation)|\balignment\b|interpretability|red team|\bgpu kernel|\binference\b|\bai (engineer|researcher|scientist|research|infrastructure|platform|architect|deployment|solutions?|systems?|developer|product|training|tooling)|\b(applied|generative|agentic|conversational|physical|frontier|enterprise) ai\b|\bai\b.*\b(engineer|scientist|researcher|research|architect|developer|infrastructure|platform)\b|safeguards|post-training|pre-training|\btraining\b.*\binfrastructure")),
-    ("propulsion", _rx(r"propulsion|\bgnc\b|guidance|navigation|aerodynamic|\baero\b|aerothermal|flight dynamics|flight (test|operations|ops|sciences?)|mission (ops|operations|design|planning|manager|director|integration|assurance|engineer|analyst|success)|orbital|trajectory|astrodynamics|launch (operations|engineer|director|site|conductor|pad|systems?)|turbomachinery|turbopump|combustion|rocket|\bengines?\b|spacecraft operations|satellite operations|\bpilot\b|\bastronaut|range (operations|safety)|recovery operations|ordnance|energetics|warhead|interceptor|hypersonic|ballistic|\bflight (controls?|engineer)|vehicle integration|stage (integration|operations)|kinetics|thruster|\btca\b")),
-    ("systems", _rx(r"systems? engineer|systems? architect|systems? integration|integration (engineer|lead|manager)|integration (&|and) test|\bsysml\b|requirements engineer|mission systems|system design|systems? design engineer|\bmbse\b|\bv&v\b|configuration (engineer|management|manager)|certification engineer|airworthiness|chief engineer|systems? development")),
-    ("controls", _rx(r"controls? engineer|controls? (software|systems?|design|technician|integration)|\bplc\b|automation (engineer|technician|specialist|&|and)|controls? (&|and) automation|automation (&|and) controls|\bscada\b|instrumentation|\bi&c\b|\bi&e\b|motion control|protection (and|&) control|\bhmi\b|(?<!thermal )(?<!attitude )control systems?|\bcontrols\b")),
-    ("electrical", _rx(r"design verification|physical verification|post-silicon|\brtl\b|\basic\b|rfic|mmic|\brf\b|antenna|power electronics|\bpcb\b|signal integrity|physical design|\bserdes|\bdft\b|\bdigital design|\bdevice engineer|\becad")),
-    ("test", _rx(r"\btest\b|testing|quality|\bqa\b|reliability|\bsafety\b|\behs\b|\bhse\b|verification|validation|certification|calibration|compliance engineer|\bdvt\b|\bevt\b|\bpvt\b|failure analysis|\bfmea\b|radiation safety|health physic|nuclear safety|licensing engineer|quality assurance|\bqms\b|\bsqe\b|supplier quality")),
-    ("manufacturing", _rx(r"manufactur|production|technician|\btech\b|machinist|welder|welding|\bcnc\b|assembl|fabricat|industrial engineer|process (engineer|technician|operator)|tooling|additive|3d print|shop floor|\boperator\b|\bshift\b|\bmfg\b|cell lead|line lead|composite|\bpaint|electrician|\bmechanic\b|coating|machining|foundry|casting|forging|stamping|\bweld\b|material handler|warehouse associate|production associate|\bplumber|pipefitter|millwright|\brigger|\bcrane|forklift|\bcarpenter|superintendent|\bdrafter|\bpcba\b|\bsmt\b|\bnde\b|\bndt\b|inspector|metrology|\bcmm\b|quality (technician|inspector|control)|\bqc\b|lab technician|technologist|build (engineer|technician)|lead technician|equipment (technician|engineer|maintenance)|maintenance (technician|engineer|mechanic|planner|supervisor)|facilities (technician|electrician|engineer)|\bhvac\b|\bdriver\b|\bcdl\b|mechaniker|mechatroniker|techniker|monteur|opérateur|operateur|technicien|schweiß|elektriker|\bfitter\b|\binstaller\b|journeyman|apprentice|tool ?maker|\bdfma?\b|\bbuild (manager|lead|supervisor|technician|operations)|starship build|\blager|\bait\b|drywall|\bhanger\b")),
-    ("mechanical", _rx(r"\bmechanical\b(?!.*\belectrical)|\bstructural\b|\bstructures\b|\bthermal\b|\bfluids?\b|\bmechanisms?\b|\bcfd\b|\bthrusters?\b|prototyping engineer|design release engineer|\bplumbing engineer|\bdrilling engineer|mineral processing")),
-    ("electrical", _rx(r"electrical|\bee\b|\brf\b|rfic|mmic|radio frequency|antenna|power electronics|\bpcb\b|\banalog|mixed[- ]signal|electronics?\b|photonic|optical|opto|\blaser|\basic\b|\bsoc\b|silicon|circuit|battery|\bharness|wireless|microwave|\bdsp\b|electromagnetic|power systems?|high voltage|\bmotor\b|\bmotors\b|\binverter|\bbms\b|\bcells?\b|electrochem|\bpower (engineer|conversion|supply|integrity|delivery)|signal integrity|\bphy\b|\bserdes|\brtl\b|design verification|physical design|\bdft\b|\bsta\b|\btiming\b|\bemc\b|\bemi\b|\bvlsi|\bchip|\bdie\b|\bwafer|\bfab\b|lithograph|\bepitax|\bcmos|package (design|engineer)|packaging (engineer|lead)|advanced packaging|\bsubstation|\bgrid\b|\btransformer|\bswitchgear|\bsolar\b|\bphotovolta|\bhardware\b|radiation effects|layout (designer|engineer)|clock (design|distribution)|\bcpu\b|\bgpu\b|\bsemiconductor|\bmicroelectron|\belectro-?optic|\bsensor|\bradar\b|\blidar\b|\bimaging\b|\bcamera")),
-    ("mechanical", _rx(r"mechanical|\bstructur|thermal|\bfluids?\b|\bcad\b|mechanism|materials? (engineer|scientist|science)|metallurg|\bstress\b|\bloads\b|\bfea\b|optomech|(?<!physical )(?<!asic )(?<!ic )(?<!rf )(?<!pcb )(?<!digital )(?<!analog )(?<!layout )(?<!circuit )design engineer|product development engineer|\bpiping\b|\bthermo|cryogenic|heat transfer|\bvalve|fluid systems|hydraulic|pneumatic|\bgse\b|ground support equipment|\bchassis|\bsuspension|body in white|vehicle (design|engineer|dynamics)|\bweight|mass properties|\bdrivetrain|\bgearbox|\btribolog|\bcivil\b|\bplant design|\bhvac design|\bmechatronic|\bcomposites? engineer|\bmanufacturing design|\bdynamics engineer|\bvibration|\bacoustic")),
-    ("science", _rx(r"scientist|chemist|physicist|biolog|\bphd\b|postdoc|research associate|\blab (manager|lead|director|head|technician|tech|scientist|operations)|laboratory|\bchemistry\b|microbiolog|geolog|geophysic|geotherm|nuclear engineer|reactor|\bfuel (cycle|engineer|fabrication)|\bplasma|\bfusion\b|neuroscien|clinical|bioinformatic|genomic|protein|\bassay|formulation|process development|immunolog|oncolog|pharmacolog|pharmacist|toxicolog|histolog|\bcell (line|culture)|\bmedical\b|\bphysician|\bnurse|psychiatr|\btherapist|\bclinician|\bveterinar|animal|drug discovery|\bomics\b|\bcomputational (biolog|chem)|\bresearch\b|\bquantum\b|cryptograph|\bphysics\b|\bmetrolog|\bexploration|\beconomist|\bresearcher|shielding|radiation (effects|engineer)|neutronic|dosimetr|antibody|\bengineering (biolog|chem)")),
-    ("software", _rx(r"software|\bswe\b|full[- ]?stack|back[- ]?end|front[- ]?end|\bweb\b|devops|site reliability|\bsre\b|\bcloud\b|platform engineer|infrastructure engineer|developer|\bdevex|kubernetes|distributed systems|compiler|\bhpc\b|simulation|\bsecurity engineer|application security|product security|\bcyber|\bapi\b|\bmobile (engineer|developer)|\bios\b|android|\bplatform\b|\bbackend|\bfrontend|\bobservability|\bdatabase|\bengineer, (platform|infrastructure|core)|\bcomputing\b|\bsystems software|\bnetworking\b|\bprogrammer|c\+\+|\bpython\b|\brust\b|\bgolang\b|\bjava\b|founding engineer|bring-?up engineer|\barchitecture engineer|performance (engineer|modeling)|devsecops|\bsalesforce\b|triage")),
-    ("operations", _rx(r"operations|\bops\b|facilities|\bfacility\b|construction|site (manager|lead|supervisor|director)|maintenance|\bplant\b|environmental|sustainability|real estate|janitor|custodian|cafeteria|\bchef\b|\bcook\b|\bbarista|\bestimator|\bporter\b|launch site|\brange\b|\bsite\b|\bspecialist\b|\bcoordinator\b|\bsupervisor\b|\bassociate\b|\bgeneralist\b|\bmanager\b|\blead\b|\bdirector\b|\bhead of\b")),
-    # long-tail rules (evaluated after the main domains, before the bare-engineer catch-all)
-    ("it",            _rx(r"\bsap\b|data ?cent(?:er|re)|\bav (?:engineer|technician|specialist|lead)|audio[- ]?visual|\bitsm\b|\bservicenow\b|\bworkday (?:analyst|admin|engineer)")),
-    ("program",       _rx(r"projektleit|project ?leider|projectleider|chef de projet|jefe de proyecto|\bpm\b")),
-    ("supply",        _rx(r"\blsa\b|\bils\b|almac[eé]n|\blager\b|entrep[oô]t|logisti(?:k|que|ca)|einkauf|\bachat")),
-    ("gna",           _rx(r"\bhrbp\b|\bfso\b|\bitpso\b|facility security officer|assitant|investigator|trust (?:&|and) safety|comptab|contab|personalreferent|recursos humanos|ressources humaines|\bjurist|rechtsanwalt|\bpaie\b|\bnómina")),
-    ("sales",         _rx(r"producer\b|filmmaker|videograph|photograph|animator|\beditor\b|copywriter|journalist|(?<!technical )(?<!tech )writer\b|market development|\bvertrieb|\bventes?\b|\bventas\b|comercial|\bkundenb|\bcommerc")),
-    ("data",          _rx(r"knowledge engineer|ontology|earth observation|remote sensing|\bmetrics\b")),
-    ("ml",            _rx(r"\brobot|machine intelligence|\bautonom")),
-    ("systems",       _rx(r"integrator\b|design criteria|\bsystems?\b")),
-    ("controls",      _rx(r"\bic&e\b|\bi, ?c ?& ?e\b|automatisierung|automatis(?:me|ation)")),
-    ("electrical",    _rx(r"signal processing|signal chain|\bsi/pi\b|emulation|processor architect|cpu architect|soc architect|power distribution|ground power|[ée]lectronique|elektronik|elektrotechnik|elektro\b|\bel[eé]ctric|\bbatter")),
-    ("test",          _rx(r"industrial hygien|fire protection|regulatory engineer|qualification|\byield\b|qualit[éä]t|calidad|qualidade|\binspection\b|\bsafety\b|\bsecurity\b")),
-    ("manufacturing", _rx(r"panel builder|\bbuilder\b|driller|\bdrilling\b|rig hand|roustabout|fertigung|produktion|produção|producción|montage|\boperario|\boperador|\bopérat|\bsoudeur|\businage|\bfabrication\b|\bassembly\b|\bproduction\b|\bwarehouse\b")),
-    ("mechanical",    _rx(r"prototyp|powertrain|materials (?:&|and) process|\bm&p\b|m[ée]canique|mechanik|maschinenbau|konstrukt|critical lift|\bmaterials?\b|\bstructures?\b|\bthermal\b|\bfluid")),
-    ("science",       _rx(r"\bnuclear\b|chemical|hydrolog|geoscien|environmental scientist|histopath|patholog|\br&d\b|modell?ing engineer|analysis engineer|\bphysi|\bchemi|\bbiol|\bgeol|\blab\b|\bresearch")),
-    ("software",      _rx(r"\bsw\b|\bdev\b|security architect|\barchitect\b|telco|telecom|logiciel|entwickler|desarrollador|développeur|informatique|\bsoftware\b|\bprogramm|\bcoding\b|\bplatform\b|\binfrastructure\b|\bcloud\b|\bdata\b")),
-    ("fde",           _rx(r"service engineer|outcome engineer|resident engineer|\bfield\b|\bdeployment\b|\bcustomer\b")),
-    ("operations",    _rx(r"opera[çc][õo]es|operaciones|\bbetrieb|\boperations?\b|\bfacilit|\bsite\b")),
-    ("engineering",   _rx(r"\bengineer|\bengineering\b|\barchitect\b|\bdevelopment\b|\bdesign\b")),
-]
-
-# A software title with a strongly specific domain word belongs to that domain
-# (flight software -> firmware, software engineer, perception -> ml, ...).
-SOFTWARE_DOMAIN_OVERRIDES = [
-    ("firmware",   _rx(r"firmware|embedded|avionics|flight software")),
-    ("ml",         _rx(r"machine learning|\bml\b|perception|\bautonomy\b|computer vision|robot learning|\bllm|reinforcement|\bagents?\b|\brobotics?\b")),
-    ("propulsion", _rx(r"\bgnc\b|propulsion|guidance, navigation")),
-    ("controls",   _rx(r"\bcontrols? (software|engineer)")),
-]
-TITLE_IS_SOFTWARE = _rx(r"software|\bswe\b|full[- ]?stack|back[- ]?end|front[- ]?end|developer")
-
 LEVEL_RULES = [
     ("intern",   _rx(r"\bintern(ship)?s?\b|\bco-?op\b|\bapprentice|\bsummer\s*(20)?2\d\b|\bspring\s*(20)?2\d\b|\bfall\s*(20)?2\d\b|\bwinter\s*(20)?2\d\b|\bstudent\b|\bwerkstudent|\bpraktik|\bstagiaire|\btrainee\b|\balternance")),
     ("director", _rx(r"\bdirector\b|\bhead of\b|\b(s?vp|evp|avp)\b|vice president|\bchief\b|\bc[a-z]{1,2}o\b|\bpresident\b|general manager|managing director|\bexecutive director|\bhead,")),
@@ -392,30 +323,7 @@ DEGREE_REQUIRED_DESC = _rx(
 # fills in; --no-fetch never touches the cache. 2 = adds the no-degree flag (4).
 SIGNAL_RULES_VERSION = 2
 
-TRADES = _rx(r"\btechnician\b|\btech\b|\bwelder|\bwelding\b|\bmachinist|\bcnc\b|\bassembler|\bassembly (tech|technician|operator|associate)|\bfabricat|\belectrician|\bmechanic\b|\bmillwright|\bpipefitter|\bpainter|\bmachine operator|\boperator\b|\btoolmaker|\btool\s*(&|and)\s*die|\bcomposite tech|\binspector\b|\bplumber|\bhvac\b|\bcrane\b|\brigger|\bforklift|\bmaterial handler|\bwarehouse associate|\bproduction (associate|worker|operator|technician)|\btechnologist\b|\bcarpenter|\bdriver\b|\bcdl\b|\bsheet ?metal|\bmaintenance (technician|mechanic)|\bapprentice|\bjourneyman|\bfitter\b|\binstaller\b|mechaniker|mechatroniker|techniker|monteur|technicien|opérateur|schweiß|elektriker")
 SUMMER_2027 = _rx(r"summer\s*(?:20)?27\b|2027\s*summer|summer\s*'27")
-
-ROLE_FAMILY_SKIP_TRADES = {"sales", "gna", "leadership", "general", "it", "data", "product", "software", "ml"}
-
-# Plain role types (see ROLE_TYPES): what in a title overrides the family's kind of work.
-ENGINEER_TITLE = _rx(r"\bengineers?\b|ingenieur|ingénieur")           # the person is an engineer ...
-ENGINEERING_TITLE = _rx(r"\bengineering\b")                           # ... or leads or works in engineering
-NOT_ENGINEERING_WORK = _rx(r"recruit|\btalent\b|sourc|procure|supply chain|\bbuyer\b|fp&a|financ|accounting|counsel|\blegal\b|"
-                           r"(?:program|project|product) manager|\bpeople\b|\bhr\b|marketing|\bsales\b|coordinator|\bassistant\b|"
-                           r"planner|scheduler|business partner")     # "Sales Engineer", "Recruiter, Hardware Engineering"
-MANAGER_TITLE = _rx(r"\bmanager\b|\bdirector\b|\bhead of\b|\b(?:s?vp|evp|avp)\b|vice president")
-PRINCIPAL_TITLE = _rx(r"\bprincipal\b")                              # "Principal Technologist" is not shop-floor work
-SOFTWARE_TITLE = _rx(r"software|\bswe\b|full[- ]?stack|(?<!rf )(?<!analog )(?<!optical )\b(?:back|front)[- ]?end|\bdeveloper\b")
-SOFTWARE_MAKER = _rx(r"\bengineer(?:s|ing)?\b|(?<!business )\bdeveloper\b|\bprogrammer\b|\bswe\b|\bintern(?:ship)?s?\b|\bco-?op\b")
-TECH_LEAD_TITLE = _rx(r"\btech lead\b")
-# Three families hold two kinds of work; the title decides which.
-FIRMWARE_IS_SOFTWARE = _rx(r"firmware|embedded|software|\bfpga\b|\brtos\b|\bbsp\b|device driver")    # else avionics hardware
-DATA_IS_SOFTWARE = _rx(r"\bdata\b|scientist|\bengineer|geospatial|\bgis\b|business intelligence|\bbi\b|machine learning")  # else an analyst
-SAFETY_NOT_ENGINEERING = _rx(r"\behs\b|\bhse\b|safety|health|environmental|security")              # in test, quality & safety
-# The manufacturing family rules without the bare word "tech": a title that is in the family
-# only because of "Tech Lead" or a team called "Core Tech" is not shop-floor work.
-MANUFACTURING_NO_BARE_TECH = [re.compile(rx.pattern.replace(r"|\btech\b", ""), re.I)
-                              for code, rx in FAMILY_RULES if code == "manufacturing"]
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -796,27 +704,6 @@ def norm_title(t):
     return re.sub(r"\s+", " ", t).strip()
 
 
-def role_family(title):
-    t = norm_title(title).lower()
-    if not t:
-        return "other"
-    fam = "other"
-    for code, rx in FAMILY_RULES:
-        if rx.search(t):
-            fam = code
-            break
-    if fam == "software":
-        for code, rx in SOFTWARE_DOMAIN_OVERRIDES:
-            if rx.search(t):
-                return code
-        return "software"
-    if fam == "engineering":
-        # a bare "Engineer" with no domain word: keep it visible under Other
-        # rather than guess, unless the title itself says software
-        return "software" if TITLE_IS_SOFTWARE.search(t) else "other"
-    return fam
-
-
 def job_level(title):
     t = norm_title(title).lower()
     for code, rx in LEVEL_RULES:
@@ -825,61 +712,6 @@ def job_level(title):
         if rx.search(t):
             return code
     return "mid"
-
-
-def names_a_trade(title_lower):
-    """The title names a trade (TRADES). A bare "tech" does not count: it is nearly always
-    "Tech Lead" or a team called "Core Tech", and real technicians are caught by the family."""
-    return any(m.group(0).strip() != "tech" for m in TRADES.finditer(title_lower))
-
-
-def work_type(title, family):
-    """Plain kind of work for a role: 'hands' | 'engineering' | 'software' | 'business' | ''.
-
-    Built on the family the title already resolved to (WORK_TYPE_BY_FAMILY), with these
-    overrides read from the title itself, in this order:
-      - a trade word (technician, welder, machinist, operator ...) makes it hands-on, unless
-        the title says engineer, manager or principal ("Welding Engineer", "Manager, Machine
-        Shop", "Principal Technologist") or the family is a desk family ("IT Technician"
-        stays with software);
-      - "Software Engineer, Propulsion" is software whatever family the second half put it in;
-      - firmware, data and test hold two kinds of work each: an avionics engineer is
-        engineering, a trade analyst is business, a safety officer is business;
-      - in the manufacturing family, engineers go to engineering and managers to business;
-      - "engineer" or "engineering" in a supply, program, operations, field, product, sales
-        or admin title makes it engineering ("Supplier Quality Engineer", "Engineering
-        Manager, Avionics"), unless the job is plainly something else ("Sales Engineer",
-        "Recruiter, Hardware Engineering").
-    '' for general applications and for titles no rule could sort.
-    """
-    t = norm_title(title).lower()
-    if family == "general" or not t:
-        return ""
-    base = WORK_TYPE_BY_FAMILY.get(family, "")
-    engineer = bool(ENGINEER_TITLE.search(t))
-    manager = bool(MANAGER_TITLE.search(t))
-    principal = bool(PRINCIPAL_TITLE.search(t))
-    if not (engineer or manager or principal) and family not in ROLE_FAMILY_SKIP_TRADES and names_a_trade(t):
-        return "hands"
-    if SOFTWARE_TITLE.search(t) and SOFTWARE_MAKER.search(t):
-        return "software"
-    if family == "firmware":
-        return "software" if FIRMWARE_IS_SOFTWARE.search(t) else "engineering"
-    if family == "data":
-        return "software" if DATA_IS_SOFTWARE.search(t) else "business"
-    if base == "software":
-        return base
-    engineering = (engineer or bool(ENGINEERING_TITLE.search(t))) and not NOT_ENGINEERING_WORK.search(t)
-    if family == "manufacturing":
-        shop_floor = any(rx.search(t) for rx in MANUFACTURING_NO_BARE_TECH)
-        if engineering or principal or (not shop_floor and TECH_LEAD_TITLE.search(t)):
-            return "engineering"
-        if manager:
-            return "business"
-        return "hands" if shop_floor else ""
-    if family == "test" and not engineering and SAFETY_NOT_ENGINEERING.search(t):
-        return "business"
-    return "engineering" if engineering else base
 
 
 def role_types(title, family, level):
@@ -2285,7 +2117,7 @@ def enrich(today, fetch=True, force_fetch=False, fetch_limit=None):
         upd_days = (today - updated).days if updated else None
         if upd_days is not None and upd_days < 0:
             upd_days = 0
-        fam = role_family(title)
+        fam = role_family(title, comp["sector"])
         lvl = job_level(title)
         level_source = "title" if lvl != "mid" else "default"
         years = int(sig[7] or 0)
@@ -2298,7 +2130,6 @@ def enrich(today, fetch=True, force_fetch=False, fetch_limit=None):
         remote = bool(j.get("remote")) or "remote" in metros
         clearance = bool(CLEARANCE_TITLE.search(title)) or bool(sig[0] & 1)
         us_person = bool(sig[0] & 2)
-        trades = fam not in ROLE_FAMILY_SKIP_TRADES and bool(TRADES.search(title)) and lvl != "intern"
         # salary: the fetcher's structured range first, then the ATS compensation block (Ashby, Lever),
         # then the range written in the posting text. The first one that passes check_pay() is shown.
         sal_min, sal_max, sal_cur, sal_source, why = None, None, None, "", ""
@@ -2316,6 +2147,7 @@ def enrich(today, fetch=True, force_fetch=False, fetch_limit=None):
         deadline = sig[6] or ""
         deadline_days = (date.fromisoformat(deadline) - today).days if deadline else None
         types = role_types(title, fam, lvl)
+        trades = "hands" in types and names_a_trade(title) and lvl != "intern"
         spots = job_places(j.get("location"), metros, home_town(db_rec), geo)
         for spot in spots:
             used_places[spot] = used_places.get(spot, 0) + 1

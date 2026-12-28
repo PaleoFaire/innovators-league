@@ -1,0 +1,487 @@
+"""
+How the jobs board labels a posting: the kind of work, the level, and the words about
+security clearance and US citizenship. Imported by enrich_jobs.py; standard library only.
+
+The rules are tables of plain phrases. To see why a job is filed where it is, read down
+the table: the first line with a phrase that fits the title wins. In a phrase
+
+    weld*           any ending: weld, welder, welding
+    test engineer   whole words, any case; a hyphen counts as a space
+    |               separates one phrase from the next
+
+How a title is read (role_family):
+  1. Foreign job words are turned into English (FOREIGN_WORDS), so one set of rules serves all.
+  2. A title that names no job at all ("General Application") is not a job (NOT_A_JOB).
+  3. The title is cut at its commas, dashes and brackets. What comes first is the job; what
+     follows is usually the team. "Structural Welder, Ground Support Equipment" is a welder.
+     So JOB_TABLE is tried on the first part, then on the next, then on the whole title.
+  4. When the first part says "engineer", the later parts may only name an engineering field:
+     "Process Engineer - Service Enablement" is not office work.
+  5. LAST_RESORT holds words too weak to decide anything while a better one is there.
+"""
+import re
+from functools import lru_cache
+
+
+def phrases(text):
+    """'weld* | test engineer' -> one compiled pattern (see the module notes for the phrase rules)."""
+    out = []
+    for p in text.split("|"):
+        p = " ".join(p.split())
+        if not p:
+            continue
+        rx = re.escape(p).replace(r"\-", "~").replace(r"\ ", r"[\s\-]+").replace("~", r"[\s\-]?").replace(r"\*", r"[\w&]*")
+        out.append(rx)
+    return re.compile(r"(?<![\w&])(?:" + "|".join(out) + r")(?![\w&])", re.I)
+
+
+# ── 1. Foreign job words ─────────────────────────────────────────────────────
+# (foreign pattern, English). Applied in order, so longer words come before the shorter ones inside them.
+
+FOREIGN_WORDS = [(re.compile(r"(?:(?<=\w)-)?(?:" + a + ")", re.I), " " + b + " ") for a, b in [
+    # English first: names with commas inside them, which would otherwise be cut in two
+    (r"environment(?:al)?,? health,? (?:and|&) safety", "ehs"), (r"assembly,? integration,? (?:and|&) test(?:ing)?", "ait"),
+    # Japanese
+    (r"システムズ?エンジニア", "systems engineer"), (r"ソフトウェア|ソフト開発|アプリケーション開発|フルスタック|バックエンド", "software"),
+    (r"プログラムマネージャー", "program manager"), (r"プロジェクトマネジメント|プロジェクトマネージャー|プロジェクトスペシャリスト", "project manager"),
+    (r"カスタマーエンジニア", "customer engineer"), (r"プロセスエンジニア", "process engineer"), (r"セキュリティエンジニア", "security engineer"),
+    (r"プリセールス|セールス|事業開発|営業", "sales"), (r"ストラテジスト|経営企画|経営管理", "strategy"), (r"ガバメントリレーションズ|政府渉外", "government relations"),
+    (r"データ分析", "data analyst"), (r"データプロダクション", "data"), (r"ハーネス", "harness electrical"), (r"治具", "tooling"),
+    (r"経理|会計|アカウンティング", "accounting"), (r"調達|購買", "procurement"), (r"物流", "logistics"), (r"品質", "quality"), (r"試験", "test"),
+    (r"生産管理", "production planner"), (r"生産技術|製造技術", "manufacturing engineer"), (r"組立技能者", "assembly technician"), (r"製造", "manufacturing"),
+    (r"誘導・航法・制御|推進", "propulsion"), (r"構造", "structural"), (r"熱設計", "thermal"), (r"電気", "electrical"), (r"射場", "launch site"),
+    (r"通訳|翻訳", "translator"), (r"開発エンジニア", "development engineer"), (r"エンジニアリーダー", "lead engineer"), (r"エンジニア", "engineer"),
+    (r"新卒", "new graduate"), (r"インターンシップ|インターン", "internship"), (r"シニア", "senior"), (r"リーダー", "lead"), (r"マネージャー?", "manager"),
+    (r"オープンエントリー|キャリア登録", "open application"), (r"担当", "staff member"),
+    # Korean
+    (r"오퍼레이터", "operator"), (r"소프트웨어", "software"), (r"엔지니어", "engineer"), (r"기술자", "technician"), (r"영업", "sales"), (r"인턴", "internship"),
+    # German: compounds first, then the word for the person
+    (r"initiativbewerbung", "unsolicited application"), (r"abteilungsleitung|teamleitung|teamlead\b", "lead"), (r"fachkraft für arbeitssicherheit", "safety officer"),
+    (r"zerspanungsmechaniker|cnc-?(?:fräser|dreher)", "machinist"), (r"\w*mechatroniker|\w*mechaniker|chemikant|monteur|elektroniker|elektriker", "technician"),
+    (r"labortechniker", "lab technician"), (r"kraftfahrer", "truck driver"), (r"servicetechniker", "field technician"), (r"\w*techniker", "technician"), (r"produktionsmitarbeit\w*|montage(?=\s*\()|montagemitarbeiter", "production technician"),
+    (r"qualitätsprüfer", "quality inspector"), (r"qualitätss?\w*", "quality"), (r"einkäufer|einkauf", "buyer"), (r"lagermitarbeiter\w*|lagerist\w*|lager-?\s*/\s*logistikmitarbeiter\w*", "warehouse associate"), (r"lager\w*", "warehouse"), (r"logistik", "logistics"),
+    (r"\w*buchhalt\w*", "accountant"), (r"\w*programmierer", "programmer"), (r"laborant\w*", "lab technician"), (r"chemieingenieur", "chemical engineer"), (r"(?:fertigungs|produktions)ingenieur", "production engineer"), (r"elektrokonstrukteur", "electrical design engineer"), (r"objektschutz|werkschutz", "security guard"), (r"empfang\b", "receptionist"), (r"umweltmanagement", "environmental"),
+    (r"serviceingenieur", "field service engineer"), (r"prozessingenieur|verfahrensingenieur", "process engineer"), (r"prüfstand\w*", "test stand"),
+    (r"cam-?ingenieur", "cnc engineer"), (r"elektroingenieur", "electrical engineer"), (r"ingenieur(?=\b|:)", "engineer"), (r"entwickler", "developer"),
+    (r"projektleit\w*|projektmanager", "project manager"), (r"konstruktion|konstrukteur", "mechanical design engineer"), (r"automatisierung\w*", "automation"),
+    (r"inbetriebnahme|softwareinbetriebnehmer", "commissioning"), (r"ausbildung zum|ausbildung", "apprentice"), (r"werkstudent\w*", "working student"),
+    (r"praktik\w*", "internship"), (r"technischer autor", "technical writer"), (r"kraftstofftechnik", "fuel engineer"), (r"mitarbeiter\w*", "staff member"),
+    # French
+    (r"candidature spontanée", "spontaneous application"), (r"offre de stage|^stage(?=\s*[-–])|stagiaire|alternance|alternant\b", "internship"),
+    (r"technicien\w*(?:[·./]ne|\(ne\))?", "technician"), (r"opérateur\w*(?:[./]rice)?", "operator"), (r"assembleur", "assembler"), (r"soudeu\w+", "welder"),
+    (r"ingénieur\w*", "engineer"), (r"ingénierie", "engineering"), (r"logiciel\w*", "software"), (r"développ\w+", "development"), (r"mécatronique|mécanique", "mechanical"),
+    (r"électr\w+", "electrical"), (r"essais", "test"), (r"qualité", "quality"), (r"fiabilité", "reliability"), (r"méthodes|industrialisation", "manufacturing engineer"),
+    (r"automatisme", "automation"), (r"chef de projet", "project manager"), (r"superviseur des installations", "facilities supervisor"),
+    (r"superviseur", "supervisor"), (r"responsable|gestionnaire", "manager"), (r"acheteu\w+", "buyer"), (r"logistique", "logistics"),
+    (r"contrôleur qualité", "quality inspector"), (r"contrôleur\b.*\bgestion", "financial controller"), (r"\bpaie\b", "payroll"), (r"finances?|comptab\w+", "finance"),
+    (r"affaires réglementaires", "regulatory affairs"), (r"relation client", "customer support"), (r"partenariats", "partnerships"), (r"services généraux", "facilities"),
+    (r"scientifique", "scientist"), (r"physicien\w*(?:\.ne)?", "physicist"),
+    # Spanish, Portuguese, Italian
+    (r"(?:ingeniero|engenheiro)(?:\(a\)|/a)?(?: de)? servi[cç]i?os de campo", "field service engineer"), (r"ingenier[oa]|engenheir[oa]", "engineer"),
+    (r"técnic[oa](?:/a)?", "technician"), (r"operari[oa](?:/a)?|mozo|operador\w*", "operator"), (r"almacén", "warehouse"), (r"mantenimiento", "maintenance"),
+    (r"producción|produção", "production"), (r"jefe de turno", "shift supervisor"), (r"gerente", "manager"), (r"analista", "analyst"), (r"opera[cç][oõ]es|operaciones", "operations"),
+    (r"ventas|vendas|comercial\b", "sales"), (r"servizio clienti", "customer support"), (r"calidad|qualidade", "quality"),
+    # Ukrainian, Swedish, Dutch
+    (r"охорони праці", "safety"), (r"інженер", "engineer"), (r"оператор", "operator"), (r"верстат\w*", "cnc"), (r"сервісу", "field service"), (r"економіст", "finance"),
+    (r"läkare", "physician"), (r"undersköterska", "nurse"), (r"declarant", "customs"),
+]]
+
+
+# ── 2. Postings that are not a job ───────────────────────────────────────────
+# Kept out of the default view. "SkillBridge" (a US military work placement) is not on the list:
+# those postings name a real job, and only the ones that name none count as an open call.
+
+NOT_A_JOB = phrases("""
+    general application* | general applicant* | general job application | general open application | general open call | general opening* | general opportunit* |
+    general interest | general submission | general inquir* | general enquir* | general career inquir* | general resume | general internship application | internship general app |
+    general expression of interest | expression* of interest | register your interest | open application* | open call | open resume |
+    unsolicited | spontaneous application* | speculative | opportunistic | wildcard | initiative application | rolling engineering application |
+    resume submi* | job application | job posting template | talent pool | talent community | talent network | early talent pool |
+    future opportunit* | future opening* | future open position* | future * opportunit* | future internship opportunit* | future consideration | future * team members | future * roles |
+    future teammate | future rock star | interested in an internship | interested in future | internship opportunit* | internship inquir* | looking for internship possibilities |
+    don't see | don’t see | can't find | not seeing | something else | other careers | other builders | name your role | build your own role | choose your own adventure |
+    insert job | your role here | pitch your own | introduce yourself | what's your passion | what’s your passion | work with us | want to work | join us | join our team | join * in | love aviation |
+    dream job | dream internship | do you dream | new adventure | amazing candidate | exceptional candidates | anyone exceptional | outstanding engineer | super engineer | hidden gem |
+    rockstar | rock star | head of biscuits | mixologist | pathfinder | hiring event | career day | careers@* | experienced professionals | technical interns and new grads |
+    students & interns | early career professionals | engineering opportunities | veterans @ * | co-found with
+""")
+NOT_A_JOB_MARKS = re.compile(r"^\s*<|/>\s*$", re.I)                     # "<insert job you excel at>"
+SKILLBRIDGE = phrases("skillbridge | skill bridge | dow skillbridge | dod skillbridge")
+
+
+# ── 3. The job table ─────────────────────────────────────────────────────────
+# (family, phrases), read from the top. Families are the codes in FAMILIES (enrich_jobs.py).
+
+TRADE_WORDS = """
+    technician* | welder* | welding operator* | machinist* | assembler* | fabricator* | electrician* | mechanic | mechanics | millwright* | pipefitter* | pipe fitter* | fitter* |
+    painter* | operator | operators | toolmaker* | tool maker* | tool and die | plumber* | rigger* | forklift | material handler* | materials handler* | crane | carpenter* | ironworker* |
+    boilermaker* | tube bender* | bender | installer* | lineman | driller* | rig hand* | roustabout* | cdl | truck driver* | delivery driver* | fleet driver* | safety driver* | test driver* | av driver* | grader | foreman | foreperson | journeyman* | apprentice |
+    machine shop assistant | shop hand | warehouse associate* | production associate* | manufacturing associate* | production worker* | assembly associate* | assembly specialist* |
+    technologist | technologists | cnc programmer* | cmm programmer* | nc programmer* | layup | laminator* | drywall | finisher | compounder* | assistente de production | cell lead | line lead | panel builder* | builder technician*
+"""
+
+JOB_TABLE = [(family, phrases(words)) for family, words in [
+    # Jobs whose own name would mislead the lines further down
+    ("leadership",    "chief * officer | chief * * officer"),
+    ("gna",           "recruiter* | recruiting | recruitment | sourcer* | talent acquisition | talent partner* | talent sourc* | talent operations | talent program*"),
+    ("systems",       "chief engineer*"),
+    ("science",       "chief scientist* | electrochemist*"),
+    ("propulsion",    "chief pilot* | flight test operator* | flight operator* | drone operator* | uas operator* | uav operator* | mission operator* | "
+                      "test pilot*"),
+    ("electrical",    "rf front end | analog front end | optical front end | back end equipment | pcb designer* | pcb layout | electrical designer* | layout designer* | layout engineer* | "
+                      "layout engineering | ic designer* | circuit designer* | photonics designer* | computer architect* | technology development"),
+    ("supply",        "inventory control* | production control* | material control*"),
+    ("operations",    "facilities engineer* | facilities manager* | facility manager* | facilities coordinator* | facilities supervisor* | food service* | sous chef | chef | cook | barista* | "
+                      "janitor* | custodian* | porter"),
+    ("fde",           "deployment strategist* | deployment lead* | deployment manager* | deployment and training | deployment specialist*"),
+    ("software",      "red team operator* | chief architect* | web developer*"),
+    ("product",       "technical writer* | technical author* | technical illustrator* | documentation specialist*"),
+    ("mechanical",    "product design engineer* | designer engineer* | mechanical design* | structural design* | thermal analyst* | structural analyst* | stress analyst* | loads analyst* | "
+                      "cfd | cad designer* | piping designer* | drafter* | drawing checker* | airframe | stress engineer* | plumbing engineer*"),
+    ("fde",           "field service* | field technician* | field engineer* | field support* | field operations | field ops | field application* | field deployment* | field representative* | field rep | "
+                      "forward deployed | fde | fsr | robot support technician* | customer engineer* | installation technician* | servicetechniker"),
+    ("it",            "it | information technology | helpdesk | help desk | service desk | desktop support | cad support | plm support | network technician* | data center technician* | "
+                      "audio visual | av technician* | av engineer*"),
+    ("science",       "lab technician* | laboratory technician* | lab tech | research technician* | vivarium technician* | histology technician*"),
+    ("test",          "test technician* | quality technician* | quality control technician* | qc technician* | quality inspector* | qc inspector* | inspector | inspectors | calibration technician* | "
+                      "technician quality | reliability technician* | quality assurance technician* | safety technician*"),
+    ("test",          "technician training | compliance engineer*"),
+    ("trades",        TRADE_WORDS),                                      # filed under manufacturing
+
+    # Office and customer jobs
+    ("gna",           "executive assistant* | administrative assistant* | executive business partner* | chief of staff"),
+    ("leadership",    "vp | svp | evp | avp | vice president* | chief | ceo | cto | cfo | coo | cio | ciso | cmo | cro | cpo | cso | president | general manager | managing director | country manager* | "
+                      "founder | founders | cofounder* | co-founder* | project executive"),
+    ("gna",           "administrative | office manager* | office coordinator* | receptionist* | security operations center operator* | power trader* | trader* | accountant* | accounting | payroll | payable | receivable | "
+                      "treasury | tax | finance | financial | fp&a | audit | auditor* | sox | controller | controllership | bookkeep* | fixed assets | capital markets | investor relations | "
+                      "source to pay | order to cash | fx trading | actuary | transaction* | underwriter* | billing specialist* | billing analyst* | billing manager* | fraud | risk operations | risk management | risk manager* | risk analyst* | collections | credit | insurance | "
+                      "counsel | legal | paralegal | attorney* | lawyer* | litigation | contracts | contract manager* | contract administrator* | contract specialist* | contract negotiator* | "
+                      "subcontract* | trade compliance | export control* | export compliance | compliance | regulatory affairs | regulatory | policy | government affairs | government relations | "
+                      "public affairs | external affairs | privacy | grc | risk officer | enterprise risk | security risk | resilience officer | explosives regulation"),
+    ("gna",           "hr | hrbp | human resource* | people | talent | total rewards | compensation | benefits | equity | stock administrat* | employee experience | learning & development | "
+                      "learning and development | onboarding specialist* | training specialist* | training manager* | training coordinator* | trainer* | instructional design* | instructor* | "
+                      "immigration | workplace | translator* | interpreter* | corporate development | corporate strategy | bizops | business operations | business affairs | "
+                      "security officer* | security guard* | guard | physical security | corporate security | close protection | executive protection | front desk | protective services | event security | industrial security | "
+                      "facility security | fso | isso | issm | head of security | security manager | security administrator* | security specialist* | deal team | emergency services | "
+                      "investigator* | trust & safety | trust and safety | mba | grants"),
+    ("test",          "operational safety | safety manager* | safety specialist* | safety coordinator* | safety officer* | ehs | eh&s | hse | environmental health* | environment health*"),
+    ("it",            "network administrator* | network engineer* | network engineering | network operations | network architect* | security operations | security analyst* | soc analyst* | system administrator* | systems administrator* | administrator | sysadmin | corporate network | it systems | endpoint | enterprise systems | "
+                      "business systems | erp | netsuite | sap | salesforce | servicenow | mulesoft | jamf | okta | iam | identity & access | identity and access | identity management | "
+                      "microsoft 365 | plm | enovia | teamcenter | mes | lims | ot engineer | splunk | digital transformation | head of digital"),
+    ("program",       "program manager* | programme manager* | project manager* | tpm | epm | program management | project management | pmo | program lead | program director | program analyst* | "
+                      "program coordinator* | program planning | program specialist* | program associate* | project lead | project coordinator* | project controls | project director | project engineer* | "
+                      "program engineer* | project engineering | scrum | delivery manager* | technical program | technical project | capital project* | engineering programs | process owner"),
+    ("supply",        "supply chain | supply | procurement | sourcing | buyer* | purchasing | logistics | logistician* | planner* | production planning | material planning | materials planning | demand planning | "
+                      "demand & delivery | inventory | materials manager* | material manager* | material flow | material control | supplier* | warehouse | shipping | receiving | import | "
+                      "export | customs | fleet | fulfillment | scheduler* | scheduling | mrp | s&op | kitting | stockroom | expeditor* | order management | returns management | commodity manager* | gsm"),
+    ("sales",         "sales | account executive* | account manager* | account director* | account lead* | business development | bd | customer success | sdr representative | bdr | go to market | gtm | "
+                      "marketing | marketer | brand* | growth | revenue | presales | pre sales | partnerships | alliances | channel | territory | mid-market | account management | solutions architect* | solution architect* | campaign* | demand generation | partner operations | partner manager* | managing partner | corporate communications | customer support* | customer service* | "
+                      "customer experience | customer care | member experience | communications manager* | communications specialist* | communications lead* | communications director* | "
+                      "head of communications | communications associate* | communications coordinator* | public relations | pr | content | community | events | event manager* | event coordinator* | "
+                      "social media | copywriter* | producer* | video editor* | technical editor* | editor | copy writer* | support agent* | videographer* | filmmaker* | photographer* | cinematographer* | animator* | storyteller* | visual communicator | proposal* | bid manager* | capture | "
+                      "estimator* | estimating specialist* | quoting | deal pricing | commercial | outcomes manager* | technical support | technical account | support specialist* | client | strategist | advisor | consultant* | "
+                      "devrel | developer relations | developer advocate* | evangelist* | engagement manage* | admissions | liaison | diamond expert"),
+    ("gna",           "strategic initiatives | strategy"),
+    ("product",       "product manager* | product owner* | product lead | product management | head of product | director of product | product operations | product strategy | product specialist* | "
+                      "product analyst* | product champion | product feature owner | product intern | product marketing | product designer* | product design | ux | ui | user experience | industrial design* | "
+                      "graphic design* | visual design* | brand design* | motion design* | interaction design* | design manager | design director | designer | designers | concept artist | "
+                      "technical artist | human factors | creative"),
+
+    # Engineers named by what they do, whatever the product
+    ("fde",           "deployment | deployments | product support | deployed engineer* | mission delivery | commissioning | solutions engineer* | solution engineer* | solutions engineering | solutions development | "
+                      "implementation | support engineer* | service engineer* | services engineer* | service engineering | services engineering | applications engineer* | application engineer* | "
+                      "applications engineering | application engineering | fae | demo engineer | c-uas training"),
+    ("ml",            "machine learning | superintelligence | ml | deep learning | computer vision | perception | reinforcement learning | rl | foundation model* | llm* | nlp | neural network* | inference | mlops | "
+                      "ai engineer* | ai researcher* | ai research | ai scientist* | ai infrastructure | ai platform* | ai model* | applied ai | generative ai | agentic | physical ai | spatial ai | edge ai | ai theory | "
+                      "ai residency | ai intern | ai tutor* | ai training | ai solutions | ai systems | ai agents | agents | pretraining | pre-training | post-training | alignment | interpretability | "
+                      "red team* | safeguards | applied scientist* | robot learning | model engineer* | model training | slam | path planning | behavior planning | motion planning | rfml"),
+    ("firmware",      "firmware | embedded | flight software | fsw | fpga | rtos | bare metal | microcontroller* | device driver* | bsp | middleware"),
+    ("test",          "software test* | test automation"),
+    ("data",          "data engineer* | data platform* | data scientist* | data science | data analyst* | data analytics | data architect* | data annotation | data labeling | data operations | "
+                      "data collection | dataops"),
+    ("software",      "software | swe | full stack | fullstack | backend | back-end engineer* | back-end developer* | frontend | front-end engineer* | front-end developer* | devops | devsecops | devx | "
+                      "developer | developers | developer experience | site reliability | sre | sdet | compiler* | kubernetes | cybersecurity | cyber | security engineer* | security engineering | "
+                      "security architect* | application security | product security | penetration tester | adversarial | incident management | triage engineer* | telemetry | oss | bss | sw engineer* | app sw | threat detection | incident response | detection engineer* | detections engineer* | "
+                      "kernel engineer* | runtime engineer* | platform engineer* | platform engineering | infrastructure engineer* | cloud | api | web | angular | mobile engineer* | mobile developer* | c++ | android | ios | macos | graphics | "
+                      "xr | serious games | linux | search & retrieval | sandboxes | programmer analyst"),
+    ("data",          "analytics | business intelligence | business analyst* | operations analyst* | geospatial | gis | geospecific | earth observation | remote sensing | "
+                      "knowledge engineer* | ontology | statistic*"),
+    ("propulsion",    "flight test* | aerotherm* | propulsion | gnc | adcs | guidance | navigation | gnss | autopilot | state estimation | aerodynamic* | aeroelasticity | rotordynamics | aerothermal | flight dynamic* | "
+                      "dynamicist | flight sciences | flight operations | flight ops | flight controls | flight control | flight engineer* | flight computer | airspace | mission operations | mission ops | "
+                      "mission design | mission planning | mission manager* | mission director* | mission integration | mission assurance | mission engineer* | mission analyst* | mission analysis | "
+                      "mission success | mission applications | mission concepts | mission formulation | mission architecture | mission specialist* | mission lead* | orbital | trajectory | astrodynamics | "
+                      "launch operations | launch engineer* | launch director* | launch site | launch conductor* | launch pad | launch systems | launch vehicle | launch mission | turbomachinery | "
+                      "turbopump* | combustion | rocket | spacecraft operations | satellite operation* | satellite operator* | satellite controller* | pilot | pilots | astronaut* | range safety | "
+                      "range operations | recovery | ordnance | energetics | warhead* | interceptor* | hypersonic* | ballistic* | thruster* | collision avoidance | meteorologist*"),
+    ("test",          "test engineer* | test engineering | test operations | test automation | test lead | test manager | test specialist* | test director* | test systems | test equipment | test site | "
+                      "test stand | quality engineer* | quality engineering | quality assurance | quality control | quality | qa | qc | reliability | validation | design verification test | verification & validation | "
+                      "verification and validation | product assurance | mission assurance | failure analysis | metrology | calibration | certification | homologation | hitl | qms | evaluation engineer* | mrb | nde | ndt | health physic* | "
+                      "radiation safety | radiological protection | nuclear safety | system safety | functional safety | safety engineer* | licensing | industrial hygien* | fire protection | "
+                      "risk assessment | sustainability compliance"),
+    ("manufacturing", "manufacturing engineer* | manufacturing engineering | production engineer* | process engineer* | process engineering | industrial engineer* | industrial engineering | "
+                      "industrialization | industrialisation | npi | methods engineer* | repair engineering | mixing | bom engineer* | smt | evaporation | *fabrication | dfma | new product introduction | weld engineer* | welding engineer* | tooling | build engineer | build engineers | build engineering | "
+                      "vehicle build | cnc | cam engineer* | additive | 3d print* | equipment engineer* | equipment engineering | equipment development | equipment maintenance | maintenance engineer* | "
+                      "factory engineer* | factory development | manufacturing development | continuous improvement | dfm | apqp | layup | composites manufacturing | process integration"),
+    ("controls",      "controls engineer* | control engineer* | controls engineering | controls software | control systems | controls systems | controls design | controls lead | controls technician | "
+                      "plc | scada | automation | instrumentation | instrument engineer | i&c | i&e | ic&e | hmi | motion control | protection & control | protection and control | controls"),
+    ("systems",       "systems engineer* | system engineer* | systems engineering | system engineering | systems architect* | system architect* | systems integration | system integration | "
+                      "integration engineer* | integration lead* | integration manager* | integration & test | integration and test | mission systems | mbse | v&v | requirements | configuration | "
+                      "airworthiness | mdao | multidisciplinary | survivability | design criteria | payload engineer* | low observables | interoperability | human machine teaming | operational analysis | ait"),
+    ("electrical",    "electrical | electronic | electronics | ee | ecad | emulation | memory | static timing | sta | ethernet | telecom* | transmission | generator* | motor generator | motor dyno | signal chain | energy distribution | phy | connector* | rf | rfic | mmic | radio | antenna* | pcb | pcba | signal integrity | power electronics | power integrity | sipi | si/pi | analog | "
+                      "mixed signal | ams engineer* | asic | rtl | dft | dv engineer* | dv intern | soc | serdes | vlsi | silicon | cpu | gpu | npu | performance model* | ic design | digital ic | digital design | logic design | "
+                      "datapath | physical design | place and route | design verification | design verifiction | physical verification | pdk | em/ir | circuit* | semiconductor* | microelectronic* | cmos | "
+                      "photonic* | photonics | pic design | optical | optics | optoelectronic* | fiber | fibre | laser* | wafer* | lithograph* | epitax* | thin film | device engineer* | device processing | "
+                      "package design | package layout | package engineer* | package sipi | package technology | advanced packaging | packaging engineer* | chip | chips | co-design | codesign | "
+                      "battery | batteries | cell engineer* | cell engineering | bms | eps engineer* | electrochemical | harness* | ewis | wireless | microwave | dsp | sdr | modem | spectrum | satcom | elint | "
+                      "signal processing | electromagnetic* | emc | emi | electronic warfare | ew | high voltage | power systems | power system | power engineer* | power conversion | power supply | power delivery | "
+                      "power distribution | power generation | motor engineer* | motor design | inverter* | substation* | grid | transformer* | switchgear | solar | photovoltaic* | hardware | sensor* | radar | "
+                      "lidar | imaging | camera* | interconnect | ran | 5g | 3gpp | network and ip | network connectivity | energy storage | mep | superconducting"),
+    ("mechanical",    "mechanical | *fluids | fluidic* | electromechanical | electro mechanical | m&p | corrosion | end effector | naval architect* | mechanism* | structural | structures | thermal | thermodynamic* | heat exchanger* | heat transfer | radiator | fluid | fluids | hydraulic* | hydrodynamic* | pneumatic* | "
+                      "cryogenic* | valve* | piping | pipeline | pressure vessel* | hvac | plumbing | cad | fea | stress | loads | vibration | nvh | acoustic* | aeroacoustic* | dynamics engineer* | actuation | "
+                      "mechatronic* | materials engineer* | materials engineering | materials scientist* | materials & process* | materials and process* | metallurg* | composite* | softgoods | textile | tribolog* | "
+                      "chassis | body in white | powertrain | drivetrain | gearbox | landing gear | vehicle engineer* | vehicle engineering | vehicle design | vehicle dynamics | vehicle interior | "
+                      "vehicle integration | gse | mgse | ground support equipment | civil engineer* | civil engineering | geotechnical | architectural engineering | multiphysics | naval engineer* | "
+                      "ocean engineer* | marine engineer* | copv | eclss | mass properties | optomechanical | aerospace engineer* | component* engineer* | responsible engineer* | release engineer*"),
+    ("science",       "scientist* | *chemist* | *physicist* | *biolog* | *metallurg* | *patholog* | *statistician* | histotech* | postdoc* | research associate* | research fellow | researcher* | laboratory | lab operations | lab manager | "
+                      "chemistry | microbiolog* | geolog* | geophysic* | geothermal | reservoir | nuclear engineer* | nuclear engineering | reactor* | neutronic* | shielding | fuel engineer* | "
+                      "fuel cycle | fuel development | fuels | molten salt | liquid metals | plasma | fusion | neuroscien* | neuroengineer* | clinical | bioinformatic* | genomic* | protein | assay | "
+                      "formulation | process development | bioprocess | immunolog* | oncolog* | pharmacolog* | pharmacist* | toxicolog* | histolog* | pathology | cell culture | tissue culture | medical | "
+                      "physician* | doctor | nurse* | psychiatr* | surgeon* | neurosurgeon* | therapist* | clinician* | veterinar* | audiologist* | sonographer* | embryolog* | practitioner | breeder | "
+                      "agronom* | drug discovery | computational engineer* | chemical engineer* | electrolysis | membrane | gasification | carbon conversion | epoxy | vacuum | hydrolog* | geoscien* | "
+                      "quantum | cryptograph* | physics | exploration | economist* | radiation | dosimetr* | antibod* | combination products | diagnostics development | diagnostic development | "
+                      "mathematical model* | modeler | modelling and simulation | olfactory | fragrance | scent | library science | mining engineer* | drilling engineer* | mineral processing | "
+                      "water treatment | wastewater | meteorolog* | characterization"),
+    ("ml",            "robotics engineer* | robotics software | robotics | robotic | adas | autonomy | autonomous vehicle engineer* | teleoperat* | manipulation | humanoid | localization | object detection | "
+                      "image processing | algorithm* | estimation and tracking"),
+    ("software",      "simulation | networking | network development | distributed systems | hpc | database* | observability | performance engineer* | storage engineer* | "
+                      "orchestration engineer* | ground software | edge engineer* | edge compute | gateway engineer* | tools engineer* | build & release | formal methods | reverse engineer* | forensics"),
+]]
+
+FAMILY_CODES = {family for family, _ in JOB_TABLE}
+
+# Families whose words are ignored in the later parts of an engineer's title (step 4).
+FIELD_FAMILIES = {"mechanical", "electrical", "firmware", "controls", "systems", "propulsion", "ml"}
+OFFICE_FAMILIES = {"gna", "sales", "product", "program", "supply", "leadership", "it"}
+
+# Tried on the whole title when nothing above fits.
+LAST_RESORT = [(family, phrases(words)) for family, words in [
+    ("operations",    "data center | data centre | datacenter"),
+    ("supply",        "materials manage* | material program | materials program | materials coordinator* | materials associate* | carrier relations"),
+    ("test",          "test | testing | safety | inspection | verification | yield | qualification | compliance engineer*"),
+    ("operations",    "construction | maintenance | real estate | facilities | facility | environmental | sustainability | site"),
+    ("manufacturing", "manufactur* | production | assembly | fabrication | weld* | machining | foundry | casting | forging | stamping | paint | coating | shop | factory | build | shift | superintendent* | "
+                      "process | mfg | equipment | technician* | driver*"),
+    ("propulsion",    "mission* | launch | flight | space* | satellite* | aircraft | strike | engine | engines | orbit*"),
+    ("program",       "program | programs | programme | programmes | project | projects | pm"),
+    ("fde",           "field | customer | sustainment"),
+    ("sales",         "communications | communication | partner | partners | partnership | solutions"),
+    ("mechanical",    "design engineer* | product engineer* | product development engineer* | aerospace | vehicle | materials | prototyp* | architecture intern* | cost engineer* | development engineer* neutron"),
+    ("electrical",    "power | connectivity | rack | server"),
+    ("systems",       "systems | system | integration | architecture"),
+    ("data",          "data | analyst* | insights | metrics"),
+    ("ml",            "ai"),
+    ("science",       "research | nuclear | chemical | lab | labs | r&d | science | sciences | scientific"),
+    ("product",       "design intern* | design co-op | design working student"),
+    ("operations",    "operations | operational | ops | plant"),
+]]
+
+# ... and then these: engineers read the first table, everybody else the second.
+ENGINEER_WORDS = [(family, phrases(words)) for family, words in [
+    ("ml",            "robot | robots | autonomous"),
+    ("software",      "platform | architect | compute | infrastructure | computing | security | runtime | dashboard | payments | programmer*"),
+    ("science",       "development engineer* | analysis"),
+]]
+OTHER_JOB_WORDS = [(family, phrases(words)) for family, words in [
+    ("gna",           "security | assistant* | training | business services | business intern"),
+    ("software",      "programmer* | platform | infrastructure | architect"),
+    ("fde",           "service | services"),
+    ("operations",    "supervisor* | specialist* | coordinator* | associate* | manager* | lead | leader | director* | head of | teacher | surveyor* | expert | officer*"),
+]]
+
+# Titles that mean one thing at a software company and another everywhere else:
+# (phrases, family at a software company, family elsewhere).
+DEPENDS_ON_COMPANY = [(phrases(words), soft, hard) for words, soft, hard in [
+    ("member of technical staff | member of the technical staff | mts", "ml", "science"),
+    ("engineering manager* | tech lead manager* | tech lead | manager engineering | manager of engineering | director of engineering | head of engineering | founding engineer* | product engineer* | "
+     "director engineering | staff engineer* | senior engineer* | principal engineer*", "software", "other"),
+]]
+SOFTWARE_SECTORS = {"AI & Software", "Consumer Tech"}
+RESEARCHER = phrases("research scientist* | research engineer* | researcher*")        # machine learning if the title or the company says so, else science
+
+# A software job in one of these fields is filed under the field ("Software Engineer, Perception").
+SOFTWARE_FIELDS = [(family, phrases(words)) for family, words in [
+    ("firmware",   "firmware | embedded | avionics | flight software | fpga"),
+    ("ml",         "machine learning | ml | perception | autonomy | computer vision | robot learning | llm* | reinforcement learning | agents | robotics | robot | ai"),
+    ("propulsion", "gnc | propulsion | guidance"),
+    ("controls",   "controls software | controls engineer*"),
+]]
+
+ENGINEER_WORD = phrases("engineer | engineers | engineering | developer | architect | scientist")
+AN_ENGINEER = phrases("engineer | engineers")
+TECHNICIAN = phrases("technician* | technologist* | mechanic | operator")
+TECHNICIANS = phrases("technician | technicians")
+NOT_SOFTWARE = re.compile(r"software[- ]defined|\b(?:rf|analog|optical|mixed[- ]signal)\s+(?:front|back)[- ]?end|\bback[- ]?end (?:equipment|process|of line)", re.I)
+SOFTWARE_JOB = phrases("software | swe | full stack | fullstack | backend | back-end | frontend | front-end | developer | devops | sre")
+AVIONICS = phrases("avionics")
+ONLY_RANK = re.compile(r"(?:\W|\b(?:junior|jr|senior|sr|staff|principal|lead|entry|mid|level|levels|open|associate|assoc|founding|\d+|i{1,3}|iv|v|r\d+)\b)*", re.I)
+CUT = re.compile(r"\s*[,(){}（）／\[\]|:;@]\s*|\s+[-–—]+\s*|\s*[-–—]+\s+|\s*[–—]\s*|\s+/\s+")
+
+# Words around a job that say nothing about the kind of work.
+WRAPPER = re.compile(
+    r"\bskill ?bridge\b|\bdo[wd]\b|\bemerging talent\b|\bearly (?:career|talent)\b|\bnew (?:college )?grad(?:uate)?s?\b|\brecent graduate\b"
+    r"|\b(?:summer|spring|fall|autumn|winter)\b|\b20[23]\d\b|\ball (?:genders|levels)\b|\bspecial programs\b|\b(?:top )?secret(?: security)? clearance\b"
+    r"|\(pipeline\)|-\s*pipeline$|\([a-z](?:\s*/\s*[a-z]){1,3}\)|\b[mfwdhx](?:/[mfwdhx]){1,3}\b|\bmember of (?:the )?technical staff\b(?=.*[,–-]\s*\w)|\bmts\b(?=\s+\w)", re.I)
+
+
+@lru_cache(maxsize=None)
+def plain_title(title):
+    """Title in lower case with foreign job words turned into English."""
+    t = re.sub(r"\s+", " ", (title or "").replace("\xa0", " ").replace(" ", " ")).strip()
+    for rx, english in FOREIGN_WORDS:
+        if rx.search(t):
+            t = rx.sub(english, t)
+    t = re.sub(r"\s+", " ", t).strip()
+    return t.lower()
+
+
+def not_a_job(title):
+    """The posting is an open call, a template or a joke, not a job with a name."""
+    t = plain_title(title)
+    if NOT_A_JOB.search(t) or NOT_A_JOB_MARKS.search(t):
+        return True
+    rest = re.sub(r"\b(?:internship|intern|fellowship|program|placement)s?\b|[^\w]+", " ", WRAPPER.sub(" ", t)).strip()
+    return bool(SKILLBRIDGE.search(t)) and not rest
+
+
+def _first(table, text, skip=()):
+    for family, rx in table:
+        if family not in skip and rx.search(text):
+            return family
+    return ""
+
+
+@lru_cache(maxsize=None)
+def role_family(title, sector=""):
+    """Title -> family code. The sector only settles the titles in DEPENDS_ON_COMPANY."""
+    t = plain_title(title)
+    if not t:
+        return "other"
+    if not_a_job(title):
+        return "general"
+    t = re.sub(r"\s+", " ", WRAPPER.sub(" ", t))
+    parts = [p.strip() for p in CUT.split(t) if p and not ONLY_RANK.fullmatch(p)]
+    if not parts:
+        return "other"
+    first, engineer = parts[0], bool(ENGINEER_WORD.search(parts[0]))
+    if RESEARCHER.search(first):
+        ml = sector in SOFTWARE_SECTORS or _first(JOB_TABLE, t, set(FAMILY_CODES) - {"ml"})
+        return "ml" if ml else "science"
+    family = ""
+    for i, part in enumerate(parts):
+        skip = OFFICE_FAMILIES if engineer and i else ()
+        if AN_ENGINEER.search(part) and not TECHNICIAN.search(part):
+            skip = set(skip) | {"trades"}                                # "Crane Engineer" is an engineer
+        family = _first(JOB_TABLE, part, skip)
+        if not family and not i and not engineer:
+            family = _first(LAST_RESORT, part, {"data", "systems", "ml"})                           # "Production Coordinator, Silicon" is production
+        if family:
+            break
+    if family in FIELD_FAMILIES and TECHNICIANS.search(t) and not AN_ENGINEER.search(t):    # "Mechatronics / Electronics Technician"
+        family = _first(JOB_TABLE, next(p for p in parts if TECHNICIANS.search(p)))
+    if family == "trades":
+        return "manufacturing"
+    if family in ("software", "firmware") or (family == "test" and SOFTWARE_JOB.search(first)):
+        if SOFTWARE_JOB.search(NOT_SOFTWARE.sub(" ", t)):
+            return _first(SOFTWARE_FIELDS, t) or family
+    if AVIONICS.search(t) and family in ("", "electrical", "systems") or AVIONICS.search(first) and family == "propulsion":
+        return "firmware"
+    if family:
+        return family
+    guess = _first(LAST_RESORT, t, OFFICE_FAMILIES if engineer else ())
+    for rx, soft, hard in DEPENDS_ON_COMPANY:
+        if rx.search(t):
+            if sector in SOFTWARE_SECTORS:
+                return soft
+            guess = guess or hard
+            break
+    if guess and guess != "other":
+        return guess
+    return (_first(ENGINEER_WORDS if engineer else OTHER_JOB_WORDS, t)
+            or _first(JOB_TABLE, t, {"leadership", "trades"}) or "other")
+
+
+# ── 4. Plain kind of work ────────────────────────────────────────────────────
+# What the reader picks first: hands-on, engineering, software, or business and operations.
+
+KIND_BY_FAMILY = {
+    "manufacturing": "hands",
+    "mechanical": "engineering", "electrical": "engineering", "propulsion": "engineering",
+    "systems": "engineering", "controls": "engineering", "test": "engineering", "science": "engineering",
+    "software": "software", "ml": "software", "firmware": "software", "data": "software", "it": "software",
+    "supply": "business", "program": "business", "operations": "business", "fde": "business",
+    "product": "business", "sales": "business", "gna": "business", "leadership": "business",
+}
+DESK_FAMILIES = {"sales", "gna", "leadership", "general", "it", "data", "product", "software", "ml", "program"}
+
+ENGINEERING_TITLE = phrases("engineer | engineers | engineering")
+MANAGER = phrases("manager | director | head of | vp | svp | evp | avp | vice president | principal")
+NOT_ENGINEERING_WORK = phrases("""recruit* | talent | sourc* | procure* | supply chain | buyer | fp&a | financ* | accounting | counsel | legal | program manager* | project manager* | product manager* |
+    people | hr | marketing | sales | coordinator | assistant | planner* | scheduler* | business partner""")
+SOFTWARE_MAKER = phrases("engineer | engineers | engineering | developer | developers | programmer* | swe | intern | interns | internship* | co-op")
+BUSINESS_DEVELOPER = phrases("business developer")
+FIRMWARE_CODE = phrases("firmware | embedded | software | fpga | rtos | bsp | device driver*")                       # the rest of the family is avionics hardware
+DATA_CODE = phrases("data | scientist* | engineer* | geospatial | gis | business intelligence | bi | statistic*")   # the rest of the family is office analysts
+SAFETY_OFFICE = phrases("ehs | eh&s | hse | safety | health | environmental | security")                             # in test, quality and safety
+ALSO_HANDS_ON = phrases("inspector | inspectors | shipping associate* | receiving associate* | shipping and receiving | shipping & receiving | warehouse specialist* | warehouse worker* | maintenance supervisor* | maintenance specialist* | machine builder* | construction superintendent* | warehouse clerk* | "
+                        "warehouse staff member* | stocker* | nde level | ndt level")
+MACHINE_ROOM = phrases("data center technician* | network operations technician*")                                 # IT, but done with tools
+CARE_WORK = phrases("nurse* | physician* | doctor | medical assistant* | therapist* | psychiatr* | practitioner* | sonographer* | pharmacist* | audiologist* | clinical operations | clinical trial*")
+# In the manufacturing family without a trade word: planning how things are made is engineering, running the line is not.
+MAKING_ENGINEERING = phrases("intern | interns | internship* | co-op | working student | industrialization | industrialisation | npi | new product introduction | scientist* | analyst* | expert | member of technical staff | "
+                             "process development | development lead | tech lead | technical lead")
+TRADE = phrases(TRADE_WORDS)
+
+
+def names_a_trade(title):
+    """The title names hands-on work: a technician, welder, machinist, operator, inspector ..."""
+    t = plain_title(title)
+    return bool(TRADE.search(t) or ALSO_HANDS_ON.search(t))
+
+
+def work_type(title, family):
+    """'hands' | 'engineering' | 'software' | 'business' | ''. The first line that fits wins:
+
+      a general application, or no title                                     nothing
+      a trade word, and no engineer, manager or principal in the job        hands
+      software work by title ("Software Engineer, Propulsion")               software
+      firmware, data, test, science and manufacturing hold two kinds each    the title decides
+      "engineer" in a supply, program, operations, field or office title     engineering,
+        unless the job is plainly something else ("Sales Engineer")
+      anything else                                                          the family's kind (KIND_BY_FAMILY)
+    """
+    t = plain_title(title)
+    if family == "general" or not t:
+        return ""
+    base = KIND_BY_FAMILY.get(family, "")
+    parts = [p.strip() for p in CUT.split(t) if p and not ONLY_RANK.fullmatch(p)] or [t]
+    manager = bool(MANAGER.search(t))
+    trade_first = bool(TECHNICIAN.search(parts[0]))
+    engineer = bool(AN_ENGINEER.search(t))
+    if MACHINE_ROOM.search(t) or family not in DESK_FAMILIES and names_a_trade(t) and not manager and (trade_first or not engineer):
+        return "hands"
+    if SOFTWARE_JOB.search(NOT_SOFTWARE.sub(" ", t)) and SOFTWARE_MAKER.search(t) and not BUSINESS_DEVELOPER.search(t):
+        return "software"
+    if family == "firmware":
+        return "software" if FIRMWARE_CODE.search(t) else "engineering"
+    if family == "data":
+        return "software" if DATA_CODE.search(t) else "business"
+    if base == "software":
+        return base
+    engineering = bool(ENGINEERING_TITLE.search(t)) and not NOT_ENGINEERING_WORK.search(t)
+    if family == "manufacturing":
+        if engineering or "principal" in t or MAKING_ENGINEERING.search(t):
+            return "engineering"
+        return "business" if manager else "hands"
+    if (family == "test" and not engineering and SAFETY_OFFICE.search(t)) or CARE_WORK.search(t):
+        return "business"
+    return "engineering" if engineering else base
