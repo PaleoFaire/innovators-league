@@ -292,6 +292,65 @@ def test_registry_link_records_are_complete_and_survive_a_save():
     assert all(r.get("careers_url") and r.get("link_style") for r in saved)
 
 
+# ─── Where a job is ───
+# Until 28 Dec 2026 a posting with no place was labelled "Remote", and two readers never found the place.
+class _Json(_Resp):
+    def __init__(self, data):
+        super().__init__(200)
+        self._data = data
+
+    def json(self):
+        return self._data
+
+
+def test_a_job_with_no_place_is_not_called_remote():
+    def place(location, remote):
+        return jb._record("greenhouse", "x", 1, "X", "Welder", location, None, None, "", "", remote, "tech")["location"]
+    assert place("", False) == "" and place(None, False) == ""
+    assert place("", True) == "Remote"                      # the employer's own remote flag
+    assert place("Austin, TX", True) == "Austin, TX"
+
+
+def test_workable_reads_the_place_the_feed_gives():
+    # the first job is Boston Metal's real posting, as the feed returned it on 28 Dec 2026
+    feed = {"name": "Boston Metal", "jobs": [
+        {"title": "Director of Communications & Government Affairs", "shortcode": "9452DD7EBE", "telecommuting": False,
+         "department": "Executive", "employment_type": "Full-time", "url": "https://apply.workable.com/j/9452DD7EBE",
+         "published_on": "2026-12-18", "country": "United States", "city": "Woburn", "state": "Massachusetts",
+         "locations": [{"country": "United States", "countryCode": "US", "city": "Woburn", "region": "Massachusetts", "hidden": False}]},
+        {"title": "Field Engineer", "shortcode": "A1", "telecommuting": False, "city": "Munich", "state": "Bavaria", "country": "Germany",
+         "locations": [{"city": "Munich", "region": "Bavaria", "country": "Germany"}, {"city": "Madrid", "region": "", "country": "Spain"},
+                       {"city": "Paris", "country": "France", "hidden": True}]},
+        {"title": "Support Lead", "shortcode": "B2", "telecommuting": True, "city": "", "state": "", "country": "", "locations": []},
+        {"title": "Mystery", "shortcode": "C3", "telecommuting": False},
+        {"title": "Sales Engineer", "shortcode": "D4", "telecommuting": False, "locations": [
+            {"city": "Hong Kong", "region": "Hong Kong SAR (see also separate country code entry under HK)", "country": "China"}]},
+    ]}
+    jobs = _with(jb, "http_get", lambda url, **kw: _Json(feed), lambda: jb.fetch_workable("Boston Metal", "boston-metal"))
+    got = [(j["location"], j["remote"]) for j in jobs]
+    assert got == [("Woburn, Massachusetts, United States", False), ("Munich, Bavaria, Germany; Madrid, Spain", False),
+                   ("Remote", True), ("", False), ("Hong Kong, Hong Kong SAR, China", False)], got
+
+
+def test_jazzhr_reads_the_place_after_its_map_marker():
+    # the markup of a real listing page (alloytherapeutics.applytojob.com), 28 Dec 2026
+    page = """<ul class="list-group"><li class="list-group-item">
+        <h3 class='list-group-item-heading'>
+            <a href="https://alloytherapeutics.applytojob.com/apply/xdlHJcKleA/Associate-Director-Business-Development">
+                Associate Director, Business Development                                    </a>
+        </h3>
+        <ul class='list-inline list-group-item-text'>
+            <li><i class='fa fa-map-marker'></i>Waltham, MA</li>
+            <li><i class='fa fa-sitemap'></i>CRO+</li>
+        </ul></li>
+        <li class="list-group-item"><h3 class='list-group-item-heading'>
+            <a href="https://alloytherapeutics.applytojob.com/apply/zzTop12345/Scientist">Scientist</a></h3>
+        <ul class='list-inline list-group-item-text'><li><i class='fa fa-sitemap'></i>Discovery</li></ul></li></ul>"""
+    jobs = _with(jb, "http_get", lambda url, **kw: _Resp(200, page), lambda: jb.fetch_jazzhr("Alloy Therapeutics", "alloytherapeutics"))
+    got = [(j["title"], j["location"], j["remote"]) for j in jobs]
+    assert got == [("Associate Director, Business Development", "Waltham, MA", False), ("Scientist", "", False)], got
+
+
 if __name__ == "__main__":
     failed = 0
     for name, fn in sorted(globals().items()):

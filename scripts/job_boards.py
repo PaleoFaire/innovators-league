@@ -251,7 +251,7 @@ def _record(platform, slug, jid, company, title, location, department, jtype, po
         "id": f"{PLATFORMS[platform]}-{slug}-{jid}",
         "company": company,
         "title": (title or "").strip(),
-        "location": (location or "").strip() or "Remote",
+        "location": (location or "").strip() or ("Remote" if remote else ""),
         "department": (department or "").strip() or "General",
         "type": (jtype or "").strip() or "Full-time",
         "posted": posted or "",
@@ -277,7 +277,7 @@ def fetch_greenhouse(company, slug, sector="tech"):
         return None
     jobs = []
     for job in data.get("jobs", []):
-        location = (job.get("location") or {}).get("name", "") or "Remote"
+        location = (job.get("location") or {}).get("name", "") or ""
         departments = job.get("departments") or []
         department = departments[0].get("name") if departments and departments[0] else "General"
         smin = smax = scur = None
@@ -304,7 +304,7 @@ def fetch_lever(company, slug, sector="tech"):
     jobs = []
     for job in data:
         cats = job.get("categories") or {}
-        location = cats.get("location") or "Remote"
+        location = cats.get("location") or ""
         if cats.get("allLocations"):
             location = ", ".join(cats["allLocations"][:3])
         created = job.get("createdAt") or 0
@@ -329,7 +329,7 @@ def fetch_ashby(company, slug, sector="tech"):
         return None
     jobs = []
     for job in data.get("jobs", []):
-        location = job.get("location") or "Remote"
+        location = job.get("location") or ""
         smin = smax = scur = None
         comp = job.get("compensation") or {}
         for comp_part in comp.get("summaryComponents") or []:
@@ -350,13 +350,30 @@ def fetch_workable(company, slug, sector="tech"):
         return None
     jobs = []
     for job in data.get("jobs", []):
-        loc = job.get("location") or {}
-        location = ", ".join(x for x in (loc.get("city"), loc.get("country")) if x) or "Remote"
+        location = _workable_place(job)
         jobs.append(_record("workable", slug, job.get("shortcode"), company, job.get("title"), location,
                             job.get("department"), job.get("employment_type"), (job.get("published_on") or "")[:10],
                             job.get("url") or f"https://apply.workable.com/{slug}/j/{job.get('shortcode')}/",
-                            job.get("remote") or _is_remote(location), sector))
+                            job.get("telecommuting") or job.get("remote") or _is_remote(location), sector))
     return jobs
+
+
+def _workable_place(job):
+    """Where a Workable job is. The widget feed puts city, state and country on the job itself and
+    lists every place under "locations"; it has no "location" object. Reading that missing object
+    labelled every Workable job "Remote" until 28 Dec 2026."""
+    spots = [x for x in (job.get("locations") or []) if isinstance(x, dict) and not x.get("hidden")]
+    if not spots:
+        old_style = job.get("location") if isinstance(job.get("location"), dict) else {}
+        spots = [{"city": job.get("city") or old_style.get("city"), "region": job.get("state") or old_style.get("region"),
+                  "country": job.get("country") or old_style.get("country")}]
+    names = []
+    for spot in spots:
+        name = ", ".join(x for x in (spot.get("city"), spot.get("region"), spot.get("country")) if x)
+        name = re.sub(r"\s*\(see also[^)]*\)", "", name)     # Workable's own note on "Hong Kong SAR"
+        if name and name not in names:
+            names.append(name)
+    return "; ".join(names)
 
 
 def fetch_rippling(company, slug, sector="tech"):
@@ -367,7 +384,7 @@ def fetch_rippling(company, slug, sector="tech"):
         return []
     jobs = []
     for job in data:
-        loc = (job.get("workLocation") or {}).get("label") or "Remote"
+        loc = (job.get("workLocation") or {}).get("label") or ""
         dept = (job.get("department") or {}).get("label") or "General"
         jobs.append(_record("rippling", slug, job.get("uuid") or job.get("id"), company,
                             job.get("name") or job.get("title"), loc, dept, "Full-time", "",
@@ -399,7 +416,7 @@ def fetch_smartrecruiters(company, slug, sector="tech"):
         total = data.get("totalFound", len(content)) if total is None else total
         for job in content:
             loc = job.get("location") or {}
-            location = loc.get("fullLocation") or ", ".join(x for x in (loc.get("city"), loc.get("region"), (loc.get("country") or "").upper()) if x) or "Remote"
+            location = loc.get("fullLocation") or ", ".join(x for x in (loc.get("city"), loc.get("region"), (loc.get("country") or "").upper()) if x) or ""
             dept = (job.get("department") or {}).get("label") or (job.get("function") or {}).get("label")
             jobs.append(_record("smartrecruiters", slug, job.get("id"), company, job.get("name"), location, dept,
                                 (job.get("typeOfEmployment") or {}).get("label"), (job.get("releasedDate") or "")[:10],
@@ -456,7 +473,7 @@ def fetch_workday(company, slug, sector="tech"):
             jid = re.sub(r"[^A-Za-z0-9_.-]", "", str(jid))
             if not jid or not path:
                 continue
-            location = job.get("locationsText") or "Remote"
+            location = job.get("locationsText") or ""
             jobs.append(_record("workday", f"{tenant}", jid, company, job.get("title"), location, "General", "Full-time",
                                 _workday_date(job.get("postedOn"), today), f"{base}/{site}{path}", _is_remote(location), sector))
         offset += len(postings)
@@ -477,7 +494,7 @@ def fetch_recruitee(company, slug, sector="tech"):
         return None
     jobs = []
     for job in data.get("offers") or []:
-        location = job.get("location") or ", ".join(x for x in (job.get("city"), job.get("country")) if x) or "Remote"
+        location = job.get("location") or ", ".join(x for x in (job.get("city"), job.get("country")) if x) or ""
         jobs.append(_record("recruitee", slug, job.get("id"), company, job.get("title"), location, job.get("department"),
                             (job.get("employment_type_code") or "").replace("_", "-").title() or "Full-time",
                             (job.get("published_at") or job.get("created_at") or "")[:10],
@@ -502,7 +519,7 @@ def fetch_personio(company, slug, sector="tech"):
     for pos in root.iter("position"):
         g = lambda tag: (pos.findtext(tag) or "").strip()  # noqa: E731
         offices = [g("office")] + [(o.text or "").strip() for o in pos.findall("additionalOffices/office")]
-        location = ", ".join(o for o in offices if o) or "Remote"
+        location = ", ".join(o for o in offices if o) or ""
         jtype = g("schedule") or g("employmentType")
         jobs.append(_record("personio", slug, g("id"), company, g("name"), location, g("department"),
                             jtype.replace("-", " ").title() if jtype else "Full-time", g("createdAt")[:10],
@@ -519,7 +536,7 @@ def fetch_breezy(company, slug, sector="tech"):
     jobs = []
     for job in data:
         loc = job.get("location") or {}
-        location = loc.get("name") or ", ".join(x for x in (loc.get("city"), (loc.get("state") or {}).get("id") if isinstance(loc.get("state"), dict) else None) if x) or "Remote"
+        location = loc.get("name") or ", ".join(x for x in (loc.get("city"), (loc.get("state") or {}).get("id") if isinstance(loc.get("state"), dict) else None) if x) or ""
         dept = job.get("department") if isinstance(job.get("department"), str) else (job.get("department") or {}).get("name") if job.get("department") else None
         jobs.append(_record("breezy", slug, job.get("id"), company, job.get("name"), location, dept,
                             (job.get("type") or {}).get("name"), (job.get("published_date") or "")[:10],
@@ -538,7 +555,7 @@ def fetch_pinpoint(company, slug, sector="tech"):
     jobs = []
     for job in rows:
         loc = job.get("location") or {}
-        location = (loc.get("name") if isinstance(loc, dict) else loc) or "Remote"
+        location = (loc.get("name") if isinstance(loc, dict) else loc) or ""
         dept = job.get("department") or {}
         dept = dept.get("name") if isinstance(dept, dict) else dept
         jobs.append(_record("pinpoint", slug, job.get("id"), company, job.get("title"), location, dept,
@@ -587,7 +604,7 @@ def fetch_teamtailor(company, slug, sector="tech"):
                 dept = el.text.strip()
         location = "; ".join(l for l in dict.fromkeys(locs) if l)
         remote = (g("remoteStatus") or "").lower() in ("fully", "fully_remote", "remote") or _is_remote(location)
-        jobs.append(_record("teamtailor", slug, jid, company, g("title"), location or "Remote", dept, "Full-time",
+        jobs.append(_record("teamtailor", slug, jid, company, g("title"), location or "", dept, "Full-time",
                             _rss_date(g("pubDate")), link, remote, sector))
     return jobs
 
@@ -608,10 +625,11 @@ def fetch_jazzhr(company, slug, sector="tech"):
         if not title:
             continue
         loc = ""
-        m = re.search(r'<li[^>]*>\s*([^<]{3,80}?)\s*</li>', tail)
+        m = (re.search(r'fa-map-marker[^>]*>\s*</i>\s*([^<]{2,80}?)\s*</li>', tail)
+             or re.search(r'<li[^>]*>\s*([^<]{3,80}?)\s*</li>', tail))
         if m:
             loc = plain_text(m.group(1))
-        jobs.append(_record("jazzhr", slug, jid, company, title, loc or "Remote", "General", "Full-time", "",
+        jobs.append(_record("jazzhr", slug, jid, company, title, loc or "", "General", "Full-time", "",
                             url, _is_remote(loc), sector))
     return jobs
 
@@ -643,7 +661,7 @@ def fetch_icims(company, slug, sector="tech"):
             title = plain_text(tm.group(1)) if tm else ""
             location = plain_text(lo.group(1)).replace(" | ", ", ") if lo else ""
             location = re.sub(r"\b(?:US|USA)-([A-Z]{2})-([^,;|]+)", r"\2, \1", location) if location else location
-            jobs.append(_record("icims", slug, jid, company, title, location or "Remote", plain_text(ca.group(1)) if ca else "General",
+            jobs.append(_record("icims", slug, jid, company, title, location or "", plain_text(ca.group(1)) if ca else "General",
                                 "Full-time", "", url, _is_remote(location), sector))
         if new == 0:
             break
