@@ -122,6 +122,24 @@ class KindOfWork(unittest.TestCase):
         for title in ["DoW Skillbridge - Machinist II", "Production Technician - SkillBridge", "General Manager", "Talent Community Manager", "Application Engineer", "General Laborer"]:
             self.assertNotEqual(E.role_family(title, HARD), "general", title)
 
+    def test_second_sample(self):
+        """Rows a second sample of 200, drawn after the first fixes, found wrong."""
+        for title, want in [("Thrust Vector System Lead", "propulsion"), ("Fleet Service Manager", "fde"), ("Travel and Expense Specialist", "gna"), ("Partner Field Trainer", "fde"),
+                            ("Information System Security Officer (ISSO)", "it"), ("Technical Export Compliance Engineer", "gna"), ("Spacecraft Power Systems Engineer (Mid/Senior)", "electrical"),
+                            ("Power Systems Firmware Engineer", "firmware"), ("Power System Test Engineer", "test"), ("Senior Animal Care Technician", "science"),
+                            ("Staff T&E Technical Program Manager", "program"),
+                            # the third sample, and a read of the titles that only a last-resort word decided
+                            ("Category Manager - Structures & Systems", "supply"), ("Senior Mechanical Systems Engineer (Landing Gear)", "mechanical"), ("Fluid Systems Engineer", "mechanical"),
+                            ("Senior TPV Process Development Engineer", "manufacturing"), ("Head of Partnering, North America", "sales"), ("Interactive Design Lead", "product"),
+                            ("Director of Intellectual Property", "gna"), ("Head of Design", "product"), ("Digital Paid Media Lead", "sales"), ("CAM Programmer", "manufacturing"),
+                            ("Fluids Test Engineer", "test"), ("Fluids & Propulsion Technician (I-III)", "manufacturing"), ("Senior CMC Regulatory Affairs Manager", "gna"),
+                            ("Mechanical Release Engineer", "mechanical"), ("BAW Filter Design Engineer", "electrical"), ("Manager, Aerostructures Design", "mechanical")]:
+            self.assertEqual(E.role_family(title, HARD), want, title)
+        self.assertEqual(E.work_type("Build Specialist (Booster Structures Engineering)", "manufacturing"), "hands")
+        self.assertEqual(L.title_level("Senior Solutions Architect"), "senior")
+        self.assertEqual(L.title_level("Software Architect"), "staff")
+        self.assertEqual(L.title_level("Platform Software Architect, Senior / Staff"), "staff")
+
     def test_foreign_titles(self):
         for title, family in self.FOREIGN:
             self.assertEqual(E.role_family(title, HARD), family, title)
