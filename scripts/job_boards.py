@@ -10,7 +10,16 @@ The registry lives in data/pulse/job_boards.json, a list of records:
      "verified": "2026-10-15",            # last date the board returned jobs
      "jobs_seen": 2527,                   # job count on that date
      "evidence": "careers-page https://www.anduril.com/careers",
-     "added": "2026-10-15"}
+     "added": "2026-10-15",
+     "employer": "Anduril Industries",    # the name the board gives itself (when it gives one)
+     "employer_site": "anduril.com",      # the website the board gives itself, or that its postings name
+     "confirmed": "2026-12-28 …",         # a person's or a reviewer's note; overrides the ownership guard
+     "careers_url": "https://…/careers",  # where the company shows this board on its own site
+     "link_style": "ashby_jid"}           # how to link a job there: see "Apply links" below
+
+A board is published only if board_belongs() agrees it is the company's own (see "The
+ownership guard" below). Boards that fail are listed in data/pulse/job_boards_held.json;
+discovery never re-adds a board on that list.
 
 scripts/fetch_jobs.py reads it to pull postings; scripts/discover_job_boards.py
 adds to it after verifying a board really belongs to the company.
@@ -54,6 +63,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 REGISTRY_PATH = DATA / "pulse" / "job_boards.json"
 DISCOVERED_PATH = DATA / "pulse" / "job_boards_discovered.json"
+HELD_PATH = DATA / "pulse" / "job_boards_held.json"
 STATS_PATH = DATA / "jobs_stats.json"
 
 REQUEST_TIMEOUT = 20
@@ -104,7 +114,8 @@ def save_registry(records, path=REGISTRY_PATH):
         if key in seen:
             continue
         seen.add(key)
-        out.append({k: r[k] for k in ("company", "platform", "slug", "verified", "jobs_seen", "evidence", "added") if k in r})
+        out.append({k: r[k] for k in ("company", "platform", "slug", "verified", "jobs_seen", "evidence", "added",
+                                      "employer", "employer_site", "confirmed", "careers_url", "link_style") if k in r})
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(out, f, indent=1, ensure_ascii=False)
@@ -117,6 +128,42 @@ def registry_by_company(records=None):
     for r in (records if records is not None else load_registry()):
         idx.setdefault(r["company"], []).append(r)
     return idx
+
+
+def load_held(path=HELD_PATH):
+    """The review list: boards kept off the site because nothing shows they are the company's own.
+
+    [{"company", "platform", "slug", "reason", "employer", "employer_site", "evidence", "held": date,
+      "status": "wrong" (checked: another employer) | "review" (a person needs to look)}]
+    """
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (FileNotFoundError, ValueError):
+        return []
+
+
+def board_key(rec):
+    return (rec["company"], rec["platform"], rec["slug"].lower())
+
+
+def save_held(records, path=HELD_PATH):
+    """One row per board; the first row wins, so a later automatic hold never overwrites a reviewer's note."""
+    rows = {}
+    for r in records:
+        rows.setdefault(board_key(r), r)
+    out = sorted(rows.values(), key=lambda r: (r["company"].lower(), r["platform"], r["slug"]))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(out, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+    return out
+
+
+def held_row(rec, reason, status="review"):
+    row = {k: rec[k] for k in ("company", "platform", "slug", "employer", "employer_site", "evidence") if rec.get(k)}
+    row.update(reason=reason, status=status, held=today_iso())
+    return row
 
 
 def load_board_health(path=STATS_PATH):
@@ -204,7 +251,7 @@ def _record(platform, slug, jid, company, title, location, department, jtype, po
         "id": f"{PLATFORMS[platform]}-{slug}-{jid}",
         "company": company,
         "title": (title or "").strip(),
-        "location": (location or "").strip() or "Remote",
+        "location": (location or "").strip() or ("Remote" if remote else ""),
         "department": (department or "").strip() or "General",
         "type": (jtype or "").strip() or "Full-time",
         "posted": posted or "",
@@ -230,7 +277,7 @@ def fetch_greenhouse(company, slug, sector="tech"):
         return None
     jobs = []
     for job in data.get("jobs", []):
-        location = (job.get("location") or {}).get("name", "") or "Remote"
+        location = (job.get("location") or {}).get("name", "") or ""
         departments = job.get("departments") or []
         department = departments[0].get("name") if departments and departments[0] else "General"
         smin = smax = scur = None
@@ -257,7 +304,7 @@ def fetch_lever(company, slug, sector="tech"):
     jobs = []
     for job in data:
         cats = job.get("categories") or {}
-        location = cats.get("location") or "Remote"
+        location = cats.get("location") or ""
         if cats.get("allLocations"):
             location = ", ".join(cats["allLocations"][:3])
         created = job.get("createdAt") or 0
@@ -282,7 +329,7 @@ def fetch_ashby(company, slug, sector="tech"):
         return None
     jobs = []
     for job in data.get("jobs", []):
-        location = job.get("location") or "Remote"
+        location = job.get("location") or ""
         smin = smax = scur = None
         comp = job.get("compensation") or {}
         for comp_part in comp.get("summaryComponents") or []:
@@ -303,13 +350,30 @@ def fetch_workable(company, slug, sector="tech"):
         return None
     jobs = []
     for job in data.get("jobs", []):
-        loc = job.get("location") or {}
-        location = ", ".join(x for x in (loc.get("city"), loc.get("country")) if x) or "Remote"
+        location = _workable_place(job)
         jobs.append(_record("workable", slug, job.get("shortcode"), company, job.get("title"), location,
                             job.get("department"), job.get("employment_type"), (job.get("published_on") or "")[:10],
                             job.get("url") or f"https://apply.workable.com/{slug}/j/{job.get('shortcode')}/",
-                            job.get("remote") or _is_remote(location), sector))
+                            job.get("telecommuting") or job.get("remote") or _is_remote(location), sector))
     return jobs
+
+
+def _workable_place(job):
+    """Where a Workable job is. The widget feed puts city, state and country on the job itself and
+    lists every place under "locations"; it has no "location" object. Reading that missing object
+    labelled every Workable job "Remote" until 28 Dec 2026."""
+    spots = [x for x in (job.get("locations") or []) if isinstance(x, dict) and not x.get("hidden")]
+    if not spots:
+        old_style = job.get("location") if isinstance(job.get("location"), dict) else {}
+        spots = [{"city": job.get("city") or old_style.get("city"), "region": job.get("state") or old_style.get("region"),
+                  "country": job.get("country") or old_style.get("country")}]
+    names = []
+    for spot in spots:
+        name = ", ".join(x for x in (spot.get("city"), spot.get("region"), spot.get("country")) if x)
+        name = re.sub(r"\s*\(see also[^)]*\)", "", name)     # Workable's own note on "Hong Kong SAR"
+        if name and name not in names:
+            names.append(name)
+    return "; ".join(names)
 
 
 def fetch_rippling(company, slug, sector="tech"):
@@ -320,7 +384,7 @@ def fetch_rippling(company, slug, sector="tech"):
         return []
     jobs = []
     for job in data:
-        loc = (job.get("workLocation") or {}).get("label") or "Remote"
+        loc = (job.get("workLocation") or {}).get("label") or ""
         dept = (job.get("department") or {}).get("label") or "General"
         jobs.append(_record("rippling", slug, job.get("uuid") or job.get("id"), company,
                             job.get("name") or job.get("title"), loc, dept, "Full-time", "",
@@ -352,7 +416,7 @@ def fetch_smartrecruiters(company, slug, sector="tech"):
         total = data.get("totalFound", len(content)) if total is None else total
         for job in content:
             loc = job.get("location") or {}
-            location = loc.get("fullLocation") or ", ".join(x for x in (loc.get("city"), loc.get("region"), (loc.get("country") or "").upper()) if x) or "Remote"
+            location = loc.get("fullLocation") or ", ".join(x for x in (loc.get("city"), loc.get("region"), (loc.get("country") or "").upper()) if x) or ""
             dept = (job.get("department") or {}).get("label") or (job.get("function") or {}).get("label")
             jobs.append(_record("smartrecruiters", slug, job.get("id"), company, job.get("name"), location, dept,
                                 (job.get("typeOfEmployment") or {}).get("label"), (job.get("releasedDate") or "")[:10],
@@ -404,17 +468,58 @@ def fetch_workday(company, slug, sector="tech"):
         for job in postings:
             path = job.get("externalPath") or ""
             bullets = job.get("bulletFields") or []
-            jid = (bullets[0] if bullets else "") or path.rsplit("_", 1)[-1] or path.rsplit("/", 1)[-1]
+            # some sites (SiFive) print "Posted 12 Days Ago" before the requisition number; that is not an id
+            jid = next((str(b) for b in bullets if b and not re.match(r"posted\b", str(b), re.I)), "") or path.rsplit("_", 1)[-1] or path.rsplit("/", 1)[-1]
             jid = re.sub(r"[^A-Za-z0-9_.-]", "", str(jid))
             if not jid or not path:
                 continue
-            location = job.get("locationsText") or "Remote"
+            location = _workday_place(job.get("locationsText"), path)
             jobs.append(_record("workday", f"{tenant}", jid, company, job.get("title"), location, "General", "Full-time",
                                 _workday_date(job.get("postedOn"), today), f"{base}/{site}{path}", _is_remote(location), sector))
         offset += len(postings)
         if not postings or offset >= total or offset >= 3000:
             break
     return jobs
+
+
+_WD_MANY = re.compile(r"^\s*(\d+)\s+Locations\s*$", re.I)
+_US_STATE_NAMES = (
+    "Alabama Alaska Arizona Arkansas California Colorado Connecticut Delaware Florida Georgia Hawaii Idaho Illinois Indiana Iowa "
+    "Kansas Kentucky Louisiana Maine Maryland Massachusetts Michigan Minnesota Mississippi Missouri Montana Nebraska Nevada Ohio "
+    "Oklahoma Oregon Pennsylvania Tennessee Texas Utah Vermont Virginia Washington Wisconsin Wyoming").split() + [
+    "New Hampshire", "New Jersey", "New Mexico", "New York", "North Carolina", "North Dakota", "Rhode Island", "South Carolina",
+    "South Dakota", "West Virginia"]
+
+
+def _workday_place(locations_text, path):
+    """Where a Workday job is. For a job in several places Workday says only "3 Locations", which is
+    not a place. Its link still names the first one: /job/Space-Coast-FL/Title_R1 becomes
+    "Space Coast, FL (+2 more)"."""
+    text = (locations_text or "").strip()
+    m = _WD_MANY.match(text)
+    if not m:
+        return text
+    seg = re.search(r"/job/([^/]+)/", path or "")
+    words = [w for w in (seg.group(1).split("---")[0] if seg else "").split("-") if w]
+    if not words:
+        return ""
+    if len(words) >= 2 and re.fullmatch(r"[A-Z]{2}", words[-1]):
+        place = " ".join(words[:-1]) + ", " + words[-1]                      # Space-Coast-FL
+    else:
+        place = " ".join(words)                                              # Greater-Seattle-Area
+        country = re.search(r" (United States|United Kingdom)$", place)       # Austin-Texas-United-States
+        if country:
+            place = place[:country.start()]
+        for state in sorted(_US_STATE_NAMES, key=len, reverse=True):
+            if place.endswith(" " + state):
+                town = place[:-len(state) - 1]
+                if town.lower() not in ("central", "northern", "southern", "eastern", "western", "north", "south", "east", "west", "upstate"):
+                    place = town + ", " + state                                # but "Central Texas" is a region: leave it
+                break
+        if country:
+            place += "," + country.group(0)
+    more = int(m.group(1)) - 1
+    return f"{place} (+{more} more)" if more > 0 else place
 
 
 def recruitee_host(slug):
@@ -429,7 +534,7 @@ def fetch_recruitee(company, slug, sector="tech"):
         return None
     jobs = []
     for job in data.get("offers") or []:
-        location = job.get("location") or ", ".join(x for x in (job.get("city"), job.get("country")) if x) or "Remote"
+        location = job.get("location") or ", ".join(x for x in (job.get("city"), job.get("country")) if x) or ""
         jobs.append(_record("recruitee", slug, job.get("id"), company, job.get("title"), location, job.get("department"),
                             (job.get("employment_type_code") or "").replace("_", "-").title() or "Full-time",
                             (job.get("published_at") or job.get("created_at") or "")[:10],
@@ -454,7 +559,7 @@ def fetch_personio(company, slug, sector="tech"):
     for pos in root.iter("position"):
         g = lambda tag: (pos.findtext(tag) or "").strip()  # noqa: E731
         offices = [g("office")] + [(o.text or "").strip() for o in pos.findall("additionalOffices/office")]
-        location = ", ".join(o for o in offices if o) or "Remote"
+        location = ", ".join(o for o in offices if o) or ""
         jtype = g("schedule") or g("employmentType")
         jobs.append(_record("personio", slug, g("id"), company, g("name"), location, g("department"),
                             jtype.replace("-", " ").title() if jtype else "Full-time", g("createdAt")[:10],
@@ -471,7 +576,7 @@ def fetch_breezy(company, slug, sector="tech"):
     jobs = []
     for job in data:
         loc = job.get("location") or {}
-        location = loc.get("name") or ", ".join(x for x in (loc.get("city"), (loc.get("state") or {}).get("id") if isinstance(loc.get("state"), dict) else None) if x) or "Remote"
+        location = loc.get("name") or ", ".join(x for x in (loc.get("city"), (loc.get("state") or {}).get("id") if isinstance(loc.get("state"), dict) else None) if x) or ""
         dept = job.get("department") if isinstance(job.get("department"), str) else (job.get("department") or {}).get("name") if job.get("department") else None
         jobs.append(_record("breezy", slug, job.get("id"), company, job.get("name"), location, dept,
                             (job.get("type") or {}).get("name"), (job.get("published_date") or "")[:10],
@@ -490,7 +595,7 @@ def fetch_pinpoint(company, slug, sector="tech"):
     jobs = []
     for job in rows:
         loc = job.get("location") or {}
-        location = (loc.get("name") if isinstance(loc, dict) else loc) or "Remote"
+        location = (loc.get("name") if isinstance(loc, dict) else loc) or ""
         dept = job.get("department") or {}
         dept = dept.get("name") if isinstance(dept, dict) else dept
         jobs.append(_record("pinpoint", slug, job.get("id"), company, job.get("title"), location, dept,
@@ -539,7 +644,7 @@ def fetch_teamtailor(company, slug, sector="tech"):
                 dept = el.text.strip()
         location = "; ".join(l for l in dict.fromkeys(locs) if l)
         remote = (g("remoteStatus") or "").lower() in ("fully", "fully_remote", "remote") or _is_remote(location)
-        jobs.append(_record("teamtailor", slug, jid, company, g("title"), location or "Remote", dept, "Full-time",
+        jobs.append(_record("teamtailor", slug, jid, company, g("title"), location or "", dept, "Full-time",
                             _rss_date(g("pubDate")), link, remote, sector))
     return jobs
 
@@ -560,10 +665,11 @@ def fetch_jazzhr(company, slug, sector="tech"):
         if not title:
             continue
         loc = ""
-        m = re.search(r'<li[^>]*>\s*([^<]{3,80}?)\s*</li>', tail)
+        m = (re.search(r'fa-map-marker[^>]*>\s*</i>\s*([^<]{2,80}?)\s*</li>', tail)
+             or re.search(r'<li[^>]*>\s*([^<]{3,80}?)\s*</li>', tail))
         if m:
             loc = plain_text(m.group(1))
-        jobs.append(_record("jazzhr", slug, jid, company, title, loc or "Remote", "General", "Full-time", "",
+        jobs.append(_record("jazzhr", slug, jid, company, title, loc or "", "General", "Full-time", "",
                             url, _is_remote(loc), sector))
     return jobs
 
@@ -595,7 +701,7 @@ def fetch_icims(company, slug, sector="tech"):
             title = plain_text(tm.group(1)) if tm else ""
             location = plain_text(lo.group(1)).replace(" | ", ", ") if lo else ""
             location = re.sub(r"\b(?:US|USA)-([A-Z]{2})-([^,;|]+)", r"\2, \1", location) if location else location
-            jobs.append(_record("icims", slug, jid, company, title, location or "Remote", plain_text(ca.group(1)) if ca else "General",
+            jobs.append(_record("icims", slug, jid, company, title, location or "", plain_text(ca.group(1)) if ca else "General",
                                 "Full-time", "", url, _is_remote(location), sector))
         if new == 0:
             break
@@ -609,6 +715,89 @@ FETCHERS = {
     "workday": fetch_workday, "recruitee": fetch_recruitee, "personio": fetch_personio, "breezy": fetch_breezy,
     "pinpoint": fetch_pinpoint, "teamtailor": fetch_teamtailor, "jazzhr": fetch_jazzhr, "icims": fetch_icims,
 }
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Apply links
+# ─────────────────────────────────────────────────────────────────────────────
+# An employer can switch off Ashby's hosted pages and show the board only on its own site. The feed keeps
+# giving the hosted address, which is then a 404 for every job. So each Ashby board's hosted page is asked
+# once per run, and when it is gone the jobs link to the company's site instead:
+#
+#   link_style "ashby_jid"     careers_url?ashby_jid=<job id> opens that job (checked on the real page)
+#   link_style "careers_page"  link to careers_url itself; the job carries "applyAt": "careers-page"
+#                              so the page can say the reader must find the role there
+#
+# When the hosted page answers again the feed's own link is used again; the registry needs no edit.
+
+LINK_STYLES = ("ashby_jid", "careers_page")
+
+
+def ashby_hosted_alive(slug):
+    """True: the hosted board answers. False: it is gone (404/410). None: could not tell."""
+    url = f"https://jobs.ashbyhq.com/{requests.utils.quote(slug)}"
+    for method in ("HEAD", "GET"):          # a 404 to HEAD is confirmed with a GET before links are moved
+        r = request(method, url, timeout=12, max_retries=1, headers=HTML_HEADERS)
+        if r is None:
+            return None
+        if r.status_code == 200:
+            return True
+        if r.status_code not in (404, 410):
+            return None
+    return False
+
+
+def ashby_careers_page(slug, job_id):
+    """The careers page the employer entered in Ashby, or ''. The embedded job page still names it when the hosted board is off."""
+    r = request("GET", f"https://jobs.ashbyhq.com/{requests.utils.quote(slug)}/{job_id}?embed=js",
+                timeout=12, max_retries=1, headers=HTML_HEADERS)
+    m = re.search(r'"customJobsPageUrl":("(?:[^"\\]|\\.)*")', r.text if r is not None and r.status_code == 200 else "")
+    url = json.loads(m.group(1)) if m else ""
+    return url if usable_careers_url(url) else ""
+
+
+def usable_careers_url(url):
+    p = urlparse(url or "")
+    host = (p.hostname or "").lower()
+    return p.scheme in ("http", "https") and "." in host and not (host == "ashbyhq.com" or host.endswith(".ashbyhq.com"))
+
+
+def apply_link(careers_url, link_style, job_id):
+    """(url, opens_the_job) for one job shown on the company's own careers page."""
+    if link_style != "ashby_jid" or not job_id:
+        return careers_url, False
+    p = urlparse(careers_url)
+    query = "&".join(x for x in (p.query, "ashby_jid=" + requests.utils.quote(str(job_id), safe="")) if x)
+    return p._replace(query=query).geturl(), True
+
+
+def fix_apply_links(rec, jobs, website=""):
+    """Point an Ashby board's jobs at the company's site when its hosted pages are gone. Edits jobs in place.
+
+    Returns "" (links left alone), or the style used: "ashby_jid", "careers_page", or "dead" when no
+    page of the company's is known and the 404 link had to stay.
+    """
+    if rec["platform"] != "ashby" or not jobs:
+        return ""
+    known = rec.get("careers_url") if usable_careers_url(rec.get("careers_url")) else ""
+    alive = ashby_hosted_alive(rec["slug"])
+    if alive or (alive is None and not known):
+        return ""                           # no answer: trust the registry's last word, else the feed
+    prefix = f"{PLATFORMS['ashby']}-{rec['slug']}-"
+    style = rec.get("link_style") if known else "careers_page"
+    if not known:                           # newly gone: ask Ashby for the careers page, else use the website
+        known = ashby_careers_page(rec["slug"], jobs[0]["id"][len(prefix):])
+    if not known:
+        site = (website or "").strip()
+        site = site if "://" in site or not site else "https://" + site
+        known = site if usable_careers_url(site) else ""
+    if not known:
+        return "dead"
+    for job in jobs:
+        job["url"], exact = apply_link(known, style, job["id"][len(prefix):])
+        if not exact:
+            job["applyAt"] = "careers-page"
+    return "ashby_jid" if style == "ashby_jid" else "careers_page"
 
 
 def fetch_board(platform, company, slug, sector="tech"):
@@ -848,9 +1037,12 @@ BOARD_PATTERNS = [
     ("greenhouse", re.compile(r"job-boards(?:\.eu)?\.greenhouse\.io/([A-Za-z0-9_-]+)", re.I)),
     ("greenhouse", re.compile(r"boards(?:\.eu)?\.greenhouse\.io/(?!embed/)([A-Za-z0-9_-]+)", re.I)),
     ("greenhouse", re.compile(r"api\.greenhouse\.io/v1/boards/([A-Za-z0-9_-]+)", re.I)),
-    ("lever", re.compile(r"jobs(?:\.eu)?\.lever\.co/([A-Za-z0-9_-]+)", re.I)),
-    ("lever", re.compile(r"api(?:\.eu)?\.lever\.co/v0/postings/([A-Za-z0-9_-]+)", re.I)),
-    ("ashby", re.compile(r"jobs\.ashbyhq\.com/([A-Za-z0-9_.%-]+)", re.I)),
+    ("greenhouse", re.compile(r"my\.greenhouse\.io/users/sign_in\?(?:[^\"'\s<>]*?&(?:amp;)?)?job_board=([A-Za-z0-9_-]+)", re.I)),
+    # Lever slugs can hold a dot (arraylabs.io) and Ashby slugs a space ("Eon Systems/embed"). Cutting them short
+    # points at another employer's board, or at none.
+    ("lever", re.compile(r"jobs(?:\.eu)?\.lever\.co/([A-Za-z0-9_.-]+)", re.I)),
+    ("lever", re.compile(r"api(?:\.eu)?\.lever\.co/v0/postings/([A-Za-z0-9_.-]+)", re.I)),
+    ("ashby", re.compile(r"jobs\.ashbyhq\.com/([A-Za-z0-9_.%-]+(?:(?: [A-Za-z0-9_-]+){1,4}(?=[\"'/?]))?)", re.I)),
     ("ashby", re.compile(r"api\.ashbyhq\.com/posting-api/job-board/([A-Za-z0-9_.%-]+)", re.I)),
     ("workable", re.compile(r"apply\.workable\.com/(?:api/v1/widget/accounts/)?([A-Za-z0-9_-]+)", re.I)),
     ("workable", re.compile(r"(?<![a-z0-9.-])((?!apply|www|help|resources|careers|jobs|app|api)[a-z0-9-]+)\.workable\.com", re.I)),
@@ -997,6 +1189,8 @@ def _scan_page(url, h, info):
         info["boards"].append(("recruitee", host.split(".")[0], "embed", url))
     elif host and not host.endswith("recruitee.com") and re.search(r"careers-analytics\.recruitee\.com|window\.Recruitee|data-recruitee|recruitee\.com/embed", h or ""):
         info["boards"].append(("recruitee", host, "embed", url))   # a Recruitee careers site on the company's own domain
+    elif host and not host.endswith("teamtailor.com") and "teamtailor-cdn.com" in (h or ""):
+        info["boards"].append(("teamtailor", host, "embed", url))  # the same for Teamtailor (career.stegra.com)
     for platform, slug, how in extract_boards(h, url):
         if platform == "jsonld":
             info["jsonld"] = True
@@ -1344,6 +1538,124 @@ def verify_candidate(company, website, platform, slug, probe, own_site=False, cr
     if dbase and len(dbase) >= 4 and norm(slug) == norm(dbase) and dbase not in GENERIC_WORDS:
         return one_word_match(f"slug equals domain '{dbase}', board names nobody else")
     return False, "no name/domain match in postings"
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# The ownership guard — no board is published on a name alone
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# Many employers share a common word: greenhouse/clear is the airport identity company, not ClearSpace;
+# ashby/malta is an insurance broker, not the heat-pump maker. So a slug that "looks right" is never proof.
+# The rule, in order. The first line that applies decides:
+#
+#   1. The board says it is a demo or sandbox                      -> hold
+#   2. A reviewer opened the board and left a "confirmed" note     -> publish
+#   3. The board names a website: ours -> publish; another one     -> hold
+#   4. The board names an employer that shares no name with ours   -> hold
+#   5. The company's own website links to or embeds the board      -> publish
+#   6. The board gives the company's full name, two words or more  -> publish
+#   7. Anything else (one shared word, or no name at all)          -> hold
+#
+# How the board was found ("legacy list", "slug-probe", "manual check") counts for nothing.
+
+_LEGAL_WORDS = {"inc", "incorporated", "corp", "corporation", "co", "company", "llc", "ltd", "limited", "plc", "gmbh",
+                "ag", "sa", "sas", "bv", "ab", "as", "oy", "se", "pbc", "the"}
+# a company "website" on one of these says nothing about who owns a board
+_SHARED_HOSTS = {"linkedin.com", "x.com", "twitter.com", "notion.site", "github.io", "github.com", "google.com",
+                 "linktr.ee", "webflow.io", "wixsite.com", "crunchbase.com", "ycombinator.com"}
+
+
+def site_root(url):
+    """'https://www.careers.foo.co.uk/x' -> 'foo.co.uk'; '' for shared hosts, where the domain identifies nobody."""
+    host = domain_host((url or "").strip()).split(":")[0]
+    parts = [p for p in host.split(".") if p]
+    if len(parts) < 2:
+        return ""
+    keep = 3 if len(parts) >= 3 and len(parts[-1]) == 2 and parts[-2] in ("co", "com", "org", "ac", "net") else 2
+    root = ".".join(parts[-keep:])
+    return "" if root in _SHARED_HOSTS else root
+
+
+def _name_key(name):
+    """Words that identify an employer: no legal suffixes, no '(formerly …)', no 'Jobs at' / 'Careers'."""
+    n = re.sub(r"\(.*?\)", " ", name or "")
+    n = re.sub(r"\b(careers?|jobs?|openings?|current|at)\b", " ", n, flags=re.I)
+    return [w for w in name_words(n) if w not in _LEGAL_WORDS]
+
+
+def own_site_evidence(rec, website):
+    """True when the evidence is a page on the company's own website that links to or embeds the board."""
+    how, _, url = (rec.get("evidence") or "").partition(" ")
+    return how in ("link", "embed", "careers-page") and url.startswith("http") and bool(site_root(website)) \
+        and site_root(url.split()[0]) == site_root(website)
+
+
+def board_belongs(company, website, rec):
+    """(True | False, reason) — may this registry record's jobs be published under `company`? Rule above."""
+    employer, site = (rec.get("employer") or "").strip(), site_root(rec.get("employer_site"))
+    if re.search(r"\b(demo|sandbox)\b", f"{employer} {rec.get('slug', '')}", re.I):
+        return False, "demo or sandbox board"
+    if rec.get("confirmed"):
+        return True, "confirmed: " + rec["confirmed"]
+    ours = site_root(website)
+    if site and ours:
+        if site == ours:
+            return True, f"board's website is {site}"
+        return False, f"board's website is {site}, the company's is {ours}"
+    a, b = _name_key(company), _name_key(employer)
+    if employer:
+        ja, jb_ = "".join(a), "".join(b)
+        if not (ja and jb_) or not (ja in jb_ or jb_ in ja or set(a) & set(b) - GENERIC_WORDS):
+            return False, f"board belongs to '{employer}'"
+    if own_site_evidence(rec, website):
+        return True, "linked from the company's own website"
+    if employer and len(a) >= 2 and "".join(a) == "".join(b):
+        return True, f"board gives the full name '{employer}'"
+    if employer:
+        return False, f"board only says '{employer}'; no link to the company's website"
+    return False, "board names no employer; no link to the company's website"
+
+
+def split_by_guard(registry, websites):
+    """(records to publish, [review-list rows]) — websites is {company: website}."""
+    ok, held = [], []
+    for r in registry:
+        good, why = board_belongs(r["company"], websites.get(r["company"], ""), r)
+        if good:
+            ok.append(r)
+        else:
+            held.append(held_row(r, why))
+    return ok, held
+
+
+_ASHBY_ORG = re.compile(r'"organization":\{[^{}]*?"name":("(?:[^"\\]|\\.)*")[^{}]*?"publicWebsite":(null|"[^"]*")[^{}]*')
+
+
+def parse_ashby_identity(page):
+    """(name, website, is_demo) from the organisation record in an Ashby board page."""
+    m = _ASHBY_ORG.search(page or "")
+    if not m:
+        return "", "", False
+    return json.loads(m.group(1)), json.loads(m.group(2)) or "", '"isDemoOrg":true' in m.group(0)
+
+
+def board_identity(platform, slug, website, probe):
+    """{"employer", "employer_site"} as the board declares them. `probe` is probe_board()'s dict.
+
+    Ashby states a website outright. Elsewhere the company's own domain counts as declared when
+    a posting's link or text names it. Costs one request, for Ashby only.
+    """
+    org, site = probe.get("org") or "", ""
+    if platform == "ashby":
+        r = http_get(f"https://jobs.ashbyhq.com/{requests.utils.quote(slug)}", headers=HTML_HEADERS, max_retries=1)
+        name, site, demo = parse_ashby_identity(r.text if r is not None and r.status_code == 200 else "")
+        org = (name or org) + (" (demo)" if demo else "")
+    root = site_root(website)
+    if not site and root:
+        blob = " ".join(probe.get("urls", [])).lower() + " " + (probe.get("text") or "").lower()
+        if re.search(r"(?<![a-z0-9-])" + re.escape(root) + r"(?![a-z0-9-])", blob):
+            site = root
+    return {"employer": org.strip(), "employer_site": site_root(site)}
 
 
 def today_iso():

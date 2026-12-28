@@ -9,7 +9,8 @@ Personio, Breezy, Pinpoint, Teamtailor, JazzHR, iCIMS).
 
 Outputs (all consumed downstream — keep the shapes):
   data/jobs_raw.json    list of job records (id, company, title, location, department,
-                        type, posted, url, remote, sector, source, salary*)
+                        type, posted, url, remote, sector, source, salary*;
+                        applyAt "careers-page" when url is the company's careers page, not the job)
   data/jobs_stats.json  aggregate stats + a "boards" health list (one row per board:
                         company, platform, slug, status ok|empty|error, jobs) that the
                         discovery script reads to re-check boards that return nothing
@@ -55,6 +56,20 @@ def load_master_companies():
 COMPANY_SECTORS = load_master_companies()
 
 
+def load_company_websites():
+    """{company name: website} from data.js, for the ownership guard. '' when a record has no website."""
+    data_js_path = SCRIPT_DIR.parent / "data.js"
+    content = data_js_path.read_text(encoding="utf-8") if data_js_path.exists() else ""
+    # every "name:" starts a new block, so a company with no website never inherits the next one's
+    names = list(re.finditer(r'\bname:\s*(["\'])((?:\\.|(?!\1).)+)\1', content))
+    out = {}
+    for m, after in zip(names, names[1:] + [None]):
+        w = re.search(r'\bwebsite:\s*["\']([^"\']*)["\']', content[m.end(): after.start() if after else len(content)])
+        name = m.group(2).replace("\\", "")
+        out[name] = out.get(name) or (w.group(1) if w else "")
+    return out
+
+
 # ─── Back-compat shims (older scripts import these names) ───
 http_get_with_retry = jb.http_get_with_retry
 
@@ -83,26 +98,34 @@ def fetch_company_jobs(args):
 
 
 # ─── The pull ───
-def fetch_one(rec):
-    """Registry record -> (rec, jobs or None, seconds)."""
+def fetch_one(rec, website=""):
+    """Registry record -> (rec, jobs or None, seconds, link style). A moved board's links are fixed on the way (job_boards.fix_apply_links)."""
     t0 = time.time()
     try:
         jobs = jb.fetch_board(rec["platform"], rec["company"], rec["slug"], COMPANY_SECTORS.get(rec["company"], "tech"))
     except Exception as e:  # noqa: BLE001 — one bad board must not sink the pull
         log.warning(f"  {rec['company']} ({rec['platform']}/{rec['slug']}): error {e}")
         jobs = None
-    return rec, jobs, time.time() - t0
+    style = ""
+    try:
+        style = jb.fix_apply_links(rec, jobs, website)
+    except Exception as e:  # noqa: BLE001 — keep the jobs even if the link check breaks
+        log.warning(f"  {rec['company']}: link check failed: {e}")
+    if style:
+        log.warning(f"  LINKS {rec['company']}: hosted Ashby page is gone, {len(jobs)} jobs → {style} {rec.get('careers_url') or jobs[0]['url']}")
+    return rec, jobs, time.time() - t0, style
 
 
-def fetch_all_jobs(registry):
+def fetch_all_jobs(registry, websites=None):
+    websites = websites or {}
     all_jobs, health, seen_ids = [], [], set()
     log.info("=" * 60)
     log.info(f"Fetching jobs from {len(registry)} boards ({len({r['company'] for r in registry})} companies)...")
     log.info("=" * 60)
     with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
-        futures = [executor.submit(fetch_one, rec) for rec in registry]
+        futures = [executor.submit(fetch_one, rec, websites.get(rec["company"], "")) for rec in registry]
         for i, fut in enumerate(concurrent.futures.as_completed(futures), 1):
-            rec, jobs, secs = fut.result()
+            rec, jobs, secs, style = fut.result()
             row = {"company": rec["company"], "platform": rec["platform"], "slug": rec["slug"]}
             if jobs is None:
                 row.update(status="error", jobs=0)
@@ -113,6 +136,8 @@ def fetch_all_jobs(registry):
                 all_jobs.extend(fresh)
                 row.update(status="ok" if fresh else "empty", jobs=len(fresh))
                 log.info(f"  [{i}/{len(registry)}] {rec['company']}: {len(fresh)} jobs ({rec['platform']}, {secs:.1f}s)")
+            if style:
+                row["links"] = style
             health.append(row)
     health.sort(key=lambda r: (r["company"].lower(), r["platform"]))
     return all_jobs, health
@@ -126,6 +151,9 @@ def aggregate_stats(jobs, health):
         "boardsOk": sum(1 for b in health if b["status"] == "ok"),
         "boardsEmpty": sum(1 for b in health if b["status"] == "empty"),
         "boardsError": sum(1 for b in health if b["status"] == "error"),
+        "boardsHeld": sum(1 for b in health if b["status"] == "held"),
+        "boardsLinkedToCompanySite": sum(1 for b in health if b.get("links") in jb.LINK_STYLES),
+        "boardsWithDeadLinks": sum(1 for b in health if b.get("links") == "dead"),
         "byCompany": {},
         "bySector": {},
         "bySource": {},
@@ -198,10 +226,21 @@ def main(argv=None):
         save_status_metadata("jobs_raw.json", "error", "job board registry missing or empty")
         save_status_metadata("jobs_stats.json", "error", "job board registry missing or empty")
         return
+    websites = load_company_websites()
+    if not any(websites.values()):
+        # without websites every board would look unowned; keep the last good files instead of emptying the page
+        log.error("No company websites readable in data.js — ownership guard cannot run, nothing written")
+        return
     if only:
         registry = [r for r in registry if r["company"] in only]
     if platform:
         registry = [r for r in registry if r["platform"] == platform]
+
+    # The ownership guard (job_boards.board_belongs): a board that is not shown to be the company's own is not
+    # fetched at all, so its jobs cannot be published. It goes on the review list instead.
+    registry, held = jb.split_by_guard(registry, websites)
+    for h in held:
+        log.warning(f"  HELD {h['company']} ({h['platform']}/{h['slug']}): {h['reason']}")
 
     by_platform = {}
     for r in registry:
@@ -214,7 +253,7 @@ def main(argv=None):
     log.info(f"Total boards: {len(registry)} · companies: {len({r['company'] for r in registry})}")
 
     try:
-        jobs, health = fetch_all_jobs(registry)
+        jobs, health = fetch_all_jobs(registry, websites)
     except Exception as e:  # noqa: BLE001
         log.error(f"Fatal error: {e}")
         save_status_metadata("jobs_raw.json", "error", f"Fatal error during job aggregation: {e}")
@@ -227,6 +266,13 @@ def main(argv=None):
         for b in health:
             log.info(f"  {b['status']:5s} {b['jobs']:5d}  {b['company']} ({b['platform']}/{b['slug']})")
         return
+
+    known = {jb.board_key(h) for h in jb.load_held()}
+    if any(jb.board_key(h) not in known for h in held):
+        jb.save_held(jb.load_held() + held)
+    health.extend({"company": h["company"], "platform": h["platform"], "slug": h["slug"], "status": "held", "jobs": 0,
+                   "reason": h["reason"]} for h in held)
+    health.sort(key=lambda r: (r["company"].lower(), r["platform"]))
 
     log.info(f"Total jobs fetched: {len(jobs)}")
     if not jobs:

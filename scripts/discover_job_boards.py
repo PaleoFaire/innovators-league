@@ -23,6 +23,7 @@ re-checked, so a company that changes ATS is re-found on the next run.
 
 Outputs
   data/pulse/job_boards.json             the registry (verified boards)
+  data/pulse/job_boards_held.json        boards kept off the site until a person has looked (ownership guard)
   data/pulse/job_boards_discovered.json  one record per company checked:
         {company, checked, site: {reachable, careers_pages, jsonld, unsupported},
          candidates: [{platform, slug, confidence: high|rejected, how, evidence, jobs_seen, reason}]}
@@ -93,9 +94,20 @@ def companies_needing_boards(companies, registry, health, only=None):
 def _probe_and_verify(company, website, platform, slug, own_site, crowded, how, evidence, hq="", country=""):
     pr = jb.probe_board(platform, slug)
     ok, why = jb.verify_candidate(company, website, platform, slug, pr, own_site=own_site, crowded=crowded, hq=hq, country=country)
-    return {"platform": platform, "slug": slug, "confidence": "high" if ok else "rejected", "how": how,
-            "evidence": evidence, "jobs_seen": pr["n"], "org": pr.get("org", ""), "reason": why}, pr
+    cand = {"platform": platform, "slug": slug, "confidence": "high" if ok else "rejected", "how": how,
+            "evidence": evidence, "jobs_seen": pr["n"], "org": pr.get("org", ""), "reason": why}
+    if pr["exists"]:
+        # verify_candidate weighs hints; the ownership guard has the last word
+        cand.update(jb.board_identity(platform, slug, website, pr))
+        belongs, guard_why = jb.board_belongs(company, website, dict(cand, evidence=f"{how} {evidence}"))
+        if (company, platform, slug.lower()) in HELD_KEYS:
+            belongs, guard_why = False, "on the review list (job_boards_held.json)"
+        if not belongs:
+            cand.update(confidence="rejected", reason=f"{why}; HELD: {guard_why}", held=guard_why, suspect=ok)
+    return cand, pr
 
+
+HELD_KEYS = set()      # boards on the review list; filled in main(). Discovery never re-adds one.
 
 BUDGET_SECONDS = 150   # per company; slow sites get the site scan and whatever probes fit
 
@@ -142,7 +154,7 @@ def discover(company, previous=None, slug_probes=True):
             d = jb.domain_base(website)
             for cand in rec["candidates"]:
                 s = jb.norm(cand["slug"])
-                if cand["jobs_seen"] is not None and s and (s == n or s == jb.norm(d) or (len(s) >= 5 and (s in n or n in s))):
+                if cand["jobs_seen"] is not None and not cand.get("held") and s and (s == n or s == jb.norm(d) or (len(s) >= 5 and (s in n or n in s))):
                     cand["confidence"], cand["reason"] = "high", cand["reason"] + " → slug is the company"
                     accepted = True
                     break
@@ -202,14 +214,25 @@ def merge_into_registry(rec, registry):
                     r["jobs_seen"] = c["jobs_seen"]
             continue
         # the old board on this platform returned nothing (that's why we are here) → replace it
+        # (but never one accepted in this same run: that is how Flock Safety's demo board pushed out its real one)
+        accepted_slugs = {a["slug"] for a in accepted if a["platform"] == c["platform"]}
         for r in existing:
-            registry.remove(r)
+            if r["slug"] not in accepted_slugs:
+                registry.remove(r)
         registry.append({"company": rec["company"], "platform": c["platform"], "slug": c["slug"],
                          "verified": today if c["jobs_seen"] else "", "jobs_seen": c["jobs_seen"],
-                         "evidence": f"{c['how']} {c['evidence']}".strip(), "added": today})
+                         "evidence": f"{c['how']} {c['evidence']}".strip(), "added": today,
+                         **{k: c[k] for k in ("employer", "employer_site") if c.get(k)}})
         added += 1
     # a newly verified board makes the company's dead boards on other platforms redundant only if they are dead
     return added
+
+
+def new_holds(rec):
+    """Review-list rows for boards that looked right to verify_candidate but failed the ownership guard."""
+    return [jb.held_row({**c, "company": rec["company"], "evidence": f"{c['how']} {c['evidence']}".strip()}, c["held"])
+            for c in rec["candidates"] if c.get("held") and c.get("suspect")
+            and (rec["company"], c["platform"], c["slug"].lower()) not in HELD_KEYS]
 
 
 def main(argv=None):
@@ -229,6 +252,8 @@ def main(argv=None):
     jb.set_universe([c["name"] for c in companies])
     jb.FAST_PROBES = True
     registry = jb.load_registry()
+    held = jb.load_held()
+    HELD_KEYS.update(jb.board_key(h) for h in held)
     health = jb.load_board_health()
     existing = {}
     if OUT.exists():
@@ -253,6 +278,7 @@ def main(argv=None):
     def flush():
         json.dump(sorted(results.values(), key=lambda r: r["company"]), open(OUT, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
         jb.save_registry(registry)
+        jb.save_held(held)
 
     with ThreadPoolExecutor(max_workers=workers) as ex:
         futs = {ex.submit(discover, c, existing.get(c["name"]), slug_probes): c for c in todo}
@@ -266,6 +292,7 @@ def main(argv=None):
             done += 1
             results[rec["company"]] = rec
             n_added = merge_into_registry(rec, registry)
+            held.extend(new_holds(rec))
             best = next((x for x in rec["candidates"] if x["confidence"] == "high"), None)
             if best:
                 found += 1
