@@ -1,7 +1,7 @@
 // Auto-generated from public_multiples_auto.json
-// Last updated: 2026-12-28T05:58:07+00:00
+// Last updated: 2026-12-28T08:30:06+00:00
 const PUBLIC_MULTIPLES_AUTO = {
-  "generatedAt": "2026-12-28T05:58:07+00:00",
+  "generatedAt": "2026-12-28T08:30:06+00:00",
   "source": "Yahoo Finance \u00b7 live quoteSummary modules (summaryDetail, defaultKeyStatistics, financialData)",
   "disclaimer": "Public market multiples sourced live from Yahoo Finance. Comparable Engine applies sector-median multiples to user-supplied private revenue figures. ROS does NOT estimate private-company revenue \u2014 those inputs must be supplied. All public values are verifiable on the linked Yahoo Finance ticker page.",
   "tickerCount": 34,
@@ -15,8 +15,8 @@ const PUBLIC_MULTIPLES_AUTO = {
       "price": 208.16,
       "marketCap": "$501.6B",
       "marketCapRaw": 501561032704,
-      "trailingPE": 139.7047,
-      "forwardPE": 81.79497,
+      "trailingPE": 136.94737,
+      "forwardPE": 81.11763,
       "priceToSalesTTM": 68.817665,
       "enterpriseToRevenue": 67.416,
       "enterpriseToEbitda": 146.438,
@@ -26,7 +26,7 @@ const PUBLIC_MULTIPLES_AUTO = {
       "grossMarginsTTM": 0.84744,
       "operatingMarginsTTM": 0.45638,
       "ebitdaTTM": 3355290112,
-      "lastUpdated": "2026-12-28 05:57:41",
+      "lastUpdated": "2026-12-28 08:29:40",
       "yahooUrl": "https://finance.yahoo.com/quote/PLTR",
       "secUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=PLTR"
     },
@@ -49,7 +49,7 @@ const PUBLIC_MULTIPLES_AUTO = {
       "grossMarginsTTM": 0.36214,
       "operatingMarginsTTM": -0.27635,
       "ebitdaTTM": -171928992,
-      "lastUpdated": "2026-12-28 05:57:41",
+      "lastUpdated": "2026-12-28 08:29:41",
       "yahooUrl": "https://finance.yahoo.com/quote/RKLB",
       "secUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=RKLB"
     },
@@ -72,7 +72,7 @@ const PUBLIC_MULTIPLES_AUTO = {
       "grossMarginsTTM": 0.29186,
       "operatingMarginsTTM": -6.58112,
       "ebitdaTTM": -933328000,
-      "lastUpdated": "2026-12-28 05:57:42",
+      "lastUpdated": "2026-12-28 08:29:41",
       "yahooUrl": "https://finance.yahoo.com/quote/JOBY",
       "secUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=JOBY"
     },
@@ -95,7 +95,7 @@ const PUBLIC_MULTIPLES_AUTO = {
       "grossMarginsTTM": 0.09167,
       "operatingMarginsTTM": -87.91667,
       "ebitdaTTM": -1019500032,
-      "lastUpdated": "2026-12-28 05:57:43",
+      "lastUpdated": "2026-12-28 08:29:42",
       "yahooUrl": "https://finance.yahoo.com/quote/ACHR",
       "secUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=ACHR"
     },
@@ -118,7 +118,7 @@ const PUBLIC_MULTIPLES_AUTO = {
       "grossMarginsTTM": 0.55895,
       "operatingMarginsTTM": -0.21722001,
       "ebitdaTTM": -49922000,
-      "lastUpdated": "2026-12-28 05:57:44",
+      "lastUpdated": "2026-12-28 08:29:43",
       "yahooUrl": "https://finance.yahoo.com/quote/PL",
       "secUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=PL"
     },
@@ -141,7 +141,7 @@ const PUBLIC_MULTIPLES_AUTO = {
       "grossMarginsTTM": 0.20333,
       "operatingMarginsTTM": -0.15867,
       "ebitdaTTM": -69905000,
-      "lastUpdated": "2026-12-28 05:57:44",
+      "lastUpdated": "2026-12-28 08:29:43",
       "yahooUrl": "https://finance.yahoo.com/quote/LUNR",
       "secUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=LUNR"
     },
@@ -164,7 +164,7 @@ const PUBLIC_MULTIPLES_AUTO = {
       "grossMarginsTTM": 0.3705,
       "operatingMarginsTTM": -3.93346,
       "ebitdaTTM": -482939008,
-      "lastUpdated": "2026-12-28 05:57:45",
+      "lastUpdated": "2026-12-28 08:29:44",
       "yahooUrl": "https://finance.yahoo.com/quote/ASTS",
       "secUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=ASTS"
     },
@@ -187,7 +187,7 @@ const PUBLIC_MULTIPLES_AUTO = {
       "grossMarginsTTM": 0.79477996,
       "operatingMarginsTTM": -0.35014,
       "ebitdaTTM": -10169000,
-      "lastUpdated": "2026-12-28 05:57:46",
+      "lastUpdated": "2026-12-28 08:29:45",
       "yahooUrl": "https://finance.yahoo.com/quote/SATL",
       "secUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=SATL"
     },
@@ -200,7 +200,7 @@ const PUBLIC_MULTIPLES_AUTO = {
       "marketCap": "$4.0B",
       "marketCapRaw": 4046400256,
       "trailingPE": null,
-      "forwardPE": -17.81002,
+      "forwardPE": -17.546236,
       "priceToSalesTTM": 1317.6165,
       "enterpriseToRevenue": 504.39,
       "enterpriseToEbitda": -5.904,
@@ -210,7 +210,7 @@ const PUBLIC_MULTIPLES_AUTO = {
       "grossMarginsTTM": 0.41062,
       "operatingMarginsTTM": -85.870735,
       "ebitdaTTM": -262375008,
-      "lastUpdated": "2026-12-28 05:57:47",
+      "lastUpdated": "2026-12-28 08:29:45",
       "yahooUrl": "https://finance.yahoo.com/quote/OKLO",
       "secUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=OKLO"
     },
@@ -233,7 +233,7 @@ const PUBLIC_MULTIPLES_AUTO = {
       "grossMarginsTTM": null,
       "operatingMarginsTTM": null,
       "ebitdaTTM": -383584992,
-      "lastUpdated": "2026-12-28 05:57:47",
+      "lastUpdated": "2026-12-28 08:29:46",
       "yahooUrl": "https://finance.yahoo.com/quote/QS",
       "secUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=QS"
     },
@@ -256,7 +256,7 @@ const PUBLIC_MULTIPLES_AUTO = {
       "grossMarginsTTM": 0.2529,
       "operatingMarginsTTM": -3.06345,
       "ebitdaTTM": -914553024,
-      "lastUpdated": "2026-12-28 05:57:48",
+      "lastUpdated": "2026-12-28 08:29:47",
       "yahooUrl": "https://finance.yahoo.com/quote/IONQ",
       "secUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=IONQ"
     },
@@ -279,7 +279,7 @@ const PUBLIC_MULTIPLES_AUTO = {
       "grossMarginsTTM": 0.39596,
       "operatingMarginsTTM": -8.56644,
       "ebitdaTTM": -98193000,
-      "lastUpdated": "2026-12-28 05:57:49",
+      "lastUpdated": "2026-12-28 08:29:48",
       "yahooUrl": "https://finance.yahoo.com/quote/RGTI",
       "secUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=RGTI"
     },
@@ -302,7 +302,7 @@ const PUBLIC_MULTIPLES_AUTO = {
       "grossMarginsTTM": 0.58277,
       "operatingMarginsTTM": -14.8743105,
       "ebitdaTTM": -182362000,
-      "lastUpdated": "2026-12-28 05:57:50",
+      "lastUpdated": "2026-12-28 08:29:49",
       "yahooUrl": "https://finance.yahoo.com/quote/QBTS",
       "secUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=QBTS"
     },
@@ -315,7 +315,7 @@ const PUBLIC_MULTIPLES_AUTO = {
       "marketCap": "$1.8B",
       "marketCapRaw": 1832701568,
       "trailingPE": null,
-      "forwardPE": -3.7017918,
+      "forwardPE": -3.7039838,
       "priceToSalesTTM": 26.859854,
       "enterpriseToRevenue": 19.896,
       "enterpriseToEbitda": -3.179,
@@ -325,7 +325,7 @@ const PUBLIC_MULTIPLES_AUTO = {
       "grossMarginsTTM": null,
       "operatingMarginsTTM": -7.34169,
       "ebitdaTTM": -427084992,
-      "lastUpdated": "2026-12-28 05:57:50",
+      "lastUpdated": "2026-12-28 08:29:50",
       "yahooUrl": "https://finance.yahoo.com/quote/RXRX",
       "secUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=RXRX"
     },
@@ -348,7 +348,7 @@ const PUBLIC_MULTIPLES_AUTO = {
       "grossMarginsTTM": 0.64462,
       "operatingMarginsTTM": -0.18472,
       "ebitdaTTM": -200066000,
-      "lastUpdated": "2026-12-28 05:57:51",
+      "lastUpdated": "2026-12-28 08:29:52",
       "yahooUrl": "https://finance.yahoo.com/quote/TEM",
       "secUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=TEM"
     },
@@ -371,7 +371,7 @@ const PUBLIC_MULTIPLES_AUTO = {
       "grossMarginsTTM": 0.09167,
       "operatingMarginsTTM": -0.52948004,
       "ebitdaTTM": -2548000000,
-      "lastUpdated": "2026-12-28 05:57:52",
+      "lastUpdated": "2026-12-28 08:29:52",
       "yahooUrl": "https://finance.yahoo.com/quote/RIVN",
       "secUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=RIVN"
     },
@@ -384,7 +384,7 @@ const PUBLIC_MULTIPLES_AUTO = {
       "marketCap": "$36.2B",
       "marketCapRaw": 36188631040,
       "trailingPE": 81.837944,
-      "forwardPE": 28.515394,
+      "forwardPE": 28.622341,
       "priceToSalesTTM": 23.253843,
       "enterpriseToRevenue": 22.397,
       "enterpriseToEbitda": 84.473,
@@ -394,7 +394,7 @@ const PUBLIC_MULTIPLES_AUTO = {
       "grossMarginsTTM": 0.73892,
       "operatingMarginsTTM": 0.25516,
       "ebitdaTTM": 412622016,
-      "lastUpdated": "2026-12-28 05:57:52",
+      "lastUpdated": "2026-12-28 08:29:53",
       "yahooUrl": "https://finance.yahoo.com/quote/ALAB",
       "secUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=ALAB"
     },
@@ -417,7 +417,7 @@ const PUBLIC_MULTIPLES_AUTO = {
       "grossMarginsTTM": 0.74921,
       "operatingMarginsTTM": 0.66082,
       "ebitdaTTM": 243280003072,
-      "lastUpdated": "2026-12-28 05:57:53",
+      "lastUpdated": "2026-12-28 08:29:54",
       "yahooUrl": "https://finance.yahoo.com/quote/NVDA",
       "secUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=NVDA"
     },
@@ -430,7 +430,7 @@ const PUBLIC_MULTIPLES_AUTO = {
       "marketCap": "$796.3B",
       "marketCapRaw": 796252045312,
       "trailingPE": 102.79915,
-      "forwardPE": 27.253344,
+      "forwardPE": 27.272253,
       "priceToSalesTTM": 17.524696,
       "enterpriseToRevenue": 17.222,
       "enterpriseToEbitda": 70.222,
@@ -440,7 +440,7 @@ const PUBLIC_MULTIPLES_AUTO = {
       "grossMarginsTTM": 0.56,
       "operatingMarginsTTM": 0.17820999,
       "ebitdaTTM": 11143000064,
-      "lastUpdated": "2026-12-28 05:57:54",
+      "lastUpdated": "2026-12-28 08:29:54",
       "yahooUrl": "https://finance.yahoo.com/quote/AMD",
       "secUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=AMD"
     },
@@ -463,7 +463,7 @@ const PUBLIC_MULTIPLES_AUTO = {
       "grossMarginsTTM": null,
       "operatingMarginsTTM": -143.57143,
       "ebitdaTTM": -974000000,
-      "lastUpdated": "2026-12-28 05:57:55",
+      "lastUpdated": "2026-12-28 08:29:55",
       "yahooUrl": "https://finance.yahoo.com/quote/AUR",
       "secUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=AUR"
     },
@@ -486,7 +486,7 @@ const PUBLIC_MULTIPLES_AUTO = {
       "grossMarginsTTM": 0.055320002,
       "operatingMarginsTTM": -0.21031,
       "ebitdaTTM": -102705000,
-      "lastUpdated": "2026-12-28 05:57:56",
+      "lastUpdated": "2026-12-28 08:29:56",
       "yahooUrl": "https://finance.yahoo.com/quote/TE",
       "secUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=TE"
     },
@@ -509,7 +509,7 @@ const PUBLIC_MULTIPLES_AUTO = {
       "grossMarginsTTM": 0.4313,
       "operatingMarginsTTM": -0.51202,
       "ebitdaTTM": -25780000,
-      "lastUpdated": "2026-12-28 05:57:56",
+      "lastUpdated": "2026-12-28 08:29:56",
       "yahooUrl": "https://finance.yahoo.com/quote/LNZA",
       "secUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=LNZA"
     },
@@ -522,7 +522,7 @@ const PUBLIC_MULTIPLES_AUTO = {
       "marketCap": "$426.5M",
       "marketCapRaw": 426451552,
       "trailingPE": null,
-      "forwardPE": -6.5289254,
+      "forwardPE": -6.370968,
       "priceToSalesTTM": 354.99734,
       "enterpriseToRevenue": -113.906,
       "enterpriseToEbitda": 2.251,
@@ -532,7 +532,7 @@ const PUBLIC_MULTIPLES_AUTO = {
       "grossMarginsTTM": 0.30756,
       "operatingMarginsTTM": -51.529152,
       "ebitdaTTM": -60783984,
-      "lastUpdated": "2026-12-28 05:57:57",
+      "lastUpdated": "2026-12-28 08:29:57",
       "yahooUrl": "https://finance.yahoo.com/quote/NNE",
       "secUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=NNE"
     },
@@ -555,7 +555,7 @@ const PUBLIC_MULTIPLES_AUTO = {
       "grossMarginsTTM": -0.02162,
       "operatingMarginsTTM": 90.9945,
       "ebitdaTTM": 249578000,
-      "lastUpdated": "2026-12-28 05:57:58",
+      "lastUpdated": "2026-12-28 08:29:58",
       "yahooUrl": "https://finance.yahoo.com/quote/SMR",
       "secUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=SMR"
     },
@@ -578,7 +578,7 @@ const PUBLIC_MULTIPLES_AUTO = {
       "grossMarginsTTM": -2.26909,
       "operatingMarginsTTM": -28.95566,
       "ebitdaTTM": -94067000,
-      "lastUpdated": "2026-12-28 05:57:59",
+      "lastUpdated": "2026-12-28 08:29:58",
       "yahooUrl": "https://finance.yahoo.com/quote/SLDP",
       "secUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=SLDP"
     },
@@ -601,7 +601,7 @@ const PUBLIC_MULTIPLES_AUTO = {
       "grossMarginsTTM": null,
       "operatingMarginsTTM": null,
       "ebitdaTTM": -152280992,
-      "lastUpdated": "2026-12-28 05:57:59",
+      "lastUpdated": "2026-12-28 08:29:59",
       "yahooUrl": "https://finance.yahoo.com/quote/EVTL",
       "secUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=EVTL"
     },
@@ -624,7 +624,7 @@ const PUBLIC_MULTIPLES_AUTO = {
       "grossMarginsTTM": 0.2251,
       "operatingMarginsTTM": -0.94722,
       "ebitdaTTM": -294734016,
-      "lastUpdated": "2026-12-28 05:58:00",
+      "lastUpdated": "2026-12-28 08:30:00",
       "yahooUrl": "https://finance.yahoo.com/quote/FLY",
       "secUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=FLY"
     },
@@ -634,8 +634,8 @@ const PUBLIC_MULTIPLES_AUTO = {
       "sector": "space",
       "sectorLabel": "Space & Aerospace",
       "price": 5.62,
-      "marketCap": "$873.5M",
-      "marketCapRaw": 873499982,
+      "marketCap": "$872.2M",
+      "marketCapRaw": 872249155,
       "trailingPE": null,
       "forwardPE": null,
       "priceToSalesTTM": null,
@@ -647,7 +647,7 @@ const PUBLIC_MULTIPLES_AUTO = {
       "grossMarginsTTM": 0.00399,
       "operatingMarginsTTM": -2.4173598,
       "ebitdaTTM": -15806999552,
-      "lastUpdated": "2026-12-28 05:58:01",
+      "lastUpdated": "2026-12-28 08:30:01",
       "yahooUrl": "https://finance.yahoo.com/quote/ASRHF",
       "secUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=ASRHF"
     },
@@ -657,8 +657,8 @@ const PUBLIC_MULTIPLES_AUTO = {
       "sector": "defense",
       "sectorLabel": "Defense & Dual-use",
       "price": 0.96,
-      "marketCap": "$923.1M",
-      "marketCapRaw": 923062187,
+      "marketCap": "$922.8M",
+      "marketCapRaw": 922822480,
       "trailingPE": null,
       "forwardPE": null,
       "priceToSalesTTM": 3.2937527,
@@ -670,7 +670,7 @@ const PUBLIC_MULTIPLES_AUTO = {
       "grossMarginsTTM": 0.59299,
       "operatingMarginsTTM": -0.14025,
       "ebitdaTTM": -28568000,
-      "lastUpdated": "2026-12-28 05:58:02",
+      "lastUpdated": "2026-12-28 08:30:01",
       "yahooUrl": "https://finance.yahoo.com/quote/DRSHF",
       "secUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=DRSHF"
     },
@@ -681,7 +681,7 @@ const PUBLIC_MULTIPLES_AUTO = {
       "sectorLabel": "Biotech & Health",
       "price": 222.8,
       "marketCap": "$2.8B",
-      "marketCapRaw": 2791764647,
+      "marketCapRaw": 2790233452,
       "trailingPE": null,
       "forwardPE": -31.261402,
       "priceToSalesTTM": 9.308219,
@@ -693,7 +693,7 @@ const PUBLIC_MULTIPLES_AUTO = {
       "grossMarginsTTM": 0.62808996,
       "operatingMarginsTTM": -0.46085,
       "ebitdaTTM": -92400000,
-      "lastUpdated": "2026-12-28 05:58:03",
+      "lastUpdated": "2026-12-28 08:30:02",
       "yahooUrl": "https://finance.yahoo.com/quote/ONT.L",
       "secUrl": null
     },
@@ -704,7 +704,7 @@ const PUBLIC_MULTIPLES_AUTO = {
       "sectorLabel": "Robotics",
       "price": 539000.0,
       "marketCap": "$7.8B",
-      "marketCapRaw": 7817552556,
+      "marketCapRaw": 7810778893,
       "trailingPE": null,
       "forwardPE": 426.5928,
       "priceToSalesTTM": 216.44347,
@@ -716,7 +716,7 @@ const PUBLIC_MULTIPLES_AUTO = {
       "grossMarginsTTM": 0.34864,
       "operatingMarginsTTM": -0.07595,
       "ebitdaTTM": -1925234176,
-      "lastUpdated": "2026-12-28 05:58:04",
+      "lastUpdated": "2026-12-28 08:30:03",
       "yahooUrl": "https://finance.yahoo.com/quote/277810.KQ",
       "secUrl": null
     },
@@ -725,12 +725,12 @@ const PUBLIC_MULTIPLES_AUTO = {
       "company": "ideaForge",
       "sector": "defense",
       "sectorLabel": "Defense & Dual-use",
-      "price": 830.25,
-      "marketCap": "$446.0M",
-      "marketCapRaw": 446016619,
-      "trailingPE": 60.33067,
-      "forwardPE": 42.139595,
-      "priceToSalesTTM": 12.517357,
+      "price": 836.1,
+      "marketCap": "$448.3M",
+      "marketCapRaw": 448324435,
+      "trailingPE": 60.763077,
+      "forwardPE": 42.44162,
+      "priceToSalesTTM": 12.607073,
       "enterpriseToRevenue": 12.634,
       "enterpriseToEbitda": 211.017,
       "revenueTTM": 3324630016,
@@ -739,7 +739,7 @@ const PUBLIC_MULTIPLES_AUTO = {
       "grossMarginsTTM": 0.55467,
       "operatingMarginsTTM": 0.00834,
       "ebitdaTTM": 199050000,
-      "lastUpdated": "2026-12-28 05:58:05",
+      "lastUpdated": "2026-12-28 08:30:04",
       "yahooUrl": "https://finance.yahoo.com/quote/IDEAFORGE.NS",
       "secUrl": null
     },
@@ -748,12 +748,12 @@ const PUBLIC_MULTIPLES_AUTO = {
       "company": "ispace",
       "sector": "space",
       "sectorLabel": "Space & Aerospace",
-      "price": 359.0,
-      "marketCap": "$323.6M",
-      "marketCapRaw": 323567835,
+      "price": 358.0,
+      "marketCap": "$321.9M",
+      "marketCapRaw": 321881952,
       "trailingPE": null,
-      "forwardPE": -5.070621,
-      "priceToSalesTTM": 31.233812,
+      "forwardPE": -5.056497,
+      "priceToSalesTTM": 31.14681,
       "enterpriseToRevenue": 35.384,
       "enterpriseToEbitda": -3.739,
       "revenueTTM": 1683000064,
@@ -762,7 +762,7 @@ const PUBLIC_MULTIPLES_AUTO = {
       "grossMarginsTTM": null,
       "operatingMarginsTTM": -9.66726,
       "ebitdaTTM": -15928999936,
-      "lastUpdated": "2026-12-28 05:58:06",
+      "lastUpdated": "2026-12-28 08:30:04",
       "yahooUrl": "https://finance.yahoo.com/quote/9348.T",
       "secUrl": null
     },
@@ -774,8 +774,8 @@ const PUBLIC_MULTIPLES_AUTO = {
       "price": 393.52,
       "marketCap": "$1.56T",
       "marketCapRaw": 1555489226752,
-      "trailingPE": 432.43954,
-      "forwardPE": 182.15903,
+      "trailingPE": 437.24445,
+      "forwardPE": 181.76527,
       "priceToSalesTTM": 15.018724,
       "enterpriseToRevenue": 14.744,
       "enterpriseToEbitda": 149.305,
@@ -785,7 +785,7 @@ const PUBLIC_MULTIPLES_AUTO = {
       "grossMarginsTTM": 0.19285999,
       "operatingMarginsTTM": 0.03403,
       "ebitdaTTM": 10227999744,
-      "lastUpdated": "2026-12-28 05:58:06",
+      "lastUpdated": "2026-12-28 08:30:05",
       "yahooUrl": "https://finance.yahoo.com/quote/TSLA",
       "secUrl": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=TSLA"
     }
@@ -817,9 +817,9 @@ const PUBLIC_MULTIPLES_AUTO = {
         "n": 1
       },
       "trailingPE": {
-        "median": 139.7047,
-        "p25": 139.7047,
-        "p75": 139.7047,
+        "median": 136.94737,
+        "p25": 136.94737,
+        "p75": 136.94737,
         "n": 1
       },
       "revenueGrowth": {
@@ -1004,9 +1004,9 @@ const PUBLIC_MULTIPLES_AUTO = {
         "IDEAFORGE.NS"
       ],
       "priceToSales": {
-        "median": 7.90555485,
-        "p25": 5.599653775,
-        "p75": 10.211455925000001,
+        "median": 7.950412849999999,
+        "p25": 5.622082775,
+        "p75": 10.278742925,
         "n": 2
       },
       "evRevenue": {
@@ -1022,9 +1022,9 @@ const PUBLIC_MULTIPLES_AUTO = {
         "n": 2
       },
       "trailingPE": {
-        "median": 60.33067,
-        "p25": 60.33067,
-        "p75": 60.33067,
+        "median": 60.763077,
+        "p25": 60.763077,
+        "p75": 60.763077,
         "n": 1
       },
       "revenueGrowth": {
@@ -1063,9 +1063,9 @@ const PUBLIC_MULTIPLES_AUTO = {
         "n": 2
       },
       "trailingPE": {
-        "median": 432.43954,
-        "p25": 432.43954,
-        "p75": 432.43954,
+        "median": 437.24445,
+        "p25": 437.24445,
+        "p75": 437.24445,
         "n": 1
       },
       "revenueGrowth": {
@@ -1339,9 +1339,9 @@ const PUBLIC_MULTIPLES_AUTO = {
         "9348.T"
       ],
       "priceToSales": {
-        "median": 21.326587,
+        "median": 21.283085999999997,
         "p25": 9.922438499999998,
-        "p75": 40.1102,
+        "p75": 40.088449499999996,
         "n": 6
       },
       "evRevenue": {
