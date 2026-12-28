@@ -326,12 +326,39 @@
     return m[3] ? (+m[3]) + ' ' + MONTHS_SHORT[+m[2] - 1] + ' ' + m[1] : MONTHS_LONG[+m[2] - 1] + ' ' + m[1];
   }
 
+  /** Whole number with thousands separators, the same on every reader's computer. */
+  function count(n) { return Number(n || 0).toLocaleString('en-US'); }
+
+  /**
+   * The funding line of the employer card -> [label, text].
+   * round: [round, amount, 'YYYY-MM'] or 0. summary: the pipeline's sentence on the stage and total raised.
+   */
+  function fundingLine(round, summary) {
+    if (round) return ['Last funding round', [round[0] || 'Funding round', round[1] || 'amount not disclosed', plainDate(round[2])].join(', ')];
+    return ['Funding', summary || 'We hold no funding details for this company.'];
+  }
+
+  /**
+   * Open postings now against about 90 days earlier, in words.
+   * p: [now, nowDate, then, thenDate, boardChanged]. then is -1 when there is no count from about 90 days
+   * earlier; thenDate is then the day counting began, if that is under 90 days ago, else ''.
+   */
+  function trendText(p) {
+    if (!p) return 'No count of its job postings over time on record.';
+    if (p[2] < 0) return count(p[0]) + ' open job postings on ' + plainDate(p[1]) + '. ' +
+      (p[3] ? 'Counting began on ' + plainDate(p[3]) + ', so there is no 90-day change to show yet.' : 'We have no count from about 90 days earlier to compare.');
+    if (p[4]) return count(p[2]) + ' open job postings on ' + plainDate(p[3]) + ' and ' + count(p[0]) + ' on ' + plainDate(p[1]) + '. The count changed too sharply to compare (usually a change of job board), so no direction is shown.';
+    var d = p[0] - p[2];
+    return (d > 0 ? 'Up by ' + count(d) : d < 0 ? 'Down by ' + count(-d) : 'No change') + ': ' + count(p[2]) + ' open job postings on ' + plainDate(p[3]) + ', ' + count(p[0]) + ' on ' + plainDate(p[1]) + '.';
+  }
+
   var lib = {
     WITHIN_CHOICES: WITHIN_CHOICES, WITHIN_DEFAULT: WITHIN_DEFAULT,
     normPlace: normPlace, stateCode: stateCode, haversineMiles: haversineMiles, unpackZip: unpackZip,
     geoIndex: geoIndex, splitTown: splitTown, resolveNear: resolveNear, suggestPlaces: suggestPlaces,
     defaultState: defaultState, parseQuery: parseQuery, buildQuery: buildQuery,
-    typeMasks: typeMasks, typeMatches: typeMatches, milesText: milesText, plainDate: plainDate
+    typeMasks: typeMasks, typeMatches: typeMatches, milesText: milesText, plainDate: plainDate,
+    fundingLine: fundingLine, trendText: trendText
   };
   if (typeof module === 'object' && module && module.exports) module.exports = lib;
   else root.JobsFamilyLib = lib;
@@ -1008,15 +1035,6 @@
   (D.cardFields || []).forEach(function (f, i) { CARD_AT[f] = i; });
   function cf(k, name) { return k && CARD_AT[name] !== undefined ? k[CARD_AT[name]] : undefined; }
 
-  // postings: [now, nowDate, then, thenDate, boardChanged]; then is -1 (and thenDate the first count) when there is no earlier count
-  function trendText(p) {
-    if (!p) return 'No count of its job postings over time on record.';
-    if (p[2] < 0) return fmtN(p[0]) + ' open job postings on ' + L.plainDate(p[1]) + '. First counted on ' + L.plainDate(p[3]) + ', so there is no count from about 90 days earlier yet.';
-    if (p[4]) return fmtN(p[2]) + ' open job postings on ' + L.plainDate(p[3]) + ' and ' + fmtN(p[0]) + ' on ' + L.plainDate(p[1]) + '. The count changed too sharply to compare (usually a change of job board), so no direction is shown.';
-    var d = p[0] - p[2];
-    return (d > 0 ? 'Up by ' + fmtN(d) : d < 0 ? 'Down by ' + fmtN(-d) : 'No change') + ': ' + fmtN(p[2]) + ' open job postings on ' + L.plainDate(p[3]) + ', ' + fmtN(p[0]) + ' on ' + L.plainDate(p[1]) + '.';
-  }
-
   // Facts only, each from the repo's own records; a missing fact is said to be missing.
   function cardHtml(c, key) {
     var k = c.card, items = [], body;
@@ -1030,9 +1048,10 @@
       if (cf(k, 'founded')) add('Founded', String(cf(k, 'founded')));
       if (cf(k, 'home')) add('Based in', cf(k, 'home'));
       if (cf(k, 'ticker')) add('Stock market', 'Listed as ' + cf(k, 'ticker'));
-      add('Last funding round', round ? [round[0] || 'Funding round', round[1] || 'amount not disclosed', L.plainDate(round[2])].join(', ') : 'No public funding round on record.');
+      var fund = L.fundingLine(round, cf(k, 'funding'));
+      add(fund[0], fund[1]);
       add('Backed by', backers.length ? backers.join(', ') + (total > backers.length ? ' and ' + fmtN(total - backers.length) + ' more' : '') : 'No investors on record.');
-      add('Open jobs over about 90 days', trendText(cf(k, 'postings')));
+      add('Open jobs over about 90 days', L.trendText(cf(k, 'postings')));
       body = '<dl>' + items.join('') + '</dl>';
     }
     return '<div class="jb-card" id="jb-card-' + key + '"><h4>Facts about ' + esc(c.name) + '</h4>' + body +

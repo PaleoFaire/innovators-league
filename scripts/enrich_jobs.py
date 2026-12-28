@@ -59,7 +59,7 @@ The family layer (for readers who do not know the trade names) adds:
                         (description pass only; see NO_DEGREE_DESC)
 and per company a `card` of plain facts: what it builds (one line), its field,
 founding year and home town from data.js; the last dated funding round from
-data/deals_auto.json and FUNDING_TRACKER; the investors on record; and open
+data/deals_auto.json and FUNDING_TRACKER, else the stage and total raised from data.js; the investors on record; and open
 postings now against about 90 days earlier from the Pulse history
 (data/pulse/snapshots/). A missing fact stays missing; nothing is estimated.
 
@@ -733,6 +733,7 @@ def load_database():
             "description": _field(rec, "description") or "",
             "founded": int(founded.group(1)) if founded else 0,
             "ticker": _field(rec, "ticker") or "",
+            "totalRaised": _field(rec, "totalRaised") or "",
             "investors": _list_field(rec, "investors"),
         }
     il30 = []
@@ -1755,6 +1756,11 @@ SKIP_WORDING = _rx(
     r"fastest[- ]growing|\bbest\b|superintelligence|\bhottest\b|under stress|layoffs?|\bpivot|resigned|\bstruggl|\bcontrovers|\bscandal|lawsuit|"
     r"\bvaluation\b|\braised\b|\bbacked\b|[$€£¥]\s?\d"
 )
+# How data.js writes a company's total raised (see funding_summary).
+_MONEY = r"(?:US|CA|AU|NZ|C|A|S)?[$€£¥]"
+SIMPLE_TOTAL = re.compile(r"^(~)?(" + _MONEY + r"\d[\d.,]*[KMB])(\+)?$")
+MONEY_START = re.compile(r"^~?" + _MONEY + r"\d")
+UNSETTLED_TOTAL = _rx(r"\braising\b|\breported(?:ly)?\b|\brumou?r|\bvaluation\b|\bm&a\b")
 NOT_A_BACKER = _rx(r"^(?:undisclosed(?: investors?)?|not disclosed|unknown|n/?a|none|tbd|various|others?|private|public)$")
 # The site's own publisher is never listed as a backer of a company it writes about.
 SITE_OWN_NAMES = _rx(r"rational optimist|innovators league|\bros\b")
@@ -1822,6 +1828,34 @@ def clean_backers(names, shown=BACKERS_SHOWN):
     return out[:shown], len(out)
 
 
+def funding_summary(stage, total_raised):
+    """What a data.js record says about a company's funding, in a sentence or two.
+
+    Used on the card when no dated round is on record. "Series B", "$120M" ->
+    "Series B company. $120M raised to date." A total that carries a note ("$236M (incl. $36M
+    grant)") is quoted as written; one that is a report or a round still being raised is left
+    out, as is one with no figure in it. '' only when the record holds neither fact.
+    """
+    stage, total = (stage or "").strip(), (total_raised or "").strip()
+    out = []
+    listed = re.match(r"^(?:Public|IPO)\b\s*(\([^)]*\))?", stage)
+    undisclosed = stage.lower() in ("undisclosed", "unknown", "n/a")
+    if listed:
+        out.append("Public company" + (" " + listed.group(1) if listed.group(1) else "") + ".")
+    elif stage and not undisclosed:
+        words = {"seed": "Seed-stage", "pre-seed": "Pre-seed", "late stage": "Late-stage", "growth": "Growth-stage"}
+        out.append(words.get(stage.lower(), stage) + " company.")
+    m = SIMPLE_TOTAL.match(total)
+    if m:
+        lead = "About " if m.group(1) else "At least " if m.group(3) else ""
+        out.append(f"{lead}{m.group(2)} raised to date.")
+    elif MONEY_START.match(total) and not UNSETTLED_TOTAL.search(total):
+        out.append(f"Raised to date, as recorded: {total}.")
+    if undisclosed:
+        out.append("Funding stage not disclosed.")
+    return " ".join(out)
+
+
 def load_posting_snapshots(directory=None):
     """The Pulse history's month-end counts of open postings per company, oldest first.
 
@@ -1857,7 +1891,10 @@ def postings_trend(snapshots, held, company, today):
 
     -> None when the company has no recent count; else {"now", "nowDate", "then", "thenDate",
     "since", "boardChanged"}. then / thenDate are None when no snapshot 60 to 120 days before
-    the newest one holds the company ("since" is the first date it was counted). boardChanged
+    the newest one holds the company. "since" is the first date it was counted, and is given
+    only when that is under 90 days ago: counting has just begun. The history can also have a
+    hole in it (a company counted in February, then not again until October), and there an old
+    first date does not explain the missing comparison, so "since" is None. boardChanged
     is True when the counts cannot be compared: the Pulse held the company out in between, or
     the count went from 20 or more to 3 or fewer (or the reverse), which is a changed job
     board and not a change in hiring.
@@ -1875,8 +1912,9 @@ def postings_trend(snapshots, held, company, today):
             score = (abs(back - TREND_TARGET_DAYS), -d.toordinal())
             if best is None or score < best[0]:
                 best = (score, d, r[company])
+    first = min(d for d, r in usable if company in r)
     out = {"now": now_roles[company], "nowDate": now_date.isoformat(), "then": None, "thenDate": None,
-           "since": min(d for d, r in usable if company in r).isoformat(), "boardChanged": False}
+           "since": first.isoformat() if (today - first).days < TREND_TARGET_DAYS else None, "boardChanged": False}
     if best:
         _, then_date, then = best
         out["then"], out["thenDate"] = then, then_date.isoformat()
@@ -1962,6 +2000,7 @@ def enrich(today, fetch=True, force_fetch=False, fetch_limit=None):
             ("backers", backers),
             ("backersTotal", total),
             ("postings", postings_trend(snapshots, held_out, canon, today)),
+            ("funding", funding_summary(rec["fundingStage"], rec["totalRaised"])),
         ])
 
     # description-signal cache
@@ -2275,16 +2314,17 @@ def canonical_url(job):
     return url
 
 
-CARD_FIELDS = ["about", "field", "founded", "home", "ticker", "lastRound", "backers", "backersTotal", "postings"]
+CARD_FIELDS = ["about", "field", "founded", "home", "ticker", "lastRound", "backers", "backersTotal", "postings", "funding"]
 
 
 def compact_card(card):
     """Employer card as a short row for the page (see CARD_FIELDS); 0 for a company the database does not hold.
 
     lastRound: [round, amount, "YYYY-MM"] or 0. backers: the first few names. postings:
-    [now, nowDate, then, thenDate, boardChanged] where then is -1 and thenDate is the first
-    date the company was counted when there is nothing from about 90 days earlier; 0 when
-    there is no recent count at all.
+    [now, nowDate, then, thenDate, boardChanged] where then is -1 when there is nothing from
+    about 90 days earlier, and thenDate is then the first date the company was counted if that
+    is under 90 days ago, else ""; 0 when there is no recent count at all. funding: what data.js
+    says of the stage and total raised, sent only when there is no dated round to show.
     """
     if not card:
         return 0
@@ -2294,7 +2334,8 @@ def compact_card(card):
         [r["round"], r["amount"], r["month"]] if r else 0,
         card["backers"], card["backersTotal"],
         0 if not p else [p["now"], p["nowDate"], p["then"] if p["then"] is not None else -1,
-                         p["thenDate"] or p["since"], 1 if p["boardChanged"] else 0],
+                         p["thenDate"] or p["since"] or "", 1 if p["boardChanged"] else 0],
+        "" if r else card["funding"],
     ]
 
 

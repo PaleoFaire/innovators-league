@@ -388,7 +388,7 @@ class EmployerCard(unittest.TestCase):
         t = self.trend("Acme")
         self.assertEqual((t["now"], t["nowDate"], t["then"], t["thenDate"]), (80, "2026-11-16", 50, "2026-08-31"))
         self.assertFalse(t["boardChanged"])
-        self.assertEqual(t["since"], "2026-07-31")
+        self.assertIsNone(t["since"], "first counted 112 days ago: not new")
         self.assertEqual(self.trend("Flat")["then"], 12)
 
     def test_trend_says_so_when_there_is_nothing_to_compare(self):
@@ -396,6 +396,51 @@ class EmployerCard(unittest.TestCase):
         self.assertEqual((t["now"], t["then"], t["thenDate"], t["since"]), (9, None, None, "2026-09-30"))
         self.assertIsNone(self.trend("Gone"), "not in the newest count")
         self.assertIsNone(self.trend("Never heard of it"))
+
+    def test_an_old_first_count_is_not_counting_just_begun(self):
+        # Counted in February, missing until late October: no 90-day comparison, and not because counting is new.
+        snaps = [(date(2026, 2, 16), {"Hole": 1524}), (date(2026, 9, 30), {"Other": 1}),
+                 (date(2026, 10, 31), {"Hole": 2562, "New": 5}), (date(2026, 12, 21), {"Hole": 2642, "New": 9})]
+        t = E.postings_trend(snaps, {}, "Hole", date(2026, 12, 28))
+        self.assertEqual((t["now"], t["then"], t["thenDate"], t["since"]), (2642, None, None, None))
+        t = E.postings_trend(snaps, {}, "New", date(2026, 12, 28))
+        self.assertEqual((t["then"], t["since"]), (None, "2026-10-31"))
+        # 89 days is still new, 90 is not
+        one = [(date(2026, 10, 1), {"A": 4}), (date(2026, 11, 20), {"A": 5})]
+        self.assertEqual(E.postings_trend(one, {}, "A", date(2026, 12, 29))["since"], "2026-10-01")
+        self.assertIsNone(E.postings_trend(one, {}, "A", date(2026, 12, 30))["since"])
+
+    def test_since_is_never_old_on_the_real_history(self):
+        snaps, held = E.load_posting_snapshots()
+        today = snaps[-1][0]
+        for name in snaps[-1][1]:
+            t = E.postings_trend(snaps, held, name, today)
+            if t["since"]:
+                self.assertLess((today - date.fromisoformat(t["since"])).days, 90, name)
+
+    def test_funding_summary(self):
+        for stage, total, want in [
+            ("Series B", "$120M", "Series B company. $120M raised to date."),
+            ("Series E", "~$250M", "Series E company. About $250M raised to date."),
+            ("Series F", "$600M+", "Series F company. At least $600M raised to date."),
+            ("Seed", "", "Seed-stage company."),
+            ("Series A", "Undisclosed", "Series A company."),
+            ("Public (Tokyo)", "", "Public company (Tokyo)."),
+            ("IPO", "$80M", "Public company. $80M raised to date."),
+            ("Undisclosed", "$45M", "$45M raised to date. Funding stage not disclosed."),
+            ("Undisclosed", "Undisclosed", "Funding stage not disclosed."),
+            ("Series D+", "$236M (incl. $36M SIF grant Aug 2025)", "Series D+ company. Raised to date, as recorded: $236M (incl. $36M SIF grant Aug 2025)."),
+            ("Series A", "$50M+ (reportedly raising $500M at $3B+)", "Series A company."),
+            ("Private", "Undisclosed (funded by a founder)", "Private company."),
+            ("", "", ""),
+        ]:
+            self.assertEqual(E.funding_summary(stage, total), want, (stage, total))
+
+    def test_every_company_with_a_stage_gets_a_funding_line(self):
+        db, _, _ = E.load_database()
+        for name, rec in db.items():
+            if rec["fundingStage"]:
+                self.assertTrue(E.funding_summary(rec["fundingStage"], rec["totalRaised"]), name)
 
     def test_a_changed_job_board_is_not_a_trend(self):
         self.assertTrue(self.trend("Moved")["boardChanged"], "30 postings to 2 is a changed board, as in calc_pulse.py")
@@ -411,15 +456,18 @@ class EmployerCard(unittest.TestCase):
         self.assertEqual(E.compact_card(None), 0)
         card = {"about": "Builds things.", "field": "Launch", "founded": 2017, "hq": "Costa Mesa, CA", "ticker": "",
                 "lastRound": {"round": "Series C", "amount": "$375M", "month": "2026-11"}, "backers": ["A", "B"], "backersTotal": 7,
-                "postings": {"now": 80, "nowDate": "2026-11-16", "then": 50, "thenDate": "2026-08-31", "since": "2026-07-31", "boardChanged": False}}
+                "postings": {"now": 80, "nowDate": "2026-11-16", "then": 50, "thenDate": "2026-08-31", "since": "2026-07-31", "boardChanged": False},
+                "funding": "Series C company. $500M raised to date."}
         row = E.compact_card(card)
         self.assertEqual(len(row), len(E.CARD_FIELDS))
         self.assertEqual(row, ["Builds things.", "Launch", 2017, "Costa Mesa, CA", "", ["Series C", "$375M", "2026-11"], ["A", "B"], 7,
-                               [80, "2026-11-16", 50, "2026-08-31", 0]])
+                               [80, "2026-11-16", 50, "2026-08-31", 0], ""], "a dated round is shown on its own")
         card["lastRound"] = None
         card["postings"] = {"now": 9, "nowDate": "2026-11-16", "then": None, "thenDate": None, "since": "2026-09-30", "boardChanged": False}
         row = E.compact_card(card)
-        self.assertEqual((row[5], row[8]), (0, [9, "2026-11-16", -1, "2026-09-30", 0]))
+        self.assertEqual((row[5], row[8], row[9]), (0, [9, "2026-11-16", -1, "2026-09-30", 0], "Series C company. $500M raised to date."))
+        card["postings"]["since"] = None
+        self.assertEqual(E.compact_card(card)[8], [9, "2026-11-16", -1, "", 0])
         card["postings"] = None
         self.assertEqual(E.compact_card(card)[8], 0)
 

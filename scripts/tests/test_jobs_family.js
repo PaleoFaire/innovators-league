@@ -162,5 +162,19 @@ test('plain words for miles and dates', () => {
   assert.strictEqual(L.plainDate('soon'), 'soon');
 });
 
+test('card: funding line', () => {
+  assert.deepStrictEqual(L.fundingLine(['Series C', '$375M', '2026-11'], ''), ['Last funding round', 'Series C, $375M, November 2026']);
+  assert.deepStrictEqual(L.fundingLine(0, 'Series B company. $120M raised to date.'), ['Funding', 'Series B company. $120M raised to date.']);
+  assert.ok(!/no public funding round/i.test(fs.readFileSync(path.join(ROOT, 'jobs.js'), 'utf8')));
+});
+test('card: 90-day line', () => {
+  assert.strictEqual(L.trendText([80, '2026-11-16', 50, '2026-08-31', 0]), 'Up by 30: 50 open job postings on 31 Aug 2026, 80 on 16 Nov 2026.');
+  assert.strictEqual(L.trendText([5, '2026-11-16', 9, '2026-08-31', 0]), 'Down by 4: 9 open job postings on 31 Aug 2026, 5 on 16 Nov 2026.');
+  assert.strictEqual(L.trendText([9, '2026-12-21', -1, '2026-10-31', 0]), '9 open job postings on 21 Dec 2026. Counting began on 31 Oct 2026, so there is no 90-day change to show yet.');
+  assert.strictEqual(L.trendText([2642, '2026-12-21', -1, '', 0]), '2,642 open job postings on 21 Dec 2026. We have no count from about 90 days earlier to compare.');
+  assert.ok(/too sharply/.test(L.trendText([2, '2026-11-16', 30, '2026-08-31', 1])));
+  assert.ok(/No count/.test(L.trendText(0)));
+});
+
 console.log(passed + ' passed, ' + failed + ' failed');
 process.exit(failed ? 1 : 0);
