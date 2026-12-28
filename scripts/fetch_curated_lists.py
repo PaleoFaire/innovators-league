@@ -21,9 +21,9 @@ How it works
 ────────────
 Each source declares how to get a list of company names out of its page. Most
 modern directories are Next.js apps that server-render their whole dataset into
-the HTML, so a plain fetch beats a headless browser: no JS, no scrolling, no
-pagination. `buildlist` parses the Next flight payload; add new sources by
-writing a small extractor and registering it in SOURCES.
+the HTML, so a plain fetch beats a headless browser: no JS, no scrolling.
+`buildlist` parses the Next flight payload; add new sources by writing a small
+extractor and registering it in SOURCES.
 
 Sources move. In Sept 2026 buildlist turned its homepage into a jobs board and
 moved the directory to /companies, and the extractor kept "succeeding" with
@@ -31,6 +31,12 @@ zero rows for two weekly runs. A source that suddenly parses nothing, or under
 half of the previous run's count, is now treated as broken: its last good data
 is kept, the error is recorded, and the script exits non-zero so the Action
 goes red instead of quietly reporting "0 listed".
+
+In Dec 2026 buildlist moved again: /companies now shows 50 companies a page,
+without founders, founding years or careers links. `read_buildlist` walks the
+pages and checks the count against the total BuildList states. Founders and the
+founding year then come from a company's own page, fetched only for the few
+that we do not track and that pass the rest of the bar.
 
 Matching uses a suffix-stripping stem so "Varda Space" resolves to
 "Varda Space Industries" and "Helion Energy" to "Helion", and it honours
@@ -42,9 +48,9 @@ HQ cross-check (report only)
 ────────────────────────────
 BuildList carries each company's location_city and metro. Every run that reads
 BuildList also lists the COMPANIES records whose state, country or city
-disagrees with it, matched by website domain first (BuildList publishes no
-website, so the domain comes from its careers link when that is on the
-company's own site), then by exact name. Known-stale BuildList rows are in
+disagrees with it, matched by website domain first (from its careers link,
+when that is on the company's own site; the directory pages have carried none
+since Dec 2026), then by exact name. Known-stale BuildList rows are in
 HQ_IGNORE. The list is for a human to check; nothing is applied.
 
 Output
@@ -69,6 +75,7 @@ import json
 import re
 import subprocess
 import sys
+import time
 import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
@@ -122,6 +129,8 @@ UA = "InnovatorsLeague-Bot/1.0 (+https://innovatorsleague.com; research)"
 # A source that parses fewer than this share of its previous run's count is
 # treated as broken (page moved or layout changed), not as companies vanishing.
 MIN_KEEP = 0.5
+PAUSE = 0.5              # seconds between requests to the same site
+BUILDLIST_MAX_PAGES = 60
 
 # buildlist sector -> our SECTORS taxonomy. Anything not here is out of scope
 # (AI App, AI Research, Fintech, Public Services, Education, Supply Chain).
@@ -427,35 +436,80 @@ def hq_crosscheck(bl_rows: list[dict], rows: list[dict], collisions: dict[str, s
 
 # ── source extractors ────────────────────────────────────────────────────
 
-def extract_buildlist(html: str) -> list[dict]:
-    """buildlist.xyz server-renders its full dataset into the Next flight payload."""
-    t = html.replace('\\"', '"').replace("\\\\", "\\")
-    out, seen = [], set()
-    pat = re.compile(r'\{"name":"((?:[^"\\]|\\.)*)","slug":"([^"]*)"([\s\S]{0,1400}?)"status":"([^"]*)"')
-    for m in pat.finditer(t):
-        name, slug, body, status = m.group(1), m.group(2), m.group(3), m.group(4)
-        if slug in seen:
-            continue
-        seen.add(slug)
+def fetch(url: str) -> str:
+    """GET with a polite retry: a 429 or 5xx is a busy server, not a moved page."""
+    for pause in (0, 4, 10, 20):
+        time.sleep(pause)
+        r = requests.get(url, timeout=30, headers={"User-Agent": UA})
+        if r.status_code not in (429, 500, 502, 503, 504):
+            break
+    r.raise_for_status()
+    return r.text
 
-        def f(k: str) -> str:
-            r = re.search(r'"' + k + r'":"((?:[^"\\]|\\.)*)"', body)
-            return r.group(1).replace("\\u0026", "&") if r else ""
 
-        # careers_url sits after "status" in the record; the job board is the most
-        # reliable place to confirm a company's real HQ during review.
-        tail = t[m.end():m.end() + 600].split("}", 1)[0]
-        careers = re.search(r'"careers_url":"((?:[^"\\]|\\.)*)"', tail)
+def _flight(html: str) -> str:
+    """The text of a Next.js page's flight payload, with its string escapes undone."""
+    chunks = re.findall(r'self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)', html)
+    return "".join(json.loads(c) for c in chunks)
 
-        out.append({
-            "name": name.replace("\\u0026", "&"), "status": status,
-            "sector": f("sector"), "tagline": f("tagline"), "founders": f("founders"),
-            "city": f("location_city"), "metro": f("metro"), "founded": f("founded_date"),
-            "round": f("last_round"), "raised": re.sub(r"^\$\$", "$", f("total_raised")),
-            "last_round_date": f("last_round_date"),
-            "careers_url": careers.group(1).replace("\\u0026", "&") if careers else "",
-        })
-    return out
+
+def _flight_json(html: str, key: str):
+    """The JSON value stored under `key` in the flight payload, or None."""
+    t = _flight(html)
+    i = t.find(f'"{key}":' + "{")
+    return json.JSONDecoder().raw_decode(t, i + len(key) + 3)[0] if i >= 0 else None
+
+
+def _buildlist_row(r: dict) -> dict:
+    """One BuildList company. The directory and a company's own page use the same
+    keys, but only the page has founders, founded_date, metro, status and links."""
+    def f(k: str) -> str:
+        v = r.get(k)
+        v = "" if v is None else str(v).strip()
+        # Flight escapes a leading "$" as "$$"; any other "$..." is a reference.
+        return v[1:] if v.startswith("$$") else "" if v.startswith("$") else v
+    return {
+        "name": f("name"), "slug": f("slug"), "status": f("status"),
+        "sector": f("sector"), "tagline": f("tagline"), "founders": f("founders"),
+        "city": f("location_city"), "metro": f("metro"), "founded": f("founded_date"),
+        "round": f("last_round"), "raised": f("total_raised"),
+        "last_round_date": f("last_round_date"), "careers_url": f("careers_url"),
+        "website": f("url").rstrip("/"),
+    }
+
+
+def extract_buildlist(html: str) -> tuple[list[dict], int]:
+    """(companies on this page of the directory, companies BuildList says it lists)."""
+    d = _flight_json(html, "directory") or {}
+    return [_buildlist_row(r) for r in d.get("rows") or []], int(d.get("total") or 0)
+
+
+def read_buildlist(url: str) -> list[dict]:
+    """The whole directory, page by page.
+
+    BuildList states its own total, so a short read is an error here and never
+    a quiet success: that is how a page-one-only read would otherwise look.
+    """
+    rows, total = extract_buildlist(fetch(url))
+    pages = -(-total // len(rows)) if rows else 0
+    seen = {r["slug"] for r in rows}
+    for page in range(2, min(pages, BUILDLIST_MAX_PAGES) + 1):
+        time.sleep(PAUSE)
+        for r in extract_buildlist(fetch(f"{url}?page={page}"))[0]:
+            if r["slug"] not in seen:
+                seen.add(r["slug"])
+                rows.append(r)
+    if rows and len(rows) < total * 0.95:
+        raise ValueError(f"read {len(rows)} of the {total} companies BuildList says it lists")
+    return rows
+
+
+def buildlist_detail(c: dict) -> dict:
+    """Founders, founding year and website, from the company's own BuildList page."""
+    d = _flight_json(fetch(f"https://buildlist.xyz/{c['slug']}"), "company")
+    if not d or d.get("slug") != c["slug"]:
+        raise ValueError("no company record on the page")
+    return {k: v for k, v in _buildlist_row(d).items() if v}
 
 
 def extract_blackflag(html: str) -> list[dict]:
@@ -505,7 +559,9 @@ def extract_blackflag(html: str) -> list[dict]:
 
 SOURCES = {
     # The directory lives at /companies since Sept 2026; "/" is now a jobs board.
-    "buildlist": {"url": "https://buildlist.xyz/companies", "extract": extract_buildlist,
+    # robots.txt allows these pages; it disallows /api/ and /jobs/openings/.
+    "buildlist": {"url": "https://buildlist.xyz/companies", "read": read_buildlist,
+                  "detail": buildlist_detail,
                   "note": "Curated directory of companies building the future (Ryan & Christian)"},
     "blackflag": {"url": "https://www.blackflag.vc/100-2", "extract": extract_blackflag,
                   "note": "Black Flag VC's 100 — defense/frontier, high precision (57% already tracked)"},
@@ -517,12 +573,8 @@ def has_raise(c: dict) -> bool:
     return bool(r) and r.lower() != "undisclosed"
 
 
-def in_scope(c: dict) -> tuple[bool, str]:
-    """The quality bar. Returns (keep, reason_if_rejected).
-
-    Derived from auditing the first 192 candidates by hand. Each rule below
-    removed something that genuinely did not belong.
-    """
+def listing_bar(c: dict) -> tuple[bool, str]:
+    """The part of the bar that a directory row alone can answer."""
     if c.get("sector") not in SECTOR_MAP:
         return False, "sector out of scope"
     if c.get("round") == "Public":
@@ -531,6 +583,20 @@ def in_scope(c: dict) -> tuple[bool, str]:
         return False, "megacap / mega-private, deliberately untracked"
     if SOFT_ALWAYS.search(c.get("tagline") or ""):
         return False, "software or services outside hard tech"
+    return True, ""
+
+
+def in_scope(c: dict) -> tuple[bool, str]:
+    """The quality bar. Returns (keep, reason_if_rejected).
+
+    Derived from auditing the first 192 candidates by hand. Each rule here and
+    in listing_bar removed something that genuinely did not belong.
+    """
+    keep, why = listing_bar(c)
+    if not keep:
+        return keep, why
+    if c.get("_unread"):
+        return False, "company page not read this week, will be retried"
     if not (c.get("founders") or "").strip():
         return False, "no named founders"
 
@@ -571,9 +637,7 @@ def main() -> int:
     for key, src in targets.items():
         print(f"→ {key}: {src['url']}", flush=True)
         try:
-            r = requests.get(src["url"], timeout=30, headers={"User-Agent": UA})
-            r.raise_for_status()
-            rows = src["extract"](r.text)
+            rows = src["read"](src["url"]) if "read" in src else src["extract"](fetch(src["url"]))
         except Exception as e:                                    # noqa: BLE001
             keep_last_good(key, str(e))
             continue
@@ -586,15 +650,30 @@ def main() -> int:
 
         if key == "buildlist":
             buildlist_rows = rows
-        missing = []
+        missing, looked_up, unread = [], 0, []
         for c in rows:
             if is_tracked(c["name"], exact, stems, collisions):
                 continue
+            if "detail" in src and listing_bar(c)[0]:
+                looked_up += 1
+                try:
+                    c.update(src["detail"](c))
+                except (requests.RequestException, ValueError) as e:
+                    c["_unread"] = True
+                    unread.append(f"{c['name']} ({type(e).__name__})")
+                time.sleep(PAUSE)
             shared = person_set(c.get("founders", "")) & people.keys()
             if shared:                      # same founder = same company, renamed
                 c["_dupe_of"] = people[sorted(shared)[0]]
                 continue
             missing.append(c)
+        if looked_up:
+            print(f"   {looked_up} company pages read for founders"
+                  + (f", {len(unread)} failed: {', '.join(unread[:10])}" if unread else ""))
+        if len(unread) > max(3, looked_up * 0.2):
+            keep_last_good(key, f"{len(unread)} of {looked_up} company pages could not be read; "
+                                "their layout or URL has probably changed")
+            continue
         candidates, rejected = [], {}
         for c in missing:
             keep, why = in_scope(c)

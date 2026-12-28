@@ -179,8 +179,11 @@ FUNDS = {
     "Riot": dict(name="Riot Ventures", short="Riot", investor="Riot Ventures", alias=r"riot",
                  kind="links", urls=["https://riot.vc/"], discover=True),
     "Silent": dict(name="Silent Ventures", short="Silent", investor="Silent Ventures",
-                   alias=r"silent ventures", kind="links", urls=["https://silentvc.com/"],
-                   discover=True, note="Squarespace; 77% overlap in the Sept 2026 hand scan"),
+                   alias=r"silent ventures", kind="links",
+                   urls=["https://www.silentvc.com/portfolio"], discover=True,
+                   # Solestial's card links to York, which bought it in June 2026.
+                   skip=("yorkspacesystems.com",),
+                   note="Full list on /portfolio since Oct 2026; the homepage shows about 15"),
     "Pax Ventures": dict(name="Pax Ventures", short=None, investor="Pax Ventures", alias=r"\bpax\b",
                          kind="links", urls=["https://www.pax.vc/"], discover=True),
     "Prime Movers Lab": dict(name="Prime Movers Lab", short="Prime Movers Lab",
@@ -205,8 +208,9 @@ FUNDS = {
                         alias=r"caffeinated", kind="links",
                         urls=["https://caffeinatedcapital.com/"], discover=True),
     "8090 Industries": dict(name="8090 Industries", short=None, investor="8090 Industries",
-                            alias=r"8090", kind="links", urls=["https://8090industries.com/"],
-                            discover=True),
+                            alias=r"8090", kind="links",
+                            urls=["https://8090industries.com/companies/"], discover=True,
+                            note="The homepage lists news, not holdings"),
     "Harpoon": dict(name="Harpoon Ventures", short="Harpoon", investor="Harpoon Ventures",
                     alias=r"harpoon", kind="slugs", urls=["https://harpoon.vc/portfolio/"],
                     discover=True, note="Subpage slugs only"),
@@ -282,7 +286,7 @@ SKIP_DOMAINS = (
     "hs-scripts.com", "segment.com", "mixpanel.com", "hotjar.com", "cloudinary.com",
     "carta.com", "goo.gl", "energy.gov", "fundpanel.io", "blackflag.vc", "silentcapital.vc",
     "hanoverpark.com", "playground.vc", "studiopaloalto.com", "rippling.com",
-    "generation.space", "wixstatic.com", "parastorage.com", "webflow.com", "webflow.io",
+    "generation.space", "dd.nyc", "wixstatic.com", "parastorage.com", "webflow.com", "webflow.io",
 )
 
 # A candidate has to look like it makes something. Software holdings of
@@ -710,7 +714,9 @@ def extract_cards_lux(fund: dict) -> list[dict]:
 
 
 def extract_links(fund: dict) -> list[dict]:
-    """Every outbound link on the page is a holding; the anchor gives the name."""
+    """Every outbound link on the page is a holding; the anchor gives the name.
+    Not when the link is known to lead elsewhere: the fund's own `skip` list, or
+    an "(acquired)" card, which points at the buyer."""
     out, seen = [], set()
     for url in fund["urls"]:
         html = get(url).text
@@ -718,7 +724,8 @@ def extract_links(fund: dict) -> list[dict]:
         for m in re.finditer(r'<a\b([^>]*)href="(https?://[^"#?]+)"([^>]*)>(.*?)</a>', html, re.S | re.I):
             href, attrs, inner = m.group(2), m.group(1) + m.group(3), m.group(4)
             d = dom(href)
-            if not d or d == fd or d.endswith("." + fd) or skip_domain(d) or d in seen:
+            if not d or d == fd or d.endswith("." + fd) or skip_domain(d) or d in seen \
+                    or d in fund.get("skip", ()):
                 continue
             name = ""
             for pat in (r'aria-label="([^"]+)"', r'\btitle="([^"]+)"'):
@@ -731,6 +738,8 @@ def extract_links(fund: dict) -> list[dict]:
                         if a and not re.search(r"(?i)logo|image|icon|arrow", a)]
                 name = alts[0] if alts else first_segment(inner)
             name = tidy_name(name)
+            if re.search(r"(?i)\(acquired\b", name):
+                continue
             if not name or name.lower() in JUNK_NAMES or name.lower().startswith(("http", "www.")) \
                     or len(name) > 60:
                 name = ""                               # resolved later from the company's own site

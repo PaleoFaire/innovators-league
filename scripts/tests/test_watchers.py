@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Offline tests for the name-collision guard, the BuildList HQ cross-check
-(scripts/fetch_curated_lists.py) and the job-board adapters in
+Offline tests for the name-collision guard, the BuildList reader and HQ
+cross-check (scripts/fetch_curated_lists.py) and the adapters in
 scripts/fetch_vc_portfolio_watcher.py.
 
     python3 scripts/tests/test_watchers.py        # plain runner, exit 1 on failure
@@ -9,7 +9,8 @@ scripts/fetch_vc_portfolio_watcher.py.
 
 No network and no Node: the adapters are fed canned API responses shaped like
 the ones Getro, Consider, jobs.a16z.com and sequoiacap.com returned on
-7 Oct 2026, and the database is a handful of fixture rows. The live
+7 Oct 2026 and BuildList on 28 Dec 2026, and the database is a handful of
+fixture rows. The live
 data/name_collisions.json is used, since that file is what is under test.
 """
 
@@ -121,6 +122,88 @@ def test_hq_crosscheck_never_writes():
     check(after, before, "hq_crosscheck() is pure; only main() writes the report, never data.js")
 
 
+# ── BuildList: a paged directory plus one page per company ───────────────
+
+def flight_page(key, obj):
+    """A Next.js page whose flight payload stores `obj` under `key`."""
+    text = '14:["$","$L22",null,{"' + key + '":' + json.dumps(obj) + '}]\n'
+    half = len(text) // 2                                     # payloads arrive in several chunks
+    return "".join(f"<script>self.__next_f.push([1,{json.dumps(t)}])</script>" for t in (text[:half], text[half:]))
+
+
+def bl_row(name, **kw):
+    return {"name": name, "slug": name.lower().replace(" ", "-"), "sector": "Robotics", "last_round": "Seed",
+            "total_raised": "$$12M", "tagline": "Builds robots.", "location_city": "Austin, TX", **kw}
+
+
+def with_pages(pages, fn):
+    """Run fn with fetch() answering from {url: html}; returns (result, urls asked for)."""
+    asked, saved = [], (fc.fetch, fc.time.sleep)
+
+    def fetch(url):
+        asked.append(url)
+        return pages[url]
+    fc.fetch, fc.time.sleep = fetch, lambda s: None
+    try:
+        return fn(), asked
+    finally:
+        fc.fetch, fc.time.sleep = saved
+
+
+BL = "https://buildlist.xyz/companies"
+
+
+def test_buildlist_reads_every_page():
+    rows = [bl_row(n) for n in ("Alpha", "Bravo", "Charlie", "Delta", "Echo")]
+    pages = {BL: flight_page("directory", {"rows": rows[:2], "total": 5}),
+             f"{BL}?page=2": flight_page("directory", {"rows": [rows[1], rows[2], rows[3]], "total": 5}),
+             f"{BL}?page=3": flight_page("directory", {"rows": rows[4:], "total": 5})}
+    got, asked = with_pages(pages, lambda: fc.read_buildlist(BL))
+    check([r["name"] for r in got], ["Alpha", "Bravo", "Charlie", "Delta", "Echo"], "all pages, repeats dropped")
+    check(asked, [BL, f"{BL}?page=2", f"{BL}?page=3"], "stops at the last page")
+
+
+def test_buildlist_short_read_is_an_error():
+    # The Dec 2026 failure: page one alone looked like a whole directory.
+    empty = flight_page("directory", {"rows": [], "total": 4})
+    pages = {BL: flight_page("directory", {"rows": [bl_row("Alpha"), bl_row("Bravo")], "total": 4}),
+             f"{BL}?page=2": empty}
+    try:
+        with_pages(pages, lambda: fc.read_buildlist(BL))
+    except ValueError as e:
+        check(str(e), "read 2 of the 4 companies BuildList says it lists", "says how much is missing")
+    else:
+        raise AssertionError("a half-read directory was accepted")
+    check(with_pages({BL: "<html></html>"}, lambda: fc.read_buildlist(BL))[0], [], "new layout = nothing, not a crash")
+
+
+def test_buildlist_values():
+    row = bl_row("Quote Co", tagline='Builds "smart" pumps \\ valves.', last_round="$undefined", total_raised=None)
+    got, total = fc.extract_buildlist(flight_page("directory", {"rows": [row, bl_row("Alpha")], "total": 2}))
+    check(total, 2, "stated total")
+    check(got[0]["tagline"], 'Builds "smart" pumps \\ valves.', "quotes and backslashes survive")
+    check((got[0]["round"], got[0]["raised"], got[1]["raised"]), ("", "", "$12M"), "references dropped, $$ unescaped")
+
+
+def test_buildlist_company_page_supplies_founders():
+    page = flight_page("company", {**bl_row("Alpha"), "founders": "Ann Example, Bo Sample", "founded_date": "2023",
+                                   "url": "https://alpha.example/", "similar_companies": [{"slug": "bravo"}]})
+    url = "https://buildlist.xyz/alpha"
+    got, _ = with_pages({url: page}, lambda: fc.buildlist_detail({"slug": "alpha"}))
+    check((got["founders"], got["founded"], got["website"]),
+          ("Ann Example, Bo Sample", "2023", "https://alpha.example"), "founders, year and website")
+    c = {**fc._buildlist_row(bl_row("Alpha")), **got}
+    check(fc.in_scope(c), (True, ""), "passes the bar once the page is read")
+    check(fc.in_scope({**c, "founders": "", "_unread": True}),
+          (False, "company page not read this week, will be retried"), "an unread page is not 'no founders'")
+    try:
+        with_pages({url: flight_page("company", bl_row("Bravo"))}, lambda: fc.buildlist_detail({"slug": "alpha"}))
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("another company's page was accepted")
+
+
 # ── VC watcher adapters (canned responses) ───────────────────────────────
 
 class FakeResponse:
@@ -215,6 +298,20 @@ def test_cos_json_adapter_keeps_current_investments_only():
     check(rows[0]["blurb"], "Robotics for manufacturing. Builds an automated factory", "tag + text blurb")
     check(with_fakes(get=lambda url, session=None, **kw: FakeResponse(text="<html></html>"))(
         lambda: w.extract_cos_json(w.FUNDS["Red Glass"]))(), [], "no COS block = nothing, not a crash")
+
+
+def test_links_adapter_skips_links_that_lead_to_an_acquirer():
+    def read(fund, page):
+        return [(r["name"], r["domain"]) for r in with_fakes(
+            get=lambda url, session=None, **kw: FakeResponse(text=page))(lambda: w.extract_links(w.FUNDS[fund]))()]
+    check(read("Silent", '<a href="https://www.saronic.com/"><h3>Saronic</h3><p>Autonomous vessels</p></a>'
+                         '<a href="https://www.yorkspacesystems.com/"><h3>Solestial</h3><p>Solar cells</p></a>'
+                         '<a href="https://www.silentvc.com/team">Team</a>'),
+          [("Saronic", "saronic.com")], "Solestial's link to York is not a York holding")
+    check(read("8090 Industries", '<a href="https://www.nscale.com/"><img alt="AIP (acquired)"></a>'
+                                  '<a href="https://www.nscale.com"><img alt="Nscale"><h4>Nscale</h4></a>'
+                                  '<a href="https://dd.nyc/?utm_source=8090industries.com">DD.NYC</a>'),
+          [("Nscale", "nscale.com")], "an acquired card never names the buyer; the site's designer is no holding")
 
 
 def test_portfolio_cards_adapter_reads_h3_names():
