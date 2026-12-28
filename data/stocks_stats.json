@@ -11,13 +11,13 @@
     "space": {
       "gainers": 2,
       "losers": 6,
-      "avg_change": 0.64,
+      "avg_change": 0.68,
       "count": 8
     },
     "autonomous": {
       "gainers": 4,
       "losers": 3,
-      "avg_change": -0.81,
+      "avg_change": -0.99,
       "count": 7
     },
     "nuclear": {
@@ -74,14 +74,14 @@
       3.02
     ],
     [
+      "9348.T",
+      "ispace",
+      2.57
+    ],
+    [
       "QBTS",
       "D-Wave Quantum",
       2.4
-    ],
-    [
-      "NNE",
-      "Nano Nuclear Energy",
-      2.33
     ]
   ],
   "topLosers": [
@@ -108,8 +108,8 @@
     [
       "IDEAFORGE.NS",
       "ideaForge",
-      -7.88
+      -8.21
     ]
   ],
-  "lastUpdated": "2026-12-28 05:01:43"
+  "lastUpdated": "2026-12-28 05:58:07"
 }
