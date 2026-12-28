@@ -25,9 +25,13 @@ Per job it adds:
   companyRecentlyRaised a round in data/deals_auto.json or data.js
                         FUNDING_TRACKER within the last 90 days
   il30                  company is on the INNOVATORS_LEAGUE_30 list
-  clearanceLikely       title, or ATS description when fetched, says an
-                        active / TS-SCI / Secret clearance is required
-  usPersonLikely        description says U.S. person / ITAR
+  wording               what the posting asks for, in its own sentence:
+                        "now" (must hold a security clearance), "able" (must
+                        be able to get one), "citizen" (US citizen or US
+                        person). From the title or the posting text; see
+                        read_wording() in job_labels.py
+  clearanceUnsorted, citizenUnsorted   old mixed flags of boards that have not
+                        been read since the wording was split
   trades, internSummer2027, generalApplication   shelf flags
   salaryMin/Max/Currency, salarySource   the fetcher's structured range, else
                         the ATS compensation block (Ashby, Lever), else the
@@ -77,7 +81,8 @@ Outputs:
   data/jobs_history.json       new postings per day per company (120 days),
                                the series behind the hiring-surge shelf
   data/jobs_desc_signals.json  description cache (written by the fetch pass):
-                               clearance / US-person / no-degree flags,
+                               clearance / citizenship / no-degree flags and
+                               the sentences behind them,
                                Greenhouse first_published, salary, deadline,
                                years
 
@@ -108,7 +113,7 @@ from collections import Counter, OrderedDict
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from job_labels import KIND_BY_FAMILY, SOFTWARE_SECTORS, job_level, level_from_years, names_a_trade, role_family, title_level, work_type  # noqa: F401
+from job_labels import KIND_BY_FAMILY, SOFTWARE_SECTORS, job_level, level_from_years, names_a_trade, role_family, read_wording, title_level, title_wording, WORDING, work_type  # noqa: F401
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -132,7 +137,7 @@ SURGE_WINDOW_DAYS = 14       # "hiring surge": postings in the last 14 days vs t
 SURGE_MIN_EXTRA = 5
 SURGE_RATIO = 1.5
 HISTORY_KEEP_DAYS = 120
-CACHE_VERSION = 4            # v4 re-reads pay and deadlines (see upgrade_v3_cache). Rows: [flags, firstPublished, salaryMin, salaryMax, currency, salaryKind, deadline, years]
+CACHE_VERSION = 4            # v4 re-reads pay and deadlines (see upgrade_v3_cache). Rows: [flags, firstPublished, salaryMin, salaryMax, currency, salaryKind, deadline, years, [quote keys, if any]]
 TODAY_FALLBACK = datetime.now(timezone.utc).date()
 
 
@@ -275,16 +280,6 @@ def _rx(pattern):
     return re.compile(pattern, re.I)
 
 
-CLEARANCE_TITLE = _rx(r"clearance|ts/sci|top secret|\bsecret\b|\bcleared\b|polygraph|\bsci\b|special programs|classified")
-CLEARANCE_DESC = _rx(
-    r"ts/sci|top[\s-]*secret|secret\s+(?:security\s+)?clearance"
-    r"|(?:active|current|existing)\s+(?:(?:dod|u\.?s\.?|us|government|doe)\s+)?(?:security\s+)?clearance"
-    r"|(?:hold|holds|holding|possess|possesses|possessing|maintain|maintains|maintaining)\s+(?:an?\s+)?(?:active\s+|current\s+)?(?:(?:dod|u\.?s\.?|us|government|doe)\s+)?(?:secret\s+|top\s+secret\s+)?(?:security\s+)?clearance"
-    r"|(?:security\s+)?clearance\s+(?:is\s+)?(?:required|mandatory)|requires?\s+(?:an?\s+)?(?:active\s+)?(?:(?:dod|u\.?s\.?|us|government)\s+)?(?:secret\s+)?(?:security\s+)?clearance"
-    r"|clearance[- ]required|cleared\s+(?:role|position|personnel|engineer|candidates?)|\bq\s+clearance|level\s+q\b|\bsci\s+clearance|polygraph"
-)
-US_PERSON_DESC = _rx(r"u\.?s\.?\s+(?:citizen|person|national)|\bitar\b|export[- ]control|permanent resident|green card")
-
 # "No degree required (likely)": the posting text says so in words, or names a high-school
 # diploma or GED as the schooling it asks for. Deliberately narrow. "Bachelor's degree or
 # equivalent experience" does NOT count, and a posting that also says a college degree is
@@ -311,8 +306,11 @@ DEGREE_REQUIRED_DESC = _rx(
 
 # Bumped when the description rules above change what a cached row can say. A board cached
 # under an older number is fetched again on the next description pass, so the new signal
-# fills in; --no-fetch never touches the cache. 2 = adds the no-degree flag (4).
-SIGNAL_RULES_VERSION = 2
+# fills in; --no-fetch never touches the cache. 2 = adds the no-degree flag (4). 3 = sorts the
+# clearance and citizenship wording into three kinds and keeps the sentence behind each (job_labels.py).
+SIGNAL_RULES_VERSION = 3
+SORTED_WORDING_FROM = 3      # rows of a board read under older rules hold one mixed clearance flag and no sentence
+SMALL_PRINT_SHARE = 0.9      # an old flag on this share of a company's postings (10 or more of them) is its small print
 
 SUMMER_2027 = _rx(r"summer\s*(?:20)?27\b|2027\s*summer|summer\s*'27")
 
@@ -1415,21 +1413,24 @@ def _plain(html_text):
     return re.sub(r"\s+", " ", t)
 
 
-def _signal_flags(text):
-    """Posting text -> 1 clearance | 2 US person | 4 no degree required (each "likely": read from prose)."""
-    flags = 0
-    if CLEARANCE_DESC.search(text):
-        flags |= 1
-    if US_PERSON_DESC.search(text):
-        flags |= 2
-    if no_degree_likely(text):
-        flags |= 4
+WORDING_FLAGS = {"now": 1, "citizen": 2, "able": 8}
+
+
+def _signal_flags(text, wording=None):
+    """Posting text -> 1 must hold a clearance now | 2 US citizen or US person | 4 no degree required | 8 must be able to get a clearance."""
+    flags = 4 if no_degree_likely(text) else 0
+    for kind in (read_wording(text) if wording is None else wording):
+        flags |= WORDING_FLAGS[kind]
     return flags
 
 
-def _signal_row(flags, first_published, salary, deadline, years):
+def _signal_row(markup, text, first_published, salary, deadline):
+    """One posting's cache row. The sentences behind the clearance and citizenship flags come last, in
+    WORDING order, and only when there are any; refresh_signal_cache() swaps them for short keys."""
     smin, smax, cur, kind = salary if salary else (0, 0, "", SAL_NONE)
-    return [flags, first_published, smin, smax, cur, kind, deadline, years]
+    wording = read_wording(markup)
+    row = [_signal_flags(text, wording), first_published, smin, smax, cur, kind, deadline, parse_years_experience(text)]
+    return row + [[wording.get(k, "") for k in WORDING]] if wording else row
 
 
 def extract_board_signals(kind, slug, data, today):
@@ -1443,13 +1444,13 @@ def extract_board_signals(kind, slug, data, today):
             deadline = (j.get("application_deadline") or "")[:10]
             if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", deadline):
                 deadline = parse_deadline(text, today)
-            out[f"gh-{slug}-{j.get('id')}"] = _signal_row(_signal_flags(text), fp if fp and fp < up else "",
-                                                           parse_salary_text(text), deadline, parse_years_experience(text))
+            out[f"gh-{slug}-{j.get('id')}"] = _signal_row(j.get("content", ""), text, fp if fp and fp < up else "",
+                                                           parse_salary_text(text), deadline)
     elif kind == "ab":
         for j in (data or {}).get("jobs", []):
             text = j.get("descriptionPlain") or _plain(j.get("descriptionHtml", ""))
-            out[f"ab-{slug}-{j.get('id')}"] = _signal_row(_signal_flags(text), "", ashby_compensation(j) or parse_salary_text(text),
-                                                           parse_deadline(text, today), parse_years_experience(text))
+            out[f"ab-{slug}-{j.get('id')}"] = _signal_row(j.get("descriptionHtml") or text, text, "",
+                                                           ashby_compensation(j) or parse_salary_text(text), parse_deadline(text, today))
     elif kind == "lv":
         if not isinstance(data, list):
             return None
@@ -1458,8 +1459,11 @@ def extract_board_signals(kind, slug, data, today):
             for lst in j.get("lists", []) or []:
                 parts.append(_plain(lst.get("content", "")))
             text = " ".join(parts)
-            out[f"lv-{slug}-{j.get('id')}"] = _signal_row(_signal_flags(text), "", lever_salary(j) or parse_salary_text(text),
-                                                           parse_deadline(text, today), parse_years_experience(text))
+            markup = "\n".join([j.get("description") or parts[0]]
+                               + [f"<h3>{x.get('text') or ''}</h3>{x.get('content') or ''}" for x in j.get("lists", []) or []]
+                               + ["<h3> </h3>" + (j.get("additional") or parts[1])])
+            out[f"lv-{slug}-{j.get('id')}"] = _signal_row(markup, text, "",
+                                                           lever_salary(j) or parse_salary_text(text), parse_deadline(text, today))
     else:
         return None
     return out
@@ -1495,6 +1499,32 @@ def fetch_board_signals(kind, slug, today):
     return None
 
 
+def quote_key(sentence, quotes):
+    """A short key for a sentence, kept once in the cache's quotes table; '' for no sentence."""
+    if not sentence:
+        return ""
+    key = hashlib.sha1(sentence.encode()).hexdigest()[:12]
+    quotes[key] = sentence
+    return key
+
+
+def posting_wording(title, row, quotes, sorted_board):
+    """-> ({kind: sentence}, old clearance flag, old citizenship flag) for one posting.
+
+    The title counts first. A board read under older rules has one mixed flag per posting and no
+    sentence: those come back separately, so the page can say no more than it knows.
+    """
+    wording = {}
+    if sorted_board and len(row) > 8:
+        wording = {k: quotes.get(key, "") for k, key in zip(WORDING, row[8]) if key and quotes.get(key)}
+    kind = title_wording(title)
+    if kind and not (kind == "now" and "able" in wording):   # "Top Secret Clearance" in the title, "eligible to obtain" in the text: the text is exact
+        wording.setdefault(kind, title)
+    clearance = "now" in wording or "able" in wording
+    old = 0 if sorted_board else int(row[0] or 0)
+    return wording, bool(old & 1) and not clearance, bool(old & 2)
+
+
 def board_needs_fetch(entry, ids_hash):
     """A cached board is fetched again when its postings changed or it was read under older rules."""
     entry = entry or {}
@@ -1511,6 +1541,7 @@ def refresh_signal_cache(jobs, cache, today, force=False, limit=None, workers=8)
             boards.setdefault(bk, []).append(j["id"])
     cache.setdefault("boards", {})
     cache.setdefault("jobs", {})
+    cache.setdefault("quotes", {})                      # key -> sentence; many postings of a company share one
     todo = []
     for bk, ids in sorted(boards.items()):
         key = f"{bk[0]}:{bk[1]}"
@@ -1538,6 +1569,8 @@ def refresh_signal_cache(jobs, cache, today, force=False, limit=None, workers=8)
             for jid in [k for k in cache["jobs"] if k.startswith(prefix)]:
                 del cache["jobs"][jid]
             for jid, row in res.items():
+                if len(row) > 8:
+                    row[8] = [quote_key(q, cache["quotes"]) for q in row[8]]
                 if row[0] or row[1] or row[5] or row[6] or row[7]:
                     cache["jobs"][jid] = row
             cache["boards"][key] = {"ids": h, "n": len(res), "sig": SIGNAL_RULES_VERSION}
@@ -1547,6 +1580,9 @@ def refresh_signal_cache(jobs, cache, today, force=False, limit=None, workers=8)
     live_ids = {j["id"] for j in jobs}
     for jid in [k for k in cache["jobs"] if k not in live_ids]:
         del cache["jobs"][jid]
+    used = {k for row in cache["jobs"].values() if len(row) > 8 for k in row[8]}
+    for k in [k for k in cache["quotes"] if k not in used]:
+        del cache["quotes"][k]
     print(f"[enrich]   fetched {ok} boards, {fail} failed, {len(cache['jobs'])} jobs with signals, salary, deadline or publish dates cached")
     return ok, fail
 
@@ -2090,8 +2126,9 @@ def enrich(today, fetch=True, force_fetch=False, fetch_limit=None):
         db_rec = db.get(comp["canonical"])
         metros = job_metros(j.get("location"), j.get("remote"), db_rec["location"] if db_rec else "")
         remote = bool(j.get("remote")) or "remote" in metros
-        clearance = bool(CLEARANCE_TITLE.search(title)) or bool(sig[0] & 1)
-        us_person = bool(sig[0] & 2)
+        bk = board_key(j)
+        read_now = bk and int(cache.get("boards", {}).get(f"{bk[0]}:{bk[1]}", {}).get("sig") or 1) >= SORTED_WORDING_FROM
+        wording, old_clearance, old_citizen = posting_wording(title, sig, cache.get("quotes", {}), read_now)
         # salary: the fetcher's structured range first, then the ATS compensation block (Ashby, Lever),
         # then the range written in the posting text. The first one that passes check_pay() is shown.
         sal_min, sal_max, sal_cur, sal_source, why = None, None, None, "", ""
@@ -2143,8 +2180,9 @@ def enrich(today, fetch=True, force_fetch=False, fetch_limit=None):
             "stale": bool(upd_days is not None and upd_days > STALE_DAYS),
             "companyRecentlyRaised": comp["raised"] is not None,
             "il30": comp["il30"],
-            "clearanceLikely": clearance,
-            "usPersonLikely": us_person,
+            "wording": wording,                         # {"now" | "able" | "citizen": the posting's own sentence}
+            "clearanceUnsorted": old_clearance,         # until the board is read again: some clearance wording, kind not known
+            "citizenUnsorted": old_citizen,             # ... or some citizenship or export-control wording
             "trades": trades,
             "internSummer2027": lvl == "intern" and bool(SUMMER_2027.search(title)),
             "generalApplication": fam == "general",
@@ -2155,6 +2193,14 @@ def enrich(today, fetch=True, force_fetch=False, fetch_limit=None):
             "places": spots,                            # rows of the places file for now; re-pointed below
             "groupKey": group_key(title),
         })
+
+    # an old, unsorted flag on nearly every posting of a company is its small print, not the job
+    for flag in ("clearanceUnsorted",):
+        flagged = Counter(x["company"] for x in out_jobs if x[flag])
+        for x in out_jobs:
+            total = companies[x["company"]]["jobs"]
+            if x[flag] and total >= 10 and flagged[x["company"]] >= SMALL_PRINT_SHARE * total:
+                x[flag] = False
 
     # deterministic order: newest first (undated last), then company, title, id
     out_jobs.sort(key=lambda x: (x["posted"] == "", x["company"].lower(), x["title"].lower(), x["id"]))
@@ -2209,7 +2255,12 @@ def enrich(today, fetch=True, force_fetch=False, fetch_limit=None):
         "withSalary": sum(1 for x in out_jobs if x["salaryMin"] or x["salaryMax"]),
         "stale": sum(1 for x in out_jobs if x["stale"]),
         "hardTech": sum(1 for x in out_jobs if x["isHardTech"]),
-        "clearance": sum(1 for x in out_jobs if x["clearanceLikely"]),
+        "clearance": sum(1 for x in out_jobs if "now" in x["wording"] or "able" in x["wording"] or x["clearanceUnsorted"]),
+        "clearanceNow": sum(1 for x in out_jobs if "now" in x["wording"]),
+        "clearanceAble": sum(1 for x in out_jobs if "able" in x["wording"]),
+        "clearanceUnsorted": sum(1 for x in out_jobs if x["clearanceUnsorted"]),
+        "citizen": sum(1 for x in out_jobs if "citizen" in x["wording"]),
+        "citizenUnsorted": sum(1 for x in out_jobs if x["citizenUnsorted"]),
         "il30": sum(1 for x in out_jobs if x["il30"]),
         "recentlyRaised": sum(1 for x in out_jobs if x["companyRecentlyRaised"]),
         "interns": sum(1 for x in out_jobs if x["level"] == "intern"),
@@ -2232,7 +2283,6 @@ def enrich(today, fetch=True, force_fetch=False, fetch_limit=None):
         "surgeJobs": sum(1 for x in out_jobs if x["groupPrimary"] and companies[x["company"]]["surge"]),
         "lastUpdated": stats.get("lastUpdated", ""),
         # family layer
-        "usPerson": sum(1 for x in out_jobs if x["usPersonLikely"]),
         "entryLevel": sum(1 for x in out_jobs if x["entryLevel"]),
         "noDegree": sum(1 for x in out_jobs if x["noDegreeLikely"]),
         "noDegreeBoards": sum(1 for b in cache.get("boards", {}).values() if int(b.get("sig") or 1) >= SIGNAL_RULES_VERSION),
@@ -2356,9 +2406,11 @@ def write_compact_js(enriched):
         if j["groupPrimary"]:
             row_index[j["id"]] = i
     job_rows = []
+    quote_rows = OrderedDict()                          # sentence -> its row in `quotes`
     for j in enriched["jobs"]:
-        flags = ((1 if j["remote"] else 0) | (2 if j["stale"] else 0) | (4 if j["clearanceLikely"] else 0)
-                 | (8 if j["usPersonLikely"] else 0) | (16 if j["trades"] else 0) | (32 if j["internSummer2027"] else 0)
+        flags = ((1 if j["remote"] else 0) | (2 if j["stale"] else 0) | (4 if "now" in j["wording"] else 0)
+                 | (4096 if "able" in j["wording"] else 0) | (8192 if j["clearanceUnsorted"] else 0)
+                 | (8 if "citizen" in j["wording"] else 0) | (16384 if j["citizenUnsorted"] else 0) | (16 if j["trades"] else 0) | (32 if j["internSummer2027"] else 0)
                  | (64 if j["generalApplication"] else 0)
                  | (128 if j["salarySource"].startswith("posting") else 0)
                  | (256 if j["salarySource"] in ("ats-hourly", "posting-hourly") else 0)
@@ -2377,6 +2429,7 @@ def write_compact_js(enriched):
             # appended for the family layer; older readers (company pages) stop at "deadline"
             -1 if not spots else (spots[0] if len(spots) == 1 else spots),
             j["roleTypeMask"],
+            [quote_rows.setdefault(j["wording"][k], len(quote_rows)) if k in j["wording"] else -1 for k in WORDING] if j["wording"] else 0,
         ])
     payload = OrderedDict([
         ("generated", enriched["generated"]),
@@ -2402,7 +2455,8 @@ def write_compact_js(enriched):
         ("places", [[p["name"], p["state"], p["lat"], p["lng"], 1 if p["approximate"] else 0] for p in enriched["places"]]),
         ("companyFields", ["name", "sector", "stage", "flags", "raisedAmount", "raisedRound", "raisedMonth", "fundingStage", "jobs", "canonical", "recent14", "prior14", "roles", "card"]),
         ("cardFields", CARD_FIELDS),
-        ("jobFields", ["id", "company", "title", "location", "posted", "url", "family", "level", "metros", "salaryMin", "salaryMax", "currency", "flags", "daysAgo", "updatedDaysAgo", "group", "deadline", "places", "roleTypes"]),
+        ("jobFields", ["id", "company", "title", "location", "posted", "url", "family", "level", "metros", "salaryMin", "salaryMax", "currency", "flags", "daysAgo", "updatedDaysAgo", "group", "deadline", "places", "roleTypes", "quotes"]),
+        ("quotes", list(quote_rows)),
         ("companies", comp_rows),
         ("jobs", job_rows),
     ])
@@ -2411,9 +2465,11 @@ def write_compact_js(enriched):
         "// Auto-generated by scripts/enrich_jobs.py — do not edit by hand.\n"
         f"// Generated {enriched['generated']} · {enriched['totals']['jobs']} jobs across {enriched['totals']['companies']} companies\n"
         "// Row layouts: see companyFields / jobFields. Company flags: 1=IL30 2=hard-tech 4=in database 8=hiring surge.\n"
-        "// Job flags: 1=remote 2=stale 4=clearance 8=US person 16=trades 32=summer-2027 intern 64=general application\n"
+        "// Job flags: 1=remote 2=stale 4=must hold a clearance 8=US citizen or US person 16=trades 32=summer-2027 intern 64=general application\n"
         "//   128=salary parsed from the posting text 256=salary annualised from an hourly rate (2,080 h) 512=level read from years of experience\n"
-        "//   1024=posting text says no college degree is required.\n"
+        "//   1024=posting text says no college degree is required 4096=must be able to get a clearance\n"
+        "//   8192=some clearance wording 16384=some citizenship or export wording (boards not yet read under the current rules: no sentence).\n"
+        "// quotes: 0, or the rows in `quotes` that say [must hold a clearance, able to get one, US citizen or US person]; -1 = says no such thing.\n"
         "// group: -1 for a role's primary row, else the index of the primary row this posting is a per-location clone of.\n"
         "// An empty url means the ATS default, rebuilt from the id on the page.\n"
         "// places: -1 none, a number (one town) or a list (several): indexes into `places` (placeFields).\n"
@@ -2447,7 +2503,7 @@ def print_summary(enriched):
     cov = enriched["coverage"]
     print(f"[enrich] {t['jobs']} jobs, {t['companies']} companies, generated {enriched['generated']}")
     print(f"[enrich] hard-tech {t['hardTech']} ({100*t['hardTech']//n}%) · stale {t['stale']} · remote {t['remote']} · salary {t['withSalary']}")
-    print(f"[enrich] clearance {t['clearance']} (description signals {t['descriptionSignals']}) · il30 {t['il30']} · recently raised {t['recentlyRaised']} · interns {t['interns']} (summer 2027: {t['summer2027']}) · trades {t['trades']}")
+    print(f"[enrich] clearance {t['clearance']}: must hold now {t['clearanceNow']}, able to get {t['clearanceAble']}, not yet sorted {t['clearanceUnsorted']} (description signals {t['descriptionSignals']}) · il30 {t['il30']} · recently raised {t['recentlyRaised']} · interns {t['interns']} (summer 2027: {t['summer2027']}) · trades {t['trades']}")
     other = cov["roleFamily"].get("other", 0)
     print(f"[enrich] role family resolved {100*(n-other)//n}% (other={other}); metro resolved {100*(n-cov['metroUnresolved'])//n}% (unresolved={cov['metroUnresolved']})")
     print("[enrich] families: " + ", ".join(f"{k}={v}" for k, v in sorted(cov["roleFamily"].items(), key=lambda kv: -kv[1])))
@@ -2464,7 +2520,7 @@ def print_summary(enriched):
     print(f"[enrich] default board (hard-tech, live roles): {t['boardRoles']} roles at {t['boardCompanies']} companies · by plain type: "
           + ", ".join(f"{k}={cov['roleTypeOnBoard'].get(k, 0)}" for k in order))
     print("[enrich] plain types, all postings: " + ", ".join(f"{k}={cov['roleType'].get(k, 0)}" for k in order)
-          + f" · entry level {t['entryLevel']} · US person likely {t['usPerson']}")
+          + f" · entry level {t['entryLevel']} · US citizen or US person wording {t['citizen']}, not yet sorted {t['citizenUnsorted']}")
     geo = enriched["geo"]
     print(f"[enrich] places: {t['withPlace']} of {t['jobs']} postings ({100*t['withPlace']//n}%) placed in {t['placeTowns']} towns "
           f"· places file: source={geo['source'] or 'missing'}, {geo['towns']} towns, {geo['zips']} ZIP codes")

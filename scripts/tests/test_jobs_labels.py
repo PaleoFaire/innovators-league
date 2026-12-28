@@ -8,9 +8,9 @@ clearance and citizenship. Every example the 28 December audit found wrong is a 
 Offline, standard library only; nothing is written to data/.
 """
 
-import re
 import sys
 import unittest
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -169,6 +169,100 @@ class Level(unittest.TestCase):
         self.assertEqual(E.parse_years_experience("0-1 years of experience"), 1)
         self.assertEqual(E.parse_years_experience("0 to 2 years of experience in assembly"), 1)
         self.assertEqual(E.parse_years_experience("2-5 years of experience"), 3)
+
+
+class ClearanceAndCitizenship(unittest.TestCase):
+    """Sentences are as companies write them on their job boards."""
+
+    def kinds(self, text):
+        return sorted(L.read_wording(text))
+
+    def test_must_hold_one_now(self):
+        for text in ["Currently possesses and is able to maintain an active U.S. Secret security clearance", "Active TS/SCI clearance",
+                     "Must hold an active U.S. Secret security clearance", "Active U.S. security clearance is required in advance of hire.",
+                     "Active Secret clearance with ability to obtain TS/SCI", "Secret Clearance or above required"]:
+            self.assertEqual(self.kinds(text), ["now"], text)
+
+    def test_must_be_able_to_get_one(self):
+        for text in ["Eligible to obtain and maintain an active U.S. Secret security clearance", "Active TS/SCI clearance, or ability to obtain one.",
+                     "This position requires successfully obtaining and maintaining a Top Secret Security Clearance as a condition of employment.",
+                     "Due to the nature of our work in the defence sector, candidates must be eligible to obtain and maintain the appropriate security clearance required for this position.",
+                     "Must have or be able to obtain and maintain an active DoD Secret Clearance", "Possess or obtain U.S. Government Security Clearance",
+                     "Desire to obtain and hold a U.S. Secret security clearance", "Eligible for U.S. Security Clearance."]:
+            self.assertEqual(self.kinds(text), ["able"], text)
+
+    def test_citizen_or_us_person(self):
+        for text in ["U.S. citizenship is required, due to program requirements", "Must be a U.S. Person due to required access to U.S. export-controlled information or facilities",
+                     "U.S. Citizenship, Lawful Permanent Residency, or Refugee/Asylee Status Required", "US person status required.", "Must be a US Citizen or Green Card holder"]:
+            self.assertEqual(self.kinds(text), ["citizen"], text)
+        self.assertEqual(self.kinds("Must be a U.S. citizen and able to obtain and maintain a U.S. Government security clearance"), ["able", "citizen"])
+
+    def test_small_print_and_other_uses_never_count(self):
+        for text in [
+            "Applicants have rights under Federal Employment Laws: Family and Medical Leave Act (FMLA), Equal Employment Opportunity (EEO), and the Employee Polygraph Protection Act (EPPA).",
+            "We consider all applicants without regard to race, religion, citizenship status, or status as a protected veteran.",
+            "Those with an active clearance will receive a 10% differential, up to an additional $20,000 annually, once officially briefed into a classified program.",
+            "An active clearance may provide the opportunity for you to work on sensitive SpaceX missions",
+            "Ability to obtain a Top Secret clearance is preferred.", "Eligibility for a security clearance is a plus.", "Security clearance is not required.",
+            "Knowledge of ITAR policies around hiring practices", "Familiarity with recruiting candidates requiring security clearances.",
+            "Work with customs brokers to resolve customs clearance issues.", "Check tool clearance and fit before machining.",
+            "Design custom brackets and ducting in NX — managing clearance, serviceability, and installation interfaces with neighboring systems.",
+            "Ability to lawfully access information and technology that is subject to US export controls", "Export Control", "US National Salary Range", "",
+        ]:
+            self.assertEqual(self.kinds(text), [], text)
+
+    def test_a_preferred_section_asks_for_nothing(self):
+        page = "<h3>Basic qualifications</h3><ul><li>%s</li></ul><h3>Preferred qualifications</h3><ul><li>%s</li></ul><p><strong>Additional requirements</strong></p><p>%s</p>"
+        self.assertEqual(self.kinds(page % ("5 years of welding", "Active Secret clearance", "Overtime as needed.")), [])
+        self.assertEqual(self.kinds(page % ("Active Secret clearance", "Polish", "Overtime as needed.")), ["now"])
+        self.assertEqual(self.kinds(page % ("5 years of welding", "Polish", "Must be able to obtain a Secret clearance.")), ["able"])
+
+    def test_the_quote_is_the_postings_own_sentence(self):
+        page = "<p>We build rockets. You must be a U.S. citizen. Lunch is free.</p>"
+        self.assertEqual(L.read_wording(page), {"citizen": "You must be a U.S. citizen."})
+        plainest = "<p>To conform to export rules, you must be a U.S. citizen, lawful permanent resident, or eligible to obtain the required authorizations.</p><li>U.S. citizenship is required, due to program requirements</li>"
+        self.assertEqual(L.read_wording(plainest)["citizen"], "U.S. citizenship is required, due to program requirements")
+
+    def test_a_long_quote_is_cut_and_never_sounds_stricter(self):
+        long = ("To conform to U.S. Government space technology export regulations, including the International Traffic in Arms Regulations (ITAR), you must be a U.S. citizen, lawful permanent "
+                "resident of the U.S., protected individual as defined by 8 U.S.C. 1324b(a)(3), or eligible to obtain the required authorizations from the U.S. Department of State.")
+        q = L.read_wording("<p>" + long + "</p>")["citizen"]
+        self.assertLessEqual(len(q), L.QUOTE_MAX)
+        self.assertIn("…", q)
+        self.assertIn("must be a U.S. citizen", q)
+        self.assertTrue(q.endswith("or eligible to obtain the required authorizations from the U.S. Department of State."), q)
+        self.assertLessEqual(len(L.quote("word " * 200)), L.QUOTE_MAX)
+
+    def test_titles(self):
+        for title, want in [("Mission Lead - USMC (Clearance Required)", "now"), ("Software Engineer - Top Secret Clearance (Starlink)", "now"), ("Data Center Technician (TS/SCI)", "now"),
+                            ("Mission Systems Radar Engineer, Clearance Eligible", "able"), ("Staff Product Manager, Clearance", ""), ("Engineer, Special Programs", ""),
+                            ("Customs Clearance Specialist", ""), ("Welder", "")]:
+            self.assertEqual(L.title_wording(title), want, title)
+
+    def test_from_the_board_to_the_card(self):
+        """A board's answer -> cache row -> posting: the sentence survives, and each sentence is stored once."""
+        body = "&lt;h3&gt;Requirements&lt;/h3&gt;&lt;ul&gt;&lt;li&gt;Active Secret clearance&lt;/li&gt;&lt;li&gt;U.S. citizenship required&lt;/li&gt;&lt;/ul&gt;"
+        boards = {"gh": {"jobs": [{"id": 1, "content": body}, {"id": 2, "content": body}, {"id": 3, "content": "Weld things."}]},
+                  "ab": {"jobs": [{"id": "x", "descriptionPlain": "x", "descriptionHtml": "<p>Active Secret clearance</p>"}]},
+                  "lv": [{"id": "y", "descriptionPlain": "", "lists": [{"text": "Nice to have", "content": "<li>Active Secret clearance</li>"},
+                                                                    {"text": "Requirements", "content": "<li>U.S. citizenship required</li>"}]}]}
+        rows = {}
+        for kind, data in boards.items():
+            rows.update(E.extract_board_signals(kind, "acme", data, date(2026, 12, 28)))
+        self.assertEqual(rows["gh-acme-1"][0], 1 | 2)
+        self.assertEqual(rows["gh-acme-1"][8], ["Active Secret clearance", "", "U.S. citizenship required"])
+        self.assertEqual(len(rows["gh-acme-3"]), 8)
+        self.assertEqual(rows["ab-acme-x"][8][0], "Active Secret clearance")
+        self.assertEqual(rows["lv-acme-y"][8], ["", "", "U.S. citizenship required"], "a wish list never raises a label")
+        quotes = {}
+        keyed = {jid: row[:8] + [[E.quote_key(q, quotes) for q in row[8]]] for jid, row in rows.items() if len(row) > 8}
+        self.assertEqual(len(quotes), 2)
+        wording, old_clearance, old_citizen = E.posting_wording("Welder", keyed["gh-acme-1"], quotes, True)
+        self.assertEqual(wording, {"now": "Active Secret clearance", "citizen": "U.S. citizenship required"})
+        self.assertEqual((old_clearance, old_citizen), (False, False))
+        # a board not read since the wording was split: the old flags, and no claim about which kind
+        self.assertEqual(E.posting_wording("Welder", [3, "", 0, 0, "", 0, "", 0], {}, False), ({}, True, True))
+        self.assertEqual(E.posting_wording("Engineer (Clearance Required)", [1, "", 0, 0, "", 0, "", 0], {}, False), ({"now": "Engineer (Clearance Required)"}, False, False))
 
 
 if __name__ == "__main__":

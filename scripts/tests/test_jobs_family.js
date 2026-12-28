@@ -152,6 +152,11 @@ test('address-bar state round trip', () => {
   assert.strictEqual(L.parseQuery('?' + L.buildQuery(anyDist)).within, 0);
   assert.ok(!L.buildQuery(Object.assign(L.defaultState(), { near: 'Austin, TX' })).includes('within'), '50 miles is the default');
 });
+test('every clearance and citizenship choice survives the address bar', () => {
+  [['clearance', ['only', 'hide', 'now', 'able', 'notnow']], ['citizen', ['only', 'hide']]].forEach(([k, all]) => all.forEach((v) =>
+    assert.strictEqual(L.parseQuery('?' + L.buildQuery(Object.assign(L.defaultState(), { [k]: v })))[k], v, k + ' ' + v)));
+  assert.strictEqual(L.parseQuery('?clearance=toString').clearance, '');
+});
 test('the browser location never goes into a link', () => {
   const me = Object.assign(L.defaultState(), { near: 'me', within: 25, plusremote: true });
   assert.strictEqual(L.buildQuery(me), '');

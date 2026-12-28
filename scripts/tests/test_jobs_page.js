@@ -40,7 +40,7 @@ function board(data, search, pages) {
   });
   handlers.DOMContentLoaded.forEach(f => f());
   for (let i = 1; i < (pages || 1); i++) handlers.click.forEach(f => f({ target: el('jb-more') }));
-  const cards = el('jb-list').innerHTML.split('<article ').slice(1).map(h => ({
+  const cards = el('jb-list').innerHTML.split('<article ').slice(1).map(h => ({ html: h,
     title: h.match(/class="jb-title"[^>]*>([^<]*)</)[1], company: h.match(/class="jb-company"[^>]*>([^<]*)</)[1]
   }));
   return { cards, count: el('jb-count').innerHTML, window };
@@ -94,6 +94,37 @@ test('choosing one company shows every one of its roles', () => {
 test('a page still fills when few employers are left', () => {
   const { cards } = board(fake([['A', same('2026-12-27', 18)], ['B', same('2026-12-26', 18)]]));
   assert.strictEqual(cards.length, 36);
+});
+
+// One posting per company, each with its own job flags and quotes
+function flagged(list) {
+  const data = fake(list.map((x, i) => ['Co ' + i, ['2026-12-27']]));
+  data.jobFields = ['id', 'company', 'title', 'location', 'posted', 'url', 'family', 'level', 'metros', 'salaryMin', 'salaryMax', 'currency', 'flags', 'daysAgo', 'updatedDaysAgo', 'group', 'deadline', 'places', 'roleTypes', 'quotes'];
+  data.quotes = ['Active Secret clearance', 'Able to get a "Secret" clearance <now>', 'U.S. citizenship required'];
+  data.jobs.forEach((j, i) => { j[12] = list[i][0]; j[17] = -1; j[18] = 0; j[19] = list[i][1]; });
+  return data;
+}
+
+test('clearance and citizenship: three labels, each with the sentence from the posting', () => {
+  const { cards } = board(flagged([[4, [0, -1, -1]], [4096, [-1, 1, -1]], [8, [-1, -1, 2]], [8192 | 16384, 0], [0, 0]]));
+  const [now, able, citizen, old, none] = cards.map(c => c.html);
+  assert.ok(now.includes('Must hold a security clearance') && now.includes('The posting says: “Active Secret clearance”'));
+  assert.ok(able.includes('Must be able to get a security clearance') && !able.includes('Must hold'));
+  assert.ok(able.includes('&lt;now&gt;') && !able.includes('<now>'), 'the quote is escaped');
+  assert.ok(citizen.includes('US citizen or “US person” asked for') && citizen.includes('U.S. citizenship required'));
+  assert.ok(old.includes('Mentions a security clearance') && old.includes('Mentions US citizenship or export rules') && !old.includes('jb-said'), 'no claim about which kind, and no quote');
+  assert.ok(!/clearance|citizen/i.test(none));
+  cards.forEach(c => assert.ok(!/eligible|you (cannot|can't)|not allowed/i.test(c.html), 'the card never judges the reader'));
+});
+
+test('clearance filter', () => {
+  const data = () => flagged([[4, [0, -1, -1]], [4096, [-1, 1, -1]], [8192, 0], [0, 0]]);
+  const at = q => board(data(), q).cards.map(c => c.company).join();
+  assert.strictEqual(at('?clearance=1'), 'Co 0,Co 1,Co 2');
+  assert.strictEqual(at('?clearance=now'), 'Co 0');
+  assert.strictEqual(at('?clearance=able'), 'Co 1');
+  assert.strictEqual(at('?clearance=notnow'), 'Co 1,Co 2,Co 3');
+  assert.strictEqual(at('?clearance=0'), 'Co 3');
 });
 
 test('real data: no company has more than 3 of the first 50 cards', () => {

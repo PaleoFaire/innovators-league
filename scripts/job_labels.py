@@ -19,6 +19,7 @@ How a title is read (role_family):
      "Process Engineer - Service Enablement" is not office work.
   5. LAST_RESORT holds words too weak to decide anything while a better one is there.
 """
+import html
 import re
 from functools import lru_cache
 
@@ -575,3 +576,150 @@ def level_from_years(years, title, hands_on=False):
     if years <= 4 or hands_on:
         return "mid"
     return "senior" if years <= 7 or boss else "staff"
+
+
+# ── 6. Security clearance and US citizenship, in the posting's own words ─────
+# Three different things, never mixed:
+#   now      the reader must hold a clearance already
+#   able     the reader must be able to get one
+#   citizen  the posting asks for a US citizen or a "US person" (citizen, green card, refugee, asylee)
+# Each comes with the sentence that says so. A sentence never counts when it is legal small print,
+# sits under a "preferred" heading, or speaks of clearances without asking the reader for one.
+
+QUOTE_MAX = 240
+WORDING = ("now", "able", "citizen")
+
+BLOCK_TAG = re.compile(r"<(?:br|/?(?:p|li|div|ul|ol|tr|table|section))\b[^>]*>", re.I)
+HEADING_TAG = re.compile(r"<h[1-6]\b[^>]*>(.*?)</h[1-6]>", re.I | re.S)
+BOLD_LINE = re.compile(r"<(p|div)\b[^>]*>\s*(?:<(?:span|u|em)\b[^>]*>\s*)*<(?:strong|b)\b[^>]*>((?:(?!</(?:strong|b)>).)*)</(?:strong|b)>\s*(?:</(?:span|u|em)>\s*|<br\s*/?>\s*|&nbsp;)*</\1>", re.I | re.S)
+NEW_SENTENCE = re.compile(r"(?<=[a-z0-9)\]][.!?])\s+(?=[A-Z])|(?<=[a-z)\]]);\s+")
+WISH_HEADING = phrases("preferred | nice to have* | nice-to-have* | bonus | bonus points | desired | desirable | plus | pluses | ideal | ideally | extra credit | good to have | even better | stand out | what sets you apart | "
+                       "helpful | not required | optional")
+WISH = phrases("preferred | preferably | preference | nice to have | a plus | plus | bonus | desired | desirable | advantage* | beneficial | ideally | helpful | not required | not necessary | not needed | no clearance | if applicable")
+SMALL_PRINT = re.compile(r"polygraph protection|without regard|regardless of|discriminat|equal opportunity|equal employment|protected (?:veteran|class|characteristic|status|by)|marital status|sexual orientation|"
+                         r"affirmative action|accommodation|e-verify", re.I)
+
+CLEARANCE = re.compile(r"\bclearances?\b|\bts\s?[/-]\s?sci\b|\btop[\s-]secret\b|\bsecurity[- ]cleared\b", re.I)
+OTHER_CLEARANCE = re.compile(r"\b(?:customs?|medical|mechanical|electrical|tight|tool|thread|fda|510\(k\)|regulatory|airspace|flight|height|ground|vertical|import|export|legal|drug|badge|guest|marketing|credit|"
+                             r"trademark|ip|music|rights|check|payment|background)\s+clearances?|\bclearances?\s+(?:fits?|holes?|analys\w+|networks?|distances?|issues|between|gaps?)\b|\bclearances and\b", re.I)
+NOT_ABOUT_THE_READER = re.compile(r"\b(?:knowledge of|familiar\w*|understanding of|experience|recruit\w*|candidates requiring|clearance process\w*|process\w* (?:of )?clearances?|manage\w* (?:\w+ )?clearances?|"
+                                  r"those with an active|with an active|if you (?:have|hold)|may (?:provide|be eligible|require|need)|might|differential|premium|compensation|additional pay|programs? that|"
+                                  r"customers?|for (?:employees|personnel|staff)|coordinat\w+|administ\w+|track\w*|previously|formerly held|responsible for|clearance (?:eligibility )?may be)\b|"
+                                  r"^(?:build|lead|design|provide|ensure|collaborate|work with|coach|support|help|partner|own|drive|develop|resolve|conduct|perform)\b", re.I)
+TO_GET = re.compile(r"\b(?:able|ability|eligib\w+|capab\w+|qualif\w+|willing\w*)\b[^.;]{0,80}?\b(?:obtain\w*|get|gain|receiv\w+|acquir\w+|achiev\w+|attain|secure|granted|hold|maintain|undergo|pass|clearance)\b|"
+                    r"\bobtain\w*\b[^.;]{0,60}(?:clearance|ts\s?/\s?sci|secret)|\bclearance[- ]eligib\w+|\bclearable\b|\bundergo\b|\bsubject to\b|\bclearance (?:must|can|will|to) be (?:obtained|granted)|\bapply for\b|\bclearance and eligibility\b", re.I)
+TO_HOLD = re.compile(r"\b(?:active|current|currently|existing|already|in-scope|valid)\b[^.;]{0,60}?(?:clearance|ts\s?/\s?sci|top[\s-]secret|\bsecret\b|cleared)|"
+                     r"\b(?:hold|holds|holding|possess\w*|have|with|maintain\w*|requires?|required|must|need\w*|mandatory)\b", re.I)
+SECURITY_KIND = re.compile(r"\b(?:security|government|dod|doe|secret|sci|ts|active|current|q|l|level)\b|\bclearance (?:is )?(?:required|mandatory|needed)|\beligib", re.I)
+OR_ABLE = re.compile(r"\bor\b,?\s+(?:\w+ ){0,3}?(?:abilit|able|eligib|willing|obtain|capab|can )", re.I)
+KEEPS_IT = re.compile(r"\b(?:active|current|currently|existing|already)\b[^.;]{0,90}?(?:clearance|ts\s?/\s?sci|secret|possess\w*|holds?)", re.I)
+CLEARANCE_LINE = re.compile(r"^(?:u\.?s\.? |dod |doe |active |current )*(?:(?:top )?secret|ts\s?[/-]\s?sci|q|l)\b.{0,40}$|^.{0,30}clearance\W*$", re.I)     # a bare bullet: "TS/SCI clearance"
+
+US = r"(?:\bu\.?\s?s\.?a?\.?|\bunited states|\bamerican)\s*"
+US_CITIZEN = re.compile(US + r"(?:citizen\w*|persons?\b|nationals?\b)|citizen\w*\s+(?:of|or national of|or permanent resident of) (?:the )?(?:u\.?s|united states)|"
+                        r"\bpermanent residen\w+[^.;]{0,40}(?:u\.?s\b|united states|green card)|\bgreen card\b|\bs\. (?:citizen\w*|persons?\b)", re.I)
+ASKS = re.compile(r"\bmust\b|\brequire\w*|\bonly\b|\bneed\w*|\beligib\w+|\blimited to\b|\brestricted to\b|\bapplicants?\b|\bcandidates?\b|\bto conform\b|\bto comply\b|\bcitizenship\b|\bopen to\b|\bstatus\b|\bhave to\b|\bshould be\b|"
+                  r"\bdue to\b|\bproof of\b", re.I)
+NOT_ASKED = re.compile(r"\b(?:not required|not a requirement|no (?:citizenship|requirement)|knowledge of|understanding of|familiar\w*|experience (?:with|in|working)|train\w* |screen\w*|preferred|a plus|salary|pay range)\b", re.I)
+CITIZEN_ONLY = re.compile(r"citizenship\b[^.;]{0,30}\b(?:is )?(?:required|requirement|mandatory)|(?:must|requires?|only)\b[^.;]{0,30}" + US + r"citizen", re.I)
+OR_OTHER_STATUS = re.compile(r"\bpersons?\b|permanent resident|green card|refugee|asylee|authoriz", re.I)
+OR_ELIGIBLE = re.compile(r",?\s*(?:or|and/or) (?:be |otherwise |must be )?(?:eligible|able|capable)\b.*$", re.I | re.S)
+
+
+def posting_lines(text):
+    """Posting HTML or plain text -> [(under a "preferred" heading, sentence)]."""
+    t = html.unescape(text or "")
+    if re.search(r"<(?:p|li|br|div)\b", t, re.I):
+        t = re.sub(r"\s+", " ", t)                                       # in HTML a line break is only a space
+    t = HEADING_TAG.sub(lambda m: "\n\x01" + m.group(1) + "\n", t)
+    t = BOLD_LINE.sub(lambda m: "\n\x01" + m.group(2) + "\n", t)
+    t = re.sub(r"<[^>]+>", "", BLOCK_TAG.sub("\n", t))
+    t = html.unescape(t).replace("\xa0", " ").replace("\u202f", " ").replace("’", "'")
+    out, wish = [], False
+    for raw in t.split("\n"):
+        line = re.sub(r"\s+", " ", raw.replace("\x01", "")).strip(" •·*-–—\t")
+        if not line:
+            continue
+        if len(line) <= 90 and ("\x01" in raw or line.endswith(":") or line.isupper() and len(line) > 12):
+            wish = bool(WISH_HEADING.search(line))
+            if not ("\x01" in raw and (CLEARANCE.search(line) or US_CITIZEN.search(line))):
+                continue
+            if len(line.split()) <= 6:                                  # "Security clearance:" names a section and asks for nothing
+                continue
+        out.extend((wish, s.strip()) for s in NEW_SENTENCE.split(line) if s.strip())
+    return out
+
+
+def quote(sentence, start=0):
+    """The sentence as the posting has it, at most QUOTE_MAX characters. A cut is marked with an
+    ellipsis, and a closing "or eligible to obtain ..." is always kept: without it the quote would
+    sound stricter than the posting."""
+    s = sentence.strip()
+    if len(s) <= QUOTE_MAX:
+        return s
+    if start > QUOTE_MAX // 2:
+        cut = max(s.rfind(mark, 0, start) for mark in (", ", ": ", " - ", " – ", "(")) + 1
+        s = "… " + s[cut if cut > start - QUOTE_MAX // 2 else s.rfind(" ", 0, start - 60) + 1:].strip()
+        if len(s) <= QUOTE_MAX:
+            return s
+    tail = OR_ELIGIBLE.search(s)
+    end = ""
+    if tail and tail.end() > QUOTE_MAX - 2:
+        end = tail.group(0).strip(" ,")
+        end = " … " + (end if len(end) <= 110 else end[:106].rsplit(" ", 1)[0] + " …")
+    room = QUOTE_MAX - (len(end) or 2)
+    return s[:min(room, tail.start() if end else room)].rsplit(" ", 1)[0].rstrip(" ,;:") + (end or " …")
+
+
+def _plain_us(s):
+    """"U.S." without its full stops, so that a rule can tell where a clause ends."""
+    return re.sub(r"\bU\.\s?S\.(?:\s?A\.)?", "US", s)
+
+
+def _clearance_kind(s):
+    """'now' | 'able' | '' for one sentence."""
+    s = _plain_us(s)
+    if US_CITIZEN.search(s):
+        s = re.sub(r"^(?:security )?clearance:", " ", s, flags=re.I)
+    s = OTHER_CLEARANCE.sub(" ", s)
+    if not CLEARANCE.search(s) or not SECURITY_KIND.search(s) or SMALL_PRINT.search(s) or WISH.search(s) or NOT_ABOUT_THE_READER.search(s):
+        return ""
+    get = TO_GET.search(s)
+    if get:
+        has = KEEPS_IT.search(s)
+        return "now" if has and has.start() < get.start() and not OR_ABLE.search(s) else "able"
+    return "now" if TO_HOLD.search(s) or CLEARANCE_LINE.search(s) else ""
+
+
+def _citizen_rank(s):
+    """0 = says nothing about the reader; higher = a plainer, stricter statement."""
+    if not US_CITIZEN.search(s) or SMALL_PRINT.search(s) or NOT_ASKED.search(s):
+        return 0
+    if CITIZEN_ONLY.search(s) and not OR_OTHER_STATUS.search(s):
+        return 3
+    if re.search(r"\bmust\b|\brequired\b", s, re.I):
+        return 2
+    return 1 if ASKS.search(s) or len(s) <= 70 else 0
+
+
+def read_wording(text):
+    """Posting text -> {"now": quote, "able": quote, "citizen": quote}, holding only what the posting asks for."""
+    found, best = {}, 0
+    for wish, s in posting_lines(text):
+        kind = "" if wish and not re.search(r"\bmust\b|\brequired\b", s, re.I) else _clearance_kind(s)
+        if kind and kind not in found:
+            found[kind] = quote(s, CLEARANCE.search(s).start())
+        rank = _citizen_rank(s)
+        if rank > best and not (wish and rank < 2):
+            best, found["citizen"] = rank, quote(s, US_CITIZEN.search(s).start())
+    return {k: found[k] for k in WORDING if k in found}
+
+
+TITLE_CLEARANCE = re.compile(r"\b(?:secret|security|active|current|dod|doe|q|required)\b[^,;]{0,20}\bclearance\b|\bclearance\W+(?:required|eligib\w+|needed|mandatory)|\bts\s?/\s?sci\b|\btop secret\b|\bcleared\b|\bclearable\b", re.I)
+
+
+def title_wording(title):
+    """'now' | 'able' | '' from the title: "(Clearance Required)" or "Clearance Eligible"."""
+    if not TITLE_CLEARANCE.search(OTHER_CLEARANCE.sub(" ", title or "")):
+        return ""
+    return "able" if re.search(r"eligib|obtain|clearable|ability", title, re.I) else "now"

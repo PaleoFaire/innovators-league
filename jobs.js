@@ -288,7 +288,7 @@
       within: WITHIN_DEFAULT, // 25 | 50 | 100 miles, or 0 for "Open to moving"
       plusremote: false,   // with a distance: also list remote jobs
       nodegree: false, entry: false,
-      citizen: '',         // '' | 'only' | 'hide', as clearance
+      citizen: '',         // '' | 'only' | 'hide'; clearance also 'now' | 'able' | 'notnow' (see CHOICES)
       sort: '',            // '' (nearest first on a distance search, else newest) | 'new' | 'near'
       job: ''              // a single shared posting, by id
     };
@@ -296,7 +296,12 @@
 
   var LIST_KEYS = ['family', 'metro', 'sector', 'level', 'stage', 'type'];
   var FLAG_KEYS = ['remote', 'salary', 'intern', 'il30', 'stale', 'plusremote', 'nodegree', 'entry'];
-  var TRI_KEYS = ['clearance', 'citizen'];             // 1 = only these, 0 = leave these out
+  // Filters with more than on and off: address-bar value -> what the reader chose. Old links carry 1 and 0.
+  var CHOICES = {
+    clearance: { '1': 'only', '0': 'hide', now: 'now', able: 'able', notnow: 'notnow' },
+    citizen: { '1': 'only', '0': 'hide' }
+  };
+  var CHOICE_KEYS = ['clearance', 'citizen'];
 
   /** "?type=hands&near=Austin%2C+TX" -> state. Unknown or malformed values fall back to the defaults. */
   function parseQuery(search) {
@@ -306,7 +311,7 @@
     LIST_KEYS.forEach(function (k) { var v = p.get(k); s[k] = v ? v.split(',').filter(Boolean) : []; });
     s.company = p.get('company') || '';
     FLAG_KEYS.forEach(function (k) { s[k] = p.get(k) === '1'; });
-    TRI_KEYS.forEach(function (k) { var v = p.get(k); s[k] = v === '1' ? 'only' : v === '0' ? 'hide' : ''; });
+    CHOICE_KEYS.forEach(function (k) { var v = p.get(k); s[k] = Object.prototype.hasOwnProperty.call(CHOICES[k], v) ? CHOICES[k][v] : ''; });
     s.hardtech = p.get('hardtech') !== '0';
     s.posted = parseInt(p.get('posted') || '0', 10) || 0;
     s.view = p.get('view') === 'company' ? 'company' : 'list';
@@ -335,7 +340,7 @@
     ['family', 'metro', 'sector', 'level', 'stage'].forEach(function (k) { if (state[k] && state[k].length) p.set(k, state[k].join(',')); });
     if (state.company) p.set('company', state.company);
     ['nodegree', 'entry', 'salary', 'remote', 'intern', 'il30'].forEach(function (k) { if (state[k]) p.set(k, '1'); });
-    TRI_KEYS.forEach(function (k) { if (state[k]) p.set(k, state[k] === 'only' ? '1' : '0'); });
+    CHOICE_KEYS.forEach(function (k) { Object.keys(CHOICES[k]).forEach(function (v) { if (state[k] === CHOICES[k][v]) p.set(k, v); }); });
     if (!state.hardtech) p.set('hardtech', '0');
     if (state.posted) p.set('posted', String(state.posted));
     if (state.stale) p.set('stale', '1');
@@ -438,7 +443,7 @@
   }
 
   // ─── Constants ────────────────────────────────────────────────────────────
-  var F = { REMOTE: 1, STALE: 2, CLEARANCE: 4, USPERSON: 8, TRADES: 16, SUMMER27: 32, GENERAL: 64, SALTEXT: 128, SALHOURLY: 256, LVLDESC: 512, NODEGREE: 1024 };
+  var F = { REMOTE: 1, STALE: 2, CLEARANCE: 4, USPERSON: 8, TRADES: 16, SUMMER27: 32, GENERAL: 64, SALTEXT: 128, SALHOURLY: 256, LVLDESC: 512, NODEGREE: 1024, ABLE: 4096, CLEAR_OLD: 8192, CITIZEN_OLD: 16384 };
   var CF = { IL30: 1, HARDTECH: 2, INDB: 4, SURGE: 8 };
   var STALE_DAYS = D.staleAfterDays || 90;
   var NEW_DAYS = D.newDays || 7;
@@ -466,9 +471,10 @@
   // The family layer reads columns the pipeline appends. Data written before a column existed
   // (the scheduled job regenerates it a few hours after a deploy) simply lacks the control.
   var JOB_FIELDS = D.jobFields || [], COMPANY_FIELDS = D.companyFields || [];
-  var COL_PLACES = JOB_FIELDS.indexOf('places'), COL_TYPES = JOB_FIELDS.indexOf('roleTypes'), COL_CARD = COMPANY_FIELDS.indexOf('card');
+  var COL_PLACES = JOB_FIELDS.indexOf('places'), COL_TYPES = JOB_FIELDS.indexOf('roleTypes'), COL_CARD = COMPANY_FIELDS.indexOf('card'), COL_QUOTES = JOB_FIELDS.indexOf('quotes');
   var ROLE_TYPES = Array.isArray(D.roleTypes) ? D.roleTypes : [];          // [code, label, about, bit, across]
   var PLACES = Array.isArray(D.places) ? D.places : [];                    // [name, state, lat, lng, approximate]
+  var QUOTES = Array.isArray(D.quotes) ? D.quotes : [];                    // the sentences behind the clearance and citizenship labels
   var ENTRY_BIT = D.entryLevelBit || 0;
   var US_METROS = {};
   (D.usMetros || []).forEach(function (m) { US_METROS[m] = true; });
@@ -600,7 +606,8 @@
       fam: fam, lvl: lvl, metros: metros, salMin: r[9], salMax: r[10], cur: D.currencies[r[11]] || 'USD',
       salText: !!(flags & F.SALTEXT), salHourly: !!(flags & F.SALHOURLY), lvlDesc: !!(flags & F.LVLDESC),
       days: days, updDays: updDays, stale: !!(flags & F.STALE) || updDays > STALE_DAYS,
-      remote: !!(flags & F.REMOTE), clearance: !!(flags & F.CLEARANCE), usPerson: !!(flags & F.USPERSON),
+      remote: !!(flags & F.REMOTE), clearNow: !!(flags & F.CLEARANCE), clearAble: !!(flags & F.ABLE), clearOld: !!(flags & F.CLEAR_OLD),
+      citizen: !!(flags & F.USPERSON), citizenOld: !!(flags & F.CITIZEN_OLD), quotes: COL_QUOTES >= 0 && Array.isArray(r[COL_QUOTES]) ? r[COL_QUOTES] : null,
       trades: !!(flags & F.TRADES), summer27: !!(flags & F.SUMMER27), general: !!(flags & F.GENERAL),
       noDegree: !!(flags & F.NODEGREE),
       mask: HAS.types ? (r[COL_TYPES] || 0) : 0,
@@ -615,6 +622,7 @@
   // role; it keeps every member so the row can expand, filters on the union of their metros, and
   // only counts as stale when every posting is.
   function uniq(arr) { var seen = {}, out = []; arr.forEach(function (v) { if (v !== '' && v != null && !seen[v]) { seen[v] = 1; out.push(v); } }); return out; }
+  var SAID = ['clearNow', 'clearAble', 'citizen'];         // in the order the pipeline writes the quotes
   var rows = [];
   jobs.forEach(function (j) { if (j.group < 0) { j.members = [j]; rows.push(j); } });
   jobs.forEach(function (j) {
@@ -634,8 +642,12 @@
     ms.forEach(function (m) { if (m.days > r.firstDays) r.firstDays = m.days; });
     r.anyStale = r.stale; r.stale = ms.every(function (m) { return m.stale; });
     r.remote = ms.some(function (m) { return m.remote; });
-    r.clearance = ms.some(function (m) { return m.clearance; });
-    r.usPerson = ms.some(function (m) { return m.usPerson; });
+    r.said = SAID.map(function (k, at) {                 // [must hold a clearance, able to get one, citizen]: the sentence, and whether every posting of the role has it
+      var by = ms.filter(function (m) { return m[k]; }), q = '';
+      by.forEach(function (m) { if (!q && m.quotes && m.quotes[at] >= 0) q = QUOTES[m.quotes[at]] || ''; });
+      return { quote: q, all: by.length === ms.length };
+    });
+    SAID.concat(['clearOld', 'citizenOld']).forEach(function (k) { r[k] = ms.some(function (m) { return m[k]; }); });
     r.noDegree = ms.some(function (m) { return m.noDegree; });
     // a US reader can take a remote role unless every place it names is abroad
     r.inUS = r.allMetros.some(function (m) { return US_METROS[m]; });
@@ -674,6 +686,9 @@
   var expanded = {};   // row index -> true while its postings list is open
   var openCards = {};  // 'r<row index>' or 'c<company index>' -> true while its employer facts are open
 
+  function asksClearance(j) { return j.clearNow || j.clearAble || j.clearOld; }
+  function asksCitizen(j) { return j.citizen || j.citizenOld; }
+
   var SHELVES = [
     { key: 'new', icon: '🆕', title: 'New this week', blurb: 'Roles first posted in the last ' + NEW_DAYS + ' days (a new location on an old role does not count)', test: function (j) { return j.isNew; }, apply: function (s) {} },
     { key: 'surge', icon: '📈', title: 'Hiring surge', blurb: 'Companies that posted 50%+ more roles in the last ' + SURGE_DAYS + ' days than in the ' + SURGE_DAYS + ' before', test: function (j) { return j.c.surge; }, apply: function (s) {} },
@@ -682,7 +697,7 @@
     { key: 'raised', icon: '💵', title: 'Raised this quarter', blurb: 'Companies that closed a round in the last ' + (D.raisedWindowDays || 90) + ' days', test: function (j) { return !!j.c.raisedMonth; }, apply: function (s) {} },
     { key: 'il30', icon: '🏆', title: 'IL30 hiring now', blurb: 'Open roles at the Innovators League 30', test: function (j) { return j.c.il30; }, apply: function (s) { s.il30 = true; } },
     { key: 'remote', icon: '🌐', title: 'Remote hard-tech', blurb: 'Remote-friendly roles at hardware companies', test: function (j) { return j.remote && j.c.hardTech; }, apply: function (s) { s.remote = true; s.hardtech = true; } },
-    { key: 'cleared', icon: '🛡️', title: 'Cleared roles', blurb: 'Postings that call for a security clearance', test: function (j) { return j.clearance; }, apply: function (s) { s.clearance = 'only'; } },
+    { key: 'cleared', icon: '🛡️', title: 'Security clearance roles', blurb: 'Postings that ask for a security clearance: held already, or one you can get', test: asksClearance, apply: function (s) { s.clearance = 'only'; } },
     { key: 'closing', icon: '⏳', title: 'Closing soon', blurb: 'Postings that state an application deadline within ' + CLOSING_DAYS + ' days (all sectors)', test: function (j) { return j.closing; }, apply: function (s) { s.hardtech = false; } }
   ];
   var shelfByKey = {};
@@ -842,14 +857,16 @@
     { key: 'nodegree', test: function (j) { return j.noDegree; } },
     { key: 'entry', test: function (j) { return (j.mask & ENTRY_BIT) !== 0; } },
     { key: 'salary', test: function (j) { return !!(j.salMin || j.salMax); } },
-    { key: 'citizen', tri: true, test: function (j) { return j.usPerson; } },
-    { key: 'clearance', tri: true, test: function (j) { return j.clearance; } }
+    { key: 'citizen', test: asksCitizen, choices: [['', 'Show all jobs'], ['only', 'Only these jobs'], ['hide', 'Hide these jobs']] },
+    { key: 'clearance', test: asksClearance, choices: [['', 'Show all jobs'], ['only', 'Only jobs that mention one'], ['now', 'Only jobs where you must hold one already'],
+      ['able', 'Only jobs where you must be able to get one'], ['notnow', 'Hide jobs where you must hold one already'], ['hide', 'Hide every job that mentions one']] }
   ];
   function togglesOk(j, s, except) {
     for (var i = 0; i < TOGGLES.length; i++) {
       var t = TOGGLES[i], v = s[t.key];
       if (!v || t.key === except) continue;
-      if (t.test(j) !== (v !== 'hide')) return false;     // true / 'only': must have it; 'hide': must not
+      if (v === 'now' ? !j.clearNow : v === 'able' ? !j.clearAble : v === 'notnow' ? j.clearNow :
+          t.test(j) !== (v !== 'hide')) return false;     // true / 'only': must have it; 'hide': must not
     }
     return true;
   }
@@ -1160,6 +1177,28 @@
     return '<div class="jb-actions">' + b.join('') + '</div>' + (HAS.card && !compact && openCards[key] ? cardHtml(j.c, key) : '');
   }
 
+  // ─── Clearance and citizenship: a label, and the posting's own sentence ────
+  // The page repeats what the posting says and draws no conclusion about the reader.
+  var SAID_TEXT = [['Must hold a security clearance', 'jb-pill-clear'], ['Must be able to get a security clearance', 'jb-pill-clear'], ['US citizen or “US person” asked for', 'jb-pill-us']];
+  function wordingPills(j) {
+    var out = [];
+    var add = function (text, cls, title) { out.push('<span class="jb-pill jb-pill-plain ' + cls + '" title="' + esc(title) + '">' + esc(text) + '</span>'); };
+    SAID.forEach(function (k, at) { if (j[k]) add(SAID_TEXT[at][0], SAID_TEXT[at][1], j.said[at].quote ? 'The posting says: “' + j.said[at].quote + '”' : 'Read from the posting text'); });
+    if (j.clearOld && !j.clearNow && !j.clearAble) add('Mentions a security clearance', 'jb-pill-clear', 'We have not sorted yet whether you must hold one or be able to get one. See the posting.');
+    if (j.citizenOld && !j.citizen) add('Mentions US citizenship or export rules', 'jb-pill-us', 'We have not sorted yet what the posting asks for. See the posting.');
+    return out;
+  }
+  function wordingQuotes(j) {
+    var seen = {}, out = [];
+    SAID.forEach(function (k, at) {
+      var q = j[k] ? j.said[at].quote : '';
+      if (!q || seen[q] || q === j.title) return;         // a label read from the title needs no quote: the title is on the card
+      seen[q] = 1;
+      out.push('<p class="jb-said">' + (j.said[at].all ? 'The posting says' : 'One of its ' + j.n + ' postings says') + ': “' + esc(q) + '”</p>');
+    });
+    return out.join('');
+  }
+
   // ─── Rendering ────────────────────────────────────────────────────────────
   function rowHtml(j, compact) {
     var c = j.c;
@@ -1171,8 +1210,7 @@
     if (j.isNew) meta2.push('<span class="jb-pill jb-pill-new" title="First posted ' + esc(age(j.firstDays) || 'this week') + ' ago">New</span>');
     if (j.remote) meta2.push('<span class="jb-pill jb-pill-remote">Remote</span>');
     if (HAS.nodegree && j.noDegree) meta2.push('<span class="jb-pill jb-pill-plain jb-pill-deg" title="The posting text says a college degree is not needed, or asks for a high-school diploma or GED">No degree required (likely)</span>');
-    if (j.clearance) meta2.push('<span class="jb-pill jb-pill-plain jb-pill-clear" title="Read from the posting text">Clearance likely</span>');
-    if (j.usPerson) meta2.push('<span class="jb-pill jb-pill-plain jb-pill-us" title="The posting text mentions US citizenship, permanent residence (green card) or US export rules">Citizen or green card likely</span>');
+    meta2 = meta2.concat(wordingPills(j));
     if (j.deadlineDays !== null && j.deadlineDays >= 0 && j.deadlineDays <= 60) meta2.push('<span class="jb-pill jb-pill-close' + (j.closing ? ' jb-pill-urgent' : '') + '" title="Application deadline stated in the posting">Closes ' + esc(shortDate(j.deadline)) + '</span>');
     if (j.stale) meta2.push('<span class="jb-pill jb-pill-stale" title="No activity on the ATS for more than ' + STALE_DAYS + ' days">Older</span>');
     var head = compact ? '' :
@@ -1185,7 +1223,7 @@
       '<div class="jb-row-main">' +
         '<a class="jb-title" href="' + esc(j.url) + '" target="_blank" rel="noopener">' + esc(j.title) + '</a>' +
         head +
-        '<div class="jb-meta2">' + meta2.join('') + '</div>' +
+        '<div class="jb-meta2">' + meta2.join('') + '</div>' + (compact ? '' : wordingQuotes(j)) +
         clonesHtml(j) + actionsHtml(j, compact) +
       '</div>' +
       '<div class="jb-row-side">' +
@@ -1310,8 +1348,8 @@
     nodegree: ['No degree required (likely)', 'The posting says a college degree is not needed, or asks for a high-school diploma or GED.'],
     entry: ['Entry level', 'Jobs for people starting out: new-graduate and junior jobs. Internships are under “Internships and first jobs”.'],
     salary: ['Pay shown', 'The posting gives the pay or a pay range.'],
-    citizen: ['US citizenship or green card likely required', 'The posting mentions US citizenship, permanent residence (a green card) or US export rules. We read this from the posting text, so it says “likely”.'],
-    clearance: ['Security clearance likely required', 'The posting asks for a government security clearance. We read this from the posting text, so it says “likely”.']
+    citizen: ['US citizen or “US person” asked for', 'The posting asks for a US citizen or a “US person”. A US person is usually a citizen, a green card holder, a refugee or someone granted asylum. The card quotes the posting. Read the posting for the exact rule.'],
+    clearance: ['Security clearance asked for', 'Some jobs need a government security clearance you already hold. Others only need you to be able to get one, and the employer applies for it. The card quotes the posting.']
   };
   var FILTER_SHOWN = { nodegree: HAS.nodegree, entry: HAS.entry };
 
@@ -1331,9 +1369,9 @@
         var hide = FILTER_SHOWN[t.key] === false ? ' hidden' : '';
         var count = '<span class="jb-ff-n" id="' + id + '-n"></span>';
         var about = '<p class="jb-ff-about" id="' + id + '-help">' + esc(txt[1]) + '</p>';
-        if (!t.tri) return '<div class="jb-ff"' + hide + '><label class="jb-ff-label" for="' + id + '"><input type="checkbox" id="' + id + '" aria-describedby="' + id + '-help"><span>' + esc(txt[0]) + '</span>' + count + '</label>' + about + '</div>';
+        if (!t.choices) return '<div class="jb-ff"' + hide + '><label class="jb-ff-label" for="' + id + '"><input type="checkbox" id="' + id + '" aria-describedby="' + id + '-help"><span>' + esc(txt[0]) + '</span>' + count + '</label>' + about + '</div>';
         return '<div class="jb-ff"' + hide + '><label class="jb-ff-label" for="' + id + '"><span>' + esc(txt[0]) + '</span>' + count + '</label>' +
-          '<select id="' + id + '" aria-describedby="' + id + '-help"><option value="">Show all jobs</option><option value="only">Only these jobs</option><option value="hide">Hide these jobs</option></select>' + about + '</div>';
+          '<select id="' + id + '" aria-describedby="' + id + '-help">' + t.choices.map(function (c) { return '<option value="' + c[0] + '">' + esc(c[1]) + '</option>'; }).join('') + '</select>' + about + '</div>';
       }).join('');
     }
   }
@@ -1357,7 +1395,7 @@
     TOGGLES.forEach(function (t) {
       var input = $('jb-f-' + t.key), nEl = $('jb-f-' + t.key + '-n');
       if (!input) return;
-      if (t.tri) input.value = state[t.key] || ''; else input.checked = !!state[t.key];
+      if (t.choices) input.value = state[t.key] || ''; else input.checked = !!state[t.key];
       if (nEl) nEl.textContent = fmtN(fc[t.key]) + plural(fc[t.key], ' job', ' jobs');
     });
     renderNear(terms);
@@ -1431,8 +1469,9 @@
     if (state.nodegree) pill('No degree required (likely)', 'nodegree');
     if (state.entry) pill('Entry level', 'entry');
     if (state.salary) pill('Pay shown', 'salary');
-    if (state.citizen) pill((state.citizen === 'only' ? 'Only' : 'Hiding') + ': citizenship or green card likely required', 'citizen');
-    if (state.clearance) pill((state.clearance === 'only' ? 'Only' : 'Hiding') + ': clearance likely required', 'clearance');
+    if (state.citizen) pill((state.citizen === 'only' ? 'Only' : 'Hiding') + ': US citizen or US person asked for', 'citizen');
+    if (state.clearance) pill({ only: 'Only: mentions a security clearance', hide: 'Hiding: mentions a security clearance', now: 'Only: must hold a clearance already',
+      able: 'Only: must be able to get a clearance', notnow: 'Hiding: must hold a clearance already' }[state.clearance] || 'Security clearance', 'clearance');
     state.family.forEach(function (v) { pill(famLabel[v] || v, 'family', v); });
     state.metro.forEach(function (v) { pill(metroLabel[v] || v, 'metro', v); });
     state.sector.forEach(function (v) { pill(v, 'sector', v); });
