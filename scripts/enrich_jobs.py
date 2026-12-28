@@ -108,7 +108,7 @@ from collections import Counter, OrderedDict
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from job_labels import KIND_BY_FAMILY, SOFTWARE_SECTORS, names_a_trade, role_family, work_type
+from job_labels import KIND_BY_FAMILY, SOFTWARE_SECTORS, job_level, level_from_years, names_a_trade, role_family, title_level, work_type  # noqa: F401
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -222,7 +222,7 @@ ENTRY_LEVEL_BIT = 32          # a regular job for someone starting out (not an i
 # Family -> kind of work, and the tables that sort a title into a family and a kind: job_labels.py
 WORK_TYPE_BY_FAMILY = KIND_BY_FAMILY
 EARLY_LEVELS = ("intern", "junior")     # "Internships and first jobs"
-ENTRY_LEVELS = ("junior",)              # "Entry level": new-grad / junior by title, or two years of experience or less
+ENTRY_LEVELS = ("junior",)              # "Entry level": new-grad / junior by title, or one year of experience or less asked for
 
 # Job-board companies that are not in data.js (removed, or never added):
 # sector label as data.js spells it, hard-tech flag, funding stage ("" = unknown).
@@ -274,15 +274,6 @@ MASTER_SECTOR_LABELS = {
 def _rx(pattern):
     return re.compile(pattern, re.I)
 
-
-LEVEL_RULES = [
-    ("intern",   _rx(r"\bintern(ship)?s?\b|\bco-?op\b|\bapprentice|\bsummer\s*(20)?2\d\b|\bspring\s*(20)?2\d\b|\bfall\s*(20)?2\d\b|\bwinter\s*(20)?2\d\b|\bstudent\b|\bwerkstudent|\bpraktik|\bstagiaire|\btrainee\b|\balternance")),
-    ("director", _rx(r"\bdirector\b|\bhead of\b|\b(s?vp|evp|avp)\b|vice president|\bchief\b|\bc[a-z]{1,2}o\b|\bpresident\b|general manager|managing director|\bexecutive director|\bhead,")),
-    ("staff",    _rx(r"(?<!of )(?<!technical )(?<!operations )(?<!business )\bstaff\b|\bprincipal\b|\blead\b|\bfellow\b|\bdistinguished\b|\barchitect\b|\btech lead\b|\bexpert\b|\blevel [4-9]\b|\bl[4-9]\b|(?<=[a-z] )(?:iv|v|vi)(?=\s*(?:\(|-|–|,|/|$))|\bsupervisor\b|\bsuperintendent\b|\bsenior manager|\bsr\.? manager")),
-    ("senior",   _rx(r"\bsenior\b|\bsr\.?\b|\biii\b|\blevel 3\b|\bl3\b|\bexperienced\b")),
-    ("junior",   _rx(r"new grad|new graduate|recent graduate|graduate engineer|graduate (program|scheme|software|mechanical|electrical|role)|\bgraduate\b|entry[- ]level|\bjunior\b|\bjr\.?\b|\bassociate (engineer|scientist|analyst|software|mechanical|electrical|technician)|\bearly career|\bearly talent|\blevel 1\b|\bl1\b|\b[a-z]+ i\b$|\bi\s*(\(|-|–|,|/)")),
-]
-NOT_DIRECTOR = _rx(r"assistant|coordinator|office of|to the (ceo|cto|cfo|coo|president|chief)|crew chief")
 
 CLEARANCE_TITLE = _rx(r"clearance|ts/sci|top secret|\bsecret\b|\bcleared\b|polygraph|\bsci\b|special programs|classified")
 CLEARANCE_DESC = _rx(
@@ -702,16 +693,6 @@ def load_master_aliases():
 def norm_title(t):
     t = (t or "").replace(" ", " ").replace("\xa0", " ")
     return re.sub(r"\s+", " ", t).strip()
-
-
-def job_level(title):
-    t = norm_title(title).lower()
-    for code, rx in LEVEL_RULES:
-        if code == "director" and NOT_DIRECTOR.search(t):
-            continue
-        if rx.search(t):
-            return code
-    return "mid"
 
 
 def role_types(title, family, level):
@@ -1285,28 +1266,8 @@ def parse_years_experience(text):
                   or re.search(r"(?:minimum of|at least|min\.?|minimum|minimum experience:?|experience(?: level)?:|years of experience:)\s*$", before, re.I))
         if not strong and not YEARS_TAIL_OK.search(tail):
             continue
-        return (a + b) // 2 if b is not None else a
+        return max((a + b) // 2, 1) if b else a             # "0-1 years" is one year, not "none found"
     return 0
-
-
-def level_from_years(years, title):
-    """Years of experience -> level code, or '' when the title must keep the default.
-
-    0-2 junior, 3-4 mid, 5-7 senior, 8+ staff; 8+ stays mid for managers,
-    whose seniority the title already carries.
-    """
-    if not years:
-        return ""
-    t = (title or "").lower()
-    if years <= 2:
-        return "junior"
-    if years <= 4:
-        return "mid"
-    if years <= 7:
-        return "senior"
-    if re.search(r"\bmanager\b|\bdirector\b|\bhead\b", t):
-        return "mid"
-    return "staff"
 
 
 _MONTHS = r"jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?"
@@ -2118,11 +2079,12 @@ def enrich(today, fetch=True, force_fetch=False, fetch_limit=None):
         if upd_days is not None and upd_days < 0:
             upd_days = 0
         fam = role_family(title, comp["sector"])
-        lvl = job_level(title)
-        level_source = "title" if lvl != "mid" else "default"
+        hands_on = work_type(title, fam) == "hands"
+        stated = title_level(title, hands_on)
+        lvl, level_source = stated or "mid", "title" if stated else "default"
         years = int(sig[7] or 0)
         if level_source == "default" and years and fam != "general":
-            from_years = level_from_years(years, title)
+            from_years = level_from_years(years, title, hands_on)
             if from_years:
                 lvl, level_source = from_years, "description"
         db_rec = db.get(comp["canonical"])

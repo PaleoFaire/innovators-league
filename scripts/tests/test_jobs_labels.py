@@ -127,5 +127,49 @@ class KindOfWork(unittest.TestCase):
             self.assertFalse(rx.search(no), no)
 
 
+class Level(unittest.TestCase):
+    TITLES = [
+        ("Mechanical Engineering Intern", "intern"), ("Summer 2027 - Propulsion", "intern"), ("2027 Program Manager Intern", "intern"),
+        ("Offre de Stage – Ingénieur Qualité", "intern"),
+        # says so in the title: a new graduate or a first job
+        ("Software Engineer, New Grad", "junior"), ("Avionics Engineer I", "junior"), ("Mechanical Engineer I/II", "junior"), ("Junior Accountant", "junior"),
+        ("Astroscale 新卒エンジニア", "junior"), ("Avionics Associate Engineer (Spring 2027)", "junior"),
+        # apprenticeships belong with the trades, not with internships
+        ("Apprentice Electrician", "junior"), ("Ausbildung zum Mechatroniker:in (d/w/m)", "junior"),
+        ("Spacecraft GNC Engineer II", "mid"), ("Engineer II / III", "mid"), ("A&P Mechanic- All Levels", "mid"), ("Welder", "mid"),
+        ("Senior Associate Scientist", "senior"), ("Welder III", "senior"),
+        # a high trade grade is a senior tradesperson, not staff or principal
+        ("Maintenance Technician (Starlink) - Level 4/5", "senior"), ("Avionics Technician IV", "senior"), ("Software Engineer IV", "staff"),
+        ("Chief Engineer, Radar Systems", "staff"), ("Team Leader, Error Correction Theory", "staff"), ("Shop Foreman", "staff"),
+        ("Director of Engineering", "director"), ("Head of Sales", "director"),
+        # words that look like a level and are not one
+        ("Recruiter, Early Career", "mid"), ("Intern Program Manager", "mid"), ("Chief of Staff to the CEO", "mid"), ("Executive Assistant to the CFO", "mid"),
+        ("Member of Technical Staff", "mid"), ("CRYO-CMOS Design Research Engineer", "mid"), ("I&C Engineer", "mid"), ("III-V Photonics Engineer", "mid"),
+        ("Phase I Clinical Associate", "mid"),
+    ]
+
+    def test_titles(self):
+        for title, want in self.TITLES:
+            self.assertEqual(E.job_level(title), want, title)
+
+    def test_years(self):
+        for years, title, hands_on, want in [
+            (0, "Engineer", False, ""), (1, "Thermal Test Engineer", False, "junior"),
+            (2, "Onboard Software Engineer", False, "mid"), (2, "RF/Microwave Engineer", False, "mid"), (2, "Structural Welder", True, "mid"),
+            (4, "Engineer", False, "mid"), (5, "Engineer", False, "senior"), (8, "Engineer", False, "staff"),
+            # technicians are not senior on years alone
+            (5, "Equipment Technician", True, "mid"), (6, "HVAC Technician", True, "mid"), (12, "Journey-Level Welder", True, "mid"),
+            # a manager asked for eight or more years is not mid
+            (8, "Manager Structures Design", False, "senior"), (12, "Sales Manager, Enterprise Platforms, France", False, "senior"),
+            (8, "Project Completions Manager", False, "senior"), (3, "Operations Manager", False, "mid"),
+        ]:
+            self.assertEqual(E.level_from_years(years, title, hands_on), want, (years, title))
+
+    def test_a_year_or_less_is_read_as_one_year(self):
+        self.assertEqual(E.parse_years_experience("0-1 years of experience"), 1)
+        self.assertEqual(E.parse_years_experience("0 to 2 years of experience in assembly"), 1)
+        self.assertEqual(E.parse_years_experience("2-5 years of experience"), 3)
+
+
 if __name__ == "__main__":
     unittest.main()

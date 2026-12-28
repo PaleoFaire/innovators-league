@@ -485,3 +485,93 @@ def work_type(title, family):
     if (family == "test" and not engineering and SAFETY_OFFICE.search(t)) or CARE_WORK.search(t):
         return "business"
     return "engineering" if engineering else base
+
+
+# ── 5. Level ─────────────────────────────────────────────────────────────────
+# (level, phrases), read from the top. A title that says nothing gets its level from the
+# years of experience the posting asks for (level_from_years), else "mid".
+
+ASSOCIATE_ENGINEER = phrases("associate engineer")                    # SpaceX's name for a new graduate, start season and all
+LEVEL_TABLE = [(level, phrases(words)) for level, words in [
+    ("intern",   "intern | interns | internship* | co-op | coop | working student | student | students | emerging talent"),
+    ("junior",   "new grad | new grads | new graduate* | new college grad* | college grad* | recent graduate* | recent grad* | university grad* | graduate engineer* | graduate program* | graduate scheme | "
+                 "graduate role | graduate | entry level | early career* | early talent | apprentice* | apprenticeship* | trainee* | junior | jr"),
+    ("director", "director | head of | head | vp | svp | evp | avp | vice president* | chief | president | ceo | cto | cfo | coo | cio | ciso | cmo | cro | cpo | cso | general manager | managing director"),
+    ("staff",    "staff | principal | lead | team leader | group leader | research leader | project leader | line leader | site leader | system leader | ops leader | fellow | distinguished | architect | expert | supervisor* | superintendent* | foreman | foreperson | senior manager* | sr manager* | sr. manager* | "
+                 "level 4 | level 5 | level 6 | level 7 | l4 | l5 | l6 | l7"),
+    ("senior",   "senior | sr | level 3 | l3 | experienced"),
+    ("junior",   "associate engineer | associate engineers | associate scientist* | associate analyst* | associate software | associate mechanical | associate electrical | associate technician* | level 1 | l1"),
+    ("mid",      "all levels | open level | multiple levels | level 2 | l2"),
+]]
+SEASON = re.compile(r"\b(?:spring|summer|fall|autumn|winter)\s*(?:20)?2\d\b|\b20[23]\d (?:spring|summer|fall|autumn|winter)\b", re.I)   # "Summer 2027": an internship
+
+# Words that look like a level and are not one: "Recruiter, Early Career" hires graduates, "Intern Program Manager" runs the programme.
+HIRES_GRADUATES = phrases("recruiter* | recruiting | recruitment | talent acquisition | campus | university relations | early career* lead | early career* program manager*")
+RUNS_INTERNSHIPS = phrases("intern experience | intern program | internship program manager* | intern recruit* | internship coordinator* | intern coordinator*")
+STARTER = phrases("junior | jr | apprentice* | trainee*")
+NOT_DIRECTOR = phrases("assistant to | assistant | to the | to ceo | coordinator | office of | crew chief | photonic* | chief of staff | chief engineer* | chief pilot* | chief scientist* | chief architect* | "
+                       "flight director* | mission director* | launch director* | test director*")
+LIKE_STAFF = phrases("chief engineer* | chief pilot* | chief scientist* | chief architect* | flight director* | mission director* | launch director* | test director*")
+NOT_STAFF = re.compile(r"\b(?:member|members) of (?:the )?(?:\w+ )?(?:projects )?staff\b|\bchief of staff\b|\bstaff member\b|\b(?:support|operations|business|temporary) staff\b|"
+                       r"\bstaff (?:accountant|nurse|physician|audiologist)\b|\blead (?:gen|generation|time|times|acid)\b", re.I)
+HEAD_OF_WHAT = re.compile(r"\b(?:over|bobble|end|print|robot)[- ]?head\b", re.I)
+
+# "Engineer II", "Technician III - B Shift". A range takes its lowest step ("II/III" is II).
+NUMERAL = re.compile(r"(?<!phase )(?<!class )(?<!type )(?<!stage )(?<!block )(?<!mark )(?<!site )(?<!unit )(?<!part )(?<!title )(?<!tier )(?:(?<=[a-z)] )|(?<=\()|(?<=levels ))"
+                     r"(?:(i{2,3}|iv|vi?)(?=$|[\s,()/:;–—-])|(i)(?=$|\s*[,()|:;–—-]|\s*/\s*i))(?!\s*&|-v\b)", re.I)
+NUMERAL_STEP = {"i": 1, "ii": 2, "iii": 3}
+
+BOSS = phrases("manager* | director | head | lead | supervisor*")
+
+
+def title_level(title, hands_on=False):
+    """The level the title itself states, or '' when it states none. For hands-on work a high
+    grade ("Welder IV", "Level 4") is a senior tradesperson, not staff or principal."""
+    whole = plain_title(title)
+    t = NOT_STAFF.sub(" ", HEAD_OF_WHAT.sub(" ", whole))
+    for level, rx in LEVEL_TABLE:
+        m = rx.search(t)
+        if m and (level == "intern" and RUNS_INTERNSHIPS.search(t) or level == "junior" and HIRES_GRADUATES.search(t) and not STARTER.search(t)):
+            continue
+        if level == "director":
+            if SEASON.search(t):
+                return "junior" if ASSOCIATE_ENGINEER.search(t) else "intern"
+            if LIKE_STAFF.search(whole):
+                return "staff"
+            if NOT_DIRECTOR.search(whole):
+                continue
+        if level == "senior" and not m:
+            n = NUMERAL.search(t)
+            if n:
+                step = NUMERAL_STEP.get((n.group(1) or n.group(2)).lower(), 4)
+                return {1: "junior", 2: "mid", 3: "senior"}.get(step, "senior" if hands_on else "staff")
+        if m:
+            return "senior" if level == "staff" and hands_on and re.match(r"l", m.group(0)) and re.search(r"\d", m.group(0)) else level
+    return ""
+
+
+def job_level(title):
+    """The level by title alone; 'mid' when it states none."""
+    return title_level(title, names_a_trade(title)) or "mid"
+
+
+def level_from_years(years, title, hands_on=False):
+    """Years of experience the posting asks for -> level, or '' to keep the default.
+
+      years asked for    most jobs    managers    hands-on work
+      1                  junior       (mid)       junior
+      2 to 4             mid          mid         mid
+      5 to 7             senior       senior      mid
+      8 or more          staff        senior      mid
+
+    Two years is not a new graduate. A technician is senior when the title says so: shops ask
+    for long experience at every grade.
+    """
+    if not years:
+        return ""
+    boss = bool(BOSS.search(plain_title(title)))
+    if years <= 1:
+        return "mid" if boss else "junior"
+    if years <= 4 or hands_on:
+        return "mid"
+    return "senior" if years <= 7 or boss else "staff"
