@@ -8,7 +8,7 @@
  * cap and a group-by-company view.
  *
  * On top of that sits the family layer, for readers who do not know the trade
- * names: plain role types, "search near home" (a city or ZIP code and a
+ * names: plain role types, "search near home" (a town or ZIP code and a
  * distance, or the browser's own location), the filters families ask about,
  * an employer-facts card, a link to copy for a search or a single job, and a
  * one-page printout. Every rule behind those (which title is hands-on work,
@@ -41,6 +41,7 @@
   var EARTH_RADIUS_MILES = 3958.8;
   var WITHIN_CHOICES = [25, 50, 100];   // miles; 0 = "Open to moving" (no distance limit)
   var WITHIN_DEFAULT = 50;
+  var NEARBY_MILES = 25, MANY_JOBS = 100;                // "many jobs nearby", for ordering suggestions
 
   var STATE_NAMES = {
     'alabama': 'AL', 'alaska': 'AK', 'arizona': 'AZ', 'arkansas': 'AR', 'california': 'CA', 'colorado': 'CO',
@@ -59,10 +60,11 @@
   /** Town name -> lookup key: lower case, no accents or punctuation, "Saint" and "St." alike. */
   function normPlace(name) {
     var s = String(name == null ? '' : name);
+    s = s.replace(/[\u2010-\u2015]/g, '-');
     if (s.normalize) s = s.normalize('NFKD');
     s = s.replace(/[̀-ͯ]/g, '').replace(/[^\x00-\x7f]/g, '').toLowerCase();
     s = s.replace(/[.']/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
-    return s.replace(/^saint /, 'st ').replace(/^mount /, 'mt ').replace(/^fort /, 'ft ');
+    return s.replace(/\bsaint(?= )/g, 'st').replace(/\bsainte(?= )/g, 'ste').replace(/\bmount(?= )/g, 'mt').replace(/\bfort(?= )/g, 'ft');
   }
 
   /** 'CA', 'California', 'D.C.' -> 'CA' / 'CA' / 'DC'; anything else -> ''. */
@@ -95,7 +97,7 @@
 
   /** data/geo/us_places.json -> lookups. An empty index (ok: false) when the file is missing or malformed. */
   function geoIndex(G) {
-    var idx = { ok: false, source: '', places: [], byKey: {}, byName: {}, aliases: {}, hubs: [], zips: {}, hasZips: false };
+    var idx = { ok: false, source: '', places: [], byKey: {}, byName: {}, aliases: {}, bare: {}, big: {}, hiring: [], hubs: [], zips: {}, hasZips: false };
     if (!G || !Array.isArray(G.places) || !Array.isArray(G.states)) return idx;
     for (var i = 0; i < G.places.length; i++) {
       var r = G.places[i], st = G.states[r[1]];
@@ -107,6 +109,9 @@
     }
     var al = G.aliases || {};
     Object.keys(al).forEach(function (k) { if (idx.places[al[k]]) idx.aliases[k] = idx.places[al[k]]; });
+    var bare = G.bare || {};                             // "nashville" with no state means the big one
+    Object.keys(bare).forEach(function (k) { var b = idx.places[bare[k]]; if (b) { idx.bare[k] = b; idx.big[b.key + '|' + b.state] = true; } });
+    (G.big || []).forEach(function (i) { var b = idx.places[i]; if (b) idx.big[b.key + '|' + b.state] = true; });
     (G.hubs || []).forEach(function (h) {
       if (h && typeof h[0] === 'string') idx.hubs.push({ code: h[0], label: h[1], lat: h[2], lng: h[3], approx: !!h[4], key: normPlace(h[1]) });
     });
@@ -115,6 +120,44 @@
     idx.source = G.source || '';
     idx.ok = true;
     return idx;
+  }
+
+  /**
+   * Tell the lookup where the jobs are, so suggestions can lead with them.
+   * towns: [[name, state, lat, lng, jobs], ...]. There is no population figure in the places
+   * file, so a town's size is never claimed; what counts is the jobs in it and around it.
+   */
+  function setHiring(idx, towns) {
+    idx.hiring = (towns || []).filter(function (t) { return t[4] > 0; });
+    idx.jobsIn = {}; idx.around = {};
+    idx.hiring.forEach(function (t) { var k = normPlace(t[0]) + '|' + t[1]; idx.jobsIn[k] = (idx.jobsIn[k] || 0) + t[4]; });
+  }
+  function jobsAround(p, idx) {                         // jobs in towns within NEARBY_MILES, worked out once per town
+    var id = p.key + '|' + p.state;
+    if (idx.around[id] !== undefined) return idx.around[id];
+    var n = 0, latSpan = NEARBY_MILES / 69, lngSpan = latSpan / Math.max(0.2, Math.cos(p.lat * Math.PI / 180));
+    for (var i = 0; i < idx.hiring.length; i++) {
+      var t = idx.hiring[i];
+      if (Math.abs(t[2] - p.lat) > latSpan * 1.01 || Math.abs(t[3] - p.lng) > lngSpan * 1.01) continue;
+      if (haversineMiles(p.lat, p.lng, t[2], t[3]) <= NEARBY_MILES) n += t[4];
+    }
+    return (idx.around[id] = n);
+  }
+  /**
+   * Best guess first: towns with jobs (most first), big towns, towns with many jobs nearby, the rest.
+   * Inside the last two, a name typed in full comes before a longer one.
+   */
+  function rankTowns(list, key, idx) {
+    var rows = list.map(function (p) {
+      var id = p.key + '|' + p.state, here = (idx.jobsIn && idx.jobsIn[id]) || 0;
+      var near = here || !idx.hiring.length ? 0 : jobsAround(p, idx);
+      return { p: p, tier: here ? 0 : idx.big[id] ? 1 : near >= MANY_JOBS ? 2 : 3, here: here, exact: p.key === key ? 0 : 1, near: near };
+    });
+    rows.sort(function (a, b) {
+      return a.tier - b.tier || b.here - a.here || a.exact - b.exact || b.near - a.near ||
+        (a.p.key < b.p.key ? -1 : a.p.key > b.p.key ? 1 : a.p.state < b.p.state ? -1 : a.p.state > b.p.state ? 1 : 0);
+    });
+    return rows.map(function (r) { return r.p; });
   }
 
   function placeResult(p) { return { ok: true, kind: 'place', value: p.label, label: p.label, lat: p.lat, lng: p.lng }; }
@@ -141,7 +184,7 @@
    * What the reader typed -> a point, a hub, or a plain reason why not.
    *   { ok: true, kind: 'place' | 'zip', value, label, lat, lng }
    *   { ok: true, kind: 'hub', value: 'hub:sf', code, label }
-   *   { ok: false, reason: 'empty' | 'no-zips' | 'zip-short' | 'zip-unknown' | 'ambiguous' | 'unknown', options? }
+   *   { ok: false, reason: 'empty' | 'no-zips' | 'zip-short' | 'zip-unknown' | 'ambiguous' | 'state' | 'unknown', options? }
    */
   function resolveNear(text, idx) {
     var t = String(text == null ? '' : text).trim();
@@ -157,7 +200,8 @@
     var area = /^(.*?)\s*\(whole area\)$/i.exec(t);       // a hub picked from the list
     if (area) return hubFor(normPlace(area[1]), idx) || { ok: false, reason: 'unknown' };
     var res = townFor(t, idx);
-    return res.ok || res.reason === 'ambiguous' ? res : (hubFor(normPlace(t), idx) || res);   // "SF Bay Area"
+    if (res.ok || res.reason === 'ambiguous') return res;
+    return hubFor(normPlace(t), idx) || (stateCode(t) ? { ok: false, reason: 'state' } : res);   // "SF Bay Area"; "Texas"
   }
 
   function hubFor(key, idx) {
@@ -179,9 +223,10 @@
     var bare = st ? normPlace(t) : normPlace(town[0]);   // "Lake Placid": not "Lake" in a state called Placid
     if (!bare) return { ok: false, reason: 'unknown' };
     if (idx.aliases[bare + '|']) return placeResult(idx.aliases[bare + '|']);
+    if (idx.bare[bare]) return placeResult(idx.bare[bare]);
     var list = idx.byName[bare] || [];
     if (list.length === 1) return placeResult(list[0]);
-    if (list.length > 1) return { ok: false, reason: 'ambiguous', options: list.map(function (p) { return p.label; }) };
+    if (list.length > 1) return { ok: false, reason: 'ambiguous', options: rankTowns(list, bare, idx).map(function (p) { return p.label; }) };
     return { ok: false, reason: 'unknown' };
   }
 
@@ -198,30 +243,37 @@
     var stText = comma >= 0 ? t.slice(comma + 1).trim() : '';
     var stFull = stateCode(stText), stPrefix = stText.toUpperCase();
     if (!key) return [];
-    var out = [], seen = {};
-    var add = function (p, exact) {
+    // "Fort" on its way to "Fort Worth" (kept as "ft worth"), or to "Fortuna": look for both
+    var last = /(?:^| )(saint|sainte|mount|fort)$/.exec(key);
+    var short = last ? key.slice(0, -last[1].length) + { saint: 'st', sainte: 'ste', mount: 'mt', fort: 'ft' }[last[1]] + ' ' : '';
+    var found = [], seen = {};
+    var add = function (p) {
       if (seen[p.label]) return;
       if (stText && !(p.state === stFull || (!stFull && p.state.indexOf(stPrefix) === 0))) return;
       seen[p.label] = 1;
-      out.push({ value: p.label, label: p.label, kind: 'place', exact: exact ? 0 : 1, name: p.key, state: p.state });
+      found.push(p);
     };
-    if (comma < 0) {                                    // "Austin TX" typed without the comma
+    var first = null;                                   // named outright: "Austin TX" without the comma, or "NYC"
+    if (comma < 0) {
       var town = splitTown(t);
-      if (town[1] && idx.byKey[normPlace(town[0]) + '|' + town[1]]) add(idx.byKey[normPlace(town[0]) + '|' + town[1]], true);
+      if (town[1]) first = idx.byKey[normPlace(town[0]) + '|' + town[1]] || idx.aliases[normPlace(town[0]) + '|' + town[1]] || null;
+      if (!first) first = idx.aliases[key + '|'] || null;
     }
-    Object.keys(idx.aliases).forEach(function (k) { if (k.split('|')[0] === key) add(idx.aliases[k], true); });
+    if (first) add(first);
+    Object.keys(idx.aliases).forEach(function (k) { if (k.split('|')[0] === key) add(idx.aliases[k]); });
     for (var i = 0; i < idx.places.length; i++) {
       var p = idx.places[i];
-      if (p && p.key.indexOf(key) === 0) add(p, p.key === key);
+      if (p && (p.key.lastIndexOf(key, 0) === 0 || (short && p.key.lastIndexOf(short, 0) === 0))) add(p);
     }
-    out.sort(function (a, b) { return a.exact - b.exact || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0) || (a.state < b.state ? -1 : 1); });
-    out = out.slice(0, limit);
+    found = rankTowns(found, key, idx);
+    if (first) found = [first].concat(found.filter(function (q) { return q !== first; }));
+    var out = found.slice(0, limit).map(function (q) { return { value: q.label, label: q.label, kind: 'place' }; });
     if (!stText) {
       idx.hubs.forEach(function (h) {
         if (h.key.indexOf(key) >= 0 || h.code === key) out.push({ value: h.label + ' (whole area)', label: 'Every job in the ' + h.label + ' area', kind: 'hub' });
       });
     }
-    return out.map(function (o) { return { value: o.value, label: o.label, kind: o.kind }; });
+    return out;
   }
 
   // ─── Search state and the address bar ─────────────────────────────────────
@@ -355,7 +407,7 @@
   var lib = {
     WITHIN_CHOICES: WITHIN_CHOICES, WITHIN_DEFAULT: WITHIN_DEFAULT,
     normPlace: normPlace, stateCode: stateCode, haversineMiles: haversineMiles, unpackZip: unpackZip,
-    geoIndex: geoIndex, splitTown: splitTown, resolveNear: resolveNear, suggestPlaces: suggestPlaces,
+    geoIndex: geoIndex, setHiring: setHiring, splitTown: splitTown, resolveNear: resolveNear, suggestPlaces: suggestPlaces,
     defaultState: defaultState, parseQuery: parseQuery, buildQuery: buildQuery,
     typeMasks: typeMasks, typeMatches: typeMatches, milesText: milesText, plainDate: plainDate,
     fundingLine: fundingLine, trendText: trendText
@@ -400,6 +452,7 @@
   var MS_DAY = 86400000;
   var GEO_URL = 'data/geo/us_places.json';
   var NEAREST_TOWN_MILES = 40;         // "the nearest town we know" is only named when it is this close
+  var NEAR_OPTIONS = 8;                // towns of one name offered as buttons
   var HUB_HINT_MILES = 60;             // offer "every role in the area" when home is this close to a hub's main town
 
   var FAMILIES = D.families, LEVELS = D.levels, METROS = D.metros, STAGES = D.stages, SECTORS = D.sectors;
@@ -670,6 +723,13 @@
   var settledFor = null;                                 // the state.near value origin was last worked out for
   var ME_LABEL = 'My location';
 
+  // Open roles per town, from the data already on the page: [[name, state, lat, lng, roles], ...]
+  function hiringTowns() {
+    var n = PLACES.map(function () { return 0; });
+    rows.forEach(function (r) { if (!r.stale) r.allPlaces.forEach(function (p) { n[p]++; }); });
+    return PLACES.map(function (p, i) { return [p[4] ? p[0].replace(/ area$/, '') : p[0], p[1], p[2], p[3], n[i]]; });
+  }
+
   function loadGeo(cb) {
     if (geo.idx || geo.failed) { if (cb) cb(); return; }
     if (cb) geo.waiting.push(cb);
@@ -679,6 +739,7 @@
       geo.loading = false;
       geo.idx = L.geoIndex(payload);
       if (!geo.idx.ok) { geo.idx = null; geo.failed = true; }
+      else L.setHiring(geo.idx, hiringTowns());
       var w = geo.waiting; geo.waiting = [];
       w.forEach(function (f) { f(); });
     };
@@ -709,7 +770,7 @@
         var res = L.resolveNear(near, geo.idx);
         if (res.ok) origin = res.kind === 'hub' ? hubOrigin(res.code) : res;
         if (origin) state.near = settledFor = origin.value;          // the plain spelling goes in the link
-        else { nearNote = { text: nearProblem(res, near), bad: true }; state.near = settledFor = ''; }
+        else { nearNote = { text: nearProblem(res, near), bad: true, options: (res.options || []).slice(0, NEAR_OPTIONS) }; state.near = settledFor = ''; }
       } else if (!geo.failed) {
         loadGeo(function () { if (state.near === near) { settledFor = null; render(true); } });
       } else {
@@ -741,9 +802,10 @@
     switch (res.reason) {
       case 'no-zips': return 'ZIP codes are not loaded on this site yet. Type a city and pick it from the list, or choose “Use my location”.';
       case 'zip-short': return 'A ZIP code has five digits. “' + typed + '” has ' + typed.length + '.';
-      case 'zip-unknown': return 'We do not have ZIP code ' + typed + '. Try the name of the town.';
-      case 'ambiguous': return 'There is more than one ' + L.splitTown(typed)[0] + '. Pick one: ' + res.options.join('; ') + '.';
-      default: return 'We do not have “' + typed + '” on our list of ' + known + ' places. Check the spelling, add the state (for example “Austin, TX”), or choose “Use my location”.';
+      case 'zip-unknown': return 'We cannot place ZIP code ' + typed + ' on the map. Check the number. Some real ZIP codes, such as those for PO boxes or a single building, cover no area. Try the name of the town, or a ZIP code nearby.';
+      case 'state': return '“' + typed + '” is a whole state. Type a town in it, or a ZIP code.';
+      case 'ambiguous': return 'There is more than one ' + L.splitTown(typed)[0] + '. ' + (res.options.length > NEAR_OPTIONS ? 'Pick one, or type the town with its state:' : 'Pick one:');
+      default: return 'We do not have “' + typed + '” on our list of ' + known + ' places. Check the spelling, add the state (for example “Austin, TX”), ' + (geo.idx && geo.idx.hasZips ? 'or type your ZIP code.' : 'or choose “Use my location”.');
     }
   }
 
@@ -1307,7 +1369,7 @@
     $('jb-near-clear').hidden = !state.near;
 
     var parts = [];
-    if (nearNote.text) parts.push('<span class="jb-near-err">' + esc(nearNote.text) + '</span>');
+    if (nearNote.text) parts.push('<span class="jb-near-err">' + esc(nearNote.text) + '</span>' + (nearNote.options || []).map(function (o) { return ' <button type="button" class="jb-link" data-near-act="' + esc(o) + '">' + esc(o) + '</button>'; }).join(''));
     else if (state.near && !origin) parts.push('Looking up “' + esc(state.near) + '”…');
     else if (origin && origin.kind === 'hub') parts.push('Showing every job in the ' + esc(origin.label) + ' area.' + (state.plusremote ? ' Remote jobs in the US are included.' : ''));
     else if (origin) {

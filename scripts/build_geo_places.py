@@ -45,6 +45,18 @@ Two ways to build it
    repo_places). ZIP codes are not available in this mode ("zips" is empty)
    and the page says so.
 
+Where the Census point is not where people mean
+-----------------------------------------------
+The Census Bureau's point is the middle of a town's legal area, which can be far from the
+town: San Francisco's is 33 miles out at sea (the city limits take in the Farallon Islands)
+and Anchorage's is 19 miles away in the mountains. A town's point is therefore moved when a
+better one is known more than FAR_MILES away, taken in this order:
+    KNOWN_CITY_COORDS      the curated city table already in this repo
+    TOWN_CENTRE_ZIPS       the Census point of the town's central ZIP code
+    APPROX_TOWN_CENTRES    typed by hand, for a few places whose ZIP code is as vast as they are
+Places people live and hire in that are not Census places (New England towns, New Jersey
+townships, New York's boroughs) are added from their ZIP codes: EXTRA_TOWNS, BOROUGH_ZIPS.
+
 Hubs: the eight US hubs in METRO_RULES (scripts/enrich_jobs.py) are written in
 both modes. A hub's point is its main town's point from the data above;
 APPROX_HUB_CENTRES below is used only if that town is missing.
@@ -62,6 +74,8 @@ Output schema (version 1)
                  other spellings -> index into "places". The key is the
                  normalised name (enrich_jobs.norm_place), a bar, and the state
                  as written ("" when the spelling carries no state).
+      "bare": {"nashville": 123, ...},                big towns meant by a name with no state (enrich_jobs.BARE_CITY_STATE)
+      "big": [123, ...],                          well-known cities whose name is shared (SHARED_BIG_NAMES): listed early, never assumed
       "hubs": [[code, label, lat, lng, approx], ...], approx = 1 when the point is from APPROX_HUB_CENTRES
       "zips": {"926": "14gfx4tf...", ...}             {} when there is no ZIP data
     }
@@ -128,16 +142,92 @@ SAME_POINT_MILES = 0.5
 CENSUS_SUFFIXES = (
     "city and borough", "consolidated government", "metropolitan government", "metro government",
     "unified government", "urban county", "municipality", "borough", "village", "town", "city", "CDP",
-    "comunidad", "zona urbana", "corporation",
+    "comunidad", "zona urbana", "corporation", "metro township",
 )
 
-# Everyday names for a few merged city-county governments: (Census name, state, everyday name).
+# Everyday names, which are the ones shown: (Census name, state, everyday name). The Census name
+# still finds the town. If the state has another place of the everyday name, the Census name is
+# folded into it when the two are the same town (Louisville, KY is listed twice), else left alone.
 CENSUS_EVERYDAY_NAMES = [
     ("Urban Honolulu", "HI", "Honolulu"), ("Nashville-Davidson", "TN", "Nashville"),
     ("Louisville/Jefferson County", "KY", "Louisville"), ("Lexington-Fayette", "KY", "Lexington"),
     ("Boise City", "ID", "Boise"), ("Augusta-Richmond County", "GA", "Augusta"),
     ("Athens-Clarke County", "GA", "Athens"), ("Macon-Bibb County", "GA", "Macon"),
-    ("Butte-Silver Bow", "MT", "Butte"),
+    ("Butte-Silver Bow", "MT", "Butte"), ("Anaconda-Deer Lodge County", "MT", "Anaconda"),
+    ("Hartsville/Trousdale County", "TN", "Hartsville"), ("Lynchburg, Moore County", "TN", "Lynchburg"),
+    ("Cusseta-Chattahoochee County", "GA", "Cusseta"), ("Islamorada, Village of Islands", "FL", "Islamorada"),
+    ("San Buenaventura", "CA", "Ventura"), ("El Paso de Robles", "CA", "Paso Robles"),
+    ("Bath", "WV", "Berkeley Springs"), ("Addison", "WV", "Webster Springs"),
+]
+
+SAME_TOWN_MILES = 10.0
+FAR_MILES = 3.0      # a Census point further than this from a better one is moved
+
+# A ZIP code at the centre of a town whose Census point is well away from it. The point used is
+# the Census Bureau's own point for that ZIP code; only the pairing is ours.
+TOWN_CENTRE_ZIPS = {
+    ("Anchorage", "AK"): "99501", ("Huntsville", "AL"): "35801", ("Mobile", "AL"): "36602", ("Montgomery", "AL"): "36104",
+    ("Little Rock", "AR"): "72201", ("Avondale", "AZ"): "85323", ("Goodyear", "AZ"): "85338", ("Mesa", "AZ"): "85201",
+    ("Peoria", "AZ"): "85345", ("Scottsdale", "AZ"): "85251", ("Surprise", "AZ"): "85374", ("Tucson", "AZ"): "85701",
+    ("Yuma", "AZ"): "85364", ("California City", "CA"): "93505", ("Fresno", "CA"): "93721", ("Arvada", "CO"): "80002",
+    ("Aurora", "CO"): "80012", ("Colorado Springs", "CO"): "80903", ("Daytona Beach", "FL"): "32114",
+    ("Lakeland", "FL"): "33801", ("Melbourne", "FL"): "32901", ("Palm Bay", "FL"): "32905", ("Titusville", "FL"): "32796",
+    ("Augusta", "GA"): "30901", ("Columbus", "GA"): "31901", ("Macon", "GA"): "31201", ("Savannah", "GA"): "31401",
+    ("Kansas City", "KS"): "66101", ("Louisville", "KY"): "40202", ("New Orleans", "LA"): "70112",
+    ("Fayetteville", "NC"): "28301", ("Omaha", "NE"): "68102", ("Boulder City", "NV"): "89005",
+    ("North Las Vegas", "NV"): "89030", ("Norman", "OK"): "73069", ("Tulsa", "OK"): "74103", ("Columbia", "SC"): "29201",
+    ("Chattanooga", "TN"): "37402", ("Memphis", "TN"): "38103", ("Corpus Christi", "TX"): "78401", ("El Paso", "TX"): "79901",
+    ("Galveston", "TX"): "77550", ("Texas City", "TX"): "77590", ("Chesapeake", "VA"): "23320",
+    ("Virginia Beach", "VA"): "23462", ("Green Bay", "WI"): "54301", ("Milwaukee", "WI"): "53202",
+}
+# Typed by hand to two decimal places (about half a mile): the town and its ZIP code both cover
+# hundreds of square miles, so neither Census file says where the town itself is.
+APPROX_TOWN_CENTRES = {
+    ("Juneau", "AK"): (58.30, -134.42), ("Sitka", "AK"): (57.05, -135.33), ("Valdez", "AK"): (61.13, -146.35),
+    ("Wrangell", "AK"): (56.47, -132.38), ("Anaconda", "MT"): (46.13, -112.95), ("Butte", "MT"): (46.00, -112.53),
+}
+
+# Places the Census "places" file does not hold (it counts cities, villages and built-up areas, not
+# New England towns or most townships), at the point of their main ZIP code. Added only when missing.
+EXTRA_TOWNS = {
+    ("Acton", "MA"): "01720", ("Bedford", "MA"): "01730", ("Billerica", "MA"): "01821", ("Canton", "MA"): "02021",
+    ("Charlestown", "MA"): "02129", ("Chelmsford", "MA"): "01824", ("Concord", "MA"): "01742", ("Littleton", "MA"): "01460",
+    ("Natick", "MA"): "01760", ("Shrewsbury", "MA"): "01545", ("Sudbury", "MA"): "01776", ("Tewksbury", "MA"): "01876",
+    ("Wayland", "MA"): "01778", ("Westford", "MA"): "01886", ("Weston", "MA"): "02493",
+    ("Bloomfield", "CT"): "06002", ("Darien", "CT"): "06820", ("Fairfield", "CT"): "06824", ("Farmington", "CT"): "06032",
+    ("Glastonbury", "CT"): "06033", ("Trumbull", "CT"): "06611", ("Westport", "CT"): "06880", ("Windsor", "CT"): "06095",
+    ("Bedford", "NH"): "03110", ("Merrimack", "NH"): "03054", ("Salem", "NH"): "03079", ("Bristol", "RI"): "02809",
+    ("Bridgewater", "NJ"): "08807", ("Cherry Hill", "NJ"): "08002", ("Edison", "NJ"): "08817", ("Hamilton", "NJ"): "08619",
+    ("Moorestown", "NJ"): "08057", ("Mount Laurel", "NJ"): "08054", ("Piscataway", "NJ"): "08854", ("Wayne", "NJ"): "07470",
+    ("Clifton Park", "NY"): "12065", ("Long Island City", "NY"): "11101", ("Malta", "NY"): "12020",
+    ("Cranberry Township", "PA"): "16066", ("Warminster", "PA"): "18974",
+    ("Crystal City", "VA"): "22202", ("Dulles", "VA"): "20166", ("Rosslyn", "VA"): "22209", ("Wallops Island", "VA"): "23337",
+    ("Research Triangle Park", "NC"): "27709", ("McHenry", "MS"): "39561", ("Stennis Space Center", "MS"): "39529",
+    ("Cypress", "TX"): "77429", ("Fort Leavenworth", "KS"): "66027", ("McCarran", "NV"): "89437", ("Newbury Park", "CA"): "91320",
+}
+# New York's boroughs, each at the middle of the ZIP codes that start with these digits.
+BOROUGH_ZIPS = {
+    "Manhattan": ("100", "101", "102"), "Brooklyn": ("112",), "Queens": ("111", "113", "114", "116"),
+    "Bronx": ("104",), "Staten Island": ("103",),
+}
+
+# Well-known cities that share their name with others, so a bare name cannot mean one of them.
+# The Census file has no population, so this is a plain list, used only to order suggestions.
+SHARED_BIG_NAMES = [
+    ("Portland", "OR"), ("Portland", "ME"), ("Columbus", "OH"), ("Columbus", "GA"), ("Kansas City", "MO"), ("Kansas City", "KS"),
+    ("Springfield", "MA"), ("Springfield", "IL"), ("Springfield", "MO"), ("Arlington", "TX"), ("Arlington", "VA"),
+    ("Aurora", "CO"), ("Aurora", "IL"), ("Columbia", "SC"), ("Columbia", "MO"), ("Charleston", "SC"), ("Charleston", "WV"),
+    ("Rochester", "NY"), ("Rochester", "MN"), ("Wilmington", "DE"), ("Wilmington", "NC"), ("Lexington", "KY"),
+    ("Augusta", "GA"), ("Augusta", "ME"), ("Athens", "GA"), ("Macon", "GA"), ("Savannah", "GA"), ("Jackson", "MS"),
+    ("Fayetteville", "NC"), ("Fayetteville", "AR"), ("Lafayette", "LA"), ("Lafayette", "IN"), ("Newark", "NJ"),
+    ("Richmond", "VA"), ("Norfolk", "VA"), ("Birmingham", "AL"), ("Montgomery", "AL"), ("Mobile", "AL"), ("Knoxville", "TN"),
+    ("Greenville", "SC"), ("Durham", "NC"), ("Greensboro", "NC"), ("Des Moines", "IA"), ("Fort Wayne", "IN"), ("Toledo", "OH"),
+    ("Dayton", "OH"), ("Akron", "OH"), ("St. Paul", "MN"), ("Madison", "WI"), ("Green Bay", "WI"), ("Grand Rapids", "MI"),
+    ("Lansing", "MI"), ("Wichita", "KS"), ("Lincoln", "NE"), ("Little Rock", "AR"), ("Baton Rouge", "LA"), ("Spokane", "WA"),
+    ("Tacoma", "WA"), ("Salem", "OR"), ("Reno", "NV"), ("Mesa", "AZ"), ("Providence", "RI"), ("Hartford", "CT"),
+    ("Worcester", "MA"), ("Manchester", "NH"), ("Burlington", "VT"), ("Syracuse", "NY"), ("Albany", "NY"), ("Jersey City", "NJ"),
+    ("Washington", "DC"), ("St. Petersburg", "FL"), ("Tallahassee", "FL"), ("Pensacola", "FL"), ("Corpus Christi", "TX"),
+    ("Lubbock", "TX"), ("Santa Fe", "NM"), ("Billings", "MT"), ("Sioux Falls", "SD"), ("Fargo", "ND"), ("Cheyenne", "WY"),
 ]
 
 BASE36 = string.digits + string.ascii_lowercase
@@ -293,6 +383,22 @@ def _number(rec, key):
     return float(m.group(1)) if m else None
 
 
+def curated_towns(curated=None):
+    """The curated city table (KNOWN_CITY_COORDS unless one is given) -> {key: (name, state, lat, lng)}."""
+    if curated is None:
+        try:
+            from audit_location_consistency import KNOWN_CITY_COORDS as curated
+        except Exception:  # noqa: BLE001 - the table is a bonus; build without it
+            curated = {}
+    out = OrderedDict()
+    for written in sorted(curated):
+        town = split_town(written)
+        if town and plausible_us_point(*curated[written]):
+            lat, lng = curated[written]
+            out.setdefault(E.place_key(*town), (string.capwords(town[0]), town[1], float(lat), float(lng)))
+    return out
+
+
 def repo_places(data_js_path=None, cache_path=None, curated=None, left_out=None):
     """-> {key: (name, state, lat, lng)} from data.js, the geocode cache and the curated city table.
 
@@ -341,22 +447,10 @@ def repo_places(data_js_path=None, cache_path=None, curated=None, left_out=None)
             if isinstance(lat, (int, float)) and isinstance(lng, (int, float)):
                 note(split_town(parts[1]), float(lat), float(lng))
 
-    if curated is None:
-        try:
-            from audit_location_consistency import KNOWN_CITY_COORDS as curated
-        except Exception:  # noqa: BLE001 - the table is a bonus; build without it
-            curated = {}
     curated_points = {}
-    for written in sorted(curated):
-        town = split_town(written)
-        if not town:
-            continue
-        lat, lng = curated[written]
-        if not plausible_us_point(lat, lng):
-            continue
-        key = E.place_key(town[0], town[1])
-        names.setdefault(key, (string.capwords(town[0]), town[1]))
-        curated_points.setdefault(key, (float(lat), float(lng)))
+    for key, (name, state, lat, lng) in curated_towns(curated).items():
+        names.setdefault(key, (name, state))
+        curated_points[key] = (lat, lng)
 
     towns, rank = {}, {}
     for key in sorted(names):
@@ -390,14 +484,82 @@ def repo_places(data_js_path=None, cache_path=None, curated=None, left_out=None)
 # Assemble and write
 # ─────────────────────────────────────────────────────────────────────────────
 
-def build(src_dir=SRC_DIR, repo=None, left_out=None):
-    """-> the payload dict (see the module docstring). Towns dropped from the repo data go to `left_out`."""
+def use_everyday_names(towns):
+    """Rename merged governments to what people call them, in place -> [(Census name, state, everyday name, state)]."""
+    others = []
+    for census, st, everyday in CENSUS_EVERYDAY_NAMES:
+        old, new = E.place_key(census, st), E.place_key(everyday, st)
+        if old not in towns:
+            continue
+        if new in towns:
+            if E.haversine_miles(*(towns[old][2:] + towns[new][2:])) > SAME_TOWN_MILES:
+                continue
+            del towns[old]
+        else:
+            towns[new] = (everyday,) + towns.pop(old)[1:]
+        others.append((census, st, everyday, st))
+    return others
+
+
+def move_far_points(towns, zips, curated=None):
+    """Put a town where people mean when its Census point is far from there (see the module docstring).
+
+    Changes `towns` in place -> [(name, state, miles moved, source)].
+    """
+    better = OrderedDict()
+    for (name, st), point in APPROX_TOWN_CENTRES.items():
+        better[E.place_key(name, st)] = (point, "typed by hand")
+    for (name, st), code in TOWN_CENTRE_ZIPS.items():
+        if code in zips:
+            better[E.place_key(name, st)] = (zips[code], "ZIP code " + code)
+    for key, row in curated_towns(curated).items():
+        better[key] = (row[2:], "curated table")
+    moved = []
+    for key in sorted(better):
+        if key not in towns:
+            continue
+        point, why = better[key]
+        name, st, lat, lng = towns[key]
+        miles = E.haversine_miles(lat, lng, point[0], point[1])
+        if miles > FAR_MILES:
+            towns[key] = (name, st, point[0], point[1])
+            moved.append((name, st, miles, why))
+    return moved
+
+
+def add_extra_towns(towns, zips):
+    """EXTRA_TOWNS and New York's boroughs, where `towns` lacks them -> how many were added."""
+    added = 0
+    for (name, st), code in EXTRA_TOWNS.items():
+        key = E.place_key(name, st)
+        if key not in towns and code in zips:
+            towns[key] = (name, st) + tuple(zips[code])
+            added += 1
+    for name, prefixes in BOROUGH_ZIPS.items():
+        key, points = E.place_key(name, "NY"), [zips[z] for z in sorted(zips) if z[:3] in prefixes]
+        if key not in towns and points:
+            towns[key] = (name, "NY", median(p[0] for p in points), median(p[1] for p in points))
+            added += 1
+    return added
+
+
+def build(src_dir=SRC_DIR, repo=None, left_out=None, curated=None, moved=None):
+    """-> the payload dict (see the module docstring). Towns dropped from the repo data go to
+    `left_out`; towns moved off their Census point go to `moved`."""
     places_file, zcta_file = find_census_files(src_dir)
     repo = repo_places(left_out=left_out) if repo is None else repo
     built_from, extra_aliases, zips = [], [], {}
+    if zcta_file:
+        zips = census_zips(read_gazetteer(zcta_file))
     if places_file:
         towns, extra_aliases = census_places(read_gazetteer(places_file))
         built_from.append(places_file.name)
+        extra_aliases += use_everyday_names(towns)
+        shifted = move_far_points(towns, zips, curated)
+        if moved is not None:
+            moved += shifted
+        if shifted:
+            built_from.append("%d towns moved from the middle of their legal area to the town itself" % len(shifted))
         added = 0
         for key, row in repo.items():          # towns the repo knows and this Census file does not
             if key not in towns:
@@ -405,7 +567,9 @@ def build(src_dir=SRC_DIR, repo=None, left_out=None):
                 added += 1
         if added:
             built_from.append("repo data for %d towns the Census file lacks" % added)
-        extra_aliases += [(everyday, st, census, st) for census, st, everyday in CENSUS_EVERYDAY_NAMES]
+        added = add_extra_towns(towns, zips)
+        if added:
+            built_from.append("%d towns and boroughs placed by ZIP code" % added)
         source = "census"
     else:
         towns = dict(repo)
@@ -413,7 +577,6 @@ def build(src_dir=SRC_DIR, repo=None, left_out=None):
                        "scripts/audit_location_consistency.py KNOWN_CITY_COORDS"]
         source = "repo"
     if zcta_file:
-        zips = census_zips(read_gazetteer(zcta_file))
         built_from.append(zcta_file.name)
 
     ordered = sorted(towns.values(), key=lambda t: (t[1], E.norm_place(t[0]), t[0]))
@@ -424,12 +587,20 @@ def build(src_dir=SRC_DIR, repo=None, left_out=None):
         index[E.place_key(name, state)] = len(rows)
         rows.append([name, state_index[state], round(lat, 3), round(lng, 3)])
 
+    # an everyday name replaced the Census one after some aliases were written: point them at the new name
+    renamed = {E.place_key(c, st): (e, st) for c, st, e, _ in extra_aliases if E.place_key(e, st) in index and E.place_key(c, st) not in index}
     aliases = {}
     for written, written_state, name, state in list(E.PLACE_ALIASES) + extra_aliases:
-        target = index.get(E.place_key(name, state))
+        target = index.get(E.place_key(*renamed.get(E.place_key(name, state), (name, state))))
         key = E.place_key(written, written_state)
         if target is not None and key.split("|")[0] and key not in index:
             aliases.setdefault(key, target)
+
+    bare = {}
+    for name, state in E.BARE_CITY_STATE.items():
+        i = index.get(E.place_key(name, state))
+        if i is not None:
+            bare[E.norm_place(name)] = i
 
     hubs = []
     for code, (name, state) in E.HUB_ANCHORS.items():
@@ -448,6 +619,8 @@ def build(src_dir=SRC_DIR, repo=None, left_out=None):
         ("states", states),
         ("places", rows),
         ("aliases", OrderedDict(sorted(aliases.items()))),
+        ("bare", OrderedDict(sorted(bare.items()))),
+        ("big", sorted({index[k] for k in (E.place_key(n, s) for n, s in SHARED_BIG_NAMES) if k in index})),
         ("hubs", hubs),
         ("zips", pack_zips(zips)),
     ])
@@ -465,7 +638,7 @@ def render(payload):
     for key, value in payload.items():
         if key in ("places", "hubs"):
             body = block("[", [dump(r) for r in value], "]")
-        elif key in ("aliases", "zips"):
+        elif key in ("aliases", "bare", "zips"):
             body = block("{", [dump(k) + ":" + dump(v) for k, v in value.items()], "}")
         else:
             body = dump(value)
@@ -481,8 +654,8 @@ def main(argv=None):
     ap.add_argument("--allow-fallback", action="store_true",
                     help="let a build from repo data replace a file that was built from the Census files")
     args = ap.parse_args(argv)
-    left_out = []
-    payload = build(args.src, left_out=left_out)
+    left_out, moved = [], []
+    payload = build(args.src, left_out=left_out, moved=moved)
     text = render(payload)
     out = Path(args.out)
     c = payload["counts"]
@@ -501,6 +674,8 @@ def main(argv=None):
     out.write_text(text, encoding="utf-8")
     print(summary)
     print("[geo] built from: " + "; ".join(payload["builtFrom"]))
+    for name, state, miles, why in sorted(moved, key=lambda m: -m[2]):
+        print("[geo] moved %.1f miles off the Census point: %s, %s (%s)" % (miles, name, state, why))
     for name, state, reason in left_out:
         print("[geo] left out of the repo data: %s, %s (%s)" % (name, state, reason))
     if not c["zips"]:

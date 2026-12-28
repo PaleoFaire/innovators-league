@@ -67,8 +67,31 @@ test('resolveNear: towns and areas in the committed file', () => {
   assert.strictEqual(r('hub:xx').ok, false);
   assert.deepStrictEqual(r('   '), { ok: false, reason: 'empty' });
   assert.strictEqual(r('Atlantis, CA').reason, 'unknown');
-  assert.strictEqual(r('Gotham').reason, 'unknown');
-  if (!idx.hasZips) assert.strictEqual(r('90250').reason, 'no-zips');
+  assert.strictEqual(r('Zzyzx Falls').reason, 'unknown');
+  assert.strictEqual(r('Texas').reason, 'state');
+});
+test('resolveNear: everyday names, short forms and boroughs', () => {
+  const r = (t) => L.resolveNear(t, idx).label;
+  [['Nashville', 'Nashville, TN'], ['Nashville-Davidson, TN', 'Nashville, TN'], ['Louisville, KY', 'Louisville, KY'], ['Lexington, KY', 'Lexington, KY'],
+    ['Honolulu', 'Honolulu, HI'], ['Boise', 'Boise, ID'], ['Augusta, GA', 'Augusta, GA'], ['Athens, GA', 'Athens, GA'], ['Macon, GA', 'Macon, GA'],
+    ['Ventura, CA', 'Ventura, CA'], ['Paso Robles, CA', 'Paso Robles, CA'], ['Anchorage', 'Anchorage, AK'], ['Indianapolis', 'Indianapolis, IN'],
+    ['Saint Paul, MN', 'St. Paul, MN'], ['Ft. Worth, TX', 'Fort Worth, TX'], ['Fort Worth TX', 'Fort Worth, TX'], ['Mt. Vernon, NY', 'Mount Vernon, NY'],
+    ['Port Saint Lucie, FL', 'Port St. Lucie, FL'], ['Brooklyn', 'Brooklyn, NY'], ['Manhattan', 'Manhattan, NY'], ['Queens, NY', 'Queens, NY'],
+    ['The Bronx', 'Bronx, NY'], ['Bronx, NY', 'Bronx, NY'], ['Memphis, TN', 'Memphis, TN']]
+    .forEach(([typed, want]) => assert.strictEqual(r(typed), want, typed));
+  assert.strictEqual(L.resolveNear('Springfield', idx).reason, 'ambiguous', 'a shared name is never guessed');
+});
+test('resolveNear: San Francisco is on land', () => {
+  const sf = L.resolveNear('San Francisco, CA', idx);
+  assert.ok(L.haversineMiles(sf.lat, sf.lng, 37.7749, -122.4194) < 3);
+});
+test('resolveNear: ZIP codes in the committed file', () => {
+  const z = L.resolveNear('90250', idx);
+  assert.strictEqual(z.kind, 'zip');
+  assert.ok(L.haversineMiles(z.lat, z.lng, 33.916, -118.352) < 3, 'Hawthorne, CA');
+  assert.strictEqual(L.resolveNear('02139', idx).kind, 'zip', 'a leading zero is kept');
+  assert.strictEqual(L.resolveNear('10118', idx).reason, 'zip-unknown', 'one building, no area');
+  assert.deepStrictEqual(L.suggestPlaces('90250', idx).map((o) => o.value), ['90250']);
 });
 
 const SYN = L.geoIndex({
@@ -93,7 +116,18 @@ test('resolveNear: ZIP codes and look-alike names', () => {
 });
 test('suggestPlaces', () => {
   const vals = (t, ix) => L.suggestPlaces(t, ix || idx).map((o) => o.value);
-  assert.ok(vals('haw').includes('Hawthorne, CA'));
+  L.setHiring(idx, [['Hawthorne', 'CA', 33.916, -118.352, 900], ['San Francisco', 'CA', 37.775, -122.419, 2000],
+    ['San Jose', 'CA', 37.338, -121.886, 700], ['Portland', 'OR', 45.52, -122.68, 3], ['Secaucus', 'NJ', 40.79, -74.06, 150]]);
+  assert.strictEqual(vals('haw')[0], 'Hawthorne, CA', 'the town with jobs leads');
+  assert.ok(vals('haw').slice(1, 4).includes('Hawthorne, NJ'), 'then towns with many jobs nearby');
+  assert.strictEqual(vals('nash')[0], 'Nashville, TN', 'a big town before Nash, TX and the small Nashvilles');
+  assert.strictEqual(vals('san')[0], 'San Francisco, CA');
+  assert.strictEqual(vals('san')[1], 'San Jose, CA', 'by number of jobs');
+  assert.deepStrictEqual(vals('portland').slice(0, 2), ['Portland, OR', 'Portland, ME']);
+  assert.ok(vals('fort').some((v) => v.startsWith('Fort ')) && vals('fort w').includes('Fort Worth, TX'));
+  assert.ok(vals('saint l').includes('St. Louis, MO') && !vals('saint l').some((v) => v.startsWith('Sta')));
+  assert.strictEqual(vals('hawthorne, n').length, 3, 'a state narrows it');
+  assert.ok(vals('springfield').length <= 9);
   assert.strictEqual(vals('san f')[0], 'San Francisco, CA');
   const hub = L.suggestPlaces('bay', idx).find((o) => o.kind === 'hub');
   assert.ok(hub, 'a hub is offered');
@@ -102,7 +136,6 @@ test('suggestPlaces', () => {
   assert.deepStrictEqual(vals('92626', SYN), ['92626']);
   assert.deepStrictEqual(vals('92628', SYN), []);
   assert.deepStrictEqual(vals('portland, o', SYN), ['Portland, OR']);
-  if (!idx.hasZips) assert.deepStrictEqual(vals('90250'), []);
 });
 
 test('address-bar state round trip', () => {

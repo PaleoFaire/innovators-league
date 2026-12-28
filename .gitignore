@@ -49,3 +49,6 @@ deliverables/
 
 # Local Claude Code config (machine-specific; never publish)
 .claude/
+
+# Census source files for data/geo/us_places.json (scripts/build_geo_places.py); 13 MB, a person downloads them
+data/geo/src/

@@ -193,6 +193,11 @@ class JobPlaces(unittest.TestCase):
             ("New York, New York, United States", ["New York, NY"]),
             ("Saint Louis, Missouri", ["St. Louis, MO"]),
             ("Austin TX", ["Austin, TX"]),
+            ("1 Main Street, Unit 120, Austin TX 78701", ["Austin, TX"]),
+            ("Costa Mesa, California 92626", ["Costa Mesa, CA"]),
+            ("St. Louis, MO - US", ["St. Louis, MO"]),
+            ("San Francisco Hub", ["San Francisco, CA"]),
+            ("Dallas Warehouse", ["Dallas, TX"]),
             ("Ontario, CA", ["Ontario, CA"]),
             ("Paris, TX", ["Paris, TX"]),
             ("Vancouver, WA", ["Vancouver, WA"]),
@@ -219,6 +224,7 @@ class JobPlaces(unittest.TestCase):
             ("Los Angeles - Greater Area", ["Los Angeles, CA~"]),
             ("Washington, DC Metro Area", ["Washington, DC~"]),
             ("Dallas-Fort Worth, Texas, USA", ["Dallas, TX~"]),
+            ("Dallas–Fort Worth, TX", ["Dallas, TX~"]),
         ]:
             self.assertEqual(self.places(location), want, location)
 
@@ -239,6 +245,21 @@ class JobPlaces(unittest.TestCase):
                          "Burnaby, British Columbia, CA", "Munich, Bavaria, Germany"]:
             self.assertEqual(self.places(location), [], location)
 
+    def test_us_towns_in_a_list_that_goes_abroad(self):
+        for location, want in [
+            ("Toronto, ON, San Francisco, CA, Pittsburgh, PA", ["San Francisco, CA", "Pittsburgh, PA"]),
+            ("San Francisco, CA, Toronto, Ontario, CA", ["San Francisco, CA"]),
+            ("Bangalore, San Jose, CA", ["San Jose, CA"]),
+        ]:
+            self.assertEqual(self.places(location), want, location)
+
+    def test_everyday_names_in_postings(self):
+        geo = E.load_geo_places()
+        for location, want in [("Nashville, TN", "Nashville"), ("Louisville, Kentucky, United States", "Louisville"), ("Brooklyn, NY", "Brooklyn"),
+                               ("Boise", "Boise"), ("Fort Worth", "Fort Worth"), ("Honolulu, HI", "Honolulu"), ("Vandenberg, CA", "Vandenberg AFB")]:
+            got = [geo.rows[i][0] for i, _ in E.job_places(location, [], None, geo)]
+            self.assertEqual(got, [want], location)
+
     def test_no_town_named(self):
         for location in ["Remote", "United States", "US Remote", "Remote - TX", "California", "Texas", "Orange County", "", "TBD"]:
             self.assertEqual(self.places(location), [], location)
@@ -250,6 +271,8 @@ class JobPlaces(unittest.TestCase):
     def test_unspecified_location_uses_the_company_home(self):
         self.assertEqual(self.places("HQ", hq=("Costa Mesa", "CA")), ["Costa Mesa, CA"])
         self.assertEqual(self.places("", hq=("Costa Mesa", "CA")), ["Costa Mesa, CA"])
+        self.assertEqual(self.places("San Francisco Office", hq=("Austin", "TX")), ["San Francisco, CA"], "the town it names beats the home town")
+        self.assertEqual(self.places("Outpost HQ", hq=("Austin", "TX")), ["Austin, TX"])
         self.assertEqual(self.places("HQ", hq=None), [])
         self.assertEqual(self.places("HQ", hq=("Nowhere", "ZZ")), [])
 

@@ -35,6 +35,9 @@ PLACE_ROWS = [
     "TN\t4752006\t02405092\tNashville-Davidson metropolitan government (balance)\t00\tF\t1232000000\t56000000\t475.8\t21.6\t36.1718\t-86.7850\n",
     "HI\t1571550\t02630783\tUrban Honolulu CDP\t57\tS\t156000000\t20000000\t60.5\t7.9\t21.3259\t-157.8453\n",
     "ID\t1608830\t02409876\tBoise City city\t25\tA\t217000000\t2400000\t84.0\t0.9\t43.6007\t-116.2312\n",
+    "KY\t2148000\t00000001\tLouisville city\t25\tA\t159192986\t0\t61.5\t0.0\t38.2247\t-85.7406\n",
+    "KY\t2148006\t00000002\tLouisville/Jefferson County metro government (balance)\t00\tF\t681264638\t0\t263.0\t0.0\t38.1654\t-85.6474\n",
+    "AK\t0203000\t00000003\tAnchorage municipality\t00\tA\t4420000000\t0\t1706.0\t0.0\t61.1743\t-149.2843\n",
     # the same name twice in one state: the one with more land is kept
     "PA\t4211111\t01111111\tCenterville borough\t21\tA\t1000000\t0\t0.4\t0.0\t40.0000\t-80.0000\n",
     "PA\t4222222\t02222222\tCenterville borough\t21\tA\t9000000\t0\t3.5\t0.0\t41.7400\t-79.7600\n",
@@ -102,6 +105,26 @@ class CensusBuild(unittest.TestCase):
         self.assertEqual(town(p, "Centerville", "PA")[2:], [41.74, -79.76], "the larger of two same-named places wins")
         self.assertEqual(len([r for r in p["places"] if r[0] == "Centerville"]), 1)
 
+    def test_a_point_far_from_the_town_is_moved(self):
+        towns = {E.place_key("San Francisco", "CA"): ("San Francisco", "CA", 37.727, -123.032),    # out at sea
+                 E.place_key("Anchorage", "AK"): ("Anchorage", "AK", 61.174, -149.284),            # in the mountains
+                 E.place_key("Dallas", "TX"): ("Dallas", "TX", 32.793, -96.767)}                   # 2 miles off: left alone
+        curated = {"san francisco, ca": (37.7749, -122.4194), "dallas, tx": (32.7767, -96.797)}
+        moved = G.move_far_points(towns, {"99501": (61.22, -149.858)}, curated)
+        self.assertEqual(towns["san francisco|CA"][2:], (37.7749, -122.4194))
+        self.assertEqual(towns["anchorage|AK"][2:], (61.22, -149.858))
+        self.assertEqual(towns["dallas|TX"][2:], (32.793, -96.767))
+        self.assertEqual([m[0] for m in moved], ["Anchorage", "San Francisco"])
+
+    def test_boroughs_and_extra_towns_come_from_zip_codes(self):
+        towns = {E.place_key("Natick", "MA"): ("Natick", "MA", 1.0, 1.0)}
+        G.add_extra_towns(towns, {"01760": (42.28, -71.35), "06002": (41.85, -72.74), "10451": (40.82, -73.92),
+                                  "10452": (40.84, -73.92), "10471": (40.90, -73.90)})
+        self.assertEqual(towns["bronx|NY"], ("Bronx", "NY", 40.84, -73.92))
+        self.assertEqual(towns["bloomfield|CT"][2:], (41.85, -72.74))
+        self.assertEqual(towns["natick|MA"][2:], (1.0, 1.0), "a town already there is kept")
+        self.assertNotIn("queens|NY", towns, "no ZIP codes, no point")
+
     def test_zip_file_gives_the_same_result(self):
         zipped, plain = self.build(zipped=True), self.build(zipped=False)
         self.assertEqual(zipped["builtFrom"], ["2024_Gaz_place_national.zip", "2024_Gaz_zcta_national.zip"])
@@ -111,10 +134,17 @@ class CensusBuild(unittest.TestCase):
     def test_other_spellings(self):
         p = self.build()
         places = p["places"]
-        self.assertEqual(places[p["aliases"]["ventura|CA"]][0], "San Buenaventura")
-        self.assertEqual(places[p["aliases"]["honolulu|HI"]][0], "Urban Honolulu")
-        self.assertEqual(places[p["aliases"]["nashville|TN"]][0], "Nashville-Davidson")
-        self.assertEqual(places[p["aliases"]["boise|ID"]][0], "Boise City")
+        geo = E.GeoPlaces(json.loads(G.render(p)))
+        for census, state, everyday in [("San Buenaventura", "CA", "Ventura"), ("Urban Honolulu", "HI", "Honolulu"),
+                                        ("Nashville-Davidson", "TN", "Nashville"), ("Boise City", "ID", "Boise"),
+                                        ("Louisville/Jefferson County", "KY", "Louisville")]:
+            self.assertIsNotNone(town(p, everyday, state), "the everyday name is the one shown")
+            self.assertIsNone(town(p, census, state), census)
+            self.assertEqual(places[p["aliases"][E.place_key(census, state)]][0], everyday, "the Census name still finds it")
+            for written in (census, everyday):
+                self.assertEqual(geo.rows[geo.find(written, state)][0], everyday)
+        self.assertEqual(town(p, "Louisville", "KY")[2:], [38.225, -85.741], "listed twice by the Census: one town is left")
+        self.assertEqual(places[p["bare"]["nashville"]][0], "Nashville")
         self.assertNotIn("nyc|", p["aliases"], "an alias must not point at a town the file lacks")
 
     def test_zip_packing_round_trip(self):
@@ -281,6 +311,27 @@ class FileInTheRepo(unittest.TestCase):
             near = G.APPROX_HUB_CENTRES[code]
             self.assertLess(E.haversine_miles(lat, lng, near[0], near[1]), 5, "%s hub is far from its main town" % code)
 
+    def test_everyday_names_and_places_people_type(self):
+        geo = E.load_geo_places()
+        for name, state, shown, lat, lng in [
+            ("Nashville", "TN", "Nashville", 36.16, -86.78), ("Louisville", "KY", "Louisville", 38.25, -85.76),
+            ("Lexington", "KY", "Lexington", 38.04, -84.50), ("Honolulu", "HI", "Honolulu", 21.31, -157.86),
+            ("Boise", "ID", "Boise", 43.62, -116.20), ("Augusta", "GA", "Augusta", 33.47, -81.97),
+            ("Athens", "GA", "Athens", 33.96, -83.38), ("Macon", "GA", "Macon", 32.84, -83.63),
+            ("Ventura", "CA", "Ventura", 34.28, -119.29), ("Paso Robles", "CA", "Paso Robles", 35.63, -120.69),
+            ("Anchorage", "AK", "Anchorage", 61.22, -149.90), ("Juneau", "AK", "Juneau", 58.30, -134.42),
+            ("Indianapolis", "IN", "Indianapolis", 39.77, -86.16), ("San Francisco", "CA", "San Francisco", 37.77, -122.42),
+            ("Corpus Christi", "TX", "Corpus Christi", 27.80, -97.40), ("Saint Paul", "MN", "St. Paul", 44.95, -93.09),
+            ("Ft. Worth", "TX", "Fort Worth", 32.76, -97.33), ("Mt Vernon", "NY", "Mount Vernon", 40.91, -73.83),
+            ("Brooklyn", "NY", "Brooklyn", 40.65, -73.95), ("Manhattan", "NY", "Manhattan", 40.78, -73.97),
+            ("Queens", "NY", "Queens", 40.73, -73.80), ("The Bronx", "NY", "Bronx", 40.85, -73.87),
+        ]:
+            i = geo.find(name, state)
+            self.assertIsNotNone(i, name)
+            row = geo.rows[i]
+            self.assertEqual(row[:2], (shown, state))
+            self.assertLess(E.haversine_miles(row[2], row[3], lat, lng), 6, "%s is far from the town" % name)
+
     def test_aliases_point_at_real_rows(self):
         p = self.payload
         for key, i in p["aliases"].items():
@@ -299,6 +350,8 @@ class FileInTheRepo(unittest.TestCase):
     def test_rebuild_reminder(self):
         # Not a pass/fail check: the fallback file is built from data.js, which gains companies
         # every week, so an older file is expected. The skip message is the reminder to rebuild.
+        if self.payload["source"] == "census" and not G.find_census_files(G.SRC_DIR)[0]:
+            self.skipTest("the file was built from the Census files, which are not kept in the repo, so it cannot be rebuilt here")
         if self.path.read_text(encoding="utf-8") != G.render(G.build()):
             self.skipTest("data/geo/us_places.json is older than the data it is built from: "
                           "run python3 scripts/build_geo_places.py")

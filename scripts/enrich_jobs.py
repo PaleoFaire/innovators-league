@@ -523,7 +523,11 @@ PLACE_ALIASES = [
     ("Washington DC", "", "Washington", "DC"), ("Washington D.C.", "", "Washington", "DC"), ("DC", "", "Washington", "DC"),
     ("D.C.", "", "Washington", "DC"), ("Mt. View", "CA", "Mountain View", "CA"), ("South SF", "", "South San Francisco", "CA"),
     ("Dallas-Fort Worth", "TX", "Dallas", "TX"), ("DFW", "", "Dallas", "TX"), ("DFW", "TX", "Dallas", "TX"),
-    ("Boca Chica", "TX", "Starbase", "TX"),
+    ("Boca Chica", "TX", "Starbase", "TX"), ("The Bronx", "NY", "Bronx", "NY"), ("The Bronx", "", "Bronx", "NY"),
+    ("Bronx", "NY", "New York", "NY"), ("Queens", "NY", "New York", "NY"), ("Staten Island", "NY", "New York", "NY"),
+    ("Vandenberg", "CA", "Vandenberg AFB", "CA"), ("Vandenberg SFB", "CA", "Vandenberg AFB", "CA"),
+    ("Vandenberg Space Force Base", "CA", "Vandenberg AFB", "CA"), ("Tysons Corner", "VA", "Tysons", "VA"),
+    ("Quonset", "RI", "North Kingstown", "RI"), ("RTP", "NC", "Research Triangle Park", "NC"),
 ]
 
 # Bare big-city names that mean one state when a posting gives no state. Names shared by two
@@ -537,7 +541,10 @@ BARE_CITY_STATE = {
     "san antonio": "TX", "austin": "TX", "seattle": "WA", "denver": "CO", "boston": "MA", "san francisco": "CA",
     "los angeles": "CA", "san jose": "CA", "baltimore": "MD", "milwaukee": "WI", "el paso": "TX", "fort worth": "TX",
     "oklahoma city": "OK", "sacramento": "CA", "long beach": "CA", "colorado springs": "CO", "cape canaveral": "FL",
-    "ann arbor": "MI", "idaho falls": "ID", "oak ridge": "TN",
+    "ann arbor": "MI", "idaho falls": "ID", "oak ridge": "TN", "new york": "NY", "memphis": "TN", "louisville": "KY",
+    "charlotte": "NC", "jacksonville": "FL", "virginia beach": "VA", "fresno": "CA", "bakersfield": "CA", "cleveland": "OH",
+    "buffalo": "NY", "chattanooga": "TN", "anchorage": "AK", "brooklyn": "NY", "queens": "NY", "bronx": "NY",
+    "manhattan": "NY", "staten island": "NY",
 }
 
 # Location text that names a whole area, not a town: it is pinned to the area's main town and
@@ -547,7 +554,7 @@ AREA_NAMES = {
     "bay area": ("San Francisco", "CA"), "sf bay area": ("San Francisco", "CA"),
     "san francisco bay area": ("San Francisco", "CA"), "silicon valley": ("San Jose", "CA"),
     "east bay": ("Oakland", "CA"), "east bay area": ("Oakland", "CA"), "dmv": ("Washington", "DC"),
-    "dallas fort worth": ("Dallas", "TX"), "dfw": ("Dallas", "TX"),
+    "dallas ft worth": ("Dallas", "TX"), "dfw": ("Dallas", "TX"),
 }
 
 # Location strings split into separate places on these. "or"/"and" are matched in lower case
@@ -555,10 +562,14 @@ AREA_NAMES = {
 PLACE_SPLIT = re.compile(r"\s*(?:;|\||//|·|•|&|\+|/(?!\w*\d))\s*|\s+(?:or|and)\s+|(?<![,\s])\s+(?:OR|AND)\s+")
 PLACE_LEAD_LABEL = re.compile(r"^(?:(?:(?:us|usa|hybrid|on-?site|remote(?:-friendly)?|in-?office|office)\b|u\.s\.?a?\.?(?![a-z]))\s*[-–:]?\s*)+", re.I)
 PLACE_STATE_PREFIX = re.compile(r"^([A-Z]{2})\s*[-–:]\s+(?=\S)")
-PLACE_TRAIL_LABEL = re.compile(r"\s*[-–]?\s*\b(?:hq|headquarters|head office|office|on-?site|hybrid|remote|us|usa)$", re.I)
+PLACE_TRAIL_LABEL = re.compile(r"\s*[-–]?\s*\b(?:hq|headquarters|head office|office|hub|warehouse|on-?site|hybrid|remote|us|usa)$", re.I)
 PLACE_AREA_WORDS = re.compile(r"^greater\s+|\s*[-–]\s*greater\s+area$|\s+(?:bay\s+)?(?:metro(?:politan)?\s+)?area$|\s*[-–]?\s*metro$", re.I)
 PLACE_IGNORE = _rx(r"^(?:united states(?: of america)?|usa?|u\.s\.?a?\.?|america|remote|hybrid|on-?site|anywhere|nationwide|"
                    r"multiple locations?|various|tbd|n/a|hq|headquarters|field|travel[- ]required|flexible)$")
+PLACE_ZIP_TAIL = re.compile(r"\s+\d{5}(?:-\d{4})?$")           # "Indiana 47943" -> "Indiana"
+# In a list that also names another country, words a "Town, CA" pair must not be read from:
+# "Toronto, Ontario, CA" is Canada, not Ontario, California.
+NOT_A_US_TOWN = frozenset(["ontario", "quebec", "british columbia", "alberta", "manitoba", "saskatchewan", "nova scotia", "on", "bc", "qc", "ab"])
 PLACES_PER_POSTING = 8
 
 
@@ -568,14 +579,17 @@ def norm_place(name):
     jobs.js carries the same few lines (normPlace) for what a reader types; the two are
     tested against the same cases.
     """
-    s = unicodedata.normalize("NFKD", name or "")
+    s = unicodedata.normalize("NFKD", re.sub("[\u2010-\u2015]", "-", name or ""))
     s = "".join(ch for ch in s if not unicodedata.combining(ch))
     s = s.encode("ascii", "ignore").decode("ascii").lower()
     s = s.replace(".", "").replace("'", "")
     s = re.sub(r"[^a-z0-9]+", " ", s).strip()
-    s = re.sub(r"^saint ", "st ", s)
-    s = re.sub(r"^mount ", "mt ", s)
-    return re.sub(r"^fort ", "ft ", s)
+    for word, short in (("saint", "st"), ("sainte", "ste"), ("mount", "mt"), ("fort", "ft")):
+        s = re.sub(r"\b" + word + r"(?= )", short, s)       # "Port Saint Lucie" too, but not a name that ends in it
+    return s
+
+
+BARE_CITY_KEYS = {norm_place(name): state for name, state in BARE_CITY_STATE.items()}
 
 
 def place_key(name, state):
@@ -982,7 +996,7 @@ def location_candidates(location):
 
     state is '' when the text gives none; approximate is True when the text names an area
     ("Greater Seattle Area", "Bay Area") rather than the town. A piece of text that names
-    another country yields only a leading "Town, ST" pair, never a name without a state.
+    another country yields only "Town, ST" pairs, never a name without a state.
 
         "Hawthorne, CA"                                 -> ("Hawthorne", "CA")
         "Costa Mesa, California, United States"         -> ("Costa Mesa", "CA")
@@ -997,7 +1011,9 @@ def location_candidates(location):
         abroad = bool(INTL_RX.search(part.lower()))
         found, pending = [], None            # pending: (name, approximate, state from a "CA - Town" prefix)
         for raw in part.split(","):
-            tok = raw.strip(" .-–\t")
+            tok = PLACE_ZIP_TAIL.sub("", raw.strip(" .-–\t"))
+            if re.search(r"\s[-–]\s*USA?$", tok):            # "MO - US" is Missouri, not a town called US
+                tok = PLACE_TRAIL_LABEL.sub("", tok).strip(" .-–")
             prefix_state = ""
             m = PLACE_STATE_PREFIX.match(tok)
             if m:
@@ -1029,8 +1045,8 @@ def location_candidates(location):
         if pending:
             found.append((pending[0], pending[2], pending[1]))
         for i, (name, state, approx) in enumerate(found):
-            # In a piece that names another country, trust only a leading "Town, ST" pair.
-            if abroad and (not state or i > 0):
+            # In a piece that names another country, trust only "Town, ST" pairs.
+            if abroad and (not state or (i > 0 and norm_place(name) in NOT_A_US_TOWN)):
                 continue
             out.append((name, state, approx))
     return out
@@ -1050,8 +1066,8 @@ def _resolve_place(geo, name, state, hint_states, hq):
         return hits[0]
     if hq and norm_place(hq[0]) == key:                    # the company's own home town
         return geo.find(hq[0], hq[1])
-    if key in BARE_CITY_STATE:
-        return geo.find(name, BARE_CITY_STATE[key])
+    if key in BARE_CITY_KEYS:
+        return geo.find(name, BARE_CITY_KEYS[key])
     m = re.match(r"^(.+?)\s+([A-Z]{2})$", name)            # "Austin TX"
     if m and state_code(m.group(2)):
         return geo.find(m.group(1), m.group(2))
@@ -1074,9 +1090,6 @@ def job_places(location, metros, hq, geo):
         return []
     loc = (location or "").replace(" ", " ").replace("\xa0", " ").strip()
     low = re.sub(r"\s+", " ", loc.lower())
-    if low in UNSPECIFIED or HQ_ONLY.search(low):
-        i = geo.find(hq[0], hq[1]) if hq else None
-        return [(i, False)] if i is not None else []
     hint_states = []
     for code in metros or []:
         for st in METRO_STATES.get(code, ()):
@@ -1092,6 +1105,10 @@ def job_places(location, metros, hq, geo):
             approximate[i] = approx
         elif not approx:
             approximate[i] = False           # named as a town as well as an area: the town wins
+    if not order and (low in UNSPECIFIED or HQ_ONLY.search(low)):
+        # "HQ", "Outpost HQ": the company's home. "San Francisco Office" names its own town, above.
+        i = geo.find(hq[0], hq[1]) if hq else None
+        return [(i, False)] if i is not None else []
     return [(i, approximate[i]) for i in order[:PLACES_PER_POSTING]]
 
 
