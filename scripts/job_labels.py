@@ -127,6 +127,10 @@ JOB_TABLE = [(family, phrases(words)) for family, words in [
     ("gna",           "recruiter* | recruiting | recruitment | sourcer* | talent acquisition | talent partner* | talent sourc* | talent operations | talent program*"),
     ("gna",           "finance operator* | operations and controls manager* | government rates | travel and expense* | travel & expense* | export compliance | trade compliance | export control*"),
     ("systems",       "chief engineer*"),
+    ("software",      "distributed systems"),                       # not systems engineering: it is software that runs on many machines
+    ("it",            "security operations center operator* | soc operator*"),   # watches the networks, not a machine
+    ("gna",           "security operator*"),                        # a site security officer, not a machine operator
+    ("manufacturing", "value stream leader* | value stream lead"),  # runs a production line; the bracket after it names the product
     ("science",       "chief scientist* | electrochemist* | veterinar* | dvm | animal care | animal technician* | husbandry"),
     ("propulsion",    "thrust vector* | tvc | chief pilot* | flight test operator* | flight operator* | drone operator* | uas operator* | uav operator* | mission operator* | "
                       "test pilot*"),

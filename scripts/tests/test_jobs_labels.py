@@ -27,6 +27,12 @@ class KindOfWork(unittest.TestCase):
     CASES = [
         # "support" and "talent" used to pull jobs into office families
         ("Structural Welder, Ground Support Equipment", HARD, "manufacturing", "hands"),
+        # found in a second blind sample of 70 on 28 Dec: one word in the title sent each to the wrong shelf
+        ("Distributed Systems Engineer, Multi-Chip Simulation (Mid/Senior/Principal)", HARD, "software", "software"),
+        ("Security Operator", HARD, "gna", "business"),
+        ("Security Operations Center Operator", HARD, "it", "software"),
+        ("Value Stream Leader (Pre-Preg Composites)", HARD, "manufacturing", "hands"),
+        ("Machine Operator", HARD, "manufacturing", "hands"),
         ("Weld Support Technician", HARD, "manufacturing", "hands"),
         ("NX CAD Support Engineer", HARD, "it", "software"),
         ("Emerging Talent - Mechanical/Aerospace Engineering Internship", HARD, "mechanical", "engineering"),
