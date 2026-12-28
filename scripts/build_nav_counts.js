@@ -64,10 +64,16 @@ try {
   }
 } catch (e) { console.warn('[nav_counts] wire skipped: ' + e.message); }
 
-// ── data/jobs_auto.js: open roles ──
+// ── data/jobs_enriched.js: open roles, the number the jobs page itself shows ──
+// (data/jobs_auto.js, the raw pull, also counts repeats and closed postings; it is the fallback)
 try {
-  const j = loadGlobals('data/jobs_auto.js', ['JOBS_STATS', 'JOBS_DATA']);
-  if (j.JOBS_STATS && j.JOBS_STATS.totalJobs) {
+  const t = (loadGlobals('data/jobs_enriched.js', ['JOBS_V2']).JOBS_V2 || {}).totals || {};
+  const j = t.jobs ? {} : loadGlobals('data/jobs_auto.js', ['JOBS_STATS', 'JOBS_DATA']);
+  if (t.jobs) {
+    counts.jobs = t.jobs;
+    counts.jobs_companies = t.companies;
+    counts.jobs_updated = t.lastUpdated;
+  } else if (j.JOBS_STATS && j.JOBS_STATS.totalJobs) {
     counts.jobs = j.JOBS_STATS.totalJobs;
     counts.jobs_companies = j.JOBS_STATS.companiesHiring;
     counts.jobs_updated = j.JOBS_STATS.lastUpdated;

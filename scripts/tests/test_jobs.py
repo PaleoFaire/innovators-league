@@ -7,8 +7,10 @@ Offline tests for scripts/enrich_jobs.py (the jobs board).
 
 No network. The pay sentences are shortened from real postings that the board once misread.
 """
+import json
 import sys
 import unittest
+from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -134,6 +136,62 @@ class PaySources(unittest.TestCase):
         self.assertEqual(cache["jobs"]["b"][5], ej.SAL_NONE)
         self.assertEqual(cache["jobs"]["c"][2:4], [90000, 120000])
         self.assertEqual((cache["version"], cache["boards"]["gh:x"]["ids"]), (ej.CACHE_VERSION, ""))
+
+
+class Deadlines(unittest.TestCase):
+    today = date(2026, 12, 28)
+
+    def read(self, text):
+        return ej.parse_deadline(text, self.today)
+
+    def test_opening_day_is_not_the_deadline(self):
+        self.assertEqual(self.read("Applications open: 30th October 2026 Applications close: 30th November 2026"), "2026-11-30")
+        self.assertEqual(self.read("Applications open: 18 Nov 2026"), "")
+        self.assertEqual(self.read("Applications are open until January 15, 2027"), "2027-01-15")
+        self.assertEqual(self.read("accepting applications through January 9, 2027"), "2027-01-09")
+        self.assertEqual(self.read("Application deadline: December 1, 2026"), "2026-12-01")
+        self.assertEqual(self.read("Deadline Please submit your application by November 6 th , 2026"), "2026-11-06")
+
+    def test_window_counted_from_the_posting_date(self):
+        text = "Applications will be accepted for 4 weeks from the posting date of December 10, 2026."
+        self.assertEqual(self.read(text), "2027-01-07")
+
+    def test_a_passed_deadline_does_not_wear_off(self):
+        self.assertEqual(self.read("Applications close: 30 September 2026"), "2026-09-30")
+
+    def test_deadline_day_itself_still_shows(self):
+        def passed(day):
+            return ej.deadline_passed([0, "", 0, 0, "", 0, day, 0], self.today)
+        self.assertTrue(passed("2026-12-27"))
+        self.assertFalse(passed("2026-12-28"))
+        self.assertFalse(passed(""))
+        self.assertFalse(ej.deadline_passed(None, self.today))
+
+
+class Repeats(unittest.TestCase):
+    def test_one_row_per_id_keeps_every_office(self):
+        rows = [{"id": "rp-1", "title": "Engineer", "location": "Ketchum, ID", "remote": False},
+                {"id": "rp-2", "title": "Buyer", "location": "Austin, TX", "remote": False},
+                {"id": "rp-1", "title": "Engineer", "location": "Arlington, VA", "remote": False},
+                {"id": "rp-1", "title": "Engineer", "location": "Ketchum, ID", "remote": True}]
+        out = ej.merge_repeats(rows)
+        self.assertEqual([j["id"] for j in out], ["rp-1", "rp-2"])
+        self.assertEqual((out[0]["location"], out[0]["remote"]), ("Ketchum, ID; Arlington, VA", True))
+        self.assertEqual(rows[0]["location"], "Ketchum, ID")      # input untouched
+
+
+class Totals(unittest.TestCase):
+    def test_headline_totals_match_the_rows(self):
+        path = ej.OUT_JSON
+        if not path.exists():
+            self.skipTest("no enriched data")
+        data = json.loads(path.read_text(encoding="utf-8"))
+        jobs, totals = data["jobs"], data["totals"]
+        self.assertEqual(totals["jobs"], len(jobs))
+        self.assertEqual(totals["jobs"], sum(c["jobs"] for c in data["companies"]))
+        self.assertEqual(totals["companies"], len({j["company"] for j in jobs}))
+        self.assertEqual(totals["remote"], sum(j["remote"] for j in jobs))
+        self.assertEqual(totals["roles"], sum(j["groupPrimary"] for j in jobs))
 
 
 if __name__ == "__main__":

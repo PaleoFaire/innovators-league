@@ -982,7 +982,7 @@ def level_from_years(years, title):
 
 _MONTHS = r"jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?"
 _MONTH_NUM = {m: i + 1 for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
-DATE_RX = (r"(?:(?P<mon>" + _MONTHS + r")\.?\s+(?P<day>\d{1,2})(?:st|nd|rd|th)?(?:,?\s*(?P<year>20\d\d))?"
+DATE_RX = (r"(?:(?P<mon>" + _MONTHS + r")\.?\s+(?P<day>\d{1,2})(?:\s?(?:st|nd|rd|th)\b)?(?:\s?,?\s*(?P<year>20\d\d))?"
            r"|(?P<day2>\d{1,2})(?:st|nd|rd|th)?\s+(?:of\s+)?(?P<mon2>" + _MONTHS + r")\.?(?:,?\s*(?P<year2>20\d\d))?"
            r"|(?P<m3>\d{1,2})/(?P<d3>\d{1,2})/(?P<y3>20\d\d|\d\d)\b"
            r"|(?P<y4>20\d\d)-(?P<m4>\d\d)-(?P<d4>\d\d)\b)"
@@ -1016,6 +1016,11 @@ def _resolve_date(m, today):
         return None
 
 
+DEADLINE_OPENING = _rx(r"(?:open|posted|available|live)$")            # "Applications open: 30 October" is the first day ...
+DEADLINE_UNTIL = _rx(r"until|till?\b|through|thru|\bby\b|\bto\b|clos|[-–—]")   # ... unless it says until when
+DEADLINE_AFTER = _rx(r"(\d{1,2})\s+(day|week)s?\s+(?:from|after|of|following)\b")   # "for 4 weeks from the posting date of December 10"
+
+
 def parse_deadline(text, today):
     """Explicit application deadline in the posting -> ISO date or ''.
 
@@ -1031,10 +1036,19 @@ def parse_deadline(text, today):
         if re.search(r"rolling|until filled|none\b|n/a|not\s+have|no\s+deadline|project|delivery|milestone|launch|product|customer|"
                      r"start|begin|join|commence|onboard|available", gap) or re.search(r"start\s+(?:date|no later)", text[max(0, m.start() - 40):m.start()], re.I):
             continue
+        if DEADLINE_OPENING.search(text[m.start():m.start("gap")]) and not DEADLINE_UNTIL.search(gap):
+            continue
         d = _resolve_date(m, today)
         if not d:
             continue
-        if (d - today).days < -60 or (d - today).days > 400:
+        window = DEADLINE_AFTER.search(gap)
+        if window:
+            d = date.fromordinal(d.toordinal() + int(window.group(1)) * (7 if window.group(2).lower() == "week" else 1))
+        elif re.search(r"posting date|date (?:of|posted)", gap):
+            continue
+        # a passed deadline hides the posting, so one written with its year is kept for a year, not 60 days
+        has_year = any(m.group(g) for g in ("year", "year2", "y3", "y4"))
+        if (d - today).days < (-400 if has_year else -60) or (d - today).days > 400:
             continue
         return d.isoformat()
     return ""
@@ -1337,6 +1351,28 @@ def is_surge(recent, prior):
     return recent - prior >= SURGE_MIN_EXTRA and recent >= SURGE_RATIO * prior
 
 
+def merge_repeats(raw):
+    """One row per posting id. Rippling and Workable list a posting once per office, all with one id and
+    one link, so the board showed (and counted) the same posting several times. The first row stays and
+    takes the other offices into its location."""
+    by_id = OrderedDict()
+    for j in raw:
+        by_id.setdefault(j.get("id"), []).append(j)
+    out = []
+    for rows in by_id.values():
+        j = rows[0]
+        if len(rows) > 1:
+            places = list(OrderedDict.fromkeys((r.get("location") or "").strip() for r in rows))
+            j = dict(j, location="; ".join(p for p in places if p), remote=any(r.get("remote") for r in rows))
+        out.append(j)
+    return out
+
+
+def deadline_passed(sig, today):
+    """True when the posting itself says applications closed before today."""
+    return bool(sig and len(sig) > 6 and sig[6] and sig[6] < today.isoformat())
+
+
 def pay_candidates(job, sig):
     """Every reading of a posting's pay, best source first -> [(lo, hi, currency, source)], all per year."""
     out = []
@@ -1381,6 +1417,8 @@ def enrich(today, fetch=True, force_fetch=False, fetch_limit=None):
     raw = json.loads(RAW_PATH.read_text(encoding="utf-8"))
     if isinstance(raw, dict):  # status-metadata file written on a failed pull
         raw = raw.get("data") or []
+    rows_in = len(raw)
+    raw = merge_repeats(raw)
     stats = {}
     if STATS_PATH.exists():
         try:
@@ -1446,6 +1484,10 @@ def enrich(today, fetch=True, force_fetch=False, fetch_limit=None):
         except Exception as e:  # noqa: BLE001 — never let the network break the build
             print(f"[enrich] description pass skipped: {e}")
     desc_signals = cache.get("jobs", {})
+    # drop closed postings here, before anything is counted, so every total matches the list
+    merged = len(raw)
+    raw = [j for j in raw if not deadline_passed(desc_signals.get(j.get("id")), today)]
+    print(f"[enrich] {rows_in} rows: {rows_in - merged} repeats of a posting merged, {merged - len(raw)} past their deadline dropped")
 
     # companies
     companies = OrderedDict()
