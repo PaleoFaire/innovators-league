@@ -213,6 +213,44 @@ def update(led, jobs, today):
     return n
 
 
+def restart(led, boards, today):
+    """Stop trusting what the record says happened on these boards before today. Use it once, after
+    a fault in how they were read. (Until 28 Dec 2026 the Workday reader returned part of a board
+    when it was refused midway, so jobs seemed to leave and come back, and to arrive on days when
+    they had only come back into view.) Call it after today's whole read has been folded in.
+
+    On a board that was read today:
+      kept, because it stays true: every posting that is up now, the day we first saw it (it was
+      up at least since then) and the earliest date its employer gave for it;
+      dropped: that we watched any of them arrive, their returns and reposts, and every posting
+      that is not up now, since we cannot tell taken down from not read.
+      The board counts as first read today, so nothing on it is called new and no surge is called
+      on it until it has been read for long enough again.
+    A board that was not read today is forgotten outright: its next read is its first.
+    Returns (postings kept, postings dropped, boards forgotten)."""
+    now, names = day_no(today), set(boards)
+    rows = {i for i, b in enumerate(led["boards"]) if b[B_KEY] in names}
+    unread = {i for i in rows if led["boards"][i][B_LAST] != now}
+    kept = dropped = 0
+    for jid in [k for k, r in led["jobs"].items() if r[F_BOARD] in rows]:
+        r = led["jobs"][jid]
+        if r[F_BOARD] in unread or r[F_LAST] < now:
+            del led["jobs"][jid]
+            dropped += 1
+            continue
+        r[F_FLAGS], r[F_BACK], r[F_REPOSTS], r[F_ROLE_FIRST] = FIRST_READ, 0, 0, r[F_FIRST]
+        kept += 1
+    for i in rows - unread:
+        led["boards"][i][B_FIRST], led["boards"][i][B_PREV] = now, 0
+    if unread:
+        stay = [i for i in range(len(led["boards"])) if i not in unread]
+        moved = {was: to for to, was in enumerate(stay)}
+        led["boards"] = [led["boards"][i] for i in stay]
+        for r in led["jobs"].values():
+            r[F_BOARD] = moved[r[F_BOARD]]
+    return kept, dropped, len(unread)
+
+
 def note_employer_date(led, jid, day):
     """Keep the earliest date the employer ever gave for a posting (a later one is a re-dating)."""
     r, d = led["jobs"].get(jid), day_no(day)

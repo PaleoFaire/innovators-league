@@ -50,6 +50,7 @@ Every fetcher returns the same record shape:
 """
 import json
 import re
+import threading
 import time
 import html as _html
 import xml.etree.ElementTree as ET
@@ -411,7 +412,7 @@ def fetch_smartrecruiters(company, slug, sector="tech"):
     while True:
         data = _json(http_get(f"https://api.smartrecruiters.com/v1/companies/{slug}/postings?limit=100&offset={offset}"))
         if data is None:
-            return None if not jobs else jobs
+            return None                       # a page failed: part of a board is never returned as the board
         content = data.get("content") or []
         total = data.get("totalFound", len(content)) if total is None else total
         for job in content:
@@ -452,33 +453,118 @@ def workday_parts(slug):
     return tenant, wd or "wd5", site or "External"
 
 
+# ─── Workday: a whole board or nothing ───
+# Workday limits how fast one caller's address may ask, separately for each of its data centres
+# (the wd1, wd5 ... in a board's address). From an address shared with many other callers, such as
+# a GitHub runner, that allowance is often spent before we ask: the answer is "429 Too Many
+# Requests" for a while. Until 28 Dec 2026 this reader kept the pages it had and returned them as
+# the board. A board of 216 jobs was published as 40 on one run and 120 on the next, and the
+# first-seen record read that as jobs taken down and put back. So now:
+#   - a board is returned whole or not at all. None tells fetch_jobs.py to keep the last whole read.
+#   - one request at a time to each data centre, with a pause that grows when it refuses and
+#     shrinks again while it answers
+#   - a refused page is asked for again, until the data centre has refused WORKDAY_GIVE_UP times
+#     in a row or the run's time for Workday is spent
+WORKDAY_PAUSE = 0.5            # seconds between two requests to one data centre, to begin with
+WORKDAY_PAUSE_MAX = 20
+WORKDAY_WAIT = 15              # seconds to stay away after a refusal; half as long again for each one in a row
+WORKDAY_WAIT_MAX = 90
+WORKDAY_GIVE_UP = 8            # refusals in a row: this data centre is shut to us for the rest of the run
+WORKDAY_BUDGET = 25 * 60       # seconds one run may spend on Workday, from its first request
+WORKDAY_CAP = 3000             # postings read from one board
+
+_now, _sleep = time.time, time.sleep          # the tests replace these with a clock that does not wait
+
+
+class _Lane:
+    """How we are getting on with one Workday data centre in this run."""
+
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.pause, self.next_ok = WORKDAY_PAUSE, 0.0
+        self.refusals = self.answers = 0      # each counted in a row
+        self.shut = False
+
+
+_WORKDAY = {"lanes": {}, "deadline": None, "guard": threading.Lock()}
+
+
+def start_workday_run():
+    """Forget how the last run got on with Workday. fetch_jobs.py calls this before each pull."""
+    with _WORKDAY["guard"]:
+        _WORKDAY["lanes"], _WORKDAY["deadline"] = {}, None
+
+
+def _workday_lane(wd):
+    with _WORKDAY["guard"]:
+        if _WORKDAY["deadline"] is None:
+            _WORKDAY["deadline"] = _now() + WORKDAY_BUDGET
+        return _WORKDAY["lanes"].setdefault(wd, _Lane())
+
+
+def _workday_page(lane, api, payload):
+    """One page of a board, or None when the board cannot be read in this run."""
+    headers = dict(API_HEADERS, **{"Content-Type": "application/json"})
+    if FAST_PROBES:                           # discovery asks once and moves on
+        return _json(request("POST", api, json=payload, headers=headers))
+    while True:
+        if lane.shut or _now() >= _WORKDAY["deadline"]:
+            return None
+        if lane.next_ok > _now():
+            _sleep(lane.next_ok - _now())
+        resp = request("POST", api, json=payload, headers=headers, max_retries=1)
+        lane.next_ok = _now() + lane.pause
+        code = resp.status_code if resp is not None else 0      # 0: no answer, or refused (request() gives None for a 429)
+        if code == 200:
+            data = _json(resp)
+            if data is not None:
+                lane.refusals, lane.answers = 0, lane.answers + 1
+                if lane.answers % 10 == 0:
+                    lane.pause = max(WORKDAY_PAUSE, lane.pause / 2)
+                return data
+        elif code and code != 429 and code < 500:
+            return None                       # 403, 404 ...: the board has gone or is closed to us; waiting will not help
+        lane.answers, lane.refusals = 0, lane.refusals + 1
+        if lane.refusals >= WORKDAY_GIVE_UP:
+            lane.shut = True
+            return None
+        lane.pause = min(max(lane.pause * 2, 2), WORKDAY_PAUSE_MAX)
+        lane.next_ok = _now() + min(WORKDAY_WAIT * 1.5 ** (lane.refusals - 1), WORKDAY_WAIT_MAX)
+
+
 def fetch_workday(company, slug, sector="tech"):
+    """Every posting on one Workday board, or None when the whole board could not be read."""
     tenant, wd, site = workday_parts(slug)
     base = f"https://{tenant}.{wd}.myworkdayjobs.com"
     api = f"{base}/wday/cxs/{tenant}/{site}/jobs"
+    lane = _workday_lane(wd)
     jobs, offset, total = [], 0, None
     today = date.today()
-    while True:
-        payload = {"appliedFacets": {}, "limit": 20, "offset": offset, "searchText": ""}
-        data = _json(request("POST", api, json=payload, headers=dict(API_HEADERS, **{"Content-Type": "application/json"})))
-        if data is None:
-            return None if not jobs else jobs
-        postings = data.get("jobPostings") or []
-        total = data.get("total", len(postings)) if total is None else total
-        for job in postings:
-            path = job.get("externalPath") or ""
-            bullets = job.get("bulletFields") or []
-            # some sites (SiFive) print "Posted 12 Days Ago" before the requisition number; that is not an id
-            jid = next((str(b) for b in bullets if b and not re.match(r"posted\b", str(b), re.I)), "") or path.rsplit("_", 1)[-1] or path.rsplit("/", 1)[-1]
-            jid = re.sub(r"[^A-Za-z0-9_.-]", "", str(jid))
-            if not jid or not path:
-                continue
-            location = _workday_place(job.get("locationsText"), path)
-            jobs.append(_record("workday", f"{tenant}", jid, company, job.get("title"), location, "General", "Full-time",
-                                _workday_date(job.get("postedOn"), today), f"{base}/{site}{path}", _is_remote(location), sector))
-        offset += len(postings)
-        if not postings or offset >= total or offset >= 3000:
-            break
+    with lane.lock:
+        while True:
+            data = _workday_page(lane, api, {"appliedFacets": {}, "limit": 20, "offset": offset, "searchText": ""})
+            if data is None:
+                return None                   # part of a board is never returned as the board
+            postings = data.get("jobPostings") or []
+            total = data.get("total", len(postings)) if total is None else total
+            for job in postings:
+                path = job.get("externalPath") or ""
+                bullets = job.get("bulletFields") or []
+                # some sites (SiFive) print "Posted 12 Days Ago" before the requisition number; that is not an id
+                jid = next((str(b) for b in bullets if b and not re.match(r"posted\b", str(b), re.I)), "") or path.rsplit("_", 1)[-1] or path.rsplit("/", 1)[-1]
+                jid = re.sub(r"[^A-Za-z0-9_.-]", "", str(jid))
+                if not jid or not path:
+                    continue
+                location = _workday_place(job.get("locationsText"), path)
+                jobs.append(_record("workday", f"{tenant}", jid, company, job.get("title"), location, "General", "Full-time",
+                                    _workday_date(job.get("postedOn"), today), f"{base}/{site}{path}", _is_remote(location), sector))
+            offset += len(postings)
+            if not postings or offset >= total or offset >= WORKDAY_CAP:
+                break
+    # the pages ran dry well before the count the board itself gave: that is not the whole board.
+    # (A few short is postings taken down while we were reading: two, or one in 200 on a big board.)
+    if offset < min(total, WORKDAY_CAP) - max(2, total // 200):
+        return None
     return jobs
 
 
@@ -686,7 +772,7 @@ def fetch_icims(company, slug, sector="tech"):
     for page in range(0, 40):
         resp = http_get(f"https://{slug}.icims.com/jobs/search?ss=1&in_iframe=1&pr={page}", headers=HTML_HEADERS)
         if resp is None or resp.status_code != 200:
-            return None if not jobs and page == 0 else jobs
+            return None                       # a page failed: part of a board is never returned as the board
         new = 0
         for card in _IC_CARD.findall(resp.text):
             lm = _IC_LINK.search(card)

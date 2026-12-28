@@ -10,9 +10,11 @@ Personio, Breezy, Pinpoint, Teamtailor, JazzHR, iCIMS).
 Outputs (all consumed downstream — keep the shapes):
   data/jobs_raw.json    list of job records (id, company, title, location, department,
                         type, posted, url, remote, sector, source, salary*;
-                        applyAt "careers-page" when url is the company's careers page, not the job)
+                        applyAt "careers-page" when url is the company's careers page, not the job;
+                        asOf "YYYY-MM-DD" when the board could not be read this time and the
+                        posting is kept from its last whole read on that day, see carry_over)
   data/jobs_stats.json  aggregate stats + a "boards" health list (one row per board:
-                        company, platform, slug, status ok|empty|error, jobs) that the
+                        company, platform, slug, status ok|empty|carried|error, jobs) that the
                         discovery script reads to re-check boards that return nothing
   data/jobs_auto.js     const JOBS_DATA / JOBS_STATS for the legacy page
 
@@ -27,7 +29,7 @@ import logging
 import re
 import sys
 import time
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -39,6 +41,7 @@ log = logging.getLogger("fetch_jobs")
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 SCRIPT_DIR = Path(__file__).resolve().parent
 MAX_WORKERS = 12
+CARRY_DAYS = 3          # a board that cannot be read keeps the postings of its last whole read this many days
 
 
 # ─── Sector lookup from data.js ───
@@ -122,8 +125,14 @@ def fetch_all_jobs(registry, websites=None):
     log.info("=" * 60)
     log.info(f"Fetching jobs from {len(registry)} boards ({len({r['company'] for r in registry})} companies)...")
     log.info("=" * 60)
+    # Workday is read one request at a time for each of its data centres and may be made to wait
+    # (job_boards.fetch_workday), so its boards go last, where a waiting one holds up nothing else,
+    # and smallest first, so the time a run allows Workday is not all spent on the biggest board.
+    jb.start_workday_run()
+    slow = lambda r: r["platform"] == "workday"   # noqa: E731
+    queue = [r for r in registry if not slow(r)] + sorted((r for r in registry if slow(r)), key=lambda r: r.get("jobs_seen") or 0)
     with concurrent.futures.ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
-        futures = [executor.submit(fetch_one, rec, websites.get(rec["company"], "")) for rec in registry]
+        futures = [executor.submit(fetch_one, rec, websites.get(rec["company"], "")) for rec in queue]
         for i, fut in enumerate(concurrent.futures.as_completed(futures), 1):
             rec, jobs, secs, style = fut.result()
             row = {"company": rec["company"], "platform": rec["platform"], "slug": rec["slug"]}
@@ -143,6 +152,56 @@ def fetch_all_jobs(registry, websites=None):
     return all_jobs, health
 
 
+def carry_over(jobs, health, previous, read_on, today):
+    """A board that could not be read this time keeps the postings of its last whole read.
+
+    One refused run used to take a company's jobs off the page: Workday refuses GitHub's runners
+    often, and Blue Origin's 1,803 jobs were there on one run and gone on the next. The readers
+    return a whole board or nothing, so the last pull's postings for a board are its last whole
+    read. They are kept for CARRY_DAYS, then let go: by then some will have been taken down, and a
+    board that stays shut should show as unreachable, not as up to date.
+
+    jobs, health   this pull (both are changed in place)
+    previous       the postings of the last pull (data/jobs_raw.json before it is written again)
+    read_on        the day of that pull, "YYYY-MM-DD"
+    Each kept posting carries "asOf", the day it was really read; enrich_jobs.py leaves those out
+    of the first-seen record, which must hold only what was seen. Returns the boards kept."""
+    by_board = {}
+    for j in previous or []:
+        if isinstance(j, dict) and j.get("id"):
+            by_board.setdefault((j.get("company"), j.get("source")), []).append(j)
+    have, kept = {j["id"] for j in jobs}, 0
+    for row in health:
+        if row["status"] != "error":
+            continue
+        keep = []
+        for j in by_board.get((row["company"], row["platform"]), []):
+            as_of = j.get("asOf") or read_on
+            try:
+                age = (today - date.fromisoformat(as_of)).days
+            except (TypeError, ValueError):
+                continue
+            if 0 <= age <= CARRY_DAYS and j["id"] not in have:
+                keep.append(dict(j, asOf=as_of))
+                have.add(j["id"])
+        if keep:
+            jobs.extend(keep)
+            row.update(status="carried", jobs=len(keep), asOf=max(j["asOf"] for j in keep))
+            kept += 1
+    return kept
+
+
+def load_last_pull():
+    """(postings, day) of the pull before this one, or ([], "") when there is none to trust."""
+    try:
+        previous = json.loads((DATA_DIR / "jobs_raw.json").read_text(encoding="utf-8"))
+        read_on = str(json.loads((DATA_DIR / "jobs_stats.json").read_text(encoding="utf-8")).get("lastUpdated") or "")[:10]
+        date.fromisoformat(read_on)
+    except (OSError, ValueError, AttributeError):
+        return [], ""
+    return (previous, read_on) if isinstance(previous, list) else ([], "")
+
+
 def aggregate_stats(jobs, health):
     stats = {
         "totalJobs": len(jobs),
@@ -150,6 +209,7 @@ def aggregate_stats(jobs, health):
         "boardsTotal": len(health),
         "boardsOk": sum(1 for b in health if b["status"] == "ok"),
         "boardsEmpty": sum(1 for b in health if b["status"] == "empty"),
+        "boardsCarried": sum(1 for b in health if b["status"] == "carried"),
         "boardsError": sum(1 for b in health if b["status"] == "error"),
         "boardsHeld": sum(1 for b in health if b["status"] == "held"),
         "boardsLinkedToCompanySite": sum(1 for b in health if b.get("links") in jb.LINK_STYLES),
@@ -275,6 +335,11 @@ def main(argv=None):
     health.sort(key=lambda r: (r["company"].lower(), r["platform"]))
 
     log.info(f"Total jobs fetched: {len(jobs)}")
+    previous, read_on = load_last_pull()
+    if carry_over(jobs, health, previous, read_on, datetime.utcnow().date()):
+        for b in health:
+            if b["status"] == "carried":
+                log.warning(f"  KEPT {b['company']} ({b['platform']}/{b['slug']}): not readable now, {b['jobs']} jobs kept from the read of {b['asOf']}")
     if not jobs:
         save_status_metadata("jobs_raw.json", "no_results", "All job board APIs returned zero results")
         save_status_metadata("jobs_stats.json", "no_results", "All job board APIs returned zero results")
@@ -297,7 +362,7 @@ def main(argv=None):
     log.info("=" * 60)
     log.info(f"Total Jobs: {stats['totalJobs']}")
     log.info(f"Companies Hiring: {stats['companiesHiring']}")
-    log.info(f"Boards: {stats['boardsOk']} ok · {stats['boardsEmpty']} empty · {stats['boardsError']} unreachable")
+    log.info(f"Boards: {stats['boardsOk']} ok · {stats['boardsEmpty']} empty · {stats['boardsCarried']} kept from an earlier read · {stats['boardsError']} unreachable")
     log.info(f"Remote Jobs: {stats['remoteJobs']} ({100 * stats['remoteJobs'] // max(1, len(jobs))}%)")
     log.info("By source: " + ", ".join(f"{k} {v}" for k, v in sorted(stats["bySource"].items(), key=lambda x: -x[1])))
     log.info("Top 15 companies by open positions:")
