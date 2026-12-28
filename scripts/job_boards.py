@@ -449,7 +449,8 @@ def fetch_workday(company, slug, sector="tech"):
         for job in postings:
             path = job.get("externalPath") or ""
             bullets = job.get("bulletFields") or []
-            jid = (bullets[0] if bullets else "") or path.rsplit("_", 1)[-1] or path.rsplit("/", 1)[-1]
+            # some sites (SiFive) print "Posted 12 Days Ago" before the requisition number; that is not an id
+            jid = next((str(b) for b in bullets if b and not re.match(r"posted\b", str(b), re.I)), "") or path.rsplit("_", 1)[-1] or path.rsplit("/", 1)[-1]
             jid = re.sub(r"[^A-Za-z0-9_.-]", "", str(jid))
             if not jid or not path:
                 continue

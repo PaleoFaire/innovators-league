@@ -152,6 +152,16 @@ def test_two_boards_accepted_together_both_stay():
     assert [r["slug"] for r in registry] == ["one", "two"]
 
 
+def test_workday_id_is_the_requisition_not_the_posting_age():
+    rows = [{"title": "A", "externalPath": "/job/Austin/A_R-101217-1", "bulletFields": ["Posted 12 Days Ago", "R-101217"]},
+            {"title": "B", "externalPath": "/job/Austin/B_R-101629", "bulletFields": ["Posted 12 Days Ago", "R-101629"]},
+            {"title": "C", "externalPath": "/job/Austin/C_JR7", "bulletFields": ["JR7"]}]
+    pages = iter([{"total": 3, "jobPostings": rows}])
+    jobs = _with(jb, "request", lambda *a, **k: None,
+                 lambda: _with(jb, "_json", lambda resp: next(pages), lambda: jb.fetch_workday("SiFive", "sifive.wd1/sifivecareers")))
+    assert [j["id"] for j in jobs] == ["wd-sifive-R-101217", "wd-sifive-R-101629", "wd-sifive-JR7"]
+
+
 def test_held_boards_are_not_fetched():
     registry = [WRONG[0][0], RIGHT[3][0]]
     ok, held = jb.split_by_guard(registry, {"ClearSpace": "https://clearspace.today"})
