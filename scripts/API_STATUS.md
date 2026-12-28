@@ -108,6 +108,7 @@ All scripts now **degrade gracefully**. Missing keys produce a structured `statu
 **Status:** Working — no API keys required
 
 - **Board registry:** `data/pulse/job_boards.json` (company as data.js spells it, platform, slug, verified date, jobs seen, evidence). Maintained by `scripts/discover_job_boards.py`; the fetcher only reads it. Board health (ok / empty / unreachable per board) is written into `data/jobs_stats.json` → `boards`, and discovery re-checks any company whose boards returned nothing.
+- **Ownership guard:** `board_belongs()` in `scripts/job_boards.py`. A board is fetched only if its own declared website or full name matches the company, the company's site links to it, or a reviewer left a `confirmed` note in the registry. Everything else is listed in `data/pulse/job_boards_held.json` and not published. To release a board, add `confirmed` to its registry record and delete its row from the held file. Tests: `scripts/tests/test_job_boards.py`.
 - **Fetchers** live in `scripts/job_boards.py` (shared with discovery). All public, keyless:
   - Greenhouse `boards-api.greenhouse.io/v1/boards/{slug}/jobs` · Lever `api.lever.co/v0/postings/{slug}` (EU fallback) · Ashby `api.ashbyhq.com/posting-api/job-board/{slug}` (with compensation) · Workable `apply.workable.com/api/v1/widget/accounts/{slug}`
   - Rippling `api.rippling.com/platform/api/ats/v1/board/{slug}/jobs` · BambooHR `{slug}.bamboohr.com/careers/list`

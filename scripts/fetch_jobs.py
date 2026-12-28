@@ -55,6 +55,20 @@ def load_master_companies():
 COMPANY_SECTORS = load_master_companies()
 
 
+def load_company_websites():
+    """{company name: website} from data.js, for the ownership guard. '' when a record has no website."""
+    data_js_path = SCRIPT_DIR.parent / "data.js"
+    content = data_js_path.read_text(encoding="utf-8") if data_js_path.exists() else ""
+    # every "name:" starts a new block, so a company with no website never inherits the next one's
+    names = list(re.finditer(r'\bname:\s*(["\'])((?:\\.|(?!\1).)+)\1', content))
+    out = {}
+    for m, after in zip(names, names[1:] + [None]):
+        w = re.search(r'\bwebsite:\s*["\']([^"\']*)["\']', content[m.end(): after.start() if after else len(content)])
+        name = m.group(2).replace("\\", "")
+        out[name] = out.get(name) or (w.group(1) if w else "")
+    return out
+
+
 # ─── Back-compat shims (older scripts import these names) ───
 http_get_with_retry = jb.http_get_with_retry
 
@@ -126,6 +140,7 @@ def aggregate_stats(jobs, health):
         "boardsOk": sum(1 for b in health if b["status"] == "ok"),
         "boardsEmpty": sum(1 for b in health if b["status"] == "empty"),
         "boardsError": sum(1 for b in health if b["status"] == "error"),
+        "boardsHeld": sum(1 for b in health if b["status"] == "held"),
         "byCompany": {},
         "bySector": {},
         "bySource": {},
@@ -198,10 +213,21 @@ def main(argv=None):
         save_status_metadata("jobs_raw.json", "error", "job board registry missing or empty")
         save_status_metadata("jobs_stats.json", "error", "job board registry missing or empty")
         return
+    websites = load_company_websites()
+    if not any(websites.values()):
+        # without websites every board would look unowned; keep the last good files instead of emptying the page
+        log.error("No company websites readable in data.js — ownership guard cannot run, nothing written")
+        return
     if only:
         registry = [r for r in registry if r["company"] in only]
     if platform:
         registry = [r for r in registry if r["platform"] == platform]
+
+    # The ownership guard (job_boards.board_belongs): a board that is not shown to be the company's own is not
+    # fetched at all, so its jobs cannot be published. It goes on the review list instead.
+    registry, held = jb.split_by_guard(registry, websites)
+    for h in held:
+        log.warning(f"  HELD {h['company']} ({h['platform']}/{h['slug']}): {h['reason']}")
 
     by_platform = {}
     for r in registry:
@@ -227,6 +253,13 @@ def main(argv=None):
         for b in health:
             log.info(f"  {b['status']:5s} {b['jobs']:5d}  {b['company']} ({b['platform']}/{b['slug']})")
         return
+
+    known = {jb.board_key(h) for h in jb.load_held()}
+    if any(jb.board_key(h) not in known for h in held):
+        jb.save_held(jb.load_held() + held)
+    health.extend({"company": h["company"], "platform": h["platform"], "slug": h["slug"], "status": "held", "jobs": 0,
+                   "reason": h["reason"]} for h in held)
+    health.sort(key=lambda r: (r["company"].lower(), r["platform"]))
 
     log.info(f"Total jobs fetched: {len(jobs)}")
     if not jobs:

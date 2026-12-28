@@ -10,7 +10,14 @@ The registry lives in data/pulse/job_boards.json, a list of records:
      "verified": "2026-10-15",            # last date the board returned jobs
      "jobs_seen": 2527,                   # job count on that date
      "evidence": "careers-page https://www.anduril.com/careers",
-     "added": "2026-10-15"}
+     "added": "2026-10-15",
+     "employer": "Anduril Industries",    # the name the board gives itself (when it gives one)
+     "employer_site": "anduril.com",      # the website the board gives itself, or that its postings name
+     "confirmed": "2026-12-28 …"}         # a person's or a reviewer's note; overrides the ownership guard
+
+A board is published only if board_belongs() agrees it is the company's own (see "The
+ownership guard" below). Boards that fail are listed in data/pulse/job_boards_held.json;
+discovery never re-adds a board on that list.
 
 scripts/fetch_jobs.py reads it to pull postings; scripts/discover_job_boards.py
 adds to it after verifying a board really belongs to the company.
@@ -54,6 +61,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 REGISTRY_PATH = DATA / "pulse" / "job_boards.json"
 DISCOVERED_PATH = DATA / "pulse" / "job_boards_discovered.json"
+HELD_PATH = DATA / "pulse" / "job_boards_held.json"
 STATS_PATH = DATA / "jobs_stats.json"
 
 REQUEST_TIMEOUT = 20
@@ -104,7 +112,8 @@ def save_registry(records, path=REGISTRY_PATH):
         if key in seen:
             continue
         seen.add(key)
-        out.append({k: r[k] for k in ("company", "platform", "slug", "verified", "jobs_seen", "evidence", "added") if k in r})
+        out.append({k: r[k] for k in ("company", "platform", "slug", "verified", "jobs_seen", "evidence", "added",
+                                      "employer", "employer_site", "confirmed") if k in r})
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(out, f, indent=1, ensure_ascii=False)
@@ -117,6 +126,42 @@ def registry_by_company(records=None):
     for r in (records if records is not None else load_registry()):
         idx.setdefault(r["company"], []).append(r)
     return idx
+
+
+def load_held(path=HELD_PATH):
+    """The review list: boards kept off the site because nothing shows they are the company's own.
+
+    [{"company", "platform", "slug", "reason", "employer", "employer_site", "evidence", "held": date,
+      "status": "wrong" (checked: another employer) | "review" (a person needs to look)}]
+    """
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (FileNotFoundError, ValueError):
+        return []
+
+
+def board_key(rec):
+    return (rec["company"], rec["platform"], rec["slug"].lower())
+
+
+def save_held(records, path=HELD_PATH):
+    """One row per board; the first row wins, so a later automatic hold never overwrites a reviewer's note."""
+    rows = {}
+    for r in records:
+        rows.setdefault(board_key(r), r)
+    out = sorted(rows.values(), key=lambda r: (r["company"].lower(), r["platform"], r["slug"]))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(out, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+    return out
+
+
+def held_row(rec, reason, status="review"):
+    row = {k: rec[k] for k in ("company", "platform", "slug", "employer", "employer_site", "evidence") if rec.get(k)}
+    row.update(reason=reason, status=status, held=today_iso())
+    return row
 
 
 def load_board_health(path=STATS_PATH):
@@ -848,9 +893,12 @@ BOARD_PATTERNS = [
     ("greenhouse", re.compile(r"job-boards(?:\.eu)?\.greenhouse\.io/([A-Za-z0-9_-]+)", re.I)),
     ("greenhouse", re.compile(r"boards(?:\.eu)?\.greenhouse\.io/(?!embed/)([A-Za-z0-9_-]+)", re.I)),
     ("greenhouse", re.compile(r"api\.greenhouse\.io/v1/boards/([A-Za-z0-9_-]+)", re.I)),
-    ("lever", re.compile(r"jobs(?:\.eu)?\.lever\.co/([A-Za-z0-9_-]+)", re.I)),
-    ("lever", re.compile(r"api(?:\.eu)?\.lever\.co/v0/postings/([A-Za-z0-9_-]+)", re.I)),
-    ("ashby", re.compile(r"jobs\.ashbyhq\.com/([A-Za-z0-9_.%-]+)", re.I)),
+    ("greenhouse", re.compile(r"my\.greenhouse\.io/users/sign_in\?(?:[^\"'\s<>]*?&(?:amp;)?)?job_board=([A-Za-z0-9_-]+)", re.I)),
+    # Lever slugs can hold a dot (arraylabs.io) and Ashby slugs a space ("Eon Systems/embed"). Cutting them short
+    # points at another employer's board, or at none.
+    ("lever", re.compile(r"jobs(?:\.eu)?\.lever\.co/([A-Za-z0-9_.-]+)", re.I)),
+    ("lever", re.compile(r"api(?:\.eu)?\.lever\.co/v0/postings/([A-Za-z0-9_.-]+)", re.I)),
+    ("ashby", re.compile(r"jobs\.ashbyhq\.com/([A-Za-z0-9_.%-]+(?:(?: [A-Za-z0-9_-]+){1,4}(?=[\"'/?]))?)", re.I)),
     ("ashby", re.compile(r"api\.ashbyhq\.com/posting-api/job-board/([A-Za-z0-9_.%-]+)", re.I)),
     ("workable", re.compile(r"apply\.workable\.com/(?:api/v1/widget/accounts/)?([A-Za-z0-9_-]+)", re.I)),
     ("workable", re.compile(r"(?<![a-z0-9.-])((?!apply|www|help|resources|careers|jobs|app|api)[a-z0-9-]+)\.workable\.com", re.I)),
@@ -997,6 +1045,8 @@ def _scan_page(url, h, info):
         info["boards"].append(("recruitee", host.split(".")[0], "embed", url))
     elif host and not host.endswith("recruitee.com") and re.search(r"careers-analytics\.recruitee\.com|window\.Recruitee|data-recruitee|recruitee\.com/embed", h or ""):
         info["boards"].append(("recruitee", host, "embed", url))   # a Recruitee careers site on the company's own domain
+    elif host and not host.endswith("teamtailor.com") and "teamtailor-cdn.com" in (h or ""):
+        info["boards"].append(("teamtailor", host, "embed", url))  # the same for Teamtailor (career.stegra.com)
     for platform, slug, how in extract_boards(h, url):
         if platform == "jsonld":
             info["jsonld"] = True
@@ -1344,6 +1394,124 @@ def verify_candidate(company, website, platform, slug, probe, own_site=False, cr
     if dbase and len(dbase) >= 4 and norm(slug) == norm(dbase) and dbase not in GENERIC_WORDS:
         return one_word_match(f"slug equals domain '{dbase}', board names nobody else")
     return False, "no name/domain match in postings"
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# The ownership guard — no board is published on a name alone
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# Many employers share a common word: greenhouse/clear is the airport identity company, not ClearSpace;
+# ashby/malta is an insurance broker, not the heat-pump maker. So a slug that "looks right" is never proof.
+# The rule, in order. The first line that applies decides:
+#
+#   1. The board says it is a demo or sandbox                      -> hold
+#   2. A reviewer opened the board and left a "confirmed" note     -> publish
+#   3. The board names a website: ours -> publish; another one     -> hold
+#   4. The board names an employer that shares no name with ours   -> hold
+#   5. The company's own website links to or embeds the board      -> publish
+#   6. The board gives the company's full name, two words or more  -> publish
+#   7. Anything else (one shared word, or no name at all)          -> hold
+#
+# How the board was found ("legacy list", "slug-probe", "manual check") counts for nothing.
+
+_LEGAL_WORDS = {"inc", "incorporated", "corp", "corporation", "co", "company", "llc", "ltd", "limited", "plc", "gmbh",
+                "ag", "sa", "sas", "bv", "ab", "as", "oy", "se", "pbc", "the"}
+# a company "website" on one of these says nothing about who owns a board
+_SHARED_HOSTS = {"linkedin.com", "x.com", "twitter.com", "notion.site", "github.io", "github.com", "google.com",
+                 "linktr.ee", "webflow.io", "wixsite.com", "crunchbase.com", "ycombinator.com"}
+
+
+def site_root(url):
+    """'https://www.careers.foo.co.uk/x' -> 'foo.co.uk'; '' for shared hosts, where the domain identifies nobody."""
+    host = domain_host((url or "").strip()).split(":")[0]
+    parts = [p for p in host.split(".") if p]
+    if len(parts) < 2:
+        return ""
+    keep = 3 if len(parts) >= 3 and len(parts[-1]) == 2 and parts[-2] in ("co", "com", "org", "ac", "net") else 2
+    root = ".".join(parts[-keep:])
+    return "" if root in _SHARED_HOSTS else root
+
+
+def _name_key(name):
+    """Words that identify an employer: no legal suffixes, no '(formerly …)', no 'Jobs at' / 'Careers'."""
+    n = re.sub(r"\(.*?\)", " ", name or "")
+    n = re.sub(r"\b(careers?|jobs?|openings?|current|at)\b", " ", n, flags=re.I)
+    return [w for w in name_words(n) if w not in _LEGAL_WORDS]
+
+
+def own_site_evidence(rec, website):
+    """True when the evidence is a page on the company's own website that links to or embeds the board."""
+    how, _, url = (rec.get("evidence") or "").partition(" ")
+    return how in ("link", "embed", "careers-page") and url.startswith("http") and bool(site_root(website)) \
+        and site_root(url.split()[0]) == site_root(website)
+
+
+def board_belongs(company, website, rec):
+    """(True | False, reason) — may this registry record's jobs be published under `company`? Rule above."""
+    employer, site = (rec.get("employer") or "").strip(), site_root(rec.get("employer_site"))
+    if re.search(r"\b(demo|sandbox)\b", f"{employer} {rec.get('slug', '')}", re.I):
+        return False, "demo or sandbox board"
+    if rec.get("confirmed"):
+        return True, "confirmed: " + rec["confirmed"]
+    ours = site_root(website)
+    if site and ours:
+        if site == ours:
+            return True, f"board's website is {site}"
+        return False, f"board's website is {site}, the company's is {ours}"
+    a, b = _name_key(company), _name_key(employer)
+    if employer:
+        ja, jb_ = "".join(a), "".join(b)
+        if not (ja and jb_) or not (ja in jb_ or jb_ in ja or set(a) & set(b) - GENERIC_WORDS):
+            return False, f"board belongs to '{employer}'"
+    if own_site_evidence(rec, website):
+        return True, "linked from the company's own website"
+    if employer and len(a) >= 2 and "".join(a) == "".join(b):
+        return True, f"board gives the full name '{employer}'"
+    if employer:
+        return False, f"board only says '{employer}'; no link to the company's website"
+    return False, "board names no employer; no link to the company's website"
+
+
+def split_by_guard(registry, websites):
+    """(records to publish, [review-list rows]) — websites is {company: website}."""
+    ok, held = [], []
+    for r in registry:
+        good, why = board_belongs(r["company"], websites.get(r["company"], ""), r)
+        if good:
+            ok.append(r)
+        else:
+            held.append(held_row(r, why))
+    return ok, held
+
+
+_ASHBY_ORG = re.compile(r'"organization":\{[^{}]*?"name":("(?:[^"\\]|\\.)*")[^{}]*?"publicWebsite":(null|"[^"]*")[^{}]*')
+
+
+def parse_ashby_identity(page):
+    """(name, website, is_demo) from the organisation record in an Ashby board page."""
+    m = _ASHBY_ORG.search(page or "")
+    if not m:
+        return "", "", False
+    return json.loads(m.group(1)), json.loads(m.group(2)) or "", '"isDemoOrg":true' in m.group(0)
+
+
+def board_identity(platform, slug, website, probe):
+    """{"employer", "employer_site"} as the board declares them. `probe` is probe_board()'s dict.
+
+    Ashby states a website outright. Elsewhere the company's own domain counts as declared when
+    a posting's link or text names it. Costs one request, for Ashby only.
+    """
+    org, site = probe.get("org") or "", ""
+    if platform == "ashby":
+        r = http_get(f"https://jobs.ashbyhq.com/{requests.utils.quote(slug)}", headers=HTML_HEADERS, max_retries=1)
+        name, site, demo = parse_ashby_identity(r.text if r is not None and r.status_code == 200 else "")
+        org = (name or org) + (" (demo)" if demo else "")
+    root = site_root(website)
+    if not site and root:
+        blob = " ".join(probe.get("urls", [])).lower() + " " + (probe.get("text") or "").lower()
+        if re.search(r"(?<![a-z0-9-])" + re.escape(root) + r"(?![a-z0-9-])", blob):
+            site = root
+    return {"employer": org.strip(), "employer_site": site_root(site)}
 
 
 def today_iso():

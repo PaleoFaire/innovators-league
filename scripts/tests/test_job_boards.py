@@ -1,0 +1,192 @@
+#!/usr/bin/env python3
+"""
+Offline tests for the job-board ownership guard (scripts/job_boards.py), the
+discovery step that applies it and the registry itself.
+
+    python3 scripts/tests/test_job_boards.py      # plain runner, exit 1 on failure
+    python3 -m pytest scripts/tests               # also works where pytest exists
+
+No network: every board identity below was read from the live boards on 28 Dec 2026.
+"""
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+import discover_job_boards as dj  # noqa: E402
+import fetch_jobs as fj  # noqa: E402
+import job_boards as jb  # noqa: E402
+
+
+def rec(company, platform, slug, employer="", site="", evidence="", confirmed=""):
+    return {"company": company, "platform": platform, "slug": slug, "employer": employer,
+            "employer_site": site, "evidence": evidence, "confirmed": confirmed}
+
+
+# (record, the company's website) — boards that were on the site under the wrong company
+WRONG = [
+    (rec("ClearSpace", "greenhouse", "clear", "CLEAR - Corporate", "", "legacy fetch_jobs.py list"), "https://clearspace.today"),
+    (rec("Nooks", "ashby", "nooks", "Nooks", "nooks.ai", "slug-probe https://jobs.ashbyhq.com/nooks/1"), "https://nooks.works"),
+    (rec("Radiant", "ashby", "radiant", "Radiant", "radiant.co", "manual check 2026-10-15"), "https://www.radiantnuclear.com"),
+    (rec("Latitude", "greenhouse", "latitude", "Latitude AI", "", "legacy fetch_jobs.py list"), "https://www.latitude.eu"),
+    (rec("Array Labs", "greenhouse", "array", "Array", "", "domain-slug greenhouse:array"), "https://www.arraylabs.io"),
+    (rec("Primer AI", "ashby", "primer", "Primer", "primer.com", "domain-slug ashby:primer"), "https://www.primer.ai/"),
+    (rec("Malta", "ashby", "malta", "Malta", "", "domain-slug ashby:malta"), "https://maltainc.com"),
+    (rec("Archer Aviation", "greenhouse", "archer", "Archer Veterinary Clinic", "", "legacy fetch_jobs.py list"), "https://archer.com/"),
+    (rec("Osmoses", "lever", "osmoses", "", "", "domain-slug lever:osmoses"), "https://osmoses.com"),
+    (rec("Focused Energy", "greenhouse", "focused", "Focused", "", "legacy fetch_jobs.py list"), "https://www.focused-energy.co"),
+    # the company's own page really did seem to point here, but the board names another website
+    (rec("Eon Systems", "ashby", "Eon", "EON", "endeavornetworks.com", "embed https://eon.systems/careers"), "https://eon.systems"),
+    # a demo board is never real, even on the company's own page
+    (rec("Flock Safety", "ashby", "demo.flocksafety-sandbox.com", "Flock Safety Sandbox (demo)", "",
+         "embed https://www.flocksafety.com/careers/positions"), "https://flocksafety.com"),
+]
+
+RIGHT = [
+    (rec("Flock Safety", "ashby", "Flock Safety", "Flock", "flocksafety.com"), "https://flocksafety.com"),
+    (rec("Endeavor Optical Networks", "ashby", "EON", "EON", "endeavornetworks.com"), "https://endeavornetworks.com"),
+    (rec("Nooks", "greenhouse", "nooks", "Nooks", "", "embed https://nooks.works/careers"), "https://nooks.works"),
+    (rec("ClearSpace", "bamboohr", "clearspace", "", "", "link https://clearspace.today/joinclearspace"), "https://clearspace.today"),
+    (rec("Atomic Industries", "greenhouse", "atomicindustriesinc", "Atomic Industries, Inc."), "https://atomic.industries"),
+    (rec("Castelion", "greenhouse", "castelioncorporation", "Castelion Corporation", "",
+         "link https://www.castelion.com/careers/job/1/"), "https://castelion.com"),
+    (rec("Echo Neurotechnologies", "greenhouse", "echo", "Kaon", "", "link https://www.echo.bio/", "renamed Kaon"), "https://www.echo.bio"),
+]
+
+
+def test_guard_holds_every_wrong_board():
+    for r, website in WRONG:
+        ok, why = jb.board_belongs(r["company"], website, r)
+        assert not ok, f"{r['company']} <- {r['slug']} was let through: {why}"
+
+
+def test_guard_passes_the_real_boards():
+    for r, website in RIGHT:
+        ok, why = jb.board_belongs(r["company"], website, r)
+        assert ok, f"{r['company']} <- {r['slug']} was held: {why}"
+
+
+def test_how_a_board_was_found_is_not_evidence():
+    for ev in ("legacy fetch_jobs.py list", "manual check 2026-10-15", "slug-probe https://jobs.lever.co/slate/1",
+               "domain-slug lever:slate", "name-slug lever:slate", ""):
+        assert not jb.board_belongs("Slate Auto", "https://www.slate.auto", rec("Slate Auto", "lever", "slate", evidence=ev))[0], ev
+
+
+def test_confirmation_never_rescues_a_demo_board():
+    r = rec("Acme Rockets", "ashby", "acme-sandbox", "Acme Rockets", "acme.com", "", "looked fine")
+    assert not jb.board_belongs("Acme Rockets", "https://acme.com", r)[0]
+
+
+def test_site_root():
+    assert jb.site_root("https://www.careers.foo.co.uk/x") == "foo.co.uk"
+    assert jb.site_root("https://career.stegra.com/jobs") == "stegra.com"
+    assert jb.site_root("https://www.linkedin.com/company/foo") == ""
+    assert jb.site_root("") == "" and jb.site_root(None) == ""
+
+
+def test_ashby_identity():
+    page = ('window.__appData = {"organization":{"organizationId":"1","name":"EON","publicWebsite":"https://www.endeavornetworks.com",'
+            '"customJobsPageUrl":null,"isDemoOrg":false,"theme":{"colors":{}}}}')
+    assert jb.parse_ashby_identity(page) == ("EON", "https://www.endeavornetworks.com", False)
+    page = page.replace('"https://www.endeavornetworks.com"', "null").replace("false", "true")
+    assert jb.parse_ashby_identity(page) == ("EON", "", True)
+    assert jb.parse_ashby_identity("<html></html>") == ("", "", False)
+
+
+def test_slugs_are_not_cut_short():
+    def found(html):
+        return [(p, s) for p, s, _ in jb.extract_boards(html)]
+    assert found('<a href="https://jobs.lever.co/arraylabs.io">Careers</a>') == [("lever", "arraylabs.io")]
+    assert found('<link href="https://jobs.ashbyhq.com/Eon Systems/embed" as="script"/>') == [("ashby", "Eon Systems")]
+    assert found('<a href="https://jobs.ashbyhq.com/Flock%20Safety/form/x">') == [("ashby", "Flock Safety")]
+    assert found("<p>See jobs.ashbyhq.com/focused for roles. Or jobs.lever.co/aeva.</p>") == [("lever", "aeva"), ("ashby", "focused")]
+    assert found('<a href="https://my.greenhouse.io/users/sign_in?job_board=k2spacecorporation&amp;source=x">') == [("greenhouse", "k2spacecorporation")]
+
+
+def test_teamtailor_on_the_companys_own_domain():
+    info = {"pages": [], "boards": [], "unsupported": [], "jsonld": False}
+    jb._scan_page("https://career.stegra.com/jobs", '<script src="https://assets-aws.teamtailor-cdn.com/x.js"></script>', info)
+    assert info["boards"] == [("teamtailor", "career.stegra.com", "embed", "https://career.stegra.com/jobs")]
+
+
+def _with(obj, name, value, fn):
+    old = getattr(obj, name)
+    setattr(obj, name, value)
+    try:
+        return fn()
+    finally:
+        setattr(obj, name, old)
+
+
+def _probe(platform, slug, want_org=True):
+    return {"ok": True, "exists": True, "n": 4, "org": "Malta", "urls": [], "titles": [], "locations": ["Boston, MA"], "text": ""}
+
+
+def _discover_malta():
+    ident = lambda *a: {"employer": "Malta", "employer_site": ""}  # noqa: E731
+    run = lambda: dj._probe_and_verify("Malta", "https://maltainc.com", "ashby", "malta", False, False,  # noqa: E731
+                                       "domain-slug", "ashby:malta", "Cambridge, MA", "United States")
+    return _with(jb, "probe_board", _probe, lambda: _with(jb, "board_identity", ident, run))[0]
+
+
+def test_discovery_holds_a_board_known_only_by_one_word():
+    cand = _discover_malta()
+    assert cand["confidence"] == "rejected" and cand["held"] and cand["suspect"], cand
+    rows = dj.new_holds({"company": "Malta", "candidates": [cand]})
+    assert [(r["company"], r["slug"], r["status"]) for r in rows] == [("Malta", "malta", "review")]
+
+
+def test_discovery_never_readds_a_board_on_the_review_list():
+    cand = _with(dj, "HELD_KEYS", {("Malta", "ashby", "malta")}, _discover_malta)
+    assert cand["confidence"] == "rejected" and "review list" in cand["held"]
+    assert _with(dj, "HELD_KEYS", {("Malta", "ashby", "malta")},
+                 lambda: dj.new_holds({"company": "Malta", "candidates": [cand]})) == []
+
+
+def test_two_boards_accepted_together_both_stay():
+    def c(slug):
+        return {"platform": "ashby", "slug": slug, "confidence": "high", "how": "link", "evidence": "https://a.com", "jobs_seen": 3}
+    registry = [{"company": "A", "platform": "ashby", "slug": "dead"}]
+    dj.merge_into_registry({"company": "A", "candidates": [c("one"), c("two")]}, registry)
+    assert [r["slug"] for r in registry] == ["one", "two"]
+
+
+def test_held_boards_are_not_fetched():
+    registry = [WRONG[0][0], RIGHT[3][0]]
+    ok, held = jb.split_by_guard(registry, {"ClearSpace": "https://clearspace.today"})
+    assert [r["slug"] for r in ok] == ["clearspace"]
+    assert [(h["slug"], h["status"]) for h in held] == [("clear", "review")]
+
+
+def test_live_registry_agrees_with_the_guard_and_the_review_list():
+    registry, held = jb.load_registry(), jb.load_held()
+    websites = fj.load_company_websites()
+    on_disk = json.loads(jb.REGISTRY_PATH.read_text(encoding="utf-8"))
+    assert len(on_disk) == len(registry), "registry holds a record the loader rejects"
+    wrong = {jb.board_key(h) for h in held if h["status"] == "wrong"}
+    assert len(wrong) >= 20
+    assert not wrong & {jb.board_key(r) for r in registry}, "a board known to be wrong is back in the registry"
+    listed = {jb.board_key(h) for h in held}
+    ok, now_held = jb.split_by_guard(registry, websites)
+    assert len(ok) > 700
+    missing = [h["company"] for h in now_held if jb.board_key(h) not in listed]
+    assert not missing, f"held but not on the review list: {missing}"
+    owners = {}
+    for r in ok:
+        owners.setdefault((r["platform"], r["slug"].lower()), set()).add(r["company"])
+    shared = {k: v for k, v in owners.items() if len(v) > 1}
+    assert not shared, f"one board published under two companies: {shared}"
+
+
+if __name__ == "__main__":
+    failed = 0
+    for name, fn in sorted(globals().items()):
+        if name.startswith("test_") and callable(fn):
+            try:
+                fn()
+                print(f"ok   {name}")
+            except AssertionError as e:
+                failed += 1
+                print(f"FAIL {name}: {e}")
+    sys.exit(1 if failed else 0)

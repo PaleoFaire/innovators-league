@@ -1,0 +1,352 @@
+[
+ {
+  "company": "Allen Control Systems",
+  "platform": "greenhouse",
+  "slug": "allencontrolsystems",
+  "evidence": "legacy fetch_jobs.py list",
+  "reason": "board names no employer; no link to the company's website",
+  "status": "review",
+  "held": "2026-12-28"
+ },
+ {
+  "company": "Archer Aviation",
+  "platform": "greenhouse",
+  "slug": "archer",
+  "employer": "Archer Veterinary Clinic",
+  "evidence": "legacy fetch_jobs.py list",
+  "reason": "belongs to Archer Veterinary Clinic",
+  "status": "wrong",
+  "held": "2026-12-28"
+ },
+ {
+  "company": "Array Labs",
+  "platform": "greenhouse",
+  "slug": "array",
+  "employer": "Array",
+  "evidence": "domain-slug greenhouse:array",
+  "reason": "belongs to Array, software for financial institutions",
+  "status": "wrong",
+  "held": "2026-12-28"
+ },
+ {
+  "company": "Atomic Industries",
+  "platform": "ashby",
+  "slug": "atomic",
+  "employer": "Atomic",
+  "employer_site": "atomic.vc",
+  "evidence": "domain-slug ashby:atomic",
+  "reason": "belongs to Atomic (atomic.vc), a venture studio",
+  "status": "wrong",
+  "held": "2026-12-28"
+ },
+ {
+  "company": "Cambium",
+  "platform": "ashby",
+  "slug": "cambium",
+  "employer": "Cambium",
+  "employer_site": "cambiumcarbon.com",
+  "evidence": "slug-probe https://jobs.ashbyhq.com/cambium/b30dacfb-b40c-492e-9d2a-35df7c8eb7ee",
+  "reason": "belongs to Cambium (cambiumcarbon.com), a wood company",
+  "status": "wrong",
+  "held": "2026-12-28"
+ },
+ {
+  "company": "Carbon Robotics",
+  "platform": "greenhouse",
+  "slug": "carbonrobotics",
+  "evidence": "legacy fetch_jobs.py list",
+  "reason": "board names no employer; no link to the company's website",
+  "status": "review",
+  "held": "2026-12-28"
+ },
+ {
+  "company": "ClearSpace",
+  "platform": "greenhouse",
+  "slug": "clear",
+  "employer": "CLEAR - Corporate",
+  "evidence": "legacy fetch_jobs.py list",
+  "reason": "belongs to CLEAR, the airport identity company",
+  "status": "wrong",
+  "held": "2026-12-28"
+ },
+ {
+  "company": "Dawn Aerospace",
+  "platform": "greenhouse",
+  "slug": "dawnaerospace",
+  "evidence": "slug-probe https://job-boards.anz.greenhouse.io/dawnaerospace/jobs/4005539201",
+  "reason": "board names no employer; no link to the company's website",
+  "status": "review",
+  "held": "2026-12-28"
+ },
+ {
+  "company": "DNA Script",
+  "platform": "greenhouse",
+  "slug": "dnascript",
+  "evidence": "legacy fetch_jobs.py list",
+  "reason": "board names no employer; no link to the company's website",
+  "status": "review",
+  "held": "2026-12-28"
+ },
+ {
+  "company": "Eon Systems",
+  "platform": "ashby",
+  "slug": "Eon",
+  "employer": "EON",
+  "employer_site": "endeavornetworks.com",
+  "evidence": "embed https://eon.systems/careers",
+  "reason": "belongs to EON (endeavornetworks.com); listed under Endeavor Optical Networks",
+  "status": "wrong",
+  "held": "2026-12-28"
+ },
+ {
+  "company": "Flock Safety",
+  "platform": "ashby",
+  "slug": "demo.flocksafety-sandbox.com",
+  "employer": "Flock Safety Sandbox (demo)",
+  "evidence": "embed https://www.flocksafety.com/careers/positions",
+  "reason": "Flock Safety's own demo board, not real openings",
+  "status": "wrong",
+  "held": "2026-12-28"
+ },
+ {
+  "company": "Focused Energy",
+  "platform": "greenhouse",
+  "slug": "focused",
+  "employer": "Focused",
+  "evidence": "legacy fetch_jobs.py list",
+  "reason": "belongs to Focused, a software consultancy",
+  "status": "wrong",
+  "held": "2026-12-28"
+ },
+ {
+  "company": "Forterra",
+  "platform": "lever",
+  "slug": "forterra",
+  "evidence": "legacy fetch_jobs.py list",
+  "reason": "board names no employer; no link to the company's website",
+  "status": "review",
+  "held": "2026-12-28"
+ },
+ {
+  "company": "Fractile",
+  "platform": "greenhouse",
+  "slug": "fractile",
+  "evidence": "slug-probe https://job-boards.eu.greenhouse.io/fractile/jobs/4740021101",
+  "reason": "board names no employer; no link to the company's website",
+  "status": "review",
+  "held": "2026-12-28"
+ },
+ {
+  "company": "Hive AI",
+  "platform": "greenhouse",
+  "slug": "hive",
+  "evidence": "legacy fetch_jobs.py list",
+  "reason": "board names no employer; no link to the company's website",
+  "status": "review",
+  "held": "2026-12-28"
+ },
+ {
+  "company": "Integrate",
+  "platform": "lever",
+  "slug": "integrate",
+  "evidence": "slug-probe https://jobs.lever.co/integrate/c3309ee2-4086-493d-a6ab-d1ca1b0ac731",
+  "reason": "board names no employer; no link to the company's website",
+  "status": "review",
+  "held": "2026-12-28"
+ },
+ {
+  "company": "Latitude",
+  "platform": "greenhouse",
+  "slug": "latitude",
+  "employer": "Latitude AI",
+  "evidence": "legacy fetch_jobs.py list",
+  "reason": "belongs to Latitude AI, driverless cars, Pittsburgh",
+  "status": "wrong",
+  "held": "2026-12-28"
+ },
+ {
+  "company": "Malta",
+  "platform": "ashby",
+  "slug": "malta",
+  "employer": "Malta",
+  "evidence": "domain-slug ashby:malta",
+  "reason": "belongs to Malta, an AI health-insurance broker",
+  "status": "wrong",
+  "held": "2026-12-28"
+ },
+ {
+  "company": "Merlin",
+  "platform": "lever",
+  "slug": "merlinlabs",
+  "evidence": "domain-slug lever:merlinlabs",
+  "reason": "board names no employer; no link to the company's website",
+  "status": "review",
+  "held": "2026-12-28"
+ },
+ {
+  "company": "Monumental Labs",
+  "platform": "ashby",
+  "slug": "monumental",
+  "employer": "Monumental",
+  "employer_site": "monumental.co",
+  "evidence": "domain-slug ashby:monumental",
+  "reason": "belongs to Monumental (monumental.co), bricklaying robots; listed under Monumental",
+  "status": "wrong",
+  "held": "2026-12-28"
+ },
+ {
+  "company": "Nooks",
+  "platform": "ashby",
+  "slug": "nooks",
+  "employer": "Nooks",
+  "employer_site": "nooks.ai",
+  "evidence": "slug-probe https://jobs.ashbyhq.com/nooks/041e0f3c-db51-42e9-ad8f-a8ebd71ce4d7",
+  "reason": "belongs to Nooks.ai, sales software",
+  "status": "wrong",
+  "held": "2026-12-28"
+ },
+ {
+  "company": "Oligo Space",
+  "platform": "ashby",
+  "slug": "oligo",
+  "evidence": "slug-probe https://jobs.ashbyhq.com/oligo/9a3c8905-73c3-483f-bd60-3fbb28473f7d",
+  "reason": "board names no employer; no link to the company's website",
+  "status": "review",
+  "held": "2026-12-28"
+ },
+ {
+  "company": "Orbital Sidekick",
+  "platform": "lever",
+  "slug": "orbitalsidekick",
+  "evidence": "slug-probe https://jobs.lever.co/orbitalsidekick/4b790a87-4cd3-4f71-a237-46e7fd634ba4",
+  "reason": "board names no employer; no link to the company's website",
+  "status": "review",
+  "held": "2026-12-28"
+ },
+ {
+  "company": "Osmoses",
+  "platform": "lever",
+  "slug": "osmoses",
+  "evidence": "domain-slug lever:osmoses",
+  "reason": "not the gas-membrane company; its only posting is a joke (\"Head of Biscuits\")",
+  "status": "wrong",
+  "held": "2026-12-28"
+ },
+ {
+  "company": "Ossium Health",
+  "platform": "greenhouse",
+  "slug": "ossiumhealth",
+  "evidence": "domain-slug greenhouse:ossiumhealth",
+  "reason": "board names no employer; no link to the company's website",
+  "status": "review",
+  "held": "2026-12-28"
+ },
+ {
+  "company": "Outpost Space",
+  "platform": "greenhouse",
+  "slug": "outpostspace",
+  "evidence": "legacy fetch_jobs.py list",
+  "reason": "board names no employer; no link to the company's website",
+  "status": "review",
+  "held": "2026-12-28"
+ },
+ {
+  "company": "Primer AI",
+  "platform": "ashby",
+  "slug": "primer",
+  "employer": "Primer",
+  "employer_site": "primer.com",
+  "evidence": "domain-slug ashby:primer",
+  "reason": "belongs to Primer (primer.com), a school operator",
+  "status": "wrong",
+  "held": "2026-12-28"
+ },
+ {
+  "company": "Radiant",
+  "platform": "ashby",
+  "slug": "radiant",
+  "employer": "Radiant",
+  "employer_site": "radiant.co",
+  "evidence": "manual check 2026-10-15",
+  "reason": "belongs to Radiant (radiant.co), a GPU cloud provider",
+  "status": "wrong",
+  "held": "2026-12-28"
+ },
+ {
+  "company": "Resilience",
+  "platform": "greenhouse",
+  "slug": "resilience",
+  "employer": "Resilience",
+  "evidence": "slug-probe https://job-boards.greenhouse.io/resilience/jobs/4335757009",
+  "reason": "belongs to Resilience, an insurer",
+  "status": "wrong",
+  "held": "2026-12-28"
+ },
+ {
+  "company": "Revel",
+  "platform": "greenhouse",
+  "slug": "revel",
+  "employer": "Revel",
+  "evidence": "slug-probe https://job-boards.greenhouse.io/revel/jobs/5811037004",
+  "reason": "belongs to Revel, the electric-car charging company in New York",
+  "status": "wrong",
+  "held": "2026-12-28"
+ },
+ {
+  "company": "Slate Auto",
+  "platform": "lever",
+  "slug": "slate",
+  "evidence": "slug-probe https://jobs.lever.co/slate/1bbb3bab-657a-4506-8d40-bd5a48b1f574",
+  "reason": "belongs to Slate magazine",
+  "status": "wrong",
+  "held": "2026-12-28"
+ },
+ {
+  "company": "Slingshot Aerospace",
+  "platform": "greenhouse",
+  "slug": "slingshotaerospace",
+  "evidence": "legacy fetch_jobs.py list",
+  "reason": "board names no employer; no link to the company's website",
+  "status": "review",
+  "held": "2026-12-28"
+ },
+ {
+  "company": "Uplift",
+  "platform": "greenhouse",
+  "slug": "uplift",
+  "evidence": "slug-probe https://job-boards.greenhouse.io/uplift/jobs/4307670009",
+  "reason": "board names no employer; no link to the company's website",
+  "status": "review",
+  "held": "2026-12-28"
+ },
+ {
+  "company": "Verne",
+  "platform": "ashby",
+  "slug": "verne",
+  "employer": "Verne",
+  "employer_site": "vernerobotics.com",
+  "evidence": "name-slug ashby:verne",
+  "reason": "belongs to Verne, a robotics AI company",
+  "status": "wrong",
+  "held": "2026-12-28"
+ },
+ {
+  "company": "Visby Medical",
+  "platform": "lever",
+  "slug": "visby",
+  "evidence": "domain-slug lever:visby",
+  "reason": "board names no employer; no link to the company's website",
+  "status": "review",
+  "held": "2026-12-28"
+ },
+ {
+  "company": "Watershed",
+  "platform": "greenhouse",
+  "slug": "watershed",
+  "employer": "Watershed Informatics",
+  "evidence": "legacy fetch_jobs.py list",
+  "reason": "belongs to Watershed Informatics, drug-discovery software; the name shown is not in the database",
+  "status": "wrong",
+  "held": "2026-12-28"
+ }
+]
