@@ -33,7 +33,7 @@
   }
 
   // ─── Constants ────────────────────────────────────────────────────────────
-  var F = { REMOTE: 1, STALE: 2, CLEARANCE: 4, USPERSON: 8, TRADES: 16, SUMMER27: 32, GENERAL: 64, SALTEXT: 128, SALHOURLY: 256, LVLDESC: 512 };
+  var F = { REMOTE: 1, STALE: 2, CLEARANCE: 4, USPERSON: 8, TRADES: 16, SUMMER27: 32, GENERAL: 64, SALTEXT: 128, SALHOURLY: 256, LVLDESC: 512, CAREERS: 1024 };
   var CF = { IL30: 1, HARDTECH: 2, INDB: 4, SURGE: 8 };
   var STALE_DAYS = D.staleAfterDays || 90;
   var NEW_DAYS = D.newDays || 7;
@@ -166,6 +166,7 @@
       days: days, updDays: updDays, stale: !!(flags & F.STALE) || updDays > STALE_DAYS,
       remote: !!(flags & F.REMOTE), clearance: !!(flags & F.CLEARANCE), usPerson: !!(flags & F.USPERSON),
       trades: !!(flags & F.TRADES), summer27: !!(flags & F.SUMMER27), general: !!(flags & F.GENERAL),
+      careersPage: !!(flags & F.CAREERS),
       group: typeof r[15] === 'number' ? r[15] : -1, deadline: r[16] || '', deadlineDays: daysUntil(r[16] || '')
     };
   });
@@ -426,13 +427,18 @@
     else if (j.n > 1) html += ' <button type="button" class="jb-expand" data-row="' + j.i + '" aria-expanded="' + (expanded[j.i] ? 'true' : 'false') + '">' + j.n + ' postings</button>';
     return html + '</span>';
   }
+  // Some employers show jobs only on their own site. Where the exact job cannot be linked, say so.
+  function applyHtml(j, cls) {
+    return '<a class="' + cls + '" href="' + esc(j.url) + '" target="_blank" rel="noopener"' +
+      (j.careersPage ? ' title="Opens the careers page of ' + esc(j.c.name) + '. Find this role there.">Careers page ↗</a>' : '>Apply ↗</a>');
+  }
   function clonesHtml(j) {
     if (j.n < 2) return '';
     var items = j.members.slice().sort(function (a, b) { return a.posted === b.posted ? (a.location < b.location ? -1 : 1) : (a.posted < b.posted ? 1 : -1); }).map(function (m) {
       return '<li><span class="jb-clone-loc">📍 ' + esc(m.location || 'Location not given') + '</span>' +
         (m.stale ? '<span class="jb-pill jb-pill-stale">Older</span>' : '') +
         '<span class="jb-clone-age" title="' + esc(m.posted || 'Date not provided by the ATS') + '">' + esc(age(m.days)) + '</span>' +
-        '<a class="jb-clone-apply" href="' + esc(m.url) + '" target="_blank" rel="noopener">Apply ↗</a></li>';
+        applyHtml(m, 'jb-clone-apply') + '</li>';
     });
     return '<ul class="jb-clones" id="jb-clones-' + j.i + '"' + (expanded[j.i] ? '' : ' hidden') + '>' + items.join('') + '</ul>';
   }
@@ -464,7 +470,7 @@
       '</div>' +
       '<div class="jb-row-side">' +
         '<span class="jb-age" title="' + esc(ageTitle) + '">' + esc(age(j.days)) + '</span>' +
-        '<a class="jb-apply" href="' + esc(j.url) + '" target="_blank" rel="noopener">Apply ↗</a>' +
+        applyHtml(j, 'jb-apply') +
       '</div>' +
     '</article>';
   }

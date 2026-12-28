@@ -1399,6 +1399,7 @@ def enrich(today, fetch=True, force_fetch=False, fetch_limit=None):
             "posted": posted.isoformat() if posted else "",
             "updated": updated.isoformat() if updated else "",
             "url": j.get("url") or "",
+            **({"applyAt": j["applyAt"]} if j.get("applyAt") else {}),
             "source": j.get("source") or "",
             "remote": remote,
             "salaryMin": sal_min,
@@ -1574,7 +1575,8 @@ def write_compact_js(enriched):
                  | (64 if j["generalApplication"] else 0)
                  | (128 if j["salarySource"] in ("posting", "posting-hourly") else 0)
                  | (256 if j["salarySource"] in ("ats-hourly", "posting-hourly") else 0)
-                 | (512 if j["levelSource"] == "description" else 0))
+                 | (512 if j["levelSource"] == "description" else 0)
+                 | (1024 if j.get("applyAt") == "careers-page" else 0))
         job_rows.append([
             j["id"], comp_index[j["company"]], j["title"], j["location"], j["posted"], canonical_url(j),
             fam_codes.index(j["roleFamily"]), lvl_codes.index(j["level"]), ",".join(j["metros"]),
@@ -1611,6 +1613,7 @@ def write_compact_js(enriched):
         "// Row layouts: see companyFields / jobFields. Company flags: 1=IL30 2=hard-tech 4=in database 8=hiring surge.\n"
         "// Job flags: 1=remote 2=stale 4=clearance 8=US person 16=trades 32=summer-2027 intern 64=general application\n"
         "//   128=salary parsed from the posting text 256=salary annualised from an hourly rate (2,080 h) 512=level read from years of experience.\n"
+        "//   1024=url is the company's careers page, not the job itself.\n"
         "// group: -1 for a role's primary row, else the index of the primary row this posting is a per-location clone of.\n"
         "// An empty url means the ATS default, rebuilt from the id on the page.\n"
         "window.JOBS_V2 = " + body + ";\n",
