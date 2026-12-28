@@ -2299,8 +2299,8 @@ def enrich(today, fetch=True, force_fetch=False, fetch_limit=None):
         "cardsWithTrend": sum(1 for c in companies.values() if c["card"] and c["card"]["postings"]
                               and c["card"]["postings"]["then"] is not None and not c["card"]["postings"]["boardChanged"]),
     }
-    # the board's default view: one row per role, hard-tech companies, roles with a live posting
-    on_board = [x for x in out_jobs if x["groupPrimary"] and x["isHardTech"] and not x["groupStale"]]
+    # the board's default view: one row per role, hard-tech jobs, roles with a live posting, no open calls
+    on_board = [x for x in out_jobs if x["groupPrimary"] and x["isHardTech"] and not x["groupStale"] and not x["generalApplication"]]
     totals["boardRoles"] = len(on_board)
     totals["boardCompanies"] = len({x["company"] for x in on_board})
     coverage = {

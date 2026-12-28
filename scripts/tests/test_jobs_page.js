@@ -125,6 +125,14 @@ test('a hardware job at a software company is on the default board', () => {
   assert.strictEqual(board(data, '?company=Co 1').cards.length, 1, 'one company shows all of its jobs');
 });
 
+test('open calls and joke posts stay out of the default view', () => {
+  const data = () => { const d = flagged([[64, 0], [0, 0]]); d.families = [['general', 'General application'], ['software', 'Software']]; d.jobs[1][6] = 1; return d; };
+  const at = q => board(data(), q).cards.map(c => c.company).join();
+  assert.strictEqual(at(''), 'Co 1');
+  assert.strictEqual(at('?family=general'), 'Co 0', 'the reader can ask for them');
+  assert.strictEqual(at('?company=Co 0'), 'Co 0', 'one company shows everything it posted');
+});
+
 test('clearance filter', () => {
   const data = () => flagged([[4, [0, -1, -1]], [4096, [-1, 1, -1]], [8192, 0], [0, 0]]);
   const at = q => board(data(), q).cards.map(c => c.company).join();

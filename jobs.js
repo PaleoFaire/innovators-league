@@ -888,6 +888,8 @@
     if (skip !== 'level' && s.level.length && s.level.indexOf(j.lvl) < 0) return false;
     if (skip !== 'stage' && s.stage.length && s.stage.indexOf(j.c.stage) < 0) return false;
     if (s.company && !isCompany(j.c, s.company)) return false;
+    // open calls, templates and joke posts are not jobs: shown for one company, or when the reader picks that chip
+    if (j.general && !s.company && skip !== 'family' && s.family.indexOf('general') < 0) return false;
     if (s.hardtech && !s.company && !j.hardTech) return false; // asking for one company shows it whatever its sector
     if (s.remote && !j.remote) return false;
     if (s.intern && j.lvl !== 'intern') return false;
