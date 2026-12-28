@@ -338,6 +338,13 @@ def test_scene_setting_and_roundups():
                   "to raise $37 million"), "Skylo", "a list inside the name's own clause")
 
 
+def test_a_companys_backer_is_not_the_company():
+    for t in ("Helsing backer Plural raises $1.1B to fund Europe\u2019s next moonshots",   # Nov 2026: reached DEAL_TRACKER
+              "SpaceX investors raise $500M for a second fund"):
+        check(company(t), None, t)
+    check(company("Helsing raises $1.8B from new backers"), "Helsing", "the company itself, with backers after the verb")
+
+
 def test_context_guards_for_namesakes():
     for t in ("Stripe-backed blockchain startup Tempo raises $500 million",   # not_if
               "Halo raises $20m in funding to grow business",               # only_if: not about wafers
