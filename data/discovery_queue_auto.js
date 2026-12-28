@@ -1,17 +1,47 @@
 // Auto-generated from discovery_queue_auto.json
-// Last updated: 2026-12-21T17:13:09+00:00
+// Last updated: 2026-12-28T05:06:27+00:00
 const DISCOVERY_QUEUE_AUTO = {
-  "generatedAt": "2026-12-21T17:13:09+00:00",
-  "knownCompaniesCount": 2354,
+  "generatedAt": "2026-12-28T05:06:27+00:00",
+  "knownCompaniesCount": 2394,
   "summary": {
-    "totalCandidates": 72,
+    "totalCandidates": 79,
     "fromFormD": 0,
-    "fromVcPortfolios": 19,
+    "fromVcPortfolios": 27,
     "fromNewsletters": 23,
     "fromLlmExtraction": 33,
     "multiSource": 1
   },
   "candidates": [
+    {
+      "name": "Kela Technologies",
+      "score": 70,
+      "signals": [
+        {
+          "name": "Kela Technologies",
+          "source": "VC portfolio: Lux",
+          "sourceWeight": 35,
+          "vc": "Lux",
+          "date": "2026-11-16",
+          "verifyUrl": "https://kelasys.com",
+          "context": "Listed by Lux: Kela Technologies is a secure, open platform that enables the rapid and seamless integration of commercial and military systems in support of Western defense."
+        },
+        {
+          "name": "Kela Technologies",
+          "source": "VC portfolio: Silent",
+          "sourceWeight": 35,
+          "vc": "Silent",
+          "date": "2026-11-16",
+          "verifyUrl": "https://kelasys.com",
+          "context": "Listed by Silent: Kela Technologies is a secure, open platform that enables the rapid and seamless integration of commercial and military systems in support of Western defense."
+        }
+      ],
+      "sources": [
+        "VC portfolio"
+      ],
+      "multiSource": false,
+      "confidence": "high",
+      "suggestedSector": "Defense & Security"
+    },
     {
       "name": "Cursor",
       "score": 60,
@@ -132,6 +162,153 @@ const DISCOVERY_QUEUE_AUTO = {
       "multiSource": true,
       "confidence": "high",
       "suggestedSector": "AI & Compute"
+    },
+    {
+      "name": "BlueField",
+      "score": 35,
+      "signals": [
+        {
+          "name": "BlueField",
+          "source": "VC portfolio: Silent",
+          "sourceWeight": 35,
+          "vc": "Silent",
+          "date": "2026-12-28",
+          "verifyUrl": "https://bluefieldnetwork.com/",
+          "context": "Listed by Silent: BlueField \u2014 fiber sensing and strategic partnership for submarine cable owners."
+        }
+      ],
+      "sources": [
+        "VC portfolio"
+      ],
+      "multiSource": false,
+      "confidence": "high",
+      "suggestedSector": null
+    },
+    {
+      "name": "Dauntless",
+      "score": 35,
+      "signals": [
+        {
+          "name": "Dauntless",
+          "source": "VC portfolio: Silent",
+          "sourceWeight": 35,
+          "vc": "Silent",
+          "date": "2026-12-28",
+          "verifyUrl": "https://dauntlessdefense.com/",
+          "context": "Listed by Silent: Discover top-notch defense services tailored to your needs. Contact us for updates as we launch soon!"
+        }
+      ],
+      "sources": [
+        "VC portfolio"
+      ],
+      "multiSource": false,
+      "confidence": "high",
+      "suggestedSector": "Defense & Security"
+    },
+    {
+      "name": "Kardashev",
+      "score": 35,
+      "signals": [
+        {
+          "name": "Kardashev",
+          "source": "VC portfolio: Silent",
+          "sourceWeight": 35,
+          "vc": "Silent",
+          "date": "2026-12-28",
+          "verifyUrl": "https://www.kardashevgpu.com",
+          "context": "Listed by Silent"
+        }
+      ],
+      "sources": [
+        "VC portfolio"
+      ],
+      "multiSource": false,
+      "confidence": "high",
+      "suggestedSector": null
+    },
+    {
+      "name": "USCT",
+      "score": 35,
+      "signals": [
+        {
+          "name": "USCT",
+          "source": "VC portfolio: Silent",
+          "sourceWeight": 35,
+          "vc": "Silent",
+          "date": "2026-12-28",
+          "verifyUrl": "https://www.uschem.tech/",
+          "context": "Listed by Silent"
+        }
+      ],
+      "sources": [
+        "VC portfolio"
+      ],
+      "multiSource": false,
+      "confidence": "high",
+      "suggestedSector": null
+    },
+    {
+      "name": "Infinium",
+      "score": 35,
+      "signals": [
+        {
+          "name": "Infinium",
+          "source": "VC portfolio: 8090 Industries",
+          "sourceWeight": 35,
+          "vc": "8090 Industries",
+          "date": "2026-12-28",
+          "verifyUrl": "https://infinium.energy",
+          "context": "Listed by 8090 Industries: Infinium converts waste CO2, methane and renewable power into drop-in fuels and chemicals: eSAF, mSAF, eDiesel, eNaphtha and Edge immersion fluids. In commercial production since 2023."
+        }
+      ],
+      "sources": [
+        "VC portfolio"
+      ],
+      "multiSource": false,
+      "confidence": "high",
+      "suggestedSector": null
+    },
+    {
+      "name": "Rilian",
+      "score": 35,
+      "signals": [
+        {
+          "name": "Rilian",
+          "source": "VC portfolio: 8090 Industries",
+          "sourceWeight": 35,
+          "vc": "8090 Industries",
+          "date": "2026-12-28",
+          "verifyUrl": "https://rilian.com/",
+          "context": "Listed by 8090 Industries"
+        }
+      ],
+      "sources": [
+        "VC portfolio"
+      ],
+      "multiSource": false,
+      "confidence": "high",
+      "suggestedSector": null
+    },
+    {
+      "name": "Zumbro Falls",
+      "score": 35,
+      "signals": [
+        {
+          "name": "Zumbro Falls",
+          "source": "VC portfolio: 8090 Industries",
+          "sourceWeight": 35,
+          "vc": "8090 Industries",
+          "date": "2026-12-28",
+          "verifyUrl": "https://www.zftc.ai/",
+          "context": "Listed by 8090 Industries"
+        }
+      ],
+      "sources": [
+        "VC portfolio"
+      ],
+      "multiSource": false,
+      "confidence": "high",
+      "suggestedSector": null
     },
     {
       "name": "Rune",
@@ -848,27 +1025,6 @@ const DISCOVERY_QUEUE_AUTO = {
       "multiSource": false,
       "confidence": "high",
       "suggestedSector": null
-    },
-    {
-      "name": "Kela Technologies",
-      "score": 18,
-      "signals": [
-        {
-          "name": "Kela Technologies",
-          "source": "VC portfolio: Lux",
-          "sourceWeight": 18,
-          "vc": "Lux",
-          "date": "2026-11-16",
-          "verifyUrl": "https://kelasys.com",
-          "context": "Listed by Lux: Kela Technologies is a secure, open platform that enables the rapid and seamless integration of commercial and military systems in support of Western defense."
-        }
-      ],
-      "sources": [
-        "VC portfolio"
-      ],
-      "multiSource": false,
-      "confidence": "high",
-      "suggestedSector": "Defense & Security"
     },
     {
       "name": "Cere",
