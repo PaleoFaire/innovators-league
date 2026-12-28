@@ -33,7 +33,8 @@ Per job it adds:
                         range written in the posting text ("posting"); hourly
                         rates are annualised at 2,080 h ("...-hourly"), day,
                         week and month rates at 260, 52 and 12
-                        ("posting-annualised"). Every figure then has to pass
+                        ("posting-annualised"); "-inferred" = the posting
+                        gave a bare $10-100 range. Every figure then has to pass
                         check_pay(); one that fails is not shown
   yearsExperience, levelSource   "N+ years" from the text sets the level only
                         where the title carried no level word
@@ -662,7 +663,11 @@ SAL_PERIODS = {"hour": (HOURS_PER_YEAR, SAL_HOURLY_MIN, SAL_HOURLY_MAX), "day": 
                "week": (52, 400, 8_000), "month": (12, 1_500, 60_000)}
 
 # salary kinds stored in the cache / enriched records
-SAL_NONE, SAL_ATS, SAL_TEXT, SAL_TEXT_RATE, SAL_TEXT_PERIOD = 0, 1, 2, 3, 4   # 3 = annualised from an hourly rate, 4 = from a day/week/month rate
+SAL_NONE, SAL_ATS, SAL_TEXT, SAL_TEXT_RATE, SAL_TEXT_PERIOD, SAL_TEXT_INFERRED = 0, 1, 2, 3, 4, 5
+# 3 = annualised from an hourly rate, 4 = from a day/week/month rate, 5 = hourly, but the posting left the unit out
+SAL_SOURCES = {SAL_ATS: "ats", SAL_TEXT: "posting", SAL_TEXT_RATE: "posting-hourly", SAL_TEXT_PERIOD: "posting-annualised",
+               SAL_TEXT_INFERRED: "posting-hourly-inferred"}
+HOURLY_SOURCES = ("ats-hourly", "posting-hourly", "posting-hourly-inferred")
 
 # Sanity limits on yearly pay. Currencies are compared at rough rates: these only have to be
 # right to within a factor of two, to catch monthly pay read as yearly or a mis-picked currency.
@@ -706,7 +711,7 @@ SAL_NEGATIVE = _rx(r"bonus|stipend|equity|stock|option|rsu|relocation|allowance|
                    r"donat|mortgage|rent\b|cash out|lump sum|one-time|one time|monthly housing|book|wellness|learning|development budget|gym")
 SAL_POSITIVE = _rx(r"salary|base pay|base rate|base compensation|compensation|pay rate|pay range|pay scale|pay band|hourly rate|hourly range|"
                    r"rate of pay|per hour|/\s?hour|an hour|/\s?hr\b|per year|/\s?yr\b|per annum|annual(?!i[sz]ed)|starting (?:pay|rate|salary|wage)|"
-                   r"\bwage|\bote\b|on-target|target earnings|remuneration|gehalt|salaire|salario|salário")
+                   r"\bwage|cash (?:range|compensation)|\bote\b|on-target|target earnings|remuneration|gehalt|salaire|salario|salário")
 SAL_BASE = _rx(r"\bbase\b")
 SAL_NEGATED = _rx(r"not include|excludes?|excluding|exclusive of|in addition to|does not|separate from|on top of|plus|as well as|and benefits|\+")
 SAL_UNIT_AFTER = _rx(r"^\s*(?:m|mm|million|b|bn|billion|t|trillion|%|percent|years?|yrs|months?|days?|weeks?|hours?(?!\s*(?:per|a|/)))\b")
@@ -716,6 +721,7 @@ SAL_UNIT_AFTER = _rx(r"^\s*(?:m|mm|million|b|bn|billion|t|trillion|%|percent|yea
 SAL_NOT_PAY_AFTER = _rx(r"stipend|sign[- ]?on|signing|relocation|allowance|additional cash|additional compensation|reimburs|"
                         r"contract value|savings|revenue|funding|in funds|budget|quota|\bacv\b|\barr\b|grant|award|valuation|per diem")
 SAL_FUNDING = _rx(r"fund(?:s|ed|ing)?\b|raised|series [a-f]\b|valuation|revenue|grant|award|phase \d")
+SAL_DEALS = _rx(r"\b(?:deal|contract|project|customer|account|budget|sale|order|purchase|spend|portfolio|invest)")
 # "401k", "401(k)", "403b": a pension plan, never an amount. "$401K" keeps its currency sign and is left alone.
 RETIREMENT_PLAN = _rx(r"(?<![$£€₹\d.,])40[13]\s?(?:\(\s?[kb]\s?\)|[kb]\b)(?:\(?s\)?(?!\w))?")
 SPLIT_THOUSANDS = re.compile(r"([$£€]\s?\d{1,3})(?: (\d{1,2}))? ,(\d{3})(?!\d)")   # "$1 45 ,000": HTML tags inside the figure
@@ -728,8 +734,11 @@ def _negative_context(before):
 
 
 def _not_pay_after(after):
-    """True when the phrase that follows an amount says it is a stipend, a sign-on sum, savings, revenue ..."""
-    return bool(SAL_NOT_PAY_AFTER.search(re.split(r"[.;:,()+|]|\bplus\b|\band\b|\bwith\b", after[:35])[0]))
+    """True when the phrase that follows an amount says it is a stipend, a sign-on sum, savings, revenue ...
+
+    The phrase stops at a line or bullet break: "$45/hour" is pay even if the next bullet is "Housing stipend".
+    """
+    return bool(SAL_NOT_PAY_AFTER.search(re.split(r"[.;:,()+|\n•·*]|\bplus\b|\band\b|\bwith\b", after[:35])[0]))
 
 
 def repair_range(lo, hi):
@@ -817,7 +826,7 @@ def _pay_period(before, after):
     return next((p for p, rx in SAL_PERIOD_BEFORE.items() if rx.search(before)), "")
 
 
-def _classify_amounts(lo, hi, before, after, cur="", cents=False):
+def _classify_amounts(lo, hi, before, after, cur="", cents=False, bare_dollars=False):
     """-> (kind, annual_lo, annual_hi, period) or None. before/after = text around the match."""
     if lo is None or hi is None:
         return None
@@ -830,7 +839,8 @@ def _classify_amounts(lo, hi, before, after, cur="", cents=False):
     # nobody is paid $20,000 an hour, but 25,000 zloty a month is normal
     if hi >= SAL_ANNUAL_MIN and not (period == "month" and UNITS_PER_USD.get(cur, 1) > 3):
         return (SAL_TEXT, round(lo), round(hi), "year") if hi <= SAL_ANNUAL_MAX else None
-    if not period and cents and hi <= SAL_HOURLY_MAX:      # "$28.50 - $34.00": only an hourly rate is written with cents
+    inferred = not period and hi <= SAL_HOURLY_MAX and (cents or (bare_dollars and hi < 100))
+    if inferred:                                           # "$28.50 - $34.00" or "$20 - $34": nothing else pays that
         period = "hour"
     if not period:
         return None                                        # no unit: it could be hours, days or thousands
@@ -839,7 +849,8 @@ def _classify_amounts(lo, hi, before, after, cur="", cents=False):
         most = max(most, most * UNITS_PER_USD.get(cur, 1))
     if not least <= lo <= hi <= most:
         return None
-    return (SAL_TEXT_RATE if period == "hour" else SAL_TEXT_PERIOD, round(lo * per_year), round(hi * per_year), period)
+    kind = SAL_TEXT_INFERRED if inferred else SAL_TEXT_RATE if period == "hour" else SAL_TEXT_PERIOD
+    return (kind, round(lo * per_year), round(hi * per_year), period)
 
 
 def parse_salary_text(text):
@@ -847,7 +858,8 @@ def parse_salary_text(text):
 
     Looks for '$150,000 - $200,000', '$150K–$200K', '$150-200K', 'USD 150,000 to
     200,000', '£70,000 - £90,000', rates by the hour, day, week or month (turned
-    into a year; the unit has to be written) and single amounts next to a pay
+    into a year; the unit has to be written, except for a dollar range between
+    $10 and $100, which can only be hourly) and single amounts next to a pay
     keyword. Amounts that sit next to bonus / equity / funding / stipend words
     are ignored, and so is '401k'. When a posting lists several ranges (levels,
     locations) the 'base' ones win, then the overall min-max is taken if it is
@@ -872,16 +884,16 @@ def parse_salary_text(text):
         if SAL_UNIT_AFTER.search(after) or _not_pay_after(after):
             continue
         cents = bool(re.search(r"\d\.\d\d$", m.group("amt0")) or re.search(r"\d\.\d\d$", m.group("amt1")))
-        res = _classify_amounts(_to_number(m.group("amt0"), m.group("k0")), _to_number(m.group("amt1"), m.group("k1")), before, after, cur, cents)
+        res = _classify_amounts(_to_number(m.group("amt0"), m.group("k0")), _to_number(m.group("amt1"), m.group("k1")), before, after, cur, cents,
+                                bare_dollars=cur == "USD")
         if not res:
             continue
         if SAL_BASE.search(before[-60:]) or SAL_BASE.search(after[:12]):
             prio = 0
         elif SAL_POSITIVE.search(before[-90:] + " " + after[:25]):
             prio = 1
-        else:                                              # no pay word near it: look further back, and never past funding talk
-            wide = text[max(0, m.start() - 300):m.start()]
-            if SAL_FUNDING.search(wide) or not SAL_POSITIVE.search(wide):
+        else:                                              # no pay word near it ("Engineer II - $135,000-$200,000")
+            if res[0] != SAL_TEXT or SAL_FUNDING.search(text[max(0, m.start() - 300):m.start()]) or SAL_DEALS.search(before + " " + after[:35]):
                 continue
             prio = 2
         cands.append((prio, res[0], res[1], res[2], cur or "USD", (m.start(), m.end()), res[3]))
@@ -896,7 +908,7 @@ def parse_salary_text(text):
         after = text[m.end():m.end() + 60]
         if not (SAL_POSITIVE.search(before[-60:]) or SAL_POSITIVE.search(after[:30])):
             continue
-        if _negative_context(before[-45:]) or SAL_NEGATIVE.search(after[:14]) or _not_pay_after(after):
+        if _negative_context(before[-45:]) or SAL_NEGATIVE.search(after[:14].split("\n")[0]) or _not_pay_after(after):
             continue
         if SAL_UNIT_AFTER.search(after):
             continue
@@ -1125,6 +1137,14 @@ def _plain(html_text):
     return re.sub(r"\s+", " ", t)
 
 
+def _pay_text(html_text):
+    """Like _plain, but a list item, paragraph or <br> still ends a line, so one bullet cannot colour the next."""
+    t = html.unescape(html_text or "")
+    t = re.sub(r"</?(?:li|ul|ol|p|div|h[1-6]|tr|table)\b[^>]*>|<br\b[^>]*>", "\n", t, flags=re.I)
+    t = html.unescape(re.sub(r"<[^>]+>", " ", t)).replace("\xa0", " ")
+    return re.sub(r"\s*\n\s*", "\n", re.sub(r"[^\S\n]+", " ", t))
+
+
 def _signal_flags(text):
     flags = 0
     if CLEARANCE_DESC.search(text):
@@ -1151,7 +1171,7 @@ def extract_board_signals(kind, slug, data, today):
             if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", deadline):
                 deadline = parse_deadline(text, today)
             out[f"gh-{slug}-{j.get('id')}"] = _signal_row(_signal_flags(text), fp if fp and fp < up else "",
-                                                           parse_salary_text(text), deadline, parse_years_experience(text))
+                                                           parse_salary_text(_pay_text(j.get("content", ""))), deadline, parse_years_experience(text))
     elif kind == "ab":
         for j in (data or {}).get("jobs", []):
             text = j.get("descriptionPlain") or _plain(j.get("descriptionHtml", ""))
@@ -1165,7 +1185,8 @@ def extract_board_signals(kind, slug, data, today):
             for lst in j.get("lists", []) or []:
                 parts.append(_plain(lst.get("content", "")))
             text = " ".join(parts)
-            out[f"lv-{slug}-{j.get('id')}"] = _signal_row(_signal_flags(text), "", lever_salary(j) or parse_salary_text(text),
+            pay_text = "\n".join(parts[:2] + [_pay_text(lst.get("content", "")) for lst in j.get("lists", []) or []])
+            out[f"lv-{slug}-{j.get('id')}"] = _signal_row(_signal_flags(text), "", lever_salary(j) or parse_salary_text(pay_text),
                                                            parse_deadline(text, today), parse_years_experience(text))
     else:
         return None
@@ -1202,7 +1223,7 @@ def fetch_board_signals(kind, slug, today):
     return None
 
 
-def refresh_signal_cache(jobs, cache, today, force=False, limit=None, workers=8):
+def refresh_signal_cache(jobs, cache, today, force=False, limit=None, workers=8, only=None):
     """Re-fetch boards whose job-id set changed since the cache was written."""
     boards = {}
     for j in jobs:
@@ -1215,7 +1236,9 @@ def refresh_signal_cache(jobs, cache, today, force=False, limit=None, workers=8)
     for bk, ids in sorted(boards.items()):
         key = f"{bk[0]}:{bk[1]}"
         h = hashlib.sha1("\n".join(sorted(ids)).encode()).hexdigest()[:16]
-        if force or cache["boards"].get(key, {}).get("ids") != h:
+        if only and bk[1].lower() not in only:
+            continue
+        if only or force or cache["boards"].get(key, {}).get("ids") != h:
             todo.append((bk, key, h))
     if limit:
         todo = todo[:limit]
@@ -1388,8 +1411,7 @@ def pay_candidates(job, sig):
     elif max(lo, hi) >= SAL_ANNUAL_MIN:
         out.append((lo or None, hi or None, cur, "ats"))
     if sig[5]:
-        source = {SAL_ATS: "ats", SAL_TEXT_RATE: "posting-hourly", SAL_TEXT_PERIOD: "posting-annualised"}.get(sig[5], "posting")
-        out.append((sig[2] or None, sig[3] or None, sig[4] or "USD", source))
+        out.append((sig[2] or None, sig[3] or None, sig[4] or "USD", SAL_SOURCES.get(sig[5], "posting")))
     return out
 
 
@@ -1413,7 +1435,7 @@ def upgrade_v3_cache(cache):
 # Main enrichment
 # ─────────────────────────────────────────────────────────────────────────────
 
-def enrich(today, fetch=True, force_fetch=False, fetch_limit=None):
+def enrich(today, fetch=True, force_fetch=False, fetch_limit=None, fetch_only=None):
     raw = json.loads(RAW_PATH.read_text(encoding="utf-8"))
     if isinstance(raw, dict):  # status-metadata file written on a failed pull
         raw = raw.get("data") or []
@@ -1479,7 +1501,7 @@ def enrich(today, fetch=True, force_fetch=False, fetch_limit=None):
     cache_touched = False
     if fetch:
         try:
-            refresh_signal_cache(raw, cache, today, force=force_fetch, limit=fetch_limit)
+            refresh_signal_cache(raw, cache, today, force=force_fetch, limit=fetch_limit, only=fetch_only)
             cache_touched = True
         except Exception as e:  # noqa: BLE001 — never let the network break the build
             print(f"[enrich] description pass skipped: {e}")
@@ -1664,7 +1686,7 @@ def enrich(today, fetch=True, force_fetch=False, fetch_limit=None):
         "boardsWithDescriptions": len(cache.get("boards", {})),
         "withSalaryStructured": sum(1 for x in out_jobs if x["salarySource"] in ("ats", "ats-hourly")),
         "withSalaryFromPosting": sum(1 for x in out_jobs if x["salarySource"].startswith("posting")),
-        "withSalaryHourly": sum(1 for x in out_jobs if x["salarySource"] in ("ats-hourly", "posting-hourly")),
+        "withSalaryHourly": sum(1 for x in out_jobs if x["salarySource"] in HOURLY_SOURCES),
         "levelFromTitle": sum(1 for x in out_jobs if x["levelSource"] == "title"),
         "levelFromDescription": sum(1 for x in out_jobs if x["levelSource"] == "description"),
         "levelDefault": sum(1 for x in out_jobs if x["levelSource"] == "default"),
@@ -1758,7 +1780,7 @@ def write_compact_js(enriched):
                  | (8 if j["usPersonLikely"] else 0) | (16 if j["trades"] else 0) | (32 if j["internSummer2027"] else 0)
                  | (64 if j["generalApplication"] else 0)
                  | (128 if j["salarySource"].startswith("posting") else 0)
-                 | (256 if j["salarySource"] in ("ats-hourly", "posting-hourly") else 0)
+                 | (256 if j["salarySource"] in HOURLY_SOURCES else 0)
                  | (512 if j["levelSource"] == "description" else 0))
         job_rows.append([
             j["id"], comp_index[j["company"]], j["title"], j["location"], j["posted"], canonical_url(j),
@@ -1848,6 +1870,7 @@ def main(argv=None):
     ap.add_argument("--no-fetch", action="store_true", help="skip the ATS description pass; use the cache as-is")
     ap.add_argument("--force-fetch", action="store_true", help="re-fetch every board, ignoring the cache")
     ap.add_argument("--fetch-limit", type=int, default=None, help="debug: fetch at most N boards")
+    ap.add_argument("--fetch-only", default="", help="debug: read only these boards, by name in the job id, e.g. crusoe,spacex")
     args = ap.parse_args(argv)
     today = parse_date(args.today) if args.today else TODAY_FALLBACK
     if not today:
@@ -1856,7 +1879,8 @@ def main(argv=None):
     if not RAW_PATH.exists():
         print(f"[enrich] {RAW_PATH} missing; nothing to do", file=sys.stderr)
         return 1
-    enriched = enrich(today, fetch=not args.no_fetch, force_fetch=args.force_fetch, fetch_limit=args.fetch_limit)
+    enriched = enrich(today, fetch=not args.no_fetch, force_fetch=args.force_fetch, fetch_limit=args.fetch_limit,
+                      fetch_only={b.strip().lower() for b in args.fetch_only.split(",") if b.strip()})
     print_summary(enriched)
     return 0
 
