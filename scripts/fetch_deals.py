@@ -585,7 +585,7 @@ _NOT_SUBJECT_BEFORE = re.compile(
 # People and offshoots of a company: "SpaceX engineers raise $10M" is not a SpaceX round.
 _CONTEXT_NOUN = (r"(?:alum(?:ni|nus|na|s)?|veterans?|engineers?|founders?|co-?founders?|execs?"
                  r"|executives?|employees?|researchers?|scientists?|staffers?|insiders?"
-                 r"|spinouts?|spin-?offs?|rivals?|competitors?)")
+                 r"|spinouts?|spin-?offs?|rivals?|competitors?|backers?|investors?)")
 _NOT_SUBJECT_AFTER = re.compile(
     rf"^(?:-?{_JOIN}{_PROPER})*"
     r"(?:-?(?:backed|founded|alum(?:ni)?|veterans?|spinout|spin-?off|style|like|rival)\b"

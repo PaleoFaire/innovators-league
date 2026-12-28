@@ -7,6 +7,8 @@ Offline tests for scripts/enrich_jobs.py (the jobs board).
 
 No network. The pay sentences are shortened from real postings that the board once misread.
 """
+import contextlib
+import io
 import json
 import sys
 import unittest
@@ -63,8 +65,37 @@ class PayText(unittest.TestCase):
     def test_no_unit_no_pay(self):
         self.assertIsNone(pay("Compensation: $300 - $400 depending on experience"))
         self.assertIsNone(pay("Salary range: $120 - $150"))
+        self.assertIsNone(pay("Compensation: $180 to $225"))
+        self.assertIsNone(pay("Compensation will be $45"))
+        self.assertIsNone(pay("Compensation: €20 - €34"))
         # written with cents it can only be an hourly rate
         self.assertEqual(pay("Pay Range: Level 1: $20.00 - $24.50 Level 2: $23.50 - $29.00"), (41600, 60320, "USD"))
+
+    def test_bare_dollars_under_100_are_hourly_and_marked(self):
+        for text, want in (("Compensation will be paid in the range of $20 - $34 + Bonus.", (41600, 70720)),
+                           ("Compensation will be paid in the range of up to $23 -$31 + Bonus.", (47840, 64480)),
+                           ("California Pay Range $27-$37 USD", (56160, 76960))):
+            self.assertEqual(ej.parse_salary_text(text), (*want, "USD", ej.SAL_TEXT_INFERRED), text)
+        self.assertEqual(ej.parse_salary_text("Compensation will be paid in the range of $22-$28/hour + Bonus."),
+                         (45760, 58240, "USD", ej.SAL_TEXT_RATE))
+        self.assertEqual(ej.pay_candidates({}, [0, "", 41600, 70720, "USD", ej.SAL_TEXT_INFERRED, "", 0]),
+                         [(41600, 70720, "USD", "posting-hourly-inferred")])
+        self.assertIsNone(pay("Each order comes with a $20 - $50 voucher"))
+        self.assertEqual(pay("Salary range: $60-80K"), (60000, 80000, "USD"))
+
+    def test_the_next_bullet_does_not_spoil_the_pay(self):
+        page = "<ul><li>Compensation will be $45/hour</li><li>One-time housing stipend</li></ul>"
+        self.assertEqual(pay(ej._pay_text(page)), (93600, 93600, "USD"))
+        self.assertEqual(pay("Compensation will be $45/hour\n- One-time housing stipend"), (93600, 93600, "USD"))
+        self.assertIsNone(pay("Compensation: $4,500 per month housing stipend"))
+        # Greenhouse sends its HTML escaped
+        self.assertEqual(ej._pay_text("&lt;p&gt;Pay:&amp;nbsp;$45&lt;/p&gt;&lt;p&gt;Next&lt;br&gt;line&lt;/p&gt;").split("\n"),
+                         ["", "Pay: $45", "Next", "line", ""])
+
+    def test_yearly_ranges_with_no_pay_word(self):
+        self.assertEqual(pay("The starting cash range for this role is $117,000-195,000."), (117000, 195000, "USD"))
+        self.assertEqual(pay("Engineer II- $135,000-$200,000"), (135000, 200000, "USD"))
+        self.assertIsNone(pay("You will close deals of $100,000 - $300,000"))
 
     def test_thousands_left_off_one_end(self):
         for text, want in (("Base salary range for this role is $180-200K + commission", (180000, 200000, "USD")),
@@ -136,6 +167,21 @@ class PaySources(unittest.TestCase):
         self.assertEqual(cache["jobs"]["b"][5], ej.SAL_NONE)
         self.assertEqual(cache["jobs"]["c"][2:4], [90000, 120000])
         self.assertEqual((cache["version"], cache["boards"]["gh:x"]["ids"]), (ej.CACHE_VERSION, ""))
+
+
+class FetchOnly(unittest.TestCase):
+    def test_reads_only_the_named_boards(self):
+        jobs = [{"id": f"gh-{b}-1", "source": "greenhouse"} for b in ("alpha", "beta", "gamma")]
+        asked, real = [], ej.fetch_board_signals
+        ej.fetch_board_signals = lambda kind, slug, today: asked.append(slug) or {}
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                ej.refresh_signal_cache(jobs, {}, date(2026, 12, 28), only={"beta"})
+                self.assertEqual(asked, ["beta"])
+                ej.refresh_signal_cache(jobs, {}, date(2026, 12, 28), limit=2, workers=1)
+                self.assertEqual(asked, ["beta", "alpha", "beta"])
+        finally:
+            ej.fetch_board_signals = real
 
 
 class Deadlines(unittest.TestCase):
