@@ -18,7 +18,10 @@ Per job it adds:
                         remote | intl  (a job can sit in several)
   sector                re-resolved from data.js (the fetcher's regex
                         mis-mapped ~2,700 rows to "tech")
-  isHardTech            False for pure-software companies (AI & Software,
+  isHardTech            True at a hard-tech company, and for hands-on and
+                        hardware-engineering jobs at a software company in the
+                        database (hardTechByRole; see hard_tech_role() in
+                        job_labels.py). False for the other jobs there (AI & Software,
                         Consumer Tech sectors; Stripe, Anthropic, ...)
   postedDaysAgo, stale  posted = first-published date where the ATS gives
                         one; stale = no ATS activity (update) in 90 days
@@ -113,7 +116,7 @@ from collections import Counter, OrderedDict
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from job_labels import KIND_BY_FAMILY, SOFTWARE_SECTORS, job_level, level_from_years, names_a_trade, role_family, read_wording, title_level, title_wording, WORDING, work_type  # noqa: F401
+from job_labels import KIND_BY_FAMILY, SOFTWARE_SECTORS, hard_tech_role, job_level, level_from_years, names_a_trade, role_family, read_wording, title_level, title_wording, WORDING, work_type  # noqa: F401
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -2174,7 +2177,8 @@ def enrich(today, fetch=True, force_fetch=False, fetch_limit=None):
             "level": lvl,
             "metro": metros[0] if metros else "",
             "metros": metros,
-            "isHardTech": comp["isHardTech"],
+            "isHardTech": comp["isHardTech"] or (comp["inDatabase"] and fam != "general" and hard_tech_role(title, fam)),
+            "hardTechByRole": not comp["isHardTech"] and comp["inDatabase"] and fam != "general" and hard_tech_role(title, fam),
             "postedDaysAgo": days,
             "updatedDaysAgo": upd_days,
             "stale": bool(upd_days is not None and upd_days > STALE_DAYS),
@@ -2255,6 +2259,7 @@ def enrich(today, fetch=True, force_fetch=False, fetch_limit=None):
         "withSalary": sum(1 for x in out_jobs if x["salaryMin"] or x["salaryMax"]),
         "stale": sum(1 for x in out_jobs if x["stale"]),
         "hardTech": sum(1 for x in out_jobs if x["isHardTech"]),
+        "hardTechByRole": sum(1 for x in out_jobs if x["hardTechByRole"]),
         "clearance": sum(1 for x in out_jobs if "now" in x["wording"] or "able" in x["wording"] or x["clearanceUnsorted"]),
         "clearanceNow": sum(1 for x in out_jobs if "now" in x["wording"]),
         "clearanceAble": sum(1 for x in out_jobs if "able" in x["wording"]),
@@ -2415,7 +2420,7 @@ def write_compact_js(enriched):
                  | (128 if j["salarySource"].startswith("posting") else 0)
                  | (256 if j["salarySource"] in ("ats-hourly", "posting-hourly") else 0)
                  | (512 if j["levelSource"] == "description" else 0)
-                 | (1024 if j["noDegreeLikely"] else 0))
+                 | (1024 if j["noDegreeLikely"] else 0) | (2048 if j["hardTechByRole"] else 0))
         spots = j["places"]
         job_rows.append([
             j["id"], comp_index[j["company"]], j["title"], j["location"], j["posted"], canonical_url(j),
@@ -2467,7 +2472,7 @@ def write_compact_js(enriched):
         "// Row layouts: see companyFields / jobFields. Company flags: 1=IL30 2=hard-tech 4=in database 8=hiring surge.\n"
         "// Job flags: 1=remote 2=stale 4=must hold a clearance 8=US citizen or US person 16=trades 32=summer-2027 intern 64=general application\n"
         "//   128=salary parsed from the posting text 256=salary annualised from an hourly rate (2,080 h) 512=level read from years of experience\n"
-        "//   1024=posting text says no college degree is required 4096=must be able to get a clearance\n"
+        "//   1024=posting text says no college degree is required 2048=hard-tech work at a software company 4096=must be able to get a clearance\n"
         "//   8192=some clearance wording 16384=some citizenship or export wording (boards not yet read under the current rules: no sentence).\n"
         "// quotes: 0, or the rows in `quotes` that say [must hold a clearance, able to get one, US citizen or US person]; -1 = says no such thing.\n"
         "// group: -1 for a role's primary row, else the index of the primary row this posting is a per-location clone of.\n"
@@ -2502,7 +2507,7 @@ def print_summary(enriched):
     n = max(1, t["jobs"])
     cov = enriched["coverage"]
     print(f"[enrich] {t['jobs']} jobs, {t['companies']} companies, generated {enriched['generated']}")
-    print(f"[enrich] hard-tech {t['hardTech']} ({100*t['hardTech']//n}%) · stale {t['stale']} · remote {t['remote']} · salary {t['withSalary']}")
+    print(f"[enrich] hard-tech {t['hardTech']} ({100*t['hardTech']//n}%, {t['hardTechByRole']} of them by role at software companies) · stale {t['stale']} · remote {t['remote']} · salary {t['withSalary']}")
     print(f"[enrich] clearance {t['clearance']}: must hold now {t['clearanceNow']}, able to get {t['clearanceAble']}, not yet sorted {t['clearanceUnsorted']} (description signals {t['descriptionSignals']}) · il30 {t['il30']} · recently raised {t['recentlyRaised']} · interns {t['interns']} (summer 2027: {t['summer2027']}) · trades {t['trades']}")
     other = cov["roleFamily"].get("other", 0)
     print(f"[enrich] role family resolved {100*(n-other)//n}% (other={other}); metro resolved {100*(n-cov['metroUnresolved'])//n}% (unresolved={cov['metroUnresolved']})")

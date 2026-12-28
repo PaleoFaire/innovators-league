@@ -125,6 +125,7 @@ JOB_TABLE = [(family, phrases(words)) for family, words in [
     # Jobs whose own name would mislead the lines further down
     ("leadership",    "chief * officer | chief * * officer"),
     ("gna",           "recruiter* | recruiting | recruitment | sourcer* | talent acquisition | talent partner* | talent sourc* | talent operations | talent program*"),
+    ("gna",           "finance operator* | operations and controls manager*"),
     ("systems",       "chief engineer*"),
     ("science",       "chief scientist* | electrochemist*"),
     ("propulsion",    "chief pilot* | flight test operator* | flight operator* | drone operator* | uas operator* | uav operator* | mission operator* | "
@@ -135,7 +136,7 @@ JOB_TABLE = [(family, phrases(words)) for family, words in [
     ("operations",    "facilities engineer* | facilities manager* | facility manager* | facilities coordinator* | facilities supervisor* | food service* | sous chef | chef | cook | barista* | "
                       "janitor* | custodian* | porter"),
     ("fde",           "deployment strategist* | deployment lead* | deployment manager* | deployment and training | deployment specialist*"),
-    ("software",      "red team operator* | chief architect* | web developer*"),
+    ("software",      "red team operator* | formal methods | production engineer database | chief architect* | web developer*"),
     ("product",       "technical writer* | technical author* | technical illustrator* | documentation specialist*"),
     ("mechanical",    "product design engineer* | designer engineer* | mechanical design* | structural design* | thermal analyst* | structural analyst* | stress analyst* | loads analyst* | "
                       "cfd | cad designer* | piping designer* | drafter* | drawing checker* | airframe | stress engineer* | plumbing engineer*"),
@@ -193,7 +194,7 @@ JOB_TABLE = [(family, phrases(words)) for family, words in [
                       "implementation | support engineer* | service engineer* | services engineer* | service engineering | services engineering | applications engineer* | application engineer* | "
                       "applications engineering | application engineering | fae | demo engineer | c-uas training"),
     ("ml",            "machine learning | superintelligence | ml | deep learning | computer vision | perception | reinforcement learning | rl | foundation model* | llm* | nlp | neural network* | inference | mlops | "
-                      "ai engineer* | ai researcher* | ai research | ai scientist* | ai infrastructure | ai platform* | ai model* | applied ai | generative ai | agentic | physical ai | spatial ai | edge ai | ai theory | "
+                      "ai engineer* | ai researcher* | ai research | ai applied research | ai scientist* | ai infrastructure | ai platform* | ai model* | applied ai | generative ai | agentic | physical ai | spatial ai | edge ai | ai theory | "
                       "ai residency | ai intern | ai tutor* | ai training | ai solutions | ai systems | ai agents | agents | pretraining | pre-training | post-training | alignment | interpretability | "
                       "red team* | safeguards | applied scientist* | robot learning | model engineer* | model training | slam | path planning | behavior planning | motion planning | rfml"),
     ("firmware",      "firmware | embedded | flight software | fsw | fpga | rtos | bare metal | microcontroller* | device driver* | bsp | middleware"),
@@ -235,7 +236,7 @@ JOB_TABLE = [(family, phrases(words)) for family, words in [
                       "package design | package layout | package engineer* | package sipi | package technology | advanced packaging | packaging engineer* | chip | chips | co-design | codesign | "
                       "battery | batteries | cell engineer* | cell engineering | bms | eps engineer* | electrochemical | harness* | ewis | wireless | microwave | dsp | sdr | modem | spectrum | satcom | elint | "
                       "signal processing | electromagnetic* | emc | emi | electronic warfare | ew | high voltage | power systems | power system | power engineer* | power conversion | power supply | power delivery | "
-                      "power distribution | power generation | motor engineer* | motor design | inverter* | substation* | grid | transformer* | switchgear | solar | photovoltaic* | hardware | sensor* | radar | "
+                      "power distribution | power generation | motor engineer* | motor design | inverter* | substation* | grid | transformer* | switchgear | solar | photovoltaic* | hardware | sensor | sensors | radar | "
                       "lidar | imaging | camera* | interconnect | ran | 5g | 3gpp | network and ip | network connectivity | energy storage | mep | superconducting"),
     ("mechanical",    "mechanical | *fluids | fluidic* | electromechanical | electro mechanical | m&p | corrosion | end effector | naval architect* | mechanism* | structural | structures | thermal | thermodynamic* | heat exchanger* | heat transfer | radiator | fluid | fluids | hydraulic* | hydrodynamic* | pneumatic* | "
                       "cryogenic* | valve* | piping | pipeline | pressure vessel* | hvac | plumbing | cad | fea | stress | loads | vibration | nvh | acoustic* | aeroacoustic* | dynamics engineer* | actuation | "
@@ -250,7 +251,7 @@ JOB_TABLE = [(family, phrases(words)) for family, words in [
                       "physician* | doctor | nurse* | psychiatr* | surgeon* | neurosurgeon* | therapist* | clinician* | veterinar* | audiologist* | sonographer* | embryolog* | practitioner | breeder | "
                       "agronom* | drug discovery | computational engineer* | chemical engineer* | electrolysis | membrane | gasification | carbon conversion | epoxy | vacuum | hydrolog* | geoscien* | "
                       "quantum | cryptograph* | physics | exploration | economist* | radiation | dosimetr* | antibod* | combination products | diagnostics development | diagnostic development | "
-                      "mathematical model* | modeler | modelling and simulation | olfactory | fragrance | scent | library science | mining engineer* | drilling engineer* | mineral processing | "
+                      "mathematical model* | modeler | modelling and simulation | olfactory | sensory | fragrance | scent | library science | mining engineer* | drilling engineer* | mineral processing | "
                       "water treatment | wastewater | meteorolog* | characterization"),
     ("ml",            "robotics engineer* | robotics software | robotics | robotic | adas | autonomy | autonomous vehicle engineer* | teleoperat* | manipulation | humanoid | localization | object detection | "
                       "image processing | algorithm* | estimation and tracking"),
@@ -303,6 +304,7 @@ OTHER_JOB_WORDS = [(family, phrases(words)) for family, words in [
 # (phrases, family at a software company, family elsewhere).
 DEPENDS_ON_COMPANY = [(phrases(words), soft, hard) for words, soft, hard in [
     ("member of technical staff | member of the technical staff | mts", "ml", "science"),
+    ("design engineer*", "software", "mechanical"),
     ("engineering manager* | tech lead manager* | tech lead | manager engineering | manager of engineering | director of engineering | head of engineering | founding engineer* | product engineer* | "
      "director engineering | staff engineer* | senior engineer* | principal engineer*", "software", "other"),
 ]]
@@ -486,6 +488,21 @@ def work_type(title, family):
     if (family == "test" and not engineering and SAFETY_OFFICE.search(t)) or CARE_WORK.search(t):
         return "business"
     return "engineering" if engineering else base
+
+
+# ── Hard-tech by role ────────────────────────────────────────────────────────
+# The board opens on hard-tech jobs. Every job at a hard-tech company counts. At a software company
+# in the database a job counts when the job itself is: hands-on, or engineering in one of these fields.
+# So Crusoe's mechanical engineers and Applied Intuition's flight test engineers show, and their software, sales and
+# forward-deployed jobs stay behind the switch: those are software-company work wherever the customer is.
+HARDWARE_FAMILIES = {"mechanical", "electrical", "propulsion", "systems", "controls", "manufacturing", "science", "firmware", "operations", "supply"}
+HARDWARE_WORDS = phrases("hardware | manufactur* | mechanical | electrical | vehicle | vehicles | sensor | sensors | motor | motors | robotics | process safety | quality control")
+
+
+def hard_tech_role(title, family):
+    """True when the job is hard-tech work in itself, whatever the company makes."""
+    kind = work_type(title, family)
+    return kind == "hands" or kind == "engineering" and (family in HARDWARE_FAMILIES or family in ("test", "fde") and bool(HARDWARE_WORDS.search(plain_title(title))))
 
 
 # ── 5. Level ─────────────────────────────────────────────────────────────────

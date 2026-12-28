@@ -79,6 +79,13 @@ class KindOfWork(unittest.TestCase):
         ("Member of Technical Staff", HARD, "science", "engineering"),
     ]
 
+    def test_hard_tech_by_role(self):
+        for title, want in [("Senior Staff Mechanical Systems Engineer", True), ("Press Brake Operator", True), ("Senior Electrical Engineer", True), ("Flight Test Engineer", True),
+                            ("Electrical Field Engineer - Data Center", True), ("Autonomous Vehicle Test Engineer", True), ("Data Center Technician", True),
+                            ("Senior Software Engineer", False), ("Forward Deployed Engineer", False), ("Account Executive", False), ("Finance Operator", False),
+                            ("Product Designer", False), ("Machine Learning Engineer", False), ("Release Manager & QA Engineer", False), ("Design Engineer, Mobile", False)]:
+            self.assertEqual(L.hard_tech_role(title, E.role_family(title, SOFT)), want, title)
+
     # the title makes the job clear in another language
     FOREIGN = [
         ("Chemikant (all genders) Batteriematerialien", "manufacturing"),

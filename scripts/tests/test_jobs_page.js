@@ -117,6 +117,14 @@ test('clearance and citizenship: three labels, each with the sentence from the p
   cards.forEach(c => assert.ok(!/eligible|you (cannot|can't)|not allowed/i.test(c.html), 'the card never judges the reader'));
 });
 
+test('a hardware job at a software company is on the default board', () => {
+  const data = flagged([[2048, 0], [0, 0]]);
+  data.companies.forEach(c => { c[3] = 4; });                       // in the database, not hard-tech
+  assert.strictEqual(board(data).cards.map(c => c.company).join(), 'Co 0');
+  assert.strictEqual(board(data, '?hardtech=0').cards.length, 2);
+  assert.strictEqual(board(data, '?company=Co 1').cards.length, 1, 'one company shows all of its jobs');
+});
+
 test('clearance filter', () => {
   const data = () => flagged([[4, [0, -1, -1]], [4096, [-1, 1, -1]], [8192, 0], [0, 0]]);
   const at = q => board(data(), q).cards.map(c => c.company).join();

@@ -443,7 +443,7 @@
   }
 
   // ─── Constants ────────────────────────────────────────────────────────────
-  var F = { REMOTE: 1, STALE: 2, CLEARANCE: 4, USPERSON: 8, TRADES: 16, SUMMER27: 32, GENERAL: 64, SALTEXT: 128, SALHOURLY: 256, LVLDESC: 512, NODEGREE: 1024, ABLE: 4096, CLEAR_OLD: 8192, CITIZEN_OLD: 16384 };
+  var F = { REMOTE: 1, STALE: 2, CLEARANCE: 4, USPERSON: 8, TRADES: 16, SUMMER27: 32, GENERAL: 64, SALTEXT: 128, SALHOURLY: 256, LVLDESC: 512, NODEGREE: 1024, HARDROLE: 2048, ABLE: 4096, CLEAR_OLD: 8192, CITIZEN_OLD: 16384 };
   var CF = { IL30: 1, HARDTECH: 2, INDB: 4, SURGE: 8 };
   var STALE_DAYS = D.staleAfterDays || 90;
   var NEW_DAYS = D.newDays || 7;
@@ -609,7 +609,7 @@
       remote: !!(flags & F.REMOTE), clearNow: !!(flags & F.CLEARANCE), clearAble: !!(flags & F.ABLE), clearOld: !!(flags & F.CLEAR_OLD),
       citizen: !!(flags & F.USPERSON), citizenOld: !!(flags & F.CITIZEN_OLD), quotes: COL_QUOTES >= 0 && Array.isArray(r[COL_QUOTES]) ? r[COL_QUOTES] : null,
       trades: !!(flags & F.TRADES), summer27: !!(flags & F.SUMMER27), general: !!(flags & F.GENERAL),
-      noDegree: !!(flags & F.NODEGREE),
+      noDegree: !!(flags & F.NODEGREE), hardTech: c.hardTech || !!(flags & F.HARDROLE),   // hard-tech company, or hard-tech work at a software company
       mask: HAS.types ? (r[COL_TYPES] || 0) : 0,
       places: HAS.places ? placeList(r[COL_PLACES]) : [],
       group: typeof r[15] === 'number' ? r[15] : -1, deadline: r[16] || '', deadlineDays: daysUntil(r[16] || '')
@@ -648,6 +648,7 @@
       return { quote: q, all: by.length === ms.length };
     });
     SAID.concat(['clearOld', 'citizenOld']).forEach(function (k) { r[k] = ms.some(function (m) { return m[k]; }); });
+    r.hardTech = ms.some(function (m) { return m.hardTech; });
     r.noDegree = ms.some(function (m) { return m.noDegree; });
     // a US reader can take a remote role unless every place it names is abroad
     r.inUS = r.allMetros.some(function (m) { return US_METROS[m]; });
@@ -692,11 +693,11 @@
   var SHELVES = [
     { key: 'new', icon: '🆕', title: 'New this week', blurb: 'Roles first posted in the last ' + NEW_DAYS + ' days (a new location on an old role does not count)', test: function (j) { return j.isNew; }, apply: function (s) {} },
     { key: 'surge', icon: '📈', title: 'Hiring surge', blurb: 'Companies that posted 50%+ more roles in the last ' + SURGE_DAYS + ' days than in the ' + SURGE_DAYS + ' before', test: function (j) { return j.c.surge; }, apply: function (s) {} },
-    { key: 'trades', icon: '🔧', title: 'Hard-tech trades', blurb: 'Technicians, welders, machinists, electricians', test: function (j) { return j.trades && j.c.hardTech; }, apply: function (s) { s.hardtech = true; } },
+    { key: 'trades', icon: '🔧', title: 'Hard-tech trades', blurb: 'Technicians, welders, machinists, electricians', test: function (j) { return j.trades && j.hardTech; }, apply: function (s) { s.hardtech = true; } },
     { key: 'interns', icon: '🎓', title: 'Summer 2027 internships', blurb: 'Posted for next summer, newest first', test: function (j) { return j.summer27; }, apply: function (s) { s.intern = true; } },
     { key: 'raised', icon: '💵', title: 'Raised this quarter', blurb: 'Companies that closed a round in the last ' + (D.raisedWindowDays || 90) + ' days', test: function (j) { return !!j.c.raisedMonth; }, apply: function (s) {} },
     { key: 'il30', icon: '🏆', title: 'IL30 hiring now', blurb: 'Open roles at the Innovators League 30', test: function (j) { return j.c.il30; }, apply: function (s) { s.il30 = true; } },
-    { key: 'remote', icon: '🌐', title: 'Remote hard-tech', blurb: 'Remote-friendly roles at hardware companies', test: function (j) { return j.remote && j.c.hardTech; }, apply: function (s) { s.remote = true; s.hardtech = true; } },
+    { key: 'remote', icon: '🌐', title: 'Remote hard-tech', blurb: 'Remote-friendly roles in hard tech', test: function (j) { return j.remote && j.hardTech; }, apply: function (s) { s.remote = true; s.hardtech = true; } },
     { key: 'cleared', icon: '🛡️', title: 'Security clearance roles', blurb: 'Postings that ask for a security clearance: held already, or one you can get', test: asksClearance, apply: function (s) { s.clearance = 'only'; } },
     { key: 'closing', icon: '⏳', title: 'Closing soon', blurb: 'Postings that state an application deadline within ' + CLOSING_DAYS + ' days (all sectors)', test: function (j) { return j.closing; }, apply: function (s) { s.hardtech = false; } }
   ];
@@ -887,7 +888,7 @@
     if (skip !== 'level' && s.level.length && s.level.indexOf(j.lvl) < 0) return false;
     if (skip !== 'stage' && s.stage.length && s.stage.indexOf(j.c.stage) < 0) return false;
     if (s.company && !isCompany(j.c, s.company)) return false;
-    if (s.hardtech && !s.company && !j.c.hardTech) return false; // asking for one company shows it whatever its sector
+    if (s.hardtech && !s.company && !j.hardTech) return false; // asking for one company shows it whatever its sector
     if (s.remote && !j.remote) return false;
     if (s.intern && j.lvl !== 'intern') return false;
     if (s.il30 && !j.c.il30) return false;
@@ -1481,7 +1482,7 @@
     if (state.remote) pill('Remote', 'remote');
     if (state.intern) pill('Internships', 'intern');
     if (state.il30) pill('IL30 only', 'il30');
-    if (!state.hardtech) pill('Including software companies', 'hardtech');
+    if (!state.hardtech) pill('Including software jobs at software companies', 'hardtech');
     if (state.posted) pill('Posted ≤ ' + state.posted + ' days', 'posted');
     if (state.stale) pill('Including older postings', 'stale');
     var el = $('jb-active'), count = $('jb-count');
@@ -1652,7 +1653,7 @@
     var url = boardUrl(searchQuery());
     var when = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
     var search = state.job ? 'One job someone shared.' : 'Search: ' + (activeLabels.length ? activeLabels.join(' · ') : 'all jobs') + '.' +
-      (state.hardtech && !state.company ? ' Hard-tech companies only.' : '') + (sortMode() === 'near' ? ' Nearest first.' : ' Newest first.');
+      (state.hardtech && !state.company ? ' Hard-tech jobs only.' : '') + (sortMode() === 'near' ? ' Nearest first.' : ' Newest first.');
     sheet.innerHTML = '<h2>Jobs from the Innovators League jobs board</h2>' +
       '<p>' + esc(search) + '</p>' +
       '<p class="jb-ps-url">Page address: <strong>' + esc(url) + '</strong>' + (state.near === 'me' ? ' (your location is not part of it)' : '') + '</p>' +
