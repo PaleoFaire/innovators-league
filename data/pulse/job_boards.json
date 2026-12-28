@@ -123,6 +123,16 @@
   "employer": "Aeroseal"
  },
  {
+  "company": "Aeva Technologies",
+  "platform": "lever",
+  "slug": "aeva",
+  "verified": "2026-12-28",
+  "jobs_seen": 49,
+  "evidence": "posting https://jobs.lever.co/aeva/f6a659ec-b0d4-4f70-8259-582765ef5773",
+  "added": "2026-12-28",
+  "confirmed": "2026-12-28: postings describe Aeva LiDAR, Mountain View; aeva.com/careers lists Lever job numbers"
+ },
+ {
   "company": "AGent Energy",
   "platform": "rippling",
   "slug": "aigent-energy",
@@ -590,6 +600,17 @@
   "employer": "Arbor Energy"
  },
  {
+  "company": "Archer Aviation",
+  "platform": "greenhouse",
+  "slug": "archer56",
+  "verified": "2026-12-28",
+  "jobs_seen": 68,
+  "evidence": "posting https://job-boards.greenhouse.io/archer56/jobs/8208522003",
+  "added": "2026-12-28",
+  "employer": "Archer",
+  "confirmed": "2026-12-28: postings describe Archer air taxis, San Jose; careers page does not show its board to a script"
+ },
+ {
   "company": "Argotec",
   "platform": "workday",
   "slug": "argotecgroup.wd502/ArgotecCareers",
@@ -619,6 +640,15 @@
   "added": "2026-10-15",
   "employer": "Armadin",
   "employer_site": "armadin.com"
+ },
+ {
+  "company": "Array Labs",
+  "platform": "lever",
+  "slug": "arraylabs.io",
+  "verified": "2026-12-28",
+  "jobs_seen": 23,
+  "evidence": "link https://www.arraylabs.io/",
+  "added": "2026-12-28"
  },
  {
   "company": "ARX Robotics",
@@ -771,6 +801,16 @@
   "jobs_seen": 0,
   "evidence": "careers-page https://atomic.ai",
   "added": "2026-10-15"
+ },
+ {
+  "company": "Atomic Industries",
+  "platform": "greenhouse",
+  "slug": "atomicindustriesinc",
+  "verified": "2026-12-28",
+  "jobs_seen": 23,
+  "evidence": "embed https://atomic.industries/careers",
+  "added": "2026-12-28",
+  "employer": "Atomic Industries, Inc."
  },
  {
   "company": "Atomic Machines",
@@ -1075,6 +1115,16 @@
   "employer_site": "blueenergy.co"
  },
  {
+  "company": "Blue Origin",
+  "platform": "workday",
+  "slug": "blueorigin.wd5/BlueOrigin",
+  "verified": "2026-12-28",
+  "jobs_seen": 1803,
+  "evidence": "board https://blueorigin.wd5.myworkdayjobs.com/BlueOrigin",
+  "added": "2026-12-28",
+  "confirmed": "2026-12-28: jobs name New Glenn and TeraWave, Blue Origin products; blueorigin.com refused the script"
+ },
+ {
   "company": "Blue Water Autonomy",
   "platform": "rippling",
   "slug": "blue-water-autonomy",
@@ -1123,6 +1173,16 @@
   "added": "2026-10-15",
   "employer": "BootLoop",
   "employer_site": "bootloop.ai"
+ },
+ {
+  "company": "Boston Metal",
+  "platform": "workable",
+  "slug": "boston-metal",
+  "verified": "2026-12-28",
+  "jobs_seen": 1,
+  "evidence": "board https://apply.workable.com/boston-metal",
+  "added": "2026-12-28",
+  "employer": "Boston Metal"
  },
  {
   "company": "Boxbot",
@@ -1330,6 +1390,16 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Castelion",
+  "platform": "greenhouse",
+  "slug": "castelioncorporation",
+  "verified": "2026-12-28",
+  "jobs_seen": 266,
+  "evidence": "link https://www.castelion.com/careers/job/4385562009/",
+  "added": "2026-12-28",
+  "employer": "Castelion Corporation"
+ },
+ {
   "company": "Causaly",
   "platform": "ashby",
   "slug": "causaly",
@@ -1442,6 +1512,15 @@
   "added": "2026-12-03",
   "employer": "CircuitHub",
   "employer_site": "circuithub.com"
+ },
+ {
+  "company": "ClearSpace",
+  "platform": "bamboohr",
+  "slug": "clearspace",
+  "verified": "2026-12-28",
+  "jobs_seen": 39,
+  "evidence": "link https://clearspace.today/joinclearspace",
+  "added": "2026-12-28"
  },
  {
   "company": "Climeworks",
@@ -2256,6 +2335,18 @@
   "employer_site": "enveda.com"
  },
  {
+  "company": "Eon Systems",
+  "platform": "ashby",
+  "slug": "Eon Systems",
+  "verified": "2026-12-28",
+  "jobs_seen": 6,
+  "evidence": "embed https://eon.systems/careers",
+  "added": "2026-12-28",
+  "employer": "Eon Systems",
+  "employer_site": "eonsystems.co",
+  "confirmed": "2026-12-28: embedded on eon.systems; second domain (eonsystems.co)"
+ },
+ {
   "company": "Ephemeris Net",
   "platform": "rippling",
   "slug": "ephemeris-net",
@@ -2477,6 +2568,17 @@
   "added": "2026-10-15",
   "employer": "Flexport",
   "confirmed": "2026-12-28: Flexport is not in the database; the board's own name matches the name shown"
+ },
+ {
+  "company": "Flock Safety",
+  "platform": "ashby",
+  "slug": "Flock Safety",
+  "verified": "2026-12-28",
+  "jobs_seen": 10,
+  "evidence": "link https://www.flocksafety.com/careers/positions",
+  "added": "2026-12-28",
+  "employer": "Flock",
+  "employer_site": "flocksafety.com"
  },
  {
   "company": "Focused Energy",
@@ -2795,6 +2897,17 @@
   "evidence": "legacy fetch_jobs.py list",
   "added": "2026-10-15",
   "employer": "General Matter"
+ },
+ {
+  "company": "Generalist AI",
+  "platform": "ashby",
+  "slug": "generalist",
+  "verified": "2026-12-28",
+  "jobs_seen": 35,
+  "evidence": "posting https://jobs.ashbyhq.com/generalist/9871bd5a-6c1a-40b3-98cb-62d38b61a3fe",
+  "added": "2026-12-28",
+  "employer": "Generalist",
+  "employer_site": "generalistai.com"
  },
  {
   "company": "Genesis Therapeutics",
@@ -3310,6 +3423,17 @@
   "employer_site": "iceye.com"
  },
  {
+  "company": "ICON",
+  "platform": "greenhouse",
+  "slug": "iconcareers",
+  "verified": "2026-12-28",
+  "jobs_seen": 57,
+  "evidence": "posting https://job-boards.greenhouse.io/iconcareers/jobs/6111044004",
+  "added": "2026-12-28",
+  "employer": "ICON",
+  "confirmed": "2026-12-28: postings describe ICON 3D-printed buildings, Austin; iconbuild.com refused the script"
+ },
+ {
   "company": "Impulse Labs",
   "platform": "ashby",
   "slug": "impulse",
@@ -3548,6 +3672,16 @@
   "jobs_seen": 162,
   "evidence": "link https://jobyaviation.com/careers",
   "added": "2026-10-15"
+ },
+ {
+  "company": "K2 Space",
+  "platform": "greenhouse",
+  "slug": "k2spacecorporation",
+  "verified": "2026-12-28",
+  "jobs_seen": 250,
+  "evidence": "link https://www.k2space.com/careers",
+  "added": "2026-12-28",
+  "employer": "K2 Space"
  },
  {
   "company": "Kairos Power",
@@ -4396,6 +4530,16 @@
   "jobs_seen": 41,
   "evidence": "careers-page https://mytra.ai/careers",
   "added": "2026-10-15"
+ },
+ {
+  "company": "Nano Nuclear Energy",
+  "platform": "greenhouse",
+  "slug": "nanonuclearenergyinc",
+  "verified": "2026-12-28",
+  "jobs_seen": 32,
+  "evidence": "embed https://nanonuclearenergy.com/careers/",
+  "added": "2026-12-28",
+  "employer": "Nano Nuclear Energy Inc."
  },
  {
   "company": "Near Space Labs",
@@ -5762,6 +5906,15 @@
   "employer": "Rendezvous Robotics"
  },
  {
+  "company": "Resilience",
+  "platform": "workday",
+  "slug": "resilience.wd1/Resilience_Careers",
+  "verified": "2026-12-28",
+  "jobs_seen": 91,
+  "evidence": "link https://resilience.com/careers",
+  "added": "2026-12-28"
+ },
+ {
   "company": "Resurgent Industries",
   "platform": "ashby",
   "slug": "resurgent-industries",
@@ -6207,6 +6360,15 @@
   "added": "2026-10-15"
  },
  {
+  "company": "SiFive",
+  "platform": "workday",
+  "slug": "sifive.wd1/sifivecareers",
+  "verified": "2026-12-28",
+  "jobs_seen": 125,
+  "evidence": "link https://www.sifive.com/careers",
+  "added": "2026-12-28"
+ },
+ {
   "company": "SiFly",
   "platform": "ashby",
   "slug": "sifly",
@@ -6288,6 +6450,16 @@
   "confirmed": "2026-12-28: postings describe SirenOpt, San Leandro"
  },
  {
+  "company": "Skild AI",
+  "platform": "greenhouse",
+  "slug": "skildai-careers",
+  "verified": "2026-12-28",
+  "jobs_seen": 56,
+  "evidence": "posting https://job-boards.greenhouse.io/skildai-careers/jobs/5434806008",
+  "added": "2026-12-28",
+  "employer": "Skild AI"
+ },
+ {
   "company": "Skyband",
   "platform": "ashby",
   "slug": "Skyband Systems",
@@ -6357,6 +6529,15 @@
   "jobs_seen": 21,
   "evidence": "link https://www.skyways.com/careers",
   "added": "2026-10-15"
+ },
+ {
+  "company": "Slate Auto",
+  "platform": "workday",
+  "slug": "recar.wd108/SLATEcareers",
+  "verified": "2026-12-28",
+  "jobs_seen": 115,
+  "evidence": "link https://www.slate.auto/en/careers",
+  "added": "2026-12-28"
  },
  {
   "company": "Slingshot Aerospace",
@@ -6641,6 +6822,17 @@
   "added": "2026-12-03"
  },
  {
+  "company": "Stegra",
+  "platform": "teamtailor",
+  "slug": "career.stegra.com",
+  "verified": "2026-12-28",
+  "jobs_seen": 14,
+  "evidence": "link https://career.stegra.com/jobs",
+  "added": "2026-12-28",
+  "employer": "Stegra",
+  "employer_site": "stegra.com"
+ },
+ {
   "company": "Stellaria",
   "platform": "teamtailor",
   "slug": "stellariadesign-1729082442",
@@ -6660,6 +6852,16 @@
   "added": "2026-10-15",
   "employer": "Still Bright",
   "employer_site": "stillbright.co"
+ },
+ {
+  "company": "Stoke Space",
+  "platform": "greenhouse",
+  "slug": "stokespacetechnologies",
+  "verified": "2026-12-28",
+  "jobs_seen": 79,
+  "evidence": "posting https://job-boards.greenhouse.io/stokespacetechnologies/jobs/6289980004",
+  "added": "2026-12-28",
+  "employer": "Stoke Space"
  },
  {
   "company": "Strand Therapeutics",
@@ -6807,6 +7009,17 @@
   "employer_site": "synspective.com"
  },
  {
+  "company": "T1 Energy (formerly FREYR Battery)",
+  "platform": "ashby",
+  "slug": "t1energy",
+  "verified": "2026-12-28",
+  "jobs_seen": 70,
+  "evidence": "embed https://t1energy.com/careers/",
+  "added": "2026-12-28",
+  "employer": "T1 Energy",
+  "employer_site": "t1energy.com"
+ },
+ {
   "company": "Tagup",
   "platform": "lever",
   "slug": "tagup",
@@ -6825,6 +7038,17 @@
   "added": "2026-10-15",
   "employer": "Tandem PV",
   "employer_site": "tandempv.com"
+ },
+ {
+  "company": "Tekever",
+  "platform": "teamtailor",
+  "slug": "careers.tekever.com",
+  "verified": "2026-12-28",
+  "jobs_seen": 100,
+  "evidence": "link https://careers.tekever.com/",
+  "added": "2026-12-28",
+  "employer": "Tekever",
+  "employer_site": "tekever.com"
  },
  {
   "company": "Telesat Lightspeed",
