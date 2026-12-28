@@ -1,26 +1,27 @@
 {
  "month": "2026-12",
- "n_postings_with_ranges": 8227,
+ "n_postings_with_ranges": 8283,
  "median_midpoint_by_class": {
-  "software": 195000,
   "hardware": 171500,
-  "commercial": 166400,
-  "manufacturing": 150000,
-  "other": 175000
+  "other": 175000,
+  "software": 195000,
+  "commercial": 165000,
+  "manufacturing": 148500
  },
  "median_midpoint_by_state": {
-  "CA": 172500,
+  "CA": 172000,
   "MA": 160000,
-  "WA": 196500,
+  "WA": 197000,
   "CO": 151500,
   "TX": 175000,
   "VA": 193000,
   "OH": 147750,
   "NY": 178750,
-  "GA": 139312,
-  "FL": 136000,
-  "AL": 163000,
+  "GA": 137000,
+  "FL": 145500,
+  "AL": 166000,
   "MS": 148500,
+  "AZ": 157500,
   "DC": 170000,
   "RI": 152750,
   "IL": 135000
@@ -33,13 +34,8 @@
   },
   {
    "title": "general counsel",
-   "n": 5,
-   "median_midpoint": 300000
-  },
-  {
-   "title": "vp of engineering",
    "n": 4,
-   "median_midpoint": 287500
+   "median_midpoint": 297500
   },
   {
    "title": "ai engineer",
@@ -48,7 +44,7 @@
   },
   {
    "title": "chief engineer",
-   "n": 5,
+   "n": 4,
    "median_midpoint": 250000
   },
   {
@@ -57,17 +53,12 @@
    "median_midpoint": 238000
   },
   {
-   "title": "data engineer",
-   "n": 4,
-   "median_midpoint": 230250
-  },
-  {
-   "title": "commercial counsel",
+   "title": "head of people",
    "n": 5,
    "median_midpoint": 230000
   },
   {
-   "title": "head of people",
+   "title": "commercial counsel",
    "n": 5,
    "median_midpoint": 230000
   },
@@ -100,23 +91,33 @@
    "title": "software engineer, full stack",
    "n": 4,
    "median_midpoint": 222000
+  },
+  {
+   "title": "machine learning tracking engineer",
+   "n": 4,
+   "median_midpoint": 221750
+  },
+  {
+   "title": "software engineer, c++",
+   "n": 5,
+   "median_midpoint": 221000
   }
  ],
  "most_common_paid_titles": [
   {
    "title": "mechanical engineer",
-   "n": 86,
+   "n": 84,
    "median_midpoint": 158847
   },
   {
    "title": "electrical engineer",
-   "n": 63,
+   "n": 62,
    "median_midpoint": 175000
   },
   {
    "title": "technical recruiter",
-   "n": 39,
-   "median_midpoint": 145000
+   "n": 37,
+   "median_midpoint": 140000
   },
   {
    "title": "manufacturing engineer",
@@ -125,7 +126,7 @@
   },
   {
    "title": "software engineer",
-   "n": 32,
+   "n": 30,
    "median_midpoint": 176147
   },
   {
@@ -134,14 +135,14 @@
    "median_midpoint": 155000
   },
   {
-   "title": "technical program manager",
-   "n": 25,
-   "median_midpoint": 191529
+   "title": "embedded software engineer",
+   "n": 27,
+   "median_midpoint": 170000
   },
   {
-   "title": "embedded software engineer",
+   "title": "technical program manager",
    "n": 25,
-   "median_midpoint": 170000
+   "median_midpoint": 192000
   },
   {
    "title": "flight software engineer",
@@ -149,34 +150,34 @@
    "median_midpoint": 190750
   },
   {
-   "title": "power electronics engineer",
-   "n": 21,
-   "median_midpoint": 169500
-  },
-  {
    "title": "test engineer",
    "n": 21,
    "median_midpoint": 147500
   },
   {
+   "title": "power electronics engineer",
+   "n": 21,
+   "median_midpoint": 169500
+  },
+  {
+   "title": "forward deployed engineer",
+   "n": 19,
+   "median_midpoint": 194218
+  },
+  {
    "title": "thermal engineer",
-   "n": 18,
+   "n": 19,
    "median_midpoint": 165000
   },
   {
-   "title": "quality engineer",
-   "n": 18,
-   "median_midpoint": 137500
-  },
-  {
-   "title": "accountant",
-   "n": 18,
-   "median_midpoint": 118750
-  },
-  {
    "title": "reliability engineer",
+   "n": 18,
+   "median_midpoint": 168750
+  },
+  {
+   "title": "quality engineer",
    "n": 17,
-   "median_midpoint": 170000
+   "median_midpoint": 140000
   }
  ],
  "note": "Greenhouse postings with a published USD range (pay-transparency states over-represented: CA, CO, NY, WA). Midpoint of the range."

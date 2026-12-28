@@ -5,12 +5,13 @@
    "prime": "General Dynamics",
    "ticker": "GD",
    "partners_tracked": 6,
-   "on_panel": 3,
-   "diffusion_4w": 83.3,
-   "roles_now": 70,
-   "roles_4w_ago": 55,
+   "on_panel": 4,
+   "diffusion_4w": 75.0,
+   "roles_now": 794,
+   "roles_4w_ago": 756,
    "partners": [
     "Integrate",
+    "Shield AI",
     "Span",
     "Union"
    ]
@@ -19,15 +20,29 @@
    "prime": "Northrop Grumman",
    "ticker": "NOC",
    "partners_tracked": 5,
-   "on_panel": 4,
-   "diffusion_4w": 62.5,
-   "roles_now": 99,
-   "roles_4w_ago": 97,
+   "on_panel": 5,
+   "diffusion_4w": 60.0,
+   "roles_now": 830,
+   "roles_4w_ago": 803,
    "partners": [
     "Integrate",
     "Observable Space",
     "Picogrid",
-    "Scout AI"
+    "Scout AI",
+    "Shield AI"
+   ]
+  },
+  {
+   "prime": "L3Harris",
+   "ticker": "LHX",
+   "partners_tracked": 3,
+   "on_panel": 2,
+   "diffusion_4w": 50.0,
+   "roles_now": 921,
+   "roles_4w_ago": 914,
+   "partners": [
+    "Shield AI",
+    "True Anomaly"
    ]
   },
   {
@@ -36,8 +51,8 @@
    "partners_tracked": 8,
    "on_panel": 4,
    "diffusion_4w": 37.5,
-   "roles_now": 230,
-   "roles_4w_ago": 235,
+   "roles_now": 226,
+   "roles_4w_ago": 233,
    "partners": [
     "Anello Photonics",
     "Divergent",
@@ -50,9 +65,9 @@
    "ticker": "RTX",
    "partners_tracked": 5,
    "on_panel": 4,
-   "diffusion_4w": 37.5,
-   "roles_now": 221,
-   "roles_4w_ago": 226,
+   "diffusion_4w": 25.0,
+   "roles_now": 217,
+   "roles_4w_ago": 225,
    "partners": [
     "Divergent",
     "Epirus",
@@ -66,8 +81,8 @@
    "partners_tracked": 3,
    "on_panel": 2,
    "diffusion_4w": 25.0,
-   "roles_now": 14,
-   "roles_4w_ago": 20,
+   "roles_now": 15,
+   "roles_4w_ago": 16,
    "partners": [
     "Integrate",
     "Shift5"
@@ -79,8 +94,8 @@
    "partners_tracked": 2,
    "on_panel": 2,
    "diffusion_4w": 25.0,
-   "roles_now": 208,
-   "roles_4w_ago": 225,
+   "roles_now": 204,
+   "roles_4w_ago": 223,
    "partners": [
     "Integrate",
     "True Anomaly"

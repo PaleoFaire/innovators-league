@@ -3,93 +3,93 @@
  "states": [
   {
    "state": "CA",
-   "roles": 7392,
-   "atoms": 4273,
-   "sw": 1397
+   "roles": 7978,
+   "atoms": 4661,
+   "sw": 1480
   },
   {
    "state": "TX",
-   "roles": 1256,
-   "atoms": 694,
-   "sw": 135
+   "roles": 1460,
+   "atoms": 822,
+   "sw": 156
   },
   {
    "state": "CO",
-   "roles": 989,
-   "atoms": 589,
-   "sw": 181
+   "roles": 1353,
+   "atoms": 814,
+   "sw": 251
   },
   {
    "state": "WA",
-   "roles": 944,
-   "atoms": 462,
-   "sw": 134
+   "roles": 1056,
+   "atoms": 522,
+   "sw": 158
   },
   {
    "state": "MA",
-   "roles": 838,
-   "atoms": 434,
-   "sw": 140
-  },
-  {
-   "state": "REMOTE",
-   "roles": 594,
-   "atoms": 143,
-   "sw": 172
-  },
-  {
-   "state": "VA",
-   "roles": 339,
-   "atoms": 118,
-   "sw": 89
-  },
-  {
-   "state": "OH",
-   "roles": 260,
-   "atoms": 164,
-   "sw": 28
-  },
-  {
-   "state": "NY",
-   "roles": 243,
-   "atoms": 99,
-   "sw": 79
+   "roles": 846,
+   "atoms": 426,
+   "sw": 146
   },
   {
    "state": "FL",
-   "roles": 180,
-   "atoms": 118,
+   "roles": 722,
+   "atoms": 561,
+   "sw": 19
+  },
+  {
+   "state": "REMOTE",
+   "roles": 571,
+   "atoms": 133,
+   "sw": 162
+  },
+  {
+   "state": "VA",
+   "roles": 350,
+   "atoms": 124,
+   "sw": 87
+  },
+  {
+   "state": "AL",
+   "roles": 277,
+   "atoms": 227,
    "sw": 14
   },
   {
+   "state": "OH",
+   "roles": 273,
+   "atoms": 176,
+   "sw": 27
+  },
+  {
+   "state": "NY",
+   "roles": 234,
+   "atoms": 94,
+   "sw": 76
+  },
+  {
    "state": "RI",
-   "roles": 120,
+   "roles": 122,
    "atoms": 73,
    "sw": 18
   },
   {
    "state": "MD",
-   "roles": 111,
-   "atoms": 56,
+   "roles": 107,
+   "atoms": 55,
    "sw": 21
   },
   {
-   "state": "WV",
-   "roles": 93,
-   "atoms": 81,
+   "state": "NM",
+   "roles": 107,
+   "atoms": 83,
    "sw": 3
   },
   {
    "state": "NC",
-   "roles": 89,
-   "atoms": 60,
-   "sw": 2
-  },
-  {
-   "state": "GA",
-   "roles": 85,
-   "atoms": 41,
-   "sw": 20
+   "roles": 94,
+   "atoms": 63,
+   "sw": 3
   }
  ]
 }

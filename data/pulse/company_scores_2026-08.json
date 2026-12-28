@@ -52,7 +52,7 @@
    "score": 46.9,
    "roles": 328,
    "in_hiring_panel": true,
-   "last_capital": "2026-03",
+   "last_capital": "2026-11",
    "last_contract": "2023-09"
   },
   {
@@ -134,7 +134,7 @@
    "roles": 68,
    "in_hiring_panel": true,
    "last_capital": "2026-06",
-   "last_contract": "2026-01"
+   "last_contract": "2026-09"
   },
   {
    "company": "Redwood Materials",
@@ -344,15 +344,6 @@
    "last_contract": "2026-10"
   },
   {
-   "company": "Skydio",
-   "bucket": "Defence",
-   "score": 27.0,
-   "roles": 0,
-   "in_hiring_panel": false,
-   "last_capital": "2026-04",
-   "last_contract": "2026-10"
-  },
-  {
    "company": "Firestorm Labs",
    "bucket": "Defence",
    "score": 27.0,
@@ -377,15 +368,6 @@
    "roles": 34,
    "in_hiring_panel": true,
    "last_capital": "2018-09",
-   "last_contract": null
-  },
-  {
-   "company": "Furientis",
-   "bucket": "Defence",
-   "score": 25.0,
-   "roles": 0,
-   "in_hiring_panel": false,
-   "last_capital": "2026-10",
    "last_contract": null
   },
   {
@@ -450,6 +432,24 @@
    "in_hiring_panel": false,
    "last_capital": "2026-08",
    "last_contract": null
+  },
+  {
+   "company": "Apex Space",
+   "bucket": "Space & Aerospace",
+   "score": 25.0,
+   "roles": 0,
+   "in_hiring_panel": false,
+   "last_capital": "2026-06",
+   "last_contract": null
+  },
+  {
+   "company": "Northwood Space",
+   "bucket": "Space & Aerospace",
+   "score": 25.0,
+   "roles": 0,
+   "in_hiring_panel": false,
+   "last_capital": "2026-11",
+   "last_contract": "2026-07"
   }
  ]
 }

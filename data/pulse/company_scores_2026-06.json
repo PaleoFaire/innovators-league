@@ -17,7 +17,7 @@
    "roles": 68,
    "in_hiring_panel": true,
    "last_capital": "2026-06",
-   "last_contract": "2026-01"
+   "last_contract": "2026-09"
   },
   {
    "company": "Vast",
@@ -34,7 +34,7 @@
    "score": 50.1,
    "roles": 280,
    "in_hiring_panel": true,
-   "last_capital": "2026-03",
+   "last_capital": "2026-11",
    "last_contract": "2023-09"
   },
   {
@@ -54,15 +54,6 @@
    "in_hiring_panel": true,
    "last_capital": "2026-05",
    "last_contract": "2026-11"
-  },
-  {
-   "company": "Skydio",
-   "bucket": "Defence",
-   "score": 45.0,
-   "roles": 0,
-   "in_hiring_panel": false,
-   "last_capital": "2026-04",
-   "last_contract": "2026-10"
   },
   {
    "company": "Mach Industries",
@@ -171,6 +162,15 @@
    "in_hiring_panel": true,
    "last_capital": null,
    "last_contract": null
+  },
+  {
+   "company": "Skydio",
+   "bucket": "Defence",
+   "score": 37.0,
+   "roles": 0,
+   "in_hiring_panel": false,
+   "last_capital": "2026-04",
+   "last_contract": "2026-12"
   },
   {
    "company": "Axiom Space",

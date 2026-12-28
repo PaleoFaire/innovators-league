@@ -1,0 +1,392 @@
+{
+ "week": "2026-W53",
+ "generated": "2026-12-28",
+ "count": 29,
+ "by_type": {
+  "senior_manufacturing_hire": 2,
+  "board_check": 4,
+  "production_turn": 5,
+  "hiring_surge": 11,
+  "first_manufacturing_hire": 1,
+  "new_location": 2,
+  "hiring_pullback": 4
+ },
+ "signals": [
+  {
+   "company": "Blue Origin",
+   "bucket": "Space & Aerospace",
+   "state": "WA",
+   "type": "senior_manufacturing_hire",
+   "week": "2026-W53",
+   "evidence": {
+    "senior_roles_now": 4
+   },
+   "last_capital_event": "2026-12"
+  },
+  {
+   "company": "Atomic Industries",
+   "bucket": "Manufacturing & Materials",
+   "state": "MI",
+   "type": "board_check",
+   "week": "2026-W53",
+   "evidence": {
+    "roles_4w_ago": 3,
+    "roles_now": 23
+   },
+   "last_capital_event": "2025-09"
+  },
+  {
+   "company": "Quantum Space",
+   "bucket": "Space & Aerospace",
+   "state": "MD",
+   "type": "production_turn",
+   "week": "2026-W53",
+   "evidence": {
+    "atoms_share_now_pct": 62.0,
+    "atoms_share_12w_ago_pct": 41.2,
+    "roles_now": 50
+   },
+   "last_capital_event": null
+  },
+  {
+   "company": "Array Labs",
+   "bucket": "Space & Aerospace",
+   "state": "CA",
+   "type": "hiring_surge",
+   "week": "2026-W53",
+   "evidence": {
+    "roles_4w_ago": 17,
+    "roles_now": 23,
+    "change_pct": 35.3
+   },
+   "last_capital_event": "2026-07"
+  },
+  {
+   "company": "Array Labs",
+   "bucket": "Space & Aerospace",
+   "state": "CA",
+   "type": "first_manufacturing_hire",
+   "week": "2026-W53",
+   "evidence": {
+    "manufacturing_roles_now": 2,
+    "roles_now": 23
+   },
+   "last_capital_event": "2026-07"
+  },
+  {
+   "company": "Array Labs",
+   "bucket": "Space & Aerospace",
+   "state": "CA",
+   "type": "new_location",
+   "week": "2026-W53",
+   "evidence": {
+    "state": "CA",
+    "state_name": "California",
+    "postings_there": 23,
+    "cities": [
+     "Redwood City, CA"
+    ]
+   },
+   "last_capital_event": "2026-07"
+  },
+  {
+   "company": "Atomic Machines",
+   "bucket": "Chips & Quantum",
+   "state": "CA",
+   "type": "hiring_pullback",
+   "week": "2026-W53",
+   "evidence": {
+    "roles_4w_ago": 34,
+    "roles_now": 16,
+    "change_pct": -52.9
+   },
+   "last_capital_event": null
+  },
+  {
+   "company": "Castelion",
+   "bucket": "Defence",
+   "state": "CA",
+   "type": "senior_manufacturing_hire",
+   "week": "2026-W53",
+   "evidence": {
+    "senior_roles_now": 1
+   },
+   "last_capital_event": "2026-08"
+  },
+  {
+   "company": "Critical Loop",
+   "bucket": "Power & Grid",
+   "state": "CA",
+   "type": "hiring_pullback",
+   "week": "2026-W53",
+   "evidence": {
+    "roles_4w_ago": 18,
+    "roles_now": 12,
+    "change_pct": -33.3
+   },
+   "last_capital_event": null
+  },
+  {
+   "company": "GITAI",
+   "bucket": "Autonomy & Robotics",
+   "state": "CA",
+   "type": "hiring_pullback",
+   "week": "2026-W53",
+   "evidence": {
+    "roles_4w_ago": 15,
+    "roles_now": 10,
+    "change_pct": -33.3
+   },
+   "last_capital_event": null
+  },
+  {
+   "company": "Overview Energy",
+   "bucket": "Space & Aerospace",
+   "state": "VA",
+   "type": "production_turn",
+   "week": "2026-W53",
+   "evidence": {
+    "atoms_share_now_pct": 46.2,
+    "atoms_share_12w_ago_pct": 28.6,
+    "roles_now": 13
+   },
+   "last_capital_event": "2026-01"
+  },
+  {
+   "company": "Path Robotics",
+   "bucket": "Autonomy & Robotics",
+   "state": "OH",
+   "type": "hiring_surge",
+   "week": "2026-W53",
+   "evidence": {
+    "roles_4w_ago": 66,
+    "roles_now": 88,
+    "change_pct": 33.3
+   },
+   "last_capital_event": null
+  },
+  {
+   "company": "Skyryse",
+   "bucket": "Space & Aerospace",
+   "state": "CA",
+   "type": "hiring_surge",
+   "week": "2026-W53",
+   "evidence": {
+    "roles_4w_ago": 20,
+    "roles_now": 26,
+    "change_pct": 30.0
+   },
+   "last_capital_event": "2025-10"
+  },
+  {
+   "company": "Standard Subsea",
+   "bucket": "Autonomy & Robotics",
+   "state": "CA",
+   "type": "board_check",
+   "week": "2026-W53",
+   "evidence": {
+    "roles_4w_ago": 1,
+    "roles_now": 31
+   },
+   "last_capital_event": null
+  },
+  {
+   "company": "Zeno Power",
+   "bucket": "Space & Aerospace",
+   "state": "DC",
+   "type": "hiring_surge",
+   "week": "2026-W53",
+   "evidence": {
+    "roles_4w_ago": 22,
+    "roles_now": 29,
+    "change_pct": 31.8
+   },
+   "last_capital_event": null
+  },
+  {
+   "company": "Coco Robotics",
+   "bucket": "Autonomy & Robotics",
+   "state": "CA",
+   "type": "hiring_surge",
+   "week": "2026-W53",
+   "evidence": {
+    "roles_4w_ago": 11,
+    "roles_now": 16,
+    "change_pct": 45.5
+   },
+   "last_capital_event": null
+  },
+  {
+   "company": "Forge Atomics",
+   "bucket": "Nuclear",
+   "state": "CA",
+   "type": "hiring_surge",
+   "week": "2026-W53",
+   "evidence": {
+    "roles_4w_ago": 14,
+    "roles_now": 19,
+    "change_pct": 35.7
+   },
+   "last_capital_event": null
+  },
+  {
+   "company": "Katalyst Space",
+   "bucket": "Space & Aerospace",
+   "state": "CO",
+   "type": "hiring_surge",
+   "week": "2026-W53",
+   "evidence": {
+    "roles_4w_ago": 29,
+    "roles_now": 40,
+    "change_pct": 37.9
+   },
+   "last_capital_event": null
+  },
+  {
+   "company": "Lazarus Energy Systems",
+   "bucket": "Power & Grid",
+   "state": "CA",
+   "type": "hiring_surge",
+   "week": "2026-W53",
+   "evidence": {
+    "roles_4w_ago": 10,
+    "roles_now": 13,
+    "change_pct": 30.0
+   },
+   "last_capital_event": null
+  },
+  {
+   "company": "ICON",
+   "bucket": "Manufacturing & Materials",
+   "state": "TX",
+   "type": "production_turn",
+   "week": "2026-W53",
+   "evidence": {
+    "atoms_share_now_pct": 49.1,
+    "atoms_share_12w_ago_pct": 0.0,
+    "roles_now": 57
+   },
+   "last_capital_event": "2026-10"
+  },
+  {
+   "company": "ICON",
+   "bucket": "Manufacturing & Materials",
+   "state": "TX",
+   "type": "new_location",
+   "week": "2026-W53",
+   "evidence": {
+    "state": "TX",
+    "state_name": "Texas",
+    "postings_there": 51,
+    "cities": [
+     "Austin, TX",
+     "Dallas, TX",
+     "Houston, TX"
+    ]
+   },
+   "last_capital_event": "2026-10"
+  },
+  {
+   "company": "Rangeview",
+   "bucket": "Manufacturing & Materials",
+   "state": "CA",
+   "type": "hiring_surge",
+   "week": "2026-W53",
+   "evidence": {
+    "roles_4w_ago": 15,
+    "roles_now": 20,
+    "change_pct": 33.3
+   },
+   "last_capital_event": "2026-12"
+  },
+  {
+   "company": "Slate Auto",
+   "bucket": "Autonomy & Robotics",
+   "state": "MI",
+   "type": "board_check",
+   "week": "2026-W53",
+   "evidence": {
+    "roles_4w_ago": 3,
+    "roles_now": 115
+   },
+   "last_capital_event": null
+  },
+  {
+   "company": "Last Energy",
+   "bucket": "Nuclear",
+   "state": "TX",
+   "type": "production_turn",
+   "week": "2026-W53",
+   "evidence": {
+    "atoms_share_now_pct": 60.0,
+    "atoms_share_12w_ago_pct": 43.8,
+    "roles_now": 10
+   },
+   "last_capital_event": "2025-12"
+  },
+  {
+   "company": "ALSO",
+   "bucket": "Autonomy & Robotics",
+   "state": "CA",
+   "type": "hiring_pullback",
+   "week": "2026-W53",
+   "evidence": {
+    "roles_4w_ago": 19,
+    "roles_now": 7,
+    "change_pct": -63.2
+   },
+   "last_capital_event": "2026-03"
+  },
+  {
+   "company": "Outrider",
+   "bucket": "Autonomy & Robotics",
+   "state": "CO",
+   "type": "production_turn",
+   "week": "2026-W53",
+   "evidence": {
+    "atoms_share_now_pct": 81.2,
+    "atoms_share_12w_ago_pct": 50.0,
+    "roles_now": 16
+   },
+   "last_capital_event": null
+  },
+  {
+   "company": "Lumotive",
+   "bucket": "Chips & Quantum",
+   "state": "WA",
+   "type": "hiring_surge",
+   "week": "2026-W53",
+   "evidence": {
+    "roles_4w_ago": 10,
+    "roles_now": 13,
+    "change_pct": 30.0
+   },
+   "last_capital_event": null
+  },
+  {
+   "company": "Nooks",
+   "bucket": "Defence",
+   "state": "VA",
+   "type": "board_check",
+   "week": "2026-W53",
+   "evidence": {
+    "roles_4w_ago": 69,
+    "roles_now": 1
+   },
+   "last_capital_event": null
+  },
+  {
+   "company": "Boom Supersonic",
+   "bucket": "Space & Aerospace",
+   "state": "CO",
+   "type": "hiring_surge",
+   "week": "2026-W53",
+   "evidence": {
+    "roles_4w_ago": 27,
+    "roles_now": 37,
+    "change_pct": 37.0
+   },
+   "last_capital_event": null
+  }
+ ]
+}
