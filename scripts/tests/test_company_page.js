@@ -1,0 +1,126 @@
+#!/usr/bin/env node
+/*
+ * Tests for the company page (company-profile.js): the line under the company's name, and the
+ * hiring card.
+ *
+ *     node scripts/tests/test_company_page.js
+ *
+ * No browser: firstSentence is a pure function, read out of company-profile.js between its two
+ * marker comments. The last tests run it over every description in data.js.
+ */
+'use strict';
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+
+const ROOT = path.resolve(__dirname, '..', '..');
+const SRC = fs.readFileSync(path.join(ROOT, 'company-profile.js'), 'utf8');
+const A = SRC.indexOf('// ─── firstSentence'), B = SRC.indexOf('// ─── end firstSentence');
+assert.ok(A > 0 && B > A, 'firstSentence and its marker comments are in company-profile.js');
+const firstSentence = vm.runInNewContext(SRC.slice(A, B) + '\nfirstSentence;');
+
+let passed = 0;
+function test(name, fn) {
+  try { fn(); passed++; } catch (e) { console.error('FAIL ' + name + '\n  ' + e.message); process.exitCode = 1; }
+}
+const eq = (text, want) => assert.strictEqual(firstSentence(text), want);
+
+test('a plain first sentence', () => {
+  eq('Builds reusable rockets. Raised $50M in 2025.', 'Builds reusable rockets.');
+  eq('Builds reusable rockets.', 'Builds reusable rockets.');
+});
+
+test('a decimal point does not end the sentence', () => {
+  eq('Lattice software; revenue more than doubled to $2.2B in 2025. Raised a $5B Series H.',
+     'Lattice software; revenue more than doubled to $2.2B in 2025.');
+  eq('Up to ~98.5% efficient (prototype hit 99.1%), with storage. Emerged March 2026.',
+     'Up to ~98.5% efficient (prototype hit 99.1%), with storage.');
+  eq('A reusable satellite bus (~1.1m / 200kg) with a heat shield. Enables reflight.',
+     'A reusable satellite bus (~1.1m / 200kg) with a heat shield.');
+  eq('Went public (NASDAQ: FLY) at $6.3B market cap. CEO since 2024.', 'Went public (NASDAQ: FLY) at $6.3B market cap.');
+});
+
+test('initials do not end the sentence', () => {
+  eq('Acquires and scales U.S. defense manufacturers. It operates from New York.',
+     'Acquires and scales U.S. defense manufacturers.');
+  eq('Sold as a service to satellite operators and the U.S. Space Force. Raised a $100M Series B.',
+     'Sold as a service to satellite operators and the U.S. Space Force.');
+  eq('U.S.-made robot arms that learn from people. Raised $200M.', 'U.S.-made robot arms that learn from people.');
+  eq('Kits that wrap unguided munitions (e.g., 81mm mortars) into guided ones. AI-based guidance.',
+     'Kits that wrap unguided munitions (e.g., 81mm mortars) into guided ones.');
+});
+
+test('an abbreviation does not end the sentence', () => {
+  eq('Prosthetics for amputees (the operating company is Atom Limbs Inc.); early stage. More.',
+     'Prosthetics for amputees (the operating company is Atom Limbs Inc.); early stage.');
+  eq('The Biological Computing Co. (TBC) grows neurons on chips. Its first product ships in 2027.',
+     'The Biological Computing Co. (TBC) grows neurons on chips.');
+  eq('Mirror-machine fusion — U. Wisconsin spinout; targeting industrial heat first.',
+     'Mirror-machine fusion — U. Wisconsin spinout; targeting industrial heat first.');
+  eq('St. Louis maker of drone motors. Founded 2021.', 'St. Louis maker of drone motors.');
+});
+
+test('a funding round named by a letter still ends the sentence', () => {
+  eq('Autonomous vessels with a $25.4M Series A. Partner of the Navy.', 'Autonomous vessels with a $25.4M Series A.');
+});
+
+test('a closing quote or bracket stays with its sentence', () => {
+  eq("A data stack for robotics — the 'Datadog for robots.' Picks and shovels for physical AI.",
+     "A data stack for robotics — the 'Datadog for robots.'");
+  eq('Market cap ~$1.2B (June 2026). Three designs.', 'Market cap ~$1.2B (June 2026).');
+  eq("Senses 'Presence, Stress and Energy Burn'. Pre-orders opened in September.", "Senses 'Presence, Stress and Energy Burn'.");
+});
+
+test('a sentence may be followed by one that starts with a figure', () => {
+  eq('Robotaxis in five cities; expanding to London/Tokyo. ~$126B valuation. Closed a $5B loan.',
+     'Robotaxis in five cities; expanding to London/Tokyo.');
+  eq('Founded in 2019. 40 employees.', 'Founded in 2019.');
+});
+
+test('text with no full stop gets one; empty text stays empty', () => {
+  eq('Frontier company building things', 'Frontier company building things.');
+  eq('Engine test site in London, Ont.', 'Engine test site in London, Ont.');
+  eq('', '');
+  eq(null, '');
+  eq('  Builds rockets.  ', 'Builds rockets.');
+});
+
+// ── every description on the site ──
+const ctx = vm.createContext({ console, window: {} });
+vm.runInContext(fs.readFileSync(path.join(ROOT, 'data.js'), 'utf8'), ctx);
+const COMPANIES = vm.runInContext('COMPANIES', ctx).filter(c => c.description);
+
+test('every one-liner is the start of its description and ends at a sentence end', () => {
+  assert.ok(COMPANIES.length > 1000, 'data.js loaded');
+  for (const c of COMPANIES) {
+    const d = c.description.trim(), s = firstSentence(d);
+    assert.ok(d.startsWith(s) || d + '.' === s, c.name + ': not the start of the description');
+    assert.ok(/[.!?]["'’”)\]]*$/.test(s), c.name + ': does not end in a full stop: …' + s.slice(-30));
+    const rest = d.slice(s.length);
+    assert.ok(rest === '' || /^\s+["'“‘(\[]?[A-Z0-9$€£¥~]/.test(rest), c.name + ': cut mid-sentence before ' + JSON.stringify(rest.slice(0, 20)));
+  }
+});
+
+test('no one-liner stops inside a number or on a short form', () => {
+  for (const c of COMPANIES) {
+    const d = c.description.trim(), s = firstSentence(d), rest = d.slice(s.length);
+    assert.ok(!/\d\.$/.test(s) || !/^\d/.test(rest), c.name + ': cut inside a number');
+    if (rest) assert.ok(!/(?:^|\s)(?:U|Inc|Corp|Co|Ltd|St|Dr|vs|No)\.$/.test(s), c.name + ': cut on a short form: …' + s.slice(-20));
+  }
+  const one = n => firstSentence(COMPANIES.find(c => c.name === n).description);
+  assert.ok(/\$2\.2B in 2025\.$/.test(one('Anduril Industries')), one('Anduril Industries').slice(-40));
+});
+
+// ── the hiring card ──
+test('the hiring card draws no chart: we hold one estimate, not a monthly series', () => {
+  const html = fs.readFileSync(path.join(ROOT, 'company.html'), 'utf8');
+  const css = fs.readFileSync(path.join(ROOT, 'company-profile.css'), 'utf8');
+  for (const [name, text] of [['company-profile.js', SRC], ['company.html', html], ['company-profile.css', css]]) {
+    assert.ok(!/hiring-chart|renderHiringChart|hiringChart/.test(text), name + ' still has the hiring chart');
+  }
+  assert.ok(!/Math\.random|mock/i.test(SRC), 'company-profile.js makes up no data');
+  assert.ok(/id="hiring-details"/.test(html), 'the card still shows the estimate and the label');
+});
+
+if (!process.exitCode) console.log('ok: ' + passed + ' passed');

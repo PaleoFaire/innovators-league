@@ -8,7 +8,25 @@
 
   // Current company data
   let currentCompany = null;
-  let hiringChart = null;
+
+  // ─── firstSentence ───────────────────────────────────────────────────────
+  // The first sentence of a description, for the line under the company's name.
+  // A full stop ends the sentence only when a space and then a capital letter, a digit or an
+  // opening quote or bracket follow it (or the text ends), and the word before it is not an
+  // abbreviation or a set of initials. So "$2.2B", "U.S.", "e.g.", "Inc." and "U. Wisconsin" do
+  // not cut it short, and "raised a Series A." still ends its sentence.
+  const ABBREVIATION_BEFORE_STOP = /(?:^|[\s(\[“‘"'\/—–-])(?:(?:[A-Za-z]\.)+[A-Za-z]|U|Inc|Corp|Co|Ltd|LLC|St|Dr|Mr|Mrs|Ms|Jr|Sr|vs|No|Gen|Lt|Col|Capt|Maj|Adm|Gov|Sen|Rep|Mt|Ft|est|approx)$/;
+  function firstSentence(text) {
+    const s = String(text || '').trim();
+    const stop = /[.!?]+["'’”)\]]*(?=\s+["'“‘(\[]?[A-Z0-9$€£¥~]|\s*$)/g;
+    let m;
+    while ((m = stop.exec(s)) !== null) {
+      if (m[0][0] === '.' && ABBREVIATION_BEFORE_STOP.test(s.slice(0, m.index))) continue;
+      return s.slice(0, m.index + m[0].length);
+    }
+    return s && !/[.!?]["'’”)\]]*$/.test(s) ? s + '.' : s;
+  }
+  // ─── end firstSentence ───────────────────────────────────────────────────
 
   // Alias-aware dataset join: signal feeds sometimes use shorthand names
   // ("Anduril" for "Anduril Industries"). Delegates to the shared resolver
@@ -146,8 +164,8 @@
       else { scoreClass = 'promising'; scoreTier = 'PROMISING'; }
     }
 
-    // Generate one-liner (first sentence of description)
-    const oneLiner = company.description ? company.description.split('.')[0] + '.' : 'Frontier technology company.';
+    // One-liner: the first sentence of the description
+    const oneLiner = company.description ? firstSentence(company.description) : 'Frontier technology company.';
 
     container.innerHTML = `
       <div class="hero-top-row">
@@ -415,7 +433,6 @@
 
   function renderHiringTrend(company) {
     const container = document.getElementById('hiring-details');
-    const chartContainer = document.getElementById('hiring-chart-container');
 
     // Get alt data for hiring info
     const altData = typeof ALT_DATA_SIGNALS !== 'undefined'
@@ -423,7 +440,6 @@
       : null;
 
     if (!altData) {
-      chartContainer.style.display = 'none';
       container.innerHTML = '<div class="no-data"><p>No hiring data available</p></div>';
       return;
     }
@@ -444,68 +460,8 @@
       ${altData.keySignal ? `<p style="margin-top:12px; font-size:13px; color:var(--text-muted);">${escapeHtml(altData.keySignal)}</p>` : ''}
     `;
 
-    // Create mock hiring chart (in production, this would use real data)
-    renderHiringChart(company, altData);
-  }
-
-  function renderHiringChart(company, altData) {
-    const ctx = document.getElementById('hiring-chart');
-    if (!ctx) return;
-
-    // Generate mock trend data based on hiring velocity
-    const months = ['Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan'];
-    const baseCount = parseInt(altData.headcountEstimate) || 100;
-    let data;
-
-    if (altData.hiringVelocity === 'surging') {
-      data = months.map((_, i) => Math.round(baseCount * (0.7 + i * 0.06)));
-    } else if (altData.hiringVelocity === 'growing') {
-      data = months.map((_, i) => Math.round(baseCount * (0.85 + i * 0.03)));
-    } else if (altData.hiringVelocity === 'declining') {
-      data = months.map((_, i) => Math.round(baseCount * (1.1 - i * 0.03)));
-    } else {
-      data = months.map(() => Math.round(baseCount * (0.95 + Math.random() * 0.1)));
-    }
-
-    if (hiringChart) hiringChart.destroy();
-
-    try {
-      hiringChart = new Chart(ctx, {
-        type: 'line',
-        data: {
-          labels: months,
-          datasets: [{
-            label: 'Headcount',
-            data: data,
-            borderColor: '#ff6b2c',
-            backgroundColor: 'rgba(255, 107, 44, 0.1)',
-            fill: true,
-            tension: 0.4,
-            pointRadius: 3,
-            pointBackgroundColor: '#ff6b2c'
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { display: false }
-          },
-          scales: {
-            x: {
-              grid: { color: 'rgba(255,255,255,0.05)' },
-              ticks: { color: 'rgba(255,255,255,0.5)', font: { size: 10 } }
-            },
-            y: {
-              grid: { color: 'rgba(255,255,255,0.05)' },
-              ticks: { color: 'rgba(255,255,255,0.5)', font: { size: 10 } }
-            }
-          }
-        }
-      });
-    } catch (e) {
-      console.error('[TIL] Hiring chart failed:', e);
-    }
+    // No chart is drawn here. We hold one headcount estimate for a company, not a monthly series,
+    // and a line drawn from a single number would show months we never measured.
   }
 
   // ─── Open roles: live postings from the jobs board ──────────────────────
