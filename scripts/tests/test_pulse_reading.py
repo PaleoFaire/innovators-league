@@ -79,9 +79,9 @@ class ReadingChangesFile(unittest.TestCase):
         self.assertFalse(cp.reading_changed(changes, "Anduril Industries", "2026-11-30", "2026-12-31"))
 
 
-class BothScriptsUseTheGuard(unittest.TestCase):
-    """The guard lives inside two long main() functions. These checks fail if a comparison is added
-    or rewritten without it."""
+class EveryScriptUsesTheGuard(unittest.TestCase):
+    """The guard lives inside three long main() functions. These checks fail if a comparison is
+    added or rewritten without it."""
 
     def test_the_monthly_panel_holds_out_a_changed_reading_before_any_other_test(self):
         src = (ROOT / "scripts" / "calc_pulse.py").read_text(encoding="utf-8")
@@ -98,6 +98,26 @@ class BothScriptsUseTheGuard(unittest.TestCase):
         self.assertEqual(len(re.findall(r"same_reading\(n, 12\)", body)), 3)
         self.assertEqual(len(re.findall(r"same_reading\(n, 1\)", body)), 1)
         self.assertIn('n in prev["roles"] and same_reading(n, 1)', body)
+
+    def test_every_monthly_list_is_guarded(self):
+        src = (ROOT / "scripts" / "calc_pulse_intel.py").read_text(encoding="utf-8")
+        body = src[src.index("def same_reading"):]
+        # the one-month panel (about to build), the three-month panel (about to raise, runway
+        # stress), each fund's row, a rise seen the month before, and the study's windows
+        self.assertRegex(body, r"panel = \[n for n in roles_now if n in roles_prev and same_reading\(n, prev\)")
+        self.assertRegex(body, r"panel3 = \[n for n in roles_now if n in roles_3 and same_reading\(n, three_back\)")
+        self.assertIn("on_panel = [n for n in matched if n in roles_now and n in roles_prev and same_reading(n, prev)]", body)
+        self.assertIn("n in roles_2 and same_reading(n, months[-3], prev)", body)
+        self.assertIn("if not same_reading(n, m3, m):", body)
+        # the three-month lists are drawn from panel3 and nothing else
+        self.assertEqual(len(re.findall(r"for n in panel3:", body)), 2)
+
+    def test_the_monthly_snapshots_carry_the_day_they_were_read(self):
+        # the guard compares days; a snapshot without one would hold nobody out
+        snaps = sorted((ROOT / "data" / "pulse" / "snapshots").glob("*.json"))
+        self.assertTrue(snaps)
+        for p in snaps[-4:]:
+            self.assertRegex(json.loads(p.read_text(encoding="utf-8")).get("asof", ""), r"^\d{4}-\d{2}-\d{2}$", p.name)
 
 
 if __name__ == "__main__":
