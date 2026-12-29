@@ -460,32 +460,6 @@
   }
  ],
  "runway_stress_count": 3,
- "runway_stress_paid": [
-  {
-   "company": "Armada",
-   "bucket": "Space & Aerospace",
-   "roles_3m_ago": 62,
-   "roles_now": 36,
-   "decline_pct": 41.9,
-   "last_capital_event": null
-  },
-  {
-   "company": "Locus Robotics",
-   "bucket": "Autonomy & Robotics",
-   "roles_3m_ago": 5,
-   "roles_now": 3,
-   "decline_pct": 40.0,
-   "last_capital_event": null
-  },
-  {
-   "company": "Outpost Space",
-   "bucket": "Space & Aerospace",
-   "roles_3m_ago": 24,
-   "roles_now": 15,
-   "decline_pct": 37.5,
-   "last_capital_event": null
-  }
- ],
  "board_checks_3m": [],
  "verification": "Lists are signals derived from postings and event feeds. 'None on record' means our feeds hold no dated round, not that there was none. Verify each name before external use.",
  "study_hiring_before_raise": {
