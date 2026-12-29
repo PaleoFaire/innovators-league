@@ -1537,6 +1537,7 @@ function openCompanyModal(companyName) {
             round: d.round,
             amount: d.amount,
             investors: d.investor,
+            url: d.source_url,
             source: 'deal'
           });
         });
@@ -1570,6 +1571,7 @@ function openCompanyModal(companyName) {
             });
             if (matchingDeals.length > 0) {
               evt.investors = [...new Set(matchingDeals.map(d => d.investor).filter(i => i && i !== 'Undisclosed'))].join(', ');
+              evt.url = (matchingDeals.find(d => d.source_url) || {}).source_url;
             }
           }
         });
@@ -1601,6 +1603,7 @@ function openCompanyModal(companyName) {
                     <div class="deal-timeline-meta">
                       <span class="deal-timeline-date">${dateStr}</span>
                       ${evt.valuation ? '<span class="deal-timeline-val">@ ' + evt.valuation + '</span>' : ''}
+                      ${/^https?:\/\//.test(evt.url || '') ? '<a class="deal-timeline-source" href="' + escapeHtml(evt.url) + '" target="_blank" rel="noopener noreferrer">Source</a>' : ''}
                     </div>
                     ${evt.investors ? '<div class="deal-timeline-investors">' + evt.investors + '</div>' : ''}
                   </div>

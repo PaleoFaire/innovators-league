@@ -2707,6 +2707,12 @@ body::after {
   color: var(--accent);
   font-weight: 600;
 }
+.deal-timeline-source {
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 .deal-timeline-investors {
   font-size: 11px;
   color: var(--text-secondary);

@@ -238,7 +238,13 @@ def update_deal_tracker(data_js_content):
         js_array += f'round: "{rnd}", date: "{date}", valuation: "{valuation}", '
         js_array += f'leadOrParticipant: "{role}"'
         # The source headline, so a misattributed deal can be traced and purged.
-        js_array += f', headline: "{headline}" }},\n' if headline else ' },\n'
+        if headline:
+            js_array += f', headline: "{headline}"'
+        # Where the round was reported, so a reader can check it in one click.
+        source_url = d.get("source_url", "")
+        if re.fullmatch(r'https?://[^\s"\'{}<>\\]+', source_url):
+            js_array += f', source_url: "{source_url}"'
+        js_array += ' },\n'
 
     js_array += "];"
 

@@ -296,6 +296,65 @@ def test_dry_run_writes_nothing():
         assert line in text, f"{line} missing from the dry-run report"
 
 
+def test_source_link_is_cleaned_or_dropped():
+    for raw, want in [
+        ("https://techcrunch.com/2026/12/14/antares/?utm_source=rss&utm_medium=feed", "https://techcrunch.com/2026/12/14/antares/"),
+        ("https://example.com/story?id=7&utm_campaign=x", "https://example.com/story?id=7"),
+        ("javascript:alert(1)", ""), ('https://example.com/a"b', ""), ("https://example.com/{a}", ""), (None, ""), ("", ""),
+    ]:
+        check(fd.source_link(raw), want, raw)
+
+
+def test_a_round_keeps_its_source_through_the_daily_job():
+    """data.js -> load_existing_deals -> deals_auto.json -> data.js again.
+
+    The daily job rebuilds every round from data.js, so a field that either
+    side does not know is lost within a day.
+    """
+    import re
+    import tempfile
+
+    import merge_data as md
+
+    link = "https://techcrunch.com/2026/12/14/antares-nuclear-has-raised-935m/"
+    deal = {"company": "Antares", "amount": "$465M", "round": "Series D", "date": "2026-12",
+            "investors": ["Paradigm"], "headline": 'Antares "raises" $465M', "source_url": link}
+    rounds, added = fd.deduplicate_deals([], [deal])
+    check((added, rounds[0]["source_url"]), (1, link), "a new round stores its link")
+
+    with patched(), tempfile.TemporaryDirectory() as tmp:
+        for _ in range(2):
+            saved = md.load_json
+            md.load_json = lambda name: rounds
+            try:
+                js = md.update_deal_tracker("const DEAL_TRACKER = [\n];\n")
+            finally:
+                md.load_json = saved
+            path = Path(tmp) / "data.js"
+            path.write_text(js, encoding="utf-8")
+            with patched(DATA_JS_PATH=path):
+                rounds = fd.load_existing_deals()
+        check([r.get("source_url") for r in rounds], [link], "the link after two daily runs")
+        check(len(re.findall("source_url", js)), 1, "one link in data.js")
+
+    old = {k: v for k, v in rounds[0].items() if k != "source_url"}
+    merged, added = fd.deduplicate_deals([old], [dict(deal, round="Funding Round")])
+    check((added, merged[0]["source_url"]), (0, link), "a second story lends its link to a round without one")
+    merged, _ = fd.deduplicate_deals([dict(old, source_url="https://sec.gov/x")], [dict(deal, round="Funding Round")])
+    check(merged[0]["source_url"], "https://sec.gov/x", "a link already there stays")
+
+
+def test_a_round_without_a_link_is_written_as_before():
+    import merge_data as md
+    saved = md.load_json
+    md.load_json = lambda name: [{"company": "Neros", "investor": "Undisclosed", "amount": "$250M", "round": "Series C", "date": "2026-11", "headline": "Neros Raises $250M"}]
+    try:
+        js = md.update_deal_tracker("const DEAL_TRACKER = [\n];\n")
+    finally:
+        md.load_json = saved
+    assert 'headline: "Neros Raises $250M" },' in js and "source_url" not in js, js
+
+
 if __name__ == "__main__":
     tests = [(n, f) for n, f in list(globals().items()) if n.startswith("test_") and callable(f)]
     failed = 0

@@ -2557,7 +2557,8 @@
           date: d.date || '',
           stage: d.round || d.type || '—',
           amount: d.amount || '—',
-          lead: d.lead || d.investor || '—'
+          lead: d.lead || d.investor || '—',
+          url: /^https?:\/\//.test(d.source_url || '') ? d.source_url : ''
         };
       });
     } else if (fundingRounds.length > 0) {
@@ -2580,12 +2581,14 @@
           return '<tr>' +
             '<td>' + escapeHtml(formatRoundDate(r.date)) + '</td>' +
             '<td>' + escapeHtml(r.stage) + '</td>' +
-            '<td class="ts-num">' + escapeHtml(r.amount) + '</td>' +
+            '<td class="ts-num">' + (r.url
+              ? '<a href="' + escapeHtml(r.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(r.amount) + '</a>'
+              : escapeHtml(r.amount)) + '</td>' +
             '<td>' + escapeHtml(truncate(r.lead, 40)) + '</td>' +
           '</tr>';
         }).join('') +
         '</tbody></table>' +
-        '<p style="margin-top:3pt;font-size:7pt;color:#888;font-style:italic;">Source: Crunchbase · PitchBook · press releases</p>';
+        '<p style="margin-top:3pt;font-size:7pt;color:#888;font-style:italic;">Source: company releases, filings and news reports. An underlined amount links to its source.</p>';
     } else if (company.totalRaised) {
       fundingHtml = '<p>Total raised: <strong>' + escapeHtml(company.totalRaised) + '</strong>';
       if (company.valuation) fundingHtml += ' · Last valuation: <strong>' + escapeHtml(company.valuation) + '</strong>';
