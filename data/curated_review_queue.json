@@ -4,7 +4,7 @@
     "status": "rejected",
     "sector": "Robotics",
     "tagline": "Builds educational robots for kids.",
-    "founders": "Paolo Pirjanian, Maja Matari\u0107",
+    "founders": "Paolo Pirjanian, Maja Matarić",
     "city": "Pasadena, CA",
     "founded": "2016",
     "round": "Series C+",
@@ -1099,7 +1099,7 @@
   {
     "name": "Cyera",
     "slug": "cyera",
-    "status": "pending",
+    "status": "rejected",
     "sector": "Defense",
     "tagline": "Secures enterprise data across clouds.",
     "founders": "Yotam Segev, Tamar Bar-Ilan",
@@ -1113,12 +1113,14 @@
     "website": "https://www.cyera.com",
     "our_sector": "Defense & Security",
     "source_list": "buildlist",
-    "detected_at": "2026-12-28T05:05:00.137143+00:00"
+    "detected_at": "2026-12-28T05:05:00.137143+00:00",
+    "reviewed": "2026-12-29",
+    "review_note": "screen: general IT/data security"
   },
   {
     "name": "Headway",
     "slug": "headway",
-    "status": "pending",
+    "status": "rejected",
     "sector": "Bio & Health",
     "tagline": "Connects patients with in-network therapists.",
     "founders": "Andrew Adams, Jake Sussman, Dan Ross, Kevin Chan",
@@ -1132,12 +1134,14 @@
     "website": "https://headway.co",
     "our_sector": "Biotech & Health",
     "source_list": "buildlist",
-    "detected_at": "2026-12-28T05:05:00.137143+00:00"
+    "detected_at": "2026-12-28T05:05:00.137143+00:00",
+    "reviewed": "2026-12-29",
+    "review_note": "screen: healthcare services"
   },
   {
     "name": "Raise Robotics",
     "slug": "raise-robotics",
-    "status": "pending",
+    "status": "added",
     "sector": "Robotics",
     "tagline": "Automates drilling and fastening on construction sites.",
     "founders": "Gary Chen, Conley Oster",
@@ -1151,12 +1155,14 @@
     "website": "https://raiserobotics.ai",
     "our_sector": "Robotics & Manufacturing",
     "source_list": "buildlist",
-    "detected_at": "2026-12-28T05:05:00.137143+00:00"
+    "detected_at": "2026-12-28T05:05:00.137143+00:00",
+    "reviewed": "2026-12-29",
+    "review_note": "added as Raise Robotics"
   },
   {
     "name": "Dexory",
     "slug": "dexory",
-    "status": "pending",
+    "status": "added",
     "sector": "Robotics",
     "tagline": "Scans warehouse inventory with autonomous robots.",
     "founders": "Andrei Danescu, Oana Jinga, Adrian Negoita",
@@ -1170,12 +1176,14 @@
     "website": "https://www.dexory.com",
     "our_sector": "Robotics & Manufacturing",
     "source_list": "buildlist",
-    "detected_at": "2026-12-28T05:05:00.137143+00:00"
+    "detected_at": "2026-12-28T05:05:00.137143+00:00",
+    "reviewed": "2026-12-29",
+    "review_note": "added as Dexory"
   },
   {
     "name": "Voltify",
     "slug": "voltify",
-    "status": "pending",
+    "status": "added",
     "sector": "Transportation",
     "tagline": "Converts diesel freight locomotives to battery power.",
     "founders": "Daphna Langer, Alon Kessel",
@@ -1189,12 +1197,14 @@
     "website": "https://www.voltify.com",
     "our_sector": "Transportation",
     "source_list": "buildlist",
-    "detected_at": "2026-12-28T05:05:00.137143+00:00"
+    "detected_at": "2026-12-28T05:05:00.137143+00:00",
+    "reviewed": "2026-12-29",
+    "review_note": "added as Voltify"
   },
   {
     "name": "RogueBeam",
     "slug": "roguebeam",
-    "status": "pending",
+    "status": "rejected",
     "sector": "Defense",
     "tagline": "Designs and manufactures advanced phased-array systems for communications and radar.",
     "founders": "Amir Agah",
@@ -1208,7 +1218,9 @@
     "website": "https://www.roguebeam.com",
     "our_sector": "Defense & Security",
     "source_list": "buildlist",
-    "detected_at": "2026-12-28T05:05:00.137143+00:00"
+    "detected_at": "2026-12-28T05:05:00.137143+00:00",
+    "reviewed": "2026-12-29",
+    "review_note": "Evidence bar: hard tech (phased arrays) and a live site, but no funding amount, named investor, contract or deployed hardware found. The site names no founders and shows only a \"stealth startup\" placeholder under \"Backed by\"; no Form D."
   },
   {
     "name": "Landfall",
@@ -1251,7 +1263,7 @@
   {
     "name": "Conduit",
     "slug": "conduit",
-    "status": "pending",
+    "status": "rejected",
     "sector": "Bio & Health",
     "tagline": "Develops noninvasive brain interfaces that turn silent speech into text.",
     "founders": "Clem von Stengel, Rio Popper",
@@ -1265,12 +1277,14 @@
     "website": "https://condu.it",
     "our_sector": "Biotech & Health",
     "source_list": "buildlist",
-    "detected_at": "2026-12-28T05:05:00.137143+00:00"
+    "detected_at": "2026-12-28T05:05:00.137143+00:00",
+    "reviewed": "2026-12-29",
+    "review_note": "Evidence bar. Hard tech (non-invasive thought-to-text; it builds its own multi-sensor headsets) and the site is live, but no funding round, investor, contract or revenue could be found: press coverage says funding is undisclosed and EDGAR h"
   },
   {
     "name": "RunSybil",
     "slug": "runsybil",
-    "status": "pending",
+    "status": "rejected",
     "sector": "Defense",
     "tagline": "Automates application security reviews.",
     "founders": "Ari Herbert-Voss, Tori Daciana",
@@ -1284,12 +1298,14 @@
     "website": "https://www.runsybil.com",
     "our_sector": "Defense & Security",
     "source_list": "buildlist",
-    "detected_at": "2026-12-28T05:05:00.137143+00:00"
+    "detected_at": "2026-12-28T05:05:00.137143+00:00",
+    "reviewed": "2026-12-29",
+    "review_note": "screen: general IT security"
   },
   {
     "name": "Transcelestial",
     "slug": "transcelestial",
-    "status": "pending",
+    "status": "added",
     "sector": "Aerospace",
     "tagline": "Transmits data over wireless laser links.",
     "founders": "Rohit Jha, Mohammad Danesh",
@@ -1303,12 +1319,14 @@
     "website": "https://transcelestial.com",
     "our_sector": "Space & Aerospace",
     "source_list": "buildlist",
-    "detected_at": "2026-12-28T05:05:00.137143+00:00"
+    "detected_at": "2026-12-28T05:05:00.137143+00:00",
+    "reviewed": "2026-12-29",
+    "review_note": "added as Transcelestial"
   },
   {
     "name": "Software Defined Automation",
     "slug": "software-defined-automation",
-    "status": "pending",
+    "status": "added",
     "sector": "Manufacturing",
     "tagline": "Manages and versions industrial controller software.",
     "founders": "Josef Waltl, Axel Scheurer",
@@ -1322,12 +1340,14 @@
     "website": "https://www.softwaredefinedautomation.io",
     "our_sector": "Robotics & Manufacturing",
     "source_list": "buildlist",
-    "detected_at": "2026-12-28T05:05:00.137143+00:00"
+    "detected_at": "2026-12-28T05:05:00.137143+00:00",
+    "reviewed": "2026-12-29",
+    "review_note": "added as Software Defined Automation"
   },
   {
     "name": "Novarc Technologies",
     "slug": "novarc-technologies",
-    "status": "pending",
+    "status": "added",
     "sector": "Robotics",
     "tagline": "Automates industrial pipe welding.",
     "founders": "Soroush Karimzadeh, Reza Abdollahi",
@@ -1341,7 +1361,9 @@
     "website": "https://www.novarctech.com",
     "our_sector": "Robotics & Manufacturing",
     "source_list": "buildlist",
-    "detected_at": "2026-12-28T05:05:00.137143+00:00"
+    "detected_at": "2026-12-28T05:05:00.137143+00:00",
+    "reviewed": "2026-12-29",
+    "review_note": "added as Novarc"
   },
   {
     "name": "Boltz",
@@ -1365,7 +1387,7 @@
   {
     "name": "Solarcore",
     "slug": "solarcore",
-    "status": "pending",
+    "status": "added",
     "sector": "Manufacturing",
     "tagline": "Makes aerogel insulation for extreme temperatures.",
     "founders": "Michael Markesbery, Rithvik Venna",
@@ -1379,12 +1401,14 @@
     "website": "https://solarcore.tech",
     "our_sector": "Robotics & Manufacturing",
     "source_list": "buildlist",
-    "detected_at": "2026-12-28T05:05:00.137143+00:00"
+    "detected_at": "2026-12-28T05:05:00.137143+00:00",
+    "reviewed": "2026-12-29",
+    "review_note": "added as Solarcore"
   },
   {
     "name": "Marlowe",
     "slug": "marlowe",
-    "status": "pending",
+    "status": "rejected",
     "sector": "Compute & Semiconductors",
     "tagline": "Builds data centers for AI inference.",
     "founders": "Dan Lewis, Kutta Srinivasan",
@@ -1398,12 +1422,14 @@
     "website": "https://marlowe.ai",
     "our_sector": "Chips & Semiconductors",
     "source_list": "buildlist",
-    "detected_at": "2026-12-28T05:05:00.137143+00:00"
+    "detected_at": "2026-12-28T05:05:00.137143+00:00",
+    "reviewed": "2026-12-29",
+    "review_note": "screen: AI cloud / data center operator"
   },
   {
     "name": "Agave",
     "slug": "agave",
-    "status": "pending",
+    "status": "rejected",
     "sector": "Construction & Housing",
     "tagline": "Connects construction accounting and project software.",
     "founders": "Tom Reno, John Zucchi, Pooria Azimi, Samantha Zhang",
@@ -1417,12 +1443,14 @@
     "website": "https://useagave.com",
     "our_sector": "Housing & Construction",
     "source_list": "buildlist",
-    "detected_at": "2026-12-28T05:05:00.137143+00:00"
+    "detected_at": "2026-12-28T05:05:00.137143+00:00",
+    "reviewed": "2026-12-29",
+    "review_note": "screen: construction accounting software"
   },
   {
     "name": "Ceres",
     "slug": "ceres",
-    "status": "pending",
+    "status": "added",
     "sector": "Compute & Semiconductors",
     "tagline": "Designs optical processors for AI.",
     "founders": "Zaijun Chen, Ryan Hamerly, Mengjie Yu",
@@ -1436,12 +1464,14 @@
     "website": "https://ceres.cc",
     "our_sector": "Chips & Semiconductors",
     "source_list": "buildlist",
-    "detected_at": "2026-12-28T05:05:00.137143+00:00"
+    "detected_at": "2026-12-28T05:05:00.137143+00:00",
+    "reviewed": "2026-12-29",
+    "review_note": "added as Ceres"
   },
   {
     "name": "Axle Energy",
     "slug": "axle-energy",
-    "status": "pending",
+    "status": "added",
     "sector": "Energy & Climate",
     "tagline": "Coordinates household devices to balance electricity demand.",
     "founders": "Karl Bach, Archy de Berker",
@@ -1455,7 +1485,9 @@
     "website": "https://www.axle.energy",
     "our_sector": "Climate & Energy",
     "source_list": "buildlist",
-    "detected_at": "2026-12-28T05:05:00.137143+00:00"
+    "detected_at": "2026-12-28T05:05:00.137143+00:00",
+    "reviewed": "2026-12-29",
+    "review_note": "added as Axle Energy"
   },
   {
     "name": "Mach9",
@@ -1479,7 +1511,7 @@
   {
     "name": "Olympus Auto",
     "slug": "olympus-auto",
-    "status": "pending",
+    "status": "rejected",
     "sector": "Transportation",
     "tagline": "Designs electric performance cars.",
     "founders": "Eren Canarslan, Jasmine Sungu",
@@ -1493,12 +1525,14 @@
     "website": "https://olympus.auto",
     "our_sector": "Transportation",
     "source_list": "buildlist",
-    "detected_at": "2026-12-28T05:05:00.137143+00:00"
+    "detected_at": "2026-12-28T05:05:00.137143+00:00",
+    "reviewed": "2026-12-29",
+    "review_note": "Evidence bar: electric car maker (legal name Olympian Motors) with a live site, but no verified $5M+ round, top-tier investor, delivered cars or audited revenue. Its site is selling shares to the public and its \"2,950+ investors\" and \"$68M+"
   },
   {
     "name": "Novellia",
     "slug": "novellia",
-    "status": "pending",
+    "status": "rejected",
     "sector": "Bio & Health",
     "tagline": "Connects patient records for medical research.",
     "founders": "Shashi Shankar, Elliot Katz",
@@ -1512,12 +1546,14 @@
     "website": "https://www.novellia.com",
     "our_sector": "Biotech & Health",
     "source_list": "buildlist",
-    "detected_at": "2026-12-28T05:05:00.137143+00:00"
+    "detected_at": "2026-12-28T05:05:00.137143+00:00",
+    "reviewed": "2026-12-29",
+    "review_note": "screen: consumer health records"
   },
   {
     "name": "Zero RFI",
     "slug": "zero-rfi",
-    "status": "pending",
+    "status": "rejected",
     "sector": "Construction & Housing",
     "tagline": "Manages construction projects for property owners.",
     "founders": "KP Reddy",
@@ -1531,12 +1567,14 @@
     "website": "https://www.zero-rfi.com",
     "our_sector": "Housing & Construction",
     "source_list": "buildlist",
-    "detected_at": "2026-12-28T05:05:00.137143+00:00"
+    "detected_at": "2026-12-28T05:05:00.137143+00:00",
+    "reviewed": "2026-12-29",
+    "review_note": "screen: construction project management service"
   },
   {
     "name": "Leona Health",
     "slug": "leona-health",
-    "status": "pending",
+    "status": "rejected",
     "sector": "Bio & Health",
     "tagline": "Helps doctors manage patient messages.",
     "founders": "Caroline Merin, Tom Chokel, Arela Solis",
@@ -1550,7 +1588,9 @@
     "website": "https://www.leona.health",
     "our_sector": "Biotech & Health",
     "source_list": "buildlist",
-    "detected_at": "2026-12-28T05:05:00.137143+00:00"
+    "detected_at": "2026-12-28T05:05:00.137143+00:00",
+    "reviewed": "2026-12-29",
+    "review_note": "screen: doctor messaging app"
   },
   {
     "name": "Higharc",
@@ -1574,7 +1614,7 @@
   {
     "name": "Astrus",
     "slug": "astrus",
-    "status": "pending",
+    "status": "added",
     "sector": "Compute & Semiconductors",
     "tagline": "Automates analog chip layout.",
     "founders": "Brad Moon, Zeyi Wang",
@@ -1588,7 +1628,9 @@
     "website": "https://www.astrus.ai",
     "our_sector": "Chips & Semiconductors",
     "source_list": "buildlist",
-    "detected_at": "2026-12-28T05:05:00.137143+00:00"
+    "detected_at": "2026-12-28T05:05:00.137143+00:00",
+    "reviewed": "2026-12-29",
+    "review_note": "added as Astrus"
   },
   {
     "name": "SpektreWorks",
@@ -1612,7 +1654,7 @@
   {
     "name": "Atomic Factories",
     "slug": "atomic-factories",
-    "status": "pending",
+    "status": "rejected",
     "sector": "Manufacturing",
     "tagline": "Makes precision metal parts on demand with additive manufacturing.",
     "founders": "Dario Prescenzi",
@@ -1626,12 +1668,14 @@
     "website": "https://atomicfactories.com",
     "our_sector": "Robotics & Manufacturing",
     "source_list": "buildlist",
-    "detected_at": "2026-12-28T05:05:00.137143+00:00"
+    "detected_at": "2026-12-28T05:05:00.137143+00:00",
+    "reviewed": "2026-12-29",
+    "review_note": "Evidence bar: live online quoting site for metal 3D printing with one material on sale (316L stainless) and four \"coming soon\"; no funding, named customers, contracts or founder information found."
   },
   {
     "name": "BuildOps",
     "slug": "buildops",
-    "status": "pending",
+    "status": "rejected",
     "sector": "Construction & Housing",
     "tagline": "Runs field operations for commercial contractors.",
     "founders": "Alok Chanani, Steve Chew, Neeraj Mittal",
@@ -1645,12 +1689,14 @@
     "website": "https://buildops.com",
     "our_sector": "Housing & Construction",
     "source_list": "buildlist",
-    "detected_at": "2026-12-28T05:05:00.137143+00:00"
+    "detected_at": "2026-12-28T05:05:00.137143+00:00",
+    "reviewed": "2026-12-29",
+    "review_note": "screen: contractor business software"
   },
   {
     "name": "CropX",
     "slug": "cropx",
-    "status": "pending",
+    "status": "added",
     "sector": "Agriculture",
     "tagline": "Optimizes irrigation with soil sensors.",
     "founders": "Isaac Bentwich",
@@ -1664,12 +1710,14 @@
     "website": "https://cropx.com",
     "our_sector": "Robotics & Manufacturing",
     "source_list": "buildlist",
-    "detected_at": "2026-12-28T05:05:00.137143+00:00"
+    "detected_at": "2026-12-28T05:05:00.137143+00:00",
+    "reviewed": "2026-12-29",
+    "review_note": "added as CropX"
   },
   {
     "name": "Relling",
     "slug": "relling",
-    "status": "pending",
+    "status": "rejected",
     "sector": "Robotics",
     "tagline": "Deploys robot cells for high-mix manufacturing.",
     "founders": "Jai Relan, Anya Singh",
@@ -1683,15 +1731,17 @@
     "website": "https://rellingsystems.com",
     "our_sector": "Robotics & Manufacturing",
     "source_list": "buildlist",
-    "detected_at": "2026-12-28T05:05:00.137143+00:00"
+    "detected_at": "2026-12-28T05:05:00.137143+00:00",
+    "reviewed": "2026-12-29",
+    "review_note": "Evidence bar: live site and real robot work cells, but no round size, investor, named customer or contract found on its site, EDGAR or in search. A startup-directory profile that may list backers refused automated access."
   },
   {
     "name": "Synera",
     "slug": "synera",
-    "status": "pending",
+    "status": "added",
     "sector": "Manufacturing",
     "tagline": "Automates engineering design and simulation.",
-    "founders": "Moritz Maier, Sebastian M\u00f6ller-Lafore, Daniel Siegel",
+    "founders": "Moritz Maier, Sebastian Möller-Lafore, Daniel Siegel",
     "city": "Bremen, Germany",
     "metro": "Germany",
     "founded": "2018",
@@ -1702,12 +1752,14 @@
     "website": "https://www.synera.ai",
     "our_sector": "Robotics & Manufacturing",
     "source_list": "buildlist",
-    "detected_at": "2026-12-28T05:05:00.137143+00:00"
+    "detected_at": "2026-12-28T05:05:00.137143+00:00",
+    "reviewed": "2026-12-29",
+    "review_note": "added as Synera"
   },
   {
     "name": "Tacit Labs",
     "slug": "tacit-labs",
-    "status": "pending",
+    "status": "rejected",
     "sector": "Bio & Health",
     "tagline": "Builds AI models for scientific discovery and drug development.",
     "founders": "Nicole Fitzgerald, Anne Marie Droste",
@@ -1721,7 +1773,9 @@
     "website": "https://tacitlabs.co",
     "our_sector": "Biotech & Health",
     "source_list": "buildlist",
-    "detected_at": "2026-12-28T05:05:00.137143+00:00"
+    "detected_at": "2026-12-28T05:05:00.137143+00:00",
+    "reviewed": "2026-12-29",
+    "review_note": "screen: AI evaluation data for life-science models; no lab or hardware"
   },
   {
     "name": "Terminus Industrials",
@@ -1745,7 +1799,7 @@
   {
     "name": "Tulip Interfaces",
     "slug": "tulip-interfaces",
-    "status": "pending",
+    "status": "added",
     "sector": "Manufacturing",
     "tagline": "Connects factory workers with production software.",
     "founders": "Natan Linder, Rony Kubat",
@@ -1759,7 +1813,9 @@
     "website": "https://tulip.co",
     "our_sector": "Robotics & Manufacturing",
     "source_list": "buildlist",
-    "detected_at": "2026-12-28T05:05:00.137143+00:00"
+    "detected_at": "2026-12-28T05:05:00.137143+00:00",
+    "reviewed": "2026-12-29",
+    "review_note": "added as Tulip"
   },
   {
     "name": "Warp Sciences",

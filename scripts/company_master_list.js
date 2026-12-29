@@ -7,8 +7,8 @@
  * python3 scripts/sync_master_list.py (--check reports drift).
  *
  * Coverage: 100% of companies in data.js
- * Total companies: 1568
- * Last updated: 2026-12-22
+ * Total companies: 1622
+ * Last updated: 2026-12-29
  * 
  * Each company has:
  *   - name: Official company name
@@ -1656,6 +1656,61 @@ const MASTER_COMPANY_LIST = [
   { name: "Lore Space", aliases: ["LoreSpace"], sector: "space", ticker: null },
   // ─── 22 Dec 2026 sync: data.js companies the list lacked (scripts/sync_master_list.py) ───
   { name: "Impact Space Expedition & Exploration", aliases: ["ImpactSpaceExpeditionExploration"], sector: "space", ticker: null },
+  // ─── 29 Dec 2026 sync: data.js companies the list lacked (scripts/sync_master_list.py) ───
+  { name: "Ansa Biotechnologies", aliases: ["AnsaBiotechnologies"], sector: "biotech", ticker: null },
+  { name: "Laza Medical", aliases: ["LazaMedical"], sector: "biotech", ticker: null },
+  { name: "Polyphron", aliases: [], sector: "biotech", ticker: null },
+  { name: "RefleXion", aliases: [], sector: "biotech", ticker: null },
+  { name: "SonoMotion", aliases: [], sector: "biotech", ticker: null },
+  { name: "Terray Therapeutics", aliases: ["TerrayTherapeutics"], sector: "biotech", ticker: null },
+  { name: "bit.bio", aliases: ["BitBio"], sector: "biotech", ticker: null },
+  { name: "Astrus", aliases: [], sector: "chips", ticker: null },
+  { name: "Avicena", aliases: [], sector: "chips", ticker: null },
+  { name: "Ceres", aliases: [], sector: "chips", ticker: null },
+  { name: "Lucidean", aliases: [], sector: "chips", ticker: null },
+  { name: "NLM Photonics", aliases: ["NLMPhotonics"], sector: "chips", ticker: null },
+  { name: "PulpoSemi", aliases: [], sector: "chips", ticker: null },
+  { name: "Tendrils Compute", aliases: ["TendrilsCompute"], sector: "chips", ticker: null },
+  { name: "Active Surfaces", aliases: ["ActiveSurfaces"], sector: "climate", ticker: null },
+  { name: "Axle Energy", aliases: ["AxleEnergy"], sector: "climate", ticker: null },
+  { name: "Coreshell", aliases: [], sector: "climate", ticker: null },
+  { name: "FluoRok", aliases: [], sector: "climate", ticker: null },
+  { name: "Infinium", aliases: [], sector: "climate", ticker: null },
+  { name: "Ionic Mineral Technologies", aliases: ["IonicMineralTechnologies"], sector: "climate", ticker: null },
+  { name: "LionVolt", aliases: [], sector: "climate", ticker: null },
+  { name: "R3 Lithium", aliases: ["R3Lithium"], sector: "climate", ticker: null },
+  { name: "Rhinoflux", aliases: [], sector: "climate", ticker: null },
+  { name: "SenseNet", aliases: [], sector: "climate", ticker: null },
+  { name: "Solarcore", aliases: [], sector: "climate", ticker: null },
+  { name: "Suprema", aliases: [], sector: "climate", ticker: null },
+  { name: "TerraFerno", aliases: [], sector: "climate", ticker: null },
+  { name: "TerraWave Energy", aliases: ["TerraWaveEnergy"], sector: "climate", ticker: null },
+  { name: "Agon", aliases: [], sector: "defense", ticker: null },
+  { name: "Arkeus", aliases: [], sector: "defense", ticker: null },
+  { name: "Green Aero", aliases: ["GreenAero"], sector: "defense", ticker: null },
+  { name: "Sky Spy", aliases: ["SkySpy"], sector: "defense", ticker: null },
+  { name: "AliciaBots", aliases: [], sector: "ocean", ticker: null },
+  { name: "Aegiq", aliases: [], sector: "quantum", ticker: null },
+  { name: "Quantized Technologies", aliases: ["QuantizedTechnologies"], sector: "quantum", ticker: null },
+  { name: "Quint Computing", aliases: ["QuintComputing"], sector: "quantum", ticker: null },
+  { name: "Silent Waves", aliases: ["SilentWaves"], sector: "quantum", ticker: null },
+  { name: "CropX", aliases: [], sector: "robotics", ticker: null },
+  { name: "Daimon Robotics", aliases: ["DaimonRobotics"], sector: "robotics", ticker: null },
+  { name: "Dexory", aliases: [], sector: "robotics", ticker: null },
+  { name: "Novarc", aliases: [], sector: "robotics", ticker: null },
+  { name: "Persim Labs", aliases: ["PersimLabs"], sector: "robotics", ticker: null },
+  { name: "Raise Robotics", aliases: ["RaiseRobotics"], sector: "robotics", ticker: null },
+  { name: "Software Defined Automation", aliases: ["SoftwareDefinedAutomation"], sector: "robotics", ticker: null },
+  { name: "Sunrise Robotics", aliases: ["SunriseRobotics"], sector: "robotics", ticker: null },
+  { name: "Synera", aliases: [], sector: "robotics", ticker: null },
+  { name: "Tulip", aliases: [], sector: "robotics", ticker: null },
+  { name: "Astrobase", aliases: [], sector: "space", ticker: null },
+  { name: "Myriota", aliases: [], sector: "space", ticker: null },
+  { name: "Transcelestial", aliases: [], sector: "space", ticker: null },
+  { name: "Tumbleweed", aliases: [], sector: "space", ticker: null },
+  { name: "VyomIC", aliases: [], sector: "space", ticker: null },
+  { name: "Voltify", aliases: [], sector: "transportation", ticker: null },
+  { name: "VÆRIDION", aliases: ["VRIDION"], sector: "transportation", ticker: null },
 ];
 
 // ═══════════════════════════════════════════════════════════════════════════
