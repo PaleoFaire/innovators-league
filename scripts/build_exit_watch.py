@@ -44,6 +44,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import urllib.request
 import time
 import gzip
@@ -517,7 +518,10 @@ def verify_shortlist(rows: list[dict], cache: dict) -> tuple[list[dict], list[di
             keep.append(r)
     return keep, rejected
 
-UA = "Rational Optimist Society stephen@rationaloptimistsociety.com"
+# Generic on purpose: no person's name or address goes out in a request. Set
+# SEC_USER_AGENT to give SEC a real contact. data.sec.gov answered this UA on
+# 15 Dec 2026.
+UA = os.environ.get("SEC_USER_AGENT") or "research-script contact@example.com"
 
 CIK_NEW_FLOOR = 1_900_000
 
