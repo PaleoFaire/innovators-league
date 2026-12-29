@@ -682,29 +682,30 @@ def update_predictive_scores(data_js_content):
 
 
 def update_headcount_estimates(data_js_content):
-    """Update HEADCOUNT_ESTIMATES in data.js with estimated headcount from job data."""
+    """Update HEADCOUNT_ESTIMATES in data.js: open postings per company, as the jobs feed counted them.
+
+    The name is historical. Until 29 Dec 2026 each row also carried a headcount worked out from the
+    count (open roles divided by an assumed vacancy rate), that rate, a "velocity" label and a growth
+    trend. None of them was measured, so none is written. Pages do not read this block: they take
+    open roles from data/jobs_company_index.js.
+    """
     estimates = load_json("headcount_estimates_auto.json")
     if not estimates:
-        print("No headcount estimates data found, skipping...")
+        print("No open-roles data found, skipping...")
         return data_js_content
 
-    print(f"Merging {len(estimates)} headcount estimates...")
+    print(f"Merging open roles for {len(estimates)} companies...")
     today = datetime.now().strftime("%Y-%m-%d")
-    js_array = f"// Auto-calculated headcount estimates from job posting data\n"
+    js_array = f"// Open postings per company, as the jobs feed counted them\n"
     js_array += f"// Last updated: {today}\n"
+    js_array += f"// The name is historical: until 29 Dec 2026 this block carried a headcount worked out from the count.\n"
     js_array += "const HEADCOUNT_ESTIMATES = [\n"
 
     for est in estimates:
         company = est.get("company", "").replace('"', "'")
         js_array += f'  {{ company: "{company}", '
         js_array += f'openPositions: {est.get("openPositions", 0)}, '
-        js_array += f'estimatedHeadcount: {est.get("estimatedHeadcount", 0)}, '
-        js_array += f'headcountFormatted: "{est.get("headcountFormatted", "")}", '
-        js_array += f'vacancyRate: {est.get("vacancyRate", 0.07)}, '
-        js_array += f'hiringVelocity: "{est.get("hiringVelocity", "quiet")}", '
         js_array += f'sector: "{est.get("sector", "")}", '
-        js_array += f'growthTrend: "{est.get("growthTrend", "")}", '
-        js_array += f'isCurated: {"true" if est.get("isCurated") else "false"}, '
         js_array += f'lastUpdated: "{est.get("lastUpdated", today)}" }},\n'
 
     js_array += "];"
@@ -1688,9 +1689,35 @@ def update_news_feed(data_js_content):
     return data_js_content
 
 
+def score_open_postings(open_positions):
+    """The hiring part of a company's ALT_DATA_SIGNALS signal strength, from its open postings.
+
+    The bands and their scores are the ones this file has always used, kept exactly so the ranking
+    does not move: 200 or more scores 9, 20 to 49 scores 7, fewer than 5 scores 3, everything else
+    scores 5. (So 50 to 199 scores below 20 to 49. That is an old quirk, left alone here.)
+
+    Until 29 Dec 2026 the bands had names ("surging", "growing", "quiet") and the pages printed
+    them as a hiring trend. They are a count of open roles, not a trend, so the names are gone and
+    the score is used for ranking only.
+    """
+    n = open_positions if isinstance(open_positions, (int, float)) else 0
+    if n >= 200:
+        return 9
+    if 20 <= n < 50:
+        return 7
+    if n < 5:
+        return 3
+    return 5
+
+
 def update_alt_data_signals(data_js_content):
-    """Rebuild ALT_DATA_SIGNALS from auto-updated HEADCOUNT_ESTIMATES, GROWTH_SIGNALS, and news data.
-    Produces per-company signal dashboard: hiring velocity, headcount, sentiment, signal strength.
+    """Rebuild ALT_DATA_SIGNALS from open postings, GROWTH_SIGNALS and news data.
+    Produces the per-company signal rows: traffic and sentiment proxies, signal strength, key signal.
+
+    Nothing about hiring is written into a row. Until 29 Dec 2026 each row carried a
+    "hiringVelocity" label and a "headcountEstimate", both worked out from the open-postings count,
+    and a row with nothing else to say got the sentence "Hiring velocity: surging. Est. headcount:
+    25K+". Pages now read open roles from data/jobs_company_index.js.
     """
     headcount = load_json("headcount_estimates_auto.json")
     growth_signals = load_json("growth_signals_auto.json")
@@ -1708,20 +1735,14 @@ def update_alt_data_signals(data_js_content):
     # Build company profiles from multiple sources
     companies = {}
 
-    # From headcount estimates: hiring velocity, headcount
+    # From the jobs feed: open postings per company. They feed the ranking only (score_open_postings).
     for hc in (headcount or []):
         company = hc.get("company", "")
         if not company:
             continue
         companies.setdefault(company, {})
-        companies[company]["hiringVelocity"] = hc.get("hiringVelocity", "stable")
-        open_pos = hc.get("openPositions", 0)
-        est_hc = hc.get("estimatedHeadcount", 0)
-        companies[company]["headcountEstimate"] = hc.get("headcountFormatted", f"{est_hc:,}" if est_hc else "")
         companies[company]["sector"] = hc.get("sector", "")
-        # Derive signal strength from hiring velocity
-        velocity_scores = {"surging": 9, "growing": 7, "stable": 5, "quiet": 3, "declining": 2}
-        companies[company]["hiringScore"] = velocity_scores.get(hc.get("hiringVelocity", "stable"), 5)
+        companies[company]["hiringScore"] = score_open_postings(hc.get("openPositions", 0))
 
     # From growth signals: aggregate signal strength per company
     signal_counts = {}
@@ -1779,23 +1800,19 @@ def update_alt_data_signals(data_js_content):
         else:
             sentiment = "neutral"
 
+        # A row with no growth signal has no key signal. It is not given a sentence about hiring.
         key_signal = data.get("keySignal", "")
-        if not key_signal and data.get("hiringVelocity"):
-            velocity = data.get("hiringVelocity", "stable")
-            hc = data.get("headcountEstimate", "")
-            key_signal = f"Hiring velocity: {velocity}. Est. headcount: {hc}" if hc else f"Hiring velocity: {velocity}"
 
         results.append({
             "company": company,
-            "hiringVelocity": data.get("hiringVelocity", "stable"),
-            "headcountEstimate": data.get("headcountEstimate", ""),
             "webTraffic": web_traffic,
             "newsSentiment": sentiment,
             "signalStrength": signal_strength,
             "keySignal": key_signal[:200].replace('"', "'").replace("\n", " "),
         })
 
-    # Sort by signal strength descending, take top 50
+    # Sort by signal strength descending, take top 50. The sort is stable, so companies with the
+    # same strength keep the order they came in: the open-postings file's, most postings first.
     results.sort(key=lambda x: x["signalStrength"], reverse=True)
     results = results[:50]
 
@@ -1806,16 +1823,14 @@ def update_alt_data_signals(data_js_content):
     today = datetime.now().strftime("%Y-%m-%d")
     js_array = f"// Auto-calculated alternative data signals\n"
     js_array += f"// Last updated: {today}\n"
-    js_array += f"// Sources: headcount estimates, growth signals, news sentiment\n"
+    js_array += f"// Sources: open postings (ranking only), growth signals, news volume\n"
     js_array += "const ALT_DATA_SIGNALS = [\n"
 
     for s in results:
         company = s["company"].replace('"', "'")
         key_signal = s["keySignal"].replace('"', "'")
         js_array += f'  {{ company: "{company}", '
-        js_array += f'hiringVelocity: "{s["hiringVelocity"]}", '
         js_array += f'keyRoles: [], '
-        js_array += f'headcountEstimate: "{s["headcountEstimate"]}", '
         js_array += f'webTraffic: "{s["webTraffic"]}", '
         js_array += f'newsSentiment: "{s["newsSentiment"]}", '
         js_array += f'githubPresence: null, '

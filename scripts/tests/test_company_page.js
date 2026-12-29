@@ -113,14 +113,14 @@ test('no one-liner stops inside a number or on a short form', () => {
 });
 
 // ── the hiring card ──
-test('the hiring card draws no chart: we hold one estimate, not a monthly series', () => {
+test('the hiring card draws no chart: we hold today\'s count, not a monthly series', () => {
   const html = fs.readFileSync(path.join(ROOT, 'company.html'), 'utf8');
   const css = fs.readFileSync(path.join(ROOT, 'company-profile.css'), 'utf8');
   for (const [name, text] of [['company-profile.js', SRC], ['company.html', html], ['company-profile.css', css]]) {
     assert.ok(!/hiring-chart|renderHiringChart|hiringChart/.test(text), name + ' still has the hiring chart');
   }
   assert.ok(!/Math\.random|mock/i.test(SRC), 'company-profile.js makes up no data');
-  assert.ok(/id="hiring-details"/.test(html), 'the card still shows the estimate and the label');
+  assert.ok(/id="hiring-details"/.test(html), 'the card is still on the page: it shows the open roles');
 });
 
 if (!process.exitCode) console.log('ok: ' + passed + ' passed');

@@ -431,37 +431,31 @@
     container.innerHTML = html;
   }
 
+  // The hiring card says what we read: the open roles on the company's own job board, counted the
+  // way the jobs board counts them (getOpenRoles, utils.js). Until 29 Dec 2026 it showed an
+  // "employees" figure that was open roles divided by an assumed vacancy rate, and a "surging" label
+  // that only meant 200 or more open roles. Neither was measured, so neither is shown. No chart is
+  // drawn either: we hold today's count, not a monthly series.
   function renderHiringTrend(company) {
     const container = document.getElementById('hiring-details');
+    if (!container) return;
+    const open = typeof getOpenRoles === 'function' ? getOpenRoles(company.name) : null;
 
-    // Get alt data for hiring info
-    const altData = typeof ALT_DATA_SIGNALS !== 'undefined'
-      ? ALT_DATA_SIGNALS.find(a => matchesCompany(a.company, company))
-      : null;
-
-    if (!altData) {
+    if (!open) {
       container.innerHTML = '<div class="no-data"><p>No hiring data available</p></div>';
       return;
     }
 
-    // Render hiring details
-    const trendClass = altData.hiringVelocity === 'surging' ? 'hiring-trend-up' :
-                       altData.hiringVelocity === 'declining' ? 'hiring-trend-down' : 'hiring-trend-stable';
-
+    // The roles themselves are listed in the Open Roles section just below (renderOpenRoles), which
+    // shows for exactly the companies that get a count here.
     container.innerHTML = `
       <div class="hiring-details">
         <span class="hiring-stat">
-          <strong>${altData.headcountEstimate || '?'}</strong> employees
-        </span>
-        <span class="hiring-stat ${trendClass}">
-          ${getHiringIcon(altData.hiringVelocity)} ${(altData.hiringVelocity || 'unknown').toUpperCase()}
+          <strong>${open.roles.toLocaleString('en-US')}</strong> ${open.roles === 1 ? 'open role' : 'open roles'}
         </span>
       </div>
-      ${altData.keySignal ? `<p style="margin-top:12px; font-size:13px; color:var(--text-muted);">${escapeHtml(altData.keySignal)}</p>` : ''}
+      <p style="margin-top:12px; font-size:13px; color:var(--text-muted);">Read from the company\u2019s own job board. <a href="#profile-open-roles" style="color:var(--accent);">${open.roles === 1 ? 'See it below' : 'See them below'} ↓</a></p>
     `;
-
-    // No chart is drawn here. We hold one headcount estimate for a company, not a monthly series,
-    // and a line drawn from a single number would show months we never measured.
   }
 
   // ─── Open roles: live postings from the jobs board ──────────────────────
@@ -1030,11 +1024,13 @@
     // Fallback: original 4-tile display for companies without MOAT_PROFILES entry
     var patent = (typeof PATENT_INTEL !== 'undefined') ? PATENT_INTEL.find(function(p) { return matchesCompany(p.company, company) && !(p.note || '').includes('Pending manual review'); }) : null;
     var govContract = (typeof GOV_CONTRACTS !== 'undefined') ? GOV_CONTRACTS.find(function(g) { return matchesCompany(g.company, company); }) : null;
-    var altData = (typeof ALT_DATA_SIGNALS !== 'undefined') ? ALT_DATA_SIGNALS.find(function(a) { return matchesCompany(a.company, company); }) : null;
 
     var ipMoat = patent ? { value: patent.ipMoatScore + '/10', strength: patent.ipMoatScore >= 7 ? 'strong' : patent.ipMoatScore >= 5 ? 'medium' : 'weak' } : { value: '?', strength: 'weak' };
     var govMoat = govContract ? { value: govContract.totalContracts ? govContract.totalContracts + ' contracts' : 'Active', strength: 'strong' } : { value: 'None', strength: 'weak' };
-    var talentMoat = altData && altData.hiringVelocity === 'surging' ? { value: 'Surging', strength: 'strong' } : altData && altData.hiringVelocity === 'growing' ? { value: 'Growing', strength: 'medium' } : { value: 'Unknown', strength: 'weak' };
+    // The fourth tile states what we read: open roles on the company's own job board. It used to say
+    // "Surging" or "Growing", which only meant that the company had many open roles.
+    var openRoles = (typeof getOpenRoles === 'function') ? getOpenRoles(company.name) : null;
+    var hiringTile = openRoles ? { value: openRoles.roles.toLocaleString('en-US'), strength: '' } : { value: 'None read', strength: 'weak' };
 
     var supplyMoat = ['Defense & Security', 'Space & Aerospace', 'Nuclear Energy'].indexOf(company.sector) >= 0
       ? { value: 'Strategic', strength: 'strong' }
@@ -1045,7 +1041,7 @@
         '<div class="moat-item"><div class="moat-icon">\u{1F4DC}</div><div class="moat-label">IP / Patents</div><div class="moat-value ' + ipMoat.strength + '">' + ipMoat.value + '</div></div>' +
         '<div class="moat-item"><div class="moat-icon">\u{1F3DB}\uFE0F</div><div class="moat-label">Gov Contracts</div><div class="moat-value ' + govMoat.strength + '">' + govMoat.value + '</div></div>' +
         '<div class="moat-item"><div class="moat-icon">\u{1F517}</div><div class="moat-label">Supply Chain</div><div class="moat-value ' + supplyMoat.strength + '">' + supplyMoat.value + '</div></div>' +
-        '<div class="moat-item"><div class="moat-icon">\u{1F465}</div><div class="moat-label">Talent</div><div class="moat-value ' + talentMoat.strength + '">' + talentMoat.value + '</div></div>' +
+        '<div class="moat-item"><div class="moat-icon">\u{1F465}</div><div class="moat-label">Open Roles</div><div class="moat-value ' + hiringTile.strength + '">' + hiringTile.value + '</div></div>' +
       '</div>';
   }
 
@@ -1149,11 +1145,16 @@
       return;
     }
 
+    // Open roles come from the jobs board's own index, not from the ALT_DATA_SIGNALS row. The row
+    // used to carry a "hiring velocity" label that only meant the company had many open roles.
+    const open = typeof getOpenRoles === 'function' ? getOpenRoles(company.name) : null;
+    const keySignal = typeof altKeySignal === 'function' ? altKeySignal(altData) : '';
+
     container.innerHTML = `
       <div class="alt-data-grid">
         <div class="alt-data-item">
-          <div class="alt-data-label">Hiring Velocity</div>
-          <div class="alt-data-value ${altData.hiringVelocity}">${escapeHtml((altData.hiringVelocity || 'Unknown').toUpperCase())}</div>
+          <div class="alt-data-label">Open Roles</div>
+          <div class="alt-data-value">${open ? open.roles.toLocaleString('en-US') : '—'}</div>
         </div>
         <div class="alt-data-item">
           <div class="alt-data-label">Web Traffic</div>
@@ -1168,7 +1169,7 @@
           <div class="alt-data-value" style="color:var(--accent);">${escapeHtml(altData.signalStrength)}/10</div>
         </div>
       </div>
-      ${altData.keySignal ? `<p style="margin-top:12px; font-size:13px; color:var(--text-muted); padding:12px; background:var(--bg); border-radius:8px;">${escapeHtml(altData.keySignal)}</p>` : ''}
+      ${keySignal ? `<p style="margin-top:12px; font-size:13px; color:var(--text-muted); padding:12px; background:var(--bg); border-radius:8px;">${escapeHtml(keySignal)}</p>` : ''}
     `;
   }
 
@@ -2801,11 +2802,6 @@
   function getSignalIcon(signal) {
     const icons = { hot: '🔥', rising: '⚡', stealth: '👀', watch: '🔭', established: '✓' };
     return icons[signal] || '';
-  }
-
-  function getHiringIcon(velocity) {
-    const icons = { surging: '📈', growing: '↗', stable: '→', declining: '↘' };
-    return icons[velocity] || '→';
   }
 
   function getCountryFromLocation(company) {

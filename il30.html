@@ -276,14 +276,16 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="utils.js?v=20260501"></script>
+    <script src="utils.js?v=20261229"></script>
     <script src="auth.js?v=20260501"></script>
     <script src="votes.js?v=20260501"></script>
+    <!-- Open roles per company, as the jobs board read them (used by the company pop-up) -->
+    <script src="data/jobs_company_index.js?v=20261229"></script>
     <!-- data.js carries COMPANIES + INNOVATORS_LEAGUE_30 + the IL30 meta.
          The member repo uses data/il30-static.js instead; loading BOTH here
          double-declares seven consts and kills data.js evaluation entirely. -->
     <script src="data.js?v=20260822"></script>
-    <script src="app.js?v=20261015"></script>
+    <script src="app.js?v=20261229"></script>
     <script>
       // GitHub-version boot. The member site fetches COMPANIES from Tim's
       // authenticated API here; this version loads data.js directly (included

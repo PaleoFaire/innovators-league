@@ -164,9 +164,16 @@ document.addEventListener('DOMContentLoaded', function() {
       selectedCompanies.forEach(function(c) { html += '<th>' + escapeHtml(c.name) + '</th>'; });
       html += '</tr></thead><tbody>';
 
+      // Open roles are what the jobs board read (getOpenRoles, utils.js). This table used to show a
+      // "Headcount" worked out from open roles and a "Hiring Velocity" label that only meant many of them.
+      html += '<tr><td class="compare-label">Open Roles</td>';
+      selectedCompanies.forEach(function(c) {
+        var open = (typeof getOpenRoles === 'function') ? getOpenRoles(c.name) : null;
+        html += '<td>' + (open ? open.roles.toLocaleString('en-US') : '\u2014') + '</td>';
+      });
+      html += '</tr>';
+
       var altFields = [
-        { label: 'Headcount', key: 'headcountEstimate' },
-        { label: 'Hiring Velocity', key: 'hiringVelocity' },
         { label: 'Web Traffic', key: 'webTraffic' },
         { label: 'Signal Strength', key: 'signalStrength' }
       ];
