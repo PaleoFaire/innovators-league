@@ -9,6 +9,25 @@
   // Current company data
   let currentCompany = null;
 
+  // ─── firstSentence ───────────────────────────────────────────────────────
+  // The first sentence of a description, for the line under the company's name.
+  // A full stop ends the sentence only when a space and then a capital letter, a digit or an
+  // opening quote or bracket follow it (or the text ends), and the word before it is not an
+  // abbreviation or a set of initials. So "$2.2B", "U.S.", "e.g.", "Inc." and "U. Wisconsin" do
+  // not cut it short, and "raised a Series A." still ends its sentence.
+  const ABBREVIATION_BEFORE_STOP = /(?:^|[\s(\[“‘"'\/—–-])(?:(?:[A-Za-z]\.)+[A-Za-z]|U|Inc|Corp|Co|Ltd|LLC|St|Dr|Mr|Mrs|Ms|Jr|Sr|vs|No|Gen|Lt|Col|Capt|Maj|Adm|Gov|Sen|Rep|Mt|Ft|est|approx)$/;
+  function firstSentence(text) {
+    const s = String(text || '').trim();
+    const stop = /[.!?]+["'’”)\]]*(?=\s+["'“‘(\[]?[A-Z0-9$€£¥~]|\s*$)/g;
+    let m;
+    while ((m = stop.exec(s)) !== null) {
+      if (m[0][0] === '.' && ABBREVIATION_BEFORE_STOP.test(s.slice(0, m.index))) continue;
+      return s.slice(0, m.index + m[0].length);
+    }
+    return s && !/[.!?]["'’”)\]]*$/.test(s) ? s + '.' : s;
+  }
+  // ─── end firstSentence ───────────────────────────────────────────────────
+
   // Alias-aware dataset join: signal feeds sometimes use shorthand names
   // ("Anduril" for "Anduril Industries"). Delegates to the shared resolver
   // in app.js so flagship profiles stop reporting "No data on record".
@@ -145,8 +164,8 @@
       else { scoreClass = 'promising'; scoreTier = 'PROMISING'; }
     }
 
-    // Generate one-liner (first sentence of description)
-    const oneLiner = company.description ? company.description.split('.')[0] + '.' : 'Frontier technology company.';
+    // One-liner: the first sentence of the description
+    const oneLiner = company.description ? firstSentence(company.description) : 'Frontier technology company.';
 
     container.innerHTML = `
       <div class="hero-top-row">
