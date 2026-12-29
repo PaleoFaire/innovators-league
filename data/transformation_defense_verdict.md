@@ -14,6 +14,4 @@ The clearest signal isn't the VC dollars — it's the **contracts**. Anduril's $
 
 **What I'm watching:** the first big loss. We haven't yet seen a frontier prime miss a delivery, blow a safety gate, or have a $500M+ program canceled. When that happens (it will), the incumbent lobbying machine will weaponize it. The frontier needs to keep its discipline sharp through that moment — and investors need to underwrite companies with real manufacturing capacity, not just software margins.
 
-**Portfolio stance:** long Anduril, Shield AI, Saronic, Epirus, Castelion, Neros. Cautious on any frontier defense company that hasn't yet won a program of record by mid-2027. The window for startup-to-prime transitions is wide open today; it will not be in three years.
-
 — Stephen McBride, Rational Optimist Society

@@ -44,6 +44,9 @@ data/private/
 /*.md
 !/README.md
 data/ros_fund_scored.json
+data/ros_stretch_scored.json
+scripts/calc_ros_fund_top50.py
+scripts/calc_ros_stretch_top50.py
 data/action_brief*
 deliverables/
 
