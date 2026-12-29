@@ -7,6 +7,25 @@
     "common_word_names: one-word company names or name aliases that are also ordinary words or common acronyms. The deal matcher accepts one only where a name stands: not right after another capitalised word ('European Union'), never with a corporate suffix it does not own ('Union AI'), and, as a headline's first word or in a Title Case headline, only directly before the funding verb ('Built for war, Foo raises' is about Foo). scripts/sync_master_list.py prints new candidates."
   ],
   "context_guards": {
+    "Fourier": {
+      "not_if": "humanoid|\\bGR-?\\d|Fourier Intelligence|shanghai|rehab|exoskeleton",
+      "only_if": "hydrogen|electroly[sz]|energy|storage|\\bpower\\b|fourier\\.earth",
+      "note": "Ours makes modular electrolyzers and hydrogen storage in Palo Alto (fourier.earth); Fourier in Shanghai (formerly Fourier Intelligence) makes humanoid robots."
+    },
+    "Embo": {
+      "not_if": "molecular biology|\\bEMBL\\b|fellowship|life sciences?\\b|young investigator",
+      "only_if": "robot|humanoid|world model|embodied|hafner",
+      "note": "Ours builds AI models for humanoid robots (embo.com); EMBO is also the European Molecular Biology Organization."
+    },
+    "Circ": {
+      "not_if": "scooter|micromobility|\\bBird\\b",
+      "only_if": "textile|recycl|fashion|polyester|cotton|apparel|garment|fib(?:er|re)|cloth",
+      "note": "Ours recycles polycotton textiles (circ.earth); an e-scooter company bought by Bird in 2020 was also called Circ."
+    },
+    "Mundane": {
+      "only_if": "robot|teleoperat|exoskeleton|electrician|electrical work",
+      "note": "Ours builds teleoperated two-armed robots for electrical work (mundane.co)."
+    },
     "Hadrian": {
       "not_if": "\\bcyber|(?<!national )\\bsecurity\\b|\\bthreats?\\b|\\bpen-?test|penetration test|attack surface|\\bhack(?:er|ers|ing)\\b",
       "note": "hadrian.io is a Dutch security firm; ours is the Torrance precision-parts manufacturer (hadrian.co). Its $40M round was credited to ours in Oct 2026."
@@ -340,6 +359,7 @@
     "Queue", "Quilt", "Radiant", "Rainbow", "Rapid", "Rebellions", "Relativity", "Resilience", "Reveal", "Revel",
     "Runway", "Sancho", "Seabound", "Sift", "Singularity", "Skeleton", "Skyways", "Slingshot", "Span", "Specter", "Steady",
     "Stoke", "Sublime", "Substrate", "Surge", "Swan", "Synthesis", "Tempo", "Terrestrial", "Twelve", "Twenty", "Union",
-    "Until", "Uplift", "Vast", "Verse", "Vertical", "Watershed", "Yard Stick", "Zoo", "Agon", "Ceres", "Tulip", "Tumbleweed"
+    "Until", "Uplift", "Vast", "Verse", "Vertical", "Watershed", "Yard Stick", "Zoo", "Agon", "Ceres", "Tulip", "Tumbleweed",
+    "Circ", "Embo", "Fourier", "Mundane"
   ]
 }

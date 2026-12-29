@@ -7,7 +7,7 @@
  * python3 scripts/sync_master_list.py (--check reports drift).
  *
  * Coverage: 100% of companies in data.js
- * Total companies: 1622
+ * Total companies: 1655
  * Last updated: 2026-12-29
  * 
  * Each company has:
@@ -1711,6 +1711,40 @@ const MASTER_COMPANY_LIST = [
   { name: "VyomIC", aliases: [], sector: "space", ticker: null },
   { name: "Voltify", aliases: [], sector: "transportation", ticker: null },
   { name: "VÆRIDION", aliases: ["VRIDION"], sector: "transportation", ticker: null },
+  // ─── 29 Dec 2026 sync: data.js companies the list lacked (scripts/sync_master_list.py) ───
+  { name: "ANRA Technologies", aliases: ["ANRATechnologies"], sector: "autonomous", ticker: null },
+  { name: "Glydways", aliases: [], sector: "autonomous", ticker: null },
+  { name: "Hylio", aliases: [], sector: "autonomous", ticker: null },
+  { name: "Apogee Semiconductor", aliases: ["ApogeeSemiconductor"], sector: "chips", ticker: null },
+  { name: "ChipAgents", aliases: [], sector: "chips", ticker: null },
+  { name: "Nadhi AI", aliases: ["NadhiAI", "Nadhi"], sector: "chips", ticker: null },
+  { name: "Partcl", aliases: [], sector: "chips", ticker: null },
+  { name: "All Power Labs", aliases: ["AllPowerLabs"], sector: "climate", ticker: null },
+  { name: "Circ", aliases: [], sector: "climate", ticker: null },
+  { name: "Ecocem", aliases: [], sector: "climate", ticker: null },
+  { name: "Fourier", aliases: [], sector: "climate", ticker: null },
+  { name: "GeologicAI", aliases: [], sector: "climate", ticker: null },
+  { name: "Natel Energy", aliases: ["NatelEnergy"], sector: "climate", ticker: null },
+  { name: "ReSource Chemical", aliases: ["ReSourceChemical"], sector: "climate", ticker: null },
+  { name: "Reach Power", aliases: ["ReachPower"], sector: "climate", ticker: null },
+  { name: "Reactive Technologies", aliases: ["ReactiveTechnologies"], sector: "climate", ticker: null },
+  { name: "Recast Systems", aliases: ["RecastSystems"], sector: "climate", ticker: null },
+  { name: "SkyCool Systems", aliases: ["SkyCoolSystems", "SkyCool"], sector: "climate", ticker: null },
+  { name: "Sonocharge Energy", aliases: ["SonochargeEnergy", "Sonocharge"], sector: "climate", ticker: null },
+  { name: "Adyton", aliases: [], sector: "defense", ticker: null },
+  { name: "Claroty", aliases: [], sector: "defense", ticker: null },
+  { name: "Cross Domain Systems", aliases: ["CrossDomainSystems"], sector: "defense", ticker: null },
+  { name: "Rekise Marine", aliases: ["RekiseMarine"], sector: "defense", ticker: null },
+  { name: "UNMANND", aliases: [], sector: "defense", ticker: null },
+  { name: "Wild West Systems", aliases: ["WildWestSystems"], sector: "defense", ticker: null },
+  { name: "PhysicsX", aliases: [], sector: "manufacturing", ticker: null },
+  { name: "Civ Robotics", aliases: ["CivRobotics"], sector: "robotics", ticker: null },
+  { name: "Embo", aliases: [], sector: "robotics", ticker: null },
+  { name: "Guidewheel", aliases: [], sector: "robotics", ticker: null },
+  { name: "Manex AI", aliases: ["ManexAI"], sector: "robotics", ticker: null },
+  { name: "Mundane", aliases: [], sector: "robotics", ticker: null },
+  { name: "Noetive", aliases: [], sector: "robotics", ticker: null },
+  { name: "Volta Space Technologies", aliases: ["VoltaSpaceTechnologies"], sector: "space", ticker: null },
 ];
 
 // ═══════════════════════════════════════════════════════════════════════════
