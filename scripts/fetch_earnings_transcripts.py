@@ -60,7 +60,10 @@ EARNINGS_API_KEY = os.environ.get("EARNINGS_API_KEY", "").strip()
 
 API_NINJAS_URL = "https://api.api-ninjas.com/v1/earningstranscript"
 SEC_EDGAR_BASE = "https://www.sec.gov/cgi-bin/browse-edgar"
-SEC_UA = "TheInnovatorsLeague research bot stephen@riskhedge.com"
+# Generic on purpose: no person's name or address goes out in a request. Set
+# SEC_USER_AGENT to give SEC a real contact. browse-edgar answered this UA on
+# 15 Dec 2026.
+SEC_UA = os.environ.get("SEC_USER_AGENT") or "research-script contact@example.com"
 
 
 # ═══════════════════════════════════════════════════════════════════════════

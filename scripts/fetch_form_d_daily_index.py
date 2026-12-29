@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Form D — EDGAR Daily Index Sweep
+Form D — EDGAR Sweep (full-text search; formerly the daily index)
 ─────────────────────────────────────────────────────────────────────────
 Catches private fundraises the CIK map cannot see.
 
@@ -19,9 +19,11 @@ after it was built. So two-thirds of the database is invisible to our best
 signal, and every new company we add starts out invisible too.
 
 This script inverts the join. Instead of asking EDGAR about companies we know,
-it reads EDGAR's daily index — the authoritative list of every filing accepted
-that day, ~180-290 of them Form D — and asks which of those we recognise. New
-companies are covered the day they are added, with no map maintenance.
+it lists every Form D filed in the window — ~180-290 a working day — and asks
+which of those we recognise. New companies are covered the day they are added,
+with no map maintenance. The list comes from EDGAR full-text search; until
+Dec 2026 it came from the daily index, which SEC stopped publishing after
+4 Dec 2026 (see form_d_filings()).
 
 Why not just loosen the name matching
 ─────────────────────────────────────
@@ -74,12 +76,14 @@ Usage
 ─────
   python3 scripts/fetch_form_d_daily_index.py --days 3 --dry
   python3 scripts/fetch_form_d_daily_index.py --days 8 --merge
+  python3 scripts/fetch_form_d_daily_index.py --since 2026-12-01 --until 2026-12-14 --dry
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -98,12 +102,16 @@ REVIEW_OUT = DATA / "form_d_daily_review.json"
 LIVE_JSON = DATA / "form_d_filings_auto.json"
 LIVE_JS = DATA / "form_d_filings_auto.js"
 
-# SEC requires a descriptive UA with a contact address; unidentified traffic
-# gets blocked at the edge. Their published limit is 10 req/sec — we stay well
+# SEC asks scripts for a descriptive UA with a contact address; unidentified
+# traffic gets blocked at the edge. This one is generic on purpose: no
+# person's name or address goes out in a request. If SEC ever wants a real
+# contact, set SEC_USER_AGENT (a repository secret, say) rather than writing
+# one here. efts.sec.gov and the primary_doc.xml pages answered this UA on
+# 15 Dec 2026, uncompressed. Their published limit is 10 req/sec; we stay well
 # under it because a miss here is invisible and a ban is not.
 HEADERS = {
-    "User-Agent": "Rational Optimist Society stephen@rationaloptimistsociety.com",
-    "Accept-Encoding": "gzip, deflate",
+    "User-Agent": os.environ.get("SEC_USER_AGENT") or "research-script contact@example.com",
+    "Accept-Encoding": "identity",
 }
 THROTTLE = 0.15
 
@@ -203,49 +211,53 @@ def load_cik_map() -> dict:
         return {}
 
 
-def daily_index(day: datetime) -> list[dict]:
-    """Every Form D / D/A accepted on `day`. Empty on weekends and holidays."""
-    qtr = (day.month - 1) // 3 + 1
-    url = (f"https://www.sec.gov/Archives/edgar/daily-index/{day.year}/"
-           f"QTR{qtr}/form.{day.strftime('%Y%m%d')}.idx")
-    try:
-        r = requests.get(url, headers=HEADERS, timeout=30)
-    except requests.RequestException as e:
-        print(f"  {day:%Y-%m-%d}  fetch failed: {type(e).__name__}")
-        return []
-    # SEC serves 403 (not 404) for a daily index that does not exist — weekends,
-    # market holidays, and the current day before the feed is published. All
-    # three are normal, so they are silent rather than logged as failures.
-    if r.status_code in (403, 404):
-        return []
-    if r.status_code != 200:
-        print(f"  {day:%Y-%m-%d}  HTTP {r.status_code}")
-        return []
+EFTS = "https://efts.sec.gov/LATEST/search-index"
+EFTS_PAGE = 100            # hits per page, fixed by the service
+EFTS_CAP = 10000           # the service returns no hit past this offset
 
-    rows = []
-    for line in r.text.splitlines():
-        # Fixed-width: form type, company name, CIK, date filed, file name.
-        # Form type is left-justified in the first column.
-        if not (line.startswith("D ") or line.startswith("D/A ")):
-            continue
-        m = re.match(r"^(D(?:/A)?)\s+(.+?)\s{2,}(\d+)\s+(\d{8})\s+(\S+)\s*$", line)
-        if not m:
-            continue
-        form, company, cik, filed, path = m.groups()
-        rows.append({
-            "form": form,
-            "issuer_name": company.strip(),
-            "cik": cik.lstrip("0"),
-            "filed_date": f"{filed[:4]}-{filed[4:6]}-{filed[6:]}",
-            "path": path,
-        })
+
+def form_d_filings(start: datetime, end: datetime) -> list[dict]:
+    """Every Form D and D/A filed from `start` to `end`, both days included,
+    from EDGAR full-text search.
+
+    Until Dec 2026 this read the Archives daily index, form.YYYYMMDD.idx. On
+    15 Dec 2026 SEC had published none since 4 Dec, and it answers a missing
+    file with 403, so the sweep saw nothing and said nothing. Full-text search
+    was current to the day before: an empty query for form D lists every D and
+    D/A in the window, 100 a page (1,769 Ds and 899 D/As for 1-14 Dec 2026).
+    Raises when the search cannot be read, so a dead source is never mistaken
+    for a quiet week."""
+    rows, seen, offset = [], set(), 0
+    while offset < EFTS_CAP:
+        r = requests.get(EFTS, headers=HEADERS, timeout=30, params={
+            "q": "", "forms": "D", "dateRange": "custom",
+            "startdt": f"{start:%Y-%m-%d}", "enddt": f"{end:%Y-%m-%d}", "from": offset})
+        r.raise_for_status()
+        hits = r.json().get("hits") or {}
+        page = hits.get("hits") or []
+        for h in page:
+            s = h.get("_source") or {}
+            names, ciks = s.get("display_names") or [], s.get("ciks") or []
+            if (s.get("form") not in ("D", "D/A") or not names or not ciks
+                    or not s.get("adsh") or s["adsh"] in seen):
+                continue
+            seen.add(s["adsh"])
+            rows.append({
+                "form": s["form"],
+                # "Antares Nuclear, Inc.  (CIK 0001998786)" -> "Antares Nuclear, Inc."
+                "issuer_name": re.sub(r"\s*\(CIK \d+\)\s*$", "", names[0]).strip(),
+                "cik": ciks[0].lstrip("0"),
+                "filed_date": s.get("file_date", ""),
+                "accession": s["adsh"],
+            })
+        offset += len(page)
+        total = int((hits.get("total") or {}).get("value") or 0)
+        if len(page) < EFTS_PAGE or offset >= total:
+            break
+        time.sleep(THROTTLE)
+    if offset >= EFTS_CAP:
+        print(f"  stopped at {EFTS_CAP} hits; narrow the window")
     return rows
-
-
-def accession_from_path(path: str) -> str:
-    """edgar/data/2137857/0002137857-26-000002.txt -> 0002137857-26-000002"""
-    base = path.rsplit("/", 1)[-1]
-    return base[:-4] if base.endswith(".txt") else base
 
 
 def fetch_form_d_xml(cik: str, accession: str) -> dict:
@@ -286,14 +298,16 @@ def fetch_form_d_xml(cik: str, accession: str) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--days", type=int, default=8,
-                    help="calendar days of daily index to sweep")
+                    help="calendar days to sweep, ending today")
+    ap.add_argument("--since", help="first day to sweep, YYYY-MM-DD; overrides --days")
+    ap.add_argument("--until", help="last day to sweep, YYYY-MM-DD (inclusive); default today")
     ap.add_argument("--dry", action="store_true", help="write nothing")
     ap.add_argument("--merge", action="store_true",
                     help="fold live matches into form_d_filings_auto.json/.js")
     args = ap.parse_args()
 
     print("=" * 70)
-    print("Form D — EDGAR daily index sweep")
+    print("Form D — EDGAR full-text search sweep")
     print("=" * 70)
 
     companies = load_companies()
@@ -312,16 +326,19 @@ def main() -> int:
         print(f"  ({len(collisions)} stems dropped — two of our own companies share them)")
 
     # ── sweep ────────────────────────────────────────────────────────────
-    today = datetime.now(timezone.utc)
-    filings = []
-    for i in range(args.days):
-        day = today - timedelta(days=i)
-        rows = daily_index(day)
-        if rows:
-            print(f"  {day:%Y-%m-%d}  {len(rows)} Form D")
-        filings.extend(rows)
-        time.sleep(THROTTLE)
-    print(f"total Form D filings scanned: {len(filings)}")
+    def day(s):
+        return datetime.strptime(s, "%Y-%m-%d").replace(tzinfo=timezone.utc)
+    end = day(args.until) if args.until else datetime.now(timezone.utc)
+    start = day(args.since) if args.since else end - timedelta(days=args.days - 1)
+    try:
+        filings = form_d_filings(start, end)
+    except (requests.RequestException, ValueError) as e:
+        # Nothing is written, so yesterday's files stand.
+        print(f"::warning::EDGAR full-text search failed: {type(e).__name__}: {e}")
+        return 1
+    print(f"total Form D filings scanned: {len(filings)} "
+          f"({sum(f['form'] == 'D/A' for f in filings)} of them D/A), "
+          f"{start:%Y-%m-%d} to {end:%Y-%m-%d}")
 
     # ── match ────────────────────────────────────────────────────────────
     live, review = [], []
@@ -353,7 +370,7 @@ def main() -> int:
         if not company:
             continue
 
-        acc = accession_from_path(f["path"])
+        acc = f["accession"]
         detail = fetch_form_d_xml(f["cik"], acc)
         time.sleep(THROTTLE)
 
@@ -382,7 +399,7 @@ def main() -> int:
             "securities_type": detail.get("securities_type", ""),
             "related_persons": detail.get("related_persons", [])[:8],
             "is_safe": detail.get("is_safe", False),
-            "source": "edgar-daily-index",
+            "source": "edgar-full-text-search",
         }
         (live if method in ("cik", "founder") else review).append(rec)
         mark = {"cik": "CIK", "founder": "FOUNDER", "name-strict": "review"}[method]
@@ -398,7 +415,7 @@ def main() -> int:
 
     stamp = datetime.now(timezone.utc).isoformat()
     AUTO_OUT.write_text(json.dumps(
-        {"generated_at": stamp, "lookback_days": args.days,
+        {"generated_at": stamp, "lookback_days": (end - start).days + 1,
          "scanned": len(filings), "total": len(live), "filings": live}, indent=2))
     REVIEW_OUT.write_text(json.dumps(
         {"generated_at": stamp,
