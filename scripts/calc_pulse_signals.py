@@ -15,6 +15,10 @@ Signals (each carries the evidence — the counts, the titles, the locations):
   hiring_surge               open roles +30% in 4 weeks (≥10 roles)
   hiring_pullback            open roles −30% in 4 weeks (≥10 roles), excluding board checks
   board_check                ≥20 → ≤3 (or reverse) in 4 weeks — verify the board, never print as contraction
+A signal compares this week with an earlier week. Where we began to read the company's job board
+differently in between (data/pulse/reading_changes.json), no signal fires: the roles, titles and
+places that look new may only be newly read. For the same reason a factory-coming hire needs the
+company to have been on the feed the week before.
 
 Exhibits (monthly, from the latest snapshot):
   labour   posting age by class (true posting dates only: Lever, Ashby, Workable, BambooHR),
@@ -38,7 +42,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from calc_pulse import (DATA, OUT, load_companies, in_universe, capital_events, parse_jobs_js,  # noqa: E402
-                        clean_jobs, parse_state, US_STATES, sh)
+                        clean_jobs, parse_state, US_STATES, sh, reading_changes, reading_changed)
 from pulse_taxonomy import classify, is_senior_manufacturing  # noqa: E402
 
 SIG = OUT / "signals"; SIG.mkdir(exist_ok=True)
@@ -138,11 +142,18 @@ def main():
     cur_key = f"{y}-W{w:02d}"
     snaps[cur_key] = per_company(jobs_now, companies); keys = sorted(set(keys) | {cur_key})
     cur = snaps[cur_key]
+    def key_back(n_weeks):
+        return keys[max(0, len(keys) - 1 - n_weeks)]
     def back(n_weeks):
-        idx = max(0, len(keys) - 1 - n_weeks)
-        return snaps[keys[idx]]
+        return snaps[key_back(n_weeks)]
     w4, w12 = back(4), back(12)
     prev = back(1)
+    # the day each snapshot was read, to tell which comparisons span a change in our reading
+    read_changes = reading_changes()
+    snap_day = {k: weeks[k][1] for k in weeks}
+    snap_day[cur_key] = today
+    def same_reading(n, n_weeks):
+        return not reading_changed(read_changes, n, snap_day[key_back(n_weeks)], today)
 
     # ── signals ──
     # A signal fires once per (company, type, month). Re-running inside the same week is idempotent:
@@ -162,6 +173,10 @@ def main():
                         "last_capital_event": (cap.get(n) or [None])[-1]})
     for n, r in cur["roles"].items():
         r4, r12 = w4["roles"].get(n), w12["roles"].get(n)
+        if not same_reading(n, 4):
+            r4 = None
+        if not same_reading(n, 12):
+            r12 = None
         # board check first
         if r4 is not None and ((r4 >= 20 and r <= 3) or (r4 <= 3 and r >= 20)):
             emit(n, "board_check", {"roles_4w_ago": r4, "roles_now": r}); continue
@@ -170,7 +185,8 @@ def main():
         if r4 is not None and r4 >= 10 and (r4 - r) / r4 >= 0.30:
             emit(n, "hiring_pullback", {"roles_4w_ago": r4, "roles_now": r, "change_pct": round(-100 * (r4 - r) / r4, 1)})
         # first manufacturing hire: mfg now ≥1, zero in each of the prior 4 weekly snapshots
-        if cur["mfg"].get(n, 0) >= 1 and all(snaps[k]["mfg"].get(n, 0) == 0 for k in keys[-5:-1]) and all(n in snaps[k]["roles"] for k in keys[-5:-1]):
+        if (cur["mfg"].get(n, 0) >= 1 and all(snaps[k]["mfg"].get(n, 0) == 0 for k in keys[-5:-1])
+                and all(n in snaps[k]["roles"] for k in keys[-5:-1]) and same_reading(n, 4)):
             emit(n, "first_manufacturing_hire", {"manufacturing_roles_now": cur["mfg"][n], "roles_now": r})
         # production turn
         if r >= 10 and r12:
@@ -178,14 +194,14 @@ def main():
             if share_now - share_12 >= 0.15:
                 emit(n, "production_turn", {"atoms_share_now_pct": round(100 * share_now, 1), "atoms_share_12w_ago_pct": round(100 * share_12, 1), "roles_now": r})
         # senior manufacturing hire
-        if cur["senior"].get(n, 0) > prev["senior"].get(n, 0):
+        if n in prev["roles"] and same_reading(n, 1) and cur["senior"].get(n, 0) > prev["senior"].get(n, 0):
             emit(n, "senior_manufacturing_hire", {"senior_roles_now": cur["senior"][n]})
         # new location (state) — ≥2 postings there now, none in the prior 12 weekly snapshots
         prior_states = set()
         for k in keys[-13:-1]:
             prior_states |= set(snaps[k]["states"].get(n, {}).keys())
         for st, cnt in cur["states"].get(n, {}).items():
-            if cnt >= 2 and prior_states and st not in prior_states:
+            if cnt >= 2 and prior_states and st not in prior_states and same_reading(n, 12):
                 emit(n, "new_location", {"state": st, "state_name": US_STATES.get(st, st), "postings_there": cnt,
                                          "cities": [c for c in cur["cities"].get(n, {}) if c.endswith(", " + st)][:3]})
     json.dump(sorted(seen_rows), open(seen_path, "w"))
@@ -259,9 +275,10 @@ def main():
     json.dump(wages, open(OUT / f"wages_{cur_month}.json", "w"), indent=1)
 
     # ── metros ──  ("new this quarter" is judged on the constant set of companies present 12 weeks ago,
-    # so coverage growth never masquerades as expansion)
+    # so coverage growth never masquerades as expansion; a company whose board we began to read
+    # differently in those 12 weeks is left out of the set for the same reason)
     metro_now, metro_12, metro_now_const = Counter(), Counter(), Counter()
-    const_set = set(cur["cities"]) & set(w12["roles"])
+    const_set = {n for n in set(cur["cities"]) & set(w12["roles"]) if same_reading(n, 12)}
     for n, cts in cur["cities"].items():
         for ct, v in cts.items():
             metro_now[ct] += v
@@ -291,7 +308,7 @@ def main():
     if p.exists():
         for pr in json.load(open(p)):
             names = [x.get("company") for x in pr.get("portfolio", []) if x.get("company") in companies and in_universe(companies[x["company"]])]
-            on_panel = [n for n in names if n in cur["roles"] and n in w4["roles"]]
+            on_panel = [n for n in names if n in cur["roles"] and n in w4["roles"] and same_reading(n, 4)]
             if len(on_panel) < 2:
                 continue
             up = sum(1 for n in on_panel if cur["roles"][n] - w4["roles"][n] >= 3 or (w4["roles"][n] and (cur["roles"][n] - w4["roles"][n]) / w4["roles"][n] >= 0.10))

@@ -1,0 +1,60 @@
+[
+ {
+  "on": "2026-12-28",
+  "reason": "Board registry repair: boards that were not the company's own were dropped or pointed at the right board, and 22 checked boards were added. These companies' postings come from a different set of boards from this day.",
+  "companies": [
+   "Aeva Technologies",
+   "Archer Aviation",
+   "Array Labs",
+   "Atomic Industries",
+   "Blue Origin",
+   "Boston Metal",
+   "Cambium",
+   "Castelion",
+   "ClearSpace",
+   "Eon Systems",
+   "Flock Safety",
+   "Focused Energy",
+   "Generalist AI",
+   "ICON",
+   "K2 Space",
+   "Latitude",
+   "Malta",
+   "Monumental Labs",
+   "Nano Nuclear Energy",
+   "Nooks",
+   "Osmoses",
+   "Primer AI",
+   "Radiant",
+   "Resilience",
+   "Revel",
+   "SiFive",
+   "Skild AI",
+   "Slate Auto",
+   "Stegra",
+   "Stoke Space",
+   "T1 Energy (formerly FREYR Battery)",
+   "Tekever",
+   "Verne",
+   "Watershed"
+  ]
+ },
+ {
+  "on": "2026-12-28",
+  "reason": "Workday reader repair: until this day a Workday board could come back cut short and be taken for the whole board. From this day a board is read whole or not at all.",
+  "companies": [
+   "Argotec",
+   "Axiom Space",
+   "Blue Origin",
+   "Enovix",
+   "Firefly Aerospace",
+   "Inari",
+   "Polar Semiconductor",
+   "Resilience",
+   "SiFive",
+   "Sierra Space",
+   "Slate Auto",
+   "X-Energy"
+  ]
+ }
+]

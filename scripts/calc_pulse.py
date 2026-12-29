@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-The Build-Out Pulse — monthly diffusion index of the private US hard-tech cohort.  Method v1.1
+The Build-Out Pulse — monthly diffusion index of the private US hard-tech cohort.  Method v1.3
 ─────────────────────────────────────────────────────────────────────────
 Reads only data the repo already collects and turns it into one number a month.
 
@@ -14,6 +14,9 @@ Components:
   guard      a company whose count collapses ≥85% from ≥20 roles (or jumps the reverse way from ≤3)
              is treated as a board change, not a contraction: excluded from that month's panel and
              listed in board_checks_<m>.json for a human to confirm.
+  reading    a company whose job board we began to read differently between two snapshots (a board
+             row corrected, added or removed, or a reader repaired: data/pulse/reading_changes.json)
+             is held out of that comparison too. The change is in our reading, not in its hiring.
   capital    one dated event per company-month merged from the deals feed, Form D, the VC portfolio
              watcher's first-funded dates and company announcements; covered panel breadth.
   contracts  new federal awards (USAspending/SAM); covered panel breadth.
@@ -52,7 +55,7 @@ SNAP = OUT / "snapshots"
 OUT.mkdir(exist_ok=True)
 SNAP.mkdir(exist_ok=True)
 
-METHOD_VERSION = "1.2"
+METHOD_VERSION = "1.3"
 US_COUNTRY_VALUES = {"United States", "USA", "US", "United States of America"}
 UP_PCT, UP_ABS = 0.10, 3          # published thresholds — never tuned to make a month look better
 STALE_DAYS = 365                  # postings older than this are treated as ghosts
@@ -227,6 +230,31 @@ def snapshot_from_file(d):
             "sw": Counter(d.get("sw", {})), "ga": Counter(d.get("ga", {})), "other": Counter(d.get("other", {})),
             "senior": Counter(d.get("senior", {})), "states": d.get("states", {}),
             "state_atoms": Counter(d.get("state_atoms", {})), "state_sw": Counter(d.get("state_sw", {}))}
+
+
+def reading_changes(path=None):
+    """{company: [day, ...]}: the days on which we changed how we read a company's job board.
+
+    data/pulse/reading_changes.json holds [{"on": "YYYY-MM-DD", "reason": "...", "companies": [...]}]:
+    a board row corrected, added or removed, or a reader repaired. A count from before such a day
+    cannot be compared with one from after it. Add the companies here on the day a change to the
+    board registry or to a reader goes live."""
+    p = Path(path) if path else OUT / "reading_changes.json"
+    out = {}
+    if p.exists():
+        for row in json.loads(p.read_text(encoding="utf-8")):
+            for n in row.get("companies", []):
+                out.setdefault(n, []).append(row["on"])
+    return out
+
+
+def reading_changed(changes, company, after, upto):
+    """True when our reading of the company's board changed after the snapshot of day `after` and
+    by the snapshot of day `upto` ("YYYY-MM-DD"; a snapshot is the last read of its day, so a
+    change made on a snapshot's own day is already in it)."""
+    if not after or not upto:
+        return False
+    return any(after < d <= upto for d in changes.get(company, ()))
 
 
 # ─── capital & contracts ─────────────────────────────────────────────────
@@ -467,6 +495,7 @@ def main():
     if p.exists():
         for r in json.load(open(p)):
             confirmed_checks.add((r.get("company"), r.get("month")))
+    read_changes = reading_changes()
 
     first_prints = json.load(open(OUT / "first_prints.json")) if (OUT / "first_prints.json").exists() else {}
     revisions = json.load(open(OUT / "revisions.json")) if (OUT / "revisions.json").exists() else []
@@ -490,6 +519,10 @@ def main():
             if n not in p_roles:
                 continue
             a, b = p_roles[n], roles[n]
+            if reading_changed(read_changes, n, snap_dates.get(prev, ""), snap_dates.get(m, "")):
+                board_checks.append({"company": n, "month": m, "roles_prev": a, "roles_now": b, "reason": "reading change",
+                                     "status": "held out: we began reading this job board differently this month"})
+                continue
             if (a >= COLLAPSE_FROM and b <= COLLAPSE_TO) or (a <= COLLAPSE_TO and b >= COLLAPSE_FROM):
                 if (n, m) not in confirmed_checks:
                     board_checks.append({"company": n, "month": m, "roles_prev": a, "roles_now": b,

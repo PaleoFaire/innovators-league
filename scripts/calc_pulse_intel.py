@@ -18,6 +18,10 @@ the things a paying reader acts on:
   6. Pulse-to-ticker (v0)      — each bucket's diffusion beside the listed names in that bucket of the
                                  Build-Out Index. v1 replaces buckets with the Supplier Map.
 
+Every list here compares a company's count with an earlier one. Where we began to read its job board
+differently in between (data/pulse/reading_changes.json), the company is left out of that comparison:
+the change is in our reading, not in its hiring.
+
 Outputs: data/pulse/intel_<month>.json, data/pulse/studies/hiring_before_raise.md,
          data/pulse/portfolio_pulse_<month>.json; merged into data/pulse_auto.js as PULSE_DATA.intel.
 """
@@ -32,7 +36,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from calc_pulse import (DATA, OUT, SNAP, load_companies, in_universe, capital_events,  # noqa: E402
-                        contract_events, months_between, norm_domain, UP_PCT, UP_ABS)
+                        contract_events, months_between, norm_domain, UP_PCT, UP_ABS,
+                        reading_changes, reading_changed)
 
 INDEX_CONSTITUENTS = Path("/Users/stephenmcbride/Desktop/Claude/build-out-index/constituents.csv")
 INDEX_BUCKET_MAP = {   # Index buckets → Pulse buckets (v0 exposure proxy)
@@ -77,8 +82,15 @@ def main():
     roles_now, roles_prev, roles_3 = snaps[cur]["roles"], snaps[prev]["roles"], snaps[three_back]["roles"]
     senior_now, senior_prev = snaps[cur].get("senior", {}), snaps[prev].get("senior", {})
     senior_2 = snaps[months[-3]].get("senior", {}) if len(months) >= 3 else {}
-    panel = [n for n in roles_now if n in roles_prev and in_universe(companies.get(n, {"private": False, "alive": False, "bucket": None}))]
-    panel3 = [n for n in roles_now if n in roles_3 and n in companies and in_universe(companies[n])]
+    roles_2 = snaps[months[-3]]["roles"] if len(months) >= 3 else {}
+    # A count from before we changed how we read a company's job board is never compared with one
+    # from after it (data/pulse/reading_changes.json): every list below is a comparison.
+    read_changes = reading_changes()
+    def same_reading(n, m_from, m_to=None):
+        return not reading_changed(read_changes, n, snaps[m_from].get("asof", ""), snaps[m_to or cur].get("asof", ""))
+    panel = [n for n in roles_now if n in roles_prev and same_reading(n, prev)
+             and in_universe(companies.get(n, {"private": False, "alive": False, "bucket": None}))]
+    panel3 = [n for n in roles_now if n in roles_3 and same_reading(n, three_back) and n in companies and in_universe(companies[n])]
 
     def last_cap(n):
         past = [m for m in cap.get(n, []) if m <= cur]
@@ -98,7 +110,7 @@ def main():
                 n = by_domain.get(norm_domain(h.get("domain") or "")) or by_name.get((h.get("name") or "").lower())
                 if n and in_universe(companies[n]):
                     matched.add(n)
-            on_panel = [n for n in matched if n in roles_now and n in roles_prev]
+            on_panel = [n for n in matched if n in roles_now and n in roles_prev and same_reading(n, prev)]
             if len(on_panel) < 5:
                 continue
             d, up, down, n = diffusion([(roles_prev[x], roles_now[x]) for x in on_panel])
@@ -127,7 +139,9 @@ def main():
     # ── 3. About to build ──
     about_to_build = []
     for n in panel:
-        flagged = senior_now.get(n, 0) > senior_prev.get(n, 0) or senior_prev.get(n, 0) > senior_2.get(n, 0)
+        # a rise the month before counts only if the company was on the feed, read the same way, the month before that
+        rose_before = n in roles_2 and same_reading(n, months[-3], prev) and senior_prev.get(n, 0) > senior_2.get(n, 0)
+        flagged = senior_now.get(n, 0) > senior_prev.get(n, 0) or rose_before
         if flagged and roles_now[n] >= roles_prev[n]:
             about_to_build.append({"company": n, "bucket": companies[n]["bucket"], "state": companies[n].get("state", ""),
                                    "roles_prev": roles_prev[n], "roles_now": roles_now[n], "senior_roles_open": senior_now.get(n, 0),
@@ -159,6 +173,8 @@ def main():
         nxt = months[i + 1] if i + 1 < len(months) else None
         for n in r_now:
             if n not in r_3 or n not in companies or not in_universe(companies[n]) or r_3[n] < 5:
+                continue
+            if not same_reading(n, m3, m):
                 continue
             g = (r_now[n] - r_3[n]) / r_3[n]
             ev = cap.get(n, [])
