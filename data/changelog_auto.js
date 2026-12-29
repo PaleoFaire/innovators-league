@@ -3,7 +3,7 @@
 const CHANGELOG_WEEKLY = {
   "generated": "2026-12-29",
   "windowDays": 7,
-  "baselineSha": "4fc5659eb68f",
+  "baselineSha": "b06fa0e70620",
   "companiesTracked": 1553,
   "added": [
     {

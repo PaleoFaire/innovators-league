@@ -1,6 +1,7 @@
 // Auto-updated SEC filings from EDGAR
-// Last updated: 2026-12-29 08:13:43 UTC
+// Last updated: 2026-12-29 14:45:03 UTC
 const SEC_FILINGS_LIVE = [
+  { company: "Rigetti Computing", form: "8-K", date: "2026-12-29", description: "tm2632842d1_8k.htm", isIPO: false, ticker: "RGTI" },
   { company: "IonQ", form: "8-K", date: "2026-12-28", description: "bakkt-20261221.htm", isIPO: false, ticker: "IONQ" },
   { company: "Archer Aviation", form: "4", date: "2026-12-28", description: "xslF345X06/form4-12292026_011221.xml", isIPO: false, ticker: "ACHR" },
   { company: "BlackSky Technology", form: "4", date: "2026-12-22", description: "xslF345X06/wk-form4_1797977010.xml", isIPO: false, ticker: "BKSY" },
@@ -50,5 +51,4 @@ const SEC_FILINGS_LIVE = [
   { company: "Rivian", form: "8-K", date: "2026-12-09", description: "rivn-20261208.htm", isIPO: false, ticker: "RIVN" },
   { company: "Centrus Energy", form: "4", date: "2026-12-08", description: "xslF345X06/wk-form4_1796743247.xml", isIPO: false, ticker: "LEU" },
   { company: "UiPath", form: "10-Q", date: "2026-12-08", description: "path-20261031.htm", isIPO: false, ticker: "PATH" },
-  { company: "D-Wave Quantum", form: "8-K", date: "2026-12-08", description: "qbts-20261204.htm", isIPO: false, ticker: "QBTS" },
 ];

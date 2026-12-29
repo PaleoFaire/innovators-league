@@ -555,13 +555,13 @@
   },
   {
     "company": "Rainbow Robotics",
-    "valuation": "$7.8B",
-    "valuationRaw": 7815448454,
+    "valuation": "$7.9B",
+    "valuationRaw": 7865182445,
     "source": "market_cap",
     "sourceLabel": "Live market cap",
     "confidence": "high",
     "ticker": "277810.KQ",
-    "dayChange": "+0.6%",
+    "dayChange": "+0.0%",
     "sector": "",
     "stage": "Public",
     "lastUpdated": "2026-12-29"
@@ -1402,6 +1402,21 @@
     "lastUpdated": "2026-12-29"
   },
   {
+    "company": "Oxford Nanopore Technologies",
+    "valuation": "$2.8B",
+    "valuationRaw": 2813371869,
+    "source": "market_cap",
+    "sourceLabel": "Live market cap",
+    "confidence": "high",
+    "ticker": "ONT.L",
+    "dayChange": "+0.5%",
+    "sector": "Biotech & Health",
+    "stage": "Public",
+    "lastUpdated": "2026-12-29",
+    "revenueMultiple": "9.7x",
+    "revenue": "$290M"
+  },
+  {
     "company": "Xsight Labs",
     "valuation": "$2.8B",
     "valuationRaw": 2800000000.0,
@@ -1426,21 +1441,6 @@
     "sector": "Space & Aerospace",
     "stage": "Series E",
     "lastUpdated": "2026-12-29"
-  },
-  {
-    "company": "Oxford Nanopore Technologies",
-    "valuation": "$2.8B",
-    "valuationRaw": 2794225459,
-    "source": "market_cap",
-    "sourceLabel": "Live market cap",
-    "confidence": "high",
-    "ticker": "ONT.L",
-    "dayChange": "+0.7%",
-    "sector": "Biotech & Health",
-    "stage": "Public",
-    "lastUpdated": "2026-12-29",
-    "revenueMultiple": "9.6x",
-    "revenue": "$290M"
   },
   {
     "company": "Lightelligence",
@@ -3080,6 +3080,19 @@
     "lastUpdated": "2026-12-29"
   },
   {
+    "company": "DroneShield",
+    "valuation": "$967.2M",
+    "valuationRaw": 967234867,
+    "source": "market_cap",
+    "sourceLabel": "Live market cap",
+    "confidence": "high",
+    "ticker": "DRSHF",
+    "dayChange": "-2.0%",
+    "sector": "Defense & Security",
+    "stage": "Public",
+    "lastUpdated": "2026-12-29"
+  },
+  {
     "company": "Tonbo Imaging",
     "valuation": "$956M",
     "valuationRaw": 956000000.0,
@@ -3102,19 +3115,6 @@
     "ticker": null,
     "dayChange": null,
     "sector": "Biotech & Health",
-    "stage": "Public",
-    "lastUpdated": "2026-12-29"
-  },
-  {
-    "company": "DroneShield",
-    "valuation": "$932.3M",
-    "valuationRaw": 932343637,
-    "source": "market_cap",
-    "sourceLabel": "Live market cap",
-    "confidence": "high",
-    "ticker": "DRSHF",
-    "dayChange": "-2.0%",
-    "sector": "Defense & Security",
     "stage": "Public",
     "lastUpdated": "2026-12-29"
   },
@@ -3146,8 +3146,8 @@
   },
   {
     "company": "Astroscale",
-    "valuation": "$873.8M",
-    "valuationRaw": 873772923,
+    "valuation": "$874.3M",
+    "valuationRaw": 874324773,
     "source": "market_cap",
     "sourceLabel": "Live market cap",
     "confidence": "high",
@@ -3460,17 +3460,17 @@
   },
   {
     "company": "ideaForge",
-    "valuation": "$441.4M",
-    "valuationRaw": 441427749,
+    "valuation": "$444.7M",
+    "valuationRaw": 444713909,
     "source": "market_cap",
     "sourceLabel": "Live market cap",
     "confidence": "high",
     "ticker": "IDEAFORGE.NS",
-    "dayChange": "-9.0%",
+    "dayChange": "+0.8%",
     "sector": "Defense & Security",
     "stage": "Public",
     "lastUpdated": "2026-12-29",
-    "revenueMultiple": "34.0x",
+    "revenueMultiple": "34.2x",
     "revenue": "$13M"
   },
   {
@@ -3593,6 +3593,21 @@
     "lastUpdated": "2026-12-29"
   },
   {
+    "company": "ispace",
+    "valuation": "$324.1M",
+    "valuationRaw": 324125999,
+    "source": "market_cap",
+    "sourceLabel": "Live market cap",
+    "confidence": "high",
+    "ticker": "9348.T",
+    "dayChange": "+0.6%",
+    "sector": "Space & Aerospace",
+    "stage": "Public",
+    "lastUpdated": "2026-12-29",
+    "revenueMultiple": "10.1x",
+    "revenue": "$32M"
+  },
+  {
     "company": "Solid Power",
     "valuation": "$323.2M",
     "valuationRaw": 323155552,
@@ -3606,21 +3621,6 @@
     "lastUpdated": "2026-12-29",
     "revenueMultiple": "14.1x",
     "revenue": "$23M"
-  },
-  {
-    "company": "ispace",
-    "valuation": "$322.4M",
-    "valuationRaw": 322444261,
-    "source": "market_cap",
-    "sourceLabel": "Live market cap",
-    "confidence": "high",
-    "ticker": "9348.T",
-    "dayChange": "+2.3%",
-    "sector": "Space & Aerospace",
-    "stage": "Public",
-    "lastUpdated": "2026-12-29",
-    "revenueMultiple": "10.1x",
-    "revenue": "$32M"
   },
   {
     "company": "Neuromeka",

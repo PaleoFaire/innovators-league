@@ -1,10 +1,10 @@
 // Open roles per company, as the jobs feed counted them (postings)
-// Last updated: 2026-12-29 09:31:35 UTC
+// Last updated: 2026-12-29 16:55:07 UTC
 // The name is historical: until 29 Dec 2026 this file carried a headcount worked out from the count.
 const HEADCOUNT_ESTIMATES_AUTO = [
   {
     company: "SpaceX",
-    openPositions: 3630,
+    openPositions: 3628,
     sector: "space & aerospace",
     lastUpdated: "2026-12-29",
   },
@@ -22,25 +22,25 @@ const HEADCOUNT_ESTIMATES_AUTO = [
   },
   {
     company: "Anthropic",
-    openPositions: 738,
+    openPositions: 737,
     sector: "unknown",
     lastUpdated: "2026-12-29",
   },
   {
     company: "Shield AI",
-    openPositions: 726,
+    openPositions: 723,
     sector: "defense & security",
     lastUpdated: "2026-12-29",
   },
   {
     company: "Stripe",
-    openPositions: 721,
+    openPositions: 720,
     sector: "unknown",
     lastUpdated: "2026-12-29",
   },
   {
     company: "Rocket Lab",
-    openPositions: 581,
+    openPositions: 580,
     sector: "space & aerospace",
     lastUpdated: "2026-12-29",
   },
@@ -142,7 +142,7 @@ const HEADCOUNT_ESTIMATES_AUTO = [
   },
   {
     company: "Firefly Aerospace",
-    openPositions: 218,
+    openPositions: 217,
     sector: "space & aerospace",
     lastUpdated: "2026-12-29",
   },
@@ -178,13 +178,13 @@ const HEADCOUNT_ESTIMATES_AUTO = [
   },
   {
     company: "Vast",
-    openPositions: 201,
+    openPositions: 202,
     sector: "space & aerospace",
     lastUpdated: "2026-12-29",
   },
   {
     company: "Stark Defence",
-    openPositions: 200,
+    openPositions: 201,
     sector: "defense & security",
     lastUpdated: "2026-12-29",
   },
@@ -244,7 +244,7 @@ const HEADCOUNT_ESTIMATES_AUTO = [
   },
   {
     company: "Destinus",
-    openPositions: 160,
+    openPositions: 162,
     sector: "defense & security",
     lastUpdated: "2026-12-29",
   },
@@ -298,7 +298,7 @@ const HEADCOUNT_ESTIMATES_AUTO = [
   },
   {
     company: "Tenstorrent",
-    openPositions: 138,
+    openPositions: 139,
     sector: "chips & semiconductors",
     lastUpdated: "2026-12-29",
   },
@@ -333,26 +333,26 @@ const HEADCOUNT_ESTIMATES_AUTO = [
     lastUpdated: "2026-12-29",
   },
   {
-    company: "Re:Build Manufacturing",
-    openPositions: 122,
-    sector: "robotics & manufacturing",
-    lastUpdated: "2026-12-29",
-  },
-  {
-    company: "Planet Labs",
-    openPositions: 121,
-    sector: "space & aerospace",
-    lastUpdated: "2026-12-29",
-  },
-  {
     company: "Quantinuum",
     openPositions: 121,
     sector: "quantum computing",
     lastUpdated: "2026-12-29",
   },
   {
+    company: "Re:Build Manufacturing",
+    openPositions: 121,
+    sector: "robotics & manufacturing",
+    lastUpdated: "2026-12-29",
+  },
+  {
     company: "Ursa Major Technologies",
     openPositions: 121,
+    sector: "space & aerospace",
+    lastUpdated: "2026-12-29",
+  },
+  {
+    company: "Planet Labs",
+    openPositions: 119,
     sector: "space & aerospace",
     lastUpdated: "2026-12-29",
   },
@@ -406,7 +406,7 @@ const HEADCOUNT_ESTIMATES_AUTO = [
   },
   {
     company: "Muon Space",
-    openPositions: 109,
+    openPositions: 108,
     sector: "space & aerospace",
     lastUpdated: "2026-12-29",
   },
@@ -453,15 +453,15 @@ const HEADCOUNT_ESTIMATES_AUTO = [
     lastUpdated: "2026-12-29",
   },
   {
-    company: "Kairos Power",
-    openPositions: 92,
-    sector: "nuclear energy",
+    company: "Mariana Minerals",
+    openPositions: 93,
+    sector: "climate & energy",
     lastUpdated: "2026-12-29",
   },
   {
-    company: "Mariana Minerals",
+    company: "Kairos Power",
     openPositions: 92,
-    sector: "climate & energy",
+    sector: "nuclear energy",
     lastUpdated: "2026-12-29",
   },
   {
@@ -675,12 +675,6 @@ const HEADCOUNT_ESTIMATES_AUTO = [
     lastUpdated: "2026-12-29",
   },
   {
-    company: "Meter",
-    openPositions: 65,
-    sector: "unknown",
-    lastUpdated: "2026-12-29",
-  },
-  {
     company: "Tutor Intelligence",
     openPositions: 65,
     sector: "robotics & manufacturing",
@@ -696,6 +690,12 @@ const HEADCOUNT_ESTIMATES_AUTO = [
     company: "Fervo Energy",
     openPositions: 64,
     sector: "climate & energy",
+    lastUpdated: "2026-12-29",
+  },
+  {
+    company: "Meter",
+    openPositions: 64,
+    sector: "unknown",
     lastUpdated: "2026-12-29",
   },
   {
@@ -723,15 +723,15 @@ const HEADCOUNT_ESTIMATES_AUTO = [
     lastUpdated: "2026-12-29",
   },
   {
-    company: "Diamond Foundry",
-    openPositions: 59,
-    sector: "chips & semiconductors",
-    lastUpdated: "2026-12-29",
-  },
-  {
     company: "Atom Computing",
     openPositions: 58,
     sector: "quantum computing",
+    lastUpdated: "2026-12-29",
+  },
+  {
+    company: "Diamond Foundry",
+    openPositions: 58,
+    sector: "chips & semiconductors",
     lastUpdated: "2026-12-29",
   },
   {
@@ -993,12 +993,6 @@ const HEADCOUNT_ESTIMATES_AUTO = [
     lastUpdated: "2026-12-29",
   },
   {
-    company: "Scout AI",
-    openPositions: 42,
-    sector: "defense & security",
-    lastUpdated: "2026-12-29",
-  },
-  {
     company: "Upscale AI",
     openPositions: 42,
     sector: "chips & semiconductors",
@@ -1014,6 +1008,12 @@ const HEADCOUNT_ESTIMATES_AUTO = [
     company: "Mytra",
     openPositions: 41,
     sector: "robotics & manufacturing",
+    lastUpdated: "2026-12-29",
+  },
+  {
+    company: "Scout AI",
+    openPositions: 41,
+    sector: "defense & security",
     lastUpdated: "2026-12-29",
   },
   {
@@ -1143,6 +1143,12 @@ const HEADCOUNT_ESTIMATES_AUTO = [
     lastUpdated: "2026-12-29",
   },
   {
+    company: "Span",
+    openPositions: 36,
+    sector: "climate & energy",
+    lastUpdated: "2026-12-29",
+  },
+  {
     company: "Specter Aerospace",
     openPositions: 36,
     sector: "space & aerospace",
@@ -1156,18 +1162,6 @@ const HEADCOUNT_ESTIMATES_AUTO = [
   },
   {
     company: "Generalist AI",
-    openPositions: 35,
-    sector: "robotics & manufacturing",
-    lastUpdated: "2026-12-29",
-  },
-  {
-    company: "Span",
-    openPositions: 35,
-    sector: "climate & energy",
-    lastUpdated: "2026-12-29",
-  },
-  {
-    company: "Sunday Robotics",
     openPositions: 35,
     sector: "robotics & manufacturing",
     lastUpdated: "2026-12-29",
@@ -1209,12 +1203,6 @@ const HEADCOUNT_ESTIMATES_AUTO = [
     lastUpdated: "2026-12-29",
   },
   {
-    company: "Vannevar Labs",
-    openPositions: 34,
-    sector: "defense & security",
-    lastUpdated: "2026-12-29",
-  },
-  {
     company: "constellr",
     openPositions: 34,
     sector: "space & aerospace",
@@ -1246,6 +1234,12 @@ const HEADCOUNT_ESTIMATES_AUTO = [
   },
   {
     company: "SE3",
+    openPositions: 33,
+    sector: "defense & security",
+    lastUpdated: "2026-12-29",
+  },
+  {
+    company: "Vannevar Labs",
     openPositions: 33,
     sector: "defense & security",
     lastUpdated: "2026-12-29",
@@ -1311,6 +1305,12 @@ const HEADCOUNT_ESTIMATES_AUTO = [
     lastUpdated: "2026-12-29",
   },
   {
+    company: "Alpine Eagle",
+    openPositions: 31,
+    sector: "defense & security",
+    lastUpdated: "2026-12-29",
+  },
+  {
     company: "HyImpulse",
     openPositions: 31,
     sector: "space & aerospace",
@@ -1335,15 +1335,21 @@ const HEADCOUNT_ESTIMATES_AUTO = [
     lastUpdated: "2026-12-29",
   },
   {
+    company: "QuantWare",
+    openPositions: 31,
+    sector: "quantum computing",
+    lastUpdated: "2026-12-29",
+  },
+  {
     company: "Standard Subsea",
     openPositions: 31,
     sector: "ocean & maritime",
     lastUpdated: "2026-12-29",
   },
   {
-    company: "Alpine Eagle",
+    company: "Enovix",
     openPositions: 30,
-    sector: "defense & security",
+    sector: "climate & energy",
     lastUpdated: "2026-12-29",
   },
   {
@@ -1389,12 +1395,6 @@ const HEADCOUNT_ESTIMATES_AUTO = [
     lastUpdated: "2026-12-29",
   },
   {
-    company: "Enovix",
-    openPositions: 29,
-    sector: "climate & energy",
-    lastUpdated: "2026-12-29",
-  },
-  {
     company: "Freenome",
     openPositions: 29,
     sector: "biotech & health",
@@ -1413,21 +1413,27 @@ const HEADCOUNT_ESTIMATES_AUTO = [
     lastUpdated: "2026-12-29",
   },
   {
-    company: "QuantWare",
-    openPositions: 29,
-    sector: "quantum computing",
-    lastUpdated: "2026-12-29",
-  },
-  {
     company: "Solcoa",
     openPositions: 29,
     sector: "climate & energy",
     lastUpdated: "2026-12-29",
   },
   {
+    company: "Sunday Robotics",
+    openPositions: 29,
+    sector: "robotics & manufacturing",
+    lastUpdated: "2026-12-29",
+  },
+  {
     company: "Zeno Power",
     openPositions: 29,
     sector: "space & aerospace",
+    lastUpdated: "2026-12-29",
+  },
+  {
+    company: "BRINC Drones",
+    openPositions: 28,
+    sector: "defense & security",
     lastUpdated: "2026-12-29",
   },
   {
@@ -1479,12 +1485,6 @@ const HEADCOUNT_ESTIMATES_AUTO = [
     lastUpdated: "2026-12-29",
   },
   {
-    company: "BRINC Drones",
-    openPositions: 27,
-    sector: "defense & security",
-    lastUpdated: "2026-12-29",
-  },
-  {
     company: "Dyna Robotics",
     openPositions: 27,
     sector: "robotics & manufacturing",
@@ -1494,12 +1494,6 @@ const HEADCOUNT_ESTIMATES_AUTO = [
     company: "Electra.aero",
     openPositions: 27,
     sector: "transportation",
-    lastUpdated: "2026-12-29",
-  },
-  {
-    company: "Endurance Energy",
-    openPositions: 27,
-    sector: "climate & energy",
     lastUpdated: "2026-12-29",
   },
   {
@@ -1581,6 +1575,12 @@ const HEADCOUNT_ESTIMATES_AUTO = [
     lastUpdated: "2026-12-29",
   },
   {
+    company: "IQM Quantum Computers",
+    openPositions: 26,
+    sector: "quantum computing",
+    lastUpdated: "2026-12-29",
+  },
+  {
     company: "Kepler Communications",
     openPositions: 26,
     sector: "space & aerospace",
@@ -1590,12 +1590,6 @@ const HEADCOUNT_ESTIMATES_AUTO = [
     company: "Nox Metals",
     openPositions: 26,
     sector: "robotics & manufacturing",
-    lastUpdated: "2026-12-29",
-  },
-  {
-    company: "Recursion Pharmaceuticals",
-    openPositions: 26,
-    sector: "biotech & health",
     lastUpdated: "2026-12-29",
   },
   {
@@ -1617,9 +1611,9 @@ const HEADCOUNT_ESTIMATES_AUTO = [
     lastUpdated: "2026-12-29",
   },
   {
-    company: "IQM Quantum Computers",
+    company: "Endurance Energy",
     openPositions: 25,
-    sector: "quantum computing",
+    sector: "climate & energy",
     lastUpdated: "2026-12-29",
   },
   {
@@ -1641,6 +1635,12 @@ const HEADCOUNT_ESTIMATES_AUTO = [
     lastUpdated: "2026-12-29",
   },
   {
+    company: "Recursion Pharmaceuticals",
+    openPositions: 25,
+    sector: "biotech & health",
+    lastUpdated: "2026-12-29",
+  },
+  {
     company: "Array Labs",
     openPositions: 24,
     sector: "space & aerospace",
@@ -1654,12 +1654,6 @@ const HEADCOUNT_ESTIMATES_AUTO = [
   },
   {
     company: "Iambic Therapeutics",
-    openPositions: 24,
-    sector: "biotech & health",
-    lastUpdated: "2026-12-29",
-  },
-  {
-    company: "Ohalo Genetics",
     openPositions: 24,
     sector: "biotech & health",
     lastUpdated: "2026-12-29",
@@ -1710,6 +1704,12 @@ const HEADCOUNT_ESTIMATES_AUTO = [
     company: "Nuvacore",
     openPositions: 23,
     sector: "chips & semiconductors",
+    lastUpdated: "2026-12-29",
+  },
+  {
+    company: "Ohalo Genetics",
+    openPositions: 23,
+    sector: "biotech & health",
     lastUpdated: "2026-12-29",
   },
   {
@@ -1851,6 +1851,12 @@ const HEADCOUNT_ESTIMATES_AUTO = [
     lastUpdated: "2026-12-29",
   },
   {
+    company: "Rangeview",
+    openPositions: 21,
+    sector: "robotics & manufacturing",
+    lastUpdated: "2026-12-29",
+  },
+  {
     company: "Zap Energy",
     openPositions: 21,
     sector: "nuclear energy",
@@ -1902,12 +1908,6 @@ const HEADCOUNT_ESTIMATES_AUTO = [
     company: "Nudge",
     openPositions: 20,
     sector: "biotech & health",
-    lastUpdated: "2026-12-29",
-  },
-  {
-    company: "Rangeview",
-    openPositions: 20,
-    sector: "robotics & manufacturing",
     lastUpdated: "2026-12-29",
   },
   {
@@ -2061,18 +2061,6 @@ const HEADCOUNT_ESTIMATES_AUTO = [
     lastUpdated: "2026-12-29",
   },
   {
-    company: "Hubble Network",
-    openPositions: 17,
-    sector: "space & aerospace",
-    lastUpdated: "2026-12-29",
-  },
-  {
-    company: "Medra",
-    openPositions: 17,
-    sector: "biotech & health",
-    lastUpdated: "2026-12-29",
-  },
-  {
     company: "Multiply Labs",
     openPositions: 17,
     sector: "biotech & health",
@@ -2133,19 +2121,25 @@ const HEADCOUNT_ESTIMATES_AUTO = [
     lastUpdated: "2026-12-29",
   },
   {
+    company: "Hubble Network",
+    openPositions: 16,
+    sector: "space & aerospace",
+    lastUpdated: "2026-12-29",
+  },
+  {
     company: "Kunin",
     openPositions: 16,
     sector: "robotics & manufacturing",
     lastUpdated: "2026-12-29",
   },
   {
-    company: "Nomagic",
+    company: "Medra",
     openPositions: 16,
-    sector: "robotics & manufacturing",
+    sector: "biotech & health",
     lastUpdated: "2026-12-29",
   },
   {
-    company: "Outrider",
+    company: "Nomagic",
     openPositions: 16,
     sector: "robotics & manufacturing",
     lastUpdated: "2026-12-29",
@@ -2196,6 +2190,12 @@ const HEADCOUNT_ESTIMATES_AUTO = [
     company: "Manifold Bio",
     openPositions: 15,
     sector: "biotech & health",
+    lastUpdated: "2026-12-29",
+  },
+  {
+    company: "Outrider",
+    openPositions: 15,
+    sector: "robotics & manufacturing",
     lastUpdated: "2026-12-29",
   },
   {
@@ -2652,12 +2652,6 @@ const HEADCOUNT_ESTIMATES_AUTO = [
     company: "Rondo Energy",
     openPositions: 11,
     sector: "climate & energy",
-    lastUpdated: "2026-12-29",
-  },
-  {
-    company: "SiFly",
-    openPositions: 11,
-    sector: "defense & security",
     lastUpdated: "2026-12-29",
   },
   {
@@ -3585,9 +3579,21 @@ const HEADCOUNT_ESTIMATES_AUTO = [
     lastUpdated: "2026-12-29",
   },
   {
+    company: "Ironstead",
+    openPositions: 5,
+    sector: "robotics & manufacturing",
+    lastUpdated: "2026-12-29",
+  },
+  {
     company: "Lumaril",
     openPositions: 5,
     sector: "robotics & manufacturing",
+    lastUpdated: "2026-12-29",
+  },
+  {
+    company: "Mendaera",
+    openPositions: 5,
+    sector: "biotech & health",
     lastUpdated: "2026-12-29",
   },
   {
@@ -3765,21 +3771,9 @@ const HEADCOUNT_ESTIMATES_AUTO = [
     lastUpdated: "2026-12-29",
   },
   {
-    company: "Ironstead",
-    openPositions: 4,
-    sector: "robotics & manufacturing",
-    lastUpdated: "2026-12-29",
-  },
-  {
     company: "Kipu Quantum",
     openPositions: 4,
     sector: "quantum computing",
-    lastUpdated: "2026-12-29",
-  },
-  {
-    company: "Mendaera",
-    openPositions: 4,
-    sector: "biotech & health",
     lastUpdated: "2026-12-29",
   },
   {
@@ -4002,6 +3996,12 @@ const HEADCOUNT_ESTIMATES_AUTO = [
     company: "Remedy Scientific",
     openPositions: 3,
     sector: "climate & energy",
+    lastUpdated: "2026-12-29",
+  },
+  {
+    company: "SiFly",
+    openPositions: 3,
+    sector: "defense & security",
     lastUpdated: "2026-12-29",
   },
   {

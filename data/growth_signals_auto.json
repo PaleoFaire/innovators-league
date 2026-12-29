@@ -2,7 +2,7 @@
   {
     "company": "SpaceX",
     "type": "media_buzz",
-    "detail": "7 recent articles",
+    "detail": "6 recent articles",
     "strength": 4,
     "date": "2026-12-29"
   },
@@ -140,13 +140,6 @@
     "date": "2026-12-29"
   },
   {
-    "company": "Waymo",
-    "type": "news_activity",
-    "detail": "3 recent articles",
-    "strength": 2,
-    "date": "2026-12-29"
-  },
-  {
     "company": "Agility Robotics",
     "type": "news_activity",
     "detail": "1 recent article",
@@ -213,6 +206,13 @@
     "company": "TerraPower",
     "type": "news_activity",
     "detail": "1 recent article",
+    "strength": 1,
+    "date": "2026-12-29"
+  },
+  {
+    "company": "Waymo",
+    "type": "news_activity",
+    "detail": "2 recent articles",
     "strength": 1,
     "date": "2026-12-29"
   },
@@ -1739,13 +1739,6 @@
     "company": "Zipline",
     "type": "gov_traction",
     "detail": "1 contract",
-    "strength": 0,
-    "date": "2026-12-29"
-  },
-  {
-    "company": "ideaForge",
-    "type": "stock_movement",
-    "detail": "-9.0% down",
     "strength": 0,
     "date": "2026-12-29"
   },
