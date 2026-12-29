@@ -11,13 +11,13 @@
     "space": {
       "gainers": 2,
       "losers": 6,
-      "avg_change": -1.01,
+      "avg_change": -1.23,
       "count": 8
     },
     "autonomous": {
-      "gainers": 2,
-      "losers": 5,
-      "avg_change": -2.99,
+      "gainers": 3,
+      "losers": 4,
+      "avg_change": -1.68,
       "count": 7
     },
     "nuclear": {
@@ -41,7 +41,7 @@
     "biotech": {
       "gainers": 1,
       "losers": 2,
-      "avg_change": -1.06,
+      "avg_change": -1.12,
       "count": 3
     },
     "transportation": {
@@ -69,11 +69,6 @@
       3.6
     ],
     [
-      "9348.T",
-      "ispace",
-      2.29
-    ],
-    [
       "QS",
       "QuantumScape",
       1.55
@@ -82,9 +77,19 @@
       "LNZA",
       "LanzaTech",
       1.19
+    ],
+    [
+      "AUR",
+      "Aurora Innovation",
+      1.14
     ]
   ],
   "topLosers": [
+    [
+      "ASTS",
+      "AST SpaceMobile",
+      -4.78
+    ],
     [
       "QBTS",
       "D-Wave Quantum",
@@ -104,12 +109,7 @@
       "LUNR",
       "Intuitive Machines",
       -5.56
-    ],
-    [
-      "IDEAFORGE.NS",
-      "ideaForge",
-      -8.99
     ]
   ],
-  "lastUpdated": "2026-12-28 23:36:06"
+  "lastUpdated": "2026-12-29 08:47:45"
 }
