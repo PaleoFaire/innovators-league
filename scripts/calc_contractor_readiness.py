@@ -2,12 +2,14 @@
 """
 Derive CONTRACTOR_READINESS scores for each company in COMPANIES based on:
   * gov contracts tracked (SAM / SBIR / NASA / DOE)
-  * estimated headcount (from headcount_estimates_auto.json)
   * description keywords (clearance, ITAR, production heritage)
   * Frontier Index govTraction axis
 
 Output: data/contractor_readiness_auto.json
 Part of Round 7l.
+
+Until 29 Dec 2026 each row also carried an "estimatedHeadcount". It never fed the score. It was
+open roles divided by an assumed vacancy rate, not a measurement, so it is no longer written.
 """
 
 import json
@@ -100,8 +102,6 @@ def main():
 
     gc = safe_json("sam_contracts_aggregated.json") or safe_json("gov_contracts_aggregated.json") or []
     sbir = safe_json("sbir_awards_auto.json") or []
-    hc = safe_json("headcount_estimates_auto.json") or []
-    hc_by = {h.get("company"): h for h in hc}
 
     # Count contracts per company
     contract_counts = defaultdict(int)
@@ -148,10 +148,6 @@ def main():
         if readiness < 20:
             continue
 
-        # Get headcount
-        headcount = hc_by.get(name, {}).get("estimatedHeadcount", 0)
-        headcount_formatted = hc_by.get(name, {}).get("headcountFormatted", "")
-
         rows.append({
             "company": name,
             "sector": c["sector"],
@@ -165,8 +161,6 @@ def main():
                 "itar_compliant": itar,
                 "cmmc_level_3": cmmc,
             },
-            "estimatedHeadcount": headcount,
-            "headcountFormatted": headcount_formatted,
         })
 
     rows.sort(key=lambda x: -x["readinessScore"])
