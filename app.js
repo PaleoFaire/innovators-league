@@ -1459,17 +1459,20 @@ function openCompanyModal(companyName) {
     ${(() => {
       const alt = typeof ALT_DATA_SIGNALS !== 'undefined' ? ALT_DATA_SIGNALS.find(a => a.company === company.name) : null;
       if (!alt) return '';
-      const hc = { surging: '#22c55e', growing: '#60a5fa', stable: '#f59e0b', declining: '#ef4444' };
+      // Open roles are what the jobs board read (getOpenRoles, utils.js). This line used to read
+      // "SURGING (25K+)": a label that only meant many open roles, and a headcount worked out from them.
+      const open = typeof getOpenRoles === 'function' ? getOpenRoles(company.name) : null;
+      const keySignal = typeof altKeySignal === 'function' ? altKeySignal(alt) : '';
       return `
         <div class="modal-altdata">
           <h4>Alternative Signals</h4>
           <div class="modal-altdata-grid">
-            <div><span class="modal-altdata-lbl">Hiring</span><span style="color:${hc[alt.hiringVelocity] || '#6b7280'};">${(alt.hiringVelocity || '').toUpperCase()} (${alt.headcountEstimate})</span></div>
+            <div><span class="modal-altdata-lbl">Open roles</span><span>${open ? open.roles.toLocaleString('en-US') : '—'}</span></div>
             <div><span class="modal-altdata-lbl">Traffic</span><span>${(alt.webTraffic || '').toUpperCase()}</span></div>
             <div><span class="modal-altdata-lbl">Sentiment</span><span>${(alt.newsSentiment || '').toUpperCase()}</span></div>
             <div><span class="modal-altdata-lbl">Signal</span><span>${alt.signalStrength}/10</span></div>
           </div>
-          ${alt.keySignal ? `<p class="modal-altdata-signal">${alt.keySignal}</p>` : ''}
+          ${keySignal ? `<p class="modal-altdata-signal">${escapeHtml(keySignal)}</p>` : ''}
         </div>
       `;
     })()}
@@ -1610,61 +1613,46 @@ function openCompanyModal(companyName) {
     })()}
 
     ${(() => {
-      // ─── HEADCOUNT GROWTH CHART ───
-      // Uses HISTORICAL_TRACKING headcount time-series + HEADCOUNT_ESTIMATES current snapshot
+      // ─── HIRING ───
+      // What we read: the open roles on the company's own job board, counted as the jobs board counts
+      // them (getOpenRoles, utils.js). Where HISTORICAL_TRACKING holds a hand-entered headcount
+      // history, the chart is drawn from those points alone and each end is labelled with its year.
+      // Until 29 Dec 2026 this block showed "Estimated Employees", a "Vacancy Rate" and a "Hiring
+      // Velocity", and ended the chart on the estimate. The estimate was open roles divided by an
+      // assumed vacancy rate, so none of them was measured.
       const hist = typeof HISTORICAL_TRACKING !== 'undefined' ? HISTORICAL_TRACKING[company.name] : null;
-      const hcEst = typeof HEADCOUNT_ESTIMATES !== 'undefined'
-        ? HEADCOUNT_ESTIMATES.find(h => h.company === company.name)
-        : null;
+      const open = typeof getOpenRoles === 'function' ? getOpenRoles(company.name) : null;
+      const dataPoints = (hist && hist.headcount && hist.headcount.length >= 2)
+        ? hist.headcount.map(h => ({ date: h.date, count: h.count }))
+        : [];
 
-      // Need either historical headcount data or current estimate
-      if (!hist?.headcount?.length && !hcEst) return '';
+      if (!dataPoints.length && !open) return '';
 
-      const dataPoints = [];
+      const openRolesStat = open
+        ? `<div class="headcount-stat"><span class="headcount-stat-val">${open.roles.toLocaleString('en-US')}</span><span class="headcount-stat-lbl">Open Roles</span></div>`
+        : '';
+      const postingsStat = (open && open.postings > open.roles)
+        ? `<div class="headcount-stat"><span class="headcount-stat-val">${open.postings.toLocaleString('en-US')}</span><span class="headcount-stat-lbl">Postings Across Locations</span></div>`
+        : '';
+      const jobsLine = open
+        ? `<p style="margin:12px 0 0; font-size:12px; color:var(--text-muted);">Open roles are read from the company\u2019s own job board. <a href="jobs.html?company=${encodeURIComponent(company.name)}" style="color:var(--accent);">See them on the jobs board →</a></p>`
+        : '';
 
-      // Use historical time-series if available
-      if (hist && hist.headcount && hist.headcount.length >= 2) {
-        hist.headcount.forEach(h => {
-          dataPoints.push({ date: h.date, count: h.count });
-        });
-        // Add current HEADCOUNT_ESTIMATES as latest data point if newer
-        if (hcEst && hcEst.estimatedHeadcount) {
-          const lastHistDate = hist.headcount[hist.headcount.length - 1].date;
-          if (hcEst.lastUpdated > lastHistDate) {
-            dataPoints.push({ date: hcEst.lastUpdated.slice(0, 7), count: hcEst.estimatedHeadcount });
-          }
-        }
-      } else if (hcEst) {
-        // No historical data — show current snapshot with hiring velocity indicator only
-        const velocityColors = { surging: '#22c55e', rapid: '#60a5fa', growing: '#f59e0b', moderate: '#6b7280', declining: '#ef4444' };
-        const vc = velocityColors[hcEst.hiringVelocity] || '#6b7280';
+      if (!dataPoints.length) {
         return `
           <div class="modal-headcount">
-            <h4><span>👥</span> Workforce Intelligence</h4>
+            <h4><span>👥</span> Hiring</h4>
             <div class="headcount-snapshot">
               <div class="headcount-stat-main">
-                <span class="headcount-number">${hcEst.headcountFormatted}</span>
-                <span class="headcount-label">Estimated Employees</span>
+                <span class="headcount-number">${open.roles.toLocaleString('en-US')}</span>
+                <span class="headcount-label">Open Roles</span>
               </div>
-              <div class="headcount-stat">
-                <span class="headcount-stat-val">${hcEst.openPositions}</span>
-                <span class="headcount-stat-lbl">Open Roles</span>
-              </div>
-              <div class="headcount-stat">
-                <span class="headcount-stat-val" style="color:${vc};">${(hcEst.hiringVelocity || 'unknown').toUpperCase()}</span>
-                <span class="headcount-stat-lbl">Hiring Velocity</span>
-              </div>
-              <div class="headcount-stat">
-                <span class="headcount-stat-val">${(hcEst.vacancyRate * 100).toFixed(1)}%</span>
-                <span class="headcount-stat-lbl">Vacancy Rate</span>
-              </div>
-              ${hcEst.growthTrend ? `<div class="headcount-stat"><span class="headcount-stat-val" style="color:${hcEst.growthTrend.startsWith('+') ? '#22c55e' : '#ef4444'};">${hcEst.growthTrend}</span><span class="headcount-stat-lbl">Growth Trend</span></div>` : ''}
+              ${postingsStat}
             </div>
+            ${jobsLine}
           </div>
         `;
       }
-
-      if (dataPoints.length < 2) return '';
 
       // Build SVG sparkline chart
       const svgW = 460, svgH = 100, padL = 5, padR = 5, padT = 10, padB = 20;
@@ -1686,19 +1674,14 @@ function openCompanyModal(companyName) {
       const firstCount = dataPoints[0].count;
       const lastCount = dataPoints[dataPoints.length - 1].count;
       const growth = firstCount > 0 ? ((lastCount / firstCount - 1) * 100).toFixed(0) : 0;
-
-      // Current headcount estimate info
-      const currentHc = hcEst ? hcEst.estimatedHeadcount : lastCount;
-      const openRoles = hcEst ? hcEst.openPositions : 0;
-      const velocity = hcEst ? hcEst.hiringVelocity : '';
-      const velocityColors = { surging: '#22c55e', rapid: '#60a5fa', growing: '#f59e0b', moderate: '#6b7280', declining: '#ef4444' };
-      const vc = velocityColors[velocity] || '#6b7280';
+      const firstYear = dataPoints[0].date.slice(0, 4);
+      const lastYear = dataPoints[dataPoints.length - 1].date.slice(0, 4);
 
       return `
         <div class="modal-headcount">
           <h4>
-            <span>👥</span> Workforce Intelligence
-            <span class="headcount-growth" style="color:${growth > 0 ? '#22c55e' : '#ef4444'};">${growth > 0 ? '+' : ''}${growth}% total growth</span>
+            <span>👥</span> ${open ? 'Team and Hiring' : 'Team'}
+            <span class="headcount-growth" style="color:${growth > 0 ? '#22c55e' : '#ef4444'};">${growth > 0 ? '+' : ''}${growth}% from ${firstYear} to ${lastYear}</span>
           </h4>
           <div class="headcount-chart-row">
             <div class="headcount-chart-svg">
@@ -1712,19 +1695,19 @@ function openCompanyModal(companyName) {
                 <path d="${areaPath}" fill="url(#hcGrad-${company.name.replace(/[^a-zA-Z0-9]/g,'')})" />
                 <path d="${linePath}" fill="none" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
                 ${points.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.5" fill="#60a5fa" stroke="#0a0f1a" stroke-width="1.5"/>`).join('')}
-                ${points.map(p => `<text x="${p.x.toFixed(1)}" y="${(padT + chartH + 14).toFixed(1)}" text-anchor="middle" fill="rgba(255,255,255,0.4)" font-size="8" font-family="Space Grotesk,sans-serif">${p.date.slice(0,4)}</text>`).join('')}
+                ${points.map((p, i) => `<text x="${p.x.toFixed(1)}" y="${(padT + chartH + 14).toFixed(1)}" text-anchor="${i === 0 ? 'start' : i === points.length - 1 ? 'end' : 'middle'}" fill="rgba(255,255,255,0.4)" font-size="8" font-family="Space Grotesk,sans-serif">${p.date.slice(0,4)}</text>`).join('')}
               </svg>
             </div>
             <div class="headcount-stats-col">
               <div class="headcount-stat-main">
-                <span class="headcount-number">${currentHc >= 1000 ? (currentHc/1000).toFixed(1) + 'K' : currentHc.toLocaleString()}</span>
-                <span class="headcount-label">Current Team</span>
+                <span class="headcount-number">${lastCount >= 1000 ? (lastCount/1000).toFixed(1) + 'K' : lastCount.toLocaleString()}</span>
+                <span class="headcount-label">${lastYear} Team</span>
               </div>
-              ${openRoles ? `<div class="headcount-stat"><span class="headcount-stat-val">${openRoles}</span><span class="headcount-stat-lbl">Open Roles</span></div>` : ''}
-              ${velocity ? `<div class="headcount-stat"><span class="headcount-stat-val" style="color:${vc};">${velocity.toUpperCase()}</span><span class="headcount-stat-lbl">Hiring Velocity</span></div>` : ''}
-              <div class="headcount-stat"><span class="headcount-stat-val">${dataPoints[0].count.toLocaleString()}</span><span class="headcount-stat-lbl">${dataPoints[0].date.slice(0,4)} Team</span></div>
+              <div class="headcount-stat"><span class="headcount-stat-val">${firstCount.toLocaleString()}</span><span class="headcount-stat-lbl">${firstYear} Team</span></div>
+              ${openRolesStat}
             </div>
           </div>
+          ${jobsLine}
         </div>
       `;
     })()}
@@ -4917,10 +4900,14 @@ function openCompareView() {
   let dataIntelSection = '';
   const patentData = companies.map(c => typeof PATENT_INTEL !== 'undefined' ? PATENT_INTEL.find(p => p.company === c.name) : null);
   const altData = companies.map(c => typeof ALT_DATA_SIGNALS !== 'undefined' ? ALT_DATA_SIGNALS.find(a => a.company === c.name) : null);
+  // Open roles are what the jobs board read (getOpenRoles, utils.js). The row shows whenever we hold
+  // postings for one of the companies, whether or not it has a row in ALT_DATA_SIGNALS.
+  const openRoles = companies.map(c => typeof getOpenRoles === 'function' ? getOpenRoles(c.name) : null);
   const hasPatentData = patentData.some(p => p !== null);
   const hasAltData = altData.some(a => a !== null);
+  const hasOpenRoles = openRoles.some(o => o !== null);
 
-  if (hasPatentData || hasAltData) {
+  if (hasPatentData || hasAltData || hasOpenRoles) {
     dataIntelSection = `
       <div class="compare-intel-section">
         <h3 style="font-family: var(--font-display); font-size: 16px; color: var(--text-primary); margin-bottom: 16px;">Data Intelligence</h3>
@@ -4939,15 +4926,13 @@ function openCompareView() {
               }).join('')}
             </div>
           ` : ''}
-          ${hasAltData ? `
+          ${hasOpenRoles ? `
             <div class="compare-intel-row" style="display: grid; grid-template-columns: ${gridCols};">
-              <div class="compare-label">Hiring Velocity</div>
-              ${altData.map(a => {
-                if (!a) return '<div class="compare-value" style="text-align: center;">N/A</div>';
-                const hc = { surging: '#22c55e', growing: '#60a5fa', stable: '#f59e0b', declining: '#ef4444' };
-                return `<div class="compare-value" style="text-align: center; color: ${hc[a.hiringVelocity] || '#6b7280'};">${(a.hiringVelocity || '').toUpperCase()}</div>`;
-              }).join('')}
+              <div class="compare-label">Open Roles</div>
+              ${openRoles.map(open => `<div class="compare-value" style="text-align: center;">${open ? open.roles.toLocaleString('en-US') : 'N/A'}</div>`).join('')}
             </div>
+          ` : ''}
+          ${hasAltData ? `
             <div class="compare-intel-row" style="display: grid; grid-template-columns: ${gridCols};">
               <div class="compare-label">Signal Strength</div>
               ${altData.map(a => `<div class="compare-value" style="text-align: center;">${a ? a.signalStrength + '/10' : 'N/A'}</div>`).join('')}
@@ -6869,14 +6854,14 @@ function initAltData() {
   function renderAltData() {
     const sortVal = document.getElementById('alt-sort')?.value || 'strength';
     let sorted = [...ALT_DATA_SIGNALS];
+    // Hiring is the open roles the jobs board read (getOpenRoles, utils.js), not a label.
+    const openOf = s => (typeof getOpenRoles === 'function' ? getOpenRoles(s.company) : null);
+    const rolesOf = s => { const o = openOf(s); return o ? o.roles : 0; };
 
     if (sortVal === 'strength') sorted.sort((a, b) => (b.signalStrength || 0) - (a.signalStrength || 0));
-    else if (sortVal === 'hiring') {
-      const hiringOrder = { surging: 4, growing: 3, stable: 2, declining: 1 };
-      sorted.sort((a, b) => (hiringOrder[b.hiringVelocity] || 0) - (hiringOrder[a.hiringVelocity] || 0));
-    } else sorted.sort((a, b) => (a.company || '').localeCompare(b.company || ''));
+    else if (sortVal === 'hiring') sorted.sort((a, b) => rolesOf(b) - rolesOf(a));
+    else sorted.sort((a, b) => (a.company || '').localeCompare(b.company || ''));
 
-    const hiringColors = { surging: '#22c55e', growing: '#60a5fa', stable: '#f59e0b', declining: '#ef4444' };
     const trafficIcons = { up: '↑', flat: '→', down: '↓' };
     const trafficColors = { up: '#22c55e', flat: '#f59e0b', down: '#ef4444' };
     const sentimentColors = { positive: '#22c55e', mixed: '#f59e0b', neutral: '#6b7280', negative: '#ef4444' };
@@ -6884,9 +6869,8 @@ function initAltData() {
     grid.innerHTML = sorted.map(s => `
       <div class="alt-data-row" onclick="openCompanyModal('${(s.company || '').replace(/'/g, "\\'")}')">
         <div class="alt-data-company">${s.company}</div>
-        <div class="alt-data-hiring" style="color:${hiringColors[s.hiringVelocity] || '#6b7280'}">
-          ${(s.hiringVelocity || 'unknown').toUpperCase()}
-          <span class="alt-data-headcount">${s.headcountEstimate || ''}</span>
+        <div class="alt-data-hiring">
+          ${openOf(s) ? formatOpenRoles(openOf(s)) : '—'}
         </div>
         <div class="alt-data-traffic" style="color:${trafficColors[s.webTraffic] || '#6b7280'}">
           ${trafficIcons[s.webTraffic] || '?'} ${(s.webTraffic || '').toUpperCase()}
@@ -6900,7 +6884,7 @@ function initAltData() {
           </div>
           <span class="alt-signal-value">${s.signalStrength || 0}/10</span>
         </div>
-        <div class="alt-data-key-signal">${s.keySignal || ''}</div>
+        <div class="alt-data-key-signal">${typeof altKeySignal === 'function' ? escapeHtml(altKeySignal(s)) : ''}</div>
       </div>
     `).join('');
   }
@@ -9693,14 +9677,14 @@ function initAnomalyAlerts() {
         });
       }
 
-      // Check alt data signals (hiring velocity)
+      // Check alt data signals. The hiring line states the open roles the jobs board read; it
+      // used to say "Hiring velocity: surging", which only meant 200 or more open roles.
       if (typeof ALT_DATA_SIGNALS !== 'undefined') {
         const altData = ALT_DATA_SIGNALS.find(a => a.company === company.name);
         if (altData) {
-          if (altData.hiringVelocity === 'surging') {
-            signals.push({ type: 'hiring', text: `Hiring velocity: ${altData.hiringVelocity}`, impact: 'high' });
-          } else if (altData.hiringVelocity === 'growing') {
-            signals.push({ type: 'hiring', text: `Hiring velocity: ${altData.hiringVelocity}`, impact: 'medium' });
+          const open = typeof getOpenRoles === 'function' ? getOpenRoles(company.name) : null;
+          if (open && open.roles >= 20) {
+            signals.push({ type: 'hiring', text: `${formatOpenRoles(open)} on its job board`, impact: open.roles >= 200 ? 'high' : 'medium' });
           }
           if (altData.signalStrength >= 8) {
             signals.push({ type: 'momentum', text: `Signal strength: ${altData.signalStrength}/10`, impact: 'high' });

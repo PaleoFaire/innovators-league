@@ -268,6 +268,35 @@ function getAutoGlobal(name) {
   }
 }
 
+// ─── OPEN ROLES ───
+// What the jobs board read, for every page that says anything about hiring. One source:
+// data/jobs_company_index.js, written by the jobs pipeline as
+//   company -> [postings, distinct roles, newest posted, ...]
+// A role posted in several places counts once, as it does on the jobs board. Returns null when we
+// hold no postings for the company. That is not a claim that it has no openings: we may have no
+// board for it, or one we could not read.
+function getOpenRoles(companyName) {
+  var index = (typeof window !== 'undefined' && window.JOBS_COMPANY_INDEX) || null;
+  var entry = (index && companyName && Object.prototype.hasOwnProperty.call(index, companyName)) ? index[companyName] : null;
+  if (!entry || !(entry[0] > 0)) return null;
+  return { roles: entry[1] > 0 ? entry[1] : entry[0], postings: entry[0], newest: entry[2] || '' };
+}
+
+// "1,601 open roles" / "1 open role"
+function formatOpenRoles(open) {
+  if (!open) return '';
+  return open.roles.toLocaleString('en-US') + (open.roles === 1 ? ' open role' : ' open roles');
+}
+
+// The key signal of an ALT_DATA_SIGNALS row. Until 29 Dec 2026 a row with nothing else to say was
+// given the sentence "Hiring velocity: surging. Est. headcount: 25K+". Both halves came from a
+// formula (open roles divided by an assumed vacancy rate), so that sentence is never shown.
+function altKeySignal(alt) {
+  var text = (alt && alt.keySignal) ? String(alt.keySignal) : '';
+  return /^\s*Hiring velocity:/i.test(text) ? '' : text;
+}
+// ─── end OPEN ROLES ───
+
 // ─── LAZY LOAD: Predictive Scores ───
 // PREDICTIVE_SCORES is ~25MB and only needed on company.html and a few app.js
 // rankings. We extracted it into data/predictive_scores.js so it doesn't block
