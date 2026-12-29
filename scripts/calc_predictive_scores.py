@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """
 Predictive Scores Calculator for The Innovators League
+
+RETIRED 29 Dec 2026. No page loads these scores, so no workflow runs this, nothing merges its
+output, and .gitignore keeps its output files out of the repo.
+See scripts/tests/test_predictive_retired.py.
+
 Auto-generates IPO Readiness, M&A Target, Failure Risk, and Next Round predictions
 for all companies using available data sources.
 

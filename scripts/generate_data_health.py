@@ -80,7 +80,6 @@ SOURCES = [
     ("press_releases", "Press Releases", "press_releases_auto.js"),
     ("headcount_estimates", "Headcount Estimates", "headcount_estimates_auto.js"),
     ("innovator_scores", "Innovator Scores", "innovator_scores_auto.json"),
-    ("predictive_scores", "Predictive Scores", "predictive_scores_auto.json"),
     ("growth_signals", "Growth Signals", "growth_signals_auto.json"),
     ("sector_momentum", "Sector Momentum", "sector_momentum_auto.json"),
     ("valuation_benchmarks", "Valuation Benchmarks", "valuation_benchmarks_auto.json"),

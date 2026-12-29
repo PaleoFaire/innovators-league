@@ -55,3 +55,8 @@ deliverables/
 
 # Census source files for data/geo/us_places.json (scripts/build_geo_places.py); 13 MB, a person downloads them
 data/geo/src/
+
+# Predictive scores: retired 29 Dec 2026, no page loads them. GitHub Pages serves every tracked
+# file, so they stay out of the repo (scripts/tests/test_predictive_retired.py).
+data/predictive_scores.js
+data/predictive_scores_auto.json

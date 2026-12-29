@@ -159,9 +159,6 @@ jobs:
       - name: Calculate Innovator Scores (Frontier Index)
         run: python scripts/calc_innovator_scores.py
 
-      - name: Calculate Predictive Scores
-        run: python scripts/calc_predictive_scores.py
-
       - name: Estimate headcount from job data
         run: python scripts/calc_headcount_estimates.py
 

@@ -14,7 +14,6 @@ from pathlib import Path
 
 DATA_DIR = Path(__file__).parent.parent / "data"
 DATA_JS_PATH = Path(__file__).parent.parent / "data.js"
-PREDICTIVE_SCORES_PATH = Path(__file__).parent.parent / "data" / "predictive_scores.js"
 
 # ─── JS-string sanitization ───
 # JS does NOT allow unescaped line terminators inside string literals. This
@@ -549,134 +548,6 @@ def update_prev_week_scores(data_js_content):
             print(f"  Inserted PREV_WEEK_SCORES ({len(prev_scores)} companies)")
         else:
             print("  Could not find INNOVATOR_SCORES to insert after")
-
-    return data_js_content
-
-
-def update_predictive_scores(data_js_content):
-    """Update PREDICTIVE_SCORES with auto-calculated predictions.
-
-    PREDICTIVE_SCORES was extracted from data.js to data/predictive_scores.js
-    on 2026-05-14 (25MB savings on initial page load). This function now
-    reads/writes that file directly and returns data_js_content unchanged.
-    """
-    scores = load_json("predictive_scores_auto.json")
-    if not scores:
-        print("No predictive scores data found, skipping...")
-        return data_js_content
-
-    if not PREDICTIVE_SCORES_PATH.exists():
-        print(f"  predictive_scores.js not found at {PREDICTIVE_SCORES_PATH}, skipping...")
-        return data_js_content
-
-    with open(PREDICTIVE_SCORES_PATH, "r") as f:
-        ps_content = f.read()
-
-    # Read existing curated PREDICTIVE_SCORES to preserve methodology and curated entries
-    ps_match = re.search(r'const PREDICTIVE_SCORES = \{([\s\S]*?)\n\};', ps_content)
-    if not ps_match:
-        print("  PREDICTIVE_SCORES not found in data/predictive_scores.js, skipping...")
-        return data_js_content
-
-    today = datetime.now().strftime("%Y-%m-%d")
-
-    # ------------------------------------------------------------------
-    # BUG FIX (2026-07-29): dedup company entries by key, keeping the LAST
-    # (freshest) occurrence. The old code appended auto entries every run
-    # WITHOUT deduping, so each of the ~700 companies accumulated one extra
-    # copy per run. Over ~700 runs this grew predictive_scores.js to 100 MB
-    # (544,538 entries, 99.8% duplicates), which then exceeded GitHub's 100 MB
-    # hard limit and broke every push. Entries are single-line, so a
-    # keep-last-per-key pass on the combined block is safe and idempotent.
-    # ------------------------------------------------------------------
-    _entry_re = re.compile(r'^\s*"((?:[^"\\]|\\.)*)":\s*\{.*\},?\s*$')
-
-    def dedup_company_entries(block_text):
-        seen, order = {}, []
-        for raw in block_text.split("\n"):
-            line = raw.strip()
-            if not line:
-                continue
-            m = _entry_re.match(line)
-            if not m:
-                continue  # skip anything that isn't a company entry line
-            key = m.group(1)
-            if key not in seen:
-                order.append(key)
-            seen[key] = "      " + line.rstrip(",") + ","  # normalize indent + comma
-        out = [seen[k] for k in order]
-        if out:
-            out[-1] = out[-1].rstrip(",")  # no trailing comma on the last entry
-        return "\n".join(out)
-
-    # Helper to format a companies dict as JS
-    def format_companies(companies_dict):
-        if not companies_dict:
-            return ""
-        lines = []
-        for name, data in companies_dict.items():
-            name_escaped = name.replace('"', '\\"')
-            score = data.get("score", 50)
-            trend = data.get("trend", "stable")
-            analysis = data.get("analysis", "").replace('"', '\\"')
-            last_updated = data.get("lastUpdated", today)
-
-            if "factors" in data:
-                factors_parts = []
-                for fk, fv in data["factors"].items():
-                    factors_parts.append(f"{fk}: {fv}")
-                factors_str = "{ " + ", ".join(factors_parts) + " }"
-                lines.append(f'      "{name_escaped}": {{ score: {score}, trend: "{trend}", '
-                           f'factors: {factors_str}, '
-                           f'analysis: "{analysis}", lastUpdated: "{last_updated}" }},')
-            elif "runway" in data:
-                runway = data.get("runway", "Unknown")
-                lines.append(f'      "{name_escaped}": {{ score: {score}, trend: "{trend}", '
-                           f'runway: "{runway}", '
-                           f'analysis: "{analysis}", lastUpdated: "{last_updated}" }},')
-            elif "predictedTiming" in data:
-                timing = data.get("predictedTiming") or "TBD"
-                confidence = data.get("confidence", 50)
-                size = (data.get("predictedSize") or "TBD").replace('"', '\\"')
-                val = (data.get("predictedValuation") or "TBD").replace('"', '\\"')
-                catalyst = (data.get("catalyst") or "").replace('"', '\\"')
-                lines.append(f'      "{name_escaped}": {{ predictedTiming: "{timing}", '
-                           f'confidence: {confidence}, predictedSize: "{size}", '
-                           f'predictedValuation: "{val}", likelyInvestors: [], '
-                           f'catalyst: "{catalyst}", lastUpdated: "{last_updated}" }},')
-            else:
-                lines.append(f'      "{name_escaped}": {{ score: {score}, trend: "{trend}", '
-                           f'analysis: "{analysis}", lastUpdated: "{last_updated}" }},')
-        return "\n".join(lines)
-
-    # Merge auto scores with curated (curated already excluded from auto output)
-    # We need to inject auto companies into each category's companies block
-    categories = ["ipoReadiness", "maTarget", "failureRisk", "nextRound"]
-
-    for category in categories:
-        auto_companies = scores.get(category, {})
-        if not auto_companies:
-            continue
-
-        auto_js = format_companies(auto_companies)
-        if not auto_js:
-            continue
-
-        # Find the companies: { ... } block for this category and append auto entries
-        cat_pattern = rf'({category}:\s*\{{[\s\S]*?companies:\s*\{{)([\s\S]*?)(\n\s*\}}\s*\}})'
-        cat_match = re.search(cat_pattern, ps_content)
-        if cat_match:
-            existing = cat_match.group(2).rstrip().rstrip(",")
-            combined = existing + ",\n" + auto_js if existing.strip() else auto_js
-            combined = dedup_company_entries(combined)  # FIX: keep-last-per-key, prevents unbounded growth
-            replacement = cat_match.group(1) + "\n" + combined + cat_match.group(3)
-            ps_content = ps_content[:cat_match.start()] + replacement + ps_content[cat_match.end():]
-            print(f"  Updated {category}: +{len(auto_companies)} auto entries")
-
-    # Write the updated chunk back
-    with open(PREDICTIVE_SCORES_PATH, "w") as f:
-        f.write(ps_content)
-    print(f"  Wrote data/predictive_scores.js ({len(ps_content):,} bytes)")
 
     return data_js_content
 
@@ -2993,7 +2864,9 @@ def main():
     data_js_content = update_valuation_benchmarks(data_js_content)
     data_js_content = update_innovator_scores(data_js_content)
     data_js_content = update_prev_week_scores(data_js_content)
-    data_js_content = update_predictive_scores(data_js_content)
+    # The predictive scores are retired (29 Dec 2026): no page loads them, so nothing writes
+    # them any more and .gitignore keeps the files out. See
+    # scripts/tests/test_predictive_retired.py before bringing any of it back.
     data_js_content = update_headcount_estimates(data_js_content)
     data_js_content = update_sam_contracts(data_js_content)
     data_js_content = update_trade_data(data_js_content)
