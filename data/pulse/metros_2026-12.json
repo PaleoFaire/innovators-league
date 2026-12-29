@@ -1,36 +1,30 @@
 {
  "month": "2026-12",
- "constant_set_size": 262,
+ "constant_set_size": 257,
  "top": [
   {
    "metro": "Costa Mesa, CA",
-   "postings": 1383,
+   "postings": 1381,
    "companies": 2,
    "postings_12w_ago": 0
   },
   {
    "metro": "Los Angeles, CA",
-   "postings": 1054,
+   "postings": 1055,
    "companies": 32,
    "postings_12w_ago": 475
   },
   {
    "metro": "Austin, TX",
-   "postings": 988,
+   "postings": 987,
    "companies": 43,
    "postings_12w_ago": 314
   },
   {
    "metro": "El Segundo, CA",
-   "postings": 648,
+   "postings": 643,
    "companies": 20,
    "postings_12w_ago": 456
-  },
-  {
-   "metro": "Torrance, CA",
-   "postings": 638,
-   "companies": 8,
-   "postings_12w_ago": 393
   },
   {
    "metro": "San Francisco, CA",
@@ -39,14 +33,20 @@
    "postings_12w_ago": 677
   },
   {
+   "metro": "Torrance, CA",
+   "postings": 637,
+   "companies": 8,
+   "postings_12w_ago": 393
+  },
+  {
    "metro": "Long Beach, CA",
-   "postings": 582,
+   "postings": 576,
    "companies": 11,
    "postings_12w_ago": 259
   },
   {
    "metro": "Mountain View, CA",
-   "postings": 522,
+   "postings": 519,
    "companies": 18,
    "postings_12w_ago": 203
   },
@@ -58,33 +58,27 @@
   },
   {
    "metro": "Denver, CO",
-   "postings": 484,
-   "companies": 19,
+   "postings": 485,
+   "companies": 20,
    "postings_12w_ago": 122
   },
   {
    "metro": "Seattle, WA",
-   "postings": 444,
+   "postings": 445,
    "companies": 22,
    "postings_12w_ago": 82
   },
   {
    "metro": "San Jose, CA",
-   "postings": 399,
+   "postings": 396,
    "companies": 12,
    "postings_12w_ago": 189
   },
   {
    "metro": "Houston, TX",
-   "postings": 320,
+   "postings": 317,
    "companies": 18,
    "postings_12w_ago": 85
-  },
-  {
-   "metro": "Santa Clara, CA",
-   "postings": 265,
-   "companies": 15,
-   "postings_12w_ago": 66
   },
   {
    "metro": "Boston, MA",
@@ -93,32 +87,38 @@
    "postings_12w_ago": 85
   },
   {
+   "metro": "Santa Clara, CA",
+   "postings": 264,
+   "companies": 15,
+   "postings_12w_ago": 66
+  },
+  {
    "metro": "Huntsville, AL",
-   "postings": 255,
-   "companies": 10,
+   "postings": 254,
+   "companies": 9,
    "postings_12w_ago": 20
   },
   {
    "metro": "Huntington Beach, CA",
-   "postings": 195,
+   "postings": 194,
    "companies": 3,
    "postings_12w_ago": 153
   },
   {
    "metro": "Dallas, TX",
-   "postings": 191,
+   "postings": 189,
    "companies": 11,
    "postings_12w_ago": 16
   },
   {
    "metro": "South San Francisco, CA",
-   "postings": 187,
+   "postings": 185,
    "companies": 6,
    "postings_12w_ago": 284
   },
   {
    "metro": "San Mateo, CA",
-   "postings": 186,
+   "postings": 185,
    "companies": 3,
    "postings_12w_ago": 0
   },
@@ -130,13 +130,13 @@
   },
   {
    "metro": "Westminster, CO",
-   "postings": 181,
+   "postings": 180,
    "companies": 1,
    "postings_12w_ago": 0
   },
   {
    "metro": "Somerville, MA",
-   "postings": 173,
+   "postings": 174,
    "companies": 5,
    "postings_12w_ago": 5
   },
@@ -148,21 +148,21 @@
   },
   {
    "metro": "San Carlos, CA",
-   "postings": 159,
+   "postings": 160,
    "companies": 5,
    "postings_12w_ago": 38
   },
   {
-   "metro": "Washington, WA",
-   "postings": 158,
-   "companies": 22,
-   "postings_12w_ago": 42
-  },
-  {
    "metro": "Arlington, VA",
-   "postings": 152,
+   "postings": 157,
    "companies": 9,
    "postings_12w_ago": 18
+  },
+  {
+   "metro": "Washington, WA",
+   "postings": 156,
+   "companies": 22,
+   "postings_12w_ago": 42
   },
   {
    "metro": "San Diego, CA",
@@ -171,47 +171,19 @@
    "postings_12w_ago": 13
   },
   {
-   "metro": "Sunnyvale, CA",
-   "postings": 148,
-   "companies": 8,
-   "postings_12w_ago": 29
-  },
-  {
    "metro": "Ashville, OH",
    "postings": 148,
    "companies": 1,
    "postings_12w_ago": 0
+  },
+  {
+   "metro": "Sunnyvale, CA",
+   "postings": 148,
+   "companies": 8,
+   "postings_12w_ago": 29
   }
  ],
  "new_this_quarter": [
-  {
-   "metro": "Centennial, CO",
-   "postings": 81,
-   "companies": [
-    "Sierra Space"
-   ]
-  },
-  {
-   "metro": "Louisville, CO",
-   "postings": 72,
-   "companies": [
-    "Sierra Space"
-   ]
-  },
-  {
-   "metro": "Warsaw, IN",
-   "postings": 47,
-   "companies": [
-    "Slate Auto"
-   ]
-  },
-  {
-   "metro": "Troy, MI",
-   "postings": 23,
-   "companies": [
-    "Slate Auto"
-   ]
-  },
   {
    "metro": "Pittsburgh, PA",
    "postings": 14,
@@ -224,13 +196,6 @@
    "postings": 12,
    "companies": [
     "The Nuclear Company"
-   ]
-  },
-  {
-   "metro": "Middleton, WI",
-   "postings": 9,
-   "companies": [
-    "Sierra Space"
    ]
   },
   {

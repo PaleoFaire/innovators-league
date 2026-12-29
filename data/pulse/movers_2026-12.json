@@ -2,14 +2,6 @@
  "month": "2026-12",
  "up": [
   {
-   "company": "Axiom Space",
-   "bucket": "Space & Aerospace",
-   "roles_prev": 40,
-   "roles_now": 235,
-   "change": 195,
-   "change_pct": 487.5
-  },
-  {
    "company": "Rangeview",
    "bucket": "Manufacturing & Materials",
    "roles_prev": 7,
@@ -80,6 +72,14 @@
    "roles_now": 9,
    "change": 4,
    "change_pct": 80.0
+  },
+  {
+   "company": "Outrider",
+   "bucket": "Autonomy & Robotics",
+   "roles_prev": 9,
+   "roles_now": 16,
+   "change": 7,
+   "change_pct": 77.8
   }
  ],
  "down": [
@@ -142,13 +142,13 @@
   "Neurophos",
   "Outrider",
   "Overland AI",
-  "Panthalassa",
   "Path Robotics",
   "Persona AI",
   "Portal Space Systems",
   "Relativity Space",
   "Skydio",
   "Standard Bots",
+  "Urban Sky",
   "Ursa Major Technologies",
   "Valar Atomics",
   "Xona Space Systems"
