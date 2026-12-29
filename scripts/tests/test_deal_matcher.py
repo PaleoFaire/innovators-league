@@ -443,6 +443,29 @@ def test_icarus_robotics_is_not_the_stratospheric_icarus():
     check(company("Icarus raises $12M for its solar-powered stratospheric aircraft"), "Icarus", "the aircraft maker still matches")
 
 
+def test_fund_lists_take_deals_and_holdings_whatever_their_length():
+    import merge_data as md
+    many = ", ".join(f'"Holding Number {n}"' for n in range(120))
+    data = ('const COMPANIES = [\n  { name: "Rocketco" },\n  { name: "Fuelco" },\n  { name: "Drillco" }\n];\n'
+            'const VC_FIRMS = [\n  {\n    name: "Andreessen Horowitz",\n    shortName: "a16z",\n    portfolioCompanies: [' + many + ']\n  },\n'
+            '  {\n    name: "Khosla Ventures",\n    shortName: "KV",\n    portfolioCompanies: ["Fuelco"]\n  }\n];\nconst OTHER = [];\n')
+    feed = {"deals_auto.json": [
+                {"investor": "Andreessen Horowitz", "company": "Rocketco", "headline": "Rocketco raises"},
+                {"investor": "Khosla Ventures", "company": "Drillco", "headline": "Drillco raises"},
+                {"investor": "Khosla Ventures", "company": "Rocketco", "headline": ""}],
+            "vc_portfolio_changes.json": [{"vc": "a16z", "company": "Fuelco"}, {"vc": "a16z", "company": "Untracked Co"}]}
+    saved, md.load_json = md.load_json, lambda name, *a, **k: feed.get(name)
+    try:
+        out = md.update_vc_portfolios(data)
+    finally:
+        md.load_json = saved
+    a16z, kv = out.split('shortName: "KV"')
+    assert '"Rocketco"' in a16z.split('shortName: "a16z"')[1] and '"Fuelco"' in a16z.split('shortName: "a16z"')[1], "a long list still grows"
+    assert "Untracked Co" not in out, "only companies we hold are listed"
+    assert '"Drillco"' in kv, "Khosla's deals reach Khosla"
+    assert '"Rocketco"' not in kv, "a deal with no source headline is ignored"
+
+
 if __name__ == "__main__":
     tests = [(n, f) for n, f in list(globals().items()) if n.startswith("test_") and callable(f)]
     failed = 0

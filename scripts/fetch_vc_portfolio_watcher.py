@@ -259,9 +259,46 @@ FUNDS = {
                     urls=["https://vvyks1bt.api.sanity.io/v2021-10-21/data/query/production"],
                     discover=True,
                     note="Finn Murphy's NYC early-stage fund (added 18 Dec 2026); public Sanity dataset, 44 cos then, about half vertical-AI software"),
-    # Not readable without a browser (JS-only pages), kept here so the gap is
-    # on record: General Catalyst, DCVC, Breakthrough Energy, Initialized,
-    # Interlagos, Point72 Ventures (TLS 1.0 only).
+    # Added 29 Dec 2026: the funds on the investors page that nothing was reading, plus
+    # Accel, GV and Index. All generalists or accelerators here are read for holdings and
+    # investor back-fill only; DCVC, Breakthrough and Point72 also feed discovery.
+    "GC": dict(name="General Catalyst", short="GC", investor="General Catalyst", alias=r"general catalyst",
+               kind="getro", getro=dict(collection=222, origin="https://jobs.generalcatalyst.com"),
+               urls=["https://www.generalcatalyst.com/portfolio"], discover=False,
+               note="Getro job board"),
+    "DCVC": dict(name="DCVC", short="DCVC", investor="DCVC", alias=r"\bdcvc\b|data collective",
+                 kind="getro", getro=dict(collection=514, origin="https://jobs.dcvc.com"),
+                 urls=["https://www.dcvc.com/companies/"], discover=True, note="Getro job board"),
+    "BEV": dict(name="Breakthrough Energy Ventures", short="BEV", investor="Breakthrough Energy Ventures",
+                alias=r"breakthrough energy", kind="bev",
+                urls=["https://www.breakthroughenergy.org/our-work/breakthrough-energy-ventures/"],
+                discover=True, note="The page carries the whole portfolio as JSON: name, one line, site"),
+    "Lightspeed": dict(name="Lightspeed Venture Partners", short="Lightspeed", investor="Lightspeed Venture Partners",
+                       alias=r"lightspeed", kind="consider",
+                       consider=dict(origin="https://jobs.lsvp.com", board="lightspeed"),
+                       urls=["https://lsvp.com/companies/"], discover=False, note="Consider job board"),
+    "BVP": dict(name="Bessemer Venture Partners", short="BVP", investor="Bessemer Venture Partners",
+                alias=r"bessemer", kind="consider",
+                consider=dict(origin="https://jobs.bvp.com", board="bessemer-ventures"),
+                urls=["https://www.bvp.com/portfolio"], discover=False, note="Consider job board"),
+    "KP": dict(name="Kleiner Perkins", short="KP", investor="Kleiner Perkins", alias=r"kleiner",
+               kind="consider", consider=dict(origin="https://jobs.kleinerperkins.com", board="kleiner-perkins"),
+               urls=["https://www.kleinerperkins.com/partnerships/"], discover=False, note="Consider job board"),
+    "Point72 Ventures": dict(name="Point72 Ventures", short="Point72 Ventures", investor="Point72 Ventures",
+                             alias=r"point ?72", kind="links", urls=["https://p72.vc/portfolio/"], discover=True),
+    "YC": dict(name="Y Combinator", short="YC", investor="Y Combinator", alias=r"y combinator|\byc\b",
+               kind="yc", urls=["https://yc-oss.github.io/api/companies/all.json"], discover=False,
+               note="Hard-tech companies only, from the public mirror of YC's own directory"),
+    "Accel": dict(name="Accel", short=None, investor="Accel", alias=r"\baccel\b", kind="getro",
+                  getro=dict(collection=8672, origin="https://jobs.accel.com"),
+                  urls=["https://www.accel.com/companies"], discover=False, note="Getro job board"),
+    "GV": dict(name="GV", short=None, investor="GV", alias=r"\bgv\b|google ventures", kind="links",
+               urls=["https://www.gv.com/portfolio"], discover=False),
+    "Index": dict(name="Index Ventures", short=None, investor="Index Ventures", alias=r"index ventures",
+                  kind="slugs", urls=["https://www.indexventures.com/companies/"], discover=False,
+                  note="Subpage slugs only"),
+    # No public list to read (checked 29 Dec 2026): Thrive, Coatue, Benchmark, NVentures.
+    # Their moves can only come from funding news. Initialized and Interlagos: JS-only pages.
 }
 
 # Domains that appear on every fund page and are never a portfolio company.
@@ -974,7 +1011,44 @@ def extract_portfolio_cards(fund: dict) -> list[dict]:
     return out
 
 
-EXTRACTORS = {"a16z": extract_a16z, "wp_company": extract_wp_company, "sanity": extract_sanity,
+def extract_bev(fund: dict) -> list[dict]:
+    """Breakthrough Energy Ventures: the portfolio page embeds its CMS items as
+    JSON. Each company item starts at its title and ends in "type":"company"."""
+    t = get(fund["urls"][0]).text
+    val = lambda blob, k: (re.search(r'"%s":\{"name":"[^"]*","type":"text","value":"((?:[^"\\]|\\.)*)"' % k, blob) or [None, ""])[1]
+    un = lambda x: json.loads(f'"{x}"', strict=False) if x else ""
+    out, seen = [], set()
+    for blob in re.split(r'\{"elements":(?=\{"title":\{"name":"title")', t)[1:]:
+        m = re.search(r'"type":"([a-z_]+)","workflowStep"', blob)
+        if not m or m.group(1) != "company":
+            continue
+        name = clean_text(un(val(blob, "title").replace("\\'", "'")))
+        if name and name.lower() not in seen:
+            seen.add(name.lower())
+            out.append(holding(name=name, website=un(val(blob, "url").replace("\\'", "'")).strip(),
+                               blurb=clean_text(un(val(blob, "description").replace("\\'", "'"))), source_url=fund["urls"][0]))
+    return out
+
+
+YC_HARD = re.compile(r"hard tech|robotics$|aerospace|space|satellite|defen[cs]e|drones?|semiconductor|energy|climate|"
+                     r"manufacturing|advanced materials|nuclear|hardware", re.I)
+
+
+def extract_yc(fund: dict) -> list[dict]:
+    """Y Combinator's directory lists ~6,400 companies; keep active ones whose
+    industry or tags are hard tech, with the batch as the date."""
+    out = []
+    for c in get(fund["urls"][0]).json():
+        sub = c.get("subindustry") or ""
+        if c.get("status") in ("Inactive", "Acquired") or not (sub.startswith("Industrials") or any(YC_HARD.search(x) for x in c.get("tags") or [])):
+            continue
+        out.append(holding(name=c.get("name") or "", website=c.get("website") or "", focus=sub,
+                           blurb=c.get("one_liner") or "", hq=(c.get("all_locations") or "").split(";")[0],
+                           source_url=c.get("url") or "https://www.ycombinator.com/companies"))
+    return out
+
+
+EXTRACTORS = {"a16z": extract_a16z, "bev": extract_bev, "yc": extract_yc, "wp_company": extract_wp_company, "sanity": extract_sanity,
               "sanity_nebular": extract_sanity_nebular,
               "cards_8vc": extract_cards_8vc, "cards_lux": extract_cards_lux,
               "links": extract_links, "slugs": extract_slugs, "getro": extract_getro,

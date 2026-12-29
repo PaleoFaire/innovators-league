@@ -1074,19 +1074,21 @@ def update_vc_portfolios(data_js_content):
     deals = load_json("deals_auto.json")
     portfolio_changes = load_json("vc_portfolio_changes.json")
 
-    # Map deal investor names to VC_FIRMS shortNames
-    INVESTOR_TO_VC = {
-        "a16z": "a16z",
-        "8VC": "8VC",
-        "Founders Fund": "Founders Fund",
-        "Khosla Ventures": "Khosla",
-        "Sequoia Capital": "Sequoia",
-        "Sequoia": "Sequoia",
-        "Eclipse Ventures": "Eclipse",
-        "General Catalyst": "GC",
-        "Lux Capital": "Lux",
-        "Cantos Ventures": "Cantos",
-    }
+    # Map deal investor names to VC_FIRMS shortNames: each firm's own name and
+    # short name, plus the other names deal headlines use. (The old hand-typed map
+    # had no "Andreessen Horowitz" and sent Khosla to "Khosla", a short name no
+    # firm has, so neither fund's deals reached its portfolio list.)
+    firms_at = data_js_content.find("const VC_FIRMS")
+    firms_end = data_js_content.find("\nconst ", firms_at + 10) if firms_at >= 0 else -1
+    firms_block = data_js_content[firms_at:firms_end if firms_end > 0 else None] if firms_at >= 0 else ""
+    INVESTOR_TO_VC = {}
+    for name, short in re.findall(r'name:\s*"([^"]+)",\s*shortName:\s*"([^"]+)"', firms_block):
+        INVESTOR_TO_VC[name] = INVESTOR_TO_VC[short] = short
+    for other, short in {"Khosla": "KV", "Sequoia": "Sequoia", "Eclipse": "Eclipse", "Eclipse Capital": "Eclipse",
+                         "Lightspeed": "Lightspeed", "Valor": "Valor", "Bessemer": "BVP", "Kleiner": "KP",
+                         "Breakthrough Energy Ventures": "BEV"}.items():
+        if short in INVESTOR_TO_VC.values():
+            INVESTOR_TO_VC.setdefault(other, short)
 
     # Blocklist: strings that are NOT companies but get scraped from VC portfolio pages
     # (webpage section titles, tags, categories, mismatched entities)
@@ -1154,8 +1156,10 @@ def update_vc_portfolios(data_js_content):
 
         # Find the portfolioCompanies array within this VC entry
         entry_start = vc_match.start()
-        # Look ahead for the portfolio array
-        after_vc = data_js_content[entry_start:entry_start + 2000]
+        # Look ahead for the portfolio array, as far as the next firm. (A fixed
+        # 2,000 characters stopped a16z's list updating once it had 79 names.)
+        next_firm = data_js_content.find('shortName:', entry_start + 12)
+        after_vc = data_js_content[entry_start:next_firm if next_firm > 0 else entry_start + 20000]
         portfolio_match = re.search(
             r'(portfolioCompanies:\s*\[)([^\]]*?)(\])',
             after_vc
