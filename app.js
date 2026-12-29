@@ -380,6 +380,12 @@ function getCompanyMafias(companyName) {
   return results;
 }
 
+// Names of the companies in one curated founder network, for the filters.
+function getFounderNetworkSet(network) {
+  const net = (typeof FOUNDER_MAFIAS !== 'undefined') ? FOUNDER_MAFIAS[network] : null;
+  return new Set(((net && net.companies) || []).map(c => c.company));
+}
+
 // ─── SIGNAL HELPERS ───
 const SIGNAL_CONFIG = {
   hot:         { label: 'HOT', icon: '🔥', class: 'signal-hot' },
@@ -2490,7 +2496,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Map of section IDs → functions to fire when that section enters the viewport
   var lazySections = {
     'discovery-hub':          [initDiscoveryHub],
-    'companies':              [initFilters, function() { renderCompanies(COMPANIES); }, initCompare, initMarketMap, initDatabaseViewToggle],
+    'companies':              [initFilters, renderFirstCompanies, initCompare, initMarketMap, initDatabaseViewToggle],
     'news-ticker':            [initNewsTicker],
     // 'intelligence-hub': REMOVED — redundant with Signals + Alerts panel was unreliable
     // 'capital-flows': REMOVED — fabricated amounts (Anthropic $380B etc.). Revenue moved to valuations.html
@@ -3488,6 +3494,10 @@ function applyFilters() {
     } else if (special === 'recentFunding') {
       // Filter for companies with recent funding (has recentEvent with funding)
       filtered = filtered.filter(c => c.recentEvent && c.recentEvent.type === 'funding');
+    } else if (special === 'spacexAlumni') {
+      // Companies with a founder who worked at SpaceX (curated list in data.js)
+      const spacexAlumni = getFounderNetworkSet('SpaceX Mafia');
+      filtered = filtered.filter(c => spacexAlumni.has(c.name));
     }
   }
 
@@ -3594,6 +3604,8 @@ function applyFilters() {
   else url.searchParams.delete('country');
   if (stateCode && stateCode !== 'all') url.searchParams.set('state', stateCode);
   else url.searchParams.delete('state');
+  if (special && special !== 'all') url.searchParams.set('special', special);
+  else url.searchParams.delete('special');
   if (searchTerm) url.searchParams.set('q', searchTerm);
   else url.searchParams.delete('q');
   url.searchParams.delete('company');
@@ -4287,6 +4299,19 @@ function initKeyboard() {
 }
 
 // ─── URL STATE ───
+// Filters a link can carry, e.g. companies.html?sector=Nuclear Energy or
+// ?special=spacexAlumni. They are read at load and applied by
+// renderFirstCompanies(), because the menus stay empty until the company
+// section scrolls into view.
+const LINK_FILTERS = {
+  sector: 'sector-filter',
+  country: 'country-filter',
+  state: 'state-filter',
+  special: 'special-filter',
+  q: 'search-input'
+};
+let linkFilters = {};
+
 function initURLState() {
   const params = new URLSearchParams(window.location.search);
 
@@ -4296,29 +4321,36 @@ function initURLState() {
     setTimeout(() => openCompanyModal(companyParam), 500);
   }
 
-  // Apply filters from URL
-  const sectorParam = params.get('sector');
-  if (sectorParam) {
-    document.getElementById('sector-filter').value = sectorParam;
-    const chips = document.querySelectorAll('.chip');
-    chips.forEach(c => {
-      c.classList.remove('active');
-      if (c.dataset.sector === sectorParam) c.classList.add('active');
-    });
-  }
+  linkFilters = {};
+  Object.entries(LINK_FILTERS).forEach(([param, id]) => {
+    if (params.get(param)) linkFilters[id] = params.get(param);
+  });
+}
 
-  const countryParam = params.get('country');
-  if (countryParam) {
-    document.getElementById('country-filter').value = countryParam;
-  }
+// First draw of the company grid, once the menus are filled. Goes through the
+// filters when the link (or a visitor who was quicker than the page) set any.
+function renderFirstCompanies() {
+  Object.entries(linkFilters).forEach(([id, value]) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    // Ignore a value the menu doesn't offer, so a bad link shows everything.
+    if (el.options && !Array.from(el.options).some(o => o.value === value)) return;
+    el.value = value;
+  });
+  linkFilters = {};
 
-  const qParam = params.get('q');
-  if (qParam) {
-    document.getElementById('search-input').value = qParam;
-  }
-
-  if (sectorParam || countryParam || qParam) {
-    setTimeout(() => applyFilters(), 100);
+  const isSet = id => {
+    const el = document.getElementById(id);
+    return !!(el && el.value && el.value !== 'all');
+  };
+  if (isSet('country-filter')) updateStateFilterVisibility();
+  if (isSet('sector-filter')) {
+    // The menu's own handler also marks the chip and fills the vertical menu
+    document.getElementById('sector-filter').dispatchEvent(new Event('change'));
+  } else if (Object.values(LINK_FILTERS).some(isSet)) {
+    applyFilters();
+  } else {
+    renderCompanies(COMPANIES);
   }
 }
 
@@ -4504,6 +4536,10 @@ function exportCompanyList() {
   if (city && city !== 'all') companies = companies.filter(c => c.location && c.location.trim() === city);
   if (special === 'innovator50') companies = companies.filter(c => isInROS50(c.name));
   if (special === 'govContracts') companies = companies.filter(c => getGovContractCompanySet().has(c.name));
+  if (special === 'spacexAlumni') {
+    const spacexAlumni = getFounderNetworkSet('SpaceX Mafia');
+    companies = companies.filter(c => spacexAlumni.has(c.name));
+  }
   if (backed && backed !== 'all') companies = companies.filter(c => matchesBackedFilter(c, backed));
   if (searchTerm) {
     companies = companies.filter(c => {

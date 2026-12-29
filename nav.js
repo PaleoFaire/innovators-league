@@ -214,6 +214,7 @@
       }
       if (typeof SECTORS !== 'undefined') c.sectors = Object.keys(SECTORS).length;
       if (typeof INNOVATORS_LEAGUE_30 !== 'undefined') c.il30 = INNOVATORS_LEAGUE_30.length;
+      if (typeof FOUNDER_MAFIAS !== 'undefined' && FOUNDER_MAFIAS['SpaceX Mafia']) c.spacex_alumni = FOUNDER_MAFIAS['SpaceX Mafia'].companies.length;
       if (typeof WIRE !== 'undefined' && WIRE.stats) {
         c.wire_events_week = WIRE.stats.events_this_week;
         c.wire_events = WIRE.stats.events;

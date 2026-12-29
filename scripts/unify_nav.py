@@ -26,7 +26,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-NAV_JS_VERSION = "20261015"
+NAV_JS_VERSION = "20261229"
 
 # ─── THE INTENT MAP ───────────────────────────────────────────────────────
 # (href, nav-id, name, one-line description, count key, count label)
@@ -75,6 +75,8 @@ NAV_GROUPS = [
              "Launch, satellites, in-space manufacturing and propulsion.", None, None),
             ("reindustrialize.html", "reindustrialize", "Reindustrialize",
              "The companies rebuilding America&rsquo;s industrial base.", None, None),
+            ("spacex-alumni.html", "spacex-alumni", "SpaceX alumni",
+             "Companies started by people who worked at SpaceX, and what each founder did there.", "spacex_alumni", "companies"),
             ("il30.html", "il30", "Innovators League 30",
              "The 30 most important innovative companies of 2026, handpicked by ROS.", "il30", "companies"),
             ("imagined.html", "imagined", "Who&rsquo;s building it",

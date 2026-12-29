@@ -36,9 +36,9 @@ function loadGlobals(file, names) {
 
 const counts = { generated_at: new Date().toISOString() };
 
-// ── data.js: companies, countries, sectors, IL30, investors ──
+// ── data.js: companies, countries, sectors, IL30, SpaceX alumni, investors ──
 try {
-  const d = loadGlobals('data.js', ['COMPANIES', 'SECTORS', 'INNOVATORS_LEAGUE_30', 'LAST_UPDATED']);
+  const d = loadGlobals('data.js', ['COMPANIES', 'SECTORS', 'INNOVATORS_LEAGUE_30', 'LAST_UPDATED', 'FOUNDER_MAFIAS']);
   if (Array.isArray(d.COMPANIES)) {
     counts.companies = d.COMPANIES.length;
     counts.countries = new Set(d.COMPANIES.map(c => c.country).filter(Boolean)).size;
@@ -46,6 +46,8 @@ try {
   }
   if (d.SECTORS) counts.sectors = Object.keys(d.SECTORS).length;
   if (Array.isArray(d.INNOVATORS_LEAGUE_30)) counts.il30 = d.INNOVATORS_LEAGUE_30.length;
+  const spacex = (d.FOUNDER_MAFIAS || {})['SpaceX Mafia'];
+  if (spacex && Array.isArray(spacex.companies)) counts.spacex_alumni = spacex.companies.length;
   if (d.LAST_UPDATED) counts.database_updated = d.LAST_UPDATED;
 } catch (e) { console.warn('[nav_counts] data.js skipped: ' + e.message); }
 
