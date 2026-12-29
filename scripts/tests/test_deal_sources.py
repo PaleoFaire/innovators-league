@@ -284,7 +284,9 @@ def test_dry_run_writes_nothing():
     wp = (lambda name, api, since, until, roundups=False:
           [ANTARES] if name == "TechCrunch" else roundup())
     out = io.StringIO()
+    # An empty tracker: rounds already in data.js would hide the roundup's own copies of them.
     with patched(fetch_wp_posts=wp, fetch_prn=lambda *a, **k: [], fetch_rss=lambda *a, **k: [],
+                 load_existing_deals=lambda: [],
                  save_deals_json=fail, save_discovered_companies=fail, save_source_status=fail), \
             contextlib.redirect_stdout(out):
         fd.main(["--dry-run", "--since", "2026-12-01", "--until", "2026-12-14"])
