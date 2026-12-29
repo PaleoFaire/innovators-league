@@ -5,13 +5,11 @@ Clean Stale Placeholder Data
 Idempotent cleanup for downstream-confusing placeholder artefacts that
 accumulate in the data/ directory:
 
-  1. `data/predictive_scores_auto.json` — replaces every "$TBD" string with
-     `null` (recursively walks nested dicts/lists).
-  2. `data/diffbot_enrichment_raw.json` — if the file contains Diffbot-style
+  1. `data/diffbot_enrichment_raw.json` — if the file contains Diffbot-style
      test / tier-label records (e.g. the sentinel "Founder Tier"), resets
      the whole file to `{"status": "uninitialized", "data": []}` so the
      enricher starts clean next run.
-  3. Logs a line per cleaning action so CI surfaces what changed.
+  2. Logs a line per cleaning action so CI surfaces what changed.
 
 Standalone runnable:
     python3 scripts/clean_stale_data.py
@@ -65,31 +63,6 @@ def replace_tbd(obj, counter):
 # ─────────────────────────────────────────────────────────────────
 # Cleaners
 # ─────────────────────────────────────────────────────────────────
-def clean_predictive_scores():
-    path = DATA_DIR / "predictive_scores_auto.json"
-    if not path.exists():
-        log.info("predictive_scores_auto.json not found — skipping")
-        return 0
-    try:
-        data = json.loads(path.read_text())
-    except json.JSONDecodeError as e:
-        log.error(f"predictive_scores_auto.json: JSON parse error: {e}")
-        return 0
-
-    counter = [0]
-    replace_tbd(data, counter)
-
-    if counter[0] == 0:
-        log.info("predictive_scores_auto.json: no $TBD strings found — already clean")
-        return 0
-
-    path.write_text(json.dumps(data, indent=2))
-    log.info(
-        f"predictive_scores_auto.json: replaced {counter[0]} '$TBD' strings with null"
-    )
-    return counter[0]
-
-
 def clean_diffbot_enrichment():
     path = DATA_DIR / "diffbot_enrichment_raw.json"
     if not path.exists():
@@ -141,18 +114,13 @@ def main():
     log.info("=" * 60)
 
     changes = 0
-    tbd_replaced = clean_predictive_scores()
-    if tbd_replaced:
-        changes += 1
-
     diffbot_reset = clean_diffbot_enrichment()
     if diffbot_reset:
         changes += 1
 
     log.info("=" * 60)
     if changes:
-        log.info(f"Cleaned {changes} file(s). {tbd_replaced} $TBD replacements; "
-                 f"diffbot reset: {diffbot_reset}.")
+        log.info(f"Cleaned {changes} file(s). diffbot reset: {diffbot_reset}.")
     else:
         log.info("No changes — everything already clean.")
     log.info("=" * 60)

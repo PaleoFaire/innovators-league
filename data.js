@@ -84040,9 +84040,7 @@ const ALERTS_SYSTEM = {
 };
 
 // ─── PREDICTIVE SCORING ───
-// PREDICTIVE_SCORES is now in data/predictive_scores.js — lazy-loaded by
-// app.js + company-profile.js. Saves 25MB from data.js initial payload.
-// See loadPredictiveScores() in utils.js or app.js for the loader.
+// Retired 29 Dec 2026: the predictive scores are no longer calculated or published.
 
 // ─── REQUEST FOR STARTUPS: Problems That Need Solving ───
 // Corporate and institutional needs that create market opportunities
