@@ -491,11 +491,6 @@
 }
 
 /* Hiring Chart */
-#hiring-chart-container {
-  height: 150px;
-  margin-bottom: 12px;
-}
-
 .hiring-details {
   display: flex;
   gap: 16px;
