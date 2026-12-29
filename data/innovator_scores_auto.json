@@ -8976,18 +8976,6 @@
     "note": "Capital efficient. Composite: 40/100."
   },
   {
-    "company": "Gatik",
-    "techMoat": 3,
-    "momentum": 4,
-    "teamPedigree": 5,
-    "marketGravity": 5,
-    "capitalEfficiency": 5.5,
-    "govTraction": 2,
-    "composite": 40.0,
-    "tier": "early",
-    "note": "Capital efficient. Composite: 40/100."
-  },
-  {
     "company": "Formlabs",
     "techMoat": 3,
     "momentum": 3,
@@ -9060,18 +9048,6 @@
     "note": "Capital efficient. Composite: 39/100."
   },
   {
-    "company": "CesiumAstro",
-    "techMoat": 3,
-    "momentum": 4,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 5.5,
-    "govTraction": 4,
-    "composite": 39.0,
-    "tier": "early",
-    "note": "Capital efficient. Composite: 39/100."
-  },
-  {
     "company": "Generalist AI",
     "techMoat": 3,
     "momentum": 4,
@@ -9120,16 +9096,28 @@
     "note": "Notable team pedigree. Composite: 39/100."
   },
   {
-    "company": "Revoy",
+    "company": "ANRA Technologies",
     "techMoat": 3,
-    "momentum": 4,
+    "momentum": 3,
     "teamPedigree": 5,
     "marketGravity": 5,
-    "capitalEfficiency": 4,
-    "govTraction": 2,
-    "composite": 38.5,
+    "capitalEfficiency": 5,
+    "govTraction": 4,
+    "composite": 39.0,
     "tier": "early",
-    "note": "Notable team pedigree. Composite: 38/100."
+    "note": "Notable team pedigree. Composite: 39/100."
+  },
+  {
+    "company": "Hylio",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 5,
+    "capitalEfficiency": 5,
+    "govTraction": 4,
+    "composite": 39.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 39/100."
   },
   {
     "company": "Genesis AI",
@@ -9150,18 +9138,6 @@
     "teamPedigree": 5,
     "marketGravity": 5,
     "capitalEfficiency": 4,
-    "govTraction": 2,
-    "composite": 38.5,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 38/100."
-  },
-  {
-    "company": "Xona Space Systems",
-    "techMoat": 3,
-    "momentum": 4,
-    "teamPedigree": 6,
-    "marketGravity": 3,
-    "capitalEfficiency": 5.5,
     "govTraction": 2,
     "composite": 38.5,
     "tier": "early",
@@ -9190,6 +9166,18 @@
     "composite": 38.5,
     "tier": "early",
     "note": "Notable team pedigree. Composite: 38/100."
+  },
+  {
+    "company": "Gatik",
+    "techMoat": 3,
+    "momentum": 4,
+    "teamPedigree": 5,
+    "marketGravity": 4,
+    "capitalEfficiency": 5.5,
+    "govTraction": 2,
+    "composite": 38.5,
+    "tier": "early",
+    "note": "Capital efficient. Composite: 38/100."
   },
   {
     "company": "XDOF",
@@ -9288,18 +9276,6 @@
     "note": "Notable team pedigree. Composite: 38/100."
   },
   {
-    "company": "Quantum Space",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 7,
-    "govTraction": 4,
-    "composite": 38.0,
-    "tier": "early",
-    "note": "Capital efficient. Composite: 38/100."
-  },
-  {
     "company": "AIM Intelligent Machines",
     "techMoat": 3,
     "momentum": 3,
@@ -9336,18 +9312,6 @@
     "note": "Notable team pedigree. Composite: 38/100."
   },
   {
-    "company": "HawkEye 360",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 7,
-    "govTraction": 4,
-    "composite": 38.0,
-    "tier": "early",
-    "note": "Capital efficient. Composite: 38/100."
-  },
-  {
     "company": "Sift Stack",
     "techMoat": 3,
     "momentum": 3,
@@ -9379,18 +9343,6 @@
     "marketGravity": 5,
     "capitalEfficiency": 4.5,
     "govTraction": 2,
-    "composite": 38.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 38/100."
-  },
-  {
-    "company": "Ampaire",
-    "techMoat": 3,
-    "momentum": 4,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 4.5,
-    "govTraction": 4,
     "composite": 38.0,
     "tier": "early",
     "note": "Notable team pedigree. Composite: 38/100."
@@ -9444,30 +9396,6 @@
     "note": "Notable team pedigree. Composite: 38/100."
   },
   {
-    "company": "Momentus",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 7,
-    "govTraction": 4,
-    "composite": 38.0,
-    "tier": "early",
-    "note": "Capital efficient. Composite: 38/100."
-  },
-  {
-    "company": "York Space Systems",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 7,
-    "govTraction": 4,
-    "composite": 38.0,
-    "tier": "early",
-    "note": "Capital efficient. Composite: 38/100."
-  },
-  {
     "company": "Grid Aero",
     "techMoat": 3,
     "momentum": 3,
@@ -9490,6 +9418,18 @@
     "composite": 37.5,
     "tier": "early",
     "note": "Notable team pedigree. Composite: 38/100."
+  },
+  {
+    "company": "CesiumAstro",
+    "techMoat": 3,
+    "momentum": 4,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 5.5,
+    "govTraction": 4,
+    "composite": 37.5,
+    "tier": "early",
+    "note": "Capital efficient. Composite: 38/100."
   },
   {
     "company": "nTop",
@@ -9540,18 +9480,6 @@
     "note": "Notable team pedigree. Composite: 38/100."
   },
   {
-    "company": "ALSO",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 5,
-    "capitalEfficiency": 5.5,
-    "govTraction": 2,
-    "composite": 37.5,
-    "tier": "early",
-    "note": "Capital efficient. Composite: 38/100."
-  },
-  {
     "company": "Tractian",
     "techMoat": 3,
     "momentum": 3,
@@ -9574,6 +9502,30 @@
     "composite": 37.5,
     "tier": "early",
     "note": "Capital efficient. Composite: 38/100."
+  },
+  {
+    "company": "Tulip",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 5,
+    "capitalEfficiency": 5.5,
+    "govTraction": 2,
+    "composite": 37.5,
+    "tier": "early",
+    "note": "Capital efficient. Composite: 38/100."
+  },
+  {
+    "company": "Revoy",
+    "techMoat": 3,
+    "momentum": 4,
+    "teamPedigree": 5,
+    "marketGravity": 4,
+    "capitalEfficiency": 4,
+    "govTraction": 2,
+    "composite": 37.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 37/100."
   },
   {
     "company": "Atlas Atomics",
@@ -9612,18 +9564,6 @@
     "note": "Notable team pedigree. Composite: 37/100."
   },
   {
-    "company": "Slate Auto",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 5,
-    "capitalEfficiency": 5,
-    "govTraction": 2,
-    "composite": 37.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 37/100."
-  },
-  {
     "company": "BRINC Drones",
     "techMoat": 3,
     "momentum": 4,
@@ -9648,13 +9588,13 @@
     "note": "Notable team pedigree. Composite: 37/100."
   },
   {
-    "company": "Orbital Operations",
+    "company": "Xona Space Systems",
     "techMoat": 3,
     "momentum": 4,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
-    "govTraction": 4,
+    "teamPedigree": 6,
+    "marketGravity": 2,
+    "capitalEfficiency": 5.5,
+    "govTraction": 2,
     "composite": 37.0,
     "tier": "early",
     "note": "Notable team pedigree. Composite: 37/100."
@@ -9864,18 +9804,6 @@
     "note": "Notable team pedigree. Composite: 37/100."
   },
   {
-    "company": "LTA Research",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 5,
-    "capitalEfficiency": 5,
-    "govTraction": 2,
-    "composite": 37.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 37/100."
-  },
-  {
     "company": "Alva Energy",
     "techMoat": 3,
     "momentum": 4,
@@ -9901,54 +9829,6 @@
   },
   {
     "company": "LIFT Aircraft",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 5,
-    "capitalEfficiency": 5,
-    "govTraction": 2,
-    "composite": 37.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 37/100."
-  },
-  {
-    "company": "River Mobility",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 5,
-    "capitalEfficiency": 5,
-    "govTraction": 2,
-    "composite": 37.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 37/100."
-  },
-  {
-    "company": "Zeno Moto",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 5,
-    "capitalEfficiency": 5,
-    "govTraction": 2,
-    "composite": 37.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 37/100."
-  },
-  {
-    "company": "Turntide",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 5,
-    "capitalEfficiency": 5,
-    "govTraction": 2,
-    "composite": 37.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 37/100."
-  },
-  {
-    "company": "Radia",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
@@ -10008,6 +9888,54 @@
     "note": "Notable team pedigree. Composite: 37/100."
   },
   {
+    "company": "Dexory",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 5,
+    "capitalEfficiency": 5,
+    "govTraction": 2,
+    "composite": 37.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 37/100."
+  },
+  {
+    "company": "CropX",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 5,
+    "capitalEfficiency": 5,
+    "govTraction": 2,
+    "composite": 37.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 37/100."
+  },
+  {
+    "company": "Glydways",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 5,
+    "capitalEfficiency": 5,
+    "govTraction": 2,
+    "composite": 37.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 37/100."
+  },
+  {
+    "company": "PhysicsX",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 5,
+    "capitalEfficiency": 5,
+    "govTraction": 2,
+    "composite": 37.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 37/100."
+  },
+  {
     "company": "The Bot Company",
     "techMoat": 3,
     "momentum": 3,
@@ -10044,28 +9972,16 @@
     "note": "Notable team pedigree. Composite: 36/100."
   },
   {
-    "company": "Farcast",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 6,
-    "marketGravity": 3,
-    "capitalEfficiency": 4,
-    "govTraction": 4,
-    "composite": 36.5,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 36/100."
-  },
-  {
-    "company": "Lightship",
+    "company": "Quantum Space",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
-    "marketGravity": 5,
-    "capitalEfficiency": 4.5,
-    "govTraction": 2,
+    "marketGravity": 2,
+    "capitalEfficiency": 7,
+    "govTraction": 4,
     "composite": 36.5,
     "tier": "early",
-    "note": "Notable team pedigree. Composite: 36/100."
+    "note": "Capital efficient. Composite: 36/100."
   },
   {
     "company": "Phaidra",
@@ -10080,36 +9996,12 @@
     "note": "Notable team pedigree. Composite: 36/100."
   },
   {
-    "company": "Beyond Reach Labs",
-    "techMoat": 3,
-    "momentum": 4,
-    "teamPedigree": 6,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
-    "govTraction": 2,
-    "composite": 36.5,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 36/100."
-  },
-  {
     "company": "Windborne",
     "techMoat": 3,
     "momentum": 4,
     "teamPedigree": 5,
     "marketGravity": 2,
     "capitalEfficiency": 4.5,
-    "govTraction": 4,
-    "composite": 36.5,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 36/100."
-  },
-  {
-    "company": "Epsilon3",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 6,
-    "marketGravity": 3,
-    "capitalEfficiency": 4,
     "govTraction": 4,
     "composite": 36.5,
     "tier": "early",
@@ -10164,30 +10056,6 @@
     "note": "Notable team pedigree. Composite: 36/100."
   },
   {
-    "company": "JetZero",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 5,
-    "capitalEfficiency": 4.5,
-    "govTraction": 2,
-    "composite": 36.5,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 36/100."
-  },
-  {
-    "company": "Electra.aero",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 5,
-    "capitalEfficiency": 4.5,
-    "govTraction": 2,
-    "composite": 36.5,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 36/100."
-  },
-  {
     "company": "Project Prometheus",
     "techMoat": 3,
     "momentum": 3,
@@ -10210,6 +10078,18 @@
     "composite": 36.5,
     "tier": "early",
     "note": "Notable team pedigree. Composite: 36/100."
+  },
+  {
+    "company": "HawkEye 360",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 7,
+    "govTraction": 4,
+    "composite": 36.5,
+    "tier": "early",
+    "note": "Capital efficient. Composite: 36/100."
   },
   {
     "company": "Sereact",
@@ -10248,24 +10128,24 @@
     "note": "Notable team pedigree. Composite: 36/100."
   },
   {
+    "company": "Ampaire",
+    "techMoat": 3,
+    "momentum": 4,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 4.5,
+    "govTraction": 4,
+    "composite": 36.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 36/100."
+  },
+  {
     "company": "Squint",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
     "marketGravity": 5,
     "capitalEfficiency": 4.5,
-    "govTraction": 2,
-    "composite": 36.5,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 36/100."
-  },
-  {
-    "company": "ASI",
-    "techMoat": 3,
-    "momentum": 4,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 5,
     "govTraction": 2,
     "composite": 36.5,
     "tier": "early",
@@ -10296,6 +10176,30 @@
     "note": "Notable team pedigree. Composite: 36/100."
   },
   {
+    "company": "Momentus",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 7,
+    "govTraction": 4,
+    "composite": 36.5,
+    "tier": "early",
+    "note": "Capital efficient. Composite: 36/100."
+  },
+  {
+    "company": "York Space Systems",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 7,
+    "govTraction": 4,
+    "composite": 36.5,
+    "tier": "early",
+    "note": "Capital efficient. Composite: 36/100."
+  },
+  {
     "company": "Agtonomy",
     "techMoat": 3,
     "momentum": 3,
@@ -10320,14 +10224,38 @@
     "note": "Notable team pedigree. Composite: 36/100."
   },
   {
-    "company": "Ursa Space Systems",
+    "company": "Novarc",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 5,
-    "govTraction": 4,
-    "composite": 36.0,
+    "marketGravity": 5,
+    "capitalEfficiency": 4.5,
+    "govTraction": 2,
+    "composite": 36.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 36/100."
+  },
+  {
+    "company": "Synera",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 5,
+    "capitalEfficiency": 4.5,
+    "govTraction": 2,
+    "composite": 36.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 36/100."
+  },
+  {
+    "company": "Guidewheel",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 5,
+    "capitalEfficiency": 4.5,
+    "govTraction": 2,
+    "composite": 36.5,
     "tier": "early",
     "note": "Notable team pedigree. Composite: 36/100."
   },
@@ -10339,18 +10267,6 @@
     "marketGravity": 5,
     "capitalEfficiency": 4,
     "govTraction": 2,
-    "composite": 36.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 36/100."
-  },
-  {
-    "company": "Sierra Space",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 5,
-    "govTraction": 4,
     "composite": 36.0,
     "tier": "early",
     "note": "Notable team pedigree. Composite: 36/100."
@@ -10375,18 +10291,6 @@
     "marketGravity": 5,
     "capitalEfficiency": 4,
     "govTraction": 2,
-    "composite": 36.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 36/100."
-  },
-  {
-    "company": "Ethos Space",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 6,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
-    "govTraction": 4,
     "composite": 36.0,
     "tier": "early",
     "note": "Notable team pedigree. Composite: 36/100."
@@ -10440,18 +10344,6 @@
     "note": "Notable team pedigree. Composite: 36/100."
   },
   {
-    "company": "Orbital Sidekick",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 5,
-    "govTraction": 4,
-    "composite": 36.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 36/100."
-  },
-  {
     "company": "Molten Industries",
     "techMoat": 3,
     "momentum": 3,
@@ -10459,18 +10351,6 @@
     "marketGravity": 5,
     "capitalEfficiency": 4,
     "govTraction": 2,
-    "composite": 36.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 36/100."
-  },
-  {
-    "company": "Specter Aerospace",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 5,
-    "govTraction": 4,
     "composite": 36.0,
     "tier": "early",
     "note": "Notable team pedigree. Composite: 36/100."
@@ -10488,30 +10368,6 @@
     "note": "Notable team pedigree. Composite: 36/100."
   },
   {
-    "company": "Humble Robotics",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 5,
-    "capitalEfficiency": 4,
-    "govTraction": 2,
-    "composite": 36.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 36/100."
-  },
-  {
-    "company": "Fenix Space",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 5,
-    "govTraction": 4,
-    "composite": 36.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 36/100."
-  },
-  {
     "company": "Launchpad",
     "techMoat": 3,
     "momentum": 3,
@@ -10519,18 +10375,6 @@
     "marketGravity": 5,
     "capitalEfficiency": 4,
     "govTraction": 2,
-    "composite": 36.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 36/100."
-  },
-  {
-    "company": "Cislune",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 5,
-    "govTraction": 4,
     "composite": 36.0,
     "tier": "early",
     "note": "Notable team pedigree. Composite: 36/100."
@@ -10608,12 +10452,12 @@
     "note": "Notable team pedigree. Composite: 36/100."
   },
   {
-    "company": "Voyager Technologies",
+    "company": "ALSO",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 7,
+    "marketGravity": 4,
+    "capitalEfficiency": 5.5,
     "govTraction": 2,
     "composite": 36.0,
     "tier": "early",
@@ -10621,18 +10465,6 @@
   },
   {
     "company": "ICOMAT",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 5,
-    "capitalEfficiency": 4,
-    "govTraction": 2,
-    "composite": 36.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 36/100."
-  },
-  {
-    "company": "Evotrex",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
@@ -10740,6 +10572,42 @@
     "note": "Notable team pedigree. Composite: 36/100."
   },
   {
+    "company": "Sunrise Robotics",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 5,
+    "capitalEfficiency": 4,
+    "govTraction": 2,
+    "composite": 36.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 36/100."
+  },
+  {
+    "company": "Daimon Robotics",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 5,
+    "capitalEfficiency": 4,
+    "govTraction": 2,
+    "composite": 36.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 36/100."
+  },
+  {
+    "company": "Civ Robotics",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 5,
+    "capitalEfficiency": 4,
+    "govTraction": 2,
+    "composite": 36.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 36/100."
+  },
+  {
     "company": "1872",
     "techMoat": 3,
     "momentum": 3,
@@ -10788,12 +10656,12 @@
     "note": "Notable team pedigree. Composite: 36/100."
   },
   {
-    "company": "Enhanced Radar",
+    "company": "Slate Auto",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
-    "marketGravity": 5,
-    "capitalEfficiency": 3.5,
+    "marketGravity": 4,
+    "capitalEfficiency": 5,
     "govTraction": 2,
     "composite": 35.5,
     "tier": "early",
@@ -10848,6 +10716,18 @@
     "note": "Notable team pedigree. Composite: 36/100."
   },
   {
+    "company": "Orbital Operations",
+    "techMoat": 3,
+    "momentum": 4,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 4,
+    "composite": 35.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 36/100."
+  },
+  {
     "company": "Hybron",
     "techMoat": 3,
     "momentum": 3,
@@ -10897,18 +10777,6 @@
   },
   {
     "company": "Enigma",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 5,
-    "capitalEfficiency": 3.5,
-    "govTraction": 2,
-    "composite": 35.5,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 36/100."
-  },
-  {
-    "company": "EarthGrid",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
@@ -11064,18 +10932,6 @@
     "note": "Notable team pedigree. Composite: 36/100."
   },
   {
-    "company": "Airhart Aeronautics",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 5,
-    "capitalEfficiency": 3.5,
-    "govTraction": 2,
-    "composite": 35.5,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 36/100."
-  },
-  {
     "company": "Rollup",
     "techMoat": 3,
     "momentum": 3,
@@ -11148,6 +11004,18 @@
     "note": "Notable team pedigree. Composite: 36/100."
   },
   {
+    "company": "LTA Research",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 4,
+    "capitalEfficiency": 5,
+    "govTraction": 2,
+    "composite": 35.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 36/100."
+  },
+  {
     "company": "Proception",
     "techMoat": 3,
     "momentum": 3,
@@ -11184,18 +11052,6 @@
     "note": "Notable team pedigree. Composite: 36/100."
   },
   {
-    "company": "mPower Technology",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 4.5,
-    "govTraction": 4,
-    "composite": 35.5,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 36/100."
-  },
-  {
     "company": "Kodama Systems",
     "techMoat": 3,
     "momentum": 3,
@@ -11220,6 +11076,30 @@
     "note": "Notable team pedigree. Composite: 36/100."
   },
   {
+    "company": "River Mobility",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 4,
+    "capitalEfficiency": 5,
+    "govTraction": 2,
+    "composite": 35.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 36/100."
+  },
+  {
+    "company": "Zeno Moto",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 4,
+    "capitalEfficiency": 5,
+    "govTraction": 2,
+    "composite": 35.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 36/100."
+  },
+  {
     "company": "Helicon",
     "techMoat": 3,
     "momentum": 3,
@@ -11238,6 +11118,30 @@
     "teamPedigree": 5,
     "marketGravity": 5,
     "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 35.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 36/100."
+  },
+  {
+    "company": "Turntide",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 4,
+    "capitalEfficiency": 5,
+    "govTraction": 2,
+    "composite": 35.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 36/100."
+  },
+  {
+    "company": "Radia",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 4,
+    "capitalEfficiency": 5,
     "govTraction": 2,
     "composite": 35.5,
     "tier": "early",
@@ -11472,6 +11376,90 @@
     "note": "Notable team pedigree. Composite: 36/100."
   },
   {
+    "company": "Raise Robotics",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 5,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 35.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 36/100."
+  },
+  {
+    "company": "Software Defined Automation",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 5,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 35.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 36/100."
+  },
+  {
+    "company": "Persim Labs",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 5,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 35.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 36/100."
+  },
+  {
+    "company": "Embo",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 5,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 35.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 36/100."
+  },
+  {
+    "company": "Mundane",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 5,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 35.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 36/100."
+  },
+  {
+    "company": "Noetive",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 5,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 35.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 36/100."
+  },
+  {
+    "company": "Manex AI",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 5,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 35.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 36/100."
+  },
+  {
     "company": "Critical Loop",
     "techMoat": 3,
     "momentum": 3,
@@ -11484,37 +11472,25 @@
     "note": "Notable team pedigree. Composite: 35/100."
   },
   {
-    "company": "Endeavor Optical Networks",
+    "company": "Farcast",
     "techMoat": 3,
-    "momentum": 4,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
-    "govTraction": 2,
+    "momentum": 3,
+    "teamPedigree": 6,
+    "marketGravity": 2,
+    "capitalEfficiency": 4,
+    "govTraction": 4,
     "composite": 35.0,
     "tier": "early",
     "note": "Notable team pedigree. Composite: 35/100."
   },
   {
-    "company": "Skylo",
+    "company": "Lightship",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 6,
+    "marketGravity": 4,
+    "capitalEfficiency": 4.5,
     "govTraction": 2,
-    "composite": 35.0,
-    "tier": "early",
-    "note": "Capital efficient. Composite: 35/100."
-  },
-  {
-    "company": "Elve",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 4,
-    "govTraction": 4,
     "composite": 35.0,
     "tier": "early",
     "note": "Notable team pedigree. Composite: 35/100."
@@ -11532,11 +11508,11 @@
     "note": "Notable team pedigree. Composite: 35/100."
   },
   {
-    "company": "Besxar Space Industries",
+    "company": "Beyond Reach Labs",
     "techMoat": 3,
     "momentum": 4,
-    "teamPedigree": 5,
-    "marketGravity": 3,
+    "teamPedigree": 6,
+    "marketGravity": 2,
     "capitalEfficiency": 3.5,
     "govTraction": 2,
     "composite": 35.0,
@@ -11544,11 +11520,11 @@
     "note": "Notable team pedigree. Composite: 35/100."
   },
   {
-    "company": "Citra Space Corporation",
+    "company": "Epsilon3",
     "techMoat": 3,
     "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
+    "teamPedigree": 6,
+    "marketGravity": 2,
     "capitalEfficiency": 4,
     "govTraction": 4,
     "composite": 35.0,
@@ -11556,24 +11532,24 @@
     "note": "Notable team pedigree. Composite: 35/100."
   },
   {
-    "company": "Star Catcher",
+    "company": "JetZero",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 4,
-    "govTraction": 4,
+    "marketGravity": 4,
+    "capitalEfficiency": 4.5,
+    "govTraction": 2,
     "composite": 35.0,
     "tier": "early",
     "note": "Notable team pedigree. Composite: 35/100."
   },
   {
-    "company": "Orbital Inc.",
+    "company": "Electra.aero",
     "techMoat": 3,
-    "momentum": 4,
+    "momentum": 3,
     "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
+    "marketGravity": 4,
+    "capitalEfficiency": 4.5,
     "govTraction": 2,
     "composite": 35.0,
     "tier": "early",
@@ -11592,48 +11568,12 @@
     "note": "Capital efficient. Composite: 35/100."
   },
   {
-    "company": "Privateer",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 4,
-    "govTraction": 4,
-    "composite": 35.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 35/100."
-  },
-  {
-    "company": "Quindar",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 4,
-    "govTraction": 4,
-    "composite": 35.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 35/100."
-  },
-  {
-    "company": "Beacon AI",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 4,
-    "govTraction": 4,
-    "composite": 35.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 35/100."
-  },
-  {
-    "company": "Rendezvous Robotics",
+    "company": "ASI",
     "techMoat": 3,
     "momentum": 4,
     "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
+    "marketGravity": 2,
+    "capitalEfficiency": 5,
     "govTraction": 2,
     "composite": 35.0,
     "tier": "early",
@@ -11652,19 +11592,7 @@
     "note": "Notable team pedigree. Composite: 35/100."
   },
   {
-    "company": "Rhea Space Activity",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 4,
-    "govTraction": 4,
-    "composite": 35.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 35/100."
-  },
-  {
-    "company": "Sphinx Defense",
+    "company": "Ursa Space Systems",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
@@ -11676,36 +11604,12 @@
     "note": "Notable team pedigree. Composite: 34/100."
   },
   {
-    "company": "Auriga Space",
+    "company": "Sphinx Defense",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
-    "govTraction": 4,
-    "composite": 34.5,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 34/100."
-  },
-  {
-    "company": "Lux Aeterna",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
-    "govTraction": 4,
-    "composite": 34.5,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 34/100."
-  },
-  {
-    "company": "Reditus Space",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
+    "marketGravity": 2,
+    "capitalEfficiency": 5,
     "govTraction": 4,
     "composite": 34.5,
     "tier": "early",
@@ -11748,7 +11652,7 @@
     "note": "Notable team pedigree. Composite: 34/100."
   },
   {
-    "company": "Lyten",
+    "company": "Sierra Space",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
@@ -11760,12 +11664,12 @@
     "note": "Notable team pedigree. Composite: 34/100."
   },
   {
-    "company": "ThinkOrbital",
+    "company": "Lyten",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
+    "marketGravity": 2,
+    "capitalEfficiency": 5,
     "govTraction": 4,
     "composite": 34.5,
     "tier": "early",
@@ -11796,11 +11700,11 @@
     "note": "Notable team pedigree. Composite: 34/100."
   },
   {
-    "company": "Interlune",
+    "company": "Ethos Space",
     "techMoat": 3,
     "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
+    "teamPedigree": 6,
+    "marketGravity": 2,
     "capitalEfficiency": 3.5,
     "govTraction": 4,
     "composite": 34.5,
@@ -11820,19 +11724,19 @@
     "note": "Capital efficient. Composite: 34/100."
   },
   {
-    "company": "TrustPoint",
+    "company": "Shift5",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
+    "marketGravity": 2,
+    "capitalEfficiency": 5,
     "govTraction": 4,
     "composite": 34.5,
     "tier": "early",
     "note": "Notable team pedigree. Composite: 34/100."
   },
   {
-    "company": "Shift5",
+    "company": "Orbital Sidekick",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
@@ -11856,36 +11760,12 @@
     "note": "Notable team pedigree. Composite: 34/100."
   },
   {
-    "company": "Argo Space",
+    "company": "Specter Aerospace",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
-    "govTraction": 4,
-    "composite": 34.5,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 34/100."
-  },
-  {
-    "company": "Kayhan Space",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
-    "govTraction": 4,
-    "composite": 34.5,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 34/100."
-  },
-  {
-    "company": "Cognitive Space",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
+    "marketGravity": 2,
+    "capitalEfficiency": 5,
     "govTraction": 4,
     "composite": 34.5,
     "tier": "early",
@@ -11904,60 +11784,36 @@
     "note": "Notable team pedigree. Composite: 34/100."
   },
   {
-    "company": "EraDrive",
+    "company": "Humble Robotics",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
+    "marketGravity": 4,
+    "capitalEfficiency": 4,
+    "govTraction": 2,
+    "composite": 34.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 34/100."
+  },
+  {
+    "company": "Fenix Space",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 5,
     "govTraction": 4,
     "composite": 34.5,
     "tier": "early",
     "note": "Notable team pedigree. Composite: 34/100."
   },
   {
-    "company": "TRL11",
+    "company": "Cislune",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
-    "govTraction": 4,
-    "composite": 34.5,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 34/100."
-  },
-  {
-    "company": "Matter Intelligence",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
-    "govTraction": 4,
-    "composite": 34.5,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 34/100."
-  },
-  {
-    "company": "Space Kinetic",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
-    "govTraction": 4,
-    "composite": 34.5,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 34/100."
-  },
-  {
-    "company": "Sophia Space",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
+    "marketGravity": 2,
+    "capitalEfficiency": 5,
     "govTraction": 4,
     "composite": 34.5,
     "tier": "early",
@@ -11988,6 +11844,18 @@
     "note": "Notable team pedigree. Composite: 34/100."
   },
   {
+    "company": "Voyager Technologies",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 7,
+    "govTraction": 2,
+    "composite": 34.5,
+    "tier": "early",
+    "note": "Capital efficient. Composite: 34/100."
+  },
+  {
     "company": "Acceleron Fusion",
     "techMoat": 3,
     "momentum": 3,
@@ -12000,13 +11868,13 @@
     "note": "Notable team pedigree. Composite: 34/100."
   },
   {
-    "company": "AscendArc",
+    "company": "Evotrex",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
-    "govTraction": 4,
+    "marketGravity": 4,
+    "capitalEfficiency": 4,
+    "govTraction": 2,
     "composite": 34.5,
     "tier": "early",
     "note": "Notable team pedigree. Composite: 34/100."
@@ -12019,6 +11887,42 @@
     "marketGravity": 4,
     "capitalEfficiency": 4,
     "govTraction": 2,
+    "composite": 34.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 34/100."
+  },
+  {
+    "company": "V\u00c6RIDION",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 4,
+    "capitalEfficiency": 4,
+    "govTraction": 2,
+    "composite": 34.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 34/100."
+  },
+  {
+    "company": "Wild West Systems",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 5,
+    "govTraction": 4,
+    "composite": 34.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 34/100."
+  },
+  {
+    "company": "SkyCool Systems",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 5,
+    "govTraction": 4,
     "composite": 34.5,
     "tier": "early",
     "note": "Notable team pedigree. Composite: 34/100."
@@ -12043,6 +11947,18 @@
     "marketGravity": 2,
     "capitalEfficiency": 4.5,
     "govTraction": 4,
+    "composite": 34.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 34/100."
+  },
+  {
+    "company": "Enhanced Radar",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 4,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
     "composite": 34.0,
     "tier": "early",
     "note": "Notable team pedigree. Composite: 34/100."
@@ -12120,18 +12036,6 @@
     "note": "Notable team pedigree. Composite: 34/100."
   },
   {
-    "company": "Loft Orbital",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 5,
-    "govTraction": 2,
-    "composite": 34.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 34/100."
-  },
-  {
     "company": "Code Metal",
     "techMoat": 3,
     "momentum": 3,
@@ -12204,18 +12108,6 @@
     "note": "Notable team pedigree. Composite: 34/100."
   },
   {
-    "company": "Phantom Space",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 5,
-    "govTraction": 2,
-    "composite": 34.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 34/100."
-  },
-  {
     "company": "Magrathea Metals",
     "techMoat": 3,
     "momentum": 4,
@@ -12264,6 +12156,18 @@
     "note": "Notable team pedigree. Composite: 34/100."
   },
   {
+    "company": "EarthGrid",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 4,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 34.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 34/100."
+  },
+  {
     "company": "Lydian",
     "techMoat": 3,
     "momentum": 4,
@@ -12276,60 +12180,12 @@
     "note": "Notable team pedigree. Composite: 34/100."
   },
   {
-    "company": "Asymm",
+    "company": "Airhart Aeronautics",
     "techMoat": 3,
     "momentum": 3,
-    "teamPedigree": 6,
-    "marketGravity": 3,
+    "teamPedigree": 5,
+    "marketGravity": 4,
     "capitalEfficiency": 3.5,
-    "govTraction": 2,
-    "composite": 34.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 34/100."
-  },
-  {
-    "company": "Dispatch Space",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 5,
-    "govTraction": 2,
-    "composite": 34.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 34/100."
-  },
-  {
-    "company": "ExLabs",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 5,
-    "govTraction": 2,
-    "composite": 34.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 34/100."
-  },
-  {
-    "company": "TransAstra",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 5,
-    "govTraction": 2,
-    "composite": 34.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 34/100."
-  },
-  {
-    "company": "SpinLaunch",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 5,
     "govTraction": 2,
     "composite": 34.0,
     "tier": "early",
@@ -12348,13 +12204,13 @@
     "note": "Notable team pedigree. Composite: 34/100."
   },
   {
-    "company": "Skyband",
+    "company": "mPower Technology",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 5,
-    "govTraction": 2,
+    "marketGravity": 2,
+    "capitalEfficiency": 4.5,
+    "govTraction": 4,
     "composite": 34.0,
     "tier": "early",
     "note": "Notable team pedigree. Composite: 34/100."
@@ -12372,108 +12228,12 @@
     "note": "Notable team pedigree. Composite: 34/100."
   },
   {
-    "company": "Methera Global",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 5,
-    "govTraction": 2,
-    "composite": 34.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 34/100."
-  },
-  {
-    "company": "Ravee Optics",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 5,
-    "govTraction": 2,
-    "composite": 34.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 34/100."
-  },
-  {
-    "company": "SmartIR",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 5,
-    "govTraction": 2,
-    "composite": 34.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 34/100."
-  },
-  {
-    "company": "Sofant Technologies",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 5,
-    "govTraction": 2,
-    "composite": 34.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 34/100."
-  },
-  {
-    "company": "Veoware",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 5,
-    "govTraction": 2,
-    "composite": 34.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 34/100."
-  },
-  {
-    "company": "Advanced Navigation",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 5,
-    "govTraction": 2,
-    "composite": 34.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 34/100."
-  },
-  {
     "company": "Borealis Fusion",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
     "marketGravity": 4,
     "capitalEfficiency": 3.5,
-    "govTraction": 2,
-    "composite": 34.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 34/100."
-  },
-  {
-    "company": "Infinite Orbits",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 5,
-    "govTraction": 2,
-    "composite": 34.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 34/100."
-  },
-  {
-    "company": "Kin\u00e9is",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 5,
     "govTraction": 2,
     "composite": 34.0,
     "tier": "early",
@@ -12528,6 +12288,42 @@
     "note": "Notable team pedigree. Composite: 34/100."
   },
   {
+    "company": "Voltify",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 4,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 34.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 34/100."
+  },
+  {
+    "company": "Coreshell",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 4.5,
+    "govTraction": 4,
+    "composite": 34.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 34/100."
+  },
+  {
+    "company": "Reach Power",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 4.5,
+    "govTraction": 4,
+    "composite": 34.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 34/100."
+  },
+  {
     "company": "Furientis",
     "techMoat": 3,
     "momentum": 4,
@@ -12535,6 +12331,42 @@
     "marketGravity": 2,
     "capitalEfficiency": 3.5,
     "govTraction": 2,
+    "composite": 33.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 34/100."
+  },
+  {
+    "company": "Endeavor Optical Networks",
+    "techMoat": 3,
+    "momentum": 4,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 33.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 34/100."
+  },
+  {
+    "company": "Skylo",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 6,
+    "govTraction": 2,
+    "composite": 33.5,
+    "tier": "early",
+    "note": "Capital efficient. Composite: 34/100."
+  },
+  {
+    "company": "Elve",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 4,
+    "govTraction": 4,
     "composite": 33.5,
     "tier": "early",
     "note": "Notable team pedigree. Composite: 34/100."
@@ -12558,6 +12390,18 @@
     "teamPedigree": 5,
     "marketGravity": 1,
     "capitalEfficiency": 5,
+    "govTraction": 2,
+    "composite": 33.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 34/100."
+  },
+  {
+    "company": "Besxar Space Industries",
+    "techMoat": 3,
+    "momentum": 4,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
     "govTraction": 2,
     "composite": 33.5,
     "tier": "early",
@@ -12588,6 +12432,30 @@
     "note": "Notable team pedigree. Composite: 34/100."
   },
   {
+    "company": "Citra Space Corporation",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 4,
+    "govTraction": 4,
+    "composite": 33.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 34/100."
+  },
+  {
+    "company": "Star Catcher",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 4,
+    "govTraction": 4,
+    "composite": 33.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 34/100."
+  },
+  {
     "company": "Vector Defense",
     "techMoat": 3,
     "momentum": 3,
@@ -12595,6 +12463,18 @@
     "marketGravity": 2,
     "capitalEfficiency": 4,
     "govTraction": 4,
+    "composite": 33.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 34/100."
+  },
+  {
+    "company": "Orbital Inc.",
+    "techMoat": 3,
+    "momentum": 4,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
     "composite": 33.5,
     "tier": "early",
     "note": "Notable team pedigree. Composite: 34/100."
@@ -12636,6 +12516,18 @@
     "note": "Notable team pedigree. Composite: 34/100."
   },
   {
+    "company": "Privateer",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 4,
+    "govTraction": 4,
+    "composite": 33.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 34/100."
+  },
+  {
     "company": "Anthro Energy",
     "techMoat": 3,
     "momentum": 3,
@@ -12660,13 +12552,25 @@
     "note": "Notable team pedigree. Composite: 34/100."
   },
   {
-    "company": "Urban Sky",
+    "company": "Quindar",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 4.5,
-    "govTraction": 2,
+    "marketGravity": 2,
+    "capitalEfficiency": 4,
+    "govTraction": 4,
+    "composite": 33.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 34/100."
+  },
+  {
+    "company": "Beacon AI",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 4,
+    "govTraction": 4,
     "composite": 33.5,
     "tier": "early",
     "note": "Notable team pedigree. Composite: 34/100."
@@ -12685,6 +12589,18 @@
   },
   {
     "company": "AGent Energy",
+    "techMoat": 3,
+    "momentum": 4,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 33.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 34/100."
+  },
+  {
+    "company": "Rendezvous Robotics",
     "techMoat": 3,
     "momentum": 4,
     "teamPedigree": 5,
@@ -12744,6 +12660,18 @@
     "note": "Notable team pedigree. Composite: 34/100."
   },
   {
+    "company": "Rhea Space Activity",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 4,
+    "govTraction": 4,
+    "composite": 33.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 34/100."
+  },
+  {
     "company": "Gradiant",
     "techMoat": 3,
     "momentum": 3,
@@ -12766,42 +12694,6 @@
     "composite": 33.5,
     "tier": "early",
     "note": "Capital efficient. Composite: 34/100."
-  },
-  {
-    "company": "Xoople",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 4.5,
-    "govTraction": 2,
-    "composite": 33.5,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 34/100."
-  },
-  {
-    "company": "Exotrail",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 4.5,
-    "govTraction": 2,
-    "composite": 33.5,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 34/100."
-  },
-  {
-    "company": "Leaf Space",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 4.5,
-    "govTraction": 2,
-    "composite": 33.5,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 34/100."
   },
   {
     "company": "Primordial Labs",
@@ -12852,18 +12744,6 @@
     "note": "Notable team pedigree. Composite: 33/100."
   },
   {
-    "company": "Katalyst Space",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 4,
-    "govTraction": 2,
-    "composite": 33.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 33/100."
-  },
-  {
     "company": "Efficient Computer",
     "techMoat": 3,
     "momentum": 4,
@@ -12876,12 +12756,48 @@
     "note": "Notable team pedigree. Composite: 33/100."
   },
   {
-    "company": "Monarch Quantum",
+    "company": "Auriga Space",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
-    "marketGravity": 1,
-    "capitalEfficiency": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 4,
+    "composite": 33.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 33/100."
+  },
+  {
+    "company": "Lux Aeterna",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 4,
+    "composite": 33.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 33/100."
+  },
+  {
+    "company": "Reditus Space",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 4,
+    "composite": 33.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 33/100."
+  },
+  {
+    "company": "ThinkOrbital",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
     "govTraction": 4,
     "composite": 33.0,
     "tier": "early",
@@ -12900,36 +12816,36 @@
     "note": "Notable team pedigree. Composite: 33/100."
   },
   {
+    "company": "Interlune",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 4,
+    "composite": 33.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 33/100."
+  },
+  {
+    "company": "TrustPoint",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 4,
+    "composite": 33.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 33/100."
+  },
+  {
     "company": "Normal Computing",
     "techMoat": 3,
     "momentum": 4,
     "teamPedigree": 5,
     "marketGravity": 1,
     "capitalEfficiency": 4.5,
-    "govTraction": 2,
-    "composite": 33.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 33/100."
-  },
-  {
-    "company": "H3X",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 4,
-    "govTraction": 2,
-    "composite": 33.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 33/100."
-  },
-  {
-    "company": "Nuview",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 4,
     "govTraction": 2,
     "composite": 33.0,
     "tier": "early",
@@ -12960,6 +12876,42 @@
     "note": "Notable team pedigree. Composite: 33/100."
   },
   {
+    "company": "Argo Space",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 4,
+    "composite": 33.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 33/100."
+  },
+  {
+    "company": "Kayhan Space",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 4,
+    "composite": 33.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 33/100."
+  },
+  {
+    "company": "Cognitive Space",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 4,
+    "composite": 33.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 33/100."
+  },
+  {
     "company": "Gambit",
     "techMoat": 3,
     "momentum": 3,
@@ -12972,13 +12924,37 @@
     "note": "Notable team pedigree. Composite: 33/100."
   },
   {
-    "company": "Frontier Aerospace",
+    "company": "EraDrive",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 4,
-    "govTraction": 2,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 4,
+    "composite": 33.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 33/100."
+  },
+  {
+    "company": "TRL11",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 4,
+    "composite": 33.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 33/100."
+  },
+  {
+    "company": "Matter Intelligence",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 4,
     "composite": 33.0,
     "tier": "early",
     "note": "Notable team pedigree. Composite: 33/100."
@@ -12996,13 +12972,25 @@
     "note": "Notable team pedigree. Composite: 33/100."
   },
   {
-    "company": "Logos Space",
+    "company": "Space Kinetic",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 4,
-    "govTraction": 2,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 4,
+    "composite": 33.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 33/100."
+  },
+  {
+    "company": "Sophia Space",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 4,
     "composite": 33.0,
     "tier": "early",
     "note": "Notable team pedigree. Composite: 33/100."
@@ -13044,25 +13032,13 @@
     "note": "Notable team pedigree. Composite: 33/100."
   },
   {
-    "company": "AADYAH Aerospace",
+    "company": "AscendArc",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 4,
-    "govTraction": 2,
-    "composite": 33.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 33/100."
-  },
-  {
-    "company": "Kapta Space",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 4,
-    "govTraction": 2,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 4,
     "composite": 33.0,
     "tier": "early",
     "note": "Notable team pedigree. Composite: 33/100."
@@ -13090,18 +13066,6 @@
     "composite": 33.0,
     "tier": "early",
     "note": "Capital efficient. Composite: 33/100."
-  },
-  {
-    "company": "Look Up Space",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 4,
-    "govTraction": 2,
-    "composite": 33.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 33/100."
   },
   {
     "company": "Visby Medical",
@@ -13140,42 +13104,6 @@
     "note": "Capital efficient. Composite: 33/100."
   },
   {
-    "company": "Mesa Quantum",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 1,
-    "capitalEfficiency": 5,
-    "govTraction": 4,
-    "composite": 33.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 33/100."
-  },
-  {
-    "company": "U-Space",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 4,
-    "govTraction": 2,
-    "composite": 33.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 33/100."
-  },
-  {
-    "company": "Dcubed",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 4,
-    "govTraction": 2,
-    "composite": 33.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 33/100."
-  },
-  {
     "company": "Valkryn",
     "techMoat": 3,
     "momentum": 3,
@@ -13186,6 +13114,18 @@
     "composite": 33.0,
     "tier": "early",
     "note": "Notable team pedigree. Composite: 33/100."
+  },
+  {
+    "company": "Reactive Technologies",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 5.5,
+    "govTraction": 2,
+    "composite": 33.0,
+    "tier": "early",
+    "note": "Capital efficient. Composite: 33/100."
   },
   {
     "company": "Span",
@@ -13224,60 +13164,24 @@
     "note": "Notable team pedigree. Composite: 32/100."
   },
   {
-    "company": "E-Space",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
-    "govTraction": 2,
-    "composite": 32.5,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 32/100."
-  },
-  {
-    "company": "Zenno Astronautics",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
-    "govTraction": 2,
-    "composite": 32.5,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 32/100."
-  },
-  {
-    "company": "Spaceium",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
-    "govTraction": 2,
-    "composite": 32.5,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 32/100."
-  },
-  {
-    "company": "PAVE Space",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
-    "govTraction": 2,
-    "composite": 32.5,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 32/100."
-  },
-  {
     "company": "fab2",
     "techMoat": 3,
     "momentum": 4,
     "teamPedigree": 5,
     "marketGravity": 1,
     "capitalEfficiency": 4,
+    "govTraction": 2,
+    "composite": 32.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "Loft Orbital",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 5,
     "govTraction": 2,
     "composite": 32.5,
     "tier": "early",
@@ -13344,12 +13248,12 @@
     "note": "Notable team pedigree. Composite: 32/100."
   },
   {
-    "company": "Eclipse Space",
+    "company": "Phantom Space",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
+    "marketGravity": 2,
+    "capitalEfficiency": 5,
     "govTraction": 2,
     "composite": 32.5,
     "tier": "early",
@@ -13416,11 +13320,11 @@
     "note": "Notable team pedigree. Composite: 32/100."
   },
   {
-    "company": "Danti",
+    "company": "Asymm",
     "techMoat": 3,
     "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
+    "teamPedigree": 6,
+    "marketGravity": 2,
     "capitalEfficiency": 3.5,
     "govTraction": 2,
     "composite": 32.5,
@@ -13440,12 +13344,12 @@
     "note": "Notable team pedigree. Composite: 32/100."
   },
   {
-    "company": "Azora",
+    "company": "Dispatch Space",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
+    "marketGravity": 2,
+    "capitalEfficiency": 5,
     "govTraction": 2,
     "composite": 32.5,
     "tier": "early",
@@ -13500,7 +13404,7 @@
     "note": "Notable team pedigree. Composite: 32/100."
   },
   {
-    "company": "CarbonBuilt",
+    "company": "ExLabs",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
@@ -13512,12 +13416,12 @@
     "note": "Notable team pedigree. Composite: 32/100."
   },
   {
-    "company": "Helicity Space",
+    "company": "CarbonBuilt",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
+    "marketGravity": 2,
+    "capitalEfficiency": 5,
     "govTraction": 2,
     "composite": 32.5,
     "tier": "early",
@@ -13536,12 +13440,24 @@
     "note": "Notable team pedigree. Composite: 32/100."
   },
   {
-    "company": "Oligo Space",
+    "company": "TransAstra",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
+    "marketGravity": 2,
+    "capitalEfficiency": 5,
+    "govTraction": 2,
+    "composite": 32.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "SpinLaunch",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 5,
     "govTraction": 2,
     "composite": 32.5,
     "tier": "early",
@@ -13554,18 +13470,6 @@
     "teamPedigree": 5,
     "marketGravity": 2,
     "capitalEfficiency": 5,
-    "govTraction": 2,
-    "composite": 32.5,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 32/100."
-  },
-  {
-    "company": "APOLINK",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
     "govTraction": 2,
     "composite": 32.5,
     "tier": "early",
@@ -13596,72 +13500,12 @@
     "note": "Notable team pedigree. Composite: 32/100."
   },
   {
-    "company": "Hop Aero",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
-    "govTraction": 2,
-    "composite": 32.5,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 32/100."
-  },
-  {
-    "company": "Inflection Space Systems",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
-    "govTraction": 2,
-    "composite": 32.5,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 32/100."
-  },
-  {
-    "company": "KMI Space",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
-    "govTraction": 2,
-    "composite": 32.5,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 32/100."
-  },
-  {
-    "company": "Helogen",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
-    "govTraction": 2,
-    "composite": 32.5,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 32/100."
-  },
-  {
     "company": "Ayr Energy",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
     "marketGravity": 2,
     "capitalEfficiency": 5,
-    "govTraction": 2,
-    "composite": 32.5,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 32/100."
-  },
-  {
-    "company": "Catalyx Space",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
     "govTraction": 2,
     "composite": 32.5,
     "tier": "early",
@@ -13681,6 +13525,18 @@
   },
   {
     "company": "Circularity Fuels",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 5,
+    "govTraction": 2,
+    "composite": 32.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "Skyband",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
@@ -13752,24 +13608,60 @@
     "note": "Notable team pedigree. Composite: 32/100."
   },
   {
-    "company": "Kurs Orbital",
+    "company": "Methera Global",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
+    "marketGravity": 2,
+    "capitalEfficiency": 5,
     "govTraction": 2,
     "composite": 32.5,
     "tier": "early",
     "note": "Notable team pedigree. Composite: 32/100."
   },
   {
-    "company": "Spaceflux",
+    "company": "Ravee Optics",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
+    "marketGravity": 2,
+    "capitalEfficiency": 5,
+    "govTraction": 2,
+    "composite": 32.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "SmartIR",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 5,
+    "govTraction": 2,
+    "composite": 32.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "Sofant Technologies",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 5,
+    "govTraction": 2,
+    "composite": 32.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "Veoware",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 5,
     "govTraction": 2,
     "composite": 32.5,
     "tier": "early",
@@ -13800,24 +13692,12 @@
     "note": "Notable team pedigree. Composite: 32/100."
   },
   {
-    "company": "BioOrbit",
+    "company": "Advanced Navigation",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
-    "govTraction": 2,
-    "composite": 32.5,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 32/100."
-  },
-  {
-    "company": "CisLunar Industries",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
+    "marketGravity": 2,
+    "capitalEfficiency": 5,
     "govTraction": 2,
     "composite": 32.5,
     "tier": "early",
@@ -13849,6 +13729,30 @@
   },
   {
     "company": "Ohmium",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 5,
+    "govTraction": 2,
+    "composite": 32.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "Infinite Orbits",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 5,
+    "govTraction": 2,
+    "composite": 32.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "Kin\u00e9is",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
@@ -13896,66 +13800,6 @@
     "note": "Notable team pedigree. Composite: 32/100."
   },
   {
-    "company": "Cosmoserve Space",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
-    "govTraction": 2,
-    "composite": 32.5,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 32/100."
-  },
-  {
-    "company": "Marble Imaging",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
-    "govTraction": 2,
-    "composite": 32.5,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 32/100."
-  },
-  {
-    "company": "Icarus Robotics",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
-    "govTraction": 2,
-    "composite": 32.5,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 32/100."
-  },
-  {
-    "company": "Lore Space",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
-    "govTraction": 2,
-    "composite": 32.5,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 32/100."
-  },
-  {
-    "company": "Impact Space Expedition & Exploration (iSEE)",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 3,
-    "capitalEfficiency": 3.5,
-    "govTraction": 2,
-    "composite": 32.5,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 32/100."
-  },
-  {
     "company": "Modvion",
     "techMoat": 3,
     "momentum": 3,
@@ -13969,6 +13813,138 @@
   },
   {
     "company": "The Fourth Law",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 5,
+    "govTraction": 2,
+    "composite": 32.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "Infinium",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 5,
+    "govTraction": 2,
+    "composite": 32.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "Active Surfaces",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 5,
+    "govTraction": 2,
+    "composite": 32.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "VyomIC",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 5,
+    "govTraction": 2,
+    "composite": 32.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "Myriota",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 5,
+    "govTraction": 2,
+    "composite": 32.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "Recast Systems",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 5,
+    "govTraction": 2,
+    "composite": 32.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "Ecocem",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 5,
+    "govTraction": 2,
+    "composite": 32.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "Adyton",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 5,
+    "govTraction": 2,
+    "composite": 32.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "ReSource Chemical",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 5,
+    "govTraction": 2,
+    "composite": 32.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "Claroty",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 5,
+    "govTraction": 2,
+    "composite": 32.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "All Power Labs",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 5,
+    "govTraction": 2,
+    "composite": 32.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "Cross Domain Systems",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
@@ -13999,18 +13975,6 @@
     "marketGravity": 2,
     "capitalEfficiency": 4.5,
     "govTraction": 2,
-    "composite": 32.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 32/100."
-  },
-  {
-    "company": "Maybell Quantum",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 1,
-    "capitalEfficiency": 4,
-    "govTraction": 4,
     "composite": 32.0,
     "tier": "early",
     "note": "Notable team pedigree. Composite: 32/100."
@@ -14100,18 +14064,6 @@
     "note": "Notable team pedigree. Composite: 32/100."
   },
   {
-    "company": "SandboxAQ",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 1,
-    "capitalEfficiency": 6,
-    "govTraction": 2,
-    "composite": 32.0,
-    "tier": "early",
-    "note": "Capital efficient. Composite: 32/100."
-  },
-  {
     "company": "Merge Labs",
     "techMoat": 3,
     "momentum": 4,
@@ -14172,6 +14124,18 @@
     "note": "Notable team pedigree. Composite: 32/100."
   },
   {
+    "company": "Urban Sky",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 4.5,
+    "govTraction": 2,
+    "composite": 32.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
     "company": "Toka",
     "techMoat": 3,
     "momentum": 3,
@@ -14206,18 +14170,6 @@
     "composite": 32.0,
     "tier": "early",
     "note": "Capital efficient. Composite: 32/100."
-  },
-  {
-    "company": "Qunnect",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 1,
-    "capitalEfficiency": 4,
-    "govTraction": 4,
-    "composite": 32.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 32/100."
   },
   {
     "company": "ZwitterCo",
@@ -14340,6 +14292,42 @@
     "note": "Notable team pedigree. Composite: 32/100."
   },
   {
+    "company": "Xoople",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 4.5,
+    "govTraction": 2,
+    "composite": 32.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "Exotrail",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 4.5,
+    "govTraction": 2,
+    "composite": 32.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "Leaf Space",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 4.5,
+    "govTraction": 2,
+    "composite": 32.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
     "company": "Opentrons",
     "techMoat": 3,
     "momentum": 3,
@@ -14376,18 +14364,6 @@
     "note": "Notable team pedigree. Composite: 32/100."
   },
   {
-    "company": "memQ",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 1,
-    "capitalEfficiency": 4,
-    "govTraction": 4,
-    "composite": 32.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 32/100."
-  },
-  {
     "company": "Bharat Semi",
     "techMoat": 3,
     "momentum": 4,
@@ -14401,6 +14377,102 @@
   },
   {
     "company": "Branch Energy",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 4.5,
+    "govTraction": 2,
+    "composite": 32.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "Ceres",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 1,
+    "capitalEfficiency": 4,
+    "govTraction": 4,
+    "composite": 32.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "Lucidean",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 1,
+    "capitalEfficiency": 4,
+    "govTraction": 4,
+    "composite": 32.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "Solarcore",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 4.5,
+    "govTraction": 2,
+    "composite": 32.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "Ionic Mineral Technologies",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 4.5,
+    "govTraction": 2,
+    "composite": 32.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "SenseNet",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 4.5,
+    "govTraction": 2,
+    "composite": 32.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "GeologicAI",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 4.5,
+    "govTraction": 2,
+    "composite": 32.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "Circ",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 4.5,
+    "govTraction": 2,
+    "composite": 32.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "Natel Energy",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
@@ -14436,6 +14508,18 @@
     "note": "Capital efficient. Composite: 32/100."
   },
   {
+    "company": "Katalyst Space",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 4,
+    "govTraction": 2,
+    "composite": 31.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
     "company": "Dioxycle",
     "techMoat": 3,
     "momentum": 3,
@@ -14455,6 +14539,18 @@
     "marketGravity": 2,
     "capitalEfficiency": 4,
     "govTraction": 2,
+    "composite": 31.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "Monarch Quantum",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 0,
+    "capitalEfficiency": 5,
+    "govTraction": 4,
     "composite": 31.5,
     "tier": "early",
     "note": "Notable team pedigree. Composite: 32/100."
@@ -14604,7 +14700,31 @@
     "note": "Notable team pedigree. Composite: 32/100."
   },
   {
+    "company": "H3X",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 4,
+    "govTraction": 2,
+    "composite": 31.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
     "company": "Texture Energy",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 4,
+    "govTraction": 2,
+    "composite": 31.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "Nuview",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
@@ -14629,6 +14749,18 @@
   },
   {
     "company": "Avnos",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 4,
+    "govTraction": 2,
+    "composite": 31.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "Frontier Aerospace",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
@@ -14665,6 +14797,18 @@
   },
   {
     "company": "Scalvy",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 4,
+    "govTraction": 2,
+    "composite": 31.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "Logos Space",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
@@ -14904,6 +15048,18 @@
     "note": "Notable team pedigree. Composite: 32/100."
   },
   {
+    "company": "AADYAH Aerospace",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 4,
+    "govTraction": 2,
+    "composite": 31.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
     "company": "Frore Systems",
     "techMoat": 3,
     "momentum": 3,
@@ -14916,7 +15072,31 @@
     "note": "Capital efficient. Composite: 32/100."
   },
   {
+    "company": "Kapta Space",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 4,
+    "govTraction": 2,
+    "composite": 31.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
     "company": "Tycho.AI",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 4,
+    "govTraction": 2,
+    "composite": 31.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "Look Up Space",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
@@ -14976,6 +15156,30 @@
     "note": "Capital efficient. Composite: 32/100."
   },
   {
+    "company": "Mesa Quantum",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 0,
+    "capitalEfficiency": 5,
+    "govTraction": 4,
+    "composite": 31.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "U-Space",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 4,
+    "govTraction": 2,
+    "composite": 31.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
     "company": "SE3",
     "techMoat": 3,
     "momentum": 3,
@@ -15001,6 +15205,18 @@
   },
   {
     "company": "Parallax",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 4,
+    "govTraction": 2,
+    "composite": 31.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "Dcubed",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
@@ -15096,6 +15312,174 @@
     "note": "Notable team pedigree. Composite: 32/100."
   },
   {
+    "company": "Agon",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 4,
+    "govTraction": 2,
+    "composite": 31.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "Arkeus",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 4,
+    "govTraction": 2,
+    "composite": 31.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "Transcelestial",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 4,
+    "govTraction": 2,
+    "composite": 31.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "SonoMotion",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 1,
+    "capitalEfficiency": 5.5,
+    "govTraction": 2,
+    "composite": 31.5,
+    "tier": "early",
+    "note": "Capital efficient. Composite: 32/100."
+  },
+  {
+    "company": "bit.bio",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 1,
+    "capitalEfficiency": 5.5,
+    "govTraction": 2,
+    "composite": 31.5,
+    "tier": "early",
+    "note": "Capital efficient. Composite: 32/100."
+  },
+  {
+    "company": "Axle Energy",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 4,
+    "govTraction": 2,
+    "composite": 31.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "Rhinoflux",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 4,
+    "govTraction": 2,
+    "composite": 31.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "LionVolt",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 4,
+    "govTraction": 2,
+    "composite": 31.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "FluoRok",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 4,
+    "govTraction": 2,
+    "composite": 31.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "R3 Lithium",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 4,
+    "govTraction": 2,
+    "composite": 31.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "Astrobase",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 4,
+    "govTraction": 2,
+    "composite": 31.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "Green Aero",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 4,
+    "govTraction": 2,
+    "composite": 31.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "Sonocharge Energy",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 4,
+    "govTraction": 2,
+    "composite": 31.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
+    "company": "Fourier",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 4,
+    "govTraction": 2,
+    "composite": 31.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 32/100."
+  },
+  {
     "company": "Thatch",
     "techMoat": 3,
     "momentum": 3,
@@ -15144,6 +15528,18 @@
     "note": "Notable team pedigree. Composite: 31/100."
   },
   {
+    "company": "E-Space",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 31.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 31/100."
+  },
+  {
     "company": "Prometheus Hyperscale",
     "techMoat": 3,
     "momentum": 3,
@@ -15169,6 +15565,18 @@
   },
   {
     "company": "American Terawatt",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 31.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 31/100."
+  },
+  {
+    "company": "Zenno Astronautics",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
@@ -15300,6 +15708,30 @@
     "note": "Notable team pedigree. Composite: 31/100."
   },
   {
+    "company": "Spaceium",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 31.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 31/100."
+  },
+  {
+    "company": "PAVE Space",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 31.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 31/100."
+  },
+  {
     "company": "Hyperscale Power",
     "techMoat": 3,
     "momentum": 3,
@@ -15409,6 +15841,18 @@
   },
   {
     "company": "Traysar",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 31.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 31/100."
+  },
+  {
+    "company": "Eclipse Space",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
@@ -15540,6 +15984,18 @@
     "note": "Notable team pedigree. Composite: 31/100."
   },
   {
+    "company": "Danti",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 31.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 31/100."
+  },
+  {
     "company": "ElectroFlow Technologies",
     "techMoat": 3,
     "momentum": 3,
@@ -15648,6 +16104,18 @@
     "note": "Notable team pedigree. Composite: 31/100."
   },
   {
+    "company": "Azora",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 31.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 31/100."
+  },
+  {
     "company": "Perseus Defense",
     "techMoat": 3,
     "momentum": 3,
@@ -15684,6 +16152,18 @@
     "note": "Notable team pedigree. Composite: 31/100."
   },
   {
+    "company": "Helicity Space",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 31.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 31/100."
+  },
+  {
     "company": "Thermopylae Aerospace",
     "techMoat": 3,
     "momentum": 3,
@@ -15708,7 +16188,31 @@
     "note": "Notable team pedigree. Composite: 31/100."
   },
   {
+    "company": "Oligo Space",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 31.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 31/100."
+  },
+  {
     "company": "Brelle",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 31.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 31/100."
+  },
+  {
+    "company": "APOLINK",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
@@ -15780,6 +16284,18 @@
     "note": "Notable team pedigree. Composite: 31/100."
   },
   {
+    "company": "Hop Aero",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 31.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 31/100."
+  },
+  {
     "company": "Riven Systems",
     "techMoat": 3,
     "momentum": 3,
@@ -15810,6 +16326,18 @@
     "teamPedigree": 5,
     "marketGravity": 1,
     "capitalEfficiency": 5,
+    "govTraction": 2,
+    "composite": 31.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 31/100."
+  },
+  {
+    "company": "Inflection Space Systems",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
     "govTraction": 2,
     "composite": 31.0,
     "tier": "early",
@@ -15852,7 +16380,31 @@
     "note": "Notable team pedigree. Composite: 31/100."
   },
   {
+    "company": "KMI Space",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 31.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 31/100."
+  },
+  {
     "company": "Addis Energy",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 31.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 31/100."
+  },
+  {
+    "company": "Helogen",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
@@ -15870,6 +16422,18 @@
     "teamPedigree": 5,
     "marketGravity": 1,
     "capitalEfficiency": 5,
+    "govTraction": 2,
+    "composite": 31.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 31/100."
+  },
+  {
+    "company": "Catalyx Space",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
     "govTraction": 2,
     "composite": 31.0,
     "tier": "early",
@@ -16056,6 +16620,30 @@
     "note": "Notable team pedigree. Composite: 31/100."
   },
   {
+    "company": "Kurs Orbital",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 31.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 31/100."
+  },
+  {
+    "company": "Spaceflux",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 31.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 31/100."
+  },
+  {
     "company": "Cellanome",
     "techMoat": 3,
     "momentum": 3,
@@ -16104,6 +16692,30 @@
     "note": "Notable team pedigree. Composite: 31/100."
   },
   {
+    "company": "BioOrbit",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 31.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 31/100."
+  },
+  {
+    "company": "CisLunar Industries",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 31.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 31/100."
+  },
+  {
     "company": "SiFive",
     "techMoat": 3,
     "momentum": 3,
@@ -16141,18 +16753,6 @@
   },
   {
     "company": "Lyte",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 1,
-    "capitalEfficiency": 5,
-    "govTraction": 2,
-    "composite": 31.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 31/100."
-  },
-  {
-    "company": "Quanfluence",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
@@ -16332,6 +16932,30 @@
     "note": "Notable team pedigree. Composite: 31/100."
   },
   {
+    "company": "Cosmoserve Space",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 31.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 31/100."
+  },
+  {
+    "company": "Marble Imaging",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 31.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 31/100."
+  },
+  {
     "company": "Viraj Aero",
     "techMoat": 3,
     "momentum": 3,
@@ -16380,7 +17004,43 @@
     "note": "Notable team pedigree. Composite: 31/100."
   },
   {
+    "company": "Icarus Robotics",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 31.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 31/100."
+  },
+  {
+    "company": "Lore Space",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 31.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 31/100."
+  },
+  {
     "company": "Terrion",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 31.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 31/100."
+  },
+  {
+    "company": "Impact Space Expedition & Exploration (iSEE)",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
@@ -16404,6 +17064,174 @@
     "note": "Notable team pedigree. Composite: 31/100."
   },
   {
+    "company": "Sky Spy",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 31.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 31/100."
+  },
+  {
+    "company": "Avicena",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 1,
+    "capitalEfficiency": 5,
+    "govTraction": 2,
+    "composite": 31.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 31/100."
+  },
+  {
+    "company": "RefleXion",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 1,
+    "capitalEfficiency": 5,
+    "govTraction": 2,
+    "composite": 31.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 31/100."
+  },
+  {
+    "company": "Ansa Biotechnologies",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 1,
+    "capitalEfficiency": 5,
+    "govTraction": 2,
+    "composite": 31.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 31/100."
+  },
+  {
+    "company": "Terray Therapeutics",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 1,
+    "capitalEfficiency": 5,
+    "govTraction": 2,
+    "composite": 31.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 31/100."
+  },
+  {
+    "company": "TerraFerno",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 31.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 31/100."
+  },
+  {
+    "company": "TerraWave Energy",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 31.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 31/100."
+  },
+  {
+    "company": "Suprema",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 31.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 31/100."
+  },
+  {
+    "company": "Tumbleweed",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 31.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 31/100."
+  },
+  {
+    "company": "Nadhi AI",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 1,
+    "capitalEfficiency": 5,
+    "govTraction": 2,
+    "composite": 31.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 31/100."
+  },
+  {
+    "company": "Apogee Semiconductor",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 1,
+    "capitalEfficiency": 5,
+    "govTraction": 2,
+    "composite": 31.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 31/100."
+  },
+  {
+    "company": "Volta Space Technologies",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 31.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 31/100."
+  },
+  {
+    "company": "UNMANND",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 31.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 31/100."
+  },
+  {
+    "company": "Rekise Marine",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 2,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 31.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 31/100."
+  },
+  {
     "company": "Plantd Materials",
     "techMoat": 3,
     "momentum": 3,
@@ -16411,6 +17239,18 @@
     "marketGravity": 1,
     "capitalEfficiency": 4.5,
     "govTraction": 2,
+    "composite": 30.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 30/100."
+  },
+  {
+    "company": "Maybell Quantum",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 0,
+    "capitalEfficiency": 4,
+    "govTraction": 4,
     "composite": 30.5,
     "tier": "early",
     "note": "Notable team pedigree. Composite: 30/100."
@@ -16438,6 +17278,18 @@
     "composite": 30.5,
     "tier": "early",
     "note": "Notable team pedigree. Composite: 30/100."
+  },
+  {
+    "company": "SandboxAQ",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 0,
+    "capitalEfficiency": 6,
+    "govTraction": 2,
+    "composite": 30.5,
+    "tier": "early",
+    "note": "Capital efficient. Composite: 30/100."
   },
   {
     "company": "ForSight Robotics",
@@ -16507,6 +17359,18 @@
     "marketGravity": 1,
     "capitalEfficiency": 4.5,
     "govTraction": 2,
+    "composite": 30.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 30/100."
+  },
+  {
+    "company": "Qunnect",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 0,
+    "capitalEfficiency": 4,
+    "govTraction": 4,
     "composite": 30.5,
     "tier": "early",
     "note": "Notable team pedigree. Composite: 30/100."
@@ -16632,19 +17496,19 @@
     "note": "Notable team pedigree. Composite: 30/100."
   },
   {
-    "company": "Promise Robotics",
+    "company": "memQ",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
-    "marketGravity": 1,
-    "capitalEfficiency": 4.5,
-    "govTraction": 2,
+    "marketGravity": 0,
+    "capitalEfficiency": 4,
+    "govTraction": 4,
     "composite": 30.5,
     "tier": "early",
     "note": "Notable team pedigree. Composite: 30/100."
   },
   {
-    "company": "ORCA Computing",
+    "company": "Promise Robotics",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
@@ -16668,19 +17532,19 @@
     "note": "Notable team pedigree. Composite: 30/100."
   },
   {
-    "company": "Eridu",
+    "company": "Laza Medical",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
     "marketGravity": 1,
-    "capitalEfficiency": 4,
+    "capitalEfficiency": 4.5,
     "govTraction": 2,
-    "composite": 30.0,
+    "composite": 30.5,
     "tier": "early",
     "note": "Notable team pedigree. Composite: 30/100."
   },
   {
-    "company": "Quantum Source",
+    "company": "Eridu",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
@@ -16740,18 +17604,6 @@
     "note": "Notable team pedigree. Composite: 30/100."
   },
   {
-    "company": "Diraq",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 1,
-    "capitalEfficiency": 4,
-    "govTraction": 2,
-    "composite": 30.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 30/100."
-  },
-  {
     "company": "Until",
     "techMoat": 3,
     "momentum": 3,
@@ -16765,18 +17617,6 @@
   },
   {
     "company": "Cognichip",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 1,
-    "capitalEfficiency": 4,
-    "govTraction": 2,
-    "composite": 30.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 30/100."
-  },
-  {
-    "company": "Sygaldry Technologies",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
@@ -17052,18 +17892,6 @@
     "note": "Notable team pedigree. Composite: 30/100."
   },
   {
-    "company": "Oratomic",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 1,
-    "capitalEfficiency": 4,
-    "govTraction": 2,
-    "composite": 30.0,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 30/100."
-  },
-  {
     "company": "Mueon",
     "techMoat": 3,
     "momentum": 3,
@@ -17184,7 +18012,7 @@
     "note": "Notable team pedigree. Composite: 30/100."
   },
   {
-    "company": "QphoX",
+    "company": "Folio Photonics",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
@@ -17196,7 +18024,55 @@
     "note": "Notable team pedigree. Composite: 30/100."
   },
   {
-    "company": "Folio Photonics",
+    "company": "AliciaBots",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 1,
+    "capitalEfficiency": 4,
+    "govTraction": 2,
+    "composite": 30.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 30/100."
+  },
+  {
+    "company": "Astrus",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 1,
+    "capitalEfficiency": 4,
+    "govTraction": 2,
+    "composite": 30.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 30/100."
+  },
+  {
+    "company": "NLM Photonics",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 1,
+    "capitalEfficiency": 4,
+    "govTraction": 2,
+    "composite": 30.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 30/100."
+  },
+  {
+    "company": "Polyphron",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 1,
+    "capitalEfficiency": 4,
+    "govTraction": 2,
+    "composite": 30.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 30/100."
+  },
+  {
+    "company": "ChipAgents",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
@@ -17221,18 +18097,6 @@
   },
   {
     "company": "Sphere Semi",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 1,
-    "capitalEfficiency": 3.5,
-    "govTraction": 2,
-    "composite": 29.5,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 30/100."
-  },
-  {
-    "company": "Peak Quantum",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
@@ -17400,18 +18264,6 @@
     "note": "Notable team pedigree. Composite: 30/100."
   },
   {
-    "company": "EeroQ",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 1,
-    "capitalEfficiency": 3.5,
-    "govTraction": 2,
-    "composite": 29.5,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 30/100."
-  },
-  {
     "company": "FononTech",
     "techMoat": 3,
     "momentum": 3,
@@ -17484,18 +18336,6 @@
     "note": "Notable team pedigree. Composite: 30/100."
   },
   {
-    "company": "KETS Quantum Security",
-    "techMoat": 3,
-    "momentum": 3,
-    "teamPedigree": 5,
-    "marketGravity": 1,
-    "capitalEfficiency": 3.5,
-    "govTraction": 2,
-    "composite": 29.5,
-    "tier": "early",
-    "note": "Notable team pedigree. Composite: 30/100."
-  },
-  {
     "company": "Online Oceans",
     "techMoat": 3,
     "momentum": 3,
@@ -17520,12 +18360,12 @@
     "note": "Notable team pedigree. Composite: 30/100."
   },
   {
-    "company": "Photon Queue",
+    "company": "Quanfluence",
     "techMoat": 3,
     "momentum": 3,
     "teamPedigree": 5,
-    "marketGravity": 1,
-    "capitalEfficiency": 3.5,
+    "marketGravity": 0,
+    "capitalEfficiency": 5,
     "govTraction": 2,
     "composite": 29.5,
     "tier": "early",
@@ -17590,5 +18430,209 @@
     "composite": 29.5,
     "tier": "early",
     "note": "Notable team pedigree. Composite: 30/100."
+  },
+  {
+    "company": "Tendrils Compute",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 1,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 29.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 30/100."
+  },
+  {
+    "company": "PulpoSemi",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 1,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 29.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 30/100."
+  },
+  {
+    "company": "Silent Waves",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 0,
+    "capitalEfficiency": 5,
+    "govTraction": 2,
+    "composite": 29.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 30/100."
+  },
+  {
+    "company": "Partcl",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 1,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 29.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 30/100."
+  },
+  {
+    "company": "ORCA Computing",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 0,
+    "capitalEfficiency": 4.5,
+    "govTraction": 2,
+    "composite": 29.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 29/100."
+  },
+  {
+    "company": "Quantum Source",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 0,
+    "capitalEfficiency": 4,
+    "govTraction": 2,
+    "composite": 28.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 28/100."
+  },
+  {
+    "company": "Diraq",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 0,
+    "capitalEfficiency": 4,
+    "govTraction": 2,
+    "composite": 28.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 28/100."
+  },
+  {
+    "company": "Sygaldry Technologies",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 0,
+    "capitalEfficiency": 4,
+    "govTraction": 2,
+    "composite": 28.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 28/100."
+  },
+  {
+    "company": "Oratomic",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 0,
+    "capitalEfficiency": 4,
+    "govTraction": 2,
+    "composite": 28.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 28/100."
+  },
+  {
+    "company": "QphoX",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 0,
+    "capitalEfficiency": 4,
+    "govTraction": 2,
+    "composite": 28.5,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 28/100."
+  },
+  {
+    "company": "Peak Quantum",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 0,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 28.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 28/100."
+  },
+  {
+    "company": "EeroQ",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 0,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 28.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 28/100."
+  },
+  {
+    "company": "KETS Quantum Security",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 0,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 28.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 28/100."
+  },
+  {
+    "company": "Photon Queue",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 0,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 28.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 28/100."
+  },
+  {
+    "company": "Aegiq",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 0,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 28.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 28/100."
+  },
+  {
+    "company": "Quantized Technologies",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 0,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 28.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 28/100."
+  },
+  {
+    "company": "Quint Computing",
+    "techMoat": 3,
+    "momentum": 3,
+    "teamPedigree": 5,
+    "marketGravity": 0,
+    "capitalEfficiency": 3.5,
+    "govTraction": 2,
+    "composite": 28.0,
+    "tier": "early",
+    "note": "Notable team pedigree. Composite: 28/100."
   }
 ]

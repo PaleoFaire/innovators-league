@@ -1,18 +1,34 @@
 {
-  "generated_at": "2026-12-28T17:13:52.936542Z",
+  "generated_at": "2026-12-29T09:31:36.849144Z",
   "platform": {
-    "companiesTracked": 1466,
+    "companiesTracked": 1553,
     "sectorsMonitored": 16,
-    "totalCapitalRaisedTracked": "$516.4B",
+    "totalCapitalRaisedTracked": "$522.7B",
     "totalValuationTracked": "$1872.1B",
     "companiesWithValuation": 292,
-    "govContractsTracked": 217,
+    "govContractsTracked": 225,
     "sbirAwardsTracked": 340,
     "dealsTracked": 255,
-    "newsItemsTracked": 22,
-    "dataPointsUpdated": "58,640+"
+    "newsItemsTracked": 21,
+    "dataPointsUpdated": "62,120+"
   },
   "topFunds": [
+    {
+      "fund": "NVIDIA",
+      "portfolio_count": 29,
+      "companies": [
+        "Ayar Labs",
+        "Crusoe Energy",
+        "Dream Labs",
+        "Eridan",
+        "Etched",
+        "Figure AI",
+        "Foxglove",
+        "Freeform",
+        "Genesis Therapeutics",
+        "Humanoid"
+      ]
+    },
     {
       "fund": "a16z",
       "portfolio_count": 28,
@@ -27,22 +43,6 @@
         "Diode",
         "Echo Neurotechnologies",
         "Endeavor Optical Networks"
-      ]
-    },
-    {
-      "fund": "NVIDIA",
-      "portfolio_count": 27,
-      "companies": [
-        "Ayar Labs",
-        "Crusoe Energy",
-        "Dream Labs",
-        "Eridan",
-        "Etched",
-        "Figure AI",
-        "Foxglove",
-        "Freeform",
-        "Genesis Therapeutics",
-        "Humanoid"
       ]
     },
     {
@@ -62,8 +62,24 @@
       ]
     },
     {
+      "fund": "Khosla Ventures",
+      "portfolio_count": 23,
+      "companies": [
+        "Arda",
+        "Flow Neuroscience",
+        "Foundry Robotics",
+        "General Intuition",
+        "Glydways",
+        "Hermeus",
+        "Limelight Steel",
+        "Mara",
+        "Mariana Minerals",
+        "Mazama"
+      ]
+    },
+    {
       "fund": "General Catalyst",
-      "portfolio_count": 20,
+      "portfolio_count": 21,
       "companies": [
         "Alsym Energy",
         "Atlas Atomics",
@@ -71,47 +87,31 @@
         "Collaborative Robotics",
         "Constelli",
         "Endeavor Optical Networks",
+        "Fourier",
         "General Intuition",
         "Hypersonica",
-        "Jeh Aerospace",
-        "Lumaril"
-      ]
-    },
-    {
-      "fund": "Khosla Ventures",
-      "portfolio_count": 19,
-      "companies": [
-        "Arda",
-        "Flow Neuroscience",
-        "Foundry Robotics",
-        "General Intuition",
-        "Hermeus",
-        "Limelight Steel",
-        "Mara",
-        "Mariana Minerals",
-        "Mazama",
-        "Nitricity"
+        "Jeh Aerospace"
       ]
     },
     {
       "fund": "Breakthrough Energy",
-      "portfolio_count": 18,
+      "portfolio_count": 20,
       "companies": [
         "Aeroseal",
         "Airloom",
         "Blue Frontier",
         "Borealis Fusion",
         "Dioxycle",
+        "Ecocem",
         "H2Pro",
         "Heron Power",
         "Kodama Systems",
-        "Lydian",
-        "Mission Zero Technologies"
+        "Lydian"
       ]
     },
     {
       "fund": "Accel",
-      "portfolio_count": 13,
+      "portfolio_count": 15,
       "companies": [
         "Acceleron Fusion",
         "Algen Biotechnologies",
@@ -121,8 +121,8 @@
         "FononTech",
         "Lazarus Energy Systems",
         "Mind Robotics",
-        "SE3",
-        "Sora Fuel"
+        "Rekise Marine",
+        "SE3"
       ]
     },
     {
@@ -139,6 +139,22 @@
         "Qunnect",
         "Stark Defence",
         "Vast"
+      ]
+    },
+    {
+      "fund": "Lightspeed",
+      "portfolio_count": 10,
+      "companies": [
+        "Amca",
+        "Discovered Materials",
+        "Helsing",
+        "Hypersonica",
+        "Manex AI",
+        "Neko Health",
+        "Nexthop AI",
+        "Skyband",
+        "Telesat Lightspeed",
+        "Unconventional AI"
       ]
     },
     {
@@ -188,21 +204,6 @@
       ]
     },
     {
-      "fund": "Lightspeed",
-      "portfolio_count": 9,
-      "companies": [
-        "Amca",
-        "Discovered Materials",
-        "Helsing",
-        "Hypersonica",
-        "Neko Health",
-        "Nexthop AI",
-        "Skyband",
-        "Telesat Lightspeed",
-        "Unconventional AI"
-      ]
-    },
-    {
       "fund": "Lux Capital",
       "portfolio_count": 8,
       "companies": [
@@ -214,6 +215,18 @@
         "Terra Industries",
         "Traysar",
         "Varda Space Industries"
+      ]
+    },
+    {
+      "fund": "Benchmark",
+      "portfolio_count": 6,
+      "companies": [
+        "Furientis",
+        "IonQ",
+        "Kipu Quantum",
+        "Skyroot Aerospace",
+        "Starcloud",
+        "Tendrils Compute"
       ]
     },
     {
@@ -241,14 +254,14 @@
       ]
     },
     {
-      "fund": "Benchmark",
+      "fund": "NEA",
       "portfolio_count": 5,
       "companies": [
-        "Furientis",
-        "IonQ",
-        "Kipu Quantum",
-        "Skyroot Aerospace",
-        "Starcloud"
+        "Built Robotics",
+        "Firestorm Labs",
+        "Glacier",
+        "Positron AI",
+        "Suprema"
       ]
     },
     {
@@ -263,50 +276,42 @@
       ]
     },
     {
-      "fund": "Thrive Capital",
-      "portfolio_count": 4,
+      "fund": "BlackRock",
+      "portfolio_count": 5,
       "companies": [
-        "Anduril Industries",
-        "Fortell",
-        "Isomorphic Labs",
-        "Physical Intelligence"
+        "Cellares",
+        "Genesis Therapeutics",
+        "Guidewheel",
+        "Project Prometheus",
+        "PsiQuantum"
       ]
     },
     {
-      "fund": "Kleiner Perkins",
-      "portfolio_count": 4,
+      "fund": "Andreessen Horowitz",
+      "portfolio_count": 5,
       "companies": [
-        "K2 Space",
-        "Mind Robotics",
-        "Saronic",
-        "TerraFirma"
-      ]
-    },
-    {
-      "fund": "NEA",
-      "portfolio_count": 4,
-      "companies": [
-        "Built Robotics",
-        "Firestorm Labs",
-        "Glacier",
-        "Positron AI"
+        "Airbase",
+        "Armadin",
+        "Echo Neurotechnologies",
+        "Eka Robotics",
+        "Embo"
       ]
     }
   ],
   "sectorConcentration": {
-    "Climate & Energy": 242,
-    "Robotics & Manufacturing": 237,
-    "Space & Aerospace": 237,
-    "Defense & Security": 196,
-    "Biotech & Health": 141,
-    "Chips & Semiconductors": 121,
+    "Climate & Energy": 268,
+    "Robotics & Manufacturing": 254,
+    "Space & Aerospace": 243,
+    "Defense & Security": 206,
+    "Biotech & Health": 148,
+    "Chips & Semiconductors": 132,
     "Nuclear Energy": 78,
-    "Quantum Computing": 60,
-    "Drones & Autonomous": 49,
-    "Transportation": 31,
+    "Quantum Computing": 64,
+    "Drones & Autonomous": 52,
+    "Transportation": 33,
     "AI & Software": 20,
     "Housing & Construction": 17,
-    "Ocean & Maritime": 15,
+    "Ocean & Maritime": 16,
     "Infrastructure & Logistics": 12,
     "Supersonic & Hypersonic": 5
   }

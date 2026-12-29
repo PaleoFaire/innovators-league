@@ -1,0 +1,58 @@
+{
+  "generated_at": "2026-12-29T09:31:23+00:00",
+  "window": {
+    "since": "2026-12-26T09:31:20.761171+00:00",
+    "until": "2026-12-29T09:31:20.761171+00:00"
+  },
+  "sources": [
+    {
+      "source": "news_raw.json",
+      "kind": "news",
+      "items": 0,
+      "funding": 0,
+      "error": null
+    },
+    {
+      "source": "TechCrunch",
+      "kind": "wordpress",
+      "items": 22,
+      "funding": 1,
+      "error": null
+    },
+    {
+      "source": "Crunchbase News",
+      "kind": "wordpress",
+      "items": 1,
+      "funding": 1,
+      "error": null
+    },
+    {
+      "source": "PR Newswire VC",
+      "kind": "prnewswire",
+      "items": 1,
+      "funding": 1,
+      "error": null
+    },
+    {
+      "source": "Crunchbase News RSS",
+      "kind": "rss",
+      "items": 1,
+      "funding": 1,
+      "error": null
+    },
+    {
+      "source": "TechCrunch Startups RSS",
+      "kind": "rss",
+      "items": 7,
+      "funding": 1,
+      "error": null
+    },
+    {
+      "source": "TechCrunch Venture RSS",
+      "kind": "rss",
+      "items": 0,
+      "funding": 0,
+      "error": null
+    }
+  ]
+}
