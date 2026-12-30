@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-30T09:49:03+00:00",
+  "generated_at": "2026-12-30T14:16:03+00:00",
   "window": {
-    "since": "2026-12-27T09:48:49.808458+00:00",
-    "until": "2026-12-30T09:48:49.808458+00:00"
+    "since": "2026-12-27T14:15:47.064375+00:00",
+    "until": "2026-12-30T14:15:47.064375+00:00"
   },
   "sources": [
     {
@@ -22,42 +22,42 @@
     {
       "source": "Crunchbase News",
       "kind": "wordpress",
-      "items": 2,
-      "funding": 2,
+      "items": 3,
+      "funding": 3,
       "error": null
     },
     {
       "source": "Pulse 2.0",
       "kind": "wordpress",
-      "items": 43,
-      "funding": 29,
+      "items": 76,
+      "funding": 49,
       "error": null
     },
     {
       "source": "AI Insider",
       "kind": "wordpress",
-      "items": 21,
-      "funding": 14,
+      "items": 26,
+      "funding": 18,
       "error": null
     },
     {
       "source": "The Quantum Insider",
       "kind": "wordpress",
-      "items": 7,
-      "funding": 3,
+      "items": 9,
+      "funding": 4,
       "error": null
     },
     {
       "source": "SpaceNews",
       "kind": "wordpress",
-      "items": 16,
+      "items": 19,
       "funding": 4,
       "error": null
     },
     {
       "source": "Payload",
       "kind": "wordpress",
-      "items": 2,
+      "items": 3,
       "funding": 0,
       "error": null
     },
@@ -78,7 +78,7 @@
     {
       "source": "Robotics & Automation News",
       "kind": "wordpress",
-      "items": 30,
+      "items": 31,
       "funding": 6,
       "error": null
     },
@@ -92,8 +92,8 @@
     {
       "source": "ESG News",
       "kind": "wordpress",
-      "items": 177,
-      "funding": 62,
+      "items": 192,
+      "funding": 71,
       "error": null
     },
     {
@@ -101,7 +101,7 @@
       "kind": "wordpress",
       "items": 0,
       "funding": 0,
-      "error": "HTTPError: 403 Client Error: Forbidden for url: https://impactalpha.com/wp-json/wp/v2/posts?after=2026-12-26T09%3A48%3A49&before=2026-12-31T09%3A48%3A49&per_page=100&page=1&orderby=date&order=desc&_fields=date_gmt%2Clink%2Ctitle%2Cexcerpt"
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://impactalpha.com/wp-json/wp/v2/posts?after=2026-12-26T14%3A15%3A47&before=2026-12-31T14%3A15%3A47&per_page=100&page=1&orderby=date&order=desc&_fields=date_gmt%2Clink%2Ctitle%2Cexcerpt"
     },
     {
       "source": "MedCity News",
@@ -134,7 +134,7 @@
     {
       "source": "BetaKit",
       "kind": "wordpress",
-      "items": 5,
+      "items": 6,
       "funding": 2,
       "error": null
     },
@@ -148,15 +148,15 @@
     {
       "source": "PR Newswire VC",
       "kind": "prnewswire",
-      "items": 1,
-      "funding": 1,
+      "items": 5,
+      "funding": 4,
       "error": null
     },
     {
       "source": "Crunchbase News RSS",
       "kind": "rss",
-      "items": 2,
-      "funding": 2,
+      "items": 3,
+      "funding": 3,
       "error": null
     },
     {

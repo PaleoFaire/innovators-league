@@ -1,30 +1,30 @@
 // Auto-generated news signals
-// Last updated: 2026-12-30T09:36:10.413Z
+// Last updated: 2026-12-30T13:52:54.241Z
 const COMPANY_SIGNALS_AUTO = [
   {
-    "id": 1798623370413,
+    "id": 1798638774241,
     "type": "ipo",
     "company": "SpaceX",
     "headline": "SpaceX Lunarlink 605 Satellite for Cislunar Comms and Positioning",
     "source": "Next Big Future",
-    "time": "8h ago",
+    "time": "12h ago",
     "impact": "low",
     "unread": true,
     "link": "https://www.nextbigfuture.com/2026/12/spacex-lunarlink-605-satellite-for-cislunar-comms-and-positioning.html"
   },
   {
-    "id": 1798623370414,
+    "id": 1798638774242,
     "type": "ipo",
     "company": "SpaceX",
     "headline": "SpaceX made Future Ventures&#8217; investors a lot of money. Now they want more.",
     "source": "TechCrunch",
-    "time": "13h ago",
+    "time": "18h ago",
     "impact": "low",
     "unread": true,
     "link": "https://techcrunch.com/2026/12/29/spacex-made-future-ventures-investors-a-lot-of-money-now-they-want-more/"
   },
   {
-    "id": 1798623370415,
+    "id": 1798638774243,
     "type": "news",
     "company": "OpenAI",
     "headline": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
@@ -35,7 +35,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/"
   },
   {
-    "id": 1798623370416,
+    "id": 1798638774244,
     "type": "ipo",
     "company": "SpaceX",
     "headline": "SpaceX Is Building Data Centers Faster Than Anyone — Are They Helping Or Hurting The Climate?",
@@ -46,7 +46,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://cleantechnica.com/2026/12/26/spacex-is-building-data-centers-faster-than-anyone-are-they-helping-or-hurting-the-climate/"
   },
   {
-    "id": 1798623370417,
+    "id": 1798638774245,
     "type": "ipo",
     "company": "SpaceX",
     "headline": "Everyone is Agreeing that 2027 Added AI Build Will Be 50 GW and SpaceX Will Build 10+ GW",
@@ -57,7 +57,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://www.nextbigfuture.com/2026/12/everyone-is-agreeing-that-2027-added-ai-build-will-be-50-gw-and-spacex-will-build-10-gw.html"
   },
   {
-    "id": 1798623370418,
+    "id": 1798638774246,
     "type": "hire",
     "company": "SpaceX",
     "headline": "SpaceX Statement On Ukraine Fails To Save CEO Elon Musk From Congress",
@@ -68,7 +68,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://cleantechnica.com/2026/12/23/ukraine-spacex-statement-elon-musk-congress-investigation/"
   },
   {
-    "id": 1798623370419,
+    "id": 1798638774247,
     "type": "contract",
     "company": "SpaceX",
     "headline": "SpaceX acknowledges slowing Ukrainian satellite services, citing contract violations",
@@ -79,7 +79,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://breakingdefense.com/2026/12/spacex-admits-to-slowing-ukrainian-starshield-speeds-citing-contract-violations/"
   },
   {
-    "id": 1798623370420,
+    "id": 1798638774248,
     "type": "news",
     "company": "X-Energy",
     "headline": "Vistra, Amazon eye 960-MW X-energy SMR deployment in Pennsylvania",
@@ -90,7 +90,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://www.utilitydive.com/news/vistra-amazon-eye-960-mw-x-energy-smr-deployment-in-pennsylvania/886568/"
   },
   {
-    "id": 1798623370421,
+    "id": 1798638774249,
     "type": "contract",
     "company": "SpaceX",
     "headline": "Can the US leash Elon Musk before SpaceX eats the Pentagon?",
@@ -101,7 +101,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://www.defenseone.com/policy/2026/12/elon-musk-spacex-pentagon/417954/"
   },
   {
-    "id": 1798623370422,
+    "id": 1798638774250,
     "type": "news",
     "company": "Oxa",
     "headline": "Oxa NexSys physical AI becomes first to receive TÜV SÜD safety certification",
@@ -112,7 +112,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://electrek.co/2026/12/19/oxa-nexsys-physical-ai-becomes-first-to-receive-tuv-sud-safety-certification/"
   },
   {
-    "id": 1798623370423,
+    "id": 1798638774251,
     "type": "funding",
     "company": "Databricks",
     "headline": "The Week’s 10 Biggest Funding Rounds: Databricks, Ramp Lead A Robust Pre-Holiday Lineup",
@@ -123,7 +123,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://news.crunchbase.com/venture/biggest-funding-rounds-databricks-ramp-physical-intelligence/"
   },
   {
-    "id": 1798623370424,
+    "id": 1798638774252,
     "type": "news",
     "company": "Waymo",
     "headline": "Tesla claims zero Robotaxi injuries, but Waymo&#8217;s rules would count two",
@@ -134,7 +134,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://electrek.co/2026/12/17/tesla-robotaxi-zero-injuries-waymo-safety-data/"
   },
   {
-    "id": 1798623370425,
+    "id": 1798638774253,
     "type": "funding",
     "company": "Candela",
     "headline": "Candela raises another €25 million to scale its flying electric ferries around the world",
@@ -145,7 +145,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://electrek.co/2026/12/17/candela-raises-another-e25-million-to-scale-its-flying-electric-ferries-around-the-world/"
   },
   {
-    "id": 1798623370426,
+    "id": 1798638774254,
     "type": "hire",
     "company": "Agility Robotics",
     "headline": "Agility Robotics expects $183M in expenses in 2026, with &#8220;negligible&#8221; revenue",
@@ -156,7 +156,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://www.therobotreport.com/agility-robotics-expects-183m-in-expenses-in-2026-with-negligible-revenue/"
   },
   {
-    "id": 1798623370427,
+    "id": 1798638774255,
     "type": "hire",
     "company": "TerraPower",
     "headline": "TerraPower&#039;s novel reactor is a big test for the nuclear revival",
@@ -167,7 +167,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://www.canarymedia.com/articles/nuclear/terrapower-novel-reactor-nuclear-revival"
   },
   {
-    "id": 1798623370428,
+    "id": 1798638774256,
     "type": "ipo",
     "company": "Anthropic",
     "headline": "Anthropic’s Claude Still Falls for Old Jailbreak Exploits",

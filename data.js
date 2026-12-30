@@ -50595,10 +50595,11 @@ const WATCHLIST_COLUMNS = [
 // Auto-generated real-time signals
 // Auto-generated real-time signals
 // Auto-generated real-time signals
+// Auto-generated real-time signals
 // Last updated: 2026-12-30
 const COMPANY_SIGNALS = [
-  { id: 1, type: "ipo", company: "SpaceX", headline: "SpaceX Lunarlink 605 Satellite for Cislunar Comms and Positioning", source: "Next Big Future", time: "8h ago", impact: "low", unread: true },
-  { id: 2, type: "ipo", company: "SpaceX", headline: "SpaceX made Future Ventures&#8217; investors a lot of money. Now they want more.", source: "TechCrunch", time: "13h ago", impact: "low", unread: true },
+  { id: 1, type: "ipo", company: "SpaceX", headline: "SpaceX Lunarlink 605 Satellite for Cislunar Comms and Positioning", source: "Next Big Future", time: "12h ago", impact: "low", unread: true },
+  { id: 2, type: "ipo", company: "SpaceX", headline: "SpaceX made Future Ventures&#8217; investors a lot of money. Now they want more.", source: "TechCrunch", time: "18h ago", impact: "low", unread: true },
   { id: 3, type: "news", company: "OpenAI", headline: "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027", source: "TechCrunch", time: "1d ago", impact: "low", unread: true },
   { id: 4, type: "ipo", company: "SpaceX", headline: "SpaceX Is Building Data Centers Faster Than Anyone — Are They Helping Or Hurting The Climate?", source: "CleanTechnica", time: "3d ago", impact: "low", unread: true },
   { id: 5, type: "ipo", company: "SpaceX", headline: "Everyone is Agreeing that 2027 Added AI Build Will Be 50 GW and SpaceX Will Build 10+ GW", source: "Next Big Future", time: "3d ago", impact: "low", unread: true },

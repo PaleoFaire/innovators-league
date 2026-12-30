@@ -1,5 +1,5 @@
 // Auto-updated SEC filings from EDGAR
-// Last updated: 2026-12-30 09:36:08 UTC
+// Last updated: 2026-12-30 13:52:56 UTC
 const SEC_FILINGS_LIVE = [
   { company: "Cerebras", form: "4", date: "2026-12-29", description: "xslF345X06/wk-form4_1798583333.xml", isIPO: false, ticker: "CBRS", url: "https://www.sec.gov/Archives/edgar/data/2021728/000162828026081434/xslF345X06/wk-form4_1798583333.xml" },
   { company: "Rigetti Computing", form: "8-K", date: "2026-12-29", description: "tm2632842d1_8k.htm", isIPO: false, ticker: "RGTI", url: "https://www.sec.gov/Archives/edgar/data/1838359/000110465926141165/tm2632842d1_8k.htm" },

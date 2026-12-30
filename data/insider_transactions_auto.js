@@ -1,5 +1,5 @@
 // Auto-updated SEC Form 4 insider transactions
-// Last updated: 2026-12-30 09:52:17 UTC
+// Last updated: 2026-12-30 14:18:59 UTC
 const INSIDER_TRANSACTIONS = [
   { ticker: "CBRS", company: "Cerebras", date: "2026-12-29", insider: "Lie Sean", title: "Chief Technology Officer", type: "Sale", shares: 4600, price: 124.65, value: 573390 },
   { ticker: "CBRS", company: "Cerebras", date: "2026-12-29", insider: "Lie Sean", title: "Chief Technology Officer", type: "Sale", shares: 2000, price: 123.99, value: 247980 },

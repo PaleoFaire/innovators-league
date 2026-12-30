@@ -1,5 +1,5 @@
 // Open roles per company, as the jobs feed counted them (postings)
-// Last updated: 2026-12-30 09:52:43 UTC
+// Last updated: 2026-12-30 14:19:18 UTC
 // The name is historical: until 29 Dec 2026 this file carried a headcount worked out from the count.
 const HEADCOUNT_ESTIMATES_AUTO = [
   {
