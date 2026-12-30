@@ -1,109 +1,127 @@
 {
-  "totalMarketCap": "$8.63T",
-  "companiesTracked": 93,
+  "totalMarketCap": "$8.57T",
+  "companiesTracked": 97,
   "sectorPerformance": {
-    "other": {
-      "gainers": 39,
-      "losers": 45,
-      "avg_change": 0.05,
-      "count": 84
+    "Drones & Autonomous": {
+      "gainers": 3,
+      "losers": 7,
+      "avg_change": -0.8,
+      "count": 10
     },
     "Space & Aerospace": {
-      "gainers": 0,
-      "losers": 1,
-      "avg_change": -5.56,
-      "count": 1
+      "gainers": 10,
+      "losers": 12,
+      "avg_change": 1.11,
+      "count": 22
+    },
+    "Nuclear Energy": {
+      "gainers": 5,
+      "losers": 5,
+      "avg_change": 0.87,
+      "count": 10
     },
     "AI & Software": {
-      "gainers": 0,
-      "losers": 1,
-      "avg_change": -0.64,
-      "count": 1
-    },
-    "Quantum Computing": {
-      "gainers": 0,
-      "losers": 1,
-      "avg_change": -4.0,
-      "count": 1
-    },
-    "Chips & Semiconductors": {
-      "gainers": 2,
-      "losers": 0,
-      "avg_change": 0.32,
-      "count": 2
-    },
-    "Transportation": {
-      "gainers": 0,
-      "losers": 2,
-      "avg_change": -2.65,
-      "count": 2
-    },
-    "Biotech & Health": {
-      "gainers": 0,
-      "losers": 1,
-      "avg_change": -1.17,
-      "count": 1
-    },
-    "Robotics & Manufacturing": {
       "gainers": 1,
       "losers": 0,
-      "avg_change": 0.0,
+      "avg_change": 0.83,
       "count": 1
+    },
+    "Climate & Energy": {
+      "gainers": 6,
+      "losers": 4,
+      "avg_change": -0.29,
+      "count": 10
+    },
+    "Chips & Semiconductors": {
+      "gainers": 1,
+      "losers": 7,
+      "avg_change": -2.9,
+      "count": 8
+    },
+    "Robotics & Manufacturing": {
+      "gainers": 3,
+      "losers": 1,
+      "avg_change": 2.12,
+      "count": 4
+    },
+    "Biotech & Health": {
+      "gainers": 4,
+      "losers": 6,
+      "avg_change": -0.96,
+      "count": 10
+    },
+    "Quantum Computing": {
+      "gainers": 4,
+      "losers": 6,
+      "avg_change": -0.63,
+      "count": 10
+    },
+    "Transportation": {
+      "gainers": 2,
+      "losers": 1,
+      "avg_change": 30.26,
+      "count": 3
+    },
+    "Defense & Security": {
+      "gainers": 4,
+      "losers": 5,
+      "avg_change": -1.9,
+      "count": 9
     }
   },
   "topGainers": [
     [
       "ENRD",
       "Einride",
-      38.75
+      90.48
     ],
     [
-      "478340.KQ",
-      "Nara Space Technology",
-      16.87
+      "QSPC",
+      "Quantum Space",
+      20.36
     ],
     [
       "VELO",
       "Velo3D",
-      13.6
+      11.09
     ],
     [
-      "PNG.V",
-      "Kraken Robotics",
-      6.42
+      "TE",
+      "T1 Energy (formerly FREYR Battery)",
+      10.75
     ],
     [
-      "NWCL",
-      "Newcleo",
-      6.15
+      "INVZ",
+      "Innoviz Technologies",
+      10.43
     ]
   ],
   "topLosers": [
     [
-      "LUNR",
-      "Intuitive Machines",
-      -5.56
-    ],
-    [
-      "QNT",
-      "Quantinuum",
-      -7.28
-    ],
-    [
-      "PSQL",
-      "Pasqal",
-      -8.15
-    ],
-    [
-      "MRLN",
-      "Merlin",
-      -10.01
+      "EIKN",
+      "Eikon Therapeutics",
+      -6.13
     ],
     [
       "AGLT",
       "Agility Robotics",
-      -11.2
+      -7.25
+    ],
+    [
+      "ENVX",
+      "Enovix",
+      -10.53
+    ],
+    [
+      "NTH",
+      "Nth Cycle",
+      -12.54
+    ],
+    [
+      "XTND",
+      "Xtend",
+      -14.19
     ]
   ],
-  "lastUpdated": "2026-12-29 15:24:35"
+  "lastUpdated": "2026-12-30 03:06:37"
 }
