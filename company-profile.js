@@ -175,7 +175,7 @@
             </span>
             <span class="meta-divider"></span>
             <span class="meta-item">🌍 ${escapeHtml(country)}</span>
-            ${company.founder ? `<span class="meta-divider"></span><span class="meta-item">👤 ${escapeHtml(company.founder)}</span>` : ''}
+            ${company.founder && !/^undisclosed$/i.test(company.founder) ? `<span class="meta-divider"></span><span class="meta-item">👤 ${escapeHtml(company.founder)}</span>` : ''}
             ${company.founded ? `<span class="meta-divider"></span><span class="meta-item">📅 Est. ${escapeHtml(company.founded)}</span>` : ''}
           </div>
         </div>
@@ -1419,12 +1419,12 @@
 
     // ─── Founders / Leadership ───
     var foundersHtml = '';
-    if (company.founder && !/^undisclosed$/i.test(company.founder)) {
+    if (company.founder && leadersOf(company.founder).length) {
       foundersHtml += leadersOf(company.founder).map(function(who) {
         return '<div class="ts-founder-row"><span class="ts-founder-name">' + escapeHtml(who.name) + '</span><span class="ts-founder-role">' + escapeHtml(who.role) + '</span></div>';
       }).join('');
     } else {
-      foundersHtml = '<span class="ts-empty">Leadership data unavailable.</span>';
+      foundersHtml = '<span class="ts-empty">No names on record.</span>';
     }
     setHtml('ts-founders', foundersHtml);
 
@@ -1601,11 +1601,20 @@
   }
 
   // ─── Tear-sheet helpers ───
+  // ─── leadersOf (tested by scripts/tests/test_company_page.js) ───
   // "Kam Ghaffarian (founder, chairman); CEO Clay Sell" is two people, each with the role the record gives.
   // A name with no role is a founder: that is what the field holds. A remark ("spun out of GE Ventures") is nobody.
   function leadersOf(text) {
     var title = /^((?:interim |acting |co-)?CEO|president|chair(?:man|woman)?|CTO|COO|CFO):?\s+(?=[A-ZÀ-Ž])/i;
-    return String(text).split(/[,;](?![^(]*\))|\s+(?:and|&)\s+(?![^(]*\))/).map(function(part) {
+    // Some records add a remark after the people ("the founders' experience spans Qualcomm, NUVIA and Intel").
+    // Past the first semicolon only a part that gives someone a title is read.
+    var people = String(text).replace(/\)\.\s.*$/, ')').replace(/\)\s+[—–]\s[^;]*/g, ')').split(/;(?![^(]*\))/).map(function(part, i) {
+      part = part.trim().replace(/^(?:now )?led by\s+/i, '');
+      var group = part.match(/^(co-CEO|co-founder)s(?: include)?:?\s+(.+)$/i);
+      if (group) return group[2].split(/,\s*|\s+and\s+/).map(function(name) { return name + ' (' + group[1] + ')'; }).join(', ');
+      return !i || title.test(part) || /\([^)]*\b(CEO|CTO|COO|CFO|president|chair\w*|chief|founder)\b/i.test(part) ? part : '';
+    }).filter(Boolean).join(', ');
+    return people.split(/,(?![^(]*\))|\s+(?:and|&)\s+(?![^(]*\))/).map(function(part) {
       part = part.trim();
       var brackets = part.match(/^(.+?)\s*\(([^)]*)\)$/), name = brackets ? brackets[1] : part, said = brackets ? brackets[2].split(';')[0].trim() : '';
       var before = name.match(title), role = said || 'Founder';
@@ -1614,8 +1623,12 @@
         role = before[1] + (/^(since|from)\b/i.test(said) ? ', ' + said : '');
       }
       return { name: name, role: truncate(role.charAt(0).toUpperCase() + role.slice(1), 60) };
-    }).filter(function(who) { return /^[^a-z]/.test(who.name) && who.name.split(' ').length <= 6 && !/\b(was|by|from|company|founded)\b/.test(who.name); });
+    }).filter(function(who) {
+      return /^[^a-z]/.test(who.name) && who.name.split(' ').length <= 6 && !/^[A-Z]{2,6}$/.test(who.name) &&
+        !/\b(was|by|from|company|founded|owned|not)\b|^(Undisclosed|Merger)\b/.test(who.name) && !/no individual/i.test(who.role);
+    });
   }
+  // ─── end leadersOf ───
   function setText(id, value) {
     var el = document.getElementById(id);
     if (el) el.textContent = (value == null || value === '') ? '—' : String(value);
@@ -1808,7 +1821,7 @@
 
     // SECTION 6: Team & Network
     briefHTML += '<h2>6. Team & Network</h2>';
-    if (c.founder) briefHTML += '<p><strong>Founder(s):</strong> ' + c.founder + '</p>';
+    if (c.founder && !/^undisclosed$/i.test(c.founder)) briefHTML += '<p><strong>Founder(s):</strong> ' + c.founder + '</p>';
 
     // SECTION 7: Risk Assessment
     briefHTML += '<h2>7. Risk Assessment</h2>';
