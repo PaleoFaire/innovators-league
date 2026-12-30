@@ -1049,8 +1049,6 @@ function openCompanyModal(companyName) {
       ` : '';
     })()}
 
-    ${!company.scores && !company.insight ? '<p class="assessment-pending">⏳ Full intelligence assessment pending</p>' : ''}
-
     ${(() => {
       const mafias = getCompanyMafias(company.name);
       return mafias.length > 0 ? `

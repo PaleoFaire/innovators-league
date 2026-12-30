@@ -25,9 +25,23 @@ import fetch_ipo_pipeline as ipo  # noqa: E402
 import fetch_launches as launches  # noqa: E402
 import fetch_lobbying as lobby  # noqa: E402
 import fetch_stocks as stocks  # noqa: E402
+import build_wire as wire  # noqa: E402
 import fetch_usaspending as usa  # noqa: E402
 import merge_data as merge  # noqa: E402
 import sec_companies as sec  # noqa: E402
+
+
+class Radar(unittest.TestCase):
+    def test_a_filing_is_read_beside_the_round_nearest_it(self):
+        april, august = {"date": "2026-04", "amount": 74e6, "round": "Series A"}, {"date": "2026-08", "amount": 310e6, "round": "Series B"}
+        self.assertEqual(wire.round_near([april, august], august, "2026-08-06", 310e6), "$310M Series B, about the same size")
+        self.assertEqual(wire.round_near([august], august, "2026-04-07", 74e6), "")                  # never a later round
+        self.assertEqual(wire.round_near([april], april, "2026-12-01", 20e6), "$74M Series A, 8 months earlier")
+
+    def test_a_month_is_date_enough(self):
+        self.assertEqual(wire.months_after("2026-08", "2026-12-21"), 4)
+        self.assertEqual(wire.months_after("2026-08-05", "2026-04-07"), -4)
+        self.assertIsNone(wire.months_after("", "2026-12-21"))
 
 
 class Contracts(unittest.TestCase):
@@ -50,7 +64,13 @@ class Contracts(unittest.TestCase):
         rows = sec.records()
         for name, filed in usa.FILED_AS.items():
             self.assertIn(name, rows, "scripts/filed_as.json")
-            self.assertTrue(filed.get("names") or filed.get("bought") or filed.get("states"), name)
+            self.assertTrue(filed.get("names") or filed.get("bought") or filed.get("states") or filed.get("not"), name)
+
+    def test_a_stranger_in_the_same_town_stays_out(self):
+        self.assertFalse(usa.is_ours({"name": "Rainmaker"}, "RAINMAKER SOLUTIONS INC"))
+        self.assertFalse(usa.is_ours({"name": "Ceres"}, "CERES ROBOTICS, INC."))
+        self.assertTrue(usa.is_ours({"name": "Rainmaker"}, "RAINMAKER TECHNOLOGY CORPORATION"))
+        self.assertTrue(usa.is_ours({"name": "LoadPath", "canonical": "Redwire", "exact": True}, "LOADPATH, LLC"))
 
     def test_what_a_legal_name_finds_counts_for_the_company(self):
         targets = {(t["name"], t.get("canonical")): t for t in usa.companies_from_data_js()}
@@ -96,6 +116,12 @@ class Filings(unittest.TestCase):
     def test_founders_match_across_middle_names_and_accents(self):
         self.assertEqual(formd.person_key("Marko Lončar"), formd.person_key("Marko Loncar"))
         self.assertEqual(formd.person_key("Palmer Luckey"), formd.person_key("Palmer F. Luckey"))
+
+    def test_a_company_can_hold_two_sec_numbers(self):
+        # Crusoe Energy Systems sold shares until 2021, Crusoe Inc. does now
+        held = {"Crusoe Energy": {"cik": "1924674", "confidence": "High", "also": ["1770688"]},
+                "Tempo": {"cik": "", "confidence": "None"}}
+        self.assertEqual(formd.known_numbers(held), {"1924674": "Crusoe Energy", "1770688": "Crusoe Energy"})
 
     COMPANIES = {name: {"ticker": "", "state": state, "country": country} for name, state, country in [
         ("Radiant", "CA", "United States"), ("Quantum Space", "MD", "United States"), ("SEEQC", "NY", "United States"),

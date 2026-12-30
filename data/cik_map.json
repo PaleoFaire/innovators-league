@@ -700,11 +700,11 @@
     "note": "Seattle fusion co; Form Ds 2021-2026"
   },
   "Aventra": {
-    "cik": "",
-    "confidence": "None",
-    "edgarName": "",
-    "hasFormD": false,
-    "note": ""
+    "cik": "2159631",
+    "confidence": "High",
+    "edgarName": "Aventra Defense Systems, Inc.",
+    "hasFormD": true,
+    "note": "Michael Weigand is named on its Form D; confirmed 30 Dec 2026"
   },
   "Axelera AI": {
     "cik": "",
@@ -1001,11 +1001,11 @@
     "note": "Third-party mention only"
   },
   "Cambium": {
-    "cik": "1857501",
-    "confidence": "Medium",
-    "edgarName": "Cambium Carbon PBC",
+    "cik": "1883516",
+    "confidence": "High",
+    "edgarName": "Cambium Biomaterials, Inc.",
     "hasFormD": true,
-    "note": "Matches the reclaimed-wood startup Cambium (fka Cambium Carbon); EDGAR business address Albuquerque NM vs commonly reported Baltimore/DC HQ — corroboration thin"
+    "note": "Simon Waddington is named on its Form D; confirmed 30 Dec 2026"
   },
   "Cambridge Aerospace": {
     "cik": "",
@@ -1043,11 +1043,11 @@
     "note": "DE inc, Pasadena CA. Form D/D-A 2022-2026."
   },
   "Carbon Robotics": {
-    "cik": "1680119",
-    "confidence": "Medium",
-    "edgarName": "Carbon Robotics Inc.",
-    "hasFormD": true,
-    "note": "DE inc; business address San Francisco CA vs tracked Seattle HQ — Carbon Robotics was founded in SF before moving to Seattle, likely same company but address stale."
+    "cik": "",
+    "confidence": "None",
+    "edgarName": "",
+    "hasFormD": false,
+    "note": "Carbon Robotics Inc. (CIK 1680119) is another company; removed 30 Dec 2026"
   },
   "CarbonCapture Inc.": {
     "cik": "",
@@ -1341,7 +1341,10 @@
     "confidence": "High",
     "edgarName": "Crusoe Inc.",
     "hasFormD": true,
-    "note": "Parent (former name Crusoe Energy Holdings Inc.) filing the current Form Ds 2022-2024. Operating sub Crusoe Energy Systems Inc. is CIK 1770688 with earlier Form Ds 2019-2021"
+    "note": "Parent (former name Crusoe Energy Holdings Inc.) filing the current Form Ds 2022-2024. Operating sub Crusoe Energy Systems Inc. is CIK 1770688 with earlier Form Ds 2019-2021",
+    "also": [
+      "1770688"
+    ]
   },
   "CubeFabs": {
     "cik": "1595210",
@@ -2128,11 +2131,11 @@
     "note": "No EDGAR entity for Fulfil/Fulfil Solutions (grocery robotics); Fulfilld Corp etc. are unrelated"
   },
   "FuriosaAI": {
-    "cik": "",
-    "confidence": "None",
-    "edgarName": "",
-    "hasFormD": false,
-    "note": "Korean; no EDGAR entity"
+    "cik": "2149195",
+    "confidence": "High",
+    "edgarName": "FuriosaAI, Inc.",
+    "hasFormD": true,
+    "note": "Joon Ho Baek is named on its Form D; confirmed 30 Dec 2026"
   },
   "Furno Materials": {
     "cik": "1985180",
@@ -2160,7 +2163,10 @@
     "confidence": "High",
     "edgarName": "GITAI Inc.",
     "hasFormD": true,
-    "note": "DE-inc; business address Japan/Torrance ops; Form D filer, name exact"
+    "note": "DE-inc; business address Japan/Torrance ops; Form D filer, name exact",
+    "also": [
+      "2001529"
+    ]
   },
   "Galadyne": {
     "cik": "",
@@ -4015,7 +4021,10 @@
     "confidence": "Medium",
     "edgarName": "Parry Labs Holdings, LLC",
     "hasFormD": true,
-    "note": "Holdings LLC in Alexandria VA matches HQ; filing entity is the holding company"
+    "note": "Holdings LLC in Alexandria VA matches HQ; filing entity is the holding company",
+    "also": [
+      "1887107"
+    ]
   },
   "Pasqal": {
     "cik": "2122325",
@@ -4557,11 +4566,11 @@
     "note": "Only 'BLITZ CAPITAL RAPIDUS FUND, LP' — a fund, not the Japanese foundry"
   },
   "Re:Build Manufacturing": {
-    "cik": "",
-    "confidence": "None",
-    "edgarName": "",
-    "hasFormD": false,
-    "note": "Only 'Re:Build Manufacturing Friends & Family, LLC' CIK 1838442 (the company's own MA-based F&F investment vehicle, not the operating company). Operating company not a filer."
+    "cik": "1838442",
+    "confidence": "High",
+    "edgarName": "Re:Build Manufacturing Friends & Family, LLC",
+    "hasFormD": true,
+    "note": "Jeff Wilke is named on its Form D; confirmed 30 Dec 2026"
   },
   "ReOrbit": {
     "cik": "",
@@ -5572,11 +5581,11 @@
     "note": "Japanese; no EDGAR entity"
   },
   "Tempo": {
-    "cik": "1652492",
-    "confidence": "Medium",
-    "edgarName": "Tempo Automation, Inc.",
+    "cik": "1939750",
+    "confidence": "High",
+    "edgarName": "RedoxBlox, Inc.",
     "hasFormD": true,
-    "note": "Bare name is ambiguous (source location metadata corrupted); Tempo Automation (SF electronics mfg) is the plausible frontier-tech match. Public shell 'Tempo Automation Holdings' (CIK 1813658) and various Tempo funds are NOT it."
+    "note": "JOERG PETRASCH is named on its Form D; confirmed 30 Dec 2026"
   },
   "Tenna Systems": {
     "cik": "",
@@ -5590,7 +5599,10 @@
     "confidence": "High",
     "edgarName": "Tenstorrent Holdings Inc.",
     "hasFormD": true,
-    "note": "DE-inc, TX business address (Austin relocation); Form D filer"
+    "note": "DE-inc, TX business address (Austin relocation); Form D filer",
+    "also": [
+      "1718995"
+    ]
   },
   "Teradar": {
     "cik": "",
@@ -5838,11 +5850,11 @@
     "note": "No filer under Twelve Benefit Corporation, Twelve Inc, or Opus 12 Inc. 'Twelve Below I LP' is a NY VC fund; 'Opus 12 a series of Tortoise and Hare Ventures' is an SPV — neither matches."
   },
   "Twenty": {
-    "cik": "",
-    "confidence": "None",
-    "edgarName": "",
-    "hasFormD": false,
-    "note": "All 'Twenty*' EDGAR entities are funds/LLCs unrelated to twenty.io Arlington VA."
+    "cik": "2156358",
+    "confidence": "High",
+    "edgarName": "Twenty Technologies, Inc.",
+    "hasFormD": true,
+    "note": "same name and town or board, read by eye; confirmed 30 Dec 2026"
   },
   "Type One Energy": {
     "cik": "",
@@ -6122,7 +6134,10 @@
     "confidence": "High",
     "edgarName": "Vulcan Elements Holdings Corp.",
     "hasFormD": true,
-    "note": "Durham NC, most recent Form D (Apr 2026). Earlier operating entity VULCAN ELEMENTS INC. (CIK 2005797, Cambridge MA, Ds 2023-2025) is the same company pre-reorg; ignore CGF2021 SPVs."
+    "note": "Durham NC, most recent Form D (Apr 2026). Earlier operating entity VULCAN ELEMENTS INC. (CIK 2005797, Cambridge MA, Ds 2023-2025) is the same company pre-reorg; ignore CGF2021 SPVs.",
+    "also": [
+      "2005797"
+    ]
   },
   "VulcanForms": {
     "cik": "",
@@ -7018,7 +7033,10 @@
     "confidence": "High",
     "edgarName": "Qunnect, Inc.",
     "hasFormD": true,
-    "note": "Its Form D of 2025-01-31 names Mael Flament, Mark Tolbert, whom our record lists."
+    "note": "Its Form D of 2025-01-31 names Mael Flament, Mark Tolbert, whom our record lists.",
+    "also": [
+      "1781351"
+    ]
   },
   "RaySecur": {
     "cik": "1797008",
@@ -7116,7 +7134,10 @@
     "confidence": "High",
     "edgarName": "Tractian Inc.",
     "hasFormD": true,
-    "note": "Its Form D of 2026-12-17 names Igor Vinicius Marinelli, Gabriel Lameirinhas; checked against our record on 29 Dec 2026."
+    "note": "Its Form D of 2026-12-17 names Igor Vinicius Marinelli, Gabriel Lameirinhas; checked against our record on 29 Dec 2026.",
+    "also": [
+      "2047357"
+    ]
   },
   "Tutor Intelligence": {
     "cik": "1893758",
@@ -7208,5 +7229,747 @@
     "edgarName": "zeroRISC Inc.",
     "hasFormD": true,
     "note": "Its Form D of 2023-08-14 names Dominic Rizzo, Robert Mullins, whom our record lists."
+  },
+  "Resurgent Industries": {
+    "cik": "2144464",
+    "confidence": "High",
+    "edgarName": "Resurgent Industries Inc.",
+    "hasFormD": true,
+    "note": "Derek Stephens is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Nucleus RadioPharma": {
+    "cik": "2004065",
+    "confidence": "High",
+    "edgarName": "Nucleus Radiopharma, Inc.",
+    "hasFormD": true,
+    "note": "Charles Conroy is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Equilibrium Energy": {
+    "cik": "2005462",
+    "confidence": "High",
+    "edgarName": "Equilibrium Energy, Inc.",
+    "hasFormD": true,
+    "note": "Ryan Hanley is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Verse": {
+    "cik": "2022340",
+    "confidence": "High",
+    "edgarName": "Verse Enterprises, Inc.",
+    "hasFormD": true,
+    "note": "Seyed Madaeni is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Corvus Robotics": {
+    "cik": "1931896",
+    "confidence": "High",
+    "edgarName": "Corvus Robotics, Inc.",
+    "hasFormD": true,
+    "note": "Mohammed Kabir is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "VVater": {
+    "cik": "2042687",
+    "confidence": "High",
+    "edgarName": "VVater Holdings Inc.",
+    "hasFormD": true,
+    "note": "Kevin Gast is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Rollup": {
+    "cik": "1917756",
+    "confidence": "High",
+    "edgarName": "Rollup Systems Inc.",
+    "hasFormD": true,
+    "note": "Collin Mickels is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Matter Intelligence": {
+    "cik": "2023772",
+    "confidence": "High",
+    "edgarName": "Matter Intelligence Inc.",
+    "hasFormD": true,
+    "note": "Vishnu Sridhar is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Sophia Space": {
+    "cik": "2107066",
+    "confidence": "High",
+    "edgarName": "Sophia Space, Inc.",
+    "hasFormD": true,
+    "note": "Leon Alkalai is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "CircuitHub": {
+    "cik": "1708548",
+    "confidence": "High",
+    "edgarName": "CircuitHub, Inc.",
+    "hasFormD": true,
+    "note": "Andrew Seddon is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Kanvas Biosciences": {
+    "cik": "1980849",
+    "confidence": "High",
+    "edgarName": "Kanvas Biosciences, Inc.",
+    "hasFormD": true,
+    "note": "Hao Shi is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "ZwitterCo": {
+    "cik": "1749837",
+    "confidence": "High",
+    "edgarName": "ZwitterCo, Inc.",
+    "hasFormD": true,
+    "note": "Alex Rappaport is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Snowcap Compute": {
+    "cik": "2075532",
+    "confidence": "High",
+    "edgarName": "Snowcap Compute Inc.",
+    "hasFormD": true,
+    "note": "Anna Herr is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Watchmaker Genomics": {
+    "cik": "1819587",
+    "confidence": "High",
+    "edgarName": "Watchmaker Genomics, Inc.",
+    "hasFormD": true,
+    "note": "Brian Kudlow is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "mPower Technology": {
+    "cik": "1708817",
+    "confidence": "High",
+    "edgarName": "mPower Technology, Inc.",
+    "hasFormD": true,
+    "note": "Murat Okandan is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Blue Frontier": {
+    "cik": "2006806",
+    "confidence": "High",
+    "edgarName": "Blue Frontier, Inc.",
+    "hasFormD": true,
+    "note": "Daniel Betts is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Kodama Systems": {
+    "cik": "1879963",
+    "confidence": "High",
+    "edgarName": "Kodama Systems, Inc.",
+    "hasFormD": true,
+    "note": "Merritt Jenkins is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Sustaera": {
+    "cik": "1897747",
+    "confidence": "High",
+    "edgarName": "Sustaera, Inc.",
+    "hasFormD": true,
+    "note": "Ben Gardner is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Yard Stick": {
+    "cik": "1986635",
+    "confidence": "High",
+    "edgarName": "Yard Stick PBC",
+    "hasFormD": true,
+    "note": "Kevin Meissner is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Alta Resource Technologies": {
+    "cik": "2017047",
+    "confidence": "High",
+    "edgarName": "Alta Resource Technologies, Inc.",
+    "hasFormD": true,
+    "note": "Nathan Ratledge is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "LIFT Aircraft": {
+    "cik": "1889418",
+    "confidence": "High",
+    "edgarName": "Lift Aircraft Inc.",
+    "hasFormD": true,
+    "note": "Matt Chasen is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Axoft": {
+    "cik": "2014351",
+    "confidence": "High",
+    "edgarName": "AXOFT, INC.",
+    "hasFormD": true,
+    "note": "Paul Le Floch is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Mantel": {
+    "cik": "1945473",
+    "confidence": "High",
+    "edgarName": "Mantel Capture, Inc.",
+    "hasFormD": true,
+    "note": "Cameron Halliday is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Molten Salt Solutions": {
+    "cik": "2042433",
+    "confidence": "High",
+    "edgarName": "Molten Salt Solutions, Inc",
+    "hasFormD": true,
+    "note": "John Elling is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Acceleron Fusion": {
+    "cik": "2038116",
+    "confidence": "High",
+    "edgarName": "Acceleron Fusion, Inc.",
+    "hasFormD": true,
+    "note": "Ara Knaian is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Zeno Moto": {
+    "cik": "1997858",
+    "confidence": "High",
+    "edgarName": "Zeno Moto Corp",
+    "hasFormD": true,
+    "note": "Michael Spencer is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Ravee Optics": {
+    "cik": "2137396",
+    "confidence": "High",
+    "edgarName": "Ravee Optics, Inc.",
+    "hasFormD": true,
+    "note": "Augustine Urbas is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Activ Surgical": {
+    "cik": "1710426",
+    "confidence": "High",
+    "edgarName": "ACTIV Surgical, Inc.",
+    "hasFormD": true,
+    "note": "PETER KIM is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Cellanome": {
+    "cik": "1886462",
+    "confidence": "High",
+    "edgarName": "Cellanome, Inc.",
+    "hasFormD": true,
+    "note": "Jay Flatley is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Elegen": {
+    "cik": "2023682",
+    "confidence": "High",
+    "edgarName": "Elegen Corp.",
+    "hasFormD": true,
+    "note": "Matthew Hill is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "A-Alpha Bio": {
+    "cik": "1789664",
+    "confidence": "High",
+    "edgarName": "A-Alpha Bio, Inc.",
+    "hasFormD": true,
+    "note": "David Younger is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Cala Health": {
+    "cik": "1664994",
+    "confidence": "High",
+    "edgarName": "Cala Health, Inc.",
+    "hasFormD": true,
+    "note": "KATE ROSENBLUTH is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "SiFive": {
+    "cik": "1706443",
+    "confidence": "High",
+    "edgarName": "SiFive, Inc.",
+    "hasFormD": true,
+    "note": "Krste Asanovic is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Formlabs": {
+    "cik": "1535399",
+    "confidence": "High",
+    "edgarName": "Formlabs Inc.",
+    "hasFormD": true,
+    "note": "Natan Linder is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Kapta Space": {
+    "cik": "2051367",
+    "confidence": "High",
+    "edgarName": "Kapta Space Corp.",
+    "hasFormD": true,
+    "note": "MILTON PERQUE is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Gradiant": {
+    "cik": "1888909",
+    "confidence": "High",
+    "edgarName": "Gradiant Corp",
+    "hasFormD": true,
+    "note": "Anurag Bajpayee is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Visby Medical": {
+    "cik": "1657186",
+    "confidence": "High",
+    "edgarName": "Visby Medical, Inc.",
+    "hasFormD": true,
+    "note": "Adam de la Zerda is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Ossium Health": {
+    "cik": "1741662",
+    "confidence": "High",
+    "edgarName": "Ossium Health, Inc.",
+    "hasFormD": true,
+    "note": "Erik Woods is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Utility Global": {
+    "cik": "1818923",
+    "confidence": "High",
+    "edgarName": "Utility Global, Inc.",
+    "hasFormD": true,
+    "note": "Parker Meeks is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Biolinq": {
+    "cik": "1685406",
+    "confidence": "High",
+    "edgarName": "Biolinq Inc",
+    "hasFormD": true,
+    "note": "JARED TANGNEY is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "ZaiNar": {
+    "cik": "1886308",
+    "confidence": "High",
+    "edgarName": "Zainar Inc.",
+    "hasFormD": true,
+    "note": "Daniel Jacker is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Mesa Quantum": {
+    "cik": "2103446",
+    "confidence": "High",
+    "edgarName": "Mesa Quantum Systems, Inc.",
+    "hasFormD": true,
+    "note": "Sristy Agrawal is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Tagup": {
+    "cik": "2123153",
+    "confidence": "High",
+    "edgarName": "Tagup, Inc.",
+    "hasFormD": true,
+    "note": "Jon Garrity is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "OpenLight": {
+    "cik": "1522869",
+    "confidence": "High",
+    "edgarName": "OpenLight Photonics, Inc.",
+    "hasFormD": true,
+    "note": "Adam Carter is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Grid Aero": {
+    "cik": "2043714",
+    "confidence": "High",
+    "edgarName": "Grid Aero, Inc.",
+    "hasFormD": true,
+    "note": "Chinmay Patel is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Feather Robotics": {
+    "cik": "2128909",
+    "confidence": "High",
+    "edgarName": "Feather Robotics Inc.",
+    "hasFormD": true,
+    "note": "Parsa Bakhtiari is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Noble Gas Systems": {
+    "cik": "1902786",
+    "confidence": "High",
+    "edgarName": "Noble Gas Systems Inc.",
+    "hasFormD": true,
+    "note": "same name and town or board, read by eye; confirmed 30 Dec 2026"
+  },
+  "Copia Automation": {
+    "cik": "1825420",
+    "confidence": "High",
+    "edgarName": "Copia Automation, Inc.",
+    "hasFormD": true,
+    "note": "same name and town or board, read by eye; confirmed 30 Dec 2026"
+  },
+  "Frontier Aerospace": {
+    "cik": "1818887",
+    "confidence": "High",
+    "edgarName": "Frontier Aerospace Corp",
+    "hasFormD": true,
+    "note": "same name and town or board, read by eye; confirmed 30 Dec 2026"
+  },
+  "Syntiant": {
+    "cik": "1718728",
+    "confidence": "High",
+    "edgarName": "Syntiant Corp.",
+    "hasFormD": true,
+    "note": "same name and town or board, read by eye; confirmed 30 Dec 2026"
+  },
+  "Launchpad": {
+    "cik": "1913358",
+    "confidence": "High",
+    "edgarName": "Launchpad Build, Inc.",
+    "hasFormD": true,
+    "note": "same name and town or board, read by eye; confirmed 30 Dec 2026"
+  },
+  "Infinitum": {
+    "cik": "1569941",
+    "confidence": "High",
+    "edgarName": "Infinitum Electric Inc.",
+    "hasFormD": true,
+    "note": "same name and town or board, read by eye; confirmed 30 Dec 2026"
+  },
+  "Addis Energy": {
+    "cik": "2098297",
+    "confidence": "High",
+    "edgarName": "Addis Energy, Inc.",
+    "hasFormD": true,
+    "note": "same name and town or board, read by eye; confirmed 30 Dec 2026"
+  },
+  "Catalyx Space": {
+    "cik": "2078047",
+    "confidence": "High",
+    "edgarName": "Catalyx Space, Inc.",
+    "hasFormD": true,
+    "note": "same name and town or board, read by eye; confirmed 30 Dec 2026"
+  },
+  "Terra CO2": {
+    "cik": "1832473",
+    "confidence": "High",
+    "edgarName": "Terra CO2 Technology Holdings, Inc.",
+    "hasFormD": true,
+    "note": "same name and town or board, read by eye; confirmed 30 Dec 2026"
+  },
+  "Eridan": {
+    "cik": "2033100",
+    "confidence": "High",
+    "edgarName": "Eridan Communications, Inc.",
+    "hasFormD": true,
+    "note": "same name and town or board, read by eye; confirmed 30 Dec 2026"
+  },
+  "Copernic Catalysts": {
+    "cik": "1878224",
+    "confidence": "High",
+    "edgarName": "Copernic Catalysts, Inc.",
+    "hasFormD": true,
+    "note": "same name and town or board, read by eye; confirmed 30 Dec 2026"
+  },
+  "AscendArc": {
+    "cik": "2002854",
+    "confidence": "High",
+    "edgarName": "AscendArc, Inc.",
+    "hasFormD": true,
+    "note": "same name and town or board, read by eye; confirmed 30 Dec 2026"
+  },
+  "Helicon": {
+    "cik": "2141564",
+    "confidence": "High",
+    "edgarName": "Helicon Industries Inc.",
+    "hasFormD": true,
+    "note": "same name and town or board, read by eye; confirmed 30 Dec 2026"
+  },
+  "Group14": {
+    "cik": "1783195",
+    "confidence": "High",
+    "edgarName": "Group14 Technologies, Inc.",
+    "hasFormD": true,
+    "note": "same name and town or board, read by eye; confirmed 30 Dec 2026"
+  },
+  "Diamond Foundry": {
+    "cik": "1853958",
+    "confidence": "High",
+    "edgarName": "Diamond Foundry Inc.",
+    "hasFormD": true,
+    "note": "same name and town or board, read by eye; confirmed 30 Dec 2026"
+  },
+  "Jetti Resources": {
+    "cik": "1715139",
+    "confidence": "High",
+    "edgarName": "Jetti Resources",
+    "hasFormD": true,
+    "note": "same name and town or board, read by eye; confirmed 30 Dec 2026"
+  },
+  "HistoSonics": {
+    "cik": "1479012",
+    "confidence": "High",
+    "edgarName": "HistoSonics, Inc.",
+    "hasFormD": true,
+    "note": "same name and town or board, read by eye; confirmed 30 Dec 2026"
+  },
+  "Alloy Therapeutics": {
+    "cik": "1851943",
+    "confidence": "High",
+    "edgarName": "Alloy Therapeutics, Inc.",
+    "hasFormD": true,
+    "note": "same name and town or board, read by eye; confirmed 30 Dec 2026"
+  },
+  "Aircapture": {
+    "cik": "2069211",
+    "confidence": "High",
+    "edgarName": "Aircapture, Inc.",
+    "hasFormD": true,
+    "note": "same name and town or board, read by eye; confirmed 30 Dec 2026"
+  },
+  "Branch Energy": {
+    "cik": "1886002",
+    "confidence": "High",
+    "edgarName": "Branch Energy Holdings Inc.",
+    "hasFormD": true,
+    "note": "same name and town or board, read by eye; confirmed 30 Dec 2026"
+  },
+  "Ludwig Computing": {
+    "cik": "2150466",
+    "confidence": "High",
+    "edgarName": "Ludwig Computing Inc.",
+    "hasFormD": true,
+    "note": "same name and town or board, read by eye; confirmed 30 Dec 2026"
+  },
+  "Folio Photonics": {
+    "cik": "1699248",
+    "confidence": "High",
+    "edgarName": "Folio Photonics Inc.",
+    "hasFormD": true,
+    "note": "same name and town or board, read by eye; confirmed 30 Dec 2026"
+  },
+  "Princeton Critical Minerals": {
+    "cik": "2145936",
+    "confidence": "High",
+    "edgarName": "Princeton Critical Minerals, Inc.",
+    "hasFormD": true,
+    "note": "same name and town or board, read by eye; confirmed 30 Dec 2026"
+  },
+  "Foundation Alloy": {
+    "cik": "1930073",
+    "confidence": "High",
+    "edgarName": "Foundation Alloy Technology Explorations, Inc.",
+    "hasFormD": true,
+    "note": "same name and town or board, read by eye; confirmed 30 Dec 2026"
+  },
+  "Endolith": {
+    "cik": "2017649",
+    "confidence": "High",
+    "edgarName": "Endolith Inc.",
+    "hasFormD": true,
+    "note": "same name and town or board, read by eye; confirmed 30 Dec 2026"
+  },
+  "Bubble Robotics": {
+    "cik": "2092541",
+    "confidence": "High",
+    "edgarName": "Bubble Robotics, Inc.",
+    "hasFormD": true,
+    "note": "Jean Crosetti is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "DISA Technologies": {
+    "cik": "1774535",
+    "confidence": "High",
+    "edgarName": "Disa Technologies, Inc.",
+    "hasFormD": true,
+    "note": "Greyson Buckingham is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Membrion": {
+    "cik": "1750214",
+    "confidence": "High",
+    "edgarName": "Membrion, Inc.",
+    "hasFormD": true,
+    "note": "Greg Newbloom is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Momentus": {
+    "cik": "1781162",
+    "confidence": "High",
+    "edgarName": "Momentus Inc.",
+    "hasFormD": true,
+    "note": "John Rood is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Seegrid": {
+    "cik": "1634707",
+    "confidence": "High",
+    "edgarName": "Seegrid Corp",
+    "hasFormD": true,
+    "note": "Steven Kaplan is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Agile Space Industries": {
+    "cik": "1788124",
+    "confidence": "High",
+    "edgarName": "Agile Space Industries, Inc.",
+    "hasFormD": true,
+    "note": "Daudi Barnes is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Gather AI": {
+    "cik": "1764162",
+    "confidence": "High",
+    "edgarName": "Gather AI, Inc.",
+    "hasFormD": true,
+    "note": "Sankalp Arora is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Malta": {
+    "cik": "1748978",
+    "confidence": "High",
+    "edgarName": "Malta Inc.",
+    "hasFormD": true,
+    "note": "Phil Delleville is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "SEEQC": {
+    "cik": "1779977",
+    "confidence": "High",
+    "edgarName": "SeeQC, Inc.",
+    "hasFormD": true,
+    "note": "John Levy is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "UbiQD": {
+    "cik": "1727566",
+    "confidence": "High",
+    "edgarName": "UbiQD, Inc.",
+    "hasFormD": true,
+    "note": "Hunter McDaniel is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Velo3D": {
+    "cik": "1825079",
+    "confidence": "High",
+    "edgarName": "Velo3D, Inc.",
+    "hasFormD": true,
+    "note": "Arun Jeldi is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Voltify": {
+    "cik": "2045190",
+    "confidence": "High",
+    "edgarName": "Voltify Inc.",
+    "hasFormD": true,
+    "note": "Daphna Langer is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Apricity Robotics": {
+    "cik": "2021333",
+    "confidence": "High",
+    "edgarName": "Apricity Robotics Inc.",
+    "hasFormD": true,
+    "note": "Aaron Crookes is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "BETA Technologies": {
+    "cik": "1784570",
+    "confidence": "High",
+    "edgarName": "BETA Technologies, Inc.",
+    "hasFormD": true,
+    "note": "Kyle Clark is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Benchmark Space Systems": {
+    "cik": "1733607",
+    "confidence": "High",
+    "edgarName": "Benchmark Space Systems, Inc.",
+    "hasFormD": true,
+    "note": "M. Mcdevitt is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Coreshell": {
+    "cik": "1809904",
+    "confidence": "High",
+    "edgarName": "Coreshell Technologies, Inc.",
+    "hasFormD": true,
+    "note": "Jonathan Tan is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Marble Technologies": {
+    "cik": "2132009",
+    "confidence": "High",
+    "edgarName": "Marble, Inc.",
+    "hasFormD": true,
+    "note": "Chafik Barbar is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "PowerPollen": {
+    "cik": "1648619",
+    "confidence": "High",
+    "edgarName": "PowerPollen, Inc.",
+    "hasFormD": true,
+    "note": "Cox Carl is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Sofab Inks": {
+    "cik": "2070573",
+    "confidence": "High",
+    "edgarName": "SoFab Inks Inc.",
+    "hasFormD": true,
+    "note": "Blake Martin is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Spire Global": {
+    "cik": "1816017",
+    "confidence": "High",
+    "edgarName": "Spire Global, Inc.",
+    "hasFormD": true,
+    "note": "Peter Platzer is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Tycho.AI": {
+    "cik": "1954117",
+    "confidence": "High",
+    "edgarName": "Tycho AI Inc.",
+    "hasFormD": true,
+    "note": "Sertac Karaman is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "BioLumic": {
+    "cik": "1896684",
+    "confidence": "High",
+    "edgarName": "Biolumic, Inc.",
+    "hasFormD": true,
+    "note": "Jason Wargent is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Claros Technologies": {
+    "cik": "1876740",
+    "confidence": "High",
+    "edgarName": "Claros Technologies, Inc.",
+    "hasFormD": true,
+    "note": "Michelle Bellanca is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Falcomm": {
+    "cik": "1996089",
+    "confidence": "High",
+    "edgarName": "Falcomm, Inc.",
+    "hasFormD": true,
+    "note": "Edgar Garay is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Glydways": {
+    "cik": "1822521",
+    "confidence": "High",
+    "edgarName": "Glydways, Inc.",
+    "hasFormD": true,
+    "note": "Mark Seeger is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Istari Digital": {
+    "cik": "2051439",
+    "confidence": "High",
+    "edgarName": "Istari Digital, Inc.",
+    "hasFormD": true,
+    "note": "Christopher Benson is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "R3 Lithium": {
+    "cik": "2145715",
+    "confidence": "High",
+    "edgarName": "R3 Lithium, Inc.",
+    "hasFormD": true,
+    "note": "Linh Austin is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Riven Systems": {
+    "cik": "2148269",
+    "confidence": "High",
+    "edgarName": "Riven Corp",
+    "hasFormD": true,
+    "note": "Kurt Breitenkamp is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Wild West Systems": {
+    "cik": "2152985",
+    "confidence": "High",
+    "edgarName": "Wild West Systems, Inc.",
+    "hasFormD": true,
+    "note": "David Franco is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Cornelis Networks": {
+    "cik": "1826678",
+    "confidence": "High",
+    "edgarName": "Cornelis Networks, Inc.",
+    "hasFormD": true,
+    "note": "Philip Murphy Jr. is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "ANRA Technologies": {
+    "cik": "1878800",
+    "confidence": "High",
+    "edgarName": "ANRA Technologies, Inc.",
+    "hasFormD": true,
+    "note": "Amit Ganjoo is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "C-Motive Technologies": {
+    "cik": "1771472",
+    "confidence": "High",
+    "edgarName": "C-Motive Technologies, Inc.",
+    "hasFormD": true,
+    "note": "JUSTIN REED is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Hylio": {
+    "cik": "1859835",
+    "confidence": "High",
+    "edgarName": "Hylio, Inc.",
+    "hasFormD": true,
+    "note": "Arthur Erickson is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Unusual Machines": {
+    "cik": "1956955",
+    "confidence": "High",
+    "edgarName": "Unusual Machines, Inc.",
+    "hasFormD": true,
+    "note": "Allan Evans is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Virtual Incision": {
+    "cik": "1380771",
+    "confidence": "High",
+    "edgarName": "Virtual Incision Corp",
+    "hasFormD": true,
+    "note": "James Alecxih is named on its Form D; confirmed 30 Dec 2026"
   }
 }

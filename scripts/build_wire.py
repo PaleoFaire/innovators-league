@@ -49,7 +49,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_action_brief import (  # noqa: E402  (one engine, two renderings)
     collect, companies_from_data_js, fmt_money, load, load_tracker, money,
-    months_between, norm, rows,
+    norm, rows,
 )
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -87,12 +87,33 @@ def wire_score(e: dict) -> float:
     return round(s, 1)
 
 
+def months_after(earlier: str, later: str):
+    """Months from one date to another, '2026-08' or '2026-08-05'; below zero when the first is the later one."""
+    try:
+        return (int(later[:4]) - int(earlier[:4])) * 12 + int(later[5:7]) - int(earlier[5:7])
+    except (TypeError, ValueError):
+        return None
+
+
 def last_round(tr: dict, gap, ratio: float) -> str:
     """'$82M Series B, 5 months earlier', '$65M Growth, about the same size'"""
     text = f"{fmt_money(tr['amount'])} {tr.get('round') or 'round'}"
     if gap is not None and 0 < gap < 60:
         return f"{text}, {gap} month{'' if gap == 1 else 's'} earlier"
     return text + (", about the same size" if ratio and abs(ratio - 1) <= 0.15 else "")
+
+
+def round_near(rounds: list, last: dict, filed: str, offering: float) -> str:
+    """The round to read a filing beside: one announced within three months of it, else the last one before it. Never a
+    later one: a sale filed in April isn't "after" the August Series B."""
+    dated = [(months_after(r["date"], filed), r) for r in ([*rounds, last] if last.get("amount") else rounds)]
+    close = [(abs(offering / r["amount"] - 1) if offering else 1, abs(gap), r) for gap, r in dated if gap is not None and abs(gap) <= 3]
+    if close:
+        size, _, r = min(close, key=lambda c: c[:2])
+        return f"{fmt_money(r['amount'])} {r.get('round') or 'round'}" + (", about the same size" if size <= 0.15 else "")
+    before = [(gap, r) for gap, r in dated if gap is not None and 3 < gap < 60]
+    gap, r = min(before, key=lambda b: b[0]) if before else (0, {})
+    return last_round(r, gap, 0) if before else ""
 
 
 def context_for(e: dict, db_rec: dict, tracker: dict) -> str:
@@ -108,7 +129,7 @@ def context_for(e: dict, db_rec: dict, tracker: dict) -> str:
         return ""
     tr = tracker.get(norm(e["company"])) or {}
     if e["value"] > 0 and tr.get("amount"):
-        gap = months_between(tr.get("date", ""), e["date"])
+        gap = months_after(tr.get("date", ""), e["date"])
         ratio = e["value"] / tr["amount"] if tr["amount"] else 0
         same = not gap and abs(ratio - 1) <= 0.15          # the round on record is this very one
         if not same:
@@ -196,8 +217,10 @@ def build_radar(db: dict, tracker: dict) -> dict:
     payload = load("form_d_filings") or {}
     filings = rows(payload, "filings")
 
-    out = []
-    seen_acc = set()
+    rounds, out, seen_acc = {}, [], set()
+    for r in load("deals_auto") or []:
+        if money(r.get("amount")):
+            rounds.setdefault(norm(r["company"]), []).append({**r, "amount": money(r["amount"])})
     for f in filings:
         acc = f.get("accession") or ""
         if acc and acc in seen_acc:
@@ -213,13 +236,6 @@ def build_radar(db: dict, tracker: dict) -> dict:
         pct = round(100 * sold / offering) if offering and sold else None
         fully = bool(offering and sold and sold >= offering * 0.99)
 
-        tr = tracker.get(n) or {}
-        vs_last = ""
-        if tr.get("amount") and offering:
-            gap = months_between(tr.get("date", ""), f.get("filed_date", ""))
-            ratio = offering / tr["amount"]
-            vs_last = last_round(tr, gap, ratio)
-
         out.append({
             "company": rec["name"],
             "sector": rec.get("sector") or "",
@@ -231,7 +247,7 @@ def build_radar(db: dict, tracker: dict) -> dict:
             "sold_fmt": fmt_money(sold) if sold else "",
             "pct_subscribed": pct,
             "fully_subscribed": fully,
-            "vs_last_round": vs_last,
+            "vs_last_round": round_near(rounds.get(n, []), tracker.get(n) or {}, f.get("filed_date", ""), sold or offering),
             "securities_type": f.get("securities_type", ""),
             "is_safe": bool(f.get("is_safe")),
             "exemption": f.get("exemption", ""),
@@ -240,7 +256,7 @@ def build_radar(db: dict, tracker: dict) -> dict:
         })
 
     out.sort(key=lambda r: r["filed_date"], reverse=True)
-    d30 = (datetime.now(timezone.utc) - timedelta(days=30)).strftime("%Y-%m-%d")
+    d30, year = ((datetime.now(timezone.utc) - timedelta(days=n)).strftime("%Y-%m-%d") for n in (30, 366))
     last30 = [r for r in out if r["filed_date"] >= d30]
 
     return {
@@ -252,7 +268,7 @@ def build_radar(db: dict, tracker: dict) -> dict:
             "fully_subscribed_30d": sum(1 for r in last30 if r["fully_subscribed"]),
             "total_tracked": len(out),
         },
-        "filings": out[:120],
+        "filings": [r for r in out if r["filed_date"] >= year],
     }
 
 

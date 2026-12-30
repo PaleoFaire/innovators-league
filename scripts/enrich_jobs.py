@@ -293,8 +293,9 @@ DEGREE_REQUIRED_DESC = _rx(
 # Bumped when the description rules above change what a cached row can say. A board cached
 # under an older number is fetched again on the next description pass, so the new signal
 # fills in; --no-fetch never touches the cache. 2 = adds the no-degree flag (4). 3 = sorts the
-# clearance and citizenship wording into three kinds and keeps the sentence behind each (job_labels.py).
-SIGNAL_RULES_VERSION = 5
+# clearance and citizenship wording into three kinds and keeps the sentence behind each (job_labels.py). 6 = pay for
+# every level a posting lists, and base pay rather than on-target earnings.
+SIGNAL_RULES_VERSION = 6
 SORTED_WORDING_FROM = 3      # rows of a board read under older rules hold one mixed clearance flag and no sentence
 SMALL_PRINT_SHARE = 0.9      # an old flag on this share of a company's postings (10 or more of them) is its small print
 
@@ -1150,6 +1151,28 @@ def _classify_amounts(lo, hi, before, after, cur="", cents=False, bare_dollars=F
     return (kind, round(lo * per_year), round(hi * per_year), period)
 
 
+ON_TARGET = _rx(r"\bote\b|on-target|target earnings")
+EXTRA_PAY = _rx(r"(?:\badditional|\bextra|differential(?: of)?(?: up to)?)\s*$")
+LEVELS_END = _rx(r"\bote\b|on-target|target earnings|total (?:target |cash |rewards? )?comp|bonus|commission|incentive|equity|stock|\brsus?\b|sign[- ]?on|[.!?]\s")
+
+
+def _levels(ranges, text):
+    """"Level 1: $105,000 - $140,000" over "Level 2: $120,000 - $170,000" is one list. Only its first or last line
+    sits beside the words "pay range", so until 30 Dec 2026 the other levels were dropped. Lines that follow each other,
+    in the same currency and period, now take the standing of the best one; a list with no pay word anywhere is left out."""
+    out, run = [], []
+    for c in ranges + [None]:
+        if run:
+            gap = text[run[-1][5][1]:c[5][0]] if c else ""
+            if not c or c[4] != run[-1][4] or c[6] != run[-1][6] or len(gap) > 100 or LEVELS_END.search(gap):
+                best = min(r[0] for r in run)
+                out += [(best,) + r[1:] for r in run if best < 3]
+                run = []
+        if c:
+            run.append(c)
+    return out
+
+
 def parse_salary_text(text):
     """Salary range from posting prose -> (min, max, currency, kind) or None.
 
@@ -1185,16 +1208,20 @@ def parse_salary_text(text):
                                 bare_dollars=cur == "USD")
         if not res:
             continue
-        if SAL_BASE.search(before[-60:]) or SAL_BASE.search(after[:12]):
+        if ON_TARGET.search(re.split(r"[\d;]", before)[-1]):  # with commission: only when the posting gives no base pay
+            prio = 2
+        elif SAL_BASE.search(before[-60:]) or SAL_BASE.search(after[:12]):
             prio = 0
         elif SAL_POSITIVE.search(before[-90:] + " " + after[:25]):
             prio = 1
         else:                                              # no pay word near it ("Engineer II - $135,000-$200,000")
-            if res[0] != SAL_TEXT or SAL_FUNDING.search(text[max(0, m.start() - 300):m.start()]) or SAL_DEALS.search(before + " " + after[:35]):
-                continue
             prio = 2
+            if res[0] != SAL_TEXT or SAL_FUNDING.search(text[max(0, m.start() - 300):m.start()]) or SAL_DEALS.search(before + " " + after[:35]):
+                prio = 3                                   # counts only as one line of a list that is pay (_levels)
         cands.append((prio, res[0], res[1], res[2], cur or "USD", (m.start(), m.end()), res[3]))
-        spans.append((m.start(), m.end()))
+        if prio < 3:
+            spans.append((m.start(), m.end()))
+    cands = _levels(cands, text)
     for m in SAL_SINGLE_RX.finditer(text):
         if any(s <= m.start() < e for s, e in spans):
             continue
@@ -1212,6 +1239,8 @@ def parse_salary_text(text):
         v = _to_number(m.group("amt0"), m.group("k0"))
         res = _classify_amounts(v, v, before, after, cur, bool(re.search(r"\d\.\d\d$", m.group("amt0"))))
         if not res:
+            continue
+        if EXTRA_PAY.search(before):                       # "up to an additional $20,000 annually" for a clearance, on top of the salary
             continue
         prio = 0 if SAL_BASE.search(before[-60:]) else 1
         cands.append((prio, res[0], res[1], res[2], cur, (m.start(), m.end()), res[3]))
