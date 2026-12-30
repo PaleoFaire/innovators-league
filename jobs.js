@@ -1244,7 +1244,7 @@
   // ─── When the job went up: what our own record can say, and no more ───────
   function datedDay(iso) { var y = +iso.split('-')[0]; return shortDate(iso) + (y !== now.getUTCFullYear() ? ', ' + y : ''); }
   var SEEN_TEXT = [null,
-    ['First seen ', 'We read this employer’s job board several times a day. This is the day the posting first appeared on it.', 'Role first seen '],
+    ['First seen ', 'We read this employer’s job board once a day. This is the day we first saw the posting on it.', 'Role first seen '],
     ['Posted ', 'The employer’s own date. The posting was already up when we began reading this job board.', 'Role first posted '],
     ['Up since at least ', 'The posting was already up on the day we first read this employer’s job board. We do not know how much older it is.', 'Role up since at least ']];
   function whenText(m) {                                 // one posting: "First seen Nov 12"

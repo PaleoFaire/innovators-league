@@ -12,7 +12,7 @@ const DATA_SOURCES = {
   secFilings: { lastUpdated: "auto", source: "SEC EDGAR API", frequency: "Daily" },
   govContracts: { lastUpdated: "auto", source: "SAM.gov + USAspending", frequency: "Daily" },
   patents: { lastUpdated: "auto", source: "USPTO PatentsView", frequency: "Weekly" },
-  stocks: { lastUpdated: "auto", source: "Yahoo Finance", frequency: "Every 6 hours" },
+  stocks: { lastUpdated: "auto", source: "Yahoo Finance", frequency: "Daily" },
   fundingRounds: { lastUpdated: "auto", source: "Press releases + Crunchbase", frequency: "Weekly" }
 };
 

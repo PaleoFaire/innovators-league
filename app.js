@@ -2430,7 +2430,7 @@ function initSectionTimestamps() {
     'mafia-explorer': 'companies',
     'request-for-startups': 'companies',
 
-    // Stock data (Every 6 hours)
+    // Stock data (once a day)
     'stock-intel': 'stocks'
   };
 
@@ -4845,7 +4845,7 @@ function initMarketPulse() {
   const grid = document.getElementById('market-pulse-grid');
   if (!grid) return;
 
-  // Prefer live STOCK_PRICES (auto-updated every 6 hours), fallback to static MARKET_PULSE
+  // Prefer live STOCK_PRICES (auto-updated once a day), fallback to static MARKET_PULSE
   let stocks = [];
   if (typeof STOCK_PRICES !== 'undefined' && Object.keys(STOCK_PRICES).length > 0) {
     // STOCK_PRICES is an object keyed by ticker

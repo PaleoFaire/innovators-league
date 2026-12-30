@@ -5,10 +5,11 @@ Seed data/jobs_first_seen.json from the site's own git history. Run once, by han
     python3 scripts/seed_first_seen.py [git ref, default origin/main] [output file]
                                        [--then-read data/jobs_raw.json] [--restart workday] [--today YYYY-MM-DD]
 
-The jobs bot has committed data/jobs_raw.json several times a day since February 2026. Each commit
-is a snapshot of every posting on every board we read. This replays them, oldest first, through
-job_ledger.update() — the same code that keeps the record from now on — so the seed is exactly
-what the record would hold had it been kept all along.
+The jobs bot has committed data/jobs_raw.json at every read since February 2026: several a day
+at first, one a day since the schedule changed. Each commit is a snapshot of every posting on
+every board we read. This replays them, oldest first, through job_ledger.update() — the same
+code that keeps the record from now on — so the seed is exactly what the record would hold had
+it been kept all along.
 
 --then-read FILE   fold in one more read after the history: a pull made just now, on this machine
 --restart SYSTEMS  after that, stop trusting the history of every board on these job systems

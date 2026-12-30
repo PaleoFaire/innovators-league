@@ -357,7 +357,7 @@ function recordIsFor(recordName, company) {
   return !!company && companyOfRecord(recordName) === company.name;
 }
 
-// The share price of a listed company (STOCK_PRICES, data/stocks_auto.js, read four times a day), or null.
+// The share price of a listed company (STOCK_PRICES, data/stocks_auto.js, read once a day), or null.
 function stockOf(company) {
   if (!company || !company.ticker || typeof STOCK_PRICES === 'undefined') return null;
   return Object.values(STOCK_PRICES).find(function(s) { return recordIsFor(s.company, company); }) || null;
