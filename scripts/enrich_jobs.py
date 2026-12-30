@@ -65,7 +65,7 @@ Per job it adds:
                         Greenhouse field, which is never set) within 14 days
   groupId, groupSize, groupPrimary, groupLocations   per-location clones of
                         one role at one company fold into the newest posting
-  newThisWeek           the role's first posting is <= 7 days old (a new
+  newThisWeek           the role's first posting went up today or in the 6 days before (a new
                         location added to an old role does not count), it is
                         a posting of its own (not an old role put up again),
                         and it was not part of our first read of its board
@@ -257,49 +257,6 @@ WORK_TYPE_BY_FAMILY = KIND_BY_FAMILY
 EARLY_LEVELS = ("intern", "junior")     # "Internships and first jobs"
 ENTRY_LEVELS = ("junior",)              # "Entry level": new-grad / junior by title, or one year of experience or less asked for
 
-# Job-board companies that are not in data.js (removed, or never added):
-# sector label as data.js spells it, hard-tech flag, funding stage ("" = unknown).
-NON_DB_COMPANIES = {
-    "Stripe":         ("AI & Software", False, "Late Stage"),
-    "Anthropic":      ("AI & Software", False, "Late Stage"),
-    "Flexport":       ("Infrastructure & Logistics", False, "Series E"),
-    "Scale AI":       ("AI & Software", False, "Late Stage"),
-    "ElevenLabs":     ("AI & Software", False, "Series C"),
-    "Together AI":    ("AI & Software", False, "Series B"),
-    "Runpod":         ("AI & Software", False, "Series A"),
-    "SF Compute":     ("AI & Software", False, ""),
-    "Wispr AI":       ("AI & Software", False, ""),
-    "Axion":          ("AI & Software", False, ""),
-    "Hive AI":        ("AI & Software", False, "Series D"),
-    "Labelbox":       ("AI & Software", False, "Series D"),
-    "Watershed":      ("AI & Software", False, "Series C"),
-    "Meter":          ("AI & Software", False, "Series C"),
-    "Ephemeris Net":  ("Space & Aerospace", True, ""),
-    "Solestial":      ("Space & Aerospace", True, ""),
-    "Wraithwatch":    ("Defense & Security", True, ""),
-    "Electric Air":   ("Climate & Energy", True, ""),
-    "Eden Geopower":  ("Climate & Energy", True, ""),
-    "David Energy":   ("Climate & Energy", True, ""),
-}
-
-# master-list short sector codes -> data.js sector labels (fallback only)
-MASTER_SECTOR_LABELS = {
-    "space": "Space & Aerospace", "aerospace": "Space & Aerospace",
-    "defense": "Defense & Security", "climate": "Climate & Energy",
-    "energy": "Climate & Energy", "battery": "Climate & Energy",
-    "hydrogen": "Climate & Energy", "fusion": "Nuclear Energy",
-    "nuclear": "Nuclear Energy", "robotics": "Robotics & Manufacturing",
-    "manufacturing": "Robotics & Manufacturing", "biotech": "Biotech & Health",
-    "medtech": "Biotech & Health", "chips": "Chips & Semiconductors",
-    "semiconductor": "Chips & Semiconductors", "sensors": "Chips & Semiconductors",
-    "ai": "AI & Software", "quantum": "Quantum Computing",
-    "autonomous": "Drones & Autonomous", "transportation": "Transportation",
-    "construction": "Housing & Construction", "housing": "Housing & Construction",
-    "ocean": "Ocean & Maritime", "infrastructure": "Infrastructure & Logistics",
-    "consumer": "Consumer Tech", "mining": "Climate & Energy",
-}
-
-
 # ─────────────────────────────────────────────────────────────────────────────
 # Title rules
 # ─────────────────────────────────────────────────────────────────────────────
@@ -483,7 +440,11 @@ AREA_NAMES = {
     "san francisco bay area": ("San Francisco", "CA"), "silicon valley": ("San Jose", "CA"),
     "east bay": ("Oakland", "CA"), "east bay area": ("Oakland", "CA"), "dmv": ("Washington", "DC"),
     "dallas ft worth": ("Dallas", "TX"), "dfw": ("Dallas", "TX"),
+    "space coast": ("Cape Canaveral", "FL"), "kitsap": ("Bremerton", "WA"), "oahu": ("Honolulu", "HI"),
+    "raleigh durham": ("Durham", "NC"), "pecan island": ("Kaplan", "LA"),        # Pecan Island has Kaplan's ZIP code
 }
+# Employers' own slips, each checked against the posting.
+SLIPS = {("kemmerer", "WA"): ("Kemmerer", "WY"), ("oakridge", "TN"): ("Oak Ridge", "TN"), ("hunstville", "AL"): ("Huntsville", "AL")}
 
 # Location strings split into separate places on these. "or"/"and" are matched in lower case
 # only, so the state code OR (Oregon) survives; an upper-case " OR " splits unless it follows a comma.
@@ -696,20 +657,19 @@ def load_database():
 
 
 def load_master_aliases():
-    """{alias_lower: canonical name}, {name: short sector} from the master list."""
-    aliases, sectors = {}, {}
+    """{alias_lower: canonical name} from the master list."""
+    aliases = {}
     if not MASTER_LIST_PATH.exists():
-        return aliases, sectors
+        return aliases
     src = MASTER_LIST_PATH.read_text(encoding="utf-8")
-    pat = re.compile(r'\{\s*name:\s*"([^"]+)",\s*aliases:\s*\[([^\]]*)\](?:,\s*sector:\s*("([^"]*)"|null))?')
+    pat = re.compile(r'\{\s*name:\s*"([^"]+)",\s*aliases:\s*\[([^\]]*)\]')
     for m in pat.finditer(src):
         name = m.group(1)
-        sectors[name] = m.group(4) or ""
         aliases[name.lower()] = name
         for a in re.findall(r'"([^"]+)"', m.group(2)):
             if len(a) >= 4:
                 aliases.setdefault(a.lower(), name)
-    return aliases, sectors
+    return aliases
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -890,6 +850,7 @@ def location_candidates(location):
             # In a piece that names another country, trust only "Town, ST" pairs.
             if abroad and (not state or (i > 0 and norm_place(name) in NOT_A_US_TOWN)):
                 continue
+            name, state = SLIPS.get((norm_place(name), state), (name, state))
             out.append((name, state, approx))
     return out
 
@@ -1777,6 +1738,8 @@ def pay_candidates(job, sig):
     """Every reading of a posting's pay, best source first -> [(lo, hi, currency, source)], all per year."""
     out = []
     lo, hi, cur = job.get("salaryMin") or 0, job.get("salaryMax") or 0, job.get("salaryCurrency") or "USD"
+    if job.get("salaryPeriod") == "hour":           # Lever says so, and the fetcher has already made it a year's pay
+        lo, hi = lo / HOURS_PER_YEAR, hi / HOURS_PER_YEAR
     hourly = SAL_HOURLY_MIN <= hi <= SAL_HOURLY_MAX and lo <= hi
     if hourly and job.get("source") == "ashby":
         # the fetcher drops Ashby's pay period, so "$300 a day" and "$180 to $225" (thousands) look hourly;
@@ -1784,7 +1747,7 @@ def pay_candidates(job, sig):
         # is taken as hourly
         hourly = abs(sig[3] - hi * HOURS_PER_YEAR) <= HOURS_PER_YEAR if sig[5] == SAL_ATS else hi <= 100
     if hourly:
-        out.append(((lo or hi) * HOURS_PER_YEAR, hi * HOURS_PER_YEAR, cur, "ats-hourly"))
+        out.append((round((lo or hi) * HOURS_PER_YEAR), round(hi * HOURS_PER_YEAR), cur, "ats-hourly"))
     elif max(lo, hi) >= SAL_ANNUAL_MIN:
         out.append((lo or None, hi or None, cur, "ats"))
     if sig[5]:
@@ -2036,7 +1999,7 @@ def enrich(today, fetch=True, force_fetch=False, fetch_limit=None, fetch_only=No
             stats = {}
 
     db, il30_names, tracker = load_database()
-    aliases, master_sectors = load_master_aliases()
+    aliases = load_master_aliases()
     il30 = set(il30_names)
 
     def resolve(name):
@@ -2126,6 +2089,11 @@ def enrich(today, fetch=True, force_fetch=False, fetch_limit=None, fetch_only=No
     raw = [j for j in raw if not deadline_passed(desc_signals.get(j.get("id")), today)]
     print(f"[enrich] {rows_in} rows: {rows_in - merged} repeats of a posting merged, {merged - len(raw)} past their deadline dropped")
 
+    # The board covers the companies in the database. A job board we still read for one that was taken out is left off.
+    read = len(raw)
+    raw = [j for j in raw if resolve(j.get("company") or "") in db]
+    print(f"[enrich] {read - len(raw)} jobs left out: the company is not in the database")
+
     # companies
     companies = OrderedDict()
     for j in raw:
@@ -2134,18 +2102,10 @@ def enrich(today, fetch=True, force_fetch=False, fetch_limit=None, fetch_only=No
             companies[name]["jobs"] += 1
             continue
         canon = resolve(name)
-        rec = db.get(canon)
-        if rec:
-            sector = rec["sector"] or "Other"
-            hard = sector not in SOFTWARE_SECTORS
-            stage, status, in_db = rec["fundingStage"], rec["status"], True
-        elif name in NON_DB_COMPANIES:
-            sector, hard, stage = NON_DB_COMPANIES[name]
-            status, in_db = "", False
-        else:
-            sector = MASTER_SECTOR_LABELS.get(master_sectors.get(name, ""), "Other")
-            hard = sector not in SOFTWARE_SECTORS and sector != "Other"
-            stage, status, in_db = "", "", False
+        rec = db[canon]
+        sector = rec["sector"] or "Other"
+        hard = sector not in SOFTWARE_SECTORS
+        stage, status = rec["fundingStage"], rec["status"]
         deal = deals.get(canon)
         raised = None
         if deal and deal["_d"] >= raised_cutoff:
@@ -2153,9 +2113,9 @@ def enrich(today, fetch=True, force_fetch=False, fetch_limit=None, fetch_only=No
         companies[name] = {
             "name": name,
             "canonical": canon,
-            "inDatabase": in_db,
+            "inDatabase": True,
             "sector": sector,
-            "subsector": rec["subsector"] if rec else "",
+            "subsector": rec["subsector"],
             "fundingStage": stage,
             "stageGroup": stage_group(stage, status),
             "il30": canon in il30,
@@ -2317,7 +2277,7 @@ def enrich(today, fetch=True, force_fetch=False, fetch_limit=None, fetch_only=No
         first_posted = min((x["posted"] for x in members if x["posted"]), default="")
         for x in members:
             x["groupPrimary"] = x is primary
-            x["newThisWeek"] = bool(first_posted and (today - date.fromisoformat(first_posted)).days <= NEW_DAYS and all(m["fresh"] for m in members))
+            x["newThisWeek"] = bool(first_posted and (today - date.fromisoformat(first_posted)).days < NEW_DAYS and all(m["fresh"] for m in members))
             if x is not primary:
                 x["groupId"] = primary["id"]          # clones point at their primary; primaries are their own group
         primary["groupSize"] = len(members)

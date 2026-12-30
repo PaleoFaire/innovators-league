@@ -22,9 +22,11 @@ function quarterWords(q) { return q.slice(5) + ' ' + q.slice(0, 4); }
 
 // Fills a table with its first rows and a button for the rest.
 function fillTable(body, note, rows, draw, first, words) {
+  if (window.innerWidth <= 760) first = Math.ceil(first / 3);          // a row is a card there, five lines tall
   var all = rows.length <= first, columns = body.closest('table').querySelectorAll('th').length;
   function render() {
     body.innerHTML = (all ? rows : rows.slice(0, first)).map(draw).join('') || '<tr><td colspan="' + columns + '">Nothing matches.</td></tr>';
+    labelCells(body);
     note.innerHTML = '';
     if (!all) {
       var more = document.createElement('button');
@@ -78,14 +80,3 @@ function initFedRegister() {
   }).join('');
 }
 
-// ─── SECTION HEADERS FADE IN ───
-function initSectionObserver() {
-  var headers = document.querySelectorAll('.section-header');
-  if (!('IntersectionObserver' in window)) { headers.forEach(function(h) { h.classList.add('visible'); }); return; }
-  var observer = new IntersectionObserver(function(entries) {
-    entries.forEach(function(entry) {
-      if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
-    });
-  }, { threshold: 0.15 });
-  headers.forEach(function(h) { observer.observe(h); });
-}

@@ -62,6 +62,20 @@ class PayText(unittest.TestCase):
         self.assertEqual(ej.parse_salary_text("The salary range is $150,000 - $200,000 per year"), (150000, 200000, "USD", ej.SAL_TEXT))
         self.assertEqual(pay("Salary: 25,000 - 35,000 PLN per month (gross)"), (300000, 420000, "PLN"))
 
+    def test_a_board_that_says_hourly(self):
+        none = [0, "", 0, 0, "", 0, "", 0]
+        lever = {"salaryMin": 58240, "salaryMax": 74880, "salaryCurrency": "USD", "salaryPeriod": "hour"}
+        self.assertEqual(ej.pay_candidates(lever, none), [(58240, 74880, "USD", "ats-hourly")])      # $28 to $36 an hour, Molten Industries
+        self.assertEqual(ej.pay_candidates(dict(lever, salaryPeriod=None), none), [(58240, 74880, "USD", "ats")])
+        self.assertEqual(ej.pay_candidates({"salaryMin": 22.58, "salaryMax": 38.37}, none), [(46966, 79810, "USD", "ats-hourly")])
+
+    def test_places_no_map_knows(self):
+        geo = ej.load_geo_places()
+        towns = lambda text: [geo.rows[i][:2] for i, _ in ej.job_places(text, [], None, geo)]
+        self.assertEqual(towns("Space Coast, FL"), [("Cape Canaveral", "FL")])                        # 509 Blue Origin openings
+        self.assertEqual(towns("Kemmerer, WA"), [("Kemmerer", "WY")])                                 # TerraPower's own slip
+        self.assertEqual(towns("Albuquerque, NM or Oakridge, TN"), [("Albuquerque", "NM"), ("Oak Ridge", "TN")])
+
     def test_no_unit_no_pay(self):
         self.assertIsNone(pay("Compensation: $300 - $400 depending on experience"))
         self.assertIsNone(pay("Salary range: $120 - $150"))

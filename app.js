@@ -1252,7 +1252,7 @@ function openCompanyModal(companyName) {
       // ─── DEAL HISTORY TIMELINE ───
       // The rounds we track, each with the page it came from; otherwise the last round on the record.
       const deals = typeof DEAL_TRACKER !== 'undefined'
-        ? DEAL_TRACKER.filter(d => d.company === company.name).sort((a, b) => (b.date || '').localeCompare(a.date || ''))
+        ? roundsFromRows(DEAL_TRACKER.filter(d => d.company === company.name))
         : [];
       const fundingEntry = typeof FUNDING_TRACKER !== 'undefined'
         ? FUNDING_TRACKER.find(f => f.company === company.name)
@@ -1265,11 +1265,11 @@ function openCompanyModal(companyName) {
         deals.forEach(d => {
           timelineEvents.push({
             date: d.date,
-            round: d.round,
+            round: d.name,
             amount: d.amount,
-            investors: d.investor,
-            url: roundSource(d).url,
-            from: roundSource(d).words,
+            investors: d.leads.concat(d.others).join(', '),
+            url: d.url,
+            from: d.words,
             source: 'deal'
           });
         });
@@ -1520,29 +1520,6 @@ function updateDataFreshness() {
   }
 }
 
-// ─── SCROLL REVEAL ANIMATIONS ───
-function initRevealAnimations() {
-  const revealEls = document.querySelectorAll('.reveal-up, .reveal-scale');
-  if (!revealEls.length) return;
-
-  // Check for reduced motion preference
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    revealEls.forEach(el => el.classList.add('revealed'));
-    return;
-  }
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('revealed');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
-
-  revealEls.forEach(el => observer.observe(el));
-}
-
 // ─── COMMAND PALETTE (Cmd+K) ───
 function initCommandPalette() {
   // Build palette overlay if not present
@@ -1614,7 +1591,7 @@ function initCommandPalette() {
       { title: 'Founded by Ex-SpaceX', subtitle: 'Companies started by SpaceX alumni', icon: '🚀', url: 'spacex-alumni.html' },
       { title: 'Jobs', subtitle: 'Open roles at every company', icon: '💼', url: 'jobs.html' },
       { title: 'What Big Companies Say', subtitle: 'Quotes from results calls', icon: '🎙️', url: 'earnings-signals.html' },
-      { title: 'Data Viz', subtitle: 'Maps and charts', icon: '📊', url: 'visualizations.html' },
+      { title: 'Map', subtitle: 'Every company by place', icon: '📊', url: 'companies.html?view=map' },
     ];
     pages.forEach(p => {
       items.push({
@@ -2044,7 +2021,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // ── EAGER: Global UI that must run immediately ──
   try { initStats(); } catch (e) { /* non-critical */ }
   safeInit(initSearch);
-  safeInit(initScrollAnimations);
   safeInit(initMobileMenu);
   safeInit(initModal);
   safeInit(initKeyboard);
@@ -2056,7 +2032,6 @@ document.addEventListener('DOMContentLoaded', () => {
   safeInit(initSectionNav);
   safeInit(initProgressiveDisclosure);
   safeInit(initOpti);
-  safeInit(initRevealAnimations);
   safeInit(initCommandPalette);
   safeInit(initKeyboardShortcuts);
 
@@ -2952,7 +2927,7 @@ function initBackedByFilter() {
 
   if (window.INVESTOR_LIST) { buildSelect(); return; }
   const script = document.createElement('script');
-  script.src = 'investor-graph.js?v=20260807';
+  script.src = 'investor-graph.js?v=20261230d';
   script.onload = buildSelect;
   document.head.appendChild(script);
 }
@@ -3716,8 +3691,6 @@ function renderCompanies(companies) {
     }
   }
 
-  // Re-initialize reveal animations for newly rendered cards
-  if (typeof initRevealAnimations === 'function') initRevealAnimations();
 }
 
 // ─── RENDER SECTORS ───
@@ -3891,34 +3864,6 @@ function renderFirstCompanies() {
     applyFilters();
   } else {
     renderCompanies(COMPANIES);
-  }
-}
-
-// ─── SCROLL ANIMATIONS ───
-function initScrollAnimations() {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-      }
-    });
-  }, { threshold: 0.1 });
-
-  document.querySelectorAll('.section-header, .sector-card, .featured-section').forEach(el => {
-    observer.observe(el);
-  });
-
-  // Re-observe dynamically added sector cards
-  const gridObserver = new MutationObserver(() => {
-    document.querySelectorAll('.sector-card:not(.observed)').forEach(el => {
-      el.classList.add('observed');
-      observer.observe(el);
-    });
-  });
-
-  const sectorsGrid = document.getElementById('sectors-grid');
-  if (sectorsGrid) {
-    gridObserver.observe(sectorsGrid, { childList: true });
   }
 }
 
@@ -8246,7 +8191,7 @@ function initCommandBar() {
         window.location.href = 'investors.html';
         break;
       case 'insights':
-        window.location.href = 'visualizations.html';
+        window.location.href = 'companies.html?view=market';
         break;
       case 'export':
         exportCurrentView();

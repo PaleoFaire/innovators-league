@@ -28,7 +28,7 @@ CLUSTERS = {
     "capital": [
         ("investors.html",             "Investors"),
         ("investor-intelligence.html", "Big funds"),
-        ("baskets.html",               "Public baskets"),
+        ("listed.html",                "Listed companies"),
         ("valuations.html",            "Valuations"),
         ("captable.html",              "Cap tables"),
         ("govradar.html",              "Government contracts"),

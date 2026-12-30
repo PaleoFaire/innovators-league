@@ -2,6 +2,12 @@
 
 Every change to how the number is made is logged here with a date and a version. Printed values are never silently restated; revisions are listed in `revisions.json` with the first print beside the revised value.
 
+## v1.3.1 — 30 December 2026 (coverage, no method change)
+- **The rounds list.** The list of funding rounds behind capital breadth went from 262 rounds in the past twelve months to 778. Rounds missing from it were found in company releases, SEC filings and the trade press, each opened and checked. The daily reader now opens the story behind each headline, so it takes the sum of new shares and not a total that includes loans or existing shares.
+- **What moves.** Capital breadth rises in every month, because a company that raised and was missing from the list now counts: April reads 65.7 (42.5 before), August 61.8 (50.3), November 60.5 (56.5). The headline hiring number does not use the list and does not move.
+- **What the list still can't say.** It begins in December 2025, so "no round in twelve months" means "none on our list", and is thin evidence until 2027.
+- No printed month is restated.
+
 ## v1.3 — 29 December 2026 (reading guard)
 - **Reading-change guard.** A company whose job board we began to read differently between two snapshots is held out of that comparison: the monthly panel, the weekly signals, the "new this quarter" metros, the prime ecosystems, the fund rows, the three-month lists (about to raise, about to build, runway stress) and the hiring-before-raising study. The days and the companies are listed in `reading_changes.json`. The first entries are 28 December 2026, when 34 companies' board rows were corrected, added or removed, and the Workday reader was repaired (until then a Workday board could come back cut short and be taken for the whole board).
 - **Why.** The v1.2.1 note expected the board-change guard to catch a re-found board. It only catches a move between 3 roles or fewer and 20 or more. After 28 December the nowcast listed Axiom Space as the fastest expansion (40 → 235 roles) when all that had changed was that its whole board was read, and seven of that week's signals came from boards that were newly read or newly corrected. With the guard the December nowcast reads 51.4, not 51.8, and open roles on the panel are up 0.3% on the month, not 1.6%. Four fund rows each lose one company whose reading changed: Seraphim Space reads 70.0, not 75.0; Prime Movers Lab 65.0, not 68.2; 8090 Industries 50.0, not 52.6; Silent Ventures 44.2, not 46.3.

@@ -101,43 +101,12 @@ function truncate(str, max) {
   return str.length > max ? str.slice(0, max) + '...' : str;
 }
 
-// ─── ANIMATION ───
-
+// Puts a number on the page. It used to count up from zero, which showed wrong numbers while it ran.
 function animateCounter(idOrEl, target, opts) {
-  var el = typeof idOrEl === 'string' ? document.getElementById(idOrEl) : idOrEl;
+  var el = typeof idOrEl === 'string' ? document.getElementById(idOrEl) : idOrEl, o = opts || {};
   if (!el) return;
   if (!target || target <= 0) { el.textContent = '0'; return; }
-
-  var o = opts || {};
-  var prefix = o.prefix || '';
-  var suffix = o.suffix || '';
-  var duration = o.duration || 1500;
-  var useObserver = o.observe !== false;
-  var format = o.format || function(n) { return n >= 1000 ? n.toLocaleString() : String(n); };
-
-  function easeOutQuart(t) { return 1 - Math.pow(1 - t, 4); }
-
-  function run() {
-    var start = null;
-    function tick(now) {
-      if (!start) start = now;
-      var t = Math.min((now - start) / duration, 1);
-      var val = Math.round(target * easeOutQuart(t));
-      el.textContent = prefix + format(val) + suffix;
-      if (t < 1) requestAnimationFrame(tick);
-      else el.textContent = prefix + format(target) + suffix;
-    }
-    requestAnimationFrame(tick);
-  }
-
-  if (useObserver && typeof IntersectionObserver !== 'undefined') {
-    var observer = new IntersectionObserver(function(entries) {
-      if (entries[0].isIntersecting) { run(); observer.disconnect(); }
-    });
-    observer.observe(el);
-  } else {
-    run();
-  }
+  el.textContent = (o.prefix || '') + (o.format ? o.format(target) : target.toLocaleString('en-US')) + (o.suffix || '');
 }
 
 // ─── SLUG HELPERS ───
@@ -458,6 +427,38 @@ function readMoney(text) {
     about: parts.some(function(part) { return part.about; })
   };
 }
+// The name of the site behind a link, for the papers we read every day: "Pulse 2.0", not "pulse2.com".
+const SITE_NAMES = {
+  'pulse2.com': 'Pulse 2.0', 'theaiinsider.tech': 'The AI Insider', 'tectonicdefense.com': 'Tectonic', 'techcrunch.com': 'TechCrunch', 'payloadspace.com': 'Payload', 'sec.gov': 'SEC filing',
+  'thequantuminsider.com': 'The Quantum Insider', 'spacenews.com': 'SpaceNews', 'esgnews.com': 'ESG News', 'siliconrepublic.com': 'Silicon Republic', 'news.crunchbase.com': 'Crunchbase News',
+  'betakit.com': 'BetaKit', 'dronelife.com': 'DroneLife', 'roboticsandautomationnews.com': 'Robotics & Automation News', 'medcitynews.com': 'MedCity News', 'hitconsultant.net': 'HIT Consultant',
+  'thenextweb.com': 'The Next Web', 'alleywatch.com': 'AlleyWatch', 'impactalpha.com': 'ImpactAlpha', 'startupdaily.net': 'Startup Daily', 'defensescoop.com': 'DefenseScoop', 'prnewswire.com': 'PR Newswire',
+  'businesswire.com': 'Business Wire', 'globenewswire.com': 'GlobeNewswire', 'finance.yahoo.com': 'Yahoo Finance', 'tech.eu': 'Tech.eu', 'siliconangle.com': 'SiliconANGLE', 'bloomberg.com': 'Bloomberg'
+};
+function siteName(url) {
+  var host = (String(url || '').match(/^https?:\/\/(?:www\.)?([^\/?#]+)/) || [])[1] || '';
+  return SITE_NAMES[host] || host;
+}
+
+// DEAL_TRACKER has a row for each investor; a reader wants one line for each round, newest first.
+// The link and the paper's name are on the round's first row only.
+function roundsFromRows(rows) {
+  const found = new Map();
+  (rows || []).forEach(d => {
+    const key = [d.company, d.round, d.amount, d.date].join('|');
+    const round = found.get(key) || { date: d.date || '', day: '', name: d.round || 'Funding round', amount: d.amount || '', valuation: '', url: '', source: '', words: '', leads: [], others: [] };
+    if (d.investor && d.investor !== 'Undisclosed') (d.leadOrParticipant === 'participant' ? round.others : round.leads).push(d.investor);
+    round.valuation = round.valuation || (/\d/.test(d.valuation || '') ? d.valuation : '');
+    round.day = round.day || d.reported || '';
+    const from = roundSource(d);
+    round.url = round.url || from.url;
+    round.words = round.words || from.words;
+    round.source = round.source || (from.words ? from.words + ', checked ' + from.checked : '');
+    found.set(key, round);
+  });
+  return [...found.values()].sort((a, b) => (b.day || b.date).localeCompare(a.day || a.date));
+}
+
 // Where a round's facts were checked: { url, words, checked }. Rounds checked by hand carry a note such as
 // "Verified 15 Dec 2026: company release 14 Dec 2026 (Paradigm led)" in place of a link.
 function roundSource(deal) {
@@ -518,6 +519,15 @@ function safeLocalStorageSet(key, value) {
     console.warn('[TIL] localStorage write failed for "' + key + '":', e.message);
     return false;
   }
+}
+
+// ─── WIDE TABLES ON A PHONE ───
+// There a row reads as a card, so each cell carries the name of its column (styles.css, .leaderboard-table).
+function labelCells(body) {
+  var names = Array.prototype.map.call(body.closest('table').querySelectorAll('thead th'), function(th) { return th.textContent.trim(); });
+  Array.prototype.forEach.call(body.rows, function(row) {
+    Array.prototype.forEach.call(row.cells, function(cell, i) { if (i && names[i]) cell.setAttribute('data-label', names[i]); });
+  });
 }
 
 // ─── DEBOUNCE ───
@@ -654,44 +664,6 @@ function paginateList(container, items, renderItem, opts) {
 
   render();
 }
-
-// ─── SHARED SECTION-HEADER REVEAL ───
-// `.section-header` defaults to `opacity: 0` in styles.css and waits
-// for the `.visible` class to fade in. app.js wires that up for the
-// homepage and a handful of pages have their own observers
-// (regulatory.js, talent.js, valuations.js, govradar.js). Pages that
-// only load utils.js were left with permanently-invisible headers —
-// looked like blank space between the hero and the content. This
-// shared observer covers every page that includes utils.js.
-(function bootSectionHeaderReveal() {
-  function reveal() {
-    var headers = document.querySelectorAll('.section-header');
-    if (!headers.length) return;
-    if ('IntersectionObserver' in window) {
-      var obs = new IntersectionObserver(function(entries) {
-        entries.forEach(function(e) {
-          if (e.isIntersecting) {
-            e.target.classList.add('visible');
-            obs.unobserve(e.target);
-          }
-        });
-      }, { threshold: 0.05 });
-      headers.forEach(function(h) {
-        if (!h.classList.contains('visible')) obs.observe(h);
-      });
-    } else {
-      headers.forEach(function(h) { h.classList.add('visible'); });
-    }
-  }
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', reveal);
-  } else {
-    reveal();
-  }
-  // Re-scan after page-specific JS injects more headers (drilldown views, etc).
-  setTimeout(reveal, 800);
-  setTimeout(reveal, 2500);
-})();
 
 // ─── WHICH COUNTRY A COMPANY IS IN ───
 // Unambiguous international codes (no US state conflict).

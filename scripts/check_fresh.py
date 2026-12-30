@@ -32,8 +32,10 @@ FEEDS = {
     "data/feeds/changes.xml": (4, DAILY),
     "data/field_notes_auto.js": (4, DAILY),
     "data/founder_mafias_auto.js": (4, DAILY),
+    "data/founders_from.js": (30, DAILY),
     "data/fund_moves.json": (4, DAILY, "date", 62),
     "data/funding_tracker_auto.json": (14, DAILY),
+    "data/rounds_auto.js": (14, DAILY, "date", 62),
     "data/gov_contracts_aggregated.json": (4, DAILY, "date", 60),
     "data/gov_contracts_auto.js": (4, DAILY),
     "data/headcount_estimates_auto.js": (4, DAILY),
@@ -52,7 +54,6 @@ FEEDS = {
     "data/stocks_auto.js": (3, JOBS, "priceDate", 6),
     "data/public_multiples_auto.js": (3, JOBS),
     "data/public_multiples_auto.json": (3, JOBS),
-    "data/basket_prices_auto.json": (3, JOBS),
     "data/clinical_trials_active.json": (10, WEEKLY, "lastUpdated", 30),
     "data/clinical_trials_auto.js": (10, WEEKLY),
     "data/fda_actions_auto.js": (10, WEEKLY, "date", 90),
@@ -72,13 +73,12 @@ BY_HAND = {
     "data/events.json": (90, "read each date again on the organiser's own page"),
     "data/going_public.json": (45, "read each deal again in its own filing"),
     "data/earnings_signals_auto.json": (120, "add the quotes from this quarter's earnings calls"),
-    "data/baskets.js": (180, "look at which listed companies are in each basket"),
     "data/imagined/themes.json": (365, "look at the ideas and who is working on them"),
     "data/geo/us_places.json": (365, "add the towns the jobs map cannot place"),
     "data/moat_profiles.js": (120, "go over our own scores"),
 }
-# Other people's pages, with their own jobs and checks.
-ELSEWHERE = {"data/interconnection_queue_auto.js", "data/state_puct_dockets_auto.js", "data/exit_watch_auto.js", "data/diaspora_auto.js"}
+# Files that other jobs look after. None at the moment.
+ELSEWHERE = set()
 
 
 def last_change(path):

@@ -57,7 +57,7 @@
 
     const newest = signals.map(s => s.date || '').sort().pop() || '';
     const companies = new Set(signals.map(s => s.incumbent).filter(Boolean)).size;
-    const block = (number, words) => `<div class="es-stat-block"><div class="es-stat-block-num">${number}</div><div class="es-stat-block-lbl">${words}</div></div>`;
+    const block = (number, words) => `<li><b>${number}</b> ${words}</li>`;
     el.innerHTML = block(signals.length, 'quotes') + block(companies, 'companies') + block(esc(formatDate(newest)), 'newest call read');
   }
 

@@ -317,10 +317,10 @@ def test_a_round_keeps_its_source_through_the_daily_job():
     import merge_data as md
 
     link = "https://techcrunch.com/2026/12/14/antares-nuclear-has-raised-935m/"
-    deal = {"company": "Antares", "amount": "$465M", "round": "Series D", "date": "2026-12",
-            "investors": ["Paradigm"], "headline": 'Antares "raises" $465M', "source_url": link}
+    deal = {"company": "Antares", "amount": "$465M", "round": "Series D", "date": "2026-12", "reported": "2026-12-14",
+            "leads": ["Paradigm"], "investors": ["Shine Capital"], "headline": 'Antares "raises" $465M', "source_url": link}
     rounds, added = fd.deduplicate_deals([], [deal])
-    check((added, rounds[0]["source_url"]), (1, link), "a new round stores its link")
+    check((added, rounds[0]["source_url"]), (2, link), "a new round stores its link")
 
     with patched(), tempfile.TemporaryDirectory() as tmp:
         for _ in range(2):
@@ -334,7 +334,8 @@ def test_a_round_keeps_its_source_through_the_daily_job():
             path.write_text(js, encoding="utf-8")
             with patched(DATA_JS_PATH=path):
                 rounds = fd.load_existing_deals()
-        check([r.get("source_url") for r in rounds], [link], "the link after two daily runs")
+        check([r.get("source_url") for r in rounds], [link, link], "the link after two daily runs")
+        check([r.get("reported") for r in rounds], ["2026-12-14"] * 2, "the day after two daily runs")
         check(len(re.findall("source_url", js)), 1, "one link in data.js")
 
     old = {k: v for k, v in rounds[0].items() if k != "source_url"}
@@ -342,6 +343,11 @@ def test_a_round_keeps_its_source_through_the_daily_job():
     check((added, merged[0]["source_url"]), (0, link), "a second story lends its link to a round without one")
     merged, _ = fd.deduplicate_deals([dict(old, source_url="https://sec.gov/x")], [dict(deal, round="Funding Round")])
     check(merged[0]["source_url"], "https://sec.gov/x", "a link already there stays")
+    undated = {k: v for k, v in rounds[0].items() if k != "reported"}
+    merged, _ = fd.deduplicate_deals([dict(undated)], [deal])
+    check(merged[0]["reported"], "2026-12-14", "a second story lends its day to a round without one")
+    merged, _ = fd.deduplicate_deals([dict(undated, date="2026-11")], [deal])
+    check(merged[0].get("reported"), None, "a story from another month does not date the round")
 
 
 def test_a_round_without_a_link_is_written_as_before():

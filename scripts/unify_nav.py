@@ -26,7 +26,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-NAV_JS_VERSION = "20261230b"
+NAV_JS_VERSION = "20261230d"
+
+# The sign-in service these pages used no longer exists, so the buttons are off.
+# True brings them back on every page (run this script afterwards).
+SIGN_IN = False
 
 # ─── THE INTENT MAP ───────────────────────────────────────────────────────
 # (href, nav-id, name, one-line description, count key, count label)
@@ -36,9 +40,9 @@ NAV_GROUPS = [
         "id": "companies", "label": "Companies",
         "items": [
             ("companies.html", "companies", "Company database",
-             "Search and filter every tracked company. Grid, market map, CSV export.", "companies", "companies"),
-            ("companies.html#discovery-hub", "discovery-hub", "Innovation map",
-             "Every company on a world map, coloured by sector.", "countries", "countries"),
+             "Search and filter every company we track, as a list, cards, a map or a market map.", "companies", "companies"),
+            ("companies.html?view=map", "company-map", "Map of every company",
+             "Where they are, with the names, money and open roles in each place.", "countries", "countries"),
             ("regions.html", "regions", "Totals for any region",
              "Draw an area or pick a cluster: its companies, money raised, open roles and contracts.", None, None),
             ("compare.html", "compare", "Compare companies",
@@ -54,8 +58,10 @@ NAV_GROUPS = [
         "items": [
             ("wire.html", "wire", "The Wire",
              "Every dated record, newest first: rounds, share sales, contracts, trials, launches.", "wire_events_week", "this week"),
+            ("wire.html?view=map", "wire-map", "The Build-Out map",
+             "The same records by place: who raised, won, listed or launched, and where.", None, None),
             ("rounds.html", "rounds", "Raised",
-             "Funding rounds read from company newsrooms, before the trade press.", "rounds_30d", "in 30 days"),
+             "Every funding round since December 2025: the sum, the lead, the valuation and the source.", "rounds_year", "in 12 months"),
             ("radar.html", "radar", "Radar",
              "Share sales our companies report to the SEC, often before they announce them.", "radar_30d", "filings, 30 days"),
             ("changes.html", "changes", "This week&rsquo;s changes",
@@ -95,10 +101,10 @@ NAV_GROUPS = [
              "What each company is worth, with the date and the source, and who is going public.", None, None),
             ("captable.html", "captable", "Cap tables",
              "Ownership, dilution and investor stakes.", None, None),
-            ("baskets.html", "baskets", "Public baskets",
-             "Public-market baskets for every private thesis.", None, None),
+            ("listed.html", "listed", "Listed companies",
+             "The companies here that trade on an exchange, with prices from the last close.", None, None),
             ("exitwatch.html", "exitwatch", "Exit Watch",
-             "First SEC Form D filings by new entities, matched to founders we already track.", None, None),
+             "Who left SpaceX, Palantir, Google or the armed forces to start a company, and what they are building.", None, None),
             ("govradar.html", "govradar", "Government contracts",
              "Federal contracts, grants and research awards, each linked to its record.", None, None),
         ],
@@ -119,6 +125,21 @@ NAV_GROUPS = [
 # Single-page intents rendered as a plain link (no panel).
 NAV_DIRECT = [
     ("jobs.html", "jobs", "Jobs"),
+]
+
+# ─── THE ROW OF SISTER PAGES ──────────────────────────────────────────────
+# Under the menu, each page links the others in its group. The words are the menu's unless a
+# shorter name is given here. Links into part of a page (? or #) are left out.
+TAB_NAMES = {
+    "companies": "Database", "regions": "Any region", "compare": "Compare",
+    "investor-intelligence": "Big funds", "il30": "Innovators League 30",
+}
+# Pages outside the menu that belong together.
+MORE_TABS = [
+    ("Jobs", [("jobs.html", "Job board"), ("jobs.html#hiring", "Who is hiring")]),
+    ("Research lab", [
+        ("lab.html", "Research lab"), ("giants.html", "Giants and newcomers"), ("pulse.html", "Build-Out Pulse"), ("research.html", "Ask for research"),
+    ]),
 ]
 
 # Pages that are not panel items but belong to an intent (for highlighting).
@@ -159,7 +180,7 @@ def render_nav(page_id):
         out.append(f'                <div class="nav-panel" id="nav-panel-{g["id"]}" hidden>')
         out.append(f'                    <div class="nav-panel-head">{g["label"]}</div>')
         for href, nid, name, desc, ckey, clabel in g["items"]:
-            is_cur = href.split("#")[0].split("?")[0] == f"{page_id}.html" and "#" not in href
+            is_cur = href == f"{page_id}.html"
             cur = ' aria-current="page"' if is_cur else ""
             out.append(f'                    <a class="nav-panel-item" href="{href}" data-nav-id="{nid}"{cur}>')
             out.append(f'                        <span class="nav-panel-name">{name}</span>')
@@ -175,14 +196,16 @@ def render_nav(page_id):
         cur = ' aria-current="page"' if href == f"{page_id}.html" else ""
         out.append(f'            <a href="{href}" class="nav-link" data-nav-id="{nid}"{cur}>{label}</a>')
     out.append('            <div class="nav-drawer-auth">')
-    out.append('                <button type="button" class="nav-sign-in-btn" onclick="TILAuth.showAuthModal()">Sign in</button>')
+    if SIGN_IN:
+        out.append('                <button type="button" class="nav-sign-in-btn" onclick="TILAuth.showAuthModal()">Sign in</button>')
     out.append('                <a href="https://www.rationaloptimistsociety.com" target="_blank" rel="noopener" class="nav-cta">Join ROS</a>')
     out.append('            </div>')
     out.append('        </div>')
     out.append('        <div class="nav-right">')
     out.append(f'            <a class="nav-search-btn" href="companies.html#search" data-nav-id="search" aria-label="Search companies">{SEARCH_ICON}<span>Search</span></a>')
     out.append('            <div class="nav-auth" id="nav-auth">')
-    out.append('                <button class="nav-sign-in-btn" onclick="TILAuth.showAuthModal()">Sign in</button>')
+    if SIGN_IN:
+        out.append('                <button class="nav-sign-in-btn" onclick="TILAuth.showAuthModal()">Sign in</button>')
     out.append('                <a href="https://www.rationaloptimistsociety.com" target="_blank" rel="noopener" class="nav-cta">Join ROS</a>')
     out.append('            </div>')
     out.append('            <div class="nav-user" id="nav-user" style="display:none;">')
@@ -193,8 +216,65 @@ def render_nav(page_id):
     out.append('        </div>')
     out.append('    </nav>')
     out.append(f'    <script src="nav.js?v={NAV_JS_VERSION}" defer></script>')
+    tabs = render_tabs(page_id)
+    if tabs:
+        out.append(tabs)
     return "\n".join(out)
 
+
+def render_tabs(page_id):
+    """The row under the menu that links a page to its sisters."""
+    groups = [(g["label"], [(href, TAB_NAMES.get(nid, name)) for href, nid, name, *_ in g["items"]
+                            if "?" not in href and "#" not in href]) for g in NAV_GROUPS] + MORE_TABS
+    here = f"{page_id}.html"
+    for label, items in groups:
+        if here in [href for href, _ in items]:
+            links = "".join(f'<a href="{href}"{" aria-current=" + chr(34) + "page" + chr(34) if href == here else ""}>{name}</a>' for href, name in items)
+            return f'    <nav class="page-tabs" aria-label="{label}"><div>{links}</div></nav>'
+    return ""
+
+
+# ─── THE FOOT OF THE PAGE ─────────────────────────────────────────────────
+# One sign-up line, the menu again as plain links, and the small print. The sign-up form opens the
+# newsletter's own sign-up page with the address filled in.
+SOURCES = {                                        # where a page's records come from, or a warning it has to carry
+    "listed": "Prices from Yahoo Finance. This is not investment advice.",
+    "benchmark": "From public job boards, SEC filings, USAspending.gov, investors&rsquo; portfolio pages and the Reactor Ladder.",
+    "calendar": "Built each day from The Space Devs, Yahoo Finance, ClinicalTrials.gov, the Federal Register, SEC filings and the organisers&rsquo; own sites.",
+    "imagined": "Stories from Not Boring&rsquo;s Sci-Fi Idea Bank. Each status comes from a primary source.",
+    "pulse": "From public job boards, SEC filings, USAspending.gov, investors&rsquo; portfolio pages and the Reactor Ladder.",
+    "radar": "A filing is shown only when it is matched to a company by its SEC number or by more than its name.",
+    "rounds": "Rounds come from company releases, SEC filings and the trade press. Each row links to its source.",
+    "wire": "Built each day from the SEC, USAspending.gov, ClinicalTrials.gov, the FDA, news reports and company newsrooms.",
+}
+
+
+def render_foot(page_id):
+    columns = [(g["label"], [(href, name) for href, _, name, *_ in g["items"]]) for g in NAV_GROUPS]
+    columns.append(("More", [("jobs.html", "Jobs"), ("lab.html", "Research lab"), ("giants.html", "Giants and newcomers"), ("pulse.html", "Build-Out Pulse"),
+                             ("research.html", "Ask for research"), ("press.html", "Press kit"), ("https://www.rationaloptimistsociety.com", "Rational Optimist Society")]))
+    links = "\n".join(
+        f'        <div><h2>{label}</h2>' + "".join(f'<a href="{href}">{name}</a>' for href, name in items) + "</div>" for label, items in columns)
+    source = f'\n      <p class="foot-note">{SOURCES[page_id]}</p>' if page_id in SOURCES else ""
+    return f"""    <footer class="foot"><div>{source}
+      <form class="foot-join" action="https://rationaloptimistsociety.substack.com/subscribe" method="get">
+        <label for="foot-email"><b>Stephen&rsquo;s field notes, every week.</b> Factory visits and calls with founders, free. Join 50,000 members.</label>
+        <input type="email" name="email" id="foot-email" placeholder="you@company.com" autocomplete="email" required><button type="submit">Subscribe</button>
+      </form>
+      <nav class="foot-links" aria-label="All pages">
+{links}
+      </nav>
+      <p class="foot-last">&copy; 2026 Rational Optimist Society <a href="privacy.html">Privacy</a> <a href="terms.html">Terms</a> <a href="#" data-visits>Visit counting</a> <a href="mailto:contact@rationaloptimistsociety.com">Contact</a></p>
+    </div></footer>"""
+
+
+FOOT_RE = re.compile(r"(?:[ \t]*<!--\s*footer[^>]*-->\s*\n)?[ \t]*<footer\b[\s\S]*?</footer>", re.IGNORECASE)
+# The old sign-up boxes, now part of the foot.
+JOIN_RE = [
+    re.compile(r"(?:[ \t]*<!--\s*subscribe[^>]*-->\s*\n)?[ \t]*<section class=\"subscribe-banner\">[\s\S]*?</section>\s*\n", re.IGNORECASE),
+    re.compile(r'[ \t]*<div class="til-capture"[^>]*></div>\s*\n'),
+    re.compile(r'[ \t]*<script src="substack-capture\.js[^"]*"[^>]*></script>\s*\n'),
+]
 
 # Pages to skip (not user-facing)
 SKIP_FILES = {
@@ -210,7 +290,8 @@ SKIP_FILES = {
 NAV_RE = re.compile(
     r'(?:[ \t]*<!--[^\n]*nav[^\n]*-->\s*\n)?'   # optional preceding comment
     r'[ \t]*<nav class="nav(?:\s+[^"]*)?"[^>]*>[\s\S]*?</nav>'
-    r'(?:\s*<script src="(?:\.\./)?nav\.js[^"]*"[^>]*></script>)?',
+    r'(?:\s*<script src="(?:\.\./)?nav\.js[^"]*"[^>]*></script>)?'
+    r'(?:\s*<nav class="page-tabs"[\s\S]*?</nav>)?',
     re.IGNORECASE,
 )
 
@@ -242,6 +323,18 @@ def update_file(path, dry_run=False):
             new_nav = new_nav.replace('<nav class="nav nav-v2"', f'<nav class="nav nav-v2 {" ".join(extras)}"', 1)
 
     new_src = src[:m.start()] + new_nav + src[m.end():]
+
+    foot = render_foot(path.stem)
+    if inside:
+        foot = re.sub(r'href="(?!https?:|#|mailto:)', 'href="../', foot)
+    for old in JOIN_RE:
+        new_src = old.sub("", new_src)
+    found = list(FOOT_RE.finditer(new_src))
+    if found:
+        new_src = new_src[:found[-1].start()] + foot + new_src[found[-1].end():]
+    else:
+        at = new_src.rindex("</main>") + len("</main>")
+        new_src = new_src[:at] + "\n\n" + foot + new_src[at:]
     if new_src == src:
         return ("noop", "already unified")
 

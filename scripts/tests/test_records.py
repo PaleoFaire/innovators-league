@@ -154,6 +154,24 @@ class Wire(unittest.TestCase):
         for lat, lng, town in w["places"].values():
             self.assertTrue(-90 < lat < 90 and -180 <= lng <= 180 and town)
 
+    def test_a_round_is_told_once_with_everyone_who_led_it(self):
+        row = {"company": "Antares", "amount": "$465M", "round": "Series D", "date": "2026-12", "valuation": "", "headline": "Verified 30 Dec 2026: Tectonic (loans left out)", "source_url": "https://www.tectonicdefense.com/x"}
+        rows = [dict(row, investor=name, leadOrParticipant=part) for name, part in [("Paradigm", "lead"), ("Shine Capital", "lead"), ("Box Group", "participant")]]
+        rows[0]["reported"] = "2026-12-14"
+        filed = {"company": "Xage Security", "amount": "$65M", "round": "Share sale", "date": "2026-12", "investor": "Undisclosed", "leadOrParticipant": "lead", "headline": "Verified 30 Dec 2026: SEC filing",
+                 "source_url": "https://www.sec.gov/Archives/edgar/data/1749043/000174904326000004/primary_doc.xml"}
+        sale = {"company": "Xage Security", "filed_date": "2026-12-28", "amount_sold": 65_000_000, "offering_amount": 65_000_000, "match_method": "cik",
+                "filing_url": "https://www.sec.gov/Archives/edgar/data/1749043/000174904326000004/xslFormDX01/primary_doc.xml"}
+        told = {"deals": rows + [filed], "form_d_filings": [sale]}
+        read = brief.load
+        brief.load = lambda name: told.get(name, [])
+        try:
+            events = brief.collect("2026-11-30")
+        finally:
+            brief.load = read
+        self.assertEqual([(e["kind"], e["company"]) for e in events], [("form_d", "Xage Security"), ("funding", "Antares")])
+        self.assertEqual((events[1]["detail"], events[1]["date"], events[1]["source"]), ("Series D, led by Paradigm and Shine Capital", "2026-12-14", "Tectonic"))
+
     def test_the_last_feed_stays_when_nothing_could_be_read(self):
         read, args, before = wire.companies_from_data_js, sys.argv, wire.OUT.read_text(encoding="utf-8")
         wire.companies_from_data_js, sys.argv = (lambda: {"by_norm": {}, "il30": set()}), ["build_wire.py"]

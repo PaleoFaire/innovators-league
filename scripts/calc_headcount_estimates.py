@@ -71,6 +71,8 @@ def build_rows(job_counts, sectors, today):
     for company, open_positions in job_counts.items():
         if not isinstance(open_positions, int) or isinstance(open_positions, bool) or open_positions < 1:
             continue
+        if sectors and company not in sectors:        # the feed also reads boards of companies we no longer hold
+            continue
         rows.append({
             "company": company,
             "openPositions": open_positions,

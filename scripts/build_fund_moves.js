@@ -36,6 +36,9 @@ const LEFT_OUT = /^(alleycorp|(the )?engine( ventures)?|(the )?reservoir( capita
 const notShown = text => PUBLIC_BODY.test(bare(text)) || LEFT_OUT.test(bare(text));
 const bare = text => String(text).replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
 
+// "Greenoaks, Sequoia Capital" and "Trace Capital and Innovation X" are two firms each.
+const firmsIn = text => bare(text).split(/,\s+(?!inc\b|llc\b|l\.?p\b|ltd\b)| and (?=[A-Z])/i).map(name => name.trim()).filter(Boolean);
+
 function site() {
   const nothing = () => {};
   const ctx = { console, setTimeout: nothing, window: { addEventListener: nothing }, document: { readyState: 'loading', addEventListener: nothing } };
@@ -78,10 +81,7 @@ function build(ctx, snapshots, today) {
     if (!sectorOf.has(d.company)) return;
     const key = [d.company, d.round, d.date].join('|');
     const r = rounds.get(key) || { company: d.company, round: d.round || 'Funding round', amount: d.amount || '', usd: ctx.dollarsIn(d.amount), date: d.date || '', valuation: '', url: '', leads: [] };
-    if (d.leadOrParticipant !== 'participant' && d.investor && !notShown(d.investor)) {
-      const name = firm(d.investor);
-      if (!r.leads.includes(name)) r.leads.push(name);
-    }
+    if (d.leadOrParticipant !== 'participant') firmsIn(d.investor).filter(name => !notShown(name)).map(firm).forEach(name => { if (!r.leads.includes(name)) r.leads.push(name); });
     r.valuation = r.valuation || (/\d/.test(d.valuation || '') ? d.valuation : '');
     r.url = r.url || (/^https?:/.test(d.source_url || '') ? d.source_url : '');
     rounds.set(key, r);

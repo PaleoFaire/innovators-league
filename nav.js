@@ -81,6 +81,17 @@
     });
   });
 
+  // The foot of the page: the choice about visit counting, and a note to the counter when someone signs up.
+  document.addEventListener('click', function (e) {
+    var visits = e.target.closest && e.target.closest('[data-visits]');
+    if (!visits) return;
+    e.preventDefault();
+    if (window.TIL_CookieConsent) window.TIL_CookieConsent.show();
+  });
+  document.addEventListener('submit', function (e) {
+    if (e.target.classList.contains('foot-join') && typeof window.plausible === 'function') window.plausible('Subscribe Submitted', { props: { source: location.pathname || '/' } });
+  });
+
   document.addEventListener('click', function (e) {
     if (!nav.contains(e.target)) closeAll();
   });
@@ -158,6 +169,11 @@
     syncDrawerAuth();
   }
 
+  /* ───────── the row of sister pages ─────────
+     On a phone the row is wider than the screen: bring this page's own link into view. */
+  var hereTab = document.querySelector('.page-tabs a[aria-current="page"]');
+  if (hereTab) hereTab.closest('div').scrollLeft = hereTab.offsetLeft - (window.innerWidth - hereTab.offsetWidth) / 2;
+
   /* ───────── search button ─────────
      Pages with the global search (the homepage hero) focus it in place;
      every other page goes to the database search. */
@@ -222,17 +238,8 @@
         c.wire_generated_at = WIRE.generated_at;
       }
       if (typeof RADAR !== 'undefined' && RADAR.stats) c.radar_30d = RADAR.stats.filings_30d;
-      if (typeof JOBS_STATS !== 'undefined') { c.jobs = JOBS_STATS.totalJobs; c.jobs_companies = JOBS_STATS.companiesHiring; }
-      else if (typeof JOBS_DATA !== 'undefined') c.jobs = JOBS_DATA.length;
+      if (window.JOBS_V2 && JOBS_V2.totals) { c.jobs = JOBS_V2.totals.roles; c.jobs_companies = JOBS_V2.totals.companies; }
       if (typeof CHANGELOG_WEEKLY !== 'undefined' && CHANGELOG_WEEKLY) c.changelog_added = (CHANGELOG_WEEKLY.added || []).length;
-      var ann = window.COMPANY_ANNOUNCEMENTS_AUTO;
-      if (ann && ann.results) {
-        var n = 0;
-        ann.results.forEach(function (r) {
-          (r.hits || []).forEach(function (h) { if (h && h.title && h.age_days != null && h.age_days <= 30) n++; });
-        });
-        c.rounds_30d = n;
-      }
     } catch (e) { /* counts are decoration */ }
     Object.keys(c).forEach(function (k) { if (c[k] === undefined || c[k] === null) delete c[k]; });
     return c;

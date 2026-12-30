@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- ─── Open Graph / Twitter / Canonical (auto-managed) ─── -->
     <link rel="canonical" href="https://paleofaire.github.io/innovators-league/investor-firm.html">
-    <meta property="og:title" content="Investor Profile · ROS Innovators League">
-    <meta property="og:description" content="Deep-dive on individual VC firms — portfolio, thesis, recent activity, fund details.">
+    <meta property="og:title" content="Investor · ROS Innovators League">
+    <meta property="og:description" content="One investor’s companies in the ROS database: the rounds it led, the sectors it backs and the firms it invests beside.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://paleofaire.github.io/innovators-league/investor-firm.html">
     <meta property="og:site_name" content="ROS Innovators League">
@@ -14,195 +14,25 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Investor Profile · ROS Innovators League">
-    <meta name="twitter:description" content="Deep-dive on individual VC firms — portfolio, thesis, recent activity, fund details.">
+    <meta name="twitter:title" content="Investor · ROS Innovators League">
+    <meta name="twitter:description" content="One investor’s companies in the ROS database: the rounds it led, the sectors it backs and the firms it invests beside.">
     <meta name="twitter:image" content="https://paleofaire.github.io/innovators-league/og-default.png">
     <meta name="twitter:site" content="@rationalopt">
     <meta name="twitter:creator" content="@DisruptionHedge">
     <!-- ─── /Open Graph / Twitter / Canonical ─── -->
 
-    <title>Investor Profile · ROS Innovators League</title>
-    <meta name="description" content="Deep page for any frontier-tech VC — full portfolio, sector mix, recent activity, and co-investor patterns.">
+    <title>Investor · ROS Innovators League</title>
+    <meta name="description" content="One investor’s companies in the ROS database: the rounds it led, the sectors it backs and the firms it invests beside.">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20261230b">
-    <style>
-      .if-hero {
-        background: linear-gradient(135deg, #0a0f1a 0%, #1a0d2c 40%, #2a1049 100%);
-        padding: 70px 24px 50px;
-      }
-      .if-hero-inner { max-width: 1200px; margin: 0 auto; }
-      .if-back {
-        display: inline-flex; align-items: center; gap: 6px;
-        font-size: 12px; color: rgba(255,255,255,0.55);
-        text-decoration: none; margin-bottom: 18px; letter-spacing: 0.5px;
-      }
-      .if-back:hover { color: #86efac; }
-      .if-name {
-        font-family: 'Space Grotesk', sans-serif;
-        font-size: clamp(28px, 4vw, 44px); font-weight: 700;
-        color: #fff; margin: 0 0 8px;
-      }
-      .if-meta {
-        display: flex; flex-wrap: wrap; gap: 16px;
-        margin-top: 14px; font-size: 13px; color: rgba(255,255,255,0.7);
-      }
-      .if-meta-item { display: flex; align-items: center; gap: 6px; }
-      .if-meta-label {
-        font-size: 10px; text-transform: uppercase; letter-spacing: 1px;
-        color: rgba(255,255,255,0.45); margin-right: 4px;
-      }
-      .if-meta-value {
-        font-family: 'Space Grotesk', monospace; color: #86efac; font-weight: 600;
-      }
-      .if-website {
-        display: inline-block; margin-top: 16px;
-        padding: 8px 16px; background: rgba(134,239,172,0.1);
-        border: 1px solid rgba(134,239,172,0.35); border-radius: 8px;
-        color: #86efac; font-size: 13px; font-weight: 600;
-        text-decoration: none;
-      }
-      .if-website:hover { background: rgba(134,239,172,0.18); }
-
-      .if-container { max-width: 1200px; margin: 0 auto; padding: 40px 24px 80px; }
-      .if-section {
-        margin-bottom: 36px;
-        padding: 26px 28px;
-        background: rgba(255,255,255,0.02);
-        border: 1px solid rgba(255,255,255,0.06);
-        border-radius: 14px;
-      }
-      .if-section h2 {
-        font-family: 'Space Grotesk', sans-serif;
-        font-size: 14px; font-weight: 700;
-        color: #86efac; margin: 0 0 16px;
-        text-transform: uppercase; letter-spacing: 1.2px;
-        padding-bottom: 10px; border-bottom: 1px solid rgba(134,239,172,0.15);
-      }
-      .if-thesis-text {
-        font-size: 15px; line-height: 1.65;
-        color: rgba(255,255,255,0.85); margin: 0;
-      }
-      .if-insight-text {
-        font-size: 14px; line-height: 1.6;
-        color: rgba(255,255,255,0.7); font-style: italic;
-        padding-left: 14px; border-left: 3px solid rgba(134,239,172,0.3);
-        margin: 0;
-      }
-      .if-partners {
-        display: flex; flex-wrap: wrap; gap: 8px;
-      }
-      .if-partner {
-        padding: 6px 12px;
-        background: rgba(255,255,255,0.04);
-        border: 1px solid rgba(255,255,255,0.1);
-        border-radius: 16px;
-        font-size: 12px; color: #fff;
-      }
-      .if-sectors {
-        display: flex; flex-direction: column; gap: 8px;
-      }
-      .if-sector-bar {
-        display: flex; align-items: center; gap: 10px;
-      }
-      .if-sector-lbl {
-        width: 180px; font-size: 12px; color: rgba(255,255,255,0.75);
-      }
-      .if-sector-track {
-        flex: 1; height: 8px; background: rgba(255,255,255,0.04); border-radius: 4px;
-      }
-      .if-sector-fill {
-        height: 100%; background: linear-gradient(90deg, #86efac, #22c55e);
-        border-radius: 4px;
-      }
-      .if-sector-cnt {
-        min-width: 32px; text-align: right;
-        font-family: 'Space Grotesk', monospace; font-weight: 600;
-        font-size: 12px; color: #86efac;
-      }
-
-      .if-portfolio-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-        gap: 12px;
-      }
-      .if-portfolio-card {
-        padding: 12px 14px;
-        background: rgba(255,255,255,0.03);
-        border: 1px solid rgba(255,255,255,0.08);
-        border-radius: 10px;
-        text-decoration: none;
-        transition: all 0.15s;
-      }
-      .if-portfolio-card:hover {
-        border-color: rgba(134,239,172,0.4);
-        background: rgba(134,239,172,0.05);
-        transform: translateY(-1px);
-      }
-      .if-pc-name { color: #fff; font-weight: 600; font-size: 13px; }
-      .if-pc-meta {
-        font-size: 11px; color: rgba(255,255,255,0.5);
-        margin-top: 4px;
-        display: flex; gap: 8px; align-items: center;
-      }
-      .if-pc-sector { color: rgba(134,239,172,0.7); }
-
-      .if-coinvest-list {
-        display: flex; flex-direction: column; gap: 8px;
-      }
-      .if-coinvest-row {
-        display: flex; justify-content: space-between; align-items: center;
-        padding: 10px 14px;
-        background: rgba(255,255,255,0.02);
-        border: 1px solid rgba(255,255,255,0.06);
-        border-radius: 8px;
-      }
-      .if-coinvest-name { font-weight: 600; color: #fff; font-size: 13px; }
-      .if-coinvest-name a { color: inherit; text-decoration: none; }
-      .if-coinvest-name a:hover { color: #86efac; }
-      .if-coinvest-cos {
-        font-family: 'Space Grotesk', monospace;
-        font-size: 12px; color: #86efac;
-      }
-      .if-coinvest-cos-detail {
-        font-size: 11px; color: rgba(255,255,255,0.45); margin-top: 2px;
-      }
-
-      .if-deals-list { display: flex; flex-direction: column; gap: 8px; }
-      .if-deal {
-        padding: 10px 14px;
-        background: rgba(255,255,255,0.02);
-        border-left: 3px solid rgba(134,239,172,0.3);
-        border-radius: 0 8px 8px 0;
-        display: flex; justify-content: space-between; align-items: center;
-        gap: 12px;
-      }
-      .if-deal-co { font-weight: 600; color: #fff; font-size: 13px; }
-      .if-deal-co a { color: inherit; text-decoration: none; }
-      .if-deal-co a:hover { color: #86efac; }
-      .if-deal-meta { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 2px; }
-      .if-deal-amt {
-        font-family: 'Space Grotesk', monospace;
-        font-weight: 700; color: #86efac; font-size: 13px;
-      }
-
-      .if-not-found {
-        max-width: 600px; margin: 80px auto;
-        padding: 40px; text-align: center;
-        background: rgba(255,255,255,0.03);
-        border: 1px solid rgba(255,255,255,0.08);
-        border-radius: 14px;
-      }
-      .if-not-found h2 { color: #fff; margin: 0 0 12px; }
-      .if-not-found p { color: rgba(255,255,255,0.6); margin: 0 0 16px; }
-      .if-not-found a {
-        color: #86efac; text-decoration: none; font-weight: 600;
-      }
-    </style>
+    <link rel="stylesheet" href="styles.css?v=20261230d">
+    <link rel="stylesheet" href="investors-page.css?v=20261230d">
+    <link rel="stylesheet" href="place-map.css?v=20261230d">
+    <link rel="stylesheet" href="directory-page.css?v=20261230d">
     <script src="config.js?v=20261015"></script>
-    <script src="analytics.js?v=20260501"></script>
+    <script src="analytics.js?v=20261230d"></script>
     <link rel="stylesheet" href="css/_tokens.css?v=20260501" />
     <link rel="stylesheet" href="css/_components.css?v=20260501" />
     <script src="structured-data.js?v=20261230b" defer></script>
@@ -223,12 +53,12 @@
                     <div class="nav-panel-head">Companies</div>
                     <a class="nav-panel-item" href="companies.html" data-nav-id="companies">
                         <span class="nav-panel-name">Company database</span>
-                        <span class="nav-panel-desc">Search and filter every tracked company. Grid, market map, CSV export.</span>
+                        <span class="nav-panel-desc">Search and filter every company we track, as a list, cards, a map or a market map.</span>
                         <span class="nav-panel-count" data-count="companies" data-count-label="companies"></span>
                     </a>
-                    <a class="nav-panel-item" href="companies.html#discovery-hub" data-nav-id="discovery-hub">
-                        <span class="nav-panel-name">Innovation map</span>
-                        <span class="nav-panel-desc">Every company on a world map, coloured by sector.</span>
+                    <a class="nav-panel-item" href="companies.html?view=map" data-nav-id="company-map">
+                        <span class="nav-panel-name">Map of every company</span>
+                        <span class="nav-panel-desc">Where they are, with the names, money and open roles in each place.</span>
                         <span class="nav-panel-count" data-count="countries" data-count-label="countries"></span>
                     </a>
                     <a class="nav-panel-item" href="regions.html" data-nav-id="regions">
@@ -255,10 +85,14 @@
                         <span class="nav-panel-desc">Every dated record, newest first: rounds, share sales, contracts, trials, launches.</span>
                         <span class="nav-panel-count" data-count="wire_events_week" data-count-label="this week"></span>
                     </a>
+                    <a class="nav-panel-item" href="wire.html?view=map" data-nav-id="wire-map">
+                        <span class="nav-panel-name">The Build-Out map</span>
+                        <span class="nav-panel-desc">The same records by place: who raised, won, listed or launched, and where.</span>
+                    </a>
                     <a class="nav-panel-item" href="rounds.html" data-nav-id="rounds">
                         <span class="nav-panel-name">Raised</span>
-                        <span class="nav-panel-desc">Funding rounds read from company newsrooms, before the trade press.</span>
-                        <span class="nav-panel-count" data-count="rounds_30d" data-count-label="in 30 days"></span>
+                        <span class="nav-panel-desc">Every funding round since December 2025: the sum, the lead, the valuation and the source.</span>
+                        <span class="nav-panel-count" data-count="rounds_year" data-count-label="in 12 months"></span>
                     </a>
                     <a class="nav-panel-item" href="radar.html" data-nav-id="radar">
                         <span class="nav-panel-name">Radar</span>
@@ -336,13 +170,13 @@
                         <span class="nav-panel-name">Cap tables</span>
                         <span class="nav-panel-desc">Ownership, dilution and investor stakes.</span>
                     </a>
-                    <a class="nav-panel-item" href="baskets.html" data-nav-id="baskets">
-                        <span class="nav-panel-name">Public baskets</span>
-                        <span class="nav-panel-desc">Public-market baskets for every private thesis.</span>
+                    <a class="nav-panel-item" href="listed.html" data-nav-id="listed">
+                        <span class="nav-panel-name">Listed companies</span>
+                        <span class="nav-panel-desc">The companies here that trade on an exchange, with prices from the last close.</span>
                     </a>
                     <a class="nav-panel-item" href="exitwatch.html" data-nav-id="exitwatch">
                         <span class="nav-panel-name">Exit Watch</span>
-                        <span class="nav-panel-desc">First SEC Form D filings by new entities, matched to founders we already track.</span>
+                        <span class="nav-panel-desc">Who left SpaceX, Palantir, Google or the armed forces to start a company, and what they are building.</span>
                     </a>
                     <a class="nav-panel-item" href="govradar.html" data-nav-id="govradar">
                         <span class="nav-panel-name">Government contracts</span>
@@ -371,14 +205,12 @@
             </div>
             <a href="jobs.html" class="nav-link" data-nav-id="jobs">Jobs</a>
             <div class="nav-drawer-auth">
-                <button type="button" class="nav-sign-in-btn" onclick="TILAuth.showAuthModal()">Sign in</button>
                 <a href="https://www.rationaloptimistsociety.com" target="_blank" rel="noopener" class="nav-cta">Join ROS</a>
             </div>
         </div>
         <div class="nav-right">
             <a class="nav-search-btn" href="companies.html#search" data-nav-id="search" aria-label="Search companies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><span>Search</span></a>
             <div class="nav-auth" id="nav-auth">
-                <button class="nav-sign-in-btn" onclick="TILAuth.showAuthModal()">Sign in</button>
                 <a href="https://www.rationaloptimistsociety.com" target="_blank" rel="noopener" class="nav-cta">Join ROS</a>
             </div>
             <div class="nav-user" id="nav-user" style="display:none;">
@@ -388,28 +220,46 @@
             <button class="mobile-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
         </div>
     </nav>
-    <script src="nav.js?v=20261230b" defer></script>
+    <script src="nav.js?v=20261230d" defer></script>
 
-    <!-- Page renders into here -->
-    <div id="if-root">
-      <div class="if-not-found">
-        <h2>Loading…</h2>
-        <p>Fetching investor data.</p>
-      </div>
-    </div>
+    <main class="dir" id="companies">
+        <header class="page-top">
+            <h1 id="firm-name">Investor</h1>
+            <p id="firm-line"></p>
+            <ul class="page-stats" id="dir-stats"></ul>
+        </header>
+        <section class="dir-moves" id="dir-moves" aria-label="What it has been doing"></section>
+        <section class="firm-about" id="firm-about" hidden></section>
+        <noscript><p class="dir-none">This page needs JavaScript to list the companies.</p></noscript>
+        <div id="directory"></div>
+    </main>
 
-    <footer style="padding:32px 24px; text-align:center; border-top:1px solid rgba(255,255,255,0.06);">
-      <p style="font-size:11px; color:rgba(255,255,255,0.4); letter-spacing:0.5px;">
-        Per-investor deep page · Data from VC_FIRMS + DEAL_TRACKER ·
-        <a href="terms.html" style="color:rgba(255,255,255,0.5);">Terms</a> ·
-        <a href="privacy.html" style="color:rgba(255,255,255,0.5);">Privacy</a> &middot; <a href="#" onclick="if(window.TIL_CookieConsent){window.TIL_CookieConsent.show();}return false;" style="color:rgba(255,255,255,0.5);">Manage cookies</a>
-      </p>
-    </footer>
+    <footer class="foot"><div>
+      <form class="foot-join" action="https://rationaloptimistsociety.substack.com/subscribe" method="get">
+        <label for="foot-email"><b>Stephen&rsquo;s field notes, every week.</b> Factory visits and calls with founders, free. Join 50,000 members.</label>
+        <input type="email" name="email" id="foot-email" placeholder="you@company.com" autocomplete="email" required><button type="submit">Subscribe</button>
+      </form>
+      <nav class="foot-links" aria-label="All pages">
+        <div><h2>Companies</h2><a href="companies.html">Company database</a><a href="companies.html?view=map">Map of every company</a><a href="regions.html">Totals for any region</a><a href="compare.html">Compare companies</a><a href="customers.html">Who is buying</a></div>
+        <div><h2>What&rsquo;s New</h2><a href="wire.html">The Wire</a><a href="wire.html?view=map">The Build-Out map</a><a href="rounds.html">Raised</a><a href="radar.html">Radar</a><a href="changes.html">This week&rsquo;s changes</a></div>
+        <div><h2>Sectors &amp; Theses</h2><a href="sectors.html">All sectors</a><a href="defense.html">Defense</a><a href="nuclear.html">Nuclear</a><a href="space.html">Space</a><a href="reindustrialize.html">Reindustrialize</a><a href="spacex-alumni.html">SpaceX alumni</a><a href="il30.html">Innovators League 30</a><a href="imagined.html">Who&rsquo;s building it</a></div>
+        <div><h2>Capital</h2><a href="investors.html">Investors</a><a href="investor-intelligence.html">What the big funds are doing</a><a href="valuations.html">Valuations</a><a href="captable.html">Cap tables</a><a href="listed.html">Listed companies</a><a href="exitwatch.html">Exit Watch</a><a href="govradar.html">Government contracts</a></div>
+        <div><h2>Calendar</h2><a href="calendar.html">Coming up</a><a href="earnings-signals.html">Earnings signals</a><a href="regulatory.html">Regulatory</a></div>
+        <div><h2>More</h2><a href="jobs.html">Jobs</a><a href="lab.html">Research lab</a><a href="giants.html">Giants and newcomers</a><a href="pulse.html">Build-Out Pulse</a><a href="research.html">Ask for research</a><a href="press.html">Press kit</a><a href="https://www.rationaloptimistsociety.com">Rational Optimist Society</a></div>
+      </nav>
+      <p class="foot-last">&copy; 2026 Rational Optimist Society <a href="privacy.html">Privacy</a> <a href="terms.html">Terms</a> <a href="#" data-visits>Visit counting</a> <a href="mailto:contact@rationaloptimistsociety.com">Contact</a></p>
+    </div></footer>
 
-    <script src="utils.js?v=20261230b"></script>
-    <script src="auth.js?v=20260501"></script>
-    <script src="data.js?v=20261230b"></script>
-    <script src="investor-firm.js?v=20260501"></script>
-    <script src="cookie-consent.js?v=20260501"></script>
+    <script src="utils.js?v=20261230d"></script>
+    <script src="data.js?v=20261230d"></script>
+    <script src="data/jobs_company_index.js?v=20261230d"></script>
+    <script src="data/founders_from.js?v=20261230d"></script>
+    <script src="regions-core.js?v=20261230d"></script>
+    <script src="place-map.js?v=20261230d"></script>
+    <script src="records.js?v=20261230d"></script>
+    <script src="investor-graph.js?v=20261230d"></script>
+    <script src="directory.js?v=20261230d"></script>
+    <script src="investor-firm.js?v=20261230d"></script>
+    <script src="cookie-consent.js?v=20261230d"></script>
 </body>
 </html>

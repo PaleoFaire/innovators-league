@@ -19,7 +19,7 @@ DEFAULT_BASE = "https://paleofaire.github.io/innovators-league"
 OLD_HOSTS = ["innovatorsleague.com", "www.innovatorsleague.com"]
 TARGETS = sorted(ROOT.glob("*.html")) + sorted((ROOT / "transformation").glob("*.html")) + [
     ROOT / "sitemap.xml", ROOT / "robots.txt", ROOT / "config.js",
-    ROOT / "structured-data.js", ROOT / "sector-landing.js",
+    ROOT / "structured-data.js", ROOT / "directory.js",
 ]
 
 

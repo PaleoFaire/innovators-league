@@ -1,30 +1,12 @@
 /* valuations.html page-specific styles - extracted from inline */
         /* Valuations-specific styles */
-        .valuations-hero {
-            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
-        }
+        
 
-        .leaderboard-search {
-            flex: 1;
-            min-width: 200px;
-            background: rgba(255,255,255,0.04);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 8px;
-            padding: 0.6rem 1rem;
-            color: var(--text-primary);
-            font-size: 0.9rem;
-            font-family: 'Inter', sans-serif;
-            outline: none;
-            transition: border-color 0.2s;
-        }
+        
 
-        .leaderboard-search:focus {
-            border-color: var(--color-accent);
-        }
+        
 
-        .leaderboard-search::placeholder {
-            color: var(--text-muted);
-        }
+        
 
         .leaderboard-table-wrap {
             overflow-x: auto;
@@ -78,199 +60,10 @@
             color: var(--text-primary);
         }
 
-        /* ── Capital Flow Heatmap ── */
-        .cap-heatmap-stats {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 1rem;
-            margin-bottom: 2rem;
-        }
-
-        .cap-stat-card {
-            background: linear-gradient(135deg, rgba(255,107,44,0.08) 0%, rgba(255,107,44,0.02) 100%);
-            border: 1px solid rgba(255,107,44,0.2);
-            border-radius: 12px;
-            padding: 1rem;
-            text-align: center;
-        }
-
-        .cap-stat-label {
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-            margin-top: 0.25rem;
-        }
-
-        .cap-heatmap-wrapper {
-            overflow-x: auto;
-            margin-bottom: 1.5rem;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            background: rgba(0,0,0,0.15);
-        }
-
-        .cap-heatmap-grid {
-            display: grid;
-            grid-template-columns: 160px repeat(7, 1fr);
-            gap: 2px;
-            padding: 1rem;
-            min-width: 700px;
-        }
-
-        .cap-hm-corner {
-            padding: 8px;
-        }
-
-        .cap-hm-col-header {
-            padding: 8px 4px;
-            text-align: center;
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 0.7rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: var(--text-muted);
-        }
-
-        .cap-hm-row-label {
-            padding: 8px 10px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: var(--text-primary);
-            white-space: nowrap;
-        }
-
-        .cap-hm-row-icon {
-            font-size: 14px;
-        }
-
-        .cap-hm-cell {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 54px;
-            border-radius: 6px;
-            padding: 6px 4px;
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
-            cursor: default;
-        }
-
-        .cap-hm-cell:hover {
-            transform: scale(1.08);
-            box-shadow: 0 4px 12px rgba(255,107,44,0.3);
-            z-index: 2;
-            position: relative;
-        }
-
-        .cap-hm-cell-amount {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 0.75rem;
-            font-weight: 700;
-            color: var(--text-primary);
-        }
-
-        .cap-hm-cell-count {
-            font-size: 0.6rem;
-            color: rgba(255,255,255,0.6);
-            margin-top: 1px;
-        }
-
-        .cap-hm-cell.empty {
-            background: rgba(255,255,255,0.02);
-        }
-
-        .cap-hm-cell.empty .cap-hm-cell-amount {
-            color: var(--text-muted);
-            font-size: 0.65rem;
-        }
-
-        .cap-heatmap-legend {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.75rem;
-            padding: 0.75rem 1rem;
-            border-top: 1px solid var(--border);
-            font-size: 0.7rem;
-            color: var(--text-muted);
-        }
-
-        .cap-legend-bar {
-            width: 120px;
-            height: 8px;
-            border-radius: 4px;
-            background: linear-gradient(to right, rgba(255,107,44,0.08), rgba(255,107,44,0.85));
-        }
-
-        /* Velocity Cards */
-        .cap-velocity-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1rem;
-            margin-top: 2rem;
-        }
-
-        .cap-velocity-card {
-            background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.25rem;
-            transition: border-color 0.2s ease, transform 0.2s ease;
-        }
-
-        .cap-velocity-card:hover {
-            border-color: rgba(255,107,44,0.4);
-            transform: translateY(-2px);
-        }
-
-        .cap-vel-header {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 1rem;
-        }
-
-        .cap-vel-icon {
-            font-size: 20px;
-        }
-
-        .cap-vel-total {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.5rem;
-            font-weight: 800;
-            color: var(--color-accent);
-            margin-bottom: 0.75rem;
-        }
-
-        .cap-vel-stats {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-
-        .cap-vel-stat {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.78rem;
-        }
-
-        @media (max-width: 768px) {
-            .cap-velocity-grid {
-                grid-template-columns: 1fr;
-            }
-            .cap-heatmap-grid {
-                min-width: 650px;
-            }
-        }
-
-/* ─── MOBILE GRID OVERRIDES ─── */
-@media (max-width: 768px) {
-  .cap-heatmap-stats { grid-template-columns: 1fr; }
-}
+        /* Where the money sits */
+        .money-map .heat { text-align: center; color: var(--text-primary); background: rgba(255, 107, 44, var(--heat, 0)); border: 2px solid var(--bg-primary, #0a0a0a); font-variant-numeric: tabular-nums; }
+        .money-map .heat small { display: block; color: rgba(255, 255, 255, 0.8); }
+        .money-map thead th.wide { text-align: center; }
 
 /* ─── Public Multiples table (live Yahoo Finance) ─── */
 .pm-controls {
@@ -535,6 +328,4 @@
 .val-company:hover, .val-source:hover { text-decoration: underline; }
 .val-source { color: var(--accent); text-decoration: none; }
 .val-small { display: block; font-size: 0.75rem; font-weight: 400; color: rgba(255,255,255,0.55); }
-.val-money { font-weight: 700; color: var(--text-primary); white-space: nowrap; }
-.val-more { margin-top: 1rem; padding: 0.6rem 1.1rem; font-size: 0.85rem; font-weight: 600; color: #fff; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 8px; cursor: pointer; }
-.val-more:hover { border-color: var(--accent); }
+

@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- ─── Open Graph / Twitter / Canonical (auto-managed) ─── -->
     <link rel="canonical" href="https://paleofaire.github.io/innovators-league/sectors.html">
-    <meta property="og:title" content="Sector Explorer · ROS Innovators League">
-    <meta property="og:description" content="Every frontier-tech sector mapped — companies, capital, top players, and where each is heading.">
+    <meta property="og:title" content="All sectors · ROS Innovators League">
+    <meta property="og:description" content="Every sector of the ROS database side by side: companies, money raised, open roles, federal contracts and what is new in each.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://paleofaire.github.io/innovators-league/sectors.html">
     <meta property="og:site_name" content="ROS Innovators League">
@@ -14,26 +14,26 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Sector Explorer · ROS Innovators League">
-    <meta name="twitter:description" content="Every frontier-tech sector mapped — companies, capital, top players, and where each is heading.">
+    <meta name="twitter:title" content="All sectors · ROS Innovators League">
+    <meta name="twitter:description" content="Every sector of the ROS database side by side: companies, money raised, open roles, federal contracts and what is new in each.">
     <meta name="twitter:image" content="https://paleofaire.github.io/innovators-league/og-default.png">
     <meta name="twitter:site" content="@rationalopt">
     <meta name="twitter:creator" content="@DisruptionHedge">
     <!-- ─── /Open Graph / Twitter / Canonical ─── -->
 
-    <title>Sector Explorer · ROS Innovators League</title>
-    <meta name="description" content="Every frontier tech sector, mapped. Find the companies building what matters — defense, nuclear, space, AI, robotics, biotech, quantum, and more.">
+    <title>All sectors · ROS Innovators League</title>
+    <meta name="description" content="Every sector of the ROS database side by side: companies, money raised, open roles, federal contracts and what is new in each.">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20261230b">
-    <link rel="stylesheet" href="sectors-page.css?v=20260501">
-    <link rel="stylesheet" href="transformation-page.css?v=20261230b">
+    <link rel="stylesheet" href="styles.css?v=20261230d">
     <script src="config.js?v=20261015"></script>
-    <script src="analytics.js?v=20260501"></script>
+    <script src="analytics.js?v=20261230d"></script>
     <link rel="stylesheet" href="css/_tokens.css?v=20260501" />
-    <link rel="stylesheet" href="css/_components.css?v=20260501" />
+    <link rel="stylesheet" href="css/_components.css?v=20261230b" />
+    <link rel="stylesheet" href="directory-page.css?v=20261230d" />
+    <link rel="stylesheet" href="place-map.css?v=20261230d" />
     <script src="structured-data.js?v=20261230b" defer></script>
 </head>
 <body>
@@ -52,12 +52,12 @@
                     <div class="nav-panel-head">Companies</div>
                     <a class="nav-panel-item" href="companies.html" data-nav-id="companies">
                         <span class="nav-panel-name">Company database</span>
-                        <span class="nav-panel-desc">Search and filter every tracked company. Grid, market map, CSV export.</span>
+                        <span class="nav-panel-desc">Search and filter every company we track, as a list, cards, a map or a market map.</span>
                         <span class="nav-panel-count" data-count="companies" data-count-label="companies"></span>
                     </a>
-                    <a class="nav-panel-item" href="companies.html#discovery-hub" data-nav-id="discovery-hub">
-                        <span class="nav-panel-name">Innovation map</span>
-                        <span class="nav-panel-desc">Every company on a world map, coloured by sector.</span>
+                    <a class="nav-panel-item" href="companies.html?view=map" data-nav-id="company-map">
+                        <span class="nav-panel-name">Map of every company</span>
+                        <span class="nav-panel-desc">Where they are, with the names, money and open roles in each place.</span>
                         <span class="nav-panel-count" data-count="countries" data-count-label="countries"></span>
                     </a>
                     <a class="nav-panel-item" href="regions.html" data-nav-id="regions">
@@ -84,10 +84,14 @@
                         <span class="nav-panel-desc">Every dated record, newest first: rounds, share sales, contracts, trials, launches.</span>
                         <span class="nav-panel-count" data-count="wire_events_week" data-count-label="this week"></span>
                     </a>
+                    <a class="nav-panel-item" href="wire.html?view=map" data-nav-id="wire-map">
+                        <span class="nav-panel-name">The Build-Out map</span>
+                        <span class="nav-panel-desc">The same records by place: who raised, won, listed or launched, and where.</span>
+                    </a>
                     <a class="nav-panel-item" href="rounds.html" data-nav-id="rounds">
                         <span class="nav-panel-name">Raised</span>
-                        <span class="nav-panel-desc">Funding rounds read from company newsrooms, before the trade press.</span>
-                        <span class="nav-panel-count" data-count="rounds_30d" data-count-label="in 30 days"></span>
+                        <span class="nav-panel-desc">Every funding round since December 2025: the sum, the lead, the valuation and the source.</span>
+                        <span class="nav-panel-count" data-count="rounds_year" data-count-label="in 12 months"></span>
                     </a>
                     <a class="nav-panel-item" href="radar.html" data-nav-id="radar">
                         <span class="nav-panel-name">Radar</span>
@@ -165,13 +169,13 @@
                         <span class="nav-panel-name">Cap tables</span>
                         <span class="nav-panel-desc">Ownership, dilution and investor stakes.</span>
                     </a>
-                    <a class="nav-panel-item" href="baskets.html" data-nav-id="baskets">
-                        <span class="nav-panel-name">Public baskets</span>
-                        <span class="nav-panel-desc">Public-market baskets for every private thesis.</span>
+                    <a class="nav-panel-item" href="listed.html" data-nav-id="listed">
+                        <span class="nav-panel-name">Listed companies</span>
+                        <span class="nav-panel-desc">The companies here that trade on an exchange, with prices from the last close.</span>
                     </a>
                     <a class="nav-panel-item" href="exitwatch.html" data-nav-id="exitwatch">
                         <span class="nav-panel-name">Exit Watch</span>
-                        <span class="nav-panel-desc">First SEC Form D filings by new entities, matched to founders we already track.</span>
+                        <span class="nav-panel-desc">Who left SpaceX, Palantir, Google or the armed forces to start a company, and what they are building.</span>
                     </a>
                     <a class="nav-panel-item" href="govradar.html" data-nav-id="govradar">
                         <span class="nav-panel-name">Government contracts</span>
@@ -200,14 +204,12 @@
             </div>
             <a href="jobs.html" class="nav-link" data-nav-id="jobs">Jobs</a>
             <div class="nav-drawer-auth">
-                <button type="button" class="nav-sign-in-btn" onclick="TILAuth.showAuthModal()">Sign in</button>
                 <a href="https://www.rationaloptimistsociety.com" target="_blank" rel="noopener" class="nav-cta">Join ROS</a>
             </div>
         </div>
         <div class="nav-right">
             <a class="nav-search-btn" href="companies.html#search" data-nav-id="search" aria-label="Search companies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><span>Search</span></a>
             <div class="nav-auth" id="nav-auth">
-                <button class="nav-sign-in-btn" onclick="TILAuth.showAuthModal()">Sign in</button>
                 <a href="https://www.rationaloptimistsociety.com" target="_blank" rel="noopener" class="nav-cta">Join ROS</a>
             </div>
             <div class="nav-user" id="nav-user" style="display:none;">
@@ -217,323 +219,50 @@
             <button class="mobile-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
         </div>
     </nav>
-    <script src="nav.js?v=20261230b" defer></script>
+    <script src="nav.js?v=20261230d" defer></script>
+    <nav class="page-tabs" aria-label="Sectors &amp; Theses"><div><a href="sectors.html" aria-current="page">All sectors</a><a href="defense.html">Defense</a><a href="nuclear.html">Nuclear</a><a href="space.html">Space</a><a href="reindustrialize.html">Reindustrialize</a><a href="spacex-alumni.html">SpaceX alumni</a><a href="il30.html">Innovators League 30</a><a href="imagined.html">Who&rsquo;s building it</a></div></nav>
 
-    <!-- Breadcrumb Navigation -->
-    <div class="breadcrumb" aria-label="Breadcrumb">
-        <a href="index.html">Home</a>
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 2.5l3.5 3.5-3.5 3.5"/></svg>
-        <span id="breadcrumb-current" aria-current="page">Sector Explorer</span>
-    </div>
-
-    <!-- Hero — Sector Index view -->
-    <header class="hero sectors-hero" id="sectors-index-hero">
-        <div class="hero-content">
-            <p class="hero-eyebrow">SECTOR EXPLORER</p>
-            <h1 class="hero-title">Sector Explorer</h1>
-            <p class="hero-subtitle">Every frontier tech sector, mapped. Find the companies building what matters.</p>
-            <div class="hero-stats">
-                <div class="stat">
-                    <span class="stat-number" id="sx-sector-count">0</span>
-                    <span class="stat-label">Sectors Tracked</span>
-                </div>
-                <div class="stat-divider"></div>
-                <div class="stat">
-                    <span class="stat-number" id="sx-company-count">0</span>
-                    <span class="stat-label">Companies</span>
-                </div>
-                <div class="stat-divider"></div>
-                <div class="stat">
-                    <span class="stat-number" id="sx-total-funding">$0</span>
-                    <span class="stat-label">Total Capital Tracked</span>
-                </div>
-            </div>
+    <main class="dir" id="companies">
+        <header class="page-top">
+            <h1 id="sx-title">Sectors</h1>
+            <p id="sx-line">Every sector in the database, side by side. Press a heading to sort by it, or a sector to see its companies.</p>
+            <ul class="page-stats" id="sx-stats"></ul>
+        </header>
+        <noscript><p class="dir-none">This page needs JavaScript to list the companies.</p></noscript>
+        <div id="sx-all"></div>
+        <div id="sx-one" hidden>
+            <ul class="page-stats" id="dir-stats"></ul>
+            <section class="dir-moves" id="dir-moves" aria-label="What is new here"></section>
+            <div id="directory"></div>
         </div>
-    </header>
-
-    <!-- Hero — Sector Drilldown view (hidden by default) -->
-    <header class="hero sectors-drilldown-hero" id="sectors-drilldown-hero" style="display:none;">
-        <div class="hero-content">
-            <a href="sectors.html" class="sx-back-link" id="sx-back-link">&larr; Back to all sectors</a>
-            <div class="sx-drilldown-top">
-                <div class="sx-drilldown-icon" id="sx-dd-icon">&#127919;</div>
-                <div class="sx-drilldown-titles">
-                    <p class="hero-eyebrow" id="sx-dd-eyebrow">SECTOR DEEP-DIVE</p>
-                    <h1 class="hero-title" id="sx-dd-title">Sector</h1>
-                </div>
-            </div>
-            <p class="hero-subtitle" id="sx-dd-description"></p>
-            <div class="hero-stats">
-                <div class="stat">
-                    <span class="stat-number" id="sx-dd-companies">0</span>
-                    <span class="stat-label">Companies</span>
-                </div>
-                <div class="stat-divider"></div>
-                <div class="stat">
-                    <span class="stat-number" id="sx-dd-funding">$0</span>
-                    <span class="stat-label">Total Raised</span>
-                </div>
-                <div class="stat-divider"></div>
-                <div class="stat">
-                    <span class="stat-number" id="sx-dd-fi">0</span>
-                    <span class="stat-label">Median Frontier Index</span>
-                </div>
-            </div>
-            <p class="sx-dd-trend" id="sx-dd-trend"></p>
-            <a id="sx-dd-transformation-link" href="transformation.html" class="tr-callout" style="display:none; margin-top:16px; max-width:520px;">
-                <span class="tr-callout-icon">&#128279;</span>
-                <span>
-                    <span class="tr-callout-title" id="sx-dd-transformation-title">View full transformation analysis</span>
-                    <span class="tr-callout-desc">Stack breakdown, verified displacements, capital flow, earnings signals</span>
-                </span>
-                <span class="tr-callout-arrow">&rarr;</span>
-            </a>
-        </div>
-    </header>
-
-    <!-- ── SECTOR INDEX VIEW ───────────────────────────────────── -->
-    <main id="sectors-index-view">
-
-        <!-- Sector grid -->
-        <section class="section" id="sx-grid-section">
-            <div class="container">
-                <div class="section-header">
-                    <p class="section-eyebrow">ECOSYSTEM MAP</p>
-                    <h2>Pick a Sector</h2>
-                    <p>Each sector shows company count, capital deployed, and the top players. Click any card for the full drilldown — leaders, investors, government traction, and more.</p>
-                </div>
-                <div class="sx-grid" id="sx-grid"></div>
-            </div>
-        </section>
-
     </main>
 
-    <!-- ── SECTOR DRILLDOWN VIEW ──────────────────────────────── -->
-    <main id="sectors-drilldown-view" style="display:none;">
-
-        <!-- Sub-segments -->
-        <section class="section" id="sx-segments-section">
-            <div class="container">
-                <div class="section-header">
-                    <p class="section-eyebrow">SUB-SEGMENTS</p>
-                    <h2>Sub-Segments &amp; Thesis Clusters</h2>
-                    <p>Companies grouped by the technology approach or vertical they pursue inside this sector.</p>
-                </div>
-                <div class="sx-segments-wrap" id="sx-segments-wrap"></div>
-            </div>
-        </section>
-
-        <!-- Market Map: Leaders / Challengers / Emerging -->
-        <section class="section" id="sx-marketmap-section" style="background: linear-gradient(135deg, rgba(255,107,44,0.03) 0%, rgba(255,107,44,0.01) 100%);">
-            <div class="container">
-                <div class="section-header">
-                    <p class="section-eyebrow">COMPETITIVE POSITIONING</p>
-                    <h2>Market Map</h2>
-                    <p>Companies laid out by stage and Frontier Index — Leaders (Series C+ or FI &gt; 80), Challengers (Series A/B + FI 60-80), and Emerging (Seed / Pre-seed or FI &lt; 60).</p>
-                </div>
-                <div class="sx-marketmap" id="sx-marketmap"></div>
-            </div>
-        </section>
-
-        <!-- All companies in this sector -->
-        <section class="section" id="sx-companies-section">
-            <div class="container">
-                <div class="section-header">
-                    <p class="section-eyebrow">FULL ROSTER</p>
-                    <h2 id="sx-companies-heading">Companies in This Sector</h2>
-                    <p>Every tracked company in this sector. Click any card for the full company profile.</p>
-                </div>
-                <div class="sx-companies-controls">
-                    <input type="text" id="sx-company-search" class="sx-search" placeholder="Search companies...">
-                    <select id="sx-company-sort" class="sx-select">
-                        <option value="score">Sort: Frontier Index</option>
-                        <option value="funding">Sort: Total Raised</option>
-                        <option value="stage">Sort: Stage</option>
-                        <option value="name">Sort: Name</option>
-                    </select>
-                </div>
-                <div class="sx-companies-grid" id="sx-companies-grid"></div>
-            </div>
-        </section>
-
-        <!-- Top Investors in this sector -->
-        <section class="section" id="sx-investors-section" style="background: linear-gradient(135deg, rgba(139,92,246,0.04) 0%, rgba(139,92,246,0.01) 100%);">
-            <div class="container">
-                <div class="section-header">
-                    <p class="section-eyebrow">CAPITAL STACK</p>
-                    <h2>Top Investors</h2>
-                    <p>VCs most active in this sector — ranked by portfolio overlap and deal lead count.</p>
-                </div>
-                <div class="sx-investors-grid" id="sx-investors-grid"></div>
-            </div>
-        </section>
-
-        <!-- Regulatory / Gov activity cross-link boxes -->
-        <section class="section" id="sx-cross-section">
-            <div class="container">
-                <div class="sx-cross-grid">
-                    <a href="#" class="sx-cross-card" id="sx-regulatory-card">
-                        <div class="sx-cross-icon" style="background:rgba(16,185,129,0.12); color:#10b981;">&#128209;</div>
-                        <div class="sx-cross-body">
-                            <p class="sx-cross-eyebrow">REGULATORY POSTURE</p>
-                            <strong class="sx-cross-title">Track FDA / NRC / FAA / DOE actions</strong>
-                            <p class="sx-cross-desc" id="sx-regulatory-desc">Open the regulatory feed filtered to this sector.</p>
-                            <span class="sx-cross-cta">Open Regulatory &rarr;</span>
-                        </div>
-                    </a>
-                    <div class="sx-cross-card sx-gov-card">
-                        <div class="sx-cross-icon" style="background:rgba(34,197,94,0.12); color:#22c55e;">&#127963;&#65039;</div>
-                        <div class="sx-cross-body">
-                            <p class="sx-cross-eyebrow">GOVERNMENT ACTIVITY</p>
-                            <strong class="sx-cross-title">Contracts &amp; SBIR awards in this sector</strong>
-                            <div class="sx-gov-lists">
-                                <div class="sx-gov-col">
-                                    <div class="sx-gov-col-title">Top Contract Winners</div>
-                                    <ul id="sx-gov-contracts"></ul>
-                                </div>
-                                <div class="sx-gov-col">
-                                    <div class="sx-gov-col-title">Recent SBIR Awards</div>
-                                    <ul id="sx-gov-sbir"></ul>
-                                </div>
-                            </div>
-                            <a href="govradar.html" class="sx-cross-cta">Open Gov Radar &rarr;</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Funding trend mini-chart -->
-        <section class="section" id="sx-funding-section" style="background: linear-gradient(135deg, rgba(59,130,246,0.04) 0%, rgba(59,130,246,0.01) 100%);">
-            <div class="container">
-                <div class="section-header">
-                    <p class="section-eyebrow">CAPITAL FLOW</p>
-                    <h2>Funding Trend</h2>
-                    <p>Deal count per quarter over the last 8 quarters — based on tracked funding rounds in this sector.</p>
-                </div>
-                <div class="sx-trend-wrap">
-                    <div class="sx-trend-chart" id="sx-trend-chart"></div>
-                    <div class="sx-trend-stats" id="sx-trend-stats"></div>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Auth Modal -->
-    <div class="modal-overlay auth-modal-overlay" id="auth-modal-overlay" style="display:none;">
-        <div class="modal-content auth-modal">
-            <button class="modal-close" id="auth-modal-close" aria-label="Close">&times;</button>
-            <div class="auth-modal-header">
-                <div class="auth-logo">ROS</div>
-                <h2>ROS Innovators League</h2>
-                <p>Access the definitive frontier tech intelligence platform.</p>
-            </div>
-            <div class="auth-error" id="auth-error" style="display:none;"></div>
-            <div class="auth-tabs">
-                <button class="auth-tab active" data-tab="login">Sign In</button>
-                <button class="auth-tab" data-tab="signup">Create Account</button>
-            </div>
-            <div class="auth-panel" id="auth-login-panel">
-                <button class="auth-google-btn" id="auth-google-btn">
-                    <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
-                    Continue with Google
-                </button>
-                <div class="auth-divider"><span>or</span></div>
-                <form id="auth-login-form">
-                    <div class="auth-field">
-                        <input type="email" id="auth-email" placeholder="Email address" required autocomplete="email">
-                    </div>
-                    <div class="auth-field">
-                        <input type="password" id="auth-password" placeholder="Password" required autocomplete="current-password">
-                    </div>
-                    <button type="submit" class="auth-submit-btn">Sign In</button>
-                    <a href="#" class="auth-forgot-link" id="auth-forgot-password">Forgot password?</a>
-                </form>
-            </div>
-            <div class="auth-panel" id="auth-signup-panel" style="display:none;">
-                <button class="auth-google-btn" onclick="TILAuth.signInWithGoogle()">
-                    <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 01-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
-                    Continue with Google
-                </button>
-                <div class="auth-divider"><span>or</span></div>
-                <form id="auth-signup-form">
-                    <div class="auth-field">
-                        <input type="email" id="auth-signup-email" placeholder="Email address" required autocomplete="email">
-                    </div>
-                    <div class="auth-field">
-                        <input type="password" id="auth-signup-password" placeholder="Password (6+ characters)" required autocomplete="new-password" minlength="6">
-                    </div>
-                    <div class="auth-field">
-                        <input type="password" id="auth-signup-confirm" placeholder="Confirm password" required autocomplete="new-password">
-                    </div>
-                    <button type="submit" class="auth-submit-btn">Create Account</button>
-                </form>
-            </div>
-            <div class="auth-footer">
-                <p>By signing in, you agree to our <a href="terms.html" target="_blank" rel="noopener">Terms of Service</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- Subscribe Banner -->
-    <section class="subscribe-banner">
-      <h3>Get Stephen's field notes every week</h3>
-      <p>Factory visits, founder calls, and deal signals that aren't in any LLM. Free, every Sunday.</p>
-      <a href="https://rationaloptimistsociety.substack.com" target="_blank" rel="noopener" class="subscribe-banner-btn">Subscribe Free</a>
-      <div class="subscribe-banner-note">Join 50,000 members of the Rational Optimist Society</div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="premium-footer">
-      <div class="footer-inner">
-        <div class="footer-main">
-          <div class="footer-brand">
-            <div class="footer-logo"><span class="footer-ros">ROS</span> INNOVATORS LEAGUE</div>
-            <p class="footer-tagline">The deal engine for frontier technology. Intelligence, access, and deal flow from inside the ecosystem.</p>
-          </div>
-          <div class="footer-links">
-            <div class="footer-col">
-              <h4>Intelligence</h4>
-              <a href="index.html">Company Database</a>
-              <a href="sectors.html">Sector Explorer</a>
-              <a href="visualizations.html">Insights &amp; Analytics</a>
-              <a href="wire.html">The Wire</a>
-              <a href="compare.html">Compare Companies</a>
-            </div>
-            <div class="footer-col">
-              <h4>Deal Flow</h4>
-              <a href="investors.html">Investor Directory</a>
-              <a href="valuations.html">Valuations</a>
-              <a href="jobs.html">Talent Intelligence</a>
-            </div>
-            <div class="footer-col">
-              <h4>ROS Ecosystem</h4>
-              <a href="https://rationaloptimistsociety.substack.com" target="_blank">Newsletter</a>
-              <a href="govradar.html">Gov Radar</a>
-              <a href="regulatory.html">Regulatory Intel</a>
-            </div>
-          </div>
-        </div>
-        <div class="footer-bottom">
-          <p>&copy; 2026 Rational Optimist Society. All rights reserved.</p>
-          <div class="footer-data-freshness" id="footer-freshness"></div>
-                  <div class="footer-legal-row" style="display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:#8b949e;margin-top:6px;">
-            <a href="privacy.html" style="color:#8b949e;text-decoration:none;">Privacy</a>
-            <a href="terms.html" style="color:#8b949e;text-decoration:none;">Terms</a>
-            <a href="#" onclick="if(window.TIL_CookieConsent){window.TIL_CookieConsent.show();}return false;" style="color:#8b949e;text-decoration:none;">Manage cookies</a>
-            <a href="mailto:contact@rationaloptimistsociety.com" style="color:#8b949e;text-decoration:none;">Contact</a>
-          </div>
-        </div>
-      </div>
-    </footer>
+    <footer class="foot"><div>
+      <form class="foot-join" action="https://rationaloptimistsociety.substack.com/subscribe" method="get">
+        <label for="foot-email"><b>Stephen&rsquo;s field notes, every week.</b> Factory visits and calls with founders, free. Join 50,000 members.</label>
+        <input type="email" name="email" id="foot-email" placeholder="you@company.com" autocomplete="email" required><button type="submit">Subscribe</button>
+      </form>
+      <nav class="foot-links" aria-label="All pages">
+        <div><h2>Companies</h2><a href="companies.html">Company database</a><a href="companies.html?view=map">Map of every company</a><a href="regions.html">Totals for any region</a><a href="compare.html">Compare companies</a><a href="customers.html">Who is buying</a></div>
+        <div><h2>What&rsquo;s New</h2><a href="wire.html">The Wire</a><a href="wire.html?view=map">The Build-Out map</a><a href="rounds.html">Raised</a><a href="radar.html">Radar</a><a href="changes.html">This week&rsquo;s changes</a></div>
+        <div><h2>Sectors &amp; Theses</h2><a href="sectors.html">All sectors</a><a href="defense.html">Defense</a><a href="nuclear.html">Nuclear</a><a href="space.html">Space</a><a href="reindustrialize.html">Reindustrialize</a><a href="spacex-alumni.html">SpaceX alumni</a><a href="il30.html">Innovators League 30</a><a href="imagined.html">Who&rsquo;s building it</a></div>
+        <div><h2>Capital</h2><a href="investors.html">Investors</a><a href="investor-intelligence.html">What the big funds are doing</a><a href="valuations.html">Valuations</a><a href="captable.html">Cap tables</a><a href="listed.html">Listed companies</a><a href="exitwatch.html">Exit Watch</a><a href="govradar.html">Government contracts</a></div>
+        <div><h2>Calendar</h2><a href="calendar.html">Coming up</a><a href="earnings-signals.html">Earnings signals</a><a href="regulatory.html">Regulatory</a></div>
+        <div><h2>More</h2><a href="jobs.html">Jobs</a><a href="lab.html">Research lab</a><a href="giants.html">Giants and newcomers</a><a href="pulse.html">Build-Out Pulse</a><a href="research.html">Ask for research</a><a href="press.html">Press kit</a><a href="https://www.rationaloptimistsociety.com">Rational Optimist Society</a></div>
+      </nav>
+      <p class="foot-last">&copy; 2026 Rational Optimist Society <a href="privacy.html">Privacy</a> <a href="terms.html">Terms</a> <a href="#" data-visits>Visit counting</a> <a href="mailto:contact@rationaloptimistsociety.com">Contact</a></p>
+    </div></footer>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="utils.js?v=20261230b"></script>
+    <script src="utils.js?v=20261230d"></script>
     <script src="auth.js?v=20260501"></script>
-    <script src="votes.js?v=20260501"></script>
-    <script src="data.js?v=20261230b"></script>
-    <script src="sectors.js?v=20261230b"></script>
-    <script src="cookie-consent.js?v=20260501"></script>
+    <script src="data.js?v=20261230d"></script>
+    <script src="data/jobs_company_index.js?v=20261230d"></script>
+    <script src="data/founders_from.js?v=20261230d"></script>
+    <script src="regions-core.js?v=20261230d"></script>
+    <script src="place-map.js?v=20261230d"></script>
+    <script src="directory.js?v=20261230d"></script>
+    <script src="sectors.js?v=20261230d"></script>
+    <script src="cookie-consent.js?v=20261230d"></script>
 </body>
 </html>

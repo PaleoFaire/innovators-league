@@ -3,14 +3,6 @@
    The Talent Intelligence tab styles further down are unchanged. */
 :root { --accent-orange: var(--color-accent); }
 
-.jobs-hero {
-    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
-}
-
-.jobs-hero .stat { position: relative; }
-.jobs-hero .stat-sub { display: block; margin-top: 4px; font-size: 11px; color: rgba(255,255,255,.5); letter-spacing: .2px; }
-.jobs-hero .stat-sub:empty { display: none; }
-
 .jb-section { padding: 36px 0 72px; }
 .jb-container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
 
@@ -203,117 +195,23 @@ a.jb-group-company:hover { color: var(--accent); }
 }
 
         /* ── Jobs & Talent Tab Styles ── */
-        .jt-tabs {
-            display: flex;
-            gap: 8px;
-            justify-content: center;
-            padding: 20px 24px;
-            background: var(--bg-secondary, #0a0a0a);
-            border-bottom: 1px solid rgba(255,255,255,0.08);
-            position: sticky;
-            top: 56px;
-            z-index: 998;
-        }
-        .jt-tab {
-            padding: 10px 24px;
-            border-radius: 8px;
-            border: 1px solid rgba(255,255,255,0.1);
-            background: transparent;
-            color: rgba(255,255,255,0.6);
-            font-family: 'Inter', sans-serif;
-            font-size: 0.9rem;
-            font-weight: 500;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .jt-tab:hover { color: rgba(255,255,255,0.9); border-color: rgba(255,255,255,0.2); }
-        .jt-tab.active { background: var(--accent-dim, rgba(255,107,44,0.12)); color: var(--accent, var(--color-accent)); border-color: var(--accent, var(--color-accent)); }
+        
+        
+        
+        
 
         /* ── Talent section styles (from talent.html) ── */
-        .talent-flow-section {
-            border-bottom: 1px solid var(--border);
-        }
-        .flow-container {
-            display: flex;
-            flex-direction: column;
-            gap: 28px;
-            margin-top: 32px;
-        }
-        .flow-row {
-            display: flex;
-            align-items: center;
-            gap: 0;
-            min-height: 60px;
-        }
-        .flow-source {
-            flex: 0 0 200px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 12px 16px;
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            font-family: 'Space Grotesk', sans-serif;
-            font-weight: 600;
-            font-size: 14px;
-            color: var(--text-primary);
-            white-space: nowrap;
-            position: relative;
-            z-index: 2;
-        }
-        .flow-source-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            flex-shrink: 0;
-        }
-        .flow-connector {
-            flex: 0 0 48px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
-        .flow-line {
-            width: 100%;
-            height: 2px;
-            position: relative;
-        }
-        .flow-line::after {
-            content: '';
-            position: absolute;
-            right: -4px;
-            top: -3px;
-            width: 0;
-            height: 0;
-            border-left: 6px solid;
-            border-top: 4px solid transparent;
-            border-bottom: 4px solid transparent;
-        }
-        .flow-targets {
-            flex: 1;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            padding-left: 4px;
-        }
-        .flow-target {
-            padding: 6px 12px;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 500;
-            color: var(--text-secondary);
-            transition: all var(--transition);
-            cursor: default;
-        }
-        .flow-target:hover {
-            border-color: var(--border-hover);
-            color: var(--text-primary);
-            background: var(--bg-card-hover);
-        }
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
         .mafia-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
@@ -338,7 +236,7 @@ a.jb-group-company:hover { color: var(--accent); }
             transition: background 0.2s ease;
         }
         .mafia-card-header:hover { background: var(--bg-card-hover); }
-        .mafia-header-left { display: flex; align-items: center; gap: 12px; }
+        
         .mafia-icon {
             font-size: 22px;
             width: 40px;
@@ -350,94 +248,64 @@ a.jb-group-company:hover { color: var(--accent); }
             background: var(--bg-tertiary);
         }
         .mafia-name { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 15px; color: var(--text-primary); }
-        .mafia-count { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+        
         .mafia-badge { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; color: #fff; }
-        .mafia-toggle {
-            width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
-            border-radius: 50%; background: var(--bg-tertiary); color: var(--text-muted); font-size: 14px;
-            transition: transform 0.3s ease;
-        }
-        .mafia-card.expanded .mafia-toggle { transform: rotate(180deg); }
-        .mafia-card-body { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
-        .mafia-card.expanded .mafia-card-body { max-height: 600px; }
-        .mafia-alumni-list { padding: 0 24px 20px; display: flex; flex-direction: column; gap: 10px; }
-        .mafia-alumni-item {
-            display: flex; align-items: center; gap: 12px; padding: 10px 14px;
-            background: var(--bg-tertiary); border-radius: var(--radius-sm); border-left: 3px solid;
-        }
-        .mafia-alumni-company { font-weight: 600; font-size: 13px; color: var(--text-primary); }
-        .mafia-alumni-founders { font-size: 12px; color: var(--text-muted); }
-        .mafia-description {
-            padding: 0 24px 16px; font-size: 13px; color: var(--text-muted); line-height: 1.5;
-            border-bottom: 1px solid var(--border); margin-bottom: 12px;
-        }
-        .talent-magnets-section { border-bottom: 1px solid var(--border); }
-        .magnets-list { display: flex; flex-direction: column; gap: 8px; margin-top: 32px; }
-        .magnet-row {
-            display: flex; align-items: center; gap: 16px; padding: 14px 20px;
-            background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius);
-            transition: all 0.2s ease;
-        }
-        .magnet-row:hover { border-color: var(--border-hover); background: var(--bg-card-hover); }
-        .magnet-rank {
-            font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px;
-            color: var(--text-muted); width: 32px; text-align: center; flex-shrink: 0;
-        }
-        .magnet-rank.top3 { color: var(--accent); }
-        .magnet-info { flex: 1; min-width: 0; }
-        .magnet-company { font-weight: 600; font-size: 14px; color: var(--text-primary); }
-        .magnet-sector { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
-        .magnet-bar-wrapper { flex: 0 0 200px; display: flex; align-items: center; gap: 12px; }
-        .magnet-bar-track { flex: 1; height: 8px; background: var(--bg-tertiary); border-radius: 4px; overflow: hidden; }
-        .magnet-bar-fill { height: 100%; border-radius: 4px; transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1); background: linear-gradient(90deg, var(--accent) 0%, var(--accent-hover) 100%); }
-        .magnet-count { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px; color: var(--text-primary); min-width: 40px; text-align: right; }
-        .sector-hiring-section { border-bottom: 1px solid var(--border); }
-        .sector-bars { display: flex; flex-direction: column; gap: 14px; margin-top: 32px; }
-        .sector-bar-row { display: flex; align-items: center; gap: 16px; }
-        .sector-bar-label { flex: 0 0 200px; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--text-primary); }
-        .sector-bar-icon { font-size: 16px; }
-        .sector-bar-track { flex: 1; height: 28px; background: var(--bg-tertiary); border-radius: 6px; overflow: hidden; position: relative; }
-        .sector-bar-fill {
-            height: 100%; border-radius: 6px; transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
-            display: flex; align-items: center; padding-left: 10px; min-width: 40px;
-        }
-        .sector-bar-value { font-family: 'Space Grotesk', sans-serif; font-size: 12px; font-weight: 600; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.5); white-space: nowrap; }
-        .sector-bar-count-outside { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 600; color: var(--text-secondary); min-width: 50px; text-align: right; }
-        .geo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-top: 32px; }
-        .geo-card {
-            background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius);
-            padding: 20px; transition: all 0.2s ease; position: relative; overflow: hidden;
-        }
-        .geo-card:hover { border-color: var(--border-hover); transform: translateY(-2px); }
-        .geo-rank { position: absolute; top: 12px; right: 14px; font-family: 'Space Grotesk', sans-serif; font-size: 32px; font-weight: 800; color: var(--bg-tertiary); line-height: 1; }
-        .geo-city { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px; color: var(--text-primary); margin-bottom: 4px; }
-        .geo-state { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; }
-        .geo-stats { display: flex; gap: 16px; }
-        .geo-stat-item { display: flex; flex-direction: column; gap: 2px; }
-        .geo-stat-value { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px; color: var(--accent); }
-        .geo-stat-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
 
         @media (max-width: 768px) {
-            .flow-row { flex-direction: column; align-items: stretch; gap: 6px; }
-            .flow-source { flex: none; }
-            .flow-connector { flex: none; height: 24px; transform: rotate(90deg); }
-            .flow-targets { padding-left: 0; }
+            
+            
+            
+            
             .mafia-grid { grid-template-columns: 1fr; }
-            .magnet-bar-wrapper { flex: 0 0 120px; }
-            .sector-bar-label { flex: 0 0 140px; font-size: 12px; }
-            .geo-grid { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
-            .magnet-row { flex-wrap: wrap; }
+            
+            
+            
+            
         }
-        @media (max-width: 480px) {
-            .magnet-bar-wrapper { flex: 1 1 100%; order: 3; }
-            .sector-bar-label { flex: 0 0 100px; }
-            .geo-grid { grid-template-columns: 1fr; }
-        }
+        
 
 /* ─── MOBILE GRID OVERRIDES ─── */
-@media (max-width: 768px) {
-  .jobs-stats-grid { grid-template-columns: repeat(2, 1fr); }
-}
 
 /* ── Family layer: plain role types, search near home, family filters ──
    Every control here is at least 16px (1rem) and keeps the site's visible focus ring. */

@@ -292,17 +292,19 @@ def main():
     # over the actual round. 139 of 346 deals were denominated in billions.
     #
     # Fail above $10B, warn from $2B. The ceiling was $5B until Anduril's real
-    # $5B Series H (May 2026); since 1 Oct 2026 DEAL_TRACKER holds only rounds
-    # with a source (verified or strict-feed headline), so a $2B-$10B round is
-    # rare enough for a human look but no longer presumed a misparse.
+    # $5B Series H (May 2026). Waymo's $16B and Project Prometheus's $12B (both
+    # 2026) are real too, so a round above $10B passes once its DEAL_TRACKER row
+    # says a person checked it ("Verified ...") and fails until then.
+    checked = {(m.group(1), m.group(2)) for m in re.finditer(
+        r'\{\s*company:\s*"([^"]+)"[^}]*?amount:\s*"([^"]*)"[^}]*?headline:\s*"Verified ', block(d, "DEAL_TRACKER"))}
     fund_blk = block(d, "FUNDING_TRACKER")
-    for m in re.finditer(r'(?:lastRoundAmount|amount):\s*"\$([\d.]+)B"', fund_blk):
-        amt = float(m.group(1))
-        if amt > 10:
-            errors.append(f"FUNDING_TRACKER: implausible round amount ${amt}B "
-                          f"— check for a market size or valuation misparse")
+    for m in re.finditer(r'company:\s*"([^"]+)"[^}]*?lastRoundAmount:\s*"(\$([\d.]+)B\+?)"', fund_blk):
+        name, text, amt = m.group(1), m.group(2), float(m.group(3))
+        if amt > 10 and (name, text) not in checked:
+            errors.append(f"FUNDING_TRACKER: {name}'s {text} round is implausible and no person has checked it "
+                          f"— look for a market size or valuation misparse")
         elif amt >= 2:
-            warnings.append(f"FUNDING_TRACKER: unusually large round ${amt}B — verify it is "
+            warnings.append(f"FUNDING_TRACKER: {name}'s {text} is an unusually large round — verify it is "
                             f"the round and not the valuation")
 
     print(f"data-quality gate: {len(errors)} errors, {len(warnings)} warnings "

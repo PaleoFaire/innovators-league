@@ -136,6 +136,27 @@ def fmt_usd(value):
     return "N/A"
 
 
+def past_year(days):
+    """What a year of closes says. `days` is [(date, close)], oldest first.
+
+    thisYear       change since the last close of the year before, in percent
+    oneYear        change over twelve months
+    sinceListing   for a share that started trading within the year, the change since its first close, with firstTraded
+    weeks          one close a week, for the small chart
+    """
+    if len(days) < 2:
+        return {}
+    (first, start), (last, now) = days[0], days[-1]
+    change = lambda then: round((now / then - 1) * 100, 1)
+    before = [close for day, close in days if day.year < last.year]
+    whole = (last - first).days >= 355
+    return {
+        **({"thisYear": change(before[-1])} if before and (whole or before[-1] != start) else {}),
+        **({"oneYear": change(start)} if whole else {"sinceListing": change(start), "firstTraded": first.isoformat()}),
+        "weeks": [float(f"{close:.4g}") for _, close in days[::-5][::-1]],
+    }
+
+
 def fetch_yahoo_quote(ticker):
     """Fetch stock quote from Yahoo Finance."""
     url = f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}"
@@ -144,7 +165,7 @@ def fetch_yahoo_quote(ticker):
 
     params = {
         "interval": "1d",
-        "range": "5d"  # Get 5 days for sparkline data
+        "range": "1y"
     }
 
     try:
@@ -166,21 +187,23 @@ def fetch_yahoo_quote(ticker):
             # UI labels it "n/a" rather than fabricating zero.
             fundamentals = fetch_yahoo_fundamentals(ticker, headers)
 
-            # Current price and the PRIOR SESSION's close. The chart meta has
-            # no previousClose for range=5d; its chartPreviousClose is the close
-            # before the 5-day window, which turned "daily change" into a
-            # five-day change.
+            offset = meta.get("gmtoffset", 0)
+            days = [(datetime.fromtimestamp(stamp + offset, timezone.utc).date(), close)
+                    for stamp, close in zip(quote.get("timestamp") or [], indicators.get("close", [])) if close]
+
+            # Current price and the PRIOR SESSION's close. The chart's own
+            # chartPreviousClose is the close before the whole period, so it is
+            # never the day before.
             current_price = meta.get("regularMarketPrice", 0)
             previous_close = (fundamentals.get("previousClose") or meta.get("previousClose")
-                              or meta.get("chartPreviousClose") or current_price)
+                              or (days[-2][1] if len(days) > 1 else current_price))
 
             # Calculate change
             change = current_price - previous_close
             change_percent = (change / previous_close * 100) if previous_close else 0
 
             # Get close prices for sparkline (last 5 days)
-            closes = indicators.get("close", [])
-            sparkline = [c for c in closes if c is not None][-5:]
+            sparkline = [close for _, close in days][-5:]
 
             # Market cap: chart meta stopped carrying it, so take yfinance's
             # figure and convert it to US dollars.
@@ -209,6 +232,7 @@ def fetch_yahoo_quote(ticker):
                 "fiftyTwoWeekHigh": meta.get("fiftyTwoWeekHigh", 0),
                 "fiftyTwoWeekLow": meta.get("fiftyTwoWeekLow", 0),
                 "sparkline": sparkline,
+                **past_year(days),
                 "currency": meta.get("currency", "USD"),
                 "exchange": meta.get("exchangeName", ""),
                 # Fundamentals (may be None if Yahoo doesn't expose for ticker)
@@ -310,6 +334,12 @@ def save_to_json(data, filename):
     print(f"Saved to {output_path}")
 
 
+def fetch_market():
+    """The S&P 500 over the same year, to set the companies against."""
+    quote = fetch_yahoo_quote("^GSPC")
+    return {key: quote[key] for key in ("priceDate", "thisYear", "oneYear", "weeks") if key in quote} if quote else None
+
+
 def generate_js_snippet(stocks, stats):
     """Generate JavaScript code snippet for the website."""
     js_output = f"""// Auto-generated stock price data for The Innovators League
@@ -343,6 +373,7 @@ def main():
 
     # Calculate portfolio stats
     stats = calculate_portfolio_stats(stocks)
+    stats["sp500"] = fetch_market()
 
     # Save data
     save_to_json(stocks, "stocks_raw.json")

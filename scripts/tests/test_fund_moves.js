@@ -31,6 +31,10 @@ const tests = {
     const text = leaders(run([round('A', 'Series A', 'Undisclosed', '2026-11'), round('B', 'Grant', 'U.S. Department of Energy', '2026-11'), round('C', 'Series A', 'Lux Capital', '2026-11')]));
     assert.ok(!/Undisclosed|Department of Energy/.test(text), text.slice(0, 300));
   },
+  'a round led by two firms belongs to both'() {
+    const text = leaders(run([round('A', 'Series A', 'Greenoaks, Sequoia Capital', '2026-11'), round('B', 'Series A', 'Trace Capital and Innovation X', '2026-11')]));
+    assert.ok(/"Greenoaks"/.test(text) && /"Sequoia Capital"/.test(text) && /"Trace Capital"/.test(text) && /"Innovation X"/.test(text) && !/Greenoaks, /.test(text), text.slice(0, 300));
+  },
   'the three firms he took off stay off'() {
     const text = leaders(run([round('A', 'Series A', 'AlleyCorp', '2026-11'), round('B', 'Series A', 'Engine Ventures', '2026-11'), round('C', 'Series A', 'Reservoir', '2026-11'), round('D', 'Series A', 'Lux Capital', '2026-11')]));
     assert.ok(!/AlleyCorp|Engine Ventures|Reservoir/.test(text));

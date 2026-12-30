@@ -263,7 +263,7 @@
       const who = round.leads.length ? ', led by ' + list(round.leads) : round.others.length ? ', with ' + list(round.others) : '';
       const kind = round.name === 'Funding Round' ? 'Funding round' : round.name;
       return '<li><a href="' + profile(round.company) + '">' + escapeHtml(round.company) + '</a><b>' + sum + own + '</b><span>' + escapeHtml(kind + who) + '</span><span>' +
-        month(round.date).slice(0, 3) + ' ' + round.date.slice(0, 4) + '</span></li>';
+        (round.day ? formatDateAbsolute(round.day) : month(round.date).slice(0, 3) + ' ' + round.date.slice(0, 4)) + '</span></li>';
     }).join('');
   }
 

@@ -56,6 +56,23 @@
     return '$' + Math.round(n).toLocaleString();
   }
 
+  // The first rows of a long table, and a button for the rest.
+  const FIRST = window.innerWidth <= 760 ? 20 : 50;
+  const _open = {};
+  function firstRows(rows, body, draw) {
+    const table = body.closest('table'), wrap = table.parentElement;
+    let more = wrap.nextElementSibling;
+    if (!more || !more.classList.contains('table-more')) {
+      more = document.createElement('div');
+      more.className = 'table-more';
+      wrap.after(more);
+    }
+    const cut = !_open[table.id] && rows.length > FIRST;
+    more.innerHTML = cut ? '<button type="button" class="more-btn">Show all ' + rows.length + '</button>' : '';
+    if (cut) more.firstChild.addEventListener('click', () => { _open[table.id] = true; draw(); });
+    return cut ? rows.slice(0, FIRST) : rows;
+  }
+
   function isPreRevenue(t) {
     // Heuristic: revenue under $50M typically yields meaningless multiples
     return (t.revenueTTM == null) || t.revenueTTM < 50e6;
@@ -90,7 +107,7 @@
       return;
     }
 
-    body.innerHTML = rows.map(t => {
+    body.innerHTML = firstRows(rows, body, renderPublicMultiplesTable).map(t => {
       const flag = isPreRevenue(t) ? '<span class="pm-flag-prerev" title="TTM revenue below $50M — multiples are mathematically inflated">pre-rev</span>' : '';
       return `<tr>
         <td><span class="pm-ticker">${esc(t.ticker)}</span></td>
@@ -273,14 +290,14 @@
           amountUSD: parseAmount(d.amount),
           valuation: d.valuation || '',
           valuationUSD: parseAmount(d.valuation),
-          leadInvestor: (d.investor && d.investor !== 'Undisclosed') ? d.investor : '',
+          leadInvestor: (d.investor && d.investor !== 'Undisclosed' && d.leadOrParticipant !== 'participant') ? d.investor : '',
           date: d.date || '',
           sector: sectorFor(d.company),
           url: d.source_url || ''
         };
         var k = dedupKey(row);
         if (!seen.has(k)) { rows.push(row); seen.add(k); return; }
-        // The same round again (one row per lead investor): it may bring the link or another lead.
+        // The same round again (one row per investor): it may bring the link or another lead.
         var kept = rows.find(function (r) { return dedupKey(r) === k; });
         if (kept && !kept.url) kept.url = row.url;
         if (kept && row.leadInvestor && (kept.leadInvestor || '').indexOf(row.leadInvestor) === -1) kept.leadInvestor = (kept.leadInvestor ? kept.leadInvestor + ', ' : '') + row.leadInvestor;
@@ -324,7 +341,7 @@
       return;
     }
 
-    body.innerHTML = rows.slice(0, 200).map(function (r) {
+    body.innerHTML = firstRows(rows, body, function () { renderRoundCompTable(allRows); }).map(function (r) {
       var valCell = r.valuation ? esc(r.valuation) : '<span class="pm-na">not disclosed</span>';
       var leadCell = r.leadInvestor ? esc(r.leadInvestor) : '<span class="pm-na">not disclosed</span>';
       var sectorCell = r.sector ? '<span style="font-size:11.5px; color:rgba(255,255,255,0.6);">' + esc(r.sector) + '</span>' : '<span class="pm-na">unknown</span>';

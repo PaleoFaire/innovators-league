@@ -449,6 +449,7 @@
       const named = round[row.leadOrParticipant === 'participant' ? 'others' : 'leads'];
       if (investor && !/^(undisclosed|unknown|n\/a)$/i.test(investor) && !named.includes(investor)) named.push(investor);
       if (row.date > round.date) round.date = row.date;
+      if (row.reported && row.reported.slice(0, 7) === round.date) round.day = row.reported;       // the day it was reported, where we know it
       round.rows += 1;
     });
     return [].concat(...byCompany.values());
@@ -572,7 +573,7 @@
     const held = rows.filter(row => !row.isPublic);
     const known = held.filter(row => row.money);
     const rounds = [].concat(...rows.map(row => row.rounds))
-      .sort((a, b) => b.date.localeCompare(a.date) || (b.usd || 0) - (a.usd || 0) || a.company.localeCompare(b.company));
+      .sort((a, b) => b.date.localeCompare(a.date) || (b.day || '').localeCompare(a.day || '') || (b.usd || 0) - (a.usd || 0) || a.company.localeCompare(b.company));
     return {
       companies: rows.length,
       publicCompanies: rows.length - held.length,
