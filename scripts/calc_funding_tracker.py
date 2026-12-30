@@ -31,9 +31,8 @@ AMOUNT = re.compile(r"((?:US|CA|AU|NZ|C|A|S)?\$|[€£₹¥₩₪]|[A-Z]{3}(?=\s
 def parse_amount(amount_str):
     """Parse $600M, €2.5B or ₹87 crore to millions of dollars.
 
-    Includes sanity cap: individual deal amounts above $15B are almost certainly
-    misparses from news articles (market sizes, government budgets, etc.)
-    and are rejected. The only exceptions are mega-rounds from OpenAI/Anthropic scale.
+    Sums above $25B are almost certainly misread from a news article (a market
+    size, a government budget) and are rejected.
     """
     if not amount_str:
         return 0
@@ -47,9 +46,9 @@ def parse_amount(amount_str):
         amount_m = num * multiplier
         if currency != "USD":
             amount_m = amount_m / EURO_BUYS[currency] * EURO_BUYS["USD"]
-        # Sanity cap: reject deals > $15B ($15000M) — likely misparses
-        # Even the largest real startup rounds (OpenAI $6.6B, Anthropic $8B) are below this
-        if amount_m > 15000:
+        # Sanity cap: a sum above $25B is a misread market size or budget. Waymo raised $16B in February 2026
+        # and counted as nothing until 30 Dec 2026, when the cap was $15B.
+        if amount_m > 25000:
             return 0
         return amount_m
     return 0
@@ -160,7 +159,7 @@ def main():
             cd["rounds"].append(round_key)
 
         # Track lead investors
-        if deal.get("leadOrParticipant") == "lead" and deal.get("investor"):
+        if deal.get("leadOrParticipant") == "lead" and deal.get("investor") not in (None, "", "Undisclosed"):
             if deal["investor"] not in cd["lead_investors"]:
                 cd["lead_investors"].append(deal["investor"])
 

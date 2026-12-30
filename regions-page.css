@@ -2,14 +2,6 @@
  * Built on the shared tokens (css/_tokens.css). Every class here starts with rt- so nothing
  * collides with other pages. --text-muted is not used for words: it is under 4.5:1 on this page. */
 
-/* Lines the breadcrumb up with the page under it. */
-.breadcrumb {
-  width: calc(100% - 2 * var(--gutter));
-  max-width: calc(var(--max-content-width) - 2 * var(--gutter));
-  padding-left: 0;
-  padding-right: 0;
-}
-
 .rt-main {
   max-width: var(--max-content-width);
   margin: 0 auto;
@@ -30,9 +22,6 @@
 .rt-main h3 { font-size: var(--text-base); font-weight: var(--weight-semi); color: var(--text-primary); }
 .rt-main a { color: var(--text-primary); text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
 .rt-main a:hover { text-decoration-color: currentColor; }
-
-.rt-head { margin-bottom: var(--space-5); }
-.rt-head p { margin-top: var(--space-2); font-size: var(--text-base); color: var(--text-secondary); }
 
 .rt-sub { margin: var(--space-1) 0 var(--space-3); font-size: var(--text-sm); color: var(--text-secondary); }
 
@@ -312,10 +301,7 @@
 }
 
 @media (max-width: 700px) {
-  .breadcrumb { padding-top: var(--space-2); padding-bottom: var(--space-2); }
   .rt-main { padding-top: var(--space-4); }
-  .rt-head { margin-bottom: var(--space-4); }
-  .rt-head p { font-size: var(--text-sm); }
   .rt-map-box { height: clamp(280px, 42vh, 380px); }
   .rt-key { font-size: 12px; }
   .rt-key__spread { display: none; }                     /* the notes at the foot of the page say it too */

@@ -1,279 +1,134 @@
-document.addEventListener('DOMContentLoaded', function() {
-  initMobileMenu();
+/*
+ * Compare companies (compare.html?companies=anduril-industries,saronic): up to four side by side, from their own records.
+ * Nothing here is a score or an estimate of ours. A row that has nothing to show for any of them is left out.
+ */
+(function () {
+  'use strict';
+  const MOST = 4;
+  const STARTS = [
+    ['Rocket makers', ['Rocket Lab', 'Stoke Space', 'Firefly Aerospace', 'Relativity Space']],
+    ['Fusion', ['Commonwealth Fusion Systems', 'Helion', 'Pacific Fusion']],
+    ['Small reactors', ['Valar Atomics', 'Aalo Atomics', 'Radiant', 'Oklo']],
+    ['Weapons makers', ['Anduril Industries', 'Shield AI', 'Saronic', 'Castelion']],
+    ['Delivery drones and drone makers', ['Zipline', 'Skydio']],
+    ['AI chips', ['Cerebras', 'Etched', 'Groq', 'SambaNova Systems']],
+    ['Fast jets', ['Boom Supersonic', 'Hermeus']]
+  ];
+  const $ = id => document.getElementById(id), html = text => escapeHtml(String(text == null ? '' : text));
+  if (typeof COMPANIES === 'undefined') { $('compare-table').innerHTML = '<p>The company records did not load. Try again in a minute.</p>'; return; }
+  const named = name => COMPANIES.find(c => c.name === name), blank = text => !text || /^(undisclosed|unknown|n\/a)$/i.test(String(text).trim());
 
-  // Parse URL params for pre-selected companies
-  var params = new URLSearchParams(window.location.search);
-  var preselected = (params.get('companies') || '').split(',').filter(Boolean);
-  var selectedCompanies = [];
+  const link = new URLSearchParams(location.search);
+  let picked = [];
+  (link.get('companies') || '').split(',').filter(Boolean).forEach(slug => { const c = named(slugToCompanyName(slug)); if (c && picked.length < MOST && !picked.includes(c)) picked.push(c); });
 
-  if (typeof COMPANIES === 'undefined') {
-    document.getElementById('compare-content').innerHTML = '<p>Data loading failed.</p>';
-    return;
+  // ─── What each row says ───
+  const backers = c => (c.investors || []).map(n => n.replace(/\s*\([^)]*\)\s*$/, '')).filter((n, i, all) => n && all.indexOf(n) === i);
+  const same = name => name.toLowerCase().replace(/\s+(ventures|venture partners|capital|partners|management|vc)$/, '').trim();
+  function shared() {
+    const seen = {};
+    picked.forEach(c => new Set(backers(c).map(same)).forEach(k => { seen[k] = (seen[k] || 0) + 1; }));
+    return key => seen[key] > 1;
+  }
+  const contracts = c => typeof GOV_CONTRACTS !== 'undefined' && GOV_CONTRACTS.find(g => recordIsFor(g.company, c));
+  const place = c => c.location ? c.location + (c.country && c.country !== 'United States' && !c.location.includes(c.country) ? ', ' + c.country : '') : '';
+  function worth(c) {
+    const s = stockOf(c);
+    if (s && s.marketCapRaw) return { main: RegionsCore.formatDollars(s.marketCapRaw), more: 'On the stock market, ' + formatDateAbsolute(s.priceDate), n: s.marketCapRaw };
+    return blank(c.valuation) ? null : { main: c.valuation, more: c.valuationAsOf || '', n: dollarsIn(c.valuation) };
+  }
+  const year = s => s && (typeof s.thisYear === 'number' ? { n: s.thisYear, more: 'this year' } : typeof s.sinceListing === 'number' ? { n: s.sinceListing, more: 'since it listed on ' + formatDateAbsolute(s.firstTraded) } : null);
+  const percent = n => (n > 0 ? '+' : '') + (Math.abs(n) >= 100 ? Math.round(n) : n.toFixed(1)) + '%';
+  const ROWS = [
+    ['What it does', c => ({ main: truncate(String(c.description || '').split(/(?<=[a-z0-9)%]\.)\s+(?=[A-Z])/)[0], 230) })],
+    ['Sector', c => ({ main: c.sector })],
+    ['Based in', c => ({ main: place(c) })],
+    ['Founded', c => c.founded ? { main: String(c.founded) } : null],
+    ['Founders', c => c.founder ? { main: c.founder } : null],
+    ['Stage', c => blank(c.fundingStage) ? null : { main: c.fundingStage }],
+    ['Money raised', c => blank(c.totalRaised) ? null : { main: c.totalRaised, n: dollarsIn(c.totalRaised) }],
+    ['Worth', worth],
+    ['Share price', c => { const s = stockOf(c), y = year(s); return s ? { main: priceText(s, s.price), more: y ? percent(y.n) + ' ' + y.more : '' } : null; }],
+    ['Federal contracts', c => { const g = contracts(c); return g ? { main: awardTotal(g), more: g.contractCount + (g.contractCount === 1 ? ' award' : ' awards'), n: g.total || dollarsIn(g.totalGovValue) } : null; }],
+    ['Open roles', c => { const open = getOpenRoles(c.name); return open ? { main: open.roles.toLocaleString('en-US'), url: 'jobs.html?company=' + encodeURIComponent(c.name), n: open.roles } : null; }],
+    ['Latest news', c => c.recentEvent && c.recentEvent.text ? { main: c.recentEvent.text, more: formatDateAbsolute(c.recentEvent.date) } : null],
+    ['Backers', c => ({ list: backers(c) })]
+  ];
+
+  function table() {
+    const twice = shared();
+    const cells = ROWS.map(([label, of]) => ({ label: label, all: picked.map(of) })).filter(row => row.all.some(v => v && (v.main || (v.list && v.list.length))));
+    return '<div class="data-wrap compare-wrap"><table class="data-table compare-table" style="--n:' + picked.length + '"><thead><tr><td></td>' + picked.map(c =>
+      '<th scope="col"><a href="company.html?slug=' + encodeURIComponent(companyToSlug(c.name)) + '">' + html(c.name) + '</a></th>').join('') + '</tr></thead><tbody>' +
+      cells.map(row => {
+        const most = Math.max(...row.all.map(v => v && v.n || 0)), counted = row.all.filter(v => v && v.n).length > 1;
+        return '<tr><th scope="row">' + row.label + '</th>' + row.all.map(v => {
+          if (!v || (!v.main && !(v.list && v.list.length))) return '<td class="none">Not known</td>';
+          if (v.list) return '<td>' + v.list.map(n => twice(same(n)) ? '<b>' + html(n) + '</b>' : html(n)).join(', ') + '</td>';
+          const main = v.url ? '<a href="' + escapeAttr(v.url) + '">' + html(v.main) + '</a>' : html(v.main);
+          return '<td>' + (counted && v.n === most ? '<b>' + main + '</b>' : main) + (v.more ? '<small>' + html(v.more) + '</small>' : '') + '</td>';
+        }).join('') + '</tr>';
+      }).join('') + '</tbody></table></div>';
   }
 
-  // Resolve pre-selected slugs to company objects
-  preselected.forEach(function(slug) {
-    var name = slugToCompanyName(slug);
-    if (name) {
-      var company = COMPANIES.find(function(c) { return c.name === name; });
-      if (company && selectedCompanies.length < 4) selectedCompanies.push(company);
-    }
+  // Who backs more than one of them, in a sentence each.
+  function bothBacked() {
+    const by = {};
+    picked.forEach(c => backers(c).forEach(n => { const k = same(n); (by[k] = by[k] || { name: n, of: [] }).of.includes(c.name) || by[k].of.push(c.name); }));
+    const list = Object.values(by).filter(b => b.of.length > 1).sort((a, b) => b.of.length - a.of.length || a.name.localeCompare(b.name));
+    if (!list.length) return '<p class="data-note">None of them share a backer in our records.</p>';
+    return '<p class="data-note">' + (picked.length === 2 ? 'Both are backed by ' : 'More than one is backed by ') + list.map(b => '<a href="investor-firm.html?firm=' + encodeURIComponent(b.name).replace(/%20/g, '+') + '">' + html(b.name) + '</a>' + (picked.length > 2 ? ' (' + (b.of.length === picked.length ? 'all ' + b.of.length : b.of.map(html).join(' and ')) + ')' : '')).join(', ') + '.</p>';
+  }
+
+  // ─── The picker ───
+  function suggest(input, box) {
+    const q = input.value.trim().toLowerCase();
+    const found = q.length < 2 ? [] : COMPANIES.filter(c => !picked.includes(c) && c.name.toLowerCase().includes(q)).sort((a, b) => a.name.toLowerCase().indexOf(q) - b.name.toLowerCase().indexOf(q) || a.name.length - b.name.length).slice(0, 8);
+    box.innerHTML = found.map(c => '<li><button type="button" data-add="' + escapeAttr(c.name) + '">' + html(c.name) + '<small>' + html(c.sector) + '</small></button></li>').join('') || (q.length < 2 ? '' : '<li><span>No company of that name here.</span></li>');
+    box.hidden = !box.innerHTML;
+    input.setAttribute('aria-expanded', String(!box.hidden));
+  }
+
+  function draw() {
+    const slugs = picked.map(c => companyToSlug(c.name)).join(',');
+    history.replaceState(null, '', location.pathname + (slugs ? '?companies=' + slugs : ''));
+    $('compare-picked').innerHTML = picked.map(c => '<span class="chip">' + html(c.name) + '<button type="button" data-drop="' + escapeAttr(c.name) + '" aria-label="Take ' + escapeAttr(c.name) + ' out">&times;</button></span>').join('');
+    $('compare-add').hidden = picked.length >= MOST;
+    $('compare-search').placeholder = picked.length ? 'Add another company' : 'Type a company';
+    $('compare-actions').hidden = picked.length < 2;
+    $('compare-table').innerHTML = picked.length < 2
+      ? '<h2 class="compare-start">' + (picked.length ? 'Add one more company, or start with one of these' : 'Start with one of these') + '</h2><ul class="compare-starts">' + STARTS.map(([title, names]) => {
+        const here = names.filter(named);
+        return here.length < 2 ? '' : '<li><a href="compare.html?companies=' + here.map(companyToSlug).join(',') + '"><b>' + html(title) + '</b><span>' + here.map(html).join(', ') + '</span></a></li>';
+      }).join('') + '</ul>'
+      : table() + bothBacked();
+  }
+
+  const input = $('compare-search'), box = $('compare-found');
+  input.addEventListener('input', debounce(() => suggest(input, box), 100));
+  input.addEventListener('keydown', event => {
+    const first = box.querySelector('button');
+    if (event.key === 'Enter' && first) { event.preventDefault(); first.click(); }
+    if (event.key === 'ArrowDown' && first) { event.preventDefault(); first.focus(); }
+    if (event.key === 'Escape') box.hidden = true;
   });
-
-  renderSelector();
-  if (selectedCompanies.length >= 2) renderComparison();
-
-  function renderSelector() {
-    var container = document.getElementById('company-selector');
-    var html = '<div class="selector-row">';
-
-    for (var i = 0; i < 4; i++) {
-      var company = selectedCompanies[i];
-      html += '<div class="selector-slot">';
-      if (company) {
-        var sectorInfo = (typeof SECTORS !== 'undefined' && SECTORS[company.sector]) || { icon: '&#x1f52c;', color: '#6b7280' };
-        html += '<div class="selector-company">' +
-          '<span class="selector-icon">' + sectorInfo.icon + '</span>' +
-          '<span class="selector-name">' + escapeHtml(company.name) + '</span>' +
-          '<button class="selector-remove" data-index="' + i + '">&times;</button>' +
-        '</div>';
-      } else {
-        html += '<input type="text" class="selector-input" placeholder="Search company..." data-slot="' + i + '">';
-      }
-      html += '</div>';
-    }
-
-    html += '</div>';
-    if (selectedCompanies.length >= 2) {
-      html += '<button class="compare-go-btn" id="compare-go">Compare ' + selectedCompanies.length + ' Companies</button>';
-    } else {
-      html += '<p class="selector-hint">Select at least 2 companies to compare</p>';
-    }
-    container.innerHTML = html;
-
-    // Bind events
-    container.querySelectorAll('.selector-remove').forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        selectedCompanies.splice(parseInt(this.dataset.index), 1);
-        renderSelector();
-        if (selectedCompanies.length >= 2) renderComparison();
-        else document.getElementById('compare-content').innerHTML = '';
-        updateUrl();
-      });
-    });
-
-    container.querySelectorAll('.selector-input').forEach(function(input) {
-      var dropdown = null;
-      input.addEventListener('input', debounce(function() {
-        var query = input.value.trim().toLowerCase();
-        if (query.length < 2) { if (dropdown) dropdown.remove(); return; }
-        var matches = COMPANIES.filter(function(c) {
-          return c.name.toLowerCase().includes(query) && !selectedCompanies.find(function(s) { return s.name === c.name; });
-        }).slice(0, 8);
-
-        if (dropdown) dropdown.remove();
-        if (!matches.length) return;
-
-        dropdown = document.createElement('div');
-        dropdown.className = 'selector-dropdown';
-        matches.forEach(function(c) {
-          var opt = document.createElement('div');
-          opt.className = 'selector-option';
-          opt.textContent = c.name;
-          opt.addEventListener('click', function() {
-            selectedCompanies.push(c);
-            if (dropdown) dropdown.remove();
-            renderSelector();
-            if (selectedCompanies.length >= 2) renderComparison();
-            updateUrl();
-          });
-          dropdown.appendChild(opt);
-        });
-        input.parentNode.appendChild(dropdown);
-      }, 200));
-    });
-
-    var goBtn = document.getElementById('compare-go');
-    if (goBtn) {
-      goBtn.addEventListener('click', function() { renderComparison(); });
-    }
-  }
-
-  function updateUrl() {
-    var slugs = selectedCompanies.map(function(c) { return companyToSlug(c.name); }).join(',');
-    history.replaceState(null, '', 'compare.html' + (slugs ? '?companies=' + slugs : ''));
-  }
-
-  function renderComparison() {
-    var container = document.getElementById('compare-content');
-    if (selectedCompanies.length < 2) { container.innerHTML = ''; return; }
-
-    var html = '';
-
-    // 1. Overview comparison
-    html += '<div class="compare-section"><h3>Overview</h3><div class="compare-table-wrap"><table class="compare-table"><thead><tr><th></th>';
-    selectedCompanies.forEach(function(c) { html += '<th>' + escapeHtml(c.name) + '</th>'; });
-    html += '</tr></thead><tbody>';
-
-    var fields = [
-      { label: 'Sector', key: 'sector' },
-      { label: 'Location', key: 'location' },
-      { label: 'Founded', key: 'founded' },
-      { label: 'Stage', key: 'fundingStage' },
-      { label: 'Total Raised', key: 'totalRaised' },
-      { label: 'Valuation', key: 'valuation' },
-      { label: 'Employees', key: 'employees' },
-      { label: 'Founder', key: 'founder' },
-      { label: 'Signal', key: 'signal' }
-    ];
-
-    fields.forEach(function(f) {
-      html += '<tr><td class="compare-label">' + f.label + '</td>';
-      selectedCompanies.forEach(function(c) {
-        html += '<td>' + escapeHtml(c[f.key] || '\u2014') + '</td>';
-      });
-      html += '</tr>';
-    });
-    html += '</tbody></table></div></div>';
-
-    // 2. Score comparison
-    if (typeof INNOVATOR_SCORES !== 'undefined') {
-      html += '<div class="compare-section"><h3>Frontier Index Scores</h3><div class="compare-table-wrap"><table class="compare-table"><thead><tr><th></th>';
-      selectedCompanies.forEach(function(c) { html += '<th>' + escapeHtml(c.name) + '</th>'; });
-      html += '</tr></thead><tbody>';
-
-      var scoreDims = ['composite', 'techMoat', 'momentum', 'teamPedigree', 'marketGravity', 'govTraction'];
-      var scoreLabels = { composite: 'Composite', techMoat: 'Tech Moat', momentum: 'Momentum', teamPedigree: 'Team', marketGravity: 'Market', govTraction: "Gov't" };
-
-      scoreDims.forEach(function(dim) {
-        html += '<tr><td class="compare-label">' + (scoreLabels[dim] || dim) + '</td>';
-        selectedCompanies.forEach(function(c) {
-          var score = INNOVATOR_SCORES.find(function(s) { return s.company === c.name; });
-          var val = score ? (score[dim] || 0) : '\u2014';
-          if (typeof val === 'number') val = val.toFixed(1);
-          html += '<td>' + val + '</td>';
-        });
-        html += '</tr>';
-      });
-      html += '</tbody></table></div></div>';
-    }
-
-    // 3. Hiring comparison
-    if (typeof getOpenRoles === 'function') {
-      html += '<div class="compare-section"><h3>Hiring</h3><div class="compare-table-wrap"><table class="compare-table"><thead><tr><th></th>';
-      selectedCompanies.forEach(function(c) { html += '<th>' + escapeHtml(c.name) + '</th>'; });
-      html += '</tr></thead><tbody>';
-
-      // Open roles are what the jobs board read (getOpenRoles, utils.js). This table used to show a
-      // "Headcount" worked out from open roles and a "Hiring Velocity" label that only meant many of them.
-      html += '<tr><td class="compare-label">Open Roles</td>';
-      selectedCompanies.forEach(function(c) {
-        var open = (typeof getOpenRoles === 'function') ? getOpenRoles(c.name) : null;
-        html += '<td>' + (open ? open.roles.toLocaleString('en-US') : '\u2014') + '</td>';
-      });
-      html += '</tr>';
-
-      html += '</tbody></table></div></div>';
-    }
-
-    // 4. Radar chart for score comparison
-    if (typeof Chart !== 'undefined' && typeof INNOVATOR_SCORES !== 'undefined') {
-      var radarData = selectedCompanies.map(function(c) {
-        var score = INNOVATOR_SCORES.find(function(s) { return s.company === c.name; });
-        return score || null;
-      }).filter(Boolean);
-
-      if (radarData.length >= 2) {
-        html += '<div class="compare-section"><h3>Score Radar</h3>';
-        html += '<div style="max-width:500px; margin:0 auto;"><canvas id="compare-radar"></canvas></div></div>';
-      }
-    }
-
-    // 5. Export button
-    html += '<div class="compare-actions">' +
-      '<button class="compare-export-btn" id="export-comparison">Export CSV</button>' +
-      '<button class="compare-share-btn" id="share-comparison">Copy Link</button>' +
-    '</div>';
-
-    container.innerHTML = html;
-
-    // Render radar chart after innerHTML is set
-    if (typeof Chart !== 'undefined' && typeof INNOVATOR_SCORES !== 'undefined') {
-      var radarDataPost = selectedCompanies.map(function(c) {
-        var score = INNOVATOR_SCORES.find(function(s) { return s.company === c.name; });
-        return score || null;
-      }).filter(Boolean);
-
-      if (radarDataPost.length >= 2) {
-        setTimeout(function() {
-          var ctx = document.getElementById('compare-radar');
-          if (!ctx) return;
-          var colors = ['#FF6B2C', '#60a5fa', '#22c55e', '#f59e0b'];
-          try {
-            new Chart(ctx, {
-              type: 'radar',
-              data: {
-                labels: ['Tech Moat', 'Momentum', 'Team', 'Market', "Gov't"],
-                datasets: radarDataPost.map(function(s, i) {
-                  return {
-                    label: s.company,
-                    data: [s.techMoat || 0, s.momentum || 0, s.teamPedigree || 0, s.marketGravity || 0, s.govTraction || 0],
-                    borderColor: colors[i % colors.length],
-                    backgroundColor: colors[i % colors.length] + '20',
-                    borderWidth: 2,
-                    pointRadius: 3
-                  };
-                })
-              },
-              options: {
-                responsive: true,
-                scales: {
-                  r: {
-                    beginAtZero: true,
-                    max: 10,
-                    grid: { color: 'rgba(255,255,255,0.06)' },
-                    angleLines: { color: 'rgba(255,255,255,0.06)' },
-                    pointLabels: { color: 'rgba(255,255,255,0.6)', font: { size: 11 } },
-                    ticks: { display: false }
-                  }
-                },
-                plugins: {
-                  legend: { labels: { color: 'rgba(255,255,255,0.7)', font: { size: 11 } } }
-                }
-              }
-            });
-          } catch(e) { console.error('[TIL] Radar chart failed:', e); }
-        }, 100);
-      }
-    }
-
-    // Export handler
-    document.getElementById('export-comparison').addEventListener('click', function() {
-      var data = selectedCompanies.map(function(c) {
-        var score = (typeof INNOVATOR_SCORES !== 'undefined') ? INNOVATOR_SCORES.find(function(s) { return s.company === c.name; }) : null;
-        return {
-          Company: c.name,
-          Sector: c.sector || '',
-          Location: c.location || '',
-          Stage: c.fundingStage || '',
-          'Total Raised': c.totalRaised || '',
-          Valuation: c.valuation || '',
-          Employees: c.employees || '',
-          'Composite Score': score ? score.composite : '',
-          'Tech Moat': score ? score.techMoat : '',
-          'Momentum': score ? score.momentum : ''
-        };
-      });
-      exportToCSV(data, 'company-comparison.csv');
-    });
-
-    // Share handler
-    document.getElementById('share-comparison').addEventListener('click', function() {
-      navigator.clipboard.writeText(window.location.href).then(function() {
-        var btn = document.getElementById('share-comparison');
-        btn.textContent = 'Copied!';
-        setTimeout(function() { btn.textContent = 'Copy Link'; }, 2000);
-      });
-    });
-  }
-});
+  box.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+    event.preventDefault();
+    const all = [...box.querySelectorAll('button')], next = all[all.indexOf(document.activeElement) + (event.key === 'ArrowDown' ? 1 : -1)];
+    (next || input).focus();
+  });
+  document.addEventListener('click', event => {
+    const add = event.target.closest('[data-add]'), drop = event.target.closest('[data-drop]');
+    if (add) { picked.push(named(add.dataset.add)); input.value = ''; box.hidden = true; draw(); input.focus(); }
+    else if (drop) { picked = picked.filter(c => c.name !== drop.dataset.drop); draw(); }
+    else if (!event.target.closest('#compare-add')) box.hidden = true;
+  });
+  $('compare-copy').addEventListener('click', () => navigator.clipboard.writeText(location.href).then(() => { $('compare-copy').textContent = 'Copied'; setTimeout(() => { $('compare-copy').textContent = 'Copy link'; }, 1800); }));
+  $('compare-save').addEventListener('click', () => exportToCSV(ROWS.map(([label, of]) => {
+    const row = { '': label };
+    picked.forEach(c => { const v = of(c); row[c.name] = !v ? '' : v.list ? v.list.join('; ') : [v.main, v.more].filter(Boolean).join(' | '); });
+    return row;
+  }), 'compare-' + picked.map(c => companyToSlug(c.name)).join('-') + '.csv'));
+  draw();
+})();

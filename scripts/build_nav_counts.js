@@ -34,6 +34,13 @@ function loadGlobals(file, names) {
   return out;
 }
 
+// Investors as investors.html counts them: every spelling of a firm's name is one investor.
+function investors() {
+  const ctx = vm.createContext({ console, window: {} });
+  ['utils.js', 'data.js', 'investor-graph.js'].forEach(file => vm.runInContext(fs.readFileSync(path.join(ROOT, file), 'utf8'), ctx, { filename: file }));
+  return ctx.window.INVESTOR_LIST.filter(f => !ctx.window.INVESTORS_NOT_LISTED.has(f.key)).length;
+}
+
 const counts = { generated_at: new Date().toISOString() };
 
 // ── data.js: companies, countries, sectors, IL30, SpaceX alumni, investors ──
@@ -42,7 +49,7 @@ try {
   if (Array.isArray(d.COMPANIES)) {
     counts.companies = d.COMPANIES.length;
     counts.countries = new Set(d.COMPANIES.map(c => c.country).filter(Boolean)).size;
-    counts.investors = new Set(d.COMPANIES.flatMap(c => c.investors || []).filter(Boolean)).size;
+    counts.investors = investors();                       // each firm once, however its name is spelled
   }
   if (d.SECTORS) counts.sectors = Object.keys(d.SECTORS).length;
   if (Array.isArray(d.INNOVATORS_LEAGUE_30)) counts.il30 = d.INNOVATORS_LEAGUE_30.length;
@@ -72,7 +79,7 @@ try {
   const t = (loadGlobals('data/jobs_enriched.js', ['JOBS_V2']).JOBS_V2 || {}).totals || {};
   const j = t.jobs ? {} : loadGlobals('data/jobs_auto.js', ['JOBS_STATS', 'JOBS_DATA']);
   if (t.jobs) {
-    counts.jobs = t.jobs;
+    counts.jobs = t.roles || t.jobs;     // each role once, however many times it is posted
     counts.jobs_companies = t.companies;
     counts.jobs_updated = t.lastUpdated;
   } else if (j.JOBS_STATS && j.JOBS_STATS.totalJobs) {
@@ -84,19 +91,14 @@ try {
   }
 } catch (e) { console.warn('[nav_counts] jobs skipped: ' + e.message); }
 
-// ── data/company_announcements_auto.js: Raised (announcements in the last 30 days) ──
+// ── data/rounds_auto.js: Raised (rounds in the past 12 months) ──
 try {
-  const a = loadGlobals('data/company_announcements_auto.js', ['COMPANY_ANNOUNCEMENTS_AUTO']);
-  const A = a.COMPANY_ANNOUNCEMENTS_AUTO;
-  if (A && Array.isArray(A.results)) {
-    let n = 0;
-    A.results.forEach(r => (r.hits || []).forEach(h => {
-      if (h && h.title && h.age_days != null && h.age_days <= 30) n++;
-    }));
-    counts.rounds_30d = n;
-    counts.rounds_generated_at = A.generated_at;
+  const R = loadGlobals('data/rounds_auto.js', ['ROUNDS']).ROUNDS;
+  if (R && Array.isArray(R.rounds)) {
+    const [y, m] = R.asOf.split('-').map(Number), from = m === 12 ? `${y}-01` : `${y - 1}-${String(m + 1).padStart(2, '0')}`;
+    counts.rounds_year = R.rounds.filter(r => r.date >= from).length;
   }
-} catch (e) { console.warn('[nav_counts] announcements skipped: ' + e.message); }
+} catch (e) { console.warn('[nav_counts] rounds skipped: ' + e.message); }
 
 // ── data/calendar.json: dates ahead ──
 try {

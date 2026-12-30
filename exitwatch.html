@@ -6,7 +6,7 @@
     <!-- ─── Open Graph / Twitter / Canonical (auto-managed) ─── -->
     <link rel="canonical" href="https://paleofaire.github.io/innovators-league/exitwatch.html">
     <meta property="og:title" content="Exit Watch · ROS Innovators League">
-    <meta property="og:description" content="Companies that do not exist yet. New US entities filing their first SEC Form D, matched against founders we already track — 6 to 18 months before anyone writes them up.">
+    <meta property="og:description" content="Companies started by people who left SpaceX, Palantir, Google, NASA, the armed forces and other well-known employers, with what each founder did there.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://paleofaire.github.io/innovators-league/exitwatch.html">
     <meta property="og:site_name" content="ROS Innovators League">
@@ -15,24 +15,26 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Exit Watch · ROS Innovators League">
-    <meta name="twitter:description" content="New US entities filing their first SEC Form D, matched against founders we already track.">
+    <meta name="twitter:description" content="Companies started by people who left SpaceX, Palantir, Google, NASA, the armed forces and other well-known employers, with what each founder did there.">
     <meta name="twitter:image" content="https://paleofaire.github.io/innovators-league/og-default.png">
     <meta name="twitter:site" content="@rationalopt">
     <meta name="twitter:creator" content="@DisruptionHedge">
     <!-- ─── /Open Graph / Twitter / Canonical ─── -->
 
     <title>Exit Watch · ROS Innovators League</title>
-    <meta name="description" content="Pre-company dealflow. New US entities filing their first SEC Form D in frontier-tech industries, matched against founders already in our database.">
+    <meta name="description" content="Companies started by people who left SpaceX, Palantir, Google, NASA, the armed forces and other well-known employers, with what each founder did there.">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20261230b">
-    <link rel="stylesheet" href="css/_tokens.css?v=20260501">
-    <link rel="stylesheet" href="exitwatch-page.css?v=20260501">
+    <link rel="stylesheet" href="styles.css?v=20261230d">
     <script src="config.js?v=20261015"></script>
-    <script src="analytics.js?v=20260501"></script>
-    <script src="structured-data.js?v=20261230b"></script>
+    <script src="analytics.js?v=20261230d"></script>
+    <link rel="stylesheet" href="css/_tokens.css?v=20260501" />
+    <link rel="stylesheet" href="css/_components.css?v=20261230b" />
+    <link rel="stylesheet" href="directory-page.css?v=20261230d" />
+    <link rel="stylesheet" href="place-map.css?v=20261230d" />
+    <script src="structured-data.js?v=20261230b" defer></script>
 </head>
 <body>
 
@@ -51,12 +53,12 @@
                     <div class="nav-panel-head">Companies</div>
                     <a class="nav-panel-item" href="companies.html" data-nav-id="companies">
                         <span class="nav-panel-name">Company database</span>
-                        <span class="nav-panel-desc">Search and filter every tracked company. Grid, market map, CSV export.</span>
+                        <span class="nav-panel-desc">Search and filter every company we track, as a list, cards, a map or a market map.</span>
                         <span class="nav-panel-count" data-count="companies" data-count-label="companies"></span>
                     </a>
-                    <a class="nav-panel-item" href="companies.html#discovery-hub" data-nav-id="discovery-hub">
-                        <span class="nav-panel-name">Innovation map</span>
-                        <span class="nav-panel-desc">Every company on a world map, coloured by sector.</span>
+                    <a class="nav-panel-item" href="companies.html?view=map" data-nav-id="company-map">
+                        <span class="nav-panel-name">Map of every company</span>
+                        <span class="nav-panel-desc">Where they are, with the names, money and open roles in each place.</span>
                         <span class="nav-panel-count" data-count="countries" data-count-label="countries"></span>
                     </a>
                     <a class="nav-panel-item" href="regions.html" data-nav-id="regions">
@@ -83,10 +85,14 @@
                         <span class="nav-panel-desc">Every dated record, newest first: rounds, share sales, contracts, trials, launches.</span>
                         <span class="nav-panel-count" data-count="wire_events_week" data-count-label="this week"></span>
                     </a>
+                    <a class="nav-panel-item" href="wire.html?view=map" data-nav-id="wire-map">
+                        <span class="nav-panel-name">The Build-Out map</span>
+                        <span class="nav-panel-desc">The same records by place: who raised, won, listed or launched, and where.</span>
+                    </a>
                     <a class="nav-panel-item" href="rounds.html" data-nav-id="rounds">
                         <span class="nav-panel-name">Raised</span>
-                        <span class="nav-panel-desc">Funding rounds read from company newsrooms, before the trade press.</span>
-                        <span class="nav-panel-count" data-count="rounds_30d" data-count-label="in 30 days"></span>
+                        <span class="nav-panel-desc">Every funding round since December 2025: the sum, the lead, the valuation and the source.</span>
+                        <span class="nav-panel-count" data-count="rounds_year" data-count-label="in 12 months"></span>
                     </a>
                     <a class="nav-panel-item" href="radar.html" data-nav-id="radar">
                         <span class="nav-panel-name">Radar</span>
@@ -164,13 +170,13 @@
                         <span class="nav-panel-name">Cap tables</span>
                         <span class="nav-panel-desc">Ownership, dilution and investor stakes.</span>
                     </a>
-                    <a class="nav-panel-item" href="baskets.html" data-nav-id="baskets">
-                        <span class="nav-panel-name">Public baskets</span>
-                        <span class="nav-panel-desc">Public-market baskets for every private thesis.</span>
+                    <a class="nav-panel-item" href="listed.html" data-nav-id="listed">
+                        <span class="nav-panel-name">Listed companies</span>
+                        <span class="nav-panel-desc">The companies here that trade on an exchange, with prices from the last close.</span>
                     </a>
                     <a class="nav-panel-item" href="exitwatch.html" data-nav-id="exitwatch" aria-current="page">
                         <span class="nav-panel-name">Exit Watch</span>
-                        <span class="nav-panel-desc">First SEC Form D filings by new entities, matched to founders we already track.</span>
+                        <span class="nav-panel-desc">Who left SpaceX, Palantir, Google or the armed forces to start a company, and what they are building.</span>
                     </a>
                     <a class="nav-panel-item" href="govradar.html" data-nav-id="govradar">
                         <span class="nav-panel-name">Government contracts</span>
@@ -199,14 +205,12 @@
             </div>
             <a href="jobs.html" class="nav-link" data-nav-id="jobs">Jobs</a>
             <div class="nav-drawer-auth">
-                <button type="button" class="nav-sign-in-btn" onclick="TILAuth.showAuthModal()">Sign in</button>
                 <a href="https://www.rationaloptimistsociety.com" target="_blank" rel="noopener" class="nav-cta">Join ROS</a>
             </div>
         </div>
         <div class="nav-right">
             <a class="nav-search-btn" href="companies.html#search" data-nav-id="search" aria-label="Search companies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><span>Search</span></a>
             <div class="nav-auth" id="nav-auth">
-                <button class="nav-sign-in-btn" onclick="TILAuth.showAuthModal()">Sign in</button>
                 <a href="https://www.rationaloptimistsociety.com" target="_blank" rel="noopener" class="nav-cta">Join ROS</a>
             </div>
             <div class="nav-user" id="nav-user" style="display:none;">
@@ -216,153 +220,53 @@
             <button class="mobile-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
         </div>
     </nav>
-    <script src="nav.js?v=20261230b" defer></script>
+    <script src="nav.js?v=20261230d" defer></script>
+    <nav class="page-tabs" aria-label="Capital"><div><a href="investors.html">Investors</a><a href="investor-intelligence.html">Big funds</a><a href="valuations.html">Valuations</a><a href="captable.html">Cap tables</a><a href="listed.html">Listed companies</a><a href="exitwatch.html" aria-current="page">Exit Watch</a><a href="govradar.html">Government contracts</a></div></nav>
 
-    <main>
-        <header class="hero">
-            <div class="hero-content">
-                <p class="hero-eyebrow" style="color:#fbbf24;">PRE-COMPANY DEALFLOW · SEC FORM D</p>
-                <h1 class="hero-title">Exit Watch</h1>
-                <p class="hero-subtitle">
-                    Every other page here points inward, at companies we already track.
-                    This one points outward and asks the opposite question: which company
-                    is about to exist that we have never heard of?
-                </p>
-            </div>
+<main class="dir" id="companies">
+        <header class="page-top">
+            <h1>Exit Watch</h1>
+            <p>Who left SpaceX, Palantir, Google, NASA, the armed forces and other well-known employers to start a company, and what they are building. Pick an employer to see its people.</p>
+            <p class="page-note">Counted from the founder line of each company&rsquo;s record, so a founder whose past we don&rsquo;t have on record is missed.</p>
+            <ul class="page-stats" id="dir-stats"></ul>
         </header>
-
-        <!-- The Diaspora — the inward half Stephen actually asked for:
-             companies IN the database founded by mother-ship alumni, mined
-             from our own founder records with quoted evidence per claim.
-             Built 2026-08-22; data from scripts/build_diaspora.py. -->
-        <section class="ew-section" id="diaspora">
-            <div class="container">
-                <h2 style="font-family:'Space Grotesk',sans-serif; font-size:26px; color:var(--text-primary); margin:0 0 6px;">🧬 The Diaspora</h2>
-                <p style="font-size:13.5px; color:var(--text-secondary); max-width:70ch; line-height:1.55; margin:0 0 18px;">
-                    Companies we track whose founders carry explicit alumni provenance — ex-SpaceX,
-                    ex-Anduril, ex-Palantir and the other mother ships. Every entry quotes the evidence
-                    from its own record; a company merely <em>mentioning</em> a mother ship does not count.
-                </p>
-                <div id="diaspora-tabs" style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px;"></div>
-                <div id="diaspora-grid" style="display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:12px;"></div>
-            </div>
-        </section>
-
-        <section class="ew-section">
-            <div class="ew-container">
-
-                <div class="ew-stats" id="ew-stats"></div>
-
-                <div class="ew-how">
-                    <h2>How this works</h2>
-                    <p>
-                        You cannot reliably detect the departure. LinkedIn has no lawful API and
-                        scraping it is brittle and against their terms, so we do not try. We detect
-                        the <strong>formation</strong> instead, which announces itself in public records.
-                    </p>
-                    <p>
-                        Every US private raise over $5,000 files an SEC Form D within fifteen days of
-                        first sale — weeks or months before any press release. The filing names the
-                        new entity, its industry, the year it was incorporated, the capital actually
-                        sold, and <strong>its officers, by name</strong>. We sweep the whole EDGAR
-                        firehose daily, drop the pooled funds and real-estate vehicles that make up
-                        two thirds of it, keep newly incorporated frontier-adjacent entities we do
-                        not already track, and match the officers against the founders already
-                        documented in our own database.
-                    </p>
-                    <p class="ew-honest">
-                        <strong>What a row here is, and is not.</strong> A name on a Form D matching a
-                        name in our database is a <em>hypothesis</em>, not a fact. Names collide.
-                        We never assert that a named individual did anything — we tell you what the
-                        filing says, what our database says, and how well the two corroborate. Every
-                        row links straight to the filing so you can check it in one click.
-                    </p>
-                </div>
-
-                <div class="ew-toolbar">
-                    <div class="ew-filters" id="ew-tier-filters"></div>
-                    <div class="ew-search-wrap">
-                        <input type="search" id="ew-search" class="ew-search"
-                               placeholder="Search entity, person, state…" aria-label="Search Exit Watch">
-                    </div>
-                    <select id="ew-sort" class="ew-sort" aria-label="Sort">
-                        <option value="score">Sort: lead strength</option>
-                        <option value="recent">Sort: most recent</option>
-                        <option value="amount">Sort: capital raised</option>
-                    </select>
-                </div>
-
-                <p class="ew-result-line" id="ew-result-line" role="status"></p>
-
-                <div id="ew-rows" class="ew-rows"></div>
-
-                <div class="ew-empty" id="ew-empty" hidden>
-                    <p>Nothing matches those filters.</p>
-                </div>
-
-                <div class="ew-data-note">
-                    <strong>About this data.</strong>
-                    Source is the SEC EDGAR daily index for Form D, an official US government record,
-                    swept every morning. Filings from entities already in <em>COMPANIES</em> are
-                    suppressed — a tracked company raising capital is not a new formation, and
-                    surfacing one as though it were would be the most embarrassing thing this tool
-                    could do. Coverage is US-only; a company incorporated in Delaware but operating
-                    abroad appears, a company that never raises US capital does not. Form D is filed
-                    <em>after</em> first sale, so this is early relative to press coverage, not
-                    relative to the round itself.
-                </div>
-
-            </div>
-        </section>
+        <section class="dir-moves" id="dir-moves" aria-label="What is new here"></section>
+        <noscript><p class="dir-none">This page needs JavaScript to list the companies.</p></noscript>
+        <div id="directory"></div>
     </main>
 
-    <footer class="premium-footer">
-      <div class="footer-inner">
-        <p style="color:rgba(255,255,255,0.4); font-size:12px; text-align:center;">The ROS Innovators League &middot; Exit Watch &middot; Data: SEC EDGAR Form D (official filings)</p>
-        <div class="footer-legal-row" style="display:flex;gap:18px;flex-wrap:wrap;justify-content:center;font-size:12px;color:#8b949e;margin-top:10px;text-align:center;"><a href="privacy.html" style="color:#8b949e;text-decoration:none;">Privacy</a><a href="terms.html" style="color:#8b949e;text-decoration:none;">Terms</a><a href="#" onclick="if(window.TIL_CookieConsent){window.TIL_CookieConsent.show();}return false;" style="color:#8b949e;text-decoration:none;">Manage cookies</a><a href="mailto:contact@rationaloptimistsociety.com" style="color:#8b949e;text-decoration:none;">Contact</a></div>
-      </div>
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="utils.js?v=20261230b"></script>
-    <script src="data/diaspora_auto.js?v=20260822"></script>
-    <script src="auth.js?v=20260501"></script>
-    <script src="data/exit_watch_auto.js?v=20260501"></script>
-    <script src="exitwatch.js?v=20260501"></script>
-    <script src="cookie-consent.js?v=20260501"></script>
+    <footer class="foot"><div>
+      <form class="foot-join" action="https://rationaloptimistsociety.substack.com/subscribe" method="get">
+        <label for="foot-email"><b>Stephen&rsquo;s field notes, every week.</b> Factory visits and calls with founders, free. Join 50,000 members.</label>
+        <input type="email" name="email" id="foot-email" placeholder="you@company.com" autocomplete="email" required><button type="submit">Subscribe</button>
+      </form>
+      <nav class="foot-links" aria-label="All pages">
+        <div><h2>Companies</h2><a href="companies.html">Company database</a><a href="companies.html?view=map">Map of every company</a><a href="regions.html">Totals for any region</a><a href="compare.html">Compare companies</a><a href="customers.html">Who is buying</a></div>
+        <div><h2>What&rsquo;s New</h2><a href="wire.html">The Wire</a><a href="wire.html?view=map">The Build-Out map</a><a href="rounds.html">Raised</a><a href="radar.html">Radar</a><a href="changes.html">This week&rsquo;s changes</a></div>
+        <div><h2>Sectors &amp; Theses</h2><a href="sectors.html">All sectors</a><a href="defense.html">Defense</a><a href="nuclear.html">Nuclear</a><a href="space.html">Space</a><a href="reindustrialize.html">Reindustrialize</a><a href="spacex-alumni.html">SpaceX alumni</a><a href="il30.html">Innovators League 30</a><a href="imagined.html">Who&rsquo;s building it</a></div>
+        <div><h2>Capital</h2><a href="investors.html">Investors</a><a href="investor-intelligence.html">What the big funds are doing</a><a href="valuations.html">Valuations</a><a href="captable.html">Cap tables</a><a href="listed.html">Listed companies</a><a href="exitwatch.html">Exit Watch</a><a href="govradar.html">Government contracts</a></div>
+        <div><h2>Calendar</h2><a href="calendar.html">Coming up</a><a href="earnings-signals.html">Earnings signals</a><a href="regulatory.html">Regulatory</a></div>
+        <div><h2>More</h2><a href="jobs.html">Jobs</a><a href="lab.html">Research lab</a><a href="giants.html">Giants and newcomers</a><a href="pulse.html">Build-Out Pulse</a><a href="research.html">Ask for research</a><a href="press.html">Press kit</a><a href="https://www.rationaloptimistsociety.com">Rational Optimist Society</a></div>
+      </nav>
+      <p class="foot-last">&copy; 2026 Rational Optimist Society <a href="privacy.html">Privacy</a> <a href="terms.html">Terms</a> <a href="#" data-visits>Visit counting</a> <a href="mailto:contact@rationaloptimistsociety.com">Contact</a></p>
+    </div></footer>
 
     <script>
-    /* Diaspora renderer — tabs per mother ship, evidence-quoting cards. */
-    (function () {
-      if (typeof FOUNDER_DIASPORA === 'undefined' || !FOUNDER_DIASPORA.origins) return;
-      var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-        return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
-      var tabs = document.getElementById('diaspora-tabs');
-      var grid = document.getElementById('diaspora-grid');
-      if (!tabs || !grid) return;
-      var origins = FOUNDER_DIASPORA.origins;
-      var names = Object.keys(origins);
-      function show(ship) {
-        Array.prototype.forEach.call(tabs.children, function (b) {
-          b.style.background = b.dataset.ship === ship ? '#fbbf24' : 'var(--bg-card)';
-          b.style.color = b.dataset.ship === ship ? '#0a0b0f' : 'var(--text-secondary)';
-        });
-        grid.innerHTML = origins[ship].companies.map(function (c) {
-          return '<a href="company.html?c=' + encodeURIComponent(c.name) + '" style="display:block; text-decoration:none; border:1px solid var(--border); border-radius:10px; background:var(--bg-card); padding:14px 16px;">' +
-            '<div style="font:700 15px/1.3 \'Space Grotesk\',sans-serif; color:var(--text-primary);">' + esc(c.name) + '</div>' +
-            '<div style="font-size:11px; color:var(--text-muted); margin-top:2px; text-transform:uppercase; letter-spacing:.05em;">' + esc(c.sector) + (c.raised ? ' · ' + esc(c.raised) + ' raised' : '') + '</div>' +
-            '<div style="font-size:12px; color:var(--text-secondary); margin-top:8px; border-left:2px solid rgba(251,191,36,.5); padding-left:8px; line-height:1.5;">&ldquo;&hellip;' + esc(c.evidence) + '&hellip;&rdquo;</div>' +
-          '</a>';
-        }).join('');
-      }
-      tabs.innerHTML = names.map(function (s) {
-        return '<button data-ship="' + esc(s) + '" style="font:600 12px/1 Inter,sans-serif; padding:8px 13px; border-radius:999px; border:1px solid var(--border); background:var(--bg-card); color:var(--text-secondary); cursor:pointer;">' + esc(s) + ' (' + origins[s].count + ')</button>';
-      }).join('');
-      tabs.addEventListener('click', function (e) {
-        var b = e.target.closest('button'); if (b) show(b.dataset.ship);
-      });
-      show(names[0]);
-    })();
+            window.IL_STRUCTURED_DATA = {
+        type: 'CollectionPage',
+        itemListName: 'Companies Founded by SpaceX Alumni'
+      };
     </script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="utils.js?v=20261230d"></script>
+    <script src="auth.js?v=20260501"></script>
+    <script src="data.js?v=20261230d"></script>
+    <script src="data/jobs_company_index.js?v=20261230d"></script>
+    <script src="data/founders_from.js?v=20261230d"></script>
+    <script src="regions-core.js?v=20261230d"></script>
+    <script src="place-map.js?v=20261230d"></script>
+    <script src="directory.js?v=20261230d"></script>
+    <script>Directory.start({ title: 'Companies by where their founders worked', view: 'list', founders: true, noteLabel: 'Founder:' });</script>
+    <script src="cookie-consent.js?v=20261230d"></script>
 </body>
 </html>

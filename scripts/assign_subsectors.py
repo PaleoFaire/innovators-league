@@ -25,7 +25,10 @@ Rules of the vocabulary
 
 Usage
   python3 scripts/assign_subsectors.py --dry     # report, change nothing
-  python3 scripts/assign_subsectors.py           # write subsector fields
+  python3 scripts/assign_subsectors.py           # label the companies that have none yet
+
+Every label was read against its company on 30 Dec 2026, and 179 were put right by
+hand. So the rules only label companies that have no label; they never change one.
 """
 
 from __future__ import annotations
@@ -278,7 +281,7 @@ def main() -> int:
     companies = load_companies()
     plan = []
     for c in companies:
-        sub = OVERRIDES.get(c["name"]) or assign(c["sector"], c["text"])
+        sub = c["subsector"] or OVERRIDES.get(c["name"]) or assign(c["sector"], c["text"])
         plan.append((c["name"], c["sector"], sub))
 
     dist = Counter((s, sub) for _, s, sub in plan)
@@ -315,6 +318,8 @@ def main() -> int:
             j += 1
         rec = d[s:j + 1]
         m = re.search(r'(\n(\s*)subsector:\s*")[^"]*(")', rec)
+        if m and m.group(0).endswith(f'"{sub}"'):
+            continue
         if m:
             new = rec[:m.start()] + m.group(1) + sub + m.group(3) + rec[m.end():]
             replaced += 1

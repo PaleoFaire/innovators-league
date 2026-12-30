@@ -207,6 +207,9 @@ jobs:
       - name: Build the changes feed (data/feeds/changes.xml)
         run: python3 scripts/build_feeds.py || echo "::warning::feed build failed"
 
+      - name: Rounds page (rounds.html reads data/rounds_auto.js)
+        run: node scripts/build_rounds.js || echo "::warning::rounds build failed"
+
       # Which rounds each fund led, where it led again, and the newest names on its page.
       - name: Build the fund moves (data/fund_moves.json)
         run: node scripts/build_fund_moves.js || echo "::warning::fund moves build failed"
@@ -221,6 +224,10 @@ jobs:
       # Every dated event ahead: launches, results days, listings, trials, rule deadlines, conferences.
       - name: Build the Calendar (data/calendar.json)
         run: python3 scripts/build_calendar.py || echo "::warning::calendar build failed"
+
+      # Where founders worked before (data/founders_from.js), from the founder line of each record.
+      - name: Build the founders list (data/founders_from.js)
+        run: node scripts/build_founders_from.js || echo "::warning::founders list build failed"
 
       # Live numbers for the navigation panels and the homepage tool cards
       # (data/nav_counts.json, fetched by nav.js on every page). Guarded like

@@ -29,12 +29,17 @@ FORMULA_WORDS = re.compile(
 
 class OpenRolesRows(unittest.TestCase):
     def test_a_row_carries_only_what_was_read(self):
-        rows = che.build_rows({"Castelion": 266, "Blue Origin": 1801}, {"Castelion": "defense & security"}, "2026-12-29")
+        rows = che.build_rows({"Castelion": 266, "Blue Origin": 1801}, {"Castelion": "defense & security", "Blue Origin": "space & aerospace"}, "2026-12-29")
         self.assertEqual([r["company"] for r in rows], ["Blue Origin", "Castelion"])
         for row in rows:
             self.assertEqual(tuple(row), che.ROW_KEYS)
         self.assertEqual(rows[1], {"company": "Castelion", "openPositions": 266,
                                    "sector": "defense & security", "lastUpdated": "2026-12-29"})
+
+    def test_a_company_we_no_longer_hold_gets_no_row(self):
+        rows = che.build_rows({"Castelion": 266, "Stripe": 900}, {"Castelion": "defense & security"}, "2026-12-30")
+        self.assertEqual([r["company"] for r in rows], ["Castelion"])
+        rows = che.build_rows({"Stripe": 900}, {}, "2026-12-30")              # data.js could not be read: keep what the feed gave
         self.assertEqual(rows[0]["sector"], "unknown")
 
     def test_the_row_keys_hold_nothing_worked_out(self):
@@ -105,7 +110,7 @@ class JobsFeedInput(unittest.TestCase):
                 che.main()
             rows = json.loads((tmp / "out.json").read_text(encoding="utf-8"))
             self.assertEqual([(r["company"], r["openPositions"], r["sector"]) for r in rows],
-                             [("Castelion", 266, "defense & security"), ("Tiny", 2, "unknown")])
+                             [("Castelion", 266, "defense & security")])
             for row in rows:
                 self.assertEqual(set(row), set(che.ROW_KEYS))
             self.assertIsNone(FORMULA_WORDS.search((tmp / "out.js").read_text(encoding="utf-8")))

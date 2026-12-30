@@ -12,7 +12,6 @@ document.addEventListener('DOMContentLoaded', function() {
   safeInit('fedRegister', initFedRegister);
   safeInit('trials', initTrials);
   safeInit('fda', initFDA);
-  safeInit('sectionObserver', initSectionObserver);
 });
 
 function showCount(id, n) {

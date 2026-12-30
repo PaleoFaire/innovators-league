@@ -6,7 +6,7 @@
     <!-- ─── Open Graph / Twitter / Canonical (auto-managed) ─── -->
     <link rel="canonical" href="https://paleofaire.github.io/innovators-league/investors.html">
     <meta property="og:title" content="Investors · ROS Innovators League">
-    <meta property="og:description" content="Directory of 31+ frontier-tech VC firms — AUM, partners, theses, sector focus, and the co-investment graph.">
+    <meta property="og:description" content="Every investor in the ROS database and the companies each one backs, starting with the firms we follow most closely.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://paleofaire.github.io/innovators-league/investors.html">
     <meta property="og:site_name" content="ROS Innovators League">
@@ -15,22 +15,22 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Investors · ROS Innovators League">
-    <meta name="twitter:description" content="Directory of 31+ frontier-tech VC firms — AUM, partners, theses, sector focus, and the co-investment graph.">
+    <meta name="twitter:description" content="Every investor in the ROS database and the companies each one backs, starting with the firms we follow most closely.">
     <meta name="twitter:image" content="https://paleofaire.github.io/innovators-league/og-default.png">
     <meta name="twitter:site" content="@rationalopt">
     <meta name="twitter:creator" content="@DisruptionHedge">
     <!-- ─── /Open Graph / Twitter / Canonical ─── -->
 
     <title>Investors · ROS Innovators League</title>
-    <meta name="description" content="Directory of every venture firm tracked across our 1,500+ frontier-tech companies — AUM, partners, theses, sector focus, portfolio overlap, co-investment graph.">
+    <meta name="description" content="Every investor in the ROS database and the companies each one backs, starting with the firms we follow most closely.">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20261230b">
-    <link rel="stylesheet" href="investors-page.css?v=20260501">
+    <link rel="stylesheet" href="styles.css?v=20261230d">
+    <link rel="stylesheet" href="investors-page.css?v=20261230d">
     <script src="config.js?v=20261015"></script>
-    <script src="analytics.js?v=20260501"></script>
+    <script src="analytics.js?v=20261230d"></script>
     <link rel="stylesheet" href="css/_tokens.css?v=20260501" />
     <link rel="stylesheet" href="css/_components.css?v=20260501" />
     <script src="structured-data.js?v=20261230b" defer></script>
@@ -51,12 +51,12 @@
                     <div class="nav-panel-head">Companies</div>
                     <a class="nav-panel-item" href="companies.html" data-nav-id="companies">
                         <span class="nav-panel-name">Company database</span>
-                        <span class="nav-panel-desc">Search and filter every tracked company. Grid, market map, CSV export.</span>
+                        <span class="nav-panel-desc">Search and filter every company we track, as a list, cards, a map or a market map.</span>
                         <span class="nav-panel-count" data-count="companies" data-count-label="companies"></span>
                     </a>
-                    <a class="nav-panel-item" href="companies.html#discovery-hub" data-nav-id="discovery-hub">
-                        <span class="nav-panel-name">Innovation map</span>
-                        <span class="nav-panel-desc">Every company on a world map, coloured by sector.</span>
+                    <a class="nav-panel-item" href="companies.html?view=map" data-nav-id="company-map">
+                        <span class="nav-panel-name">Map of every company</span>
+                        <span class="nav-panel-desc">Where they are, with the names, money and open roles in each place.</span>
                         <span class="nav-panel-count" data-count="countries" data-count-label="countries"></span>
                     </a>
                     <a class="nav-panel-item" href="regions.html" data-nav-id="regions">
@@ -83,10 +83,14 @@
                         <span class="nav-panel-desc">Every dated record, newest first: rounds, share sales, contracts, trials, launches.</span>
                         <span class="nav-panel-count" data-count="wire_events_week" data-count-label="this week"></span>
                     </a>
+                    <a class="nav-panel-item" href="wire.html?view=map" data-nav-id="wire-map">
+                        <span class="nav-panel-name">The Build-Out map</span>
+                        <span class="nav-panel-desc">The same records by place: who raised, won, listed or launched, and where.</span>
+                    </a>
                     <a class="nav-panel-item" href="rounds.html" data-nav-id="rounds">
                         <span class="nav-panel-name">Raised</span>
-                        <span class="nav-panel-desc">Funding rounds read from company newsrooms, before the trade press.</span>
-                        <span class="nav-panel-count" data-count="rounds_30d" data-count-label="in 30 days"></span>
+                        <span class="nav-panel-desc">Every funding round since December 2025: the sum, the lead, the valuation and the source.</span>
+                        <span class="nav-panel-count" data-count="rounds_year" data-count-label="in 12 months"></span>
                     </a>
                     <a class="nav-panel-item" href="radar.html" data-nav-id="radar">
                         <span class="nav-panel-name">Radar</span>
@@ -164,13 +168,13 @@
                         <span class="nav-panel-name">Cap tables</span>
                         <span class="nav-panel-desc">Ownership, dilution and investor stakes.</span>
                     </a>
-                    <a class="nav-panel-item" href="baskets.html" data-nav-id="baskets">
-                        <span class="nav-panel-name">Public baskets</span>
-                        <span class="nav-panel-desc">Public-market baskets for every private thesis.</span>
+                    <a class="nav-panel-item" href="listed.html" data-nav-id="listed">
+                        <span class="nav-panel-name">Listed companies</span>
+                        <span class="nav-panel-desc">The companies here that trade on an exchange, with prices from the last close.</span>
                     </a>
                     <a class="nav-panel-item" href="exitwatch.html" data-nav-id="exitwatch">
                         <span class="nav-panel-name">Exit Watch</span>
-                        <span class="nav-panel-desc">First SEC Form D filings by new entities, matched to founders we already track.</span>
+                        <span class="nav-panel-desc">Who left SpaceX, Palantir, Google or the armed forces to start a company, and what they are building.</span>
                     </a>
                     <a class="nav-panel-item" href="govradar.html" data-nav-id="govradar">
                         <span class="nav-panel-name">Government contracts</span>
@@ -199,14 +203,12 @@
             </div>
             <a href="jobs.html" class="nav-link" data-nav-id="jobs">Jobs</a>
             <div class="nav-drawer-auth">
-                <button type="button" class="nav-sign-in-btn" onclick="TILAuth.showAuthModal()">Sign in</button>
                 <a href="https://www.rationaloptimistsociety.com" target="_blank" rel="noopener" class="nav-cta">Join ROS</a>
             </div>
         </div>
         <div class="nav-right">
             <a class="nav-search-btn" href="companies.html#search" data-nav-id="search" aria-label="Search companies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><span>Search</span></a>
             <div class="nav-auth" id="nav-auth">
-                <button class="nav-sign-in-btn" onclick="TILAuth.showAuthModal()">Sign in</button>
                 <a href="https://www.rationaloptimistsociety.com" target="_blank" rel="noopener" class="nav-cta">Join ROS</a>
             </div>
             <div class="nav-user" id="nav-user" style="display:none;">
@@ -216,308 +218,67 @@
             <button class="mobile-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
         </div>
     </nav>
-    <script src="nav.js?v=20261230b" defer></script>
+    <script src="nav.js?v=20261230d" defer></script>
+    <nav class="page-tabs" aria-label="Capital"><div><a href="investors.html" aria-current="page">Investors</a><a href="investor-intelligence.html">Big funds</a><a href="valuations.html">Valuations</a><a href="captable.html">Cap tables</a><a href="listed.html">Listed companies</a><a href="exitwatch.html">Exit Watch</a><a href="govradar.html">Government contracts</a></div></nav>
 
-    <!-- Cluster sub-nav (auto-generated by scripts/inject_subnav.py) -->
-    <div class="il-subnav">
-      <div class="il-subnav__inner">
-        <span class="il-subnav__label">Capital</span>
-      <a href="investors.html" class="il-subnav__link" aria-current="page">Investors</a>
-      <a href="investor-intelligence.html" class="il-subnav__link">Big funds</a>
-      <a href="baskets.html" class="il-subnav__link">Public baskets</a>
-      <a href="valuations.html" class="il-subnav__link">Valuations</a>
-      <a href="captable.html" class="il-subnav__link">Cap tables</a>
-      <a href="govradar.html" class="il-subnav__link">Government contracts</a>
-      </div>
-    </div>
-    <!-- Breadcrumb Navigation -->
-    <div class="breadcrumb" aria-label="Breadcrumb">
-        <a href="index.html">Home</a>
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 2.5l3.5 3.5-3.5 3.5"/></svg>
-        <span aria-current="page">Investors</span>
-    </div>
+    <main class="page">
+        <header class="page-top">
+            <h1>Investors</h1>
+            <p>Everyone who has backed a company in the database. Open one to see all its companies as a list, on a map or as a market map.</p>
+            <ul class="page-stats"><li><b id="stat-investors">0</b> investors</li><li><b id="stat-followed">0</b> we follow closely</li><li hidden><b id="stat-led">0</b> led a round in the past 12 months</li></ul>
+        </header>
 
-    <!-- Hero Section -->
-    <header class="hero investor-hero">
-        <div class="hero-content">
-            <p class="hero-eyebrow">VC DIRECTORY</p>
-            <h1 class="hero-title">Investors</h1>
-            <p class="hero-subtitle">Every venture firm we follow: what it looks for, who runs it and which of our <span data-count="companies">1,553</span> companies it has backed. For the rounds each one led this year, see <a href="investor-intelligence.html" style="color: var(--color-primary-bright); text-decoration: underline;">What the Big Funds Are Doing</a>. For share sales filed with the SEC, see <a href="radar.html" style="color: var(--color-primary-bright); text-decoration: underline;">the Radar</a>.</p>
-            <div class="hero-stats">
-                <div class="stat">
-                    <span class="stat-number" id="vc-count">0</span>
-                    <span class="stat-label">VC Firms</span>
-                </div>
-                <div class="stat-divider"></div>
-                <div class="stat">
-                    <span class="stat-number" id="total-aum">0</span>
-                    <span class="stat-label">Combined AUM</span>
-                </div>
-                <div class="stat-divider"></div>
-                <div class="stat">
-                    <span class="stat-number" id="portfolio-count">0</span>
-                    <span class="stat-label">Portfolio Links</span>
-                </div>
+        <section id="investors" aria-label="Every investor">
+            <div class="controls">
+                <input type="search" id="inv-search" placeholder="Search an investor, a partner or a company" aria-label="Search an investor, a partner or a company" autocomplete="off">
+                <select id="inv-sector" aria-label="Sector"></select>
+                <button type="button" data-only="followed" aria-pressed="false">Firms we follow</button>
+                <button type="button" data-only="led" aria-pressed="false">Led a round in 12 months</button>
+                <span id="inv-count" role="status"></span>
             </div>
-        </div>
-    </header>
+            <div class="data-wrap"><table class="data-table">
+                <thead><tr>
+                    <th scope="col"><button type="button" data-sort="name" aria-pressed="false">Investor</button></th>
+                    <th scope="col" class="num"><button type="button" data-sort="companies" aria-pressed="true" id="inv-n">Companies here</button></th>
+                    <th scope="col" class="num"><button type="button" data-sort="led" aria-pressed="false">Rounds led, 12 months</button></th>
+                    <th scope="col" class="wide">Backs most</th>
+                    <th scope="col" class="wide">Largest companies</th>
+                    <th scope="col" class="wide">Invests beside</th>
+                </tr></thead>
+                <tbody id="inv-body"></tbody>
+            </table></div>
+            <button type="button" class="more-btn" id="inv-more" hidden></button>
+        </section>
 
-    <!-- Filters -->
-    <section class="section" id="vc-section">
-        <div class="container">
-            <div class="section-header">
-                <p class="section-eyebrow">DEEP TECH CAPITAL</p>
-                <h2>Venture Capital Firms</h2>
-                <p>The investors deploying billions into frontier technology.</p>
-            </div>
+        <section class="block" id="together">
+            <h2>Who invests together</h2>
+            <p>How many companies each pair of firms has both backed. Press a number to see which.</p>
+            <div class="data-wrap"><table class="together" id="together-table"></table></div>
+        </section>
+    </main>
 
-            <div class="filter-bar">
-                <div class="search-box">
-                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                    <input type="text" id="vc-search" placeholder="Search firms, partners, portfolio companies...">
-                </div>
-                <div class="filter-dropdowns">
-                    <select id="vc-sector-filter" class="filter-select">
-                        <option value="all">All Sectors</option>
-                    </select>
-                    <select id="vc-sort" class="filter-select">
-                        <option value="aum">Sort: AUM (High→Low)</option>
-                        <option value="name">Sort: A-Z</option>
-                        <option value="founded">Sort: Established First</option>
-                        <option value="portfolio">Sort: Portfolio Size</option>
-                    </select>
-                </div>
-            </div>
+    <footer class="foot"><div>
+      <form class="foot-join" action="https://rationaloptimistsociety.substack.com/subscribe" method="get">
+        <label for="foot-email"><b>Stephen&rsquo;s field notes, every week.</b> Factory visits and calls with founders, free. Join 50,000 members.</label>
+        <input type="email" name="email" id="foot-email" placeholder="you@company.com" autocomplete="email" required><button type="submit">Subscribe</button>
+      </form>
+      <nav class="foot-links" aria-label="All pages">
+        <div><h2>Companies</h2><a href="companies.html">Company database</a><a href="companies.html?view=map">Map of every company</a><a href="regions.html">Totals for any region</a><a href="compare.html">Compare companies</a><a href="customers.html">Who is buying</a></div>
+        <div><h2>What&rsquo;s New</h2><a href="wire.html">The Wire</a><a href="wire.html?view=map">The Build-Out map</a><a href="rounds.html">Raised</a><a href="radar.html">Radar</a><a href="changes.html">This week&rsquo;s changes</a></div>
+        <div><h2>Sectors &amp; Theses</h2><a href="sectors.html">All sectors</a><a href="defense.html">Defense</a><a href="nuclear.html">Nuclear</a><a href="space.html">Space</a><a href="reindustrialize.html">Reindustrialize</a><a href="spacex-alumni.html">SpaceX alumni</a><a href="il30.html">Innovators League 30</a><a href="imagined.html">Who&rsquo;s building it</a></div>
+        <div><h2>Capital</h2><a href="investors.html">Investors</a><a href="investor-intelligence.html">What the big funds are doing</a><a href="valuations.html">Valuations</a><a href="captable.html">Cap tables</a><a href="listed.html">Listed companies</a><a href="exitwatch.html">Exit Watch</a><a href="govradar.html">Government contracts</a></div>
+        <div><h2>Calendar</h2><a href="calendar.html">Coming up</a><a href="earnings-signals.html">Earnings signals</a><a href="regulatory.html">Regulatory</a></div>
+        <div><h2>More</h2><a href="jobs.html">Jobs</a><a href="lab.html">Research lab</a><a href="giants.html">Giants and newcomers</a><a href="pulse.html">Build-Out Pulse</a><a href="research.html">Ask for research</a><a href="press.html">Press kit</a><a href="https://www.rationaloptimistsociety.com">Rational Optimist Society</a></div>
+      </nav>
+      <p class="foot-last">&copy; 2026 Rational Optimist Society <a href="privacy.html">Privacy</a> <a href="terms.html">Terms</a> <a href="#" data-visits>Visit counting</a> <a href="mailto:contact@rationaloptimistsociety.com">Contact</a></p>
+    </div></footer>
 
-            <!-- VC Cards Grid -->
-            <div class="vc-grid" id="vc-grid"></div>
-        </div>
-    </section>
-
-    <!-- All Investors Directory — every investor across COMPANIES.investors,
-         built at runtime by investor-graph.js. The curated firm cards above
-         are the editorial layer; this is the full graph. -->
-    <style>
-      /* ── All Investors directory (scoped .ai-) ── */
-      .ai-controls { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
-      .ai-controls .search-box { flex: 1; min-width: 260px; }
-      .ai-count-readout { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); letter-spacing: 0.3px; white-space: nowrap; }
-      .ai-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-card); }
-      #ai-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 980px; }
-      #ai-table thead th {
-        position: sticky; top: 0; z-index: 2;
-        background: var(--bg-tertiary); color: var(--text-muted);
-        font-family: var(--font-mono); font-size: 10px; font-weight: 600;
-        text-transform: uppercase; letter-spacing: 1px; text-align: left;
-        padding: 10px 14px; border-bottom: 1px solid var(--border);
-        cursor: pointer; user-select: none; white-space: nowrap;
-      }
-      #ai-table thead th.ai-th-num { text-align: right; }
-      #ai-table thead th:hover { color: var(--text-secondary); }
-      #ai-table thead th.ai-th-active { color: var(--accent); }
-      .ai-arrow { font-size: 8px; margin-left: 4px; }
-      #ai-table tbody td { padding: 9px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
-      #ai-table tbody tr:last-child td { border-bottom: none; }
-      tr.ai-row { cursor: pointer; transition: background var(--transition); }
-      tr.ai-row:hover { background: var(--bg-card-hover); }
-      tr.ai-row-open { background: var(--accent-dim); }
-      .ai-td-name { font-weight: 600; color: var(--text-primary); white-space: nowrap; }
-      .ai-td-num { font-family: var(--font-mono); font-size: 12px; color: var(--text-secondary); text-align: right; white-space: nowrap; }
-      .ai-td-sectors, .ai-td-chips { max-width: 300px; }
-      .ai-sector {
-        display: inline-block; font-family: var(--font-mono); font-size: 10px;
-        color: var(--accent-secondary); background: var(--accent-secondary-dim);
-        border: 1px solid rgba(96,165,250,0.25); border-radius: 4px;
-        padding: 2px 7px; margin: 1px 4px 1px 0; white-space: nowrap;
-      }
-      .ai-chip {
-        display: inline-block; font-size: 11px; font-weight: 500; line-height: 1.4;
-        padding: 2px 8px; margin: 1px 4px 1px 0; border-radius: 4px;
-        text-decoration: none; cursor: pointer; white-space: nowrap;
-        transition: all var(--transition); font-family: inherit;
-      }
-      .ai-chip-co { color: var(--text-secondary); background: var(--bg-elevated); border: 1px solid var(--border); }
-      .ai-chip-co:hover { color: var(--accent); border-color: var(--accent); }
-      .ai-chip-inv { color: var(--accent); background: var(--accent-dim); border: 1px solid rgba(255,107,44,0.25); }
-      .ai-chip-inv:hover { border-color: var(--accent); background: rgba(255,107,44,0.2); }
-      .ai-x { font-family: var(--font-mono); font-size: 10px; opacity: 0.7; }
-      .ai-empty { color: var(--text-muted); font-size: 13px; padding: 18px; text-align: center; }
-      /* detail panel */
-      #ai-detail { display: none; border: 1px solid rgba(255,107,44,0.35); border-radius: var(--radius); background: var(--bg-card); padding: 20px; margin-bottom: 16px; }
-      .ai-detail-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 6px; }
-      .ai-detail-name { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--text-primary); }
-      .ai-detail-stats { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 6px; font-size: 12px; color: var(--text-secondary); }
-      .ai-detail-stats strong { color: var(--accent); font-family: var(--font-mono); }
-      .ai-detail-close { background: none; border: none; color: var(--text-muted); font-size: 26px; line-height: 1; cursor: pointer; padding: 0 4px; }
-      .ai-detail-close:hover { color: var(--text-primary); }
-      .ai-detail-label { font-family: var(--font-mono); font-size: 10px; font-weight: 600; letter-spacing: 1.5px; color: var(--text-muted); margin: 16px 0 8px; }
-      .ai-port-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
-      .ai-port-card {
-        display: flex; flex-direction: column; gap: 2px; padding: 8px 12px;
-        background: var(--bg-tertiary); border: 1px solid var(--border);
-        border-radius: var(--radius-sm); text-decoration: none; transition: all var(--transition);
-      }
-      .ai-port-card:hover { border-color: var(--accent); background: var(--bg-card-hover); }
-      .ai-port-name { font-size: 13px; font-weight: 600; color: var(--text-primary); }
-      .ai-port-meta { font-family: var(--font-mono); font-size: 10px; color: var(--text-muted); }
-      .ai-lead-badge {
-        display: inline-block; font-family: var(--font-mono); font-size: 8px; font-weight: 700;
-        letter-spacing: 0.5px; color: var(--accent); background: var(--accent-dim);
-        border: 1px solid rgba(255,107,44,0.3); border-radius: 3px; padding: 1px 5px;
-        margin-left: 5px; vertical-align: middle;
-      }
-      .ai-coinv-row { display: flex; flex-wrap: wrap; gap: 4px; }
-      .ai-stats-row { display: flex; gap: 28px; flex-wrap: wrap; margin: 0 0 18px; }
-      .ai-stat { display: flex; flex-direction: column; }
-      .ai-stat-num { font-family: var(--font-mono); font-size: 22px; font-weight: 700; color: var(--accent); }
-      .ai-stat-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
-      @media (max-width: 640px) { .ai-controls { flex-direction: column; align-items: stretch; } .ai-count-readout { white-space: normal; } }
-    </style>
-    <section class="section" id="all-investors">
-        <div class="container">
-            <div class="section-header">
-                <p class="section-eyebrow">THE FULL GRAPH</p>
-                <h2>All Investors</h2>
-                <p>Every investor across our tracked companies — normalized from the raw cap-table data. Click a row for the full portfolio; click a co-investor to jump to theirs.</p>
-            </div>
-
-            <div class="ai-stats-row">
-                <div class="ai-stat"><span class="ai-stat-num" id="ai-stat-total">—</span><span class="ai-stat-label">Unique Investors</span></div>
-                <div class="ai-stat"><span class="ai-stat-num" id="ai-stat-directory">—</span><span class="ai-stat-label">With 3+ Companies</span></div>
-                <div class="ai-stat"><span class="ai-stat-num" id="ai-stat-links">—</span><span class="ai-stat-label">Portfolio Links</span></div>
-            </div>
-
-            <div class="ai-controls">
-                <div class="search-box">
-                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                    <input type="text" id="ai-search" placeholder="Search investors or portfolio companies...">
-                </div>
-                <span class="ai-count-readout" id="ai-count-readout"></span>
-            </div>
-
-            <div id="ai-detail"></div>
-
-            <div class="ai-table-wrap">
-                <table id="ai-table">
-                    <thead>
-                        <tr>
-                            <th data-sort="name">Investor<span class="ai-arrow"></span></th>
-                            <th data-sort="count" class="ai-th-num"># Companies<span class="ai-arrow"></span></th>
-                            <th data-sort="leadCount" class="ai-th-num"># As Lead<span class="ai-arrow"></span></th>
-                            <th data-sort="sector">Top Sectors<span class="ai-arrow"></span></th>
-                            <th>Notable Companies</th>
-                            <th>Top Co-Investors</th>
-                        </tr>
-                    </thead>
-                    <tbody id="ai-tbody"></tbody>
-                </table>
-            </div>
-        </div>
-    </section>
-
-
-    <!-- Co-Investment Network Graph -->
-    <section class="section co-invest-section" id="co-invest">
-        <div class="container">
-            <div class="section-header">
-                <p class="section-eyebrow">NETWORK ANALYSIS</p>
-                <h2>Co-Investment Network</h2>
-                <p>Visualizing syndication patterns — which VCs consistently invest together.</p>
-            </div>
-            <div class="co-invest-graph-container">
-                <div class="co-invest-graph" id="co-invest-graph">
-                    <div class="graph-loading" id="graph-loading">
-                        <div class="graph-loading-spinner"></div>
-                        <span>Building network graph...</span>
-                    </div>
-                </div>
-                <div class="co-invest-info-panel" id="co-invest-info" style="display:none;">
-                    <button class="info-panel-close" id="info-panel-close">&times;</button>
-                    <div id="co-invest-info-content"></div>
-                </div>
-                <div class="co-invest-legend">
-                    <div class="legend-item"><span class="legend-dot" style="background: var(--accent);"></span> VC Firm (size = portfolio)</div>
-                    <div class="legend-item"><span class="legend-line"></span> Co-investments (thicker = more shared)</div>
-                    <div class="legend-note">Click a node to see connections. Drag to explore. Scroll to zoom.</div>
-                </div>
-            </div>
-            <div class="overlap-matrix" id="overlap-matrix"></div>
-        </div>
-    </section>
-
-
-
-
-
-    <!-- VC Detail Modal -->
-    <div class="modal-overlay" id="vc-modal-overlay">
-        <div class="modal-content" id="vc-modal-content">
-            <button class="modal-close" id="vc-modal-close" aria-label="Close modal">&times;</button>
-            <div class="modal-body" id="vc-modal-body"></div>
-        </div>
-    </div>
-
-    <!-- Footer -->
-
-<!-- Subscribe Banner -->
-<section class="subscribe-banner">
-  <h3>Get Stephen's field notes every week</h3>
-  <p>Factory visits, founder calls, and deal signals that aren't in any LLM. Free, every Sunday.</p>
-  <a href="https://rationaloptimistsociety.substack.com" target="_blank" rel="noopener" class="subscribe-banner-btn">Subscribe Free</a>
-  <div class="subscribe-banner-note">Join 50,000 members of the Rational Optimist Society</div>
-</section>
-
-    <footer class="premium-footer">
-      <div class="footer-inner">
-        <div class="footer-main">
-          <div class="footer-brand">
-            <div class="footer-logo"><span class="footer-ros">ROS</span> INNOVATORS LEAGUE</div>
-            <p class="footer-tagline">The deal engine for frontier technology. Intelligence, access, and deal flow from inside the ecosystem.</p>
-          </div>
-          <div class="footer-links">
-            <div class="footer-col">
-              <h4>Intelligence</h4>
-              <a href="index.html">Company Database</a>
-              <a href="visualizations.html">Insights &amp; Analytics</a>
-              <a href="wire.html">The Wire</a>
-              <a href="compare.html">Compare Companies</a>
-            </div>
-            <div class="footer-col">
-              <h4>Deal Flow</h4>
-              <a href="investors.html">Investor Directory</a>
-              <a href="valuations.html">Valuations</a>
-              <a href="jobs.html">Talent Intelligence</a>
-            </div>
-            <div class="footer-col">
-              <h4>ROS Ecosystem</h4>
-              <a href="https://rationaloptimistsociety.substack.com" target="_blank">Newsletter</a>
-              <a href="govradar.html">Gov Radar</a>
-              <a href="regulatory.html">Regulatory Intel</a>
-            </div>
-          </div>
-        </div>
-        <div class="footer-bottom">
-          <p>&copy; 2026 Rational Optimist Society. All rights reserved.</p>
-          <div class="footer-data-freshness" id="footer-freshness"></div>
-                  <div class="footer-legal-row" style="display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:#8b949e;margin-top:6px;">
-            <a href="privacy.html" style="color:#8b949e;text-decoration:none;">Privacy</a>
-            <a href="terms.html" style="color:#8b949e;text-decoration:none;">Terms</a>
-            <a href="#" onclick="if(window.TIL_CookieConsent){window.TIL_CookieConsent.show();}return false;" style="color:#8b949e;text-decoration:none;">Manage cookies</a>
-            <a href="mailto:contact@rationaloptimistsociety.com" style="color:#8b949e;text-decoration:none;">Contact</a>
-          </div>
-        </div>
-      </div>
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="https://d3js.org/d3.v7.min.js"></script>
-    <script src="utils.js?v=20261230b"></script>
-    <script src="auth.js?v=20260501"></script>
-    <script src="votes.js?v=20260501"></script>
-    <script src="data.js?v=20261230b"></script>
-    <!-- Round 7l proprietary metrics -->
-    <script src="investors.js?v=20261230b"></script>
-    <script src="investor-graph.js?v=20261230b"></script>
-    <script src="cookie-consent.js?v=20260501"></script>
+    <script>window.IL_STRUCTURED_DATA = { type: 'CollectionPage', itemListName: 'Investors' };</script>
+    <script src="utils.js?v=20261230d"></script>
+    <script src="data.js?v=20261230d"></script>
+    <script src="regions-core.js?v=20261230d"></script>
+    <script src="investor-graph.js?v=20261230d"></script>
+    <script src="investors.js?v=20261230d"></script>
+    <script src="cookie-consent.js?v=20261230d"></script>
 </body>
 </html>

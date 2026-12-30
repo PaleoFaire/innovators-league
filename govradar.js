@@ -16,7 +16,6 @@ function initGovRadar() {
   safeInit('darpa', initDarpa);
   safeInit('lobbying', initLobbying);
   safeInit('fedRegister', initFedRegister);
-  safeInit('sectionObserver', initSectionObserver);
 }
 
 // ─── FEDERAL CONTRACTS BY COMPANY ───

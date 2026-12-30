@@ -122,10 +122,12 @@ test('no page prints the old labels', () => {
 });
 
 test('every page whose script shows open roles loads the jobs index and the helper', () => {
-  // Order does not matter: the three scripts start drawing at DOMContentLoaded, after every
-  // plain <script> on the page has run. An async or deferred tag would break that, so none is allowed.
+  // app.js and company-profile.js start drawing at DOMContentLoaded, after every plain <script> on the page has
+  // run, so their place on the page does not matter. compare.js draws as soon as it is read, so it comes after both.
+  // An async or deferred tag would break either, so none is allowed.
   const tag = file => new RegExp('<script\\s+src="' + file.replace(/[.\/]/g, '\\$&') + '(\\?[^"]*)?"\\s*>\\s*</script>');
   const users = { 'app.js': [], 'compare.js': [], 'company-profile.js': [] };
+  const startsLater = script => /addEventListener\('DOMContentLoaded'/.test(read(script));
   for (const page of PAGES) {
     const html = read(page);
     for (const script of Object.keys(users)) {
@@ -134,12 +136,11 @@ test('every page whose script shows open roles loads the jobs index and the help
       assert.ok(tag(script).test(html), page + ': ' + script + ' is not a plain script tag');
       assert.ok(tag('data/jobs_company_index.js').test(html), page + ' loads ' + script + ' but not the jobs index (as a plain script tag)');
       assert.ok(tag('utils.js').test(html), page + ' loads ' + script + ' but not utils.js (as a plain script tag)');
+      if (!startsLater(script)) for (const first of ['data/jobs_company_index.js', 'utils.js']) assert.ok(html.search(tag(first)) < html.search(tag(script)), page + ' loads ' + first + ' before ' + script);
     }
   }
   for (const script of Object.keys(users)) assert.ok(users[script].length, script + ' is loaded by at least one page');
-  for (const script of Object.keys(users)) {
-    assert.ok(/addEventListener\('DOMContentLoaded'/.test(read(script)), script + ' starts at DOMContentLoaded');
-  }
+  for (const script of ['app.js', 'company-profile.js']) assert.ok(startsLater(script), script + ' starts at DOMContentLoaded');
 });
 
 test('the scripts that show open roles get them from the one helper', () => {

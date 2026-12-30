@@ -386,23 +386,10 @@
     `;
   }
 
-  // The rounds we list for a company, newest first. DEAL_TRACKER has one row per lead investor, so a
-  // round led by two funds is two rows there and one round here. Until 29 Dec 2026 the card above read
-  // fields the tracker does not have, and showed a round with no date and no amount.
+  // The rounds we list for a company, newest first. Until 29 Dec 2026 the card above read fields the
+  // tracker does not have, and showed a round with no date and no amount.
   function roundsOf(company) {
-    const found = new Map();
-    (typeof DEAL_TRACKER !== 'undefined' ? DEAL_TRACKER : []).forEach(d => {
-      if (!matchesCompany(d.company, company)) return;
-      const key = [d.round, d.amount, d.date].join('|');
-      const round = found.get(key) || { date: d.date || '', name: d.round || 'Funding round', amount: d.amount || '', valuation: '', url: '', source: '', leads: [], others: [] };
-      if (d.investor && d.investor !== 'Undisclosed') (d.leadOrParticipant === 'participant' ? round.others : round.leads).push(d.investor);
-      round.valuation = round.valuation || (/\d/.test(d.valuation || '') ? d.valuation : '');
-      const from = roundSource(d);
-      round.url = round.url || from.url;
-      round.source = round.source || (from.words ? from.words + ', checked ' + from.checked : '');
-      found.set(key, round);
-    });
-    return [...found.values()].sort((a, b) => b.date.localeCompare(a.date));
+    return roundsFromRows((typeof DEAL_TRACKER !== 'undefined' ? DEAL_TRACKER : []).filter(d => matchesCompany(d.company, company)));
   }
 
   function renderContracts(company) {
@@ -722,29 +709,12 @@
     card.style.display = '';
   }
 
+  // The giants in this company's field, from the list behind Giants and newcomers (giants.js).
   function renderTransformationFeature(company) {
-    const card = document.getElementById('transformation-feature-card');
-    const descEl = document.getElementById('transformation-feature-desc');
-    const linkEl = document.getElementById('transformation-feature-link');
-    if (!card || !company || !company.sector) return;
-
-    // Map sector to transformation page slug
-    const sectorToTransformation = {
-      'Defense & Security': { slug: 'defense', label: 'Defense' },
-      'Drones & Autonomous': { slug: 'defense', label: 'Defense' },
-      'Ocean & Maritime': { slug: 'defense', label: 'Defense' },
-      'Supersonic & Hypersonic': { slug: 'defense', label: 'Defense' },
-      'Nuclear Energy': { slug: 'energy', label: 'Energy' },
-      'Climate & Energy': { slug: 'energy', label: 'Energy' },
-      'Energy & Climate': { slug: 'energy', label: 'Energy' },
-      'Space & Aerospace': { slug: 'space', label: 'Space' },
-      'Transportation': { slug: 'automotive', label: 'Automotive' }
-    };
-    const match = sectorToTransformation[company.sector];
-    if (!match) { card.style.display = 'none'; return; }
-
-    if (descEl) descEl.textContent = `Who leads each layer of the industry today, who is challenging them, the contracts newcomers have won and the money behind them.`;
-    if (linkEl) linkEl.href = `transformation/${match.slug}.html`;
+    const card = document.getElementById('transformation-feature-card'), line = document.getElementById('transformation-feature-desc');
+    const field = window.GiantsCore && GiantsCore.fieldOf(company);
+    if (!card || !line || !field) return;
+    line.innerHTML = 'The giants in ' + escapeHtml(field.title.toLowerCase()) + ' are ' + escapeHtml(field.giants.join(', ').replace(/, ([^,]+)$/, ' and $1')) + '. <a href="giants.html?q=' + encodeURIComponent(field.title).replace(/%20/g, '+') + '">See everyone after the same work</a>.';
     card.style.display = '';
   }
 

@@ -6,8 +6,9 @@ Merges with existing DEAL_TRACKER to keep historical data.
 
 Sources (each read for the last LOOKBACK_DAYS days):
   - news_raw.json (from aggregate_news.js — funding-type articles)
-  - TechCrunch and Crunchbase News, every post, through their WordPress APIs,
-    including each round in Crunchbase's weekly biggest-rounds roundup
+  - TechCrunch, Crunchbase News and sixteen trade papers, every post, through
+    their WordPress APIs, including each round in Crunchbase's weekly
+    biggest-rounds roundup
   - PR Newswire's venture-capital list
   - Crunchbase News and TechCrunch Startups/Venture RSS, as a backstop
 
@@ -18,6 +19,7 @@ Free sources only — no paid Crunchbase/PitchBook keys needed.
 """
 
 import argparse
+import hashlib
 import html
 import json
 import re
@@ -35,6 +37,8 @@ NAME_COLLISIONS_PATH = DATA_DIR / "name_collisions.json"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from round_facts import article_text, leads_in, others_in, sum_in, told_of, valuation_in      # noqa: E402
+
 # A feed deal is never created for a company data.js records as listed,
 # acquired or dead: "SpaceX raises" in Oct 2026 was a Satlyt round, and a
 # listed company's raises are offerings this feed cannot parse.
@@ -45,7 +49,7 @@ INACTIVE_STATUSES = {"ipo", "acquired", "dead"}
 MAGNITUDE_FLOOR = 0.05
 
 HEADERS = {
-    "User-Agent": "InnovatorsLeague-Bot/1.0 (https://innovatorsleague.com)"
+    "User-Agent": "Mozilla/5.0 (compatible; funding-news-reader/1.0)"
 }
 
 # How far back each run reads. The sources below list everything since a date,
@@ -71,10 +75,35 @@ FUNDING_FEEDS = [
 
 # WordPress REST APIs: every post since a date, in every category. The third
 # field says whether to read the site's weekly biggest-rounds roundups.
+#
+# The trade papers were added on 30 Dec 2026. Until then the list was the first
+# two, and a year of headlines from all of them, read back through this file,
+# held 233 rounds at our companies that the list did not have (MatX's $500M,
+# True Anomaly's $650M, Zipline's $600M). Each paper here had at least one
+# round the others missed.
 WP_SOURCES = [
     ("TechCrunch", "https://techcrunch.com/wp-json/wp/v2/posts", False),
     ("Crunchbase News", "https://news.crunchbase.com/wp-json/wp/v2/posts", True),
+    ("Pulse 2.0", "https://pulse2.com/wp-json/wp/v2/posts", False),
+    ("AI Insider", "https://theaiinsider.tech/wp-json/wp/v2/posts", False),
+    ("The Quantum Insider", "https://thequantuminsider.com/wp-json/wp/v2/posts", False),
+    ("SpaceNews", "https://spacenews.com/wp-json/wp/v2/posts", False),
+    ("Payload", "https://payloadspace.com/wp-json/wp/v2/posts", False),
+    ("Tectonic", "https://www.tectonicdefense.com/wp-json/wp/v2/posts", False),
+    ("DefenseScoop", "https://defensescoop.com/wp-json/wp/v2/posts", False),
+    ("Robotics & Automation News", "https://roboticsandautomationnews.com/wp-json/wp/v2/posts", False),
+    ("DroneLife", "https://dronelife.com/wp-json/wp/v2/posts", False),
+    ("ESG News", "https://esgnews.com/wp-json/wp/v2/posts", False),
+    ("ImpactAlpha", "https://impactalpha.com/wp-json/wp/v2/posts", False),
+    ("MedCity News", "https://medcitynews.com/wp-json/wp/v2/posts", False),
+    ("HIT Consultant", "https://hitconsultant.net/wp-json/wp/v2/posts", False),
+    ("AlleyWatch", "https://www.alleywatch.com/wp-json/wp/v2/posts", False),
+    ("Silicon Republic", "https://www.siliconrepublic.com/wp-json/wp/v2/posts", False),
+    ("BetaKit", "https://betakit.com/wp-json/wp/v2/posts", False),
+    ("Startup Daily", "https://www.startupdaily.net/wp-json/wp/v2/posts", False),
 ]
+# Papers whose plain "$" is their own country's dollar.
+HOME_DOLLAR = {"BetaKit": "C$", "Startup Daily": "A$"}
 WP_MAX_PAGES = 20                   # 100 posts a page; TechCrunch runs ~16 a day
 
 # PR Newswire's venture-capital list, the page its dead RSS fed from (about 70
@@ -230,6 +259,17 @@ def load_common_words(path=NAME_COLLISIONS_PATH):
     return {w.lower() for w in raw.get("common_word_names") or [] if isinstance(w, str)}
 
 
+def load_also_called(path=NAME_COLLISIONS_PATH):
+    """lower-cased name -> company, from also_called in data/name_collisions.json: names the
+    papers use that no rule derives ("Coherence Neuro" is our Coherence, "1AU" 1AU Technologies)."""
+    try:
+        raw = json.loads(Path(path).read_text())
+    except (OSError, ValueError):
+        return {}
+    return {a.lower(): company for company, names in (raw.get("also_called") or {}).items()
+            if isinstance(names, list) for a in names}
+
+
 def _db_key(name):
     """Squashed name without a parenthetical: 'T1 Energy (formerly FREYR Battery)' -> 't1energy'."""
     return _squash(re.sub(r'\s*\([^)]*\)', '', name or ''))
@@ -241,6 +281,7 @@ def init_matcher(data_js=DATA_JS_PATH, collisions=NAME_COLLISIONS_PATH):
     DB_COMPANIES = load_db_companies(data_js)
     former = {_db_key(n): {f.lower() for f in r["former"]} for n, r in DB_COMPANIES.items() if r.get("former")}
     COMPANY_ALIASES = load_company_aliases(former)
+    COMPANY_ALIASES.update({a: c for a, c in load_also_called(collisions).items() if a not in COMPANY_ALIASES})
     _DB_BY_KEY = {}
     # Exact names first, then names without their parenthetical, so a bare key
     # always belongs to the company that is literally called that: "air" is
@@ -364,28 +405,6 @@ def _is_name_alias(alias, canonical):
             and ''.join(w[0] for w in words) == canonical.lower())
 
 
-# Patterns for extracting company names from unknown funding headlines
-DISCOVERY_PATTERNS = [
-    r'^([A-Z][A-Za-z0-9\s&.\'-]+?)\s+(?:raises?|secures?|closes?|lands?|gets?|nabs?|bags?)\s',
-    r'^([A-Z][A-Za-z0-9\s&.\'-]+?),?\s+(?:a |an |the )?(?:\w+ )?startup,?\s+(?:raises?|secures?)',
-    r'(?:startup|company)\s+([A-Z][A-Za-z0-9\s&.\'-]+?)\s+(?:raises?|secures?|closes?)\s',
-]
-
-
-def extract_unknown_company(title):
-    """Try to extract a company name from a funding headline for unknown companies."""
-    for pattern in DISCOVERY_PATTERNS:
-        match = re.search(pattern, title)
-        if match:
-            name = match.group(1).strip().rstrip(',')
-            # Filter out generic words that aren't company names
-            skip_words = {'this', 'the', 'a', 'an', 'new', 'report', 'how', 'why',
-                          'what', 'when', 'where', 'analysis', 'exclusive', 'breaking'}
-            if name.lower() in skip_words or len(name) < 3 or len(name) > 50:
-                continue
-            return name
-    return None
-
 # Investor name normalization
 INVESTOR_ALIASES = {
     "a16z": "a16z",
@@ -480,6 +499,12 @@ def _article_month(pub_date):
         return parsedate_to_datetime(s).strftime("%Y-%m")
     except (TypeError, ValueError):
         return datetime.now(timezone.utc).strftime("%Y-%m")
+
+
+def _article_day(pub_date):
+    """'2026-12-14' for the day a round was reported, or '' when the article has no readable date."""
+    published = _when(pub_date)
+    return published.strftime("%Y-%m-%d") if published else ""
 
 
 def _article(title, description, published, link, source):
@@ -655,6 +680,48 @@ _NOT_A_ROUND = re.compile(
     r"in (?:less than|under|just|only|about|roughly) (?:\w+ )?(?:days?|weeks?|months?|years?)|"
     r"(?:over|in) (?:the )?(?:past|last) (?:\w+ )?(?:days?|weeks?|months?|years?))\b", re.I)
 
+# A sum in any of the currencies rounds are announced in: "$40M", "US$1.35 billion",
+# "€100 Million", "C$15.5-million", "AUD$40 Million", "$350+ Million", "$1,250,000".
+_SIGN = r"(?:(?:US|CAD?|AUD?|NZD?|C|A|USD\s?)?\$|[€£₹]|(?:EUR|GBP|USD|CAD|AUD)\s(?=\d))"
+_FIGURE = re.compile(
+    rf"(?<![\w$€£₹])({_SIGN})\s?(?:(\d{{1,3}}(?:,\d{{3}}){{2,}})\b"
+    r"|(\d+(?:[.,]\d+)?)\+?(?:\s*|-)(billion|million|crore|bn|mn|mm|[BbMm])\b)(?:\s*\(?(USD|CAD|AUD|NZD)\b)?", re.I)
+_SIGNS = {"US$": "$", "USD$": "$", "USD": "$", "CA$": "C$", "CAD$": "C$", "CAD": "C$", "AU$": "A$", "AUD$": "A$",
+          "AUD": "A$", "NZD$": "NZ$", "NZD": "NZ$", "EUR": "€", "GBP": "£"}
+
+
+def _money_text(sign, number, unit, note="", home="$"):
+    """The sum as the site writes it: ("€", "1.25", "billion") -> "€1.25B"."""
+    sign = sign.upper().replace(" ", "")
+    sign = _SIGNS.get((note or "").upper()) or (home if sign == "$" else _SIGNS.get(sign, sign))
+    n = float(number.replace(",", ".") if re.fullmatch(r"\d+,\d{1,2}", number) else number.replace(",", ""))
+    if unit is None:
+        n, unit = n / 1e6, "M"
+    elif unit.lower() == "crore":
+        return f"{sign}{n:g} crore"
+    elif unit.lower() in ("billion", "bn", "b"):
+        unit = "B"
+    else:
+        unit = "M"
+    if unit == "M" and n >= 1000:
+        n, unit = n / 1000, "B"
+    return f"{sign}{round(n, 3):g}{unit}"
+
+
+def usd_millions(text):
+    """"€30M" -> 32.0: what a sum is in millions of dollars, at the site's own rates; None when it states none."""
+    from calc_funding_tracker import AMOUNT, EURO_BUYS, SIGNS
+    m = AMOUNT.search((text or "").replace("+", ""))
+    code = m and SIGNS.get(m.group(1).upper(), m.group(1).upper())
+    if not m or code not in EURO_BUYS:
+        return None
+    n = float(m.group(2).replace(",", "")) * {"T": 1e6, "B": 1e3, "M": 1, "K": 1e-3}.get(m.group(3).upper(), 10)
+    return n if code == "USD" else n / EURO_BUYS[code] * EURO_BUYS["USD"]
+
+
+_NAMES_ROUND = re.compile(r"\s*(?:in\s+)?(?:new\s+)?(?:series [a-k]|(?:pre-)?seed|round|raised|raise|funding|financing)\b", re.I)
+_VALUE_WORDS = re.compile(r"\b(?:valuation|valued|post-money|pre-money|worth)\b", re.I)
+
 # What may sit between the two ends of a range of figures.
 _RANGE_GAP = re.compile(r"^\s*(?:-|–|—|to|or|and)\s*$", re.I)
 
@@ -662,12 +729,14 @@ _RANGE_GAP = re.compile(r"^\s*(?:-|–|—|to|or|and)\s*$", re.I)
 # name counts: "just announced a $465 million Series D" (Antares, 14 Dec 2026).
 _IS_A_ROUND = re.compile(
     r"\b(rais(?:e|es|ed|ing)|secur(?:e|es|ed|ing)|clos(?:e|es|ed|ing)|"
-    r"land(?:s|ed)?|bag(?:s|ged)?|nab(?:s|bed)?|round|financing|investment|"
-    r"funding|led by|oversubscribed|commitment|series [a-j]|(?:pre-)?seed)\b", re.I)
+    r"land(?:s|ed)?|bag(?:s|ged)?|nab(?:s|bed)?|scores?|nets|pockets|banks|snags|grabs|hauls?|adds?|gets|"
+    r"(?:emerges?|emerged|exits?|launch(?:es|ed)?|debuts?) (?:[\w-]+ ){0,4}?with|invest(?:s|ed)?|tips|pours|injects|"
+    r"stake|round|financing|investment|"
+    r"funding|led by|oversubscribed|commitment|series [a-k]|(?:pre-)?seed)\b", re.I)
 
 
-def parse_funding_amount(text):
-    """Extract the size of THIS round from an article.
+def parse_funding_amount(text, home="$"):
+    """Extract the size of THIS round from an article, in the currency it was announced in.
 
     The old version tried the billions pattern first across the whole string
     and returned the first hit. So "Durin raises $12 million to automate
@@ -683,23 +752,18 @@ def parse_funding_amount(text):
     toward the EARLIEST qualifying figure, because the round is what a funding
     story leads with. Nothing is returned when no figure qualifies — a missing
     amount is recoverable, a fabricated one is not.
+
+    Until 30 Dec 2026 it read dollars only, so Hypersonica's €100M never
+    arrived and Dominion Dynamics' C$139M was filed as US dollars. `home` is
+    what a plain "$" means in a paper that writes for one country.
     """
     if not text:
         return None
 
     candidates = []
     # Case-insensitive: Title Case headlines write "$40 Million".
-    figures = list(re.finditer(
-            r'\$\s?(\d+(?:[.,]\d+)?)\s*(billion|million|bn|mm|[BbMm])\b'
-            r'|\$\s?(\d{1,3}(?:,\d{3}){2,})\b', text, re.I))
+    figures = list(_FIGURE.finditer(text))
     for i, m in enumerate(figures):
-        if m.group(1):
-            num = float(m.group(1).replace(',', ''))
-            unit = m.group(2).lower()
-            millions = num * (1000 if unit in ("billion", "bn", "b") else 1)
-        else:
-            millions = float(m.group(3).replace(',', '')) / 1e6
-
         # Disqualifiers bind TIGHTLY — a market size is named right next to its
         # figure ("$12 billion drilling market"). A wide window here would let
         # the market at the end of the sentence veto the round at the start,
@@ -717,6 +781,12 @@ def parse_funding_amount(text):
                 and not _RANGE_GAP.match(text[figures[i - 1].end():m.start()]):
             lo = figures[i - 1].end()
         near = text[lo:hi]
+        # "From $100M Seed to Unicorn in Months: Upscale AI Closes $200M Series A"
+        if i + 1 < len(figures) and re.search(r"\bfrom\s+(?:an?\s+)?$", text[max(0, m.start() - 9): m.start()], re.I):
+            continue
+        # "$500 Million Series B Raises Valuation To $4.2 Billion": the round names itself.
+        if _NAMES_ROUND.match(text, m.end()):
+            near = _VALUE_WORDS.sub(" ", near)
         if _NOT_A_ROUND.search(near):
             continue
         # Qualifiers may sit further off — "raises" can lead a sentence that
@@ -724,21 +794,15 @@ def parse_funding_amount(text):
         wide = text[max(0, m.start() - 120): m.end() + 90]
         if not _IS_A_ROUND.search(wide):
             continue
-        candidates.append((m.start(), millions))
+        candidates.append(_money_text(m.group(1), m.group(2) or m.group(3), m.group(4), m.group(5), home))
+        break
 
     if not candidates:
         return None
-    _, millions = min(candidates, key=lambda c: c[0])
-
-    # A private round above $15B does not exist outside OpenAI/Anthropic scale,
-    # and those are already tracked by hand. Treat it as a misparse we failed
-    # to catch rather than a discovery.
-    if millions > 15000 or millions <= 0:
-        return None
-    if millions >= 1000:
-        b = millions / 1000
-        return f"${b:.1f}B" if b != int(b) else f"${int(b)}B"
-    return f"${int(millions)}M" if millions == int(millions) else f"${millions}M"
+    # Above $20B is a misparse outside the handful of companies tracked by hand
+    # (Waymo's $16B of Feb 2026 is the largest round here that was real).
+    size = usd_millions(candidates[0])
+    return candidates[0] if size and 0 < size <= 20000 else None
 
 
 def parse_round_type(text):
@@ -784,7 +848,19 @@ def parse_round_type(text):
 _FUNDING_VERB = re.compile(
     r"\b(?:raises?|raised|raising|secures?|secured|lands?|landed|closes?|closed|bags?|bagged"
     r"|nabs?|nabbed|nets?|netted|pockets?|banks?|gets?|scores?|snags?|grabs?|attracts?|receives?|picks up|hauls? in"
-    r"|announces?|completes?|wins?|draws?|pulls in|rakes in|locks? (?:up|in))\b", re.I)
+    r"|announces?|completes?|wins?|draws?|pulls in|rakes in|locks? (?:up|in)"
+    # These are about money only when a sum follows: "Ocean Atomics Launches With $75 Million",
+    # "Eliyan Achieves Unicorn Status With $145 Million", "Stoke Space Adds $350M to Series D".
+    r"|(?:emerges?|emerged|exits?|exited|comes? out|launch(?:es|ed)?|debut(?:s|ed)?|achieves?|reaches|hits|becomes?)"
+    rf"(?=[^$€£₹]{{0,70}}\bwith\b[^$€£₹]{{0,30}}{_SIGN}\s?\d)"
+    r"|emerges?(?=\s+from\s+stealth)"
+    rf"|adds?(?=\s+(?:another |an additional |a further )?{_SIGN}\s?\d))\b", re.I)
+# "Orbital Marine Power: £7 Million Raised To ..." (Pulse 2.0) puts a colon where the verb would be.
+_COLON_SUM = re.compile(rf":(?=\s*(?:(?:over|more than|nearly|almost|about|around|approximately|up to|additional|another)\s+)*{_SIGN}\s?\d)", re.I)
+# "SoftBank Invests $225M in Utah's Autonomous Solutions" names the company after the sum.
+_INVESTS_IN = re.compile(
+    rf"\b(?:invests?|invested|pours?|puts?|tips?|injects?|leads?)\b[^:;$€£₹]{{0,40}}{_SIGN}\s?\d[^:;]*?\b(?:in|into)\s+(?P<rest>.+)$"
+    rf"|\bstake\s+in\s+(?P<stake>.+?)\s+with\s+(?:another\s+|an additional\s+|a further\s+)?{_SIGN}\s?\d.*$", re.I)
 # A name in these positions is context, not the subject: "ex-Palantir founders
 # raise $22M", "Palantir-backed X raises", "a rival to Anduril raises".
 #
@@ -845,20 +921,22 @@ def _full_name(title, start, end, limit):
         end = w.end()
 
 
-def _written_as_name(word, canonical, common=False):
+def _written_as_name(word, canonical, common=False, opens=False):
     """A one-word name counts only where it is written as a name: capitalised,
     or in the company's own casing when that is not plain lower case ("xLight",
     "fab2"). A name with no letters ("1872", "44.01") never counts this way. An
     ordinary-word name cased as a brand ("UpLift" for Uplift, "VerSe" for
     Verse) is that other brand; a coined name's casing is not evidence
-    ("EnduroSat" is Endurosat)."""
+    ("EnduroSat" is Endurosat). A name its owner writes in small letters
+    ("bit.bio", "constellr") counts where a headline would have capitalised any
+    other word: at its start."""
     if (common and word.lower() == canonical.lower() and word[1:] != canonical[1:]
             and word != word.upper() and any(c.isupper() for c in word[1:])):
         return False
     if word[:1].isupper():
         return True
-    return (word == canonical and any(c.isalpha() for c in word)
-            and (word != word.lower() or any(c.isdigit() for c in word)))
+    return ((word == canonical or canonical.startswith(word + " ")) and any(c.isalpha() for c in word)
+            and (word != word.lower() or any(c.isdigit() for c in word) or opens and not common))
 
 
 # Short words a Title Case headline leaves in lower case.
@@ -869,6 +947,8 @@ _SMALL_WORDS = {'a', 'an', 'the', 'and', 'or', 'but', 'nor', 'of', 'in', 'on', '
 def _is_title_case(title):
     """'Neros Raises $250M Series C At $2.5B Valuation': capitals carry no signal."""
     words = [w for w in re.findall(r"(?<![\w$.])[A-Za-z][\w'’.-]*", title) if w.lower() not in _SMALL_WORDS]
+    if words and not words[0][0].isupper():
+        words = words[1:]                    # "memQ Raises $10 Million": the brand's own small letter
     return len(words) >= 2 and sum(w[0].isupper() for w in words) >= 0.8 * len(words)
 
 
@@ -880,7 +960,10 @@ def _find_verb(title):
     has an object, so one followed by a comma is a noun ("After Skyroot's Big
     Win, Indian Space Startups Bag $871 Million")."""
     title_case = _is_title_case(title)
+    colon = _COLON_SUM.search(title)
     for v in _FUNDING_VERB.finditer(title):
+        if colon and colon.start() < v.start():
+            break
         if title[v.end():v.end() + 1] == ',' and not re.search(
                 r"[$€£]\s?[\d.,]+\s*(?:[kmb]n?|million|billion)?\s*$", title[:v.start()], re.I):
             continue                     # "$650M raise," is the deal itself
@@ -889,7 +972,7 @@ def _find_verb(title):
             if not title_case or _FUNDING_VERB.match(title, after):
                 continue          # ", Material Bank, Raises $100 Million"
         return v
-    return None
+    return colon
 
 
 def _opens_clause(title, start):
@@ -1000,7 +1083,7 @@ def match_company(title, context="", rejected=None):
         for m in rx.finditer(title):
             if m.start() >= limit:
                 break
-            if one_word and not _written_as_name(m.group(0), canonical, common):
+            if one_word and not _written_as_name(m.group(0), canonical, common, _opens_clause(title, m.start())):
                 continue
             # Hyphenated into a longer name: "Meta-Flux", "Ocius-X".
             if one_word and (re.match(r"-[A-Za-z0-9]", title[m.end():m.end() + 2])
@@ -1091,7 +1174,8 @@ def is_funding_article(title, description):
         'valuation', 'venture', 'investment', 'seed round',
         'capital raise', 'financing'
     ]
-    return any(kw in text for kw in funding_keywords)
+    # "Scores $1.6M", "Emerges with $325M": a sum in the headline is reason enough to read it.
+    return bool(_FIGURE.search(title)) or any(kw in text for kw in funding_keywords)
 
 
 _LISTED = re.compile(
@@ -1101,10 +1185,61 @@ _LISTED = re.compile(
     r"|clos(?:e|es|ed) (?:its |an |the )?(?:ipo|merger))\b", re.I)
 
 
-def _skip(reason, company, headline):
-    """Record a deal a guard dropped (printed by main) and return None."""
-    SKIPPED.append({"company": company, "reason": reason, "headline": (headline or "")[:120]})
+# Money that is only talked about. Read in the words before the sum: "raises $20M
+# to target drones" is a round, "targeting $1.2B" isn't one yet.
+_ONLY_TALK = re.compile(
+    r"\b(?:reportedly|rumou?red|in talks|talks? (?:to|for|of)|discuss\w*|negotiat\w+|seek(?:s|ing)?|eye(?:s|ing)|"
+    r"mull(?:s|ing)|weigh(?:s|ing)|consider(?:s|ing)|explor(?:es|ing)|plan(?:s|ning)?|look(?:s|ing) (?:to|for)|"
+    r"aim(?:s|ing)|target(?:s|ing)|hop(?:es|ing) to|could|may|might|about to|set to|poised to|expect(?:s|ed) to|wants?|"
+    r"near(?:s|ing)|close to|said to|propos(?:es|ed)|files? (?:to|for)|to raise|to invest|raising|in search of)\b", re.I)
+_SAYS_WHO = re.compile(r"\b(?:sources? (?:say|said)|report says|reports? claims?|according to (?:sources|reports?))\b", re.I)
+# Borrowed money, and money from a state or a customer: neither buys shares.
+_BORROWED = re.compile(r"\b(?:debt|loans?|(?:credit|capital|lending|bank|financing|growth|term|Pinegrove|Trinity|Hercules) (?:facility|line|agreement)|project financ\w+|bonds?|notes offering|"
+                       r"lease financ\w*|non-?dilutive|refinanc\w+)\b", re.I)
+_SHARES = re.compile(r"\b(?:equity|series [a-k]|(?:pre-)?seed|round|led by|valuation|valued)\b", re.I)
+_STATE_MONEY = re.compile(
+    r"\b(?:grants?|contracts?|awards?|awarded|subsid\w+|state aid|tax credits?|purchase order|(?:server|customer|new|in) orders|order for|demand commitments|defen[cs]es? deal|IDIQ|OTA|EXIM|SBIR|STTR|STRATFI|TACFI|DARPA|ARPA-?[EH]|"
+    r"(?:from|by) (?:the )?(?:U\.?S\.? )?(?:Army|Navy|Air Force|Space Force|Marine Corps|NASA|Pentagon|DARPA|DIU|NIH|NSF|"
+    r"Department|Dept|Ministry|European (?:Union|Commission|Innovation Council)|EIC|Innovate UK|government))\b", re.I)
+_RAISED = re.compile(r"\b(?:rais(?:es|ed)|series [a-k]|(?:pre-)?seed|led by|valuation)\b", re.I)
+
+
+# "Spain Invests EUR 9.75M in Nu Quantum", "US defence invests $73 million in Diraq"
+_A_STATE_INVESTS = re.compile(r"^\W*(?:the )?(?:U\.?S\.?|UK|EU|Spain|Germany|France|Italy|Canada|Australia|Japan|South Korea|India|Israel|Denmark|Sweden|Finland|Norway|Poland|Ireland|Austria|Switzerland|Netherlands|"
+                              r"Taiwan|Singapore|Britain|Scotland|Wales|Pentagon|Army|Navy|Air Force)(?:'s)?(?:\s+(?:government|defen[cs]e|state|ministry|department)(?: \w+){0,3})?\s+(?:to )?(?:invests?|puts?|pours?|commits?|awards?|grants?)\b", re.I)
+_PROMISED = re.compile(r"\bcommitments?\b", re.I)
+
+
+def _not_a_round(title):
+    """Why a headline that names a company and a sum still isn't a finished sale of shares, or None."""
+    sum_at = _FIGURE.search(title)
+    if _ONLY_TALK.search(title[:sum_at.start()] if sum_at else title) or _SAYS_WHO.search(title):
+        return "talk of a raise, not a round yet"
+    if _BORROWED.search(title):
+        return "part or all of it is borrowed: split it by hand" if _SHARES.search(title) else "borrowed money"
+    if _A_STATE_INVESTS.search(title) or (_STATE_MONEY.search(title) and not _RAISED.search(title)):
+        return "a contract or public money"
+    if _PROMISED.search(title):
+        return "money promised, not paid in yet"
     return None
+
+
+def _skip(reason, company, headline, link="", day="", said=""):
+    """Record a deal a guard dropped (printed by main, kept in data/deals_left_out.json) and return None."""
+    SKIPPED.append({"company": company, "reason": reason, "headline": (headline or "")[:160],
+                    "link": source_link(link), "date": (day or "")[:10], **({"said": said[:260]} if said else {})})
+    return None
+
+
+def _backed_company(title, desc, rejected):
+    """The company an investor-first headline puts money into: "SoftBank Invests $225M in
+    Utah's Autonomous Solutions" is Autonomous Solutions. Only the words right after "in" count."""
+    m = _INVESTS_IN.search(title)
+    if not m:
+        return None
+    rest = (m.group("rest") or m.group("stake") or "").strip()
+    rest = re.split(r"\s+(?:to|for|as|at|with|after|through|via|amid|over|ahead|and its)\s|[,;:(]", rest, maxsplit=1)[0]
+    return match_company(rest, f"{title} {desc}", rejected)
 
 
 def extract_deal_from_article(article):
@@ -1112,25 +1247,38 @@ def extract_deal_from_article(article):
     title = article.get("title", "")
     desc = article.get("description", "")
     full_text = f"{title} {desc}"
+    link, day = article.get("link", ""), article.get("pubDate", "")
 
     # The headline itself must be a funding story. "Is Neko Health's body scan
     # worth it?" and "Peak XV ups Surge seed ceiling to $5M" mention money in
     # the summary but announce no round by the company named.
-    if not _FUNDING_VERB.search(title):
+    if not (_FUNDING_VERB.search(title) or _COLON_SUM.search(title) or _INVESTS_IN.search(title)):
         return None
     rejected = []
-    company = match_company(title, desc, rejected)
+    company = _backed_company(title, desc, rejected) or match_company(title, desc, rejected)
     if not company:
         for name, why in rejected:
-            _skip(why, name, title)
+            _skip(why, name, title, link, day)
         return None
 
-    amount = parse_funding_amount(full_text)
+    home = HOME_DOLLAR.get(article.get("source", ""), "$")
+    amount = parse_funding_amount(full_text, home)
     if not amount:
         return None
 
+    # The master list still tracks companies data.js never held or no longer
+    # holds (Anthropic, Databricks). A round for one of them has no page to go on.
+    rec = _db_record(company)
+    if DB_COMPANIES and not rec:
+        return None
+    why = _not_a_round(title)
+    if why:
+        return _skip(why, company, title, link, day)
+
     # A source that knows which sentence holds the round says so in "round".
     round_type = article.get("round") or parse_round_type(full_text) or "Funding Round"
+    if round_type in ("Debt", "Grant"):
+        return _skip("borrowed money" if round_type == "Debt" else "a contract or public money", company, title, link, day)
     # An IPO or SPAC "round" needs listing language. "Rebellions ... $3.4B IPO"
     # was a planned offering, not a listing, and a private company carrying an
     # IPO round fails the data-quality gate: Daily Data Sync failed 26-29 Sep
@@ -1141,29 +1289,169 @@ def extract_deal_from_article(article):
         else:
             return None
 
-    # Guards that need the company's data.js record (none for companies the
-    # master list tracks but data.js does not).
-    rec = _db_record(company)
+    # Guards that need the company's data.js record.
     if rec and rec["status"] in INACTIVE_STATUSES:
-        return _skip(f"data.js status is '{rec['status']}'", company, title)
+        return _skip(f"data.js status is '{rec['status']}'", company, title, link, day)
+    size = usd_millions(amount)
     if round_type == "Funding Round" and rec and rec.get("raised_m"):
-        amt = _money_millions(amount)
-        if amt is not None and amt < MAGNITUDE_FLOOR * rec["raised_m"]:
+        if size is not None and size < MAGNITUDE_FLOOR * rec["raised_m"]:
             return _skip(f"unlabelled {amount} round is under {MAGNITUDE_FLOOR:.0%} of recorded "
-                         f"totalRaised {rec['raised']}", company, title)
+                         f"totalRaised {rec['raised']}", company, title, link, day)
+    if size and size > 5000 and not (rec and (rec.get("raised_m") or 0) >= size / 2):
+        return _skip(f"{amount} is far above anything the record shows: check it by hand", company, title, link, day)
     investors = match_investors(full_text)
 
     return {
         "company": company,
         "amount": amount,
         "round": round_type,
-        "date": _article_month(article.get("pubDate", "")),
+        "date": _article_month(day),
+        "day": day[:10],
+        "reported": _article_day(day),
         "investors": investors,
         "source": article.get("source", ""),
         # A roundup item carries its own words; its title is made up for matching.
         "headline": (article.get("headline") or title)[:120],
-        "source_url": source_link(article.get("link", "")),
+        "summary": f"{title}. {desc}",
+        "source_url": source_link(link),
     }
+
+
+STORY_LIMIT = 40                    # stories opened in one run; a normal day has two or three
+
+
+def open_story(url):
+    """The words of a story, or "" when it won't open."""
+    try:
+        return article_text(http_get(url, timeout=20).text)
+    except Exception as e:                                   # noqa: BLE001
+        print(f"  could not open {url}: {type(e).__name__}")
+        return ""
+
+
+def read_story(deal, also=()):
+    """Open the story behind a new round for who led it, who joined, the valuation, and what
+    the sum is made of. `also` holds the same round as other papers told it.
+
+    The headline names a lead about one time in ten, and until 30 Dec 2026 the
+    first well-known firm in the summary was written down as the lead. When a
+    story won't open, its headline and summary are read the same way.
+
+    One headline in ten carries a sum that isn't the round: all the money to
+    date, two rounds added up, a loan taken in (REGENT's $240M in August 2026
+    was half debt). Returns (reason, the round's own sum if a story gives it),
+    or ("", "") when the headline's sum stands."""
+    company, amount, reason, better = deal["company"], deal["amount"], "", ""
+    deal["leads"], joined, deal["valuation"], deal["said"], texts = [], [], "", "", []
+    for d in [deal, *also][:3]:
+        words = open_story(d["source_url"]) if d.get("source_url") else ""
+        text = f"{d['headline']}.\n{words or d.get('summary') or ''}"
+        texts.append(text)
+        deal["leads"] = deal["leads"] or leads_in(text, company, d["amount"])
+        joined = joined or others_in(text, company, d["amount"])
+        deal["valuation"] = deal["valuation"] or valuation_in(text, company, d["amount"])
+        if not reason or (not better and d is not deal):
+            why, own, line = sum_in(text, d["amount"], company)
+            if own and "+" not in own and _close(own, amount):
+                why = own = ""                               # the same sum in another currency
+            if why and (own or not reason):
+                reason, better, deal["said"] = why, own, line
+    joined = joined or deal["investors"]
+    deal["investors"] = deal["leads"] + [n for n in joined if n not in deal["leads"]]
+    deal["story"] = "\n".join(texts)
+    return reason, better
+
+
+# "raised $68 million in seed and Series A funding", told for the first time as one sum.
+_TWO_IN_ONE = re.compile(r"\b(pre-seed|seed)(?:\s+(?:round|funding))?(?:\s*,|\s+and|\s*&|\s*\+)\s+(?:an?\s+)?(series [ab]|seed)\b|\b(series [ab])(?:\s+(?:round|funding))?\s+and\s+(pre-seed|seed)\b", re.I)
+
+
+def settle_new_rounds(new_deals, existing):
+    """Read the story behind every round the list doesn't have, and decide what goes on it.
+
+    The headline's sum goes on when the stories bear it out. When they give the round's own
+    sum instead ("includes $90 million in equity"), that goes on. Anything else is kept off
+    and written down with the reason and the sentence, so the weekly check settles it in a
+    moment. The round is in data/deals_left_out.json whenever its sum was changed or refused."""
+    off = off_the_list()
+    settled, unread = [], []
+    for deal in new_deals:
+        if taken_off(deal, off):
+            continue
+        (settled if any(same_round(e, deal) for e in existing) else unread).append(deal)
+    groups = []
+    for deal in unread:                                      # one round, as several papers told it
+        g = next((g for g in groups if same_round(g[0], deal)), None)
+        g.append(deal) if g else groups.append([deal])
+    for i, (deal, *also) in enumerate(groups):
+        note = lambda why: _skip(why, deal["company"], deal["headline"], deal.get("source_url"), deal.get("day"), deal.get("said"))
+        if i >= STORY_LIMIT:
+            note("not opened: too many new rounds in one run")
+            continue
+        why, own = read_story(deal, also)
+        both = _TWO_IN_ONE.search(deal["said"]) if why.startswith("the figure is everything") and not own else None
+        if both:
+            names = sorted((n.title() for n in both.groups() if n), key=lambda n: ("Pre-Seed", "Seed", "Series A", "Series B").index(n))
+            deal["round"], why = " and ".join(names), ""
+        two = _two_labelled(deal, own) if "+" in own else None
+        if two:                                              # "a $160M Series A follows a $72M seed": both, each under its name
+            note(f"{why}: listed as {' and '.join(d['amount'] + ' ' + d['round'] for d in two)}")
+            settled += [d for d in two if not any(same_round(e, d) for e in existing + settled)]
+            continue
+        if why:
+            if not own or "+" in own:
+                note(f"{why}{f': {own}' if own else ''}")
+                continue
+            note(f"{why}: listed at {own}, not {deal['amount']}")
+            deal["amount"] = own
+            if any(same_round(e, deal) for e in existing + settled):
+                continue
+        worth = next((e for e in existing if e["company"] == deal["company"] and e.get("valuation") and _close(e["valuation"], deal["amount"])
+                      and abs(usd_millions(e["valuation"]) - usd_millions(deal["amount"])) <= 0.02 * usd_millions(deal["amount"])), None)
+        if worth:
+            note(f"{deal['amount']} is what the company was valued at in {worth['date']}, not a round")
+            continue
+        twin = next((e for e in existing + settled if near_round(e, deal, deal["story"])), None)
+        if twin:
+            note(f"we already list {twin['amount']} {twin['round']}, {twin['date']}: is {deal['amount']} the same money?")
+            continue
+        settled.append(deal)
+    return settled
+
+
+def _two_labelled(deal, own):
+    """The two rounds a stealth exit adds up, when the story names each one's stage; else None."""
+    out = []
+    for amount in own.split(" + "):
+        n = re.escape(re.sub(r"[^\d.]", "", amount))
+        m = re.search(rf"(?<![\d.]){n}\s?(?:million|billion|[MB])\b(?:\s+(?:USD|US|oversubscribed|previously|unannounced|undisclosed)){{0,3}}\s+(Series [A-K](?:-\d)?|Pre-Seed|Seed)\b", deal.get("said") or "", re.I)
+        if not m:
+            return None
+        leads = leads_in(deal["story"], deal["company"], amount)
+        out.append(dict(deal, amount=amount, round=m.group(1).title(), leads=leads, investors=leads or [], valuation=valuation_in(deal["story"], deal["company"], amount) if not out else ""))
+    return out if len({d["round"] for d in out}) == 2 else None
+
+
+def round_mark(company, millions):
+    """What data/deals_off_the_list.json keeps of a round: a mark of its company and its sum in dollars, not the two in words."""
+    return hashlib.sha256(f"{company.lower()}|{millions}".encode()).hexdigest()[:24]
+
+
+def taken_off(deal, off):
+    """Did a person take this round off the list? The same company and month or so, for the same sum give or take exchange rates."""
+    usd = usd_millions(deal.get("amount") or "")
+    if not usd:
+        return False
+    marks = {round_mark(deal["company"], n) for n in range(int(usd * 0.95), int(usd * 1.05) + 2)}
+    return any(o["mark"] in marks and _months_apart(o["date"], deal["date"]) <= 12 for o in off)
+
+
+def off_the_list():
+    """data/deals_off_the_list.json: rounds a person took off, so the next run doesn't put them back."""
+    try:
+        return json.loads((DATA_DIR / "deals_off_the_list.json").read_text())
+    except (OSError, ValueError):
+        return []
 
 
 def source_link(url):
@@ -1196,97 +1484,175 @@ def load_existing_deals():
     for obj_match in obj_pattern:
         obj_str = obj_match.group(1)
         deal = {}
-        for field in ['company', 'investor', 'amount', 'round', 'date', 'valuation', 'leadOrParticipant', 'headline', 'source_url']:
+        for field in ['company', 'investor', 'amount', 'round', 'date', 'reported', 'valuation', 'leadOrParticipant', 'headline', 'source_url']:
             field_match = re.search(rf'{field}:\s*"([^"]*)"', obj_str)
             if field_match:
                 deal[field] = field_match.group(1)
         if deal.get('company'):
             deals.append(deal)
 
+    # data.js writes a round's source on its first row only: give it back to the round's other rows.
+    first = {}
+    for deal in deals:
+        this_round = tuple(deal.get(f, '') for f in ('company', 'amount', 'round', 'date'))
+        if deal.get('headline') or deal.get('source_url'):
+            first.setdefault(this_round, deal)
+        for field in ('headline', 'source_url', 'reported'):
+            if not deal.get(field) and first.get(this_round, {}).get(field):
+                deal[field] = first[this_round][field]
     return deals
 
 
 GENERIC_ROUNDS = {"", "funding round", "undisclosed", "round", "funding"}
-
-
-def _loose_key(d):
-    """company|amount|month: one round reported twice, once without a label."""
-    return f"{d.get('company', '')}|{d.get('amount', '')}|{d.get('date', '')}".lower()
+SAME_SUM = 0.12                     # $180M and C$250M are one round; so are $33M and $33.5M
+SAME_MONTHS = 3                     # a paper can be a month late, a record dated by its close
+NEAR_MONTHS = 2                     # two rounds this close together are usually one, told twice
+_LATER_CLOSE = re.compile(r"\b(?:extension|(?:first|second|third|final) close|tranche)\b", re.I)
 
 
 def _is_generic(rnd):
     return (rnd or "").strip().lower() in GENERIC_ROUNDS
 
 
+def _stage_of(rnd):
+    """"Series B2 extension" -> "b"; "Pre-Seed" -> "pre-seed"; "Growth" -> "" (says nothing about the letter)."""
+    m = re.search(r"\bseries ([a-k])", rnd or "", re.I)
+    if m:
+        return m.group(1).lower()
+    m = re.search(r"\b(pre-?seed|seed)\b", rnd or "", re.I)
+    return m.group(1).lower().replace("preseed", "pre-seed") if m else ""
+
+
+def _months_apart(a, b):
+    try:
+        (y1, m1), (y2, m2) = ([int(x) for x in str(d).split("-")[:2]] for d in (a, b))
+    except ValueError:
+        return 99
+    return abs((y1 - y2) * 12 + m1 - m2)
+
+
+def same_round(a, b):
+    """Do two entries describe one round? The same company, within three months, for the same sum give or
+    take exchange rates and rounding, with no stage or "second close" that sets them apart. The very same
+    sum is one round whatever a paper calls it: Group14's EUR 150M was a "Series D" in one headline and a
+    "Series D extension" in the company's own words."""
+    apart = _months_apart(a.get("date"), b.get("date"))
+    if a.get("company") != b.get("company") or apart > 12:
+        return False
+    ua, ub = usd_millions(a.get("amount") or ""), usd_millions(b.get("amount") or "")
+    exact = bool(ua and ub) and abs(ua - ub) <= 0.01 * max(ua, ub)
+    if apart > SAME_MONTHS:                                  # Pulse 2.0 told Panthalassa's $140M Series B in May and again in December
+        return exact and bool(_stage_of(a.get("round"))) and _stage_of(a.get("round")) == _stage_of(b.get("round")) and not _is_later_close(b)
+    if exact and (apart == 0 or (apart <= 1 and not _stages_differ(a, b))):
+        return True
+    if _stages_differ(a, b) or (not exact and _is_later_close(a) != _is_later_close(b)):
+        return False
+    if ua and ub:
+        return abs(ua - ub) <= SAME_SUM * max(ua, ub)
+    return (a.get("amount") or "") == (b.get("amount") or "")
+
+
+def _is_later_close(d):
+    return bool(_LATER_CLOSE.search(d.get("round") or ""))
+
+
+def _stages_differ(a, b):
+    sa, sb = _stage_of(a.get("round")), _stage_of(b.get("round"))
+    return bool(sa and sb and sa != sb)
+
+
+def near_round(old, new, story=""):
+    """Might `new` be money the list already has under another sum? A first close and the full round, one
+    investor's part of it, two papers with two figures. Only a person can tell, so it is held for the
+    weekly check. The story often settles it: "follows a $500 million Series A announced in March" is
+    other money, and so is a round at another valuation. A share sale from an SEC filing is no twin:
+    see deduplicate_deals()."""
+    if old.get("company") != new.get("company") or _from_filing(old) or same_round(old, new) or not usd_millions(old.get("amount") or ""):
+        return False
+    apart, told = _months_apart(old.get("date"), new.get("date")), told_of(story, old["amount"])
+    if _stages_differ(old, new):
+        return False
+    if told == "inside":
+        return apart <= 12
+    if apart > NEAR_MONTHS or told == "before":
+        return False
+    a, b = usd_millions(old.get("valuation") or ""), usd_millions(new.get("valuation") or "")
+    return not (a and b and abs(a - b) > 0.1 * max(a, b))
+
+
+def _close(a, b):
+    a, b = usd_millions(a or ""), usd_millions(b or "")
+    return bool(a and b) and abs(a - b) <= SAME_SUM * max(a, b)
+
+
+def _from_filing(d):
+    return (d.get("round") or "").lower() == "share sale"
+
+
+def _entries(deal):
+    """A round as DEAL_TRACKER keeps it: a row for each investor, leads first."""
+    leads = deal.get("leads") or []
+    names = leads + [n for n in deal.get("investors") or [] if n not in leads]
+    return [{
+        "company": deal["company"],
+        "investor": name,
+        "amount": deal["amount"],
+        "round": deal["round"],
+        "date": deal["date"],
+        "valuation": deal.get("valuation") or "",
+        "leadOrParticipant": "lead" if name in leads or name == "Undisclosed" else "participant",
+        # Kept so a bad attribution can be traced to its source.
+        "headline": deal.get("headline", ""),
+        "source_url": deal.get("source_url", ""),
+        # The day it was reported, when the story says: the Wire and rounds.html put rounds in order by it.
+        **({"reported": deal["reported"]} if (deal.get("reported") or "")[:7] == deal["date"] else {}),
+    } for name in (names or ["Undisclosed"])]
+
+
 def deduplicate_deals(existing, new_deals):
     """Merge new deals with existing, avoiding duplicates.
 
-    Two stories about one round can label it differently: Harbinger's $240M
-    (Nov 2026) arrived as "Funding Round" from one outlet and "Series D" from
-    another, and both reached DEAL_TRACKER. So a deal whose company, amount
-    and month match an existing one is the same deal when either side has no
-    round label; a labelled newcomer lends its label to the unlabelled entry.
+    Two papers put one round differently. Harbinger's $240M (Nov 2026) was a
+    "Funding Round" in one and a "Series D" in another; Photonic's was C$180M
+    in Canada and $130M in the US. A round already on the list only has its
+    blanks filled: the stage, the valuation, the link, and the investors when
+    the list says "Undisclosed". What a person wrote is never changed.
     """
-    # Create a set of existing deal keys
-    existing_keys = set()
-    by_loose = {}
-    for d in existing:
-        key = f"{d.get('company', '')}|{d.get('amount', '')}|{d.get('round', '')}|{d.get('date', '')}"
-        existing_keys.add(key.lower())
-        by_loose.setdefault(_loose_key(d), []).append(d)
-
-    merged = list(existing)
-    added = 0
+    merged, by_company, added = list(existing), {}, 0
+    for d in merged:
+        by_company.setdefault(d.get("company"), []).append(d)
 
     for deal in new_deals:
-        key = f"{deal['company']}|{deal['amount']}|{deal['round']}|{deal['date']}"
-        same = by_loose.get(_loose_key(deal), [])
-        if key.lower() not in existing_keys and same and (
-                _is_generic(deal.get("round")) or any(_is_generic(d.get("round")) for d in same)):
-            if not _is_generic(deal.get("round")):
-                for d in same:
-                    if _is_generic(d.get("round")):
-                        d["round"] = deal["round"]
-            for d in same:
-                if deal.get("source_url") and not d.get("source_url"):
-                    d["source_url"] = deal["source_url"]
-            existing_keys.add(key.lower())
+        rows = [d for d in by_company.get(deal["company"], []) if same_round(d, deal)]
+        fresh = _entries(deal)
+        # The SEC hears of a share sale weeks before the papers do. Once the company announces
+        # the round, the filing's row has done its job: the same money, less well told.
+        sold = [d for d in by_company.get(deal["company"], []) if _from_filing(d) and _months_apart(d["date"], deal["date"]) <= SAME_MONTHS
+                and usd_millions(d["amount"]) and 0.5 * usd_millions(d["amount"]) <= (usd_millions(deal["amount"]) or 0)]
+        if sold and (not rows or rows == sold):
+            merged[:] = [d for d in merged if d not in sold]
+            by_company[deal["company"]] = [d for d in by_company[deal["company"]] if d not in sold]
+            rows = []
+        if not rows:
+            merged.extend(fresh)
+            by_company.setdefault(deal["company"], []).extend(fresh)
+            added += len(fresh)
             continue
-        if key.lower() not in existing_keys:
-            # Convert to DEAL_TRACKER format (one entry per investor)
-            if deal['investors']:
-                for i, investor in enumerate(deal['investors']):
-                    entry = {
-                        "company": deal["company"],
-                        "investor": investor,
-                        "amount": deal["amount"],
-                        "round": deal["round"],
-                        "date": deal["date"],
-                        "valuation": "",
-                        "leadOrParticipant": "lead" if i == 0 else "participant",
-                        # Kept so a bad attribution can be traced to its source.
-                        "headline": deal.get("headline", ""),
-                        "source_url": deal.get("source_url", ""),
-                    }
-                    merged.append(entry)
-                    added += 1
-            else:
-                entry = {
-                    "company": deal["company"],
-                    "investor": "Undisclosed",
-                    "amount": deal["amount"],
-                    "round": deal["round"],
-                    "date": deal["date"],
-                    "valuation": "",
-                    "leadOrParticipant": "lead",
-                    "headline": deal.get("headline", ""),
-                    "source_url": deal.get("source_url", ""),
-                }
-                merged.append(entry)
-                added += 1
-
-            existing_keys.add(key.lower())
-            by_loose.setdefault(_loose_key(deal), []).append(merged[-1])
+        for d in rows:
+            if _is_generic(d.get("round")) and not _is_generic(deal["round"]):
+                d["round"] = deal["round"]
+            for field in ("valuation", "source_url"):
+                if not d.get(field) and deal.get(field):
+                    d[field] = deal[field]
+            if not d.get("reported") and (deal.get("reported") or "")[:7] == d.get("date"):
+                d["reported"] = deal["reported"]
+        if deal.get("leads") and all(d.get("investor") in ("", None, "Undisclosed") for d in rows):
+            keep = {k: rows[0].get(k, "") for k in ("amount", "round", "date", "valuation", "headline", "source_url")}
+            rows[0].update(investor=fresh[0]["investor"], leadOrParticipant="lead")
+            more = [dict(e, **keep) for e in fresh[1:]]
+            merged.extend(more)
+            by_company[deal["company"]].extend(more)
+            added += len(more)
 
     return merged, added
 
@@ -1302,73 +1668,73 @@ def save_deals_json(deals):
     print(f"Saved {len(deals)} deals to {output_path}")
 
 
-def save_discovered_companies(articles):
-    """Extract and save unknown companies from funding articles for manual review."""
-    discoveries = []
-    seen_names = set()
-
-    for article in articles:
-        title = article.get("title", "")
-        desc = article.get("description", "")
-        full_text = f"{title} {desc}"
-
-        # Skip if we can match a known company
-        if match_company(full_text):
-            continue
-
-        # Must have a funding amount to be interesting
-        amount = parse_funding_amount(full_text)
-        if not amount:
-            continue
-
-        # Try to extract the company name from the headline
-        company_name = extract_unknown_company(title)
-        if not company_name or company_name.lower() in seen_names:
-            continue
-
-        seen_names.add(company_name.lower())
-
-        discoveries.append({
-            "name": company_name,
-            "amount": amount,
-            "round": parse_round_type(full_text) or "Funding Round",
-            "investors": match_investors(full_text),
-            "source": article.get("source", ""),
-            "date": _article_month(article.get("pubDate", "")),
-            "headline": title[:150],
-            "discoveredAt": datetime.now().strftime("%Y-%m-%d"),
-        })
-
-    if not discoveries:
-        print("No new unknown companies discovered")
-        return
-
-    # Load existing discoveries and merge (keep most recent per company)
-    discovery_path = DATA_DIR / "discovered_companies.json"
-    existing = []
-    if discovery_path.exists():
+def save_left_out(now):
+    """data/deals_left_out.json: headlines that name one of our companies and a sum but were kept off the list,
+    with the reason, for the last 60 days. The weekly check reads it, so a wrong refusal gets noticed."""
+    path = DATA_DIR / "deals_left_out.json"
+    kept = {}
+    if path.exists():
         try:
-            with open(discovery_path) as f:
-                existing = json.load(f)
-        except Exception:
-            existing = []
+            kept = {(d["company"], d["headline"]): d for d in json.loads(path.read_text())}
+        except Exception:                                    # noqa: BLE001
+            kept = {}
+    kept.update({(d["company"], d["headline"]): d for d in SKIPPED})
+    first = (now - timedelta(days=60)).strftime("%Y-%m-%d")
+    rows = sorted((d for d in kept.values() if d.get("date", "") >= first), key=lambda d: (d["date"], d["company"]), reverse=True)
+    path.write_text(json.dumps(rows, indent=1, ensure_ascii=False) + "\n")
+    print(f"Saved {len(rows)} left-out headlines to {path}")
 
-    existing_names = {d["name"].lower() for d in existing}
-    for d in discoveries:
-        if d["name"].lower() not in existing_names:
-            existing.append(d)
-            existing_names.add(d["name"].lower())
 
-    # Sort by discovery date, keep most recent 50
-    existing.sort(key=lambda d: d.get("discoveredAt", ""), reverse=True)
-    existing = existing[:50]
+DISCOVERED_KEPT = 300               # a year of headlines holds some 500 hard-tech raises at companies nobody has looked at
+DISCOVERED_DAYS = 120
 
-    with open(discovery_path, "w") as f:
-        json.dump(existing, f, indent=2)
 
-    print(f"Discovered {len(discoveries)} unknown companies (total queue: {len(existing)})")
-    for d in discoveries[:5]:
-        print(f"  NEW: {d['name']} — {d['amount']} {d['round']} ({d['source']})")
+def save_discovered_companies(articles, now=None):
+    """data/discovered_companies.json: companies in funding headlines that the database doesn't have.
+
+    The weekly candidate review reads it. Hard tech comes first, then the biggest raises.
+    A name is taken out once the database has the company."""
+    from headline_names import hard_tech, subject_name
+    now = now or datetime.now(timezone.utc)
+    path = DATA_DIR / "discovered_companies.json"
+    kept = {}
+    if path.exists():
+        try:
+            for d in json.loads(path.read_text()):
+                # Entries from before the names were read properly: "Three former Sequoia investors".
+                name = d["name"] if "hardTech" in d else subject_name(d.get("headline", ""))
+                if name:
+                    kept.setdefault(name.lower(), dict(d, name=name, hardTech=d.get("hardTech", hard_tech(d.get("headline", ""), "", d.get("source", "")))))
+        except Exception:                                    # noqa: BLE001
+            kept = {}
+    fresh = []
+    for article in articles:
+        title, desc = article.get("title", ""), article.get("description", "")
+        if article.get("roundup") or _not_a_round(title):
+            continue
+        amount, name = parse_funding_amount(title), subject_name(title)
+        if not amount or not name or match_company(title, desc) or match_company(name):
+            continue
+        old = kept.get(name.lower())
+        if old and (usd_millions(old.get("amount")) or 0) >= (usd_millions(amount) or 0):
+            continue
+        kept[name.lower()] = {
+            "name": name, "amount": amount, "round": parse_round_type(f"{title} {desc}") or "Funding Round",
+            "investors": match_investors(f"{title} {desc}"), "source": article.get("source", ""),
+            "date": _article_month(article.get("pubDate", "")), "headline": title[:150],
+            "link": source_link(article.get("link", "")), "hardTech": hard_tech(title, desc, article.get("source", "")),
+            "discoveredAt": (old or {}).get("discoveredAt") or now.strftime("%Y-%m-%d"),
+        }
+        if not old:
+            fresh.append(kept[name.lower()])
+
+    first = (now - timedelta(days=DISCOVERED_DAYS)).strftime("%Y-%m-%d")
+    rows = [d for d in kept.values() if d.get("discoveredAt", "") >= first and not match_company(d["name"])]
+    rows.sort(key=lambda d: (not d["hardTech"], -(usd_millions(d.get("amount")) or 0)))
+    path.write_text(json.dumps(rows[:DISCOVERED_KEPT], indent=1, ensure_ascii=False) + "\n")
+    print(f"Discovered {len(fresh)} unknown companies ({sum(d['hardTech'] for d in fresh)} hard tech); {min(len(rows), DISCOVERED_KEPT)} waiting for review")
+    for d in fresh[:8]:
+        print(f"  NEW: {d['name']}: {d['amount']} {d['round']} ({d['source']})")
 
 
 def _in_window(article, since, until):
@@ -1479,20 +1845,21 @@ def report_dry_run(new_deals, existing, status):
     DEAL_TRACKER already has it."""
     rounds = {}
     for d in new_deals:
-        r = rounds.setdefault(_loose_key(d), dict(d, sources=[]))
+        r = next((x for x in rounds.values() if same_round(x, d)), None)
+        if r is None:
+            r = rounds[len(rounds)] = dict(d, sources=[])
         if d["source"] not in r["sources"]:
             r["sources"].append(d["source"])
         if _is_generic(r["round"]) and not _is_generic(d["round"]):
             r["round"] = d["round"]
-    # What the real merge would append, on copies so no label is filled in.
-    merged, _ = deduplicate_deals([dict(e) for e in existing], new_deals)
-    fresh = {_loose_key(e) for e in merged[len(existing):]}
-    print(f"\nRounds credited to tracked companies: {len(rounds)} "
-          f"({len(set(rounds) & fresh)} not yet in DEAL_TRACKER)")
-    for r in sorted(rounds.values(), key=lambda r: (r["date"], r["company"])):
-        mark = "NEW" if _loose_key(r) in fresh else "known"
+    fresh = {k for k, r in rounds.items() if not any(same_round(e, r) for e in existing)}
+    print(f"\nRounds credited to tracked companies: {len(rounds)} ({len(fresh)} not yet in DEAL_TRACKER)")
+    for k, r in sorted(rounds.items(), key=lambda kr: (kr[1]["date"], kr[1]["company"])):
+        mark = "NEW" if k in fresh else "known"
         print(f"  [{mark:>5}] {r['date']}  {r['company']:<28} {r['amount']:>7} {r['round']:<14} "
               f"{', '.join(r['sources'])}")
+        if k in fresh and "leads" in r:
+            print(f"          led by {', '.join(r['leads']) or 'not said'}; valued at {r.get('valuation') or 'not said'}")
         print(f"          \"{r['headline']}\"")
     dead = [s for s in status if s["error"]]
     print(f"\nSources: {len(status)}, failed: {len(dead)}")
@@ -1540,33 +1907,38 @@ def main(argv=None):
 
     existing = load_existing_deals()
     new_deals = drop_restated_rounds(new_deals, existing)
-
     print(f"Extracted {len(new_deals)} deals from articles")
+
+    # 3. The story behind each round the list doesn't have yet: who led it, at what valuation,
+    #    and whether the headline's sum is the round.
+    new_deals = settle_new_rounds(new_deals, existing)
+
     if SKIPPED:
         seen_skips = {(s["company"], s["headline"]): s for s in SKIPPED}
-        print(f"Dropped {len(seen_skips)} deals at the attribution guards:")
+        print(f"Held back or corrected {len(seen_skips)} headlines:")
         for s in list(seen_skips.values())[:40]:
-            print(f"  SKIP {s['company']}: {s['reason']} — \"{s['headline']}\"")
+            print(f"  HELD {s['company']}: {s['reason']} — \"{s['headline']}\"")
 
     print(f"\nExisting deals in DEAL_TRACKER: {len(existing)}")
     if args.dry_run:
         report_dry_run(new_deals, existing, status)
         return
 
-    # 3. Discovery pipeline — log unknown companies for manual review
+    # 4. Discovery pipeline — log unknown companies for manual review
     print("\nRunning discovery pipeline...")
     save_discovered_companies(all_articles)
 
-    # 4. Merge with existing deals
+    # 5. Merge with existing deals
     merged, added = deduplicate_deals(existing, new_deals)
     print(f"New deals added: {added}")
     print(f"Total deals after merge: {len(merged)}")
 
-    # 5. Sort by date (most recent first)
-    merged.sort(key=lambda d: d.get("date", ""), reverse=True)
+    # 6. Sort by date (most recent first)
+    merged.sort(key=lambda d: d.get("reported") or d.get("date", ""), reverse=True)
 
-    # 6. Save
+    # 7. Save
     save_deals_json(merged)
+    save_left_out(now)
     save_source_status(status, since, until)
 
     # Summary
@@ -1582,4 +1954,6 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    main()
+    # headline_names.py reads this file's patterns: run the module it imports, not a second copy.
+    import fetch_deals
+    fetch_deals.main()

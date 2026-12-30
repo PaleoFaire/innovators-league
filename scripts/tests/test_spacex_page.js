@@ -1,11 +1,10 @@
 #!/usr/bin/env node
 /*
- * Tests for the SpaceX alumni page: the list in data.js, the shared page script
- * (sector-landing.js), the "Founded by ex-SpaceX" filter, and links that carry a filter.
+ * Tests for the pages that show part of the database: the sector pages, SpaceX alumni and Exit Watch.
+ * They cover the ex-SpaceX list in data.js, the list of where founders worked before
+ * (scripts/build_founders_from.js), and the part of the database each page asks directory.js for.
  *
  *     node scripts/tests/test_spacex_page.js
- *
- * No browser: the page script runs against a few stand-in elements.
  */
 'use strict';
 const assert = require('assert');
@@ -15,49 +14,26 @@ const vm = require('vm');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const D = require(path.join(ROOT, 'directory.js'));
+const FROM = require(path.join(ROOT, 'scripts', 'build_founders_from.js'));
 
 let passed = 0;
 function test(name, fn) {
   try { fn(); passed++; } catch (e) { console.error('FAIL ' + name + '\n  ' + e.message); process.exitCode = 1; }
 }
 
-const DATA = read('data.js');
-const PAGE = read('sector-landing.js');
-const UTILS = read('utils.js');
+const data = vm.createContext({ console, window: {} });
+vm.runInContext(read('data.js') + '\n;window.C = COMPANIES; window.N = FOUNDER_MAFIAS;', data);
+const COMPANIES = Array.from(data.window.C), NETWORKS = data.window.N;
+const list = Array.from(NETWORKS['SpaceX Mafia'].companies);
+const PAGES = ['defense.html', 'nuclear.html', 'space.html', 'reindustrialize.html', 'spacex-alumni.html', 'exitwatch.html'];
+const asks = file => vm.runInNewContext('(' + read(file).match(/Directory\.start\((\{[\s\S]*?\})\);/)[1] + ')');
+const names = part => part.companies.map(c => c.name).sort();
 
-// Run data.js and the page script with one page's settings; return what it drew.
-function draw(config, data) {
-  const els = {};
-  ['sl-stats', 'sl-grid', 'sl-count'].forEach(id => { els[id] = { innerHTML: '', textContent: '' }; });
-  const ctx = {
-    console, IL: {}, setTimeout() {},
-    document: {
-      readyState: 'complete', title: 't', addEventListener() {}, querySelectorAll: () => [],
-      getElementById: id => els[id] || null,
-      createElement: () => ({ setAttribute() {} }),
-      head: { appendChild(s) { els.jsonld = s.textContent; } }
-    }
-  };
-  ctx.window = { IL_SECTOR_CONFIG: config, addEventListener() {} };
-  vm.createContext(ctx);
-  vm.runInContext(UTILS, ctx);
-  vm.runInContext((data === undefined ? DATA : data)
-    + '\n;IL.C = COMPANIES; IL.N = (typeof FOUNDER_MAFIAS !== "undefined") ? FOUNDER_MAFIAS : null;', ctx);
-  vm.runInContext(PAGE, ctx);
-  return { grid: els['sl-grid'].innerHTML, count: els['sl-count'].textContent, stats: els['sl-stats'].innerHTML, jsonld: els.jsonld, C: ctx.IL.C, N: ctx.IL.N };
-}
-const cards = html => (html.match(/class="sl-card"/g) || []).length;
-
-const html = read('spacex-alumni.html');
-const cfg = vm.runInNewContext('(' + html.match(/window\.IL_SECTOR_CONFIG = (\{[\s\S]*?\});/)[1] + ')');
-const page = draw(cfg);
-const list = page.N['SpaceX Mafia'].companies;
-
-test('every company on the list is in the database once, with a founder named', () => {
-  const names = new Set(page.C.map(c => c.name));
-  const seen = new Set();
+test('every company on the ex-SpaceX list is in the database once, with a founder named', () => {
+  const here = new Set(COMPANIES.map(c => c.name)), seen = new Set();
   for (const m of list) {
-    assert.ok(names.has(m.company), m.company + ' is not in the database');
+    assert.ok(here.has(m.company), m.company + ' is not in the database');
     assert.ok(!seen.has(m.company), m.company + ' is listed twice');
     seen.add(m.company);
     assert.ok(/^\S+ \S+/.test(m.founders), m.company + ' has no founder');
@@ -67,105 +43,62 @@ test('every company on the list is in the database once, with a founder named', 
 });
 
 test('the founder named on the list is a founder in the company record', () => {
-  const by = new Map(page.C.map(c => [c.name, c]));
-  const missing = Array.from(list).filter(m => {
+  const by = new Map(COMPANIES.map(c => [c.name, c]));
+  const missing = list.filter(m => {
     const surname = m.founders.split(/[(;]/)[0].trim().split(/\s+/).pop().toLowerCase();
     return !(by.get(m.company).founder || '').toLowerCase().includes(surname);
   }).map(m => m.company);
   assert.deepStrictEqual(missing, []);
 });
 
-test('the page draws one card per company, each with its founder line', () => {
-  assert.strictEqual(cards(page.grid), list.length);
-  assert.strictEqual(page.count, String(list.length));
-  assert.strictEqual((page.grid.match(/<strong>Ex-SpaceX:<\/strong>/g) || []).length, list.length);
-  assert.ok(page.grid.includes('Tom Mueller (SpaceX employee #1'));
-  assert.strictEqual(JSON.parse(page.jsonld).numberOfItems, list.length);
-});
-
-test('it groups by sector, not subsector', () => {
-  const heads = (page.grid.match(/class="sl-subsector-head"/g) || []).length;
-  const sectors = new Set(page.C.filter(c => list.some(m => m.company === c.name)).map(c => c.sector));
-  assert.strictEqual(heads, sectors.size);
-  assert.ok(page.grid.includes('Nuclear Energy</span>'));
-});
-
-test('an unknown network shows nothing, never the whole database', () => {
-  const out = draw({ network: 'No Such Network' });
-  assert.strictEqual(cards(out.grid), 0);
-  assert.strictEqual(out.count, '0');
-});
-
-test('the four sector pages still work and carry no founder line', () => {
-  for (const f of ['defense.html', 'nuclear.html', 'space.html', 'reindustrialize.html']) {
-    const c = vm.runInNewContext('(' + read(f).match(/window\.IL_SECTOR_CONFIG = (\{[\s\S]*?\});/)[1] + ')');
-    const out = draw(c);
-    const want = new Set(c.sectors || c.sectorWhitelist);
-    assert.strictEqual(cards(out.grid), out.C.filter(x => want.has(x.sector)).length, f);
-    assert.ok(!out.grid.includes('sl-card-note'), f);
+test('each page asks for sectors, a list or founders that exist, and shows a real part of the database', () => {
+  const sectors = new Set(COMPANIES.map(c => c.sector)), founders = FROM.build(COMPANIES, NETWORKS);
+  for (const file of PAGES) {
+    const base = asks(file), part = D.partOf(COMPANIES, base, NETWORKS, founders);
+    (base.sectors || []).forEach(s => assert.ok(sectors.has(s), file + ' asks for the sector ' + s));
+    assert.ok(base.title && D.VIEWS.some(v => v[0] === base.view), file + ' has no title or an unknown view');
+    assert.ok(part.companies.length >= 50 && part.companies.length < COMPANIES.length, file + ' shows ' + part.companies.length);
+    if (base.sectors) assert.strictEqual(part.companies.length, COMPANIES.filter(c => base.sectors.includes(c.sector)).length, file);
+    else part.companies.forEach(c => assert.ok(part.notes.get(c.name), file + ' has no founder line for ' + c.name));
   }
 });
 
-test('text from the list is escaped', () => {
-  const out = draw({ network: 'N', networkLabel: 'Ex <b>' },
-    'const COMPANIES=[{name:"A",sector:"S",description:"d"}];const FOUNDER_MAFIAS={N:{companies:[{company:"A",founders:"X <img src=x>"}]}};');
-  assert.ok(out.grid.includes('X &lt;img src=x&gt;') && out.grid.includes('Ex &lt;b&gt;'));
-  assert.ok(!out.grid.includes('<img'));
+test('the SpaceX page is the list, one row a company', () => {
+  const part = D.partOf(COMPANIES, asks('spacex-alumni.html'), NETWORKS, []);
+  assert.deepStrictEqual(names(part), list.map(m => m.company).sort());
+  assert.ok(/SpaceX employee #1/.test(part.notes.get('Impulse Space')));
 });
 
-test('the database menu offers the filter and both the list and the export use it', () => {
-  assert.ok(read('companies.html').includes('<option value="spacexAlumni">'));
-  const app = read('app.js');
-  assert.strictEqual((app.match(/special === 'spacexAlumni'/g) || []).length, 2);
-  const fn = app.match(/function getFounderNetworkSet[\s\S]*?\n\}/)[0];
-  const ctx = { FOUNDER_MAFIAS: { N: { companies: [{ company: 'A' }, { company: 'B' }] } } };
-  vm.createContext(ctx);
-  assert.deepStrictEqual(Array.from(vm.runInContext(fn + ';[...getFounderNetworkSet("N")]', ctx)), ['A', 'B']);
-  assert.strictEqual(vm.runInContext('getFounderNetworkSet("missing").size', ctx), 0);
+test('an unknown network shows nothing, never the whole database', () => {
+  assert.strictEqual(D.partOf(COMPANIES, { network: 'No Such Network' }, NETWORKS, []).companies.length, 0);
+  assert.strictEqual(D.partOf(COMPANIES, { founders: true }, NETWORKS, null).companies.length, 0);
 });
 
-// The company list draws when it scrolls into view, after the menus are filled. A filter in the
-// link has to survive that first draw.
-function firstDraw(search, typed) {
-  const app = read('app.js');
-  const src = app.slice(app.indexOf('const LINK_FILTERS'), app.indexOf('// ─── SCROLL ANIMATIONS ───'));
-  const log = [];
-  const menu = values => ({ value: 'all', options: ['all'].concat(values).map(v => ({ value: v })), dispatchEvent(e) { log.push('sector menu ' + e.type); } });
-  const els = {
-    'sector-filter': menu(['Nuclear Energy']), 'country-filter': menu(['Germany']), 'state-filter': menu(['CA']),
-    'special-filter': menu(['spacexAlumni']), 'search-input': { value: typed || '' }
-  };
-  const ctx = {
-    URLSearchParams, setTimeout() {}, Event: function (t) { this.type = t; }, COMPANIES: ['everything'],
-    window: { location: { search } }, document: { getElementById: id => els[id] || null },
-    openCompanyModal() {}, updateStateFilterVisibility() { log.push('state menu'); },
-    applyFilters() { log.push('filtered'); }, renderCompanies(c) { log.push('drew ' + c[0]); }
-  };
-  vm.createContext(ctx);
-  vm.runInContext(src + ';initURLState();renderFirstCompanies();', ctx);
-  return { log, values: Object.fromEntries(Object.entries(els).map(([k, v]) => [k, v.value])) };
-}
-
-test('a filter in the link survives the first draw', () => {
-  let r = firstDraw('?special=spacexAlumni');
-  assert.deepStrictEqual(r.log, ['filtered']);
-  assert.strictEqual(r.values['special-filter'], 'spacexAlumni');
-  r = firstDraw('?sector=Nuclear%20Energy&q=fusion');
-  assert.deepStrictEqual(r.log, ['sector menu change']);       // that handler filters too
-  assert.strictEqual(r.values['search-input'], 'fusion');
-  r = firstDraw('?country=Germany');
-  assert.deepStrictEqual(r.log, ['state menu', 'filtered']);
+test('founder lines are escaped on the page', () => {
+  const code = read('directory.js');
+  assert.ok(/const note = row => .*html\(said\(row\)\);/.test(code), 'the founder line is not escaped');
+  assert.ok(!/\+ (?:said\(row\)|row\.note) \+/.test(code), 'the founder line is written raw somewhere');
 });
 
-test('no filter, or one the menu does not offer, shows everything', () => {
-  assert.deepStrictEqual(firstDraw('').log, ['drew everything']);
-  const r = firstDraw('?sector=Nonsense&special=zzz');
-  assert.deepStrictEqual(r.log, ['drew everything']);
-  assert.strictEqual(r.values['sector-filter'], 'all');
+test('data/founders_from.js is up to date with the records', () => {
+  const page = vm.createContext({});
+  vm.runInContext(read('data/founders_from.js') + '\n;this.out = FOUNDERS_FROM;', page);
+  assert.strictEqual(JSON.stringify(page.out), JSON.stringify(FROM.build(COMPANIES, NETWORKS)), 'run node scripts/build_founders_from.js');
 });
 
-test('a search typed before the list loads is kept', () => {
-  assert.deepStrictEqual(firstDraw('', 'helion').log, ['filtered']);
+test('where a founder worked: a job counts, a name on its own does not', () => {
+  const rx = key => FROM.PLACES.find(p => p[0] === key)[2];
+  assert.deepStrictEqual(FROM.read('Ann Lee (ex-Tesla, Apple); Bo Ray (Stanford)', rx('tesla')), ['Ann Lee (ex-Tesla, Apple)']);
+  assert.deepStrictEqual(FROM.read('Ann Lee (former NASA engineer), Bo Ray (MIT)', rx('nasa')), ['Ann Lee (former NASA engineer)']);
+  assert.deepStrictEqual(FROM.read('Ann Lee (backed by Nvidia)', rx('nvidia')), []);
+  assert.deepStrictEqual(FROM.read('Ann Lee (won a NASA contract)', rx('nasa')), []);
+  assert.deepStrictEqual(FROM.read('Ann Lee (NASA intern)', rx('nasa')), []);
+  assert.deepStrictEqual(FROM.people('Ann Lee (ex-Tesla, Apple), Bo Ray (MIT)'), ['Ann Lee (ex-Tesla, Apple)', 'Bo Ray (MIT)']);
+});
+
+test('nobody is on the list who only won a contest, was incubated or left to join', () => {
+  FROM.build(COMPANIES, NETWORKS).forEach(place => place.companies.forEach(([company, who]) =>
+    assert.ok(!/challenge winner|not a founder|incubated|left to join/i.test(who), place.name + ': ' + company + ', ' + who)));
 });
 
 console.log(passed + ' passed');

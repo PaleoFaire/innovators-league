@@ -40,7 +40,7 @@ def results_day(row):
         days = (yfinance.Ticker(symbol).calendar or {}).get("Earnings Date") or []
     except Exception:                                   # one company without an answer must not stop the rest
         days = []
-    return {"kind": "results", "label": "RESULTS", "company": name, "sector": sector, "date": str(days[0]), "headline": "is expected to report results",
+    return {"kind": "results", "label": "Results", "company": name, "sector": sector, "date": str(days[0]), "headline": "is expected to report results",
             "source": "Yahoo Finance", "url": f"https://finance.yahoo.com/quote/{symbol}"} if days else None
 
 
@@ -64,21 +64,21 @@ def build(today, last=(), with_results=True):
         launcher, owner = r["trackedCompany"], r["owner"]
         if (launcher or owner) and not r["outcome"]:
             carried = owner and owner != launcher
-            add("launch", "LAUNCH", owner or launcher, r["date"], (f"is due to launch {r['payload']} on {launcher or r['provider']}’s {r['vehicle']}" if carried else f"plans to launch {r['payload']} on {r['vehicle']}"),
+            add("launch", "Launch", owner or launcher, r["date"], (f"is due to launch {r['payload']} on {launcher or r['provider']}’s {r['vehicle']}" if carried else f"plans to launch {r['payload']} on {r['vehicle']}"),
                 r["pad"], "The Space Devs", when=r["when"], also=launcher if carried else "")
     for r in load("clinical_trials_active.json"):
         if r["status"] in RUNNING and r["company"] in sector_of and r["completionDate"]:
             people = f", {r['enrollment']:,} patients" if r.get("enrollment") else ""
-            add("trial", "TRIAL", r["company"], r["completionDate"], "is due to finish a trial", f"{r['title']}. {RUNNING[r['status']]}{people}.", "ClinicalTrials.gov", r["url"])
+            add("trial", "Trial", r["company"], r["completionDate"], "is due to finish a trial", f"{r['title']}. {RUNNING[r['status']]}{people}.", "ClinicalTrials.gov", r["url"])
     for r in load("going_public.json"):
         if r.get("next") and r["company"] in sector_of:
-            add("listing", "LISTING", r["company"], r["next"], r["nextWords"], r["status"] + ".", r["source"], r["url"])
+            add("listing", "Listing", r["company"], r["next"], r["nextWords"], r["status"] + ".", r["source"], r["url"])
     for r in load("federal_register_auto.js"):
         if r.get("commentsClose"):
-            add("rule", "RULE", "", r["commentsClose"], "Last day to comment: " + r["title"], r["summary"], r["agencies"] + ", Federal Register", r["url"], SUBJECT_SECTOR.get(r["sectors"].split(", ")[0], ""))
+            add("rule", "Federal rule", "", r["commentsClose"], "Last day to comment: " + r["title"], r["summary"], r["agencies"] + ", Federal Register", r["url"], SUBJECT_SECTOR.get(r["sectors"].split(", ")[0], ""))
     for r in load("events.json"):
         ends = datetime.strptime(r["ends"], "%Y-%m-%d")
-        add("event", "EVENT", "", r["date"], f"{r['name']}, {r['place']}", f"To {ends:%B} {ends.day}.", "Organiser", r["url"], r["sector"], ends=r["ends"])
+        add("event", "Conference", "", r["date"], f"{r['name']}, {r['place']}", f"To {ends:%B} {ends.day}.", "Organiser", r["url"], r["sector"], ends=r["ends"])
     if with_results:
         out += results(last)
 

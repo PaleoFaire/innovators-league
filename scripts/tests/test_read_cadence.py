@@ -121,7 +121,7 @@ class TheSiteSaysOnceADay(unittest.TestCase):
 
     def test_the_jobs_page_says_once_a_day(self):
         self.assertIn("The board refreshes once a day.", read("jobs.html"))
-        self.assertIn("Updated once a day.", read("jobs.html"))
+        self.assertIn("read from their own job boards once a day.", read("jobs.html"))
         self.assertIn("We read this employer’s job board once a day.", read("jobs.js"))
 
     def test_first_seen_is_the_day_we_saw_it(self):

@@ -36,9 +36,9 @@
 
 /* ─── FILTERS ─────────────────────────────────────────────────────────────── */
 .customers-filters-wrap {
-  max-width: 1200px;
-  margin: 24px auto 0;
-  padding: 0 24px 16px;
+  max-width: var(--page-width, var(--max-content-width));
+  margin: 20px auto 0;
+  padding: 0 var(--gutter) 16px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
@@ -103,9 +103,11 @@
 
 /* ─── MAIN ────────────────────────────────────────────────────────────────── */
 .customers-main {
-  max-width: 1200px;
-  margin: 28px auto 72px;
-  padding: 0 24px;
+  max-width: var(--page-width, var(--max-content-width));
+  margin: 20px auto 64px;
+  padding: 0 var(--gutter);
+}
+.customers-main .page-stats { margin: 0 0 20px;
 }
 
 /* ─── STATS BAR ───────────────────────────────────────────────────────────── */

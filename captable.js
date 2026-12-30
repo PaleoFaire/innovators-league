@@ -1,6 +1,6 @@
-// ─── Cap Table Intelligence ───
-// Estimates ownership, dilution, and investor stakes from funding data
-// Data sources: COMPANIES, FUNDING_TRACKER (from data.js)
+// ─── CAP TABLES (captable.html) ───
+// A company's rounds and backers from our records, and the rule of thumb for who usually holds what at its stage.
+// Private companies don't publish the real split.
 
 document.addEventListener('DOMContentLoaded', function() {
   initMobileMenu();
@@ -14,6 +14,8 @@ document.addEventListener('DOMContentLoaded', function() {
     return;
   }
 
+  // The address may carry the name, the name in small letters or the company's own address: "castelion".
+  if (preselected) preselected = companyOfRecord(preselected) || slugToCompanyName(preselected) || preselected;
   initCompanySelector(preselected);
 
   if (preselected) {
@@ -21,50 +23,6 @@ document.addEventListener('DOMContentLoaded', function() {
     if (company) renderCapTable(company);
   }
 });
-
-function initMobileMenu() {
-  var btn = document.querySelector('.mobile-menu-btn');
-  var links = document.querySelector('.nav-links');
-  if (btn && links) {
-    btn.addEventListener('click', function() {
-      links.classList.toggle('open');
-      btn.classList.toggle('open');
-    });
-  }
-}
-
-function debounce(fn, wait) {
-  var t;
-  return function() {
-    var ctx = this, args = arguments;
-    clearTimeout(t);
-    t = setTimeout(function() { fn.apply(ctx, args); }, wait);
-  };
-}
-
-function escapeHtml(str) {
-  if (str == null) return '';
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
-}
-
-function formatDateAbsolute(dateStr) {
-  if (!dateStr) return '—';
-  // Handle YYYY-MM or YYYY-MM-DD formats
-  var parts = String(dateStr).split('-');
-  var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  if (parts.length >= 2) {
-    var m = parseInt(parts[1], 10);
-    if (m >= 1 && m <= 12) {
-      return months[m-1] + ' ' + parts[0];
-    }
-  }
-  return dateStr;
-}
 
 function initCompanySelector(initial) {
   var input = document.getElementById('captable-company-input');
@@ -122,27 +80,9 @@ function renderCapTable(company) {
   var container = document.getElementById('captable-content');
   if (!container) return;
 
-  // Pull funding data from FUNDING_TRACKER if present
-  var tracker = null;
-  if (typeof FUNDING_TRACKER !== 'undefined') {
-    tracker = FUNDING_TRACKER.find(function(f) {
-      return f.company === company.name;
-    });
-  }
+  var rounds = roundsOf(company);
 
-  // Synthesize "rounds" from the latest round + inferred prior rounds for the timeline
-  var rounds = buildRoundsTimeline(company, tracker);
-
-  // Canonical first, tracker only as a fallback.
-  //
-  // This used to prefer FUNDING_TRACKER, which is computed from parsed news
-  // wires, over the curated company record — so Anduril's cap table read
-  // "TOTAL RAISED $700M+" against a verified $11B+, because the tracker had
-  // accumulated a single misparsed row. The company record is the one that
-  // goes through fact-checking; the tracker is a signal layer and is only
-  // useful here when we hold no canonical figure at all.
-  var totalRaisedDisplay = company.totalRaised || (tracker && tracker.totalRaised) || 'Undisclosed';
-  var valuationDisplay = company.valuation || (tracker && tracker.valuation) || 'Undisclosed';
+  var totalRaisedDisplay = company.totalRaised || 'Undisclosed', valuationDisplay = company.valuation || 'Undisclosed';
 
   var html = '';
 
@@ -153,14 +93,14 @@ function renderCapTable(company) {
   html += '<h2 class="captable-company-name">' + escapeHtml(company.name) + '</h2>';
   if (company.sector) html += '<div class="captable-sector-tag">' + escapeHtml(company.sector) + '</div>';
   html += '</div>';
-  html += '<a class="captable-profile-link" href="company.html?c=' + encodeURIComponent(company.name) + '">View Full Profile &rarr;</a>';
+  html += '<a class="captable-profile-link" href="company.html?c=' + encodeURIComponent(company.name) + '">Open its page</a>';
   html += '</div>';
 
   // Stat tiles — only render tiles that have real values (no "—" placeholders).
   // Empty-UI rule: never ship a stat card with no data.
   html += '<div class="captable-stats">';
   if (totalRaisedDisplay && totalRaisedDisplay !== 'Undisclosed' && totalRaisedDisplay !== '—') {
-    html += statCard('Total Raised', totalRaisedDisplay);
+    html += statCard('Money raised', totalRaisedDisplay);
   }
   if (company.fundingStage) {
     html += statCard('Stage', company.fundingStage);
@@ -176,97 +116,59 @@ function renderCapTable(company) {
 
   // Rounds timeline
   html += '<div class="captable-section">';
-  html += '<h3 class="captable-section-title">Funding Rounds</h3>';
+  html += '<h3 class="captable-section-title">Rounds on record</h3>';
   if (rounds.length) {
     html += '<div class="rounds-timeline">';
     rounds.forEach(function(r, idx) {
-      html += '<div class="round-item' + (r.latest ? ' round-item-latest' : '') + '">';
-      html += '<div class="round-index">' + (idx + 1) + '</div>';
-      html += '<div class="round-body">';
-      html += '<div class="round-stage">' + escapeHtml(r.stage || 'Round') + (r.latest ? ' <span class="round-latest-tag">LATEST</span>' : '') + '</div>';
-      html += '<div class="round-meta">';
-      if (r.amount) html += '<span class="round-amount">' + escapeHtml(r.amount) + '</span>';
-      if (r.date) html += '<span class="round-date">' + formatDateAbsolute(r.date) + '</span>';
-      html += '</div>';
-      if (r.investors && r.investors.length) {
-        html += '<div class="round-investors">';
-        r.investors.forEach(function(inv) {
-          html += '<span class="investor-chip">' + escapeHtml(inv) + '</span>';
-        });
-        html += '</div>';
-      }
-      if (!r.confirmed) {
-        html += '<div class="round-inferred">Inferred from stage progression</div>';
-      }
-      html += '</div>';
-      html += '</div>';
+      var source = r.source || (r.url ? siteName(r.url) : '');
+      html += '<div class="round-item' + (idx ? '' : ' round-item-latest') + '">' +
+        '<div class="round-index">' + (rounds.length - idx) + '</div>' +
+        '<div class="round-body">' +
+        '<div class="round-stage">' + escapeHtml(r.name) + (idx ? '' : ' <span class="round-latest-tag">Latest</span>') + '</div>' +
+        '<div class="round-meta">' + (r.amount ? '<span class="round-amount">' + escapeHtml(r.amount) + '</span>' : '') +
+          (r.valuation ? '<span>at ' + escapeHtml(r.valuation) + '</span>' : '') +
+          '<span class="round-date">' + escapeHtml(formatDateAbsolute(r.day || r.date)) + '</span>' +
+          (r.url ? '<a href="' + escapeAttr(sanitizeUrl(r.url)) + '" target="_blank" rel="noopener">' + escapeHtml(source.replace(/, checked .*$/, '')) + '</a>' : '') + '</div>' +
+        '<div class="round-investors">' + r.leads.map(function(name) { return '<span class="investor-chip">' + escapeHtml(name) + ' led</span>'; })
+          .concat(r.others.map(function(name) { return '<span class="investor-chip">' + escapeHtml(name) + '</span>'; })).join('') + '</div>' +
+        '</div></div>';
     });
     html += '</div>';
   } else {
-    html += '<p class="captable-empty-state">No detailed round data available. Check SEC filings for Form D and D/A filings, or the company\'s investor relations page.</p>';
+    html += '<p class="captable-empty-state">We hold no round for it since December 2025. The total above is from its record.</p>';
   }
   html += '</div>';
 
-  // Estimated ownership model
-  html += '<div class="captable-section">';
-  html += '<h3 class="captable-section-title">Estimated Ownership Model</h3>';
-  html += '<p class="model-note"><span class="warn-icon">&#9888;</span> This is a <strong>MODEL</strong> based on typical frontier tech cap tables at this stage. Actual ownership requires SEC Form D or direct company disclosure.</p>';
+  // The usual split, only for a stage that has one
+  var split = usualSplit(company), now = split[split.length - 1];
+  if (now) {
+    html += '<div class="captable-section">' +
+      '<h3 class="captable-section-title">The usual split after a ' + escapeHtml(now[0]) + '</h3>' +
+      '<p class="model-note">A rule of thumb, the same for every company at this stage. It is not ' + escapeHtml(company.name) + '\u2019s own cap table, which is private.</p>' +
+      '<div class="ownership-chart">' + [['Founders and first staff', now[1], '#FF6B2C'], ['Investors', now[2], '#60a5fa'], ['Staff share options', now[3], '#22c55e']].map(function(row) {
+        return '<div class="ownership-row"><div class="ownership-label">' + row[0] + '</div>' +
+          '<div class="ownership-bar-container"><div class="ownership-bar" style="width:' + row[1] + '%;background:' + row[2] + ';"></div></div>' +
+          '<div class="ownership-percent">' + row[1] + '%</div></div>';
+      }).join('') + '</div>' +
+      (split.length > 1 ? '<h4 class="captable-subtitle">How the founders\u2019 share usually falls</h4><div class="dilution-chart">' + split.map(function(row) {
+        return '<div class="dilution-point' + (row === now ? ' dilution-current' : '') + '"><div class="dilution-bar" style="height:' + (row[1] * 0.9) + 'px;"></div>' +
+          '<div class="dilution-stage">' + row[0] + '</div><div class="dilution-pct">' + row[1] + '%</div></div>';
+      }).join('') + '</div>' : '') +
+    '</div>';
+  }
 
-  var estimates = estimateCapTable(company, rounds);
-  html += '<div class="ownership-chart">';
-  estimates.forEach(function(e) {
-    html += '<div class="ownership-row">';
-    html += '<div class="ownership-label">' + escapeHtml(e.category) + '</div>';
-    html += '<div class="ownership-bar-container">';
-    html += '<div class="ownership-bar" style="width:' + e.percent + '%;background:' + e.color + ';"></div>';
-    html += '</div>';
-    html += '<div class="ownership-percent">' + e.percent + '%</div>';
-    html += '</div>';
+  // Everyone its record or our rounds name, each firm once: "a16z", "Andreessen Horowitz" and
+  // "Andreessen Horowitz (co-lead, Series C)" are one. A firm with a page here links to it.
+  var seen = {}, backers = [];
+  (company.investors || []).concat([].concat.apply([], rounds.map(function(r) { return r.leads.concat(r.others); }))).forEach(function(name) {
+    var plain = String(name).replace(/\s*\([^()]*\)\s*$/, ''), key = investorKeyOf(plain) || plain.toLowerCase(), firm = INVESTOR_INDEX.get(key);
+    if (!plain || plain === 'Undisclosed' || seen[key]) return;
+    seen[key] = true;
+    backers.push(firm && !INVESTORS_NOT_LISTED.has(key) ? '<a class="investor-tag" href="investor-firm.html?firm=' + encodeURIComponent(key).replace(/%20/g, '+') + '">' + escapeHtml(firm.name) + '</a>' : '<span class="investor-tag">' + escapeHtml(plain) + '</span>');
   });
-  html += '</div>';
-
-  // Dilution over time
-  html += '<h4 class="captable-subtitle">Founder Dilution Curve</h4>';
-  html += '<div class="dilution-chart">';
-  var dilutionStages = buildDilutionCurve(company);
-  dilutionStages.forEach(function(d) {
-    html += '<div class="dilution-point' + (d.current ? ' dilution-current' : '') + '">';
-    html += '<div class="dilution-bar" style="height:' + (d.founders * 0.9) + 'px;"></div>';
-    html += '<div class="dilution-stage">' + escapeHtml(d.stage) + '</div>';
-    html += '<div class="dilution-pct">' + d.founders + '%</div>';
-    html += '</div>';
-  });
-  html += '</div>';
-  html += '</div>';
-
-  // Known investors from database
-  var knownInvestors = [];
-  if (company.investors && company.investors.length) {
-    knownInvestors = company.investors.slice();
+  if (backers.length) {
+    html += '<div class="captable-section"><h3 class="captable-section-title">Backers</h3><div class="investors-tags">' + backers.join('') + '</div></div>';
   }
-  if (tracker && tracker.leadInvestors) {
-    tracker.leadInvestors.forEach(function(inv) {
-      if (inv && inv !== 'Undisclosed' && knownInvestors.indexOf(inv) === -1) {
-        knownInvestors.push(inv);
-      }
-    });
-  }
-
-  if (knownInvestors.length) {
-    html += '<div class="captable-section">';
-    html += '<h3 class="captable-section-title">Known Investors</h3>';
-    html += '<div class="investors-tags">';
-    knownInvestors.forEach(function(inv) {
-      html += '<span class="investor-tag">' + escapeHtml(inv) + '</span>';
-    });
-    html += '</div>';
-    html += '</div>';
-  }
-
-  // Disclosure
-  html += '<div class="captable-disclosure">';
-  html += '<strong>Methodology.</strong> Cap table estimates use typical dilution patterns for frontier tech companies at each funding stage. Founder ownership assumes a standard 10&ndash;13% option pool refresh per round and typical investor dilution of 18&ndash;22% per priced round. Results are directional &mdash; consult Form D filings or direct disclosures for precise figures.';
-  html += '</div>';
 
   container.innerHTML = html;
 }
@@ -278,107 +180,20 @@ function statCard(label, value) {
     '</div>';
 }
 
-// Build a funding-rounds timeline from real data sources only.
-// Previously this synthesized empty rows for every stage Pre-Seed →
-// current, then labeled them "Inferred from stage progression" — which
-// looked unprofessional (8 rows of "—  —"). New rule: only return rounds
-// with REAL confirmed data. If the company has no per-round detail,
-// return an empty list so the caller can render the helpful empty state.
-function buildRoundsTimeline(company, tracker) {
-  var rounds = [];
-  if (!tracker) return rounds;
-
-  // Latest round — always emit if we have ANY data point on it
-  if (tracker.lastRoundAmount || tracker.lastRoundDate || (tracker.leadInvestors && tracker.leadInvestors.length)) {
-    rounds.push({
-      stage: tracker.lastRound || company.fundingStage || 'Round',
-      amount: tracker.lastRoundAmount || '',
-      date: tracker.lastRoundDate || '',
-      investors: (tracker.leadInvestors || []).filter(function(i) { return i && i !== 'Undisclosed'; }),
-      latest: true,
-      confirmed: true
-    });
-  }
-
-  // Historical rounds — only if tracker has explicit `priorRounds` array.
-  // (Future enhancement: populate priorRounds from a manual + Crunchbase
-  // scrape for the IL30. For now this gracefully handles companies that
-  // already have per-round data.)
-  if (tracker.priorRounds && tracker.priorRounds.length) {
-    tracker.priorRounds.forEach(function(r) {
-      if (r.amount || r.date || (r.investors && r.investors.length)) {
-        rounds.unshift({
-          stage: r.stage || 'Round',
-          amount: r.amount || '',
-          date: r.date || '',
-          investors: r.investors || [],
-          latest: false,
-          confirmed: true
-        });
-      }
-    });
-  }
-
-  return rounds;
+// The rounds on our list (rounds.html), newest first: who led, who joined and where it was reported.
+function roundsOf(company) {
+  return roundsFromRows((typeof DEAL_TRACKER !== 'undefined' ? DEAL_TRACKER : []).filter(function(d) { return d.company === company.name; }));
 }
 
-function parseRaised(str) {
-  if (!str) return 0;
-  var match = String(str).match(/\$?([0-9.]+)\s*(M|B|million|billion|K|thousand)?/i);
-  if (!match) return 0;
-  var num = parseFloat(match[1]);
-  var unit = (match[2] || '').toLowerCase();
-  if (unit.charAt(0) === 'b') return num * 1000;
-  if (unit.charAt(0) === 'k') return num / 1000;
-  return num; // default M
-}
+// What founders, investors and staff usually hold after each round: a rule of thumb for young technology companies.
+var USUAL_SPLIT = [
+  ['Pre-Seed', 82, 10, 8], ['Seed', 70, 20, 10], ['Series A', 55, 32, 13], ['Series B', 42, 45, 13], ['Series C', 32, 55, 13],
+  ['Series D', 25, 62, 13], ['Series E', 20, 67, 13], ['Series F', 17, 70, 13], ['Series G', 15, 72, 13]
+];
 
-function estimateCapTable(company, rounds) {
-  var stage = (company.fundingStage || '').toLowerCase().trim();
-
-  // Typical ownership breakdown by stage (frontier tech averages)
-  var defaults = {
-    'pre-seed': { founders: 82, investors: 10, esop: 8 },
-    'seed':     { founders: 70, investors: 20, esop: 10 },
-    'series a': { founders: 55, investors: 32, esop: 13 },
-    'series b': { founders: 42, investors: 45, esop: 13 },
-    'series c': { founders: 32, investors: 55, esop: 13 },
-    'series d': { founders: 25, investors: 62, esop: 13 },
-    'series e': { founders: 20, investors: 67, esop: 13 },
-    'series f': { founders: 17, investors: 70, esop: 13 },
-    'series g': { founders: 15, investors: 72, esop: 13 }
-  };
-
-  var profile = defaults[stage] || defaults['series b'];
-
-  return [
-    { category: 'Founders & Early Team', percent: profile.founders, color: '#FF6B2C' },
-    { category: 'Investors (Aggregate)', percent: profile.investors, color: '#60a5fa' },
-    { category: 'Employee Stock Option Pool', percent: profile.esop, color: '#22c55e' }
-  ];
-}
-
-function buildDilutionCurve(company) {
-  var stages = ['Seed', 'Series A', 'Series B', 'Series C', 'Series D', 'Series E', 'Series F', 'Series G'];
-  var founderPct = [70, 55, 42, 32, 25, 20, 17, 15];
-  var currentStage = (company.fundingStage || '').toLowerCase().trim();
-
-  var currentIdx = 2; // default to Series B
-  for (var i = 0; i < stages.length; i++) {
-    if (stages[i].toLowerCase() === currentStage) {
-      currentIdx = i;
-      break;
-    }
-  }
-
-  // Show from seed through current stage (or just current if very early)
-  var out = [];
-  for (var j = 0; j <= currentIdx; j++) {
-    out.push({
-      stage: stages[j],
-      founders: founderPct[j],
-      current: (j === currentIdx)
-    });
-  }
-  return out;
+// The rows up to the company's own stage, or none when its stage has no rule of thumb: Series H, "Late Stage", listed.
+function usualSplit(company) {
+  var stage = String(company.fundingStage || '').toLowerCase().trim();
+  var at = USUAL_SPLIT.findIndex(function(row) { return row[0].toLowerCase() === stage; });
+  return at < 0 || company.status === 'ipo' ? [] : USUAL_SPLIT.slice(0, at + 1);
 }

@@ -75,6 +75,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fetch_company_announcements import NEW_ROUND_OBJECT_RE, NEW_ROUND_TITLE_RE, stage_rank  # noqa: E402
+from filing_words import SET  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -150,7 +151,7 @@ def money(s) -> float:
 
 
 def fmt_money(v: float) -> str:
-    if v >= 1e9:
+    if v >= 999.5e6:                                      # $999.9M reads as $1B, not $1000M
         return f"${v/1e9:.2f}B".replace(".00B", "B")
     if v >= 1e6:
         return f"${v/1e6:.0f}M"
@@ -219,6 +220,28 @@ def clip(text, most=170) -> str:
     return text if len(text) <= most else text[:most].rsplit(" ", 1)[0].rstrip(",;:") + "…"
 
 
+def whole(text, most=170) -> str:
+    """As many whole sentences as fit, or the first one cut at a word."""
+    kept, rest = "", re.split(r"(?<!Mr\.)(?<!Ms\.)(?<!Mrs\.)(?<!Dr\.)(?<!Inc\.)(?<!Corp\.)(?<=[a-z0-9)]\.)\s+(?=[A-Z])", re.sub(r"\s+", " ", str(text or "")).strip())
+    for sentence in rest:
+        if kept and len(kept) + len(sentence) >= most:
+            break
+        kept = (kept + " " + sentence).strip()
+    return clip(kept, most)
+
+
+def accession(url) -> str:
+    """The SEC's own number for a filing, from either of its two addresses; '' for any other link."""
+    m = re.search(r"/data/\d+/(\d{18})/", str(url or ""))
+    return m.group(1) if m else ""
+
+
+def publication(deal: dict) -> str:
+    """"Tectonic" from "Verified 30 Dec 2026: Tectonic (loans left out)", else "news report"."""
+    m = re.match(r"Verified \d{1,2} \w{3} 20\d\d[^:]*: ([A-Z][\w.&' -]{2,40}?)(?:,? \d{1,2} [A-Z][a-z]{2} 20\d\d)?(?: \(.*)?$", deal.get("headline") or "")
+    return m.group(1) if m else "news report"
+
+
 def story_day(text):
     """'Tue, 30 Jun 2026 12:40:00 GMT' or '2026-06-30T…' as 2026-06-30; '' when there is no date."""
     text = str(text or "").strip()
@@ -280,17 +303,25 @@ def collect(cutoff: str) -> list:
         out.append(ev("grant", r.get("company", ""), f"won a {fmt_money(v)} grant from the {r.get('agency') or 'government'}",
                       clip(r.get("title")), str(r.get("date"))[:10], r.get("url", ""), v, "USAspending"))
 
+    # The deals file has a row per investor; a round is told once, with everyone who led it. A share sale known
+    # only from its SEC filing is already above, as that filing.
+    filed = {accession(e["url"]) for e in out if e["kind"] == "form_d"} - {""}
+    told = {}
     for r in rows(load("deals")):
-        day = str(r.get("reported") or "")[:10]
-        if (day or str(r.get("date", ""))) < (cutoff if day else cutoff[:7]):
+        told.setdefault((r.get("company"), r.get("amount"), r.get("round"), r.get("date")), []).append(r)
+    for same in told.values():
+        r = same[0]
+        day = next((str(x["reported"])[:10] for x in same if x.get("reported")), "")
+        if (day or str(r.get("date", ""))) < (cutoff if day else cutoff[:7]) or accession(r.get("source_url")) in filed:
             continue
         det = r.get("round") or "Funding round"
-        if r.get("investor") and r["investor"].lower() != "undisclosed":
-            det += f", led by {r['investor']}"
+        leads = [x["investor"] for x in same if x.get("leadOrParticipant") == "lead" and (x.get("investor") or "Undisclosed") != "Undisclosed"]
+        if leads:
+            det += ", led by " + (" and ".join(leads) if len(leads) < 3 else ", ".join(leads[:2]) + f" and {len(leads) - 2} more")
         if r.get("valuation"):
             det += f", at {r['valuation']}"
-        e = ev("funding", r.get("company", ""), f"raised {r.get('amount', '')}", det,
-               day or str(r.get("date", "")) + "-01", r.get("source_url", ""), money(r.get("amount")), "news report")
+        e = ev("funding", r.get("company", ""), f"raised {r['amount']}" if r.get("amount") else "raised money, no sum given", det,
+               day or str(r.get("date", "")) + "-01", r.get("source_url", ""), money(r.get("amount")), publication(r))
         if not day:
             e["when"] = f"{datetime.strptime(r['date'], '%Y-%m'):%B %Y}, day not given"
         out.append(e)
@@ -302,16 +333,16 @@ def collect(cutoff: str) -> list:
 
     for r in rows(load("exec_moves")):
         if r.get("date", "") >= cutoff:
-            out.append({**ev("exec", r.get("company", ""), clip(r.get("description")), "", r["date"], r.get("url", ""), 0, "SEC 8-K"), "says": True})
+            out.append({**ev("exec", r.get("company", ""), whole(r.get("description"), 190), "", r["date"], r.get("url", ""), 0, "SEC 8-K"), "says": True})
 
     said = {(r["url"], r["item"]): r["description"] for r in rows(load("agreements"))}
     for r in rows(load("sec_filings_recent")):
         if r.get("form") == "8-K" and r.get("date", "") >= cutoff:
             items = [i for i in str(r.get("items") or "").split(",") if i in EIGHT_K]
-            told = [i for i in items if (r.get("url"), i) in said]
-            for item in told or items[:1]:          # one line a filing, in the filing's own words where we have them
+            told = sorted((i for i in items if (r.get("url"), i) in said), key=lambda i: (said[(r["url"], i)] in SET.values(), i != "2.01", i))     # what closed, then what was signed
+            for item in told or items[:1]:          # one line a filing, what it says where we have read it
                 words = said.get((r.get("url"), item))
-                out.append({**ev("deal", r.get("company", ""), clip(words, 260) if words else EIGHT_K[item], "", r["date"], r.get("url", ""), 0, "SEC 8-K"), **({"says": True} if words else {})})
+                out.append({**ev("deal", r.get("company", ""), whole(words, 260) if words else EIGHT_K[item], "", r["date"], r.get("url", ""), 0, "SEC 8-K"), **({"says": True} if words else {})})
                 break
 
     for r in rows(load("fda_actions_raw")):

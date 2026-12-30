@@ -35,17 +35,18 @@
 }
 
 .captable-main {
-  padding: 16px 24px 72px;
+  padding: 24px var(--gutter) 72px;
 }
 
 .captable-main .container {
-  max-width: 1100px;
+  max-width: var(--page-width, var(--max-content-width));
+  padding: 0;
   margin: 0 auto;
 }
 
 /* ─── COMPANY SELECTOR ────────────────────────────────────────────────────── */
 .captable-selector-wrap {
-  margin: 0 auto 36px;
+  margin: 0 0 28px;
   max-width: 680px;
 }
 
@@ -436,10 +437,12 @@
 }
 
 .round-date {
-  font-size: 12px;
-  color: rgba(240, 240, 250, 0.55);
-  font-family: 'SF Mono', Menlo, monospace;
+  font-size: 13px;
+  color: var(--text-secondary);
 }
+.round-meta span, .round-meta a { font-size: 13px; }
+.round-meta .round-amount { font-size: 17px; }
+.round-meta a { color: var(--text-secondary); text-decoration: underline; text-underline-offset: 3px; }
 
 .round-investors {
   display: flex;
@@ -456,14 +459,6 @@
   border-radius: 10px;
   color: var(--color-fusion);
   font-weight: 500;
-}
-
-.round-inferred {
-  margin-top: 8px;
-  font-size: 11px;
-  color: rgba(240, 240, 250, 0.4);
-  font-style: italic;
-  font-family: 'SF Mono', Menlo, monospace;
 }
 
 /* ─── OWNERSHIP CHART ─────────────────────────────────────────────────────── */
@@ -720,3 +715,11 @@
     font-size: 26px;
   }
 }
+
+.captable-start { color: var(--text-secondary); font-size: 14px; }
+.captable-start a { color: var(--text-primary); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border-strong); }
+.captable-selector { position: relative; max-width: 420px; }
+.captable-stat .stat-label, .captable-sector-tag, .captable-subtitle, .dilution-stage, .round-latest-tag { text-transform: none; letter-spacing: 0; }
+
+a.investor-tag { text-decoration: none; }
+a.investor-tag:hover { border-color: var(--color-accent); color: var(--text-primary); }

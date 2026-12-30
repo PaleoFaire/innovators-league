@@ -29,7 +29,7 @@
  * and expands to the individual postings. Chips, shelves and the results
  * count all count roles (grouped rows); the hero keeps the raw postings count.
  *
- * Also exposes JOBS_DATA / JOBS_STATS (one record per posting, expanded from
+ * Also exposes JOBS_SUMMARY (employers, towns and open roles, from
  * the compact rows) so the untouched Talent Intelligence tab (talent.js)
  * keeps working.
  */
@@ -689,22 +689,21 @@
     ms.forEach(function (m) { if (m.deadlineDays !== null && m.deadlineDays >= 0 && (dd === null || m.deadlineDays < dd)) { dd = m.deadlineDays; dIso = m.deadline; } });
     r.deadlineDays = dd; r.deadline = dIso;
     // new: first seen this week, a posting of its own (not an old role put up again), and not part of our first read of its board
-    r.isNew = r.firstDays >= 0 && r.firstDays <= NEW_DAYS && (!HAS.seen || ms.every(function (m) { return m.fresh; }));
+    r.isNew = r.firstDays >= 0 && r.firstDays < NEW_DAYS && (!HAS.seen || ms.every(function (m) { return m.fresh; }));
     r.closing = dd !== null && dd <= CLOSING_DAYS;
     r.hay = (r.title + ' ' + r.c.name + ' ' + r.locations.join(' ') + ' ' + (famLabel[r.fam] || '') + ' ' + (lvlLabel[r.lvl] || '') + ' ' + r.c.sector + ' ' +
       r.allMetros.map(function (m) { return metroLabel[m] || ''; }).join(' ')).toLowerCase();
   });
 
-  // Talent tab compatibility (talent.js reads JOBS_DATA / JOBS_STATS): one record per posting
-  (function exposeLegacy() {
-    var byCompany = {}, bySector = {}, remote = 0;
-    window.JOBS_DATA = jobs.map(function (j) {
-      byCompany[j.c.name] = (byCompany[j.c.name] || 0) + 1;
-      bySector[j.c.sector] = (bySector[j.c.sector] || 0) + 1;
-      if (j.remote) remote++;
-      return { id: j.id, company: j.c.name, title: j.title, location: j.location, department: famLabel[j.fam] || '', type: '', posted: j.posted, url: j.url, remote: j.remote, sector: j.c.sector, source: j.id.slice(0, 2), salaryMin: j.salMin || null, salaryMax: j.salMax || null, salaryCurrency: j.salMin || j.salMax ? j.cur : null };
-    });
-    window.JOBS_STATS = { totalJobs: jobs.length, companiesHiring: companies.length, byCompany: byCompany, bySector: bySector, remoteJobs: remote, lastUpdated: (D.totals && D.totals.lastUpdated) || '' };
+  // What the "Who is hiring" tab reads (talent.js): employers, towns, and how many open roles each employer has in each town.
+  window.JOBS_SUMMARY = (function () {
+    var at = {};
+    rows.forEach(function (r) { if (SHOW_OLDER || !r.stale) r.allPlaces.forEach(function (p) { var k = r.c.i + ':' + p; at[k] = (at[k] || 0) + 1; }); });
+    return {
+      employers: companies,
+      towns: PLACES.map(function (p) { return { name: (p[4] ? p[0].replace(/ area$/, '') : p[0]) + ', ' + p[1], at: [p[2], p[3]] }; }),
+      at: Object.keys(at).map(function (k) { var pair = k.split(':'); return [+pair[0], +pair[1], at[k]]; })
+    };
   })();
 
   // ─── State ────────────────────────────────────────────────────────────────
@@ -1735,23 +1734,12 @@
       ' Printed ' + esc(when) + '. To apply, open the page address and follow the link to the company’s own job posting. We never collect applications.</p>';
   }
 
-  // ─── Hero stats ───────────────────────────────────────────────────────────
-  function animateNumber(id, target) {
-    var el = $(id); if (!el) return;
-    var start = performance.now(), dur = 900;
-    (function tick(t) {
-      var p = Math.min((t - start) / dur, 1);
-      el.textContent = Math.floor(target * (1 - Math.pow(1 - p, 3))).toLocaleString();
-      if (p < 1) requestAnimationFrame(tick);
-    })(start);
-  }
   function heroStats() {
     var t = D.totals || {};
-    animateNumber('total-jobs', t.jobs || jobs.length);          // raw postings, as before
-    animateNumber('total-companies', t.companies || companies.length);
-    animateNumber('remote-jobs', t.remote || 0);
-    var roles = $('total-roles');
-    if (roles) roles.textContent = fmtN(t.roles || rows.length) + ' distinct roles';
+    // Copies of one role in several places count once, as everywhere else on the site.
+    $('total-roles').textContent = fmtN(t.roles || rows.length);
+    $('total-companies').textContent = fmtN(t.companies || companies.length);
+    $('remote-jobs').textContent = fmtN(t.remote || 0);
     var el = $('jobs-last-updated');
     if (el && t.lastUpdated) {
       var last = new Date(t.lastUpdated.replace(' UTC', 'Z').replace(' ', 'T'));

@@ -1,80 +1,60 @@
-/* Pre-Announcement Radar — SEC Form D filings matched to tracked companies.
-   Reads const RADAR from data/wire_auto.js (built by scripts/build_wire.py).
-   Trust rule inherited from the pipeline: only CIK- or founder-confirmed
-   matches reach this payload; name-only guesses stay in the review queue. */
+/*
+ * The Radar (radar.html): every Form D the SEC received from a company in the database, newest first.
+ * RADAR is in data/wire_auto.js, written each day by scripts/build_wire.py. A filing gets in only when it is matched
+ * by the company's SEC number or by more than its name.
+ */
 (function () {
   'use strict';
+  const FIRST = 40;
+  const $ = id => document.getElementById(id), html = text => escapeHtml(String(text == null ? '' : text));
+  if (typeof RADAR === 'undefined' || !RADAR.filings) { $('radar-body').innerHTML = '<tr><td colspan="5">The filings did not load. Try again in a minute.</td></tr>'; return; }
 
-  var list = document.getElementById('radar-list');
-  if (typeof RADAR === 'undefined' || !RADAR.filings) {
-    list.innerHTML = '<p class="radar-empty">Radar data not loaded — data/wire_auto.js missing.</p>';
-    return;
+  const filings = RADAR.filings, link = new URLSearchParams(location.search);
+  const sectors = [...new Set(filings.map(f => f.sector).filter(Boolean))].sort();
+  const state = { q: (link.get('q') || '').slice(0, 100), sector: sectors.includes(link.get('sector')) ? link.get('sector') : '', sold: link.get('only') === 'sold', sort: link.get('sort') === 'size' ? 'size' : 'date' };
+  let all = false;
+
+  const kind = f => f.is_safe ? 'SAFE' : /debt/i.test(f.securities_type) ? 'Debt' : /option|warrant/i.test(f.securities_type) ? 'Options' : f.securities_type ? 'Shares' : '';
+  const size = f => f.offering || f.sold || 0;
+
+  function line(f) {
+    const share = f.pct_subscribed == null ? null : Math.min(100, f.pct_subscribed);
+    return '<tr><th scope="row"><a href="company.html?slug=' + encodeURIComponent(companyToSlug(f.company)) + '">' + html(f.company) + '</a><small>' + html(f.sector) + '</small></th>' +
+      '<td class="date">' + sourceLink(f.filing_url, formatDateAbsolute(f.filed_date)) + '</td>' +
+      '<td class="num">' + (html(f.offering_fmt) || 'Not given') + (kind(f) ? '<small>' + kind(f) + '</small>' : '') + '</td>' +
+      '<td class="sold">' + (f.sold_fmt ? html(f.sold_fmt) + (share == null ? '' : '<span class="meter" title="' + share + '% sold"><i style="width:' + share + '%"></i></span><small>' + (share === 100 ? 'All of it' : share + '%') + '</small>') : 'Nothing yet') + '</td>' +
+      '<td class="wide">' + html(f.vs_last_round) + '</td></tr>';
   }
 
-  var esc = function (s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  };
-
-  function fmtDate(iso) {
-    try {
-      return new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US',
-        { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-    } catch (e) { return iso; }
+  function draw() {
+    const q = state.q.trim().toLowerCase();
+    const list = filings.filter(f => (!q || f.company.toLowerCase().includes(q)) && (!state.sector || f.sector === state.sector) && (!state.sold || f.fully_subscribed))
+      .sort((a, b) => state.sort === 'size' ? size(b) - size(a) : b.filed_date.localeCompare(a.filed_date) || size(b) - size(a));
+    const shown = all ? list : list.slice(0, FIRST);
+    $('radar-body').innerHTML = shown.map(line).join('') || '<tr><td colspan="5">No filing matches.</td></tr>';
+    $('radar-count').textContent = list.length + (list.length === 1 ? ' filing' : ' filings');
+    $('radar-more').hidden = list.length <= shown.length;
+    $('radar-more').textContent = 'Show all ' + list.length;
+    $('radar-sold').setAttribute('aria-pressed', String(state.sold));
+    document.querySelectorAll('[data-sort]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sort === state.sort)));
+    const next = new URLSearchParams();
+    if (state.q) next.set('q', state.q);
+    if (state.sector) next.set('sector', state.sector);
+    if (state.sold) next.set('only', 'sold');
+    if (state.sort === 'size') next.set('sort', 'size');
+    history.replaceState(null, '', location.pathname + (String(next) ? '?' + next : ''));
   }
+  const go = change => { Object.assign(state, change); all = false; draw(); };
 
-  function renderStats() {
-    var s = RADAR.stats;
-    document.getElementById('radar-stats').innerHTML =
-      '<div class="radar-stat"><b>' + s.filings_30d + '</b><span>filings · 30d</span></div>' +
-      '<div class="radar-stat"><b>' + esc(s.offered_30d_fmt) + '</b><span>offered · 30d</span></div>' +
-      '<div class="radar-stat"><b>' + s.fully_subscribed_30d + '</b><span>fully subscribed · 30d</span></div>' +
-      '<div class="radar-stat"><b>' + s.total_tracked + '</b><span>tracked filings</span></div>';
-  }
-
-  function card(r) {
-    var amounts = '';
-    if (r.offering || r.sold) {
-      var bits = [];
-      if (r.offering_fmt) bits.push('<b>' + esc(r.offering_fmt) + '</b> offered');
-      if (r.sold_fmt) bits.push('<b>' + esc(r.sold_fmt) + '</b> sold' +
-        (r.pct_subscribed != null ? ' <span style="color:var(--text-muted)">(' + r.pct_subscribed + '%)</span>' : ''));
-      amounts = '<div class="radar-amounts"><div class="radar-amount-row">' + bits.join('<span style="color:var(--text-muted)">·</span>') + '</div>' +
-        (r.pct_subscribed != null
-          ? '<div class="radar-bar"><div class="radar-bar-fill" style="width:' + Math.min(100, r.pct_subscribed) + '%"></div></div>'
-          : '') +
-        '</div>';
-    } else {
-      amounts = '<div class="radar-amounts"><div class="radar-amount-row">Amount not disclosed in the filing</div></div>';
-    }
-
-    var chips = '';
-    if (r.securities_type) chips += '<span class="radar-chip">' + esc(r.securities_type.toUpperCase()) + '</span>';
-    if (r.is_safe) chips += '<span class="radar-chip">SAFE</span>';
-    if (r.exemption) chips += '<span class="radar-chip">REG D 5' + esc(String(r.exemption).replace(/^0/, '')) + '</span>';
-
-    return '<article class="radar-card' + (r.fully_subscribed ? ' full' : '') + '">' +
-      '<div class="radar-co">' +
-        '<a href="company.html?c=' + encodeURIComponent(r.company) + '">' + esc(r.company) + '</a>' +
-        (r.sector ? '<span class="radar-sector">' + esc(r.sector) + '</span>' : '') +
-      '</div>' +
-      (r.fully_subscribed
-        ? '<span class="radar-flag">FULLY SUBSCRIBED — ROUND CLOSED</span>'
-        : '<span class="radar-date">Filed ' + esc(fmtDate(r.filed_date)) + '</span>') +
-      amounts +
-      (r.vs_last_round ? '<div class="radar-vs">' + esc(r.vs_last_round) + '</div>' : '') +
-      '<div class="radar-links">' +
-        (r.fully_subscribed ? 'Filed ' + esc(fmtDate(r.filed_date)) + ' · ' : '') +
-        (r.filing_url ? '<a href="' + esc(r.filing_url) + '" target="_blank" rel="noopener">View the filing on SEC EDGAR ↗</a> · ' : '') +
-        '<a href="company.html?c=' + encodeURIComponent(r.company) + '">Company profile</a>' +
-        chips +
-      '</div>' +
-    '</article>';
-  }
-
-  renderStats();
-  list.innerHTML = RADAR.filings.length
-    ? RADAR.filings.map(card).join('')
-    : '<p class="radar-empty">No matched filings in the window — the sweep runs daily.</p>';
+  const s = RADAR.stats;
+  $('radar-stats').innerHTML = '<li><b>' + s.filings_30d + '</b> filings in 30 days</li><li><b>' + html(s.offered_30d_fmt) + '</b> on offer in them</li><li><b>' + s.fully_subscribed_30d + '</b> fully sold</li>';
+  $('radar-sector').innerHTML = '<option value="">Any sector</option>' + sectors.map(name => '<option>' + html(name) + '</option>').join('');
+  $('radar-sector').value = state.sector;
+  $('radar-search').value = state.q;
+  $('radar-search').addEventListener('input', debounce(() => go({ q: $('radar-search').value }), 120));
+  $('radar-sector').addEventListener('change', () => go({ sector: $('radar-sector').value }));
+  $('radar-sold').addEventListener('click', () => go({ sold: !state.sold }));
+  $('radar-more').addEventListener('click', () => { all = true; draw(); });
+  document.querySelectorAll('[data-sort]').forEach(b => b.addEventListener('click', () => go({ sort: b.dataset.sort })));
+  draw();
 })();

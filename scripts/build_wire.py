@@ -33,7 +33,7 @@ Output
 
 Usage
 ─────
-  python3 scripts/build_wire.py            # 30-day window
+  python3 scripts/build_wire.py            # 90 days of records, with counts over the last 30
   python3 scripts/build_wire.py --days 45
 """
 
@@ -54,21 +54,23 @@ from build_action_brief import (  # noqa: E402  (one engine, two renderings)
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "wire_auto.js"
+COUNT_DAYS = 30
+MOST = 900                                       # records in the file
 
 # Member-facing kinds only. Podcast chatter and GitHub stars stay out: the
 # Wire's promise is "something happened", not "something was mentioned".
 KIND_META = {
-    "form_d":     {"label": "SHARE SALE", "weight": 45},
-    "funding":    {"label": "ROUND",      "weight": 40},
-    "contract":   {"label": "CONTRACT",   "weight": 36},
-    "listing":    {"label": "GOING PUBLIC", "weight": 34},
+    "form_d":     {"label": "Share sale", "weight": 45},
+    "funding":    {"label": "Round",      "weight": 40},
+    "contract":   {"label": "Contract",   "weight": 36},
+    "listing":    {"label": "Going public", "weight": 34},
     "fda":        {"label": "FDA",        "weight": 30},
-    "deal":       {"label": "AGREEMENT",  "weight": 26},
-    "grant":      {"label": "GRANT",      "weight": 24},
-    "trial":      {"label": "TRIAL",      "weight": 22},
-    "exec":       {"label": "PEOPLE",     "weight": 20},
-    "launch":     {"label": "LAUNCH",     "weight": 20},
-    "announcement": {"label": "COMPANY NEWS", "weight": 14},
+    "deal":       {"label": "Agreement",  "weight": 26},
+    "grant":      {"label": "Grant",      "weight": 24},
+    "trial":      {"label": "Trial",      "weight": 22},
+    "exec":       {"label": "People",     "weight": 20},
+    "launch":     {"label": "Launch",     "weight": 20},
+    "announcement": {"label": "Company news", "weight": 14},
 }
 
 
@@ -83,6 +85,14 @@ def wire_score(e: dict) -> float:
     except ValueError:
         pass
     return round(s, 1)
+
+
+def last_round(tr: dict, gap, ratio: float) -> str:
+    """'$82M Series B, 5 months earlier', '$65M Growth, about the same size'"""
+    text = f"{fmt_money(tr['amount'])} {tr.get('round') or 'round'}"
+    if gap is not None and 0 < gap < 60:
+        return f"{text}, {gap} month{'' if gap == 1 else 's'} earlier"
+    return text + (", about the same size" if ratio and abs(ratio - 1) <= 0.15 else "")
 
 
 def context_for(e: dict, db_rec: dict, tracker: dict) -> str:
@@ -102,12 +112,7 @@ def context_for(e: dict, db_rec: dict, tracker: dict) -> str:
         ratio = e["value"] / tr["amount"] if tr["amount"] else 0
         same = not gap and abs(ratio - 1) <= 0.15          # the round on record is this very one
         if not same:
-            line = f"{fmt_money(tr['amount'])} {tr.get('round') or 'round'} on record"
-            if gap is not None and 0 < gap < 60:
-                line += f" {gap} mo ago"
-            if ratio > 0 and abs(ratio - 1) > 0.15:
-                line += f", this is {ratio:.1f}× that"
-            return line
+            return "Last round on record: " + last_round(tr, gap, ratio)
     raised = db_rec.get("raised") or ""
     return f"{raised} raised to date" if raised and raised != "Undisclosed" else ""
 
@@ -157,6 +162,8 @@ def build_wire(days: int, db: dict, tracker: dict) -> dict:
 
     week_ago = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%d")
     this_week = [e for e in events if e["date"] >= week_ago]
+    month_ago = (datetime.now(timezone.utc) - timedelta(days=COUNT_DAYS)).strftime("%Y-%m-%d")
+    month = [e for e in events if e["date"] >= month_ago or (e.get("when") and e["date"][:7] >= month_ago[:7])]
     # A round and its SEC filing are the same money, so each company counts its larger figure once.
     raised, won = {}, sum(e["value"] for e in this_week if e["kind"] in ("contract", "grant"))
     for e in this_week:
@@ -167,19 +174,20 @@ def build_wire(days: int, db: dict, tracker: dict) -> dict:
 
     return {
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "window_days": days,
+        "feed_days": days,                       # how far back the records go
+        "window_days": COUNT_DAYS,               # how far back the counts go
         "stats": {
-            "events": len(events),
+            "events": len(month),
             "events_this_week": len(this_week),
             "capital_this_week": capital_week,
             "capital_this_week_fmt": fmt_money(capital_week) if capital_week else "$0",
-            "companies_moved": len({e["company"] for e in events}),
+            "companies_moved": len({e["company"] for e in month}),
         },
         # Top of the feed by score, for the landing-page strip.
-        "top": sorted(events, key=lambda x: -x["score"])[:6],
-        "events": events[:400],
+        "top": sorted(month, key=lambda x: -x["score"])[:6],
+        "events": events[:MOST],
         # Where each company is, for the page's map.
-        "places": {e["company"]: [round(at[0], 3), round(at[1], 3), rec["location"]] for e in events[:400]
+        "places": {e["company"]: [round(at[0], 3), round(at[1], 3), rec["location"]] for e in events[:MOST]
                    for rec in [db["by_norm"][norm(e["company"])]] for at in [rec.get("at")] if at},
     }
 
@@ -210,11 +218,7 @@ def build_radar(db: dict, tracker: dict) -> dict:
         if tr.get("amount") and offering:
             gap = months_between(tr.get("date", ""), f.get("filed_date", ""))
             ratio = offering / tr["amount"]
-            vs_last = f"{fmt_money(tr['amount'])} {tr.get('round') or 'round'} on record"
-            if gap is not None and 0 < gap < 60:
-                vs_last += f" {gap} mo ago"
-            if ratio > 0 and abs(ratio - 1) > 0.15:
-                vs_last += f", this filing is {ratio:.1f}× that"
+            vs_last = last_round(tr, gap, ratio)
 
         out.append({
             "company": rec["name"],
@@ -254,7 +258,7 @@ def build_radar(db: dict, tracker: dict) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--days", type=int, default=30)
+    ap.add_argument("--days", type=int, default=90)
     args = ap.parse_args()
 
     db = companies_from_data_js()

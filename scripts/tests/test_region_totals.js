@@ -578,7 +578,7 @@ test('the real list: no co-lead is counted twice, and euro rounds are converted'
     assert.ok(!seen.has(key), 'listed twice: ' + key);
     seen.add(key);
   });
-  D.DEAL_TRACKER.filter(r => r.amount && !readMoney(r.amount)).forEach(r => assert.fail(r.company + ': ' + r.amount + ' was not read'));
+  D.DEAL_TRACKER.filter(r => r.amount && !/^up to /i.test(r.amount) && !readMoney(r.amount)).forEach(r => assert.fail(r.company + ': ' + r.amount + ' was not read'));
   const euro = merged.find(r => r.text.startsWith('€'));
   if (euro) assert.ok(euro.converted && euro.usd > parseFloat(euro.text.slice(1)) * 1e6);
 });

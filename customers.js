@@ -61,7 +61,7 @@ function drawBuyers() {
   const rows = BUYERS.rows.filter(r => (kind === 'all' || r.defense === (kind === 'defense')) && (sector === 'all' || r.sector === sector));
   if (!rows.length) { box.innerHTML = '<p class="empty-state">No federal contracts match. Try another sector.</p>'; return; }
   const sum = key => rows.reduce((n, r) => n + r[key], 0), many = key => new Set(rows.map(r => r[key])).size;
-  const stat = (value, label) => `<div class="customers-stat"><span class="customers-stat-value">${value}</span><span class="customers-stat-label">${label}</span></div>`;
+  const stat = (value, label) => `<li><b>${value}</b> ${label}</li>`;
   const plural = (n, one, more) => `${n.toLocaleString('en-US')} ${n === 1 ? one : more || one + 's'}`;
 
   const cards = buyerCards(rows, by).map(c => {
@@ -84,7 +84,7 @@ function drawBuyers() {
       <div class="customer-agencies">${c.lines.slice(0, 5).map(line).join('')}${more > 0 ? `<details class="agency-more"><summary>${more} more</summary>${c.lines.slice(5).map(line).join('')}</details>` : ''}${places > 5 ? `<p class="customers-places">${places} of these companies hold only a place on an umbrella contract, worth about $500 until the agency orders work.</p>` : ''}</div>
     </div>`;
   });
-  box.innerHTML = `<div class="customers-stats-bar">${stat(formatCurrency(sum('total')), 'Committed')}${stat(sum('count').toLocaleString('en-US'), 'Contracts')}${stat(many('company'), 'Companies')}${stat(many('agency'), 'Agencies')}</div>
+  box.innerHTML = `<ul class="page-stats">${stat(formatCurrency(sum('total')), 'committed')}${stat(sum('count').toLocaleString('en-US'), 'contracts')}${stat(many('company').toLocaleString('en-US'), 'companies')}${stat(many('agency'), 'agencies')}</ul>
     <div class="customers-grid">${cards.join('')}</div>
     <p class="customers-note">Money committed on contracts active in the past 12 months, from <a href="https://www.usaspending.gov/" target="_blank" rel="noopener">USAspending.gov</a>${BUYERS.read ? ', read ' + formatDateAbsolute(BUYERS.read) : ''}. Prototype agreements, subcontracts and classified work are not in that register. The contracts behind each number are on the company's page.</p>`;
 }

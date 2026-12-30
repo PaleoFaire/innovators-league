@@ -241,13 +241,18 @@ def plain_text(html_text):
     return re.sub(r"\s+", " ", t).strip()
 
 
+def _dollars(cents):
+    """Dollars from cents. A salary is a whole number; an hourly rate keeps its cents ($22.58)."""
+    return cents // 100 if cents >= 1_000_000 or cents % 100 == 0 else cents / 100
+
+
 def _is_remote(location):
     loc = (location or "").lower()
     return "remote" in loc or "anywhere" in loc or "distributed" in loc
 
 
 def _record(platform, slug, jid, company, title, location, department, jtype, posted, url, remote, sector,
-            salary_min=None, salary_max=None, salary_currency=None):
+            salary_min=None, salary_max=None, salary_currency=None, salary_period=None):
     rec = {
         "id": f"{PLATFORMS[platform]}-{slug}-{jid}",
         "company": company,
@@ -265,6 +270,8 @@ def _record(platform, slug, jid, company, title, location, department, jtype, po
         rec["salaryMin"] = salary_min
         rec["salaryMax"] = salary_max
         rec["salaryCurrency"] = salary_currency or "USD"
+        if salary_period:                     # "hour": the sums above are that rate times 2,080
+            rec["salaryPeriod"] = salary_period
     return rec
 
 
@@ -285,8 +292,8 @@ def fetch_greenhouse(company, slug, sector="tech"):
         for pr in job.get("pay_input_ranges") or []:
             mn, mx = pr.get("min_cents") or 0, pr.get("max_cents") or 0
             if mn or mx:
-                smin = mn // 100 if mn else None
-                smax = mx // 100 if mx else None
+                smin = _dollars(mn) if mn else None
+                smax = _dollars(mx) if mx else None
                 scur = pr.get("currency_type") or "USD"
                 break
         jobs.append(_record("greenhouse", slug, job.get("id"), company, job.get("title"), location, department,
@@ -310,17 +317,18 @@ def fetch_lever(company, slug, sector="tech"):
             location = ", ".join(cats["allLocations"][:3])
         created = job.get("createdAt") or 0
         posted = datetime.utcfromtimestamp(created / 1000).strftime("%Y-%m-%d") if created else ""
-        smin = smax = scur = None
+        smin = smax = scur = per = None
         sr = job.get("salaryRange") or {}
         if sr.get("min") or sr.get("max"):
             smin, smax, scur = sr.get("min"), sr.get("max"), (sr.get("currency") or "USD").upper()
             iv = (sr.get("interval") or "").lower()   # Lever: per-year-salary, per-month-salary, per-hour-wage …
             factor = 2080 if "hour" in iv else 12 if "month" in iv else 52 if "week" in iv else 1
-            smin = int(smin * factor) if smin else None
-            smax = int(smax * factor) if smax else None
+            smin = round(smin * factor) if smin else None
+            smax = round(smax * factor) if smax else None
+            per = "hour" if "hour" in iv else None
         jobs.append(_record("lever", slug, job.get("id"), company, job.get("text"), location, cats.get("team"),
                             cats.get("commitment"), posted, job.get("hostedUrl"),
-                            _is_remote(location) or job.get("workplaceType") == "remote", sector, smin, smax, scur))
+                            _is_remote(location) or job.get("workplaceType") == "remote", sector, smin, smax, scur, per))
     return jobs
 
 

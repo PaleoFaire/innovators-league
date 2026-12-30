@@ -37,8 +37,14 @@ test('a round says where it was checked: a link, or the publication and the day'
   assert.deepStrictEqual(of('Verified 1 Oct 2026: Business Wire 8 Oct 2026; co-led with Tyche Partners')[1], 'Business Wire 8 Oct 2026');
   assert.deepStrictEqual(of('Halter raises $220M', 'https://halterhq.com/news'), ['https://halterhq.com/news', '', '']);
   assert.deepStrictEqual(of('Halter raises $220M', 'javascript:alert(1)'), ['', '', '']);
-  const none = site.DEAL_TRACKER.filter(d => { const r = site.roundSource(d); return !r.url && !r.words; });
-  assert.ok(none.length <= 19, none.length + ' rounds say nothing about their source: ' + none.map(d => d.company).join(', '));
+  const none = site.roundsFromRows(site.DEAL_TRACKER.map(d => Object.assign({}, d))).filter(r => !r.url && !r.words);
+  assert.ok(none.length <= 19, none.length + ' rounds say nothing about their source');
+});
+test('a round with six investors is one round, with its leads and its link', () => {
+  const row = (investor, role, more) => Object.assign({ company: 'Oratomic', investor, amount: '$475M', round: 'Series B', date: '2026-10', valuation: '$5.5B', leadOrParticipant: role }, more);
+  const rounds = site.roundsFromRows([row('ARCH Venture Partners', 'lead', { headline: 'Verified 30 Dec 2026: SiliconANGLE', source_url: 'https://siliconangle.com/a' }), row('Spark Capital', 'lead'), row('NVIDIA', 'participant'),
+    { company: 'Oratomic', investor: 'Undisclosed', amount: '$300M', round: 'Series A', date: '2026-03', valuation: '', leadOrParticipant: 'lead' }]);
+  assert.deepStrictEqual(JSON.parse(JSON.stringify(rounds)).map(r => [r.name, r.amount, r.leads, r.others, r.url, r.words]), [['Series B', '$475M', ['ARCH Venture Partners', 'Spark Capital'], ['NVIDIA'], 'https://siliconangle.com/a', 'SiliconANGLE'], ['Series A', '$300M', [], [], '', '']]);
 });
 test('dollars', () => {
   const cases = { '$45M': 45e6, '~$2.5B+': 2.5e9, '$750K': 750e3, 'US$350M+ (C$475M)': 350e6, '$1.87T': 1.87e12, '~$110-111M': 110e6, '$5.2B pre-money': 5.2e9 };
@@ -68,7 +74,9 @@ test('every sum we hold can be read', () => {
   const leftOut = /IPO|raising|orderbook|contract|licensing|Targeting|revenue|M&A|CHIPS|seed, Oct/i;
   const unread = site.COMPANIES.filter(c => /[$€£₹¥]\s?\d/.test(c.totalRaised || '') && !site.readMoney(c.totalRaised) && !leftOut.test(c.totalRaised));
   assert.strictEqual(unread.map(c => c.name + ': ' + c.totalRaised).join('; '), '');
-  const rounds = site.DEAL_TRACKER.filter(d => d.amount && !/^undisclosed$/i.test(d.amount) && !site.readMoney(d.amount));
+  // "Up to $85M" is shown as announced and never added up: part of it may not come.
+  const rounds = site.DEAL_TRACKER.filter(d => d.amount && !/^(undisclosed$|up to )/i.test(d.amount) && !site.readMoney(d.amount));
+  site.DEAL_TRACKER.filter(d => /^up to /i.test(d.amount)).forEach(d => assert.strictEqual(site.dollarsIn(d.amount), 0, d.company));
   assert.strictEqual(rounds.map(d => d.company + ': ' + d.amount).join('; '), '');
 });
 test('an award with no dollars recorded is not printed as "$0K"', () => {
@@ -83,7 +91,7 @@ test('no private company ranks above SpaceX', () => {
   assert.ok(top[1][0] < 25e9, top[1].join(' '));
 });
 test('every page that needs the reader loads utils.js before it', () => {
-  const users = ['app.js', 'sectors.js', 'sector-landing.js', 'investor-graph.js', 'valuations.js', 'valuations-multiples.js'];
+  const users = ['app.js', 'directory.js', 'investor-graph.js', 'valuations.js', 'valuations-multiples.js'];
   users.forEach(file => assert.ok(/\b(dollarsIn|readMoney)\(/.test(read(file)), file + ' has its own reader again'));
   fs.readdirSync(ROOT).filter(f => f.endsWith('.html')).forEach(page => {
     const scripts = [...read(page).matchAll(/<script[^>]* src="([^"?]+)/g)].map(m => m[1]);

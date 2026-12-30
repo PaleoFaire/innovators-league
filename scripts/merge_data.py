@@ -223,7 +223,13 @@ def update_deal_tracker(data_js_content):
     js_array += f"// Last updated: {today}\n"
     js_array += "const DEAL_TRACKER = [\n"
 
+    told = set()
     for d in deals:
+        # A round has a row per investor. Its source is written once, on the first: a page that wants it looks
+        # at the round's rows together, and 2,000 repeats of a link are 400 KB every reader would download.
+        this_round = (d.get("company"), d.get("amount"), d.get("round"), d.get("date"))
+        first = this_round not in told
+        told.add(this_round)
         company = d.get("company", "").replace('"', "'")
         investor = d.get("investor", "").replace('"', "'")
         amount = d.get("amount", "").replace('"', "'")
@@ -237,12 +243,14 @@ def update_deal_tracker(data_js_content):
         js_array += f'round: "{rnd}", date: "{date}", valuation: "{valuation}", '
         js_array += f'leadOrParticipant: "{role}"'
         # The source headline, so a misattributed deal can be traced and purged.
-        if headline:
+        if headline and first:
             js_array += f', headline: "{headline}"'
         # Where the round was reported, so a reader can check it in one click.
         source_url = d.get("source_url", "")
-        if re.fullmatch(r'https?://[^\s"\'{}<>\\]+', source_url):
+        if first and re.fullmatch(r'https?://[^\s"\'{}<>\\]+', source_url):
             js_array += f', source_url: "{source_url}"'
+        if first and re.fullmatch(r'20\d\d-\d\d-\d\d', d.get("reported") or ""):
+            js_array += f', reported: "{d["reported"]}"'
         js_array += ' },\n'
 
     js_array += "];"
@@ -548,25 +556,35 @@ def update_company_funding(data_js_content):
                 changes_made = True
                 # Sync the valuation trust layer (mirrors
                 # auto_apply_verified._sync_valuation_trust_fields): this
-                # figure is RSS-derived, so tag it "tracker-estimate", and
-                # drop any stale valuationAsOf — a round label belonging to
-                # the previous figure would lie about the new number.
+                # figure is RSS-derived, so tag it "tracker-estimate" unless a
+                # person checked the round ("Verified ..."), and drop any
+                # stale valuationAsOf — a round label belonging to the
+                # previous figure would lie about the new number.
+                checked = deal.get("headline", "").startswith("Verified ")
+                kind = "disclosed" if checked else "tracker-estimate"
                 _str_lit = r'"(?:[^"\\]|\\.)*"'
                 type_pat = rf'\bvaluationType\s*:\s*{_str_lit}'
                 if re.search(type_pat, entry_block):
                     entry_block = re.sub(
-                        type_pat, 'valuationType: "tracker-estimate"',
+                        type_pat, f'valuationType: "{kind}"',
                         entry_block, count=1)
                 else:
                     indent_m = re.search(r'\n(\s*)valuation\s*:', entry_block)
                     indent = indent_m.group(1) if indent_m else '    '
                     entry_block = re.sub(
                         r'(\bvaluation\s*:\s*' + _str_lit + r')',
-                        lambda m: m.group(1) + f',\n{indent}valuationType: "tracker-estimate"',
+                        lambda m: m.group(1) + f',\n{indent}valuationType: "{kind}"',
                         entry_block, count=1)
                 entry_block = re.sub(
                     rf'\n\s*valuationAsOf\s*:\s*{_str_lit},?', '',
                     entry_block, count=1)
+                if checked and re.fullmatch(r"20\d\d-\d\d", deal_date):
+                    when = datetime.strptime(deal_date, "%Y-%m").strftime("%b %Y")
+                    as_of = f"{deal.get('round') or 'Round'}, {when}"
+                    entry_block = re.sub(
+                        r'(\n(\s*)valuationType\s*:\s*"disclosed")',
+                        lambda m: m.group(1) + f',\n{m.group(2)}valuationAsOf: "{as_of}"',
+                        entry_block, count=1)
 
         # Update recentEvent
         if deal_amount and deal_round:

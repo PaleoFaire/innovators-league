@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- ─── Open Graph / Twitter / Canonical (auto-managed) ─── -->
     <link rel="canonical" href="https://paleofaire.github.io/innovators-league/jobs.html">
-    <meta property="og:title" content="Frontier-Tech Jobs · ROS Innovators League">
-    <meta property="og:description" content="Open positions at frontier-tech companies — defense, space, nuclear, AI, robotics, climate. Search by kind of work, level and distance from home.">
+    <meta property="og:title" content="Jobs · ROS Innovators League">
+    <meta property="og:description" content="Open roles at the hard-tech companies we track, read from their own job boards every day. Search by kind of work, level and distance from home.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://paleofaire.github.io/innovators-league/jobs.html">
     <meta property="og:site_name" content="ROS Innovators League">
@@ -14,24 +14,25 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Frontier-Tech Jobs · ROS Innovators League">
-    <meta name="twitter:description" content="Open positions at frontier-tech companies — defense, space, nuclear, AI, robotics, climate. Search by kind of work, level and distance from home.">
+    <meta name="twitter:title" content="Jobs · ROS Innovators League">
+    <meta name="twitter:description" content="Open roles at the hard-tech companies we track, read from their own job boards every day. Search by kind of work, level and distance from home.">
     <meta name="twitter:image" content="https://paleofaire.github.io/innovators-league/og-default.png">
     <meta name="twitter:site" content="@rationalopt">
     <meta name="twitter:creator" content="@DisruptionHedge">
     <!-- ─── /Open Graph / Twitter / Canonical ─── -->
 
-    <title>Talent · ROS Innovators League</title>
-    <meta name="description" content="Open positions at the world's most ambitious deep tech companies — defense, space, nuclear, AI, robotics, and climate tech.">
+    <title>Jobs · ROS Innovators League</title>
+    <meta name="description" content="Open roles at the hard-tech companies we track, read from their own job boards every day. Search by kind of work, level and distance from home.">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20261230b">
-    <link rel="stylesheet" href="jobs-page.css?v=20261230b">
+    <link rel="stylesheet" href="styles.css?v=20261230d">
+    <link rel="stylesheet" href="place-map.css?v=20261230d">
+    <link rel="stylesheet" href="jobs-page.css?v=20261230d">
     <link rel="stylesheet" href="records.css?v=20261230b">
     <script src="config.js?v=20261015"></script>
-    <script src="analytics.js?v=20260501"></script>
+    <script src="analytics.js?v=20261230d"></script>
     <link rel="stylesheet" href="css/_tokens.css?v=20260501" />
     <link rel="stylesheet" href="css/_components.css?v=20260501" />
     <script src="structured-data.js?v=20261230b" defer></script>
@@ -52,12 +53,12 @@
                     <div class="nav-panel-head">Companies</div>
                     <a class="nav-panel-item" href="companies.html" data-nav-id="companies">
                         <span class="nav-panel-name">Company database</span>
-                        <span class="nav-panel-desc">Search and filter every tracked company. Grid, market map, CSV export.</span>
+                        <span class="nav-panel-desc">Search and filter every company we track, as a list, cards, a map or a market map.</span>
                         <span class="nav-panel-count" data-count="companies" data-count-label="companies"></span>
                     </a>
-                    <a class="nav-panel-item" href="companies.html#discovery-hub" data-nav-id="discovery-hub">
-                        <span class="nav-panel-name">Innovation map</span>
-                        <span class="nav-panel-desc">Every company on a world map, coloured by sector.</span>
+                    <a class="nav-panel-item" href="companies.html?view=map" data-nav-id="company-map">
+                        <span class="nav-panel-name">Map of every company</span>
+                        <span class="nav-panel-desc">Where they are, with the names, money and open roles in each place.</span>
                         <span class="nav-panel-count" data-count="countries" data-count-label="countries"></span>
                     </a>
                     <a class="nav-panel-item" href="regions.html" data-nav-id="regions">
@@ -84,10 +85,14 @@
                         <span class="nav-panel-desc">Every dated record, newest first: rounds, share sales, contracts, trials, launches.</span>
                         <span class="nav-panel-count" data-count="wire_events_week" data-count-label="this week"></span>
                     </a>
+                    <a class="nav-panel-item" href="wire.html?view=map" data-nav-id="wire-map">
+                        <span class="nav-panel-name">The Build-Out map</span>
+                        <span class="nav-panel-desc">The same records by place: who raised, won, listed or launched, and where.</span>
+                    </a>
                     <a class="nav-panel-item" href="rounds.html" data-nav-id="rounds">
                         <span class="nav-panel-name">Raised</span>
-                        <span class="nav-panel-desc">Funding rounds read from company newsrooms, before the trade press.</span>
-                        <span class="nav-panel-count" data-count="rounds_30d" data-count-label="in 30 days"></span>
+                        <span class="nav-panel-desc">Every funding round since December 2025: the sum, the lead, the valuation and the source.</span>
+                        <span class="nav-panel-count" data-count="rounds_year" data-count-label="in 12 months"></span>
                     </a>
                     <a class="nav-panel-item" href="radar.html" data-nav-id="radar">
                         <span class="nav-panel-name">Radar</span>
@@ -165,13 +170,13 @@
                         <span class="nav-panel-name">Cap tables</span>
                         <span class="nav-panel-desc">Ownership, dilution and investor stakes.</span>
                     </a>
-                    <a class="nav-panel-item" href="baskets.html" data-nav-id="baskets">
-                        <span class="nav-panel-name">Public baskets</span>
-                        <span class="nav-panel-desc">Public-market baskets for every private thesis.</span>
+                    <a class="nav-panel-item" href="listed.html" data-nav-id="listed">
+                        <span class="nav-panel-name">Listed companies</span>
+                        <span class="nav-panel-desc">The companies here that trade on an exchange, with prices from the last close.</span>
                     </a>
                     <a class="nav-panel-item" href="exitwatch.html" data-nav-id="exitwatch">
                         <span class="nav-panel-name">Exit Watch</span>
-                        <span class="nav-panel-desc">First SEC Form D filings by new entities, matched to founders we already track.</span>
+                        <span class="nav-panel-desc">Who left SpaceX, Palantir, Google or the armed forces to start a company, and what they are building.</span>
                     </a>
                     <a class="nav-panel-item" href="govradar.html" data-nav-id="govradar">
                         <span class="nav-panel-name">Government contracts</span>
@@ -200,14 +205,12 @@
             </div>
             <a href="jobs.html" class="nav-link" data-nav-id="jobs" aria-current="page">Jobs</a>
             <div class="nav-drawer-auth">
-                <button type="button" class="nav-sign-in-btn" onclick="TILAuth.showAuthModal()">Sign in</button>
                 <a href="https://www.rationaloptimistsociety.com" target="_blank" rel="noopener" class="nav-cta">Join ROS</a>
             </div>
         </div>
         <div class="nav-right">
             <a class="nav-search-btn" href="companies.html#search" data-nav-id="search" aria-label="Search companies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><span>Search</span></a>
             <div class="nav-auth" id="nav-auth">
-                <button class="nav-sign-in-btn" onclick="TILAuth.showAuthModal()">Sign in</button>
                 <a href="https://www.rationaloptimistsociety.com" target="_blank" rel="noopener" class="nav-cta">Join ROS</a>
             </div>
             <div class="nav-user" id="nav-user" style="display:none;">
@@ -217,49 +220,16 @@
             <button class="mobile-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
         </div>
     </nav>
-    <script src="nav.js?v=20261230b" defer></script>
-    <!-- Breadcrumb Navigation -->
-    <div class="breadcrumb" aria-label="Breadcrumb">
-        <a href="index.html">Home</a>
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 2.5l3.5 3.5-3.5 3.5"/></svg>
-        <span aria-current="page">Talent &amp; Jobs</span>
-    </div>
-
-    <!-- Hero Section -->
-    <header class="hero jobs-hero">
-        <div class="hero-content">
-            <p class="hero-eyebrow">CAREER OPPORTUNITIES</p>
-            <h1 class="hero-title">Jobs Board</h1>
-            <p class="hero-subtitle">Open positions at the world's most ambitious deep tech companies building the future in defense, space, nuclear, AI, robotics, and climate.</p>
-            <div class="hero-stats">
-                <div class="stat">
-                    <span class="stat-number" id="total-jobs">0</span>
-                    <span class="stat-label">Open Positions</span>
-                    <span class="stat-sub" id="total-roles" title="Postings that are per-location copies of one role at one company count once"></span>
-                </div>
-                <div class="stat-divider"></div>
-                <div class="stat">
-                    <span class="stat-number" id="total-companies">0</span>
-                    <span class="stat-label">Companies Hiring</span>
-                </div>
-                <div class="stat-divider"></div>
-                <div class="stat">
-                    <span class="stat-number" id="remote-jobs">0</span>
-                    <span class="stat-label">Remote Positions</span>
-                </div>
-            </div>
-            <p style="max-width:720px; margin:20px auto 0; text-align:center; font-size:12px; color:rgba(255,255,255,0.45); line-height:1.5;">
-                We track the public job boards (Greenhouse, Ashby, Lever, Workday, Rippling, Workable and nine other systems) of every company in the League database and sort the postings by what you do, where, and which kind of company. Companies whose careers page has no public job feed may not appear. Updated once a day.
-            </p>
-            <p id="jobs-last-updated" style="max-width:720px; margin:8px auto 0; text-align:center; font-size:11px; color:rgba(255,255,255,0.5);"></p>
-        </div>
+    <script src="nav.js?v=20261230d" defer></script>
+    <nav class="page-tabs" aria-label="Jobs"><div><a href="jobs.html" aria-current="page">Job board</a><a href="jobs.html#hiring">Who is hiring</a></div></nav>
+    <header class="page-top">
+        <h1>Jobs</h1>
+        <p>Open roles at the companies in the database, read from their own job boards once a day. A company whose careers page has no public feed may be missing.</p>
+        <ul class="page-stats"><li><b id="total-roles">0</b> roles</li><li><b id="total-companies">0</b> companies hiring</li><li><b id="remote-jobs">0</b> remote</li></ul>
+        <p class="page-note" id="jobs-last-updated"></p>
     </header>
 
     <!-- Tab Buttons -->
-    <div class="jt-tabs">
-        <button class="jt-tab active" id="tab-btn-jobs" onclick="switchJTTab('jobs')">💼 Job Board</button>
-        <button class="jt-tab" id="tab-btn-talent" onclick="switchJTTab('talent')">🧬 Talent Intelligence</button>
-    </div>
 
     <!-- Jobs Tab Content — Jobs Board v2 (rendered by jobs.js from data/jobs_enriched.js) -->
     <div id="tab-jobs">
@@ -393,17 +363,73 @@
     <!-- Talent Tab Content -->
     <div id="tab-talent" style="display:none">
 
-        <!-- Executive Hiring Tracker — parsed from SEC Form 4 + 8-K Item 5.02 -->
+        <section class="section" id="hiring">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Where the jobs are</h2>
+                    <p>Open roles in the United States, by the town named in the posting. Press a place to see who is hiring there.</p>
+                </div>
+                <div id="hiring-map"></div>
+            </div>
+        </section>
+
+        <section class="section" id="hiring-most">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Who is hiring most</h2>
+                    <p>Each role is counted once, however many times it is posted.</p>
+                </div>
+                <div class="leaderboard-table-wrap">
+                    <table class="leaderboard-table gov-table">
+                        <thead><tr><th>Company</th><th>Sector</th><th>Open roles</th><th class="num">Posted in the last 14 days</th></tr></thead>
+                        <tbody id="hiring-body"></tbody>
+                    </table>
+                </div>
+                <div id="hiring-more"></div>
+            </div>
+        </section>
+
+        <section class="section" id="sector-hiring">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Open roles by sector</h2>
+                    <p>Press a sector to see the companies in it that are hiring.</p>
+                </div>
+                <div class="leaderboard-table-wrap">
+                    <table class="leaderboard-table gov-table">
+                        <thead><tr><th>Sector</th><th>Open roles</th><th class="num">Companies hiring</th></tr></thead>
+                        <tbody id="sector-body"></tbody>
+                    </table>
+                </div>
+                <div id="sector-more"></div>
+            </div>
+        </section>
+
+        <section class="section" id="founders">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Where founders worked before</h2>
+                    <p>Counted from the founder line of each company’s record, so a founder whose past we don’t have on record is missed.</p>
+                </div>
+                <div class="leaderboard-table-wrap">
+                    <table class="leaderboard-table gov-table">
+                        <thead><tr><th>Worked at</th><th>Companies here</th><th>The best funded</th></tr></thead>
+                        <tbody id="founders-body"></tbody>
+                    </table>
+                </div>
+                <div id="founders-more"></div>
+            </div>
+        </section>
+
         <section class="section" id="executive-moves">
             <div class="container">
                 <div class="section-header">
-                    <p class="section-eyebrow">FROM THEIR OWN SEC FILINGS</p>
-                    <h2>Changes at the Top of Listed Companies</h2>
+                    <h2>Changes at the top of listed companies</h2>
                     <p>Directors and senior officers who joined, left or changed jobs in the past year, in the words of each company’s own filing. A listed company has four business days to report one.</p>
                 </div>
                 <input type="search" id="exec-moves-search" class="gov-search" placeholder="Search a company or a name" aria-label="Search officer changes">
                 <div class="leaderboard-table-wrap">
-                    <table class="leaderboard-table gov-table" id="exec-moves-table">
+                    <table class="leaderboard-table gov-table">
                         <thead><tr><th>Company</th><th>What changed</th><th>Date</th><th>Source</th></tr></thead>
                         <tbody id="exec-moves-body"></tbody>
                     </table>
@@ -412,147 +438,34 @@
             </div>
         </section>
 
-
-        <!-- Talent Flow Diagram -->
-        <section class="section talent-flow-section" id="talent-flow">
-            <div class="container">
-                <div class="section-header">
-                    <p class="section-eyebrow">TALENT NETWORKS</p>
-                    <h2>Founder Talent Flow</h2>
-                    <p>How talent from elite tech organizations spawns the next generation of frontier companies.</p>
-                </div>
-                <div class="flow-container" id="flow-container"></div>
-            </div>
-        </section>
-
-        <!-- Founder Mafia Explorer -->
-        <section class="section" id="mafia-explorer">
-            <div class="container">
-                <div class="section-header">
-                    <p class="section-eyebrow">NETWORK INTELLIGENCE</p>
-                    <h2>Founder Mafia Explorer</h2>
-                    <p>Seven elite talent networks driving deep tech innovation. Click to explore alumni and spinoffs.</p>
-                </div>
-                <div class="mafia-grid" id="mafia-grid"></div>
-            </div>
-        </section>
-
-
-
-        <!-- Talent Magnet Leaderboard -->
-        <section class="section talent-magnets-section" id="talent-magnets">
-            <div class="container">
-                <div class="section-header">
-                    <p class="section-eyebrow">HIRING INTELLIGENCE</p>
-                    <h2>Talent Magnet Leaderboard</h2>
-                    <p>The companies with the most open positions — where frontier tech talent is flowing right now.</p>
-                </div>
-                <div class="magnets-list" id="magnets-list"></div>
-            </div>
-        </section>
-
-        <!-- Sector Hiring Trends -->
-        <section class="section sector-hiring-section" id="sector-hiring">
-            <div class="container">
-                <div class="section-header">
-                    <p class="section-eyebrow">SECTOR ANALYSIS</p>
-                    <h2>Sector Hiring Trends</h2>
-                    <p>Open positions by sector — revealing which frontier technology domains are scaling fastest.</p>
-                </div>
-                <div class="sector-bars" id="sector-bars"></div>
-            </div>
-        </section>
-
-        <!-- Geographic Talent Clusters -->
-        <section class="section" id="talent-geo">
-            <div class="container">
-                <div class="section-header">
-                    <p class="section-eyebrow">GEOGRAPHIC INTELLIGENCE</p>
-                    <h2>Talent Clusters</h2>
-                    <p>The top hiring metros for frontier technology — where deep tech companies are concentrated.</p>
-                </div>
-                <div class="geo-grid" id="geo-grid"></div>
-            </div>
-        </section>
-
-        <!-- ═══════════════════════════════════════════════════════════════════════════ -->
-        <!-- H-1B LCA Hiring Signal (NEW) - from DOL OFLC Labor Condition Applications    -->
-
     </div><!-- /tab-talent -->
 
-    <!-- Footer -->
-
-<!-- Subscribe Banner -->
-<section class="subscribe-banner">
-  <h3>Get Stephen's field notes every week</h3>
-  <p>Factory visits, founder calls, and deal signals that aren't in any LLM. Free, every Sunday.</p>
-  <a href="https://rationaloptimistsociety.substack.com" target="_blank" rel="noopener" class="subscribe-banner-btn">Subscribe Free</a>
-  <div class="subscribe-banner-note">Join 50,000 members of the Rational Optimist Society</div>
-</section>
-
-    <footer class="premium-footer">
-      <div class="footer-inner">
-        <div class="footer-main">
-          <div class="footer-brand">
-            <div class="footer-logo"><span class="footer-ros">ROS</span> INNOVATORS LEAGUE</div>
-            <p class="footer-tagline">The deal engine for frontier technology. Intelligence, access, and deal flow from inside the ecosystem.</p>
-          </div>
-          <div class="footer-links">
-            <div class="footer-col">
-              <h4>Intelligence</h4>
-              <a href="index.html">Company Database</a>
-              <a href="visualizations.html">Insights &amp; Analytics</a>
-              <a href="wire.html">The Wire</a>
-              <a href="compare.html">Compare Companies</a>
-            </div>
-            <div class="footer-col">
-              <h4>Deal Flow</h4>
-              <a href="investors.html">Investor Directory</a>
-              <a href="valuations.html">Valuations</a>
-              <a href="jobs.html">Talent Intelligence</a>
-            </div>
-            <div class="footer-col">
-              <h4>ROS Ecosystem</h4>
-              <a href="https://rationaloptimistsociety.substack.com" target="_blank">Newsletter</a>
-              <a href="govradar.html">Gov Radar</a>
-              <a href="regulatory.html">Regulatory Intel</a>
-            </div>
-          </div>
-        </div>
-        <div class="footer-bottom">
-          <p>&copy; 2026 Rational Optimist Society. All rights reserved.</p>
-          <div class="footer-data-freshness" id="footer-freshness"></div>
-                  <div class="footer-legal-row" style="display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:#8b949e;margin-top:6px;">
-            <a href="privacy.html" style="color:#8b949e;text-decoration:none;">Privacy</a>
-            <a href="terms.html" style="color:#8b949e;text-decoration:none;">Terms</a>
-            <a href="#" onclick="if(window.TIL_CookieConsent){window.TIL_CookieConsent.show();}return false;" style="color:#8b949e;text-decoration:none;">Manage cookies</a>
-            <a href="mailto:contact@rationaloptimistsociety.com" style="color:#8b949e;text-decoration:none;">Contact</a>
-          </div>
-        </div>
-      </div>
-    </footer>
+    <footer class="foot"><div>
+      <form class="foot-join" action="https://rationaloptimistsociety.substack.com/subscribe" method="get">
+        <label for="foot-email"><b>Stephen&rsquo;s field notes, every week.</b> Factory visits and calls with founders, free. Join 50,000 members.</label>
+        <input type="email" name="email" id="foot-email" placeholder="you@company.com" autocomplete="email" required><button type="submit">Subscribe</button>
+      </form>
+      <nav class="foot-links" aria-label="All pages">
+        <div><h2>Companies</h2><a href="companies.html">Company database</a><a href="companies.html?view=map">Map of every company</a><a href="regions.html">Totals for any region</a><a href="compare.html">Compare companies</a><a href="customers.html">Who is buying</a></div>
+        <div><h2>What&rsquo;s New</h2><a href="wire.html">The Wire</a><a href="wire.html?view=map">The Build-Out map</a><a href="rounds.html">Raised</a><a href="radar.html">Radar</a><a href="changes.html">This week&rsquo;s changes</a></div>
+        <div><h2>Sectors &amp; Theses</h2><a href="sectors.html">All sectors</a><a href="defense.html">Defense</a><a href="nuclear.html">Nuclear</a><a href="space.html">Space</a><a href="reindustrialize.html">Reindustrialize</a><a href="spacex-alumni.html">SpaceX alumni</a><a href="il30.html">Innovators League 30</a><a href="imagined.html">Who&rsquo;s building it</a></div>
+        <div><h2>Capital</h2><a href="investors.html">Investors</a><a href="investor-intelligence.html">What the big funds are doing</a><a href="valuations.html">Valuations</a><a href="captable.html">Cap tables</a><a href="listed.html">Listed companies</a><a href="exitwatch.html">Exit Watch</a><a href="govradar.html">Government contracts</a></div>
+        <div><h2>Calendar</h2><a href="calendar.html">Coming up</a><a href="earnings-signals.html">Earnings signals</a><a href="regulatory.html">Regulatory</a></div>
+        <div><h2>More</h2><a href="jobs.html">Jobs</a><a href="lab.html">Research lab</a><a href="giants.html">Giants and newcomers</a><a href="pulse.html">Build-Out Pulse</a><a href="research.html">Ask for research</a><a href="press.html">Press kit</a><a href="https://www.rationaloptimistsociety.com">Rational Optimist Society</a></div>
+      </nav>
+      <p class="foot-last">&copy; 2026 Rational Optimist Society <a href="privacy.html">Privacy</a> <a href="terms.html">Terms</a> <a href="#" data-visits>Visit counting</a> <a href="mailto:contact@rationaloptimistsociety.com">Contact</a></p>
+    </div></footer>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="utils.js?v=20261230b"></script>
+    <script src="utils.js?v=20261230d"></script>
     <script src="auth.js?v=20260501"></script>
-    <script src="data.js?v=20261230b"></script>
-    <script src="data/jobs_enriched.js?v=20261228i"></script>
-    <script src="jobs.js?v=20261230c"></script>
-    <script src="records.js?v=20261230b"></script>
-    <script src="talent.js?v=20261230b"></script>
-    <script>
-    function switchJTTab(tab) {
-        document.getElementById('tab-jobs').style.display = tab === 'jobs' ? '' : 'none';
-        document.getElementById('tab-talent').style.display = tab === 'talent' ? '' : 'none';
-        document.getElementById('tab-btn-jobs').className = 'jt-tab' + (tab === 'jobs' ? ' active' : '');
-        document.getElementById('tab-btn-talent').className = 'jt-tab' + (tab === 'talent' ? ' active' : '');
-        document.body.classList.toggle('jt-talent', tab === 'talent');   // the jobs printout applies only on the jobs tab
-        if (tab === 'talent' && !window._talentInitialized) {
-            window._talentInitialized = true;
-            if (typeof initTalentPage === 'function') initTalentPage();
-        }
-    }
-    </script>
-    <script src="cookie-consent.js?v=20260501"></script>
+    <script src="data.js?v=20261230d"></script>
+    <script src="data/jobs_enriched.js?v=20261230d"></script>
+    <script src="jobs.js?v=20261230d"></script>
+    <script src="records.js?v=20261230d"></script>
+    <script src="data/founders_from.js?v=20261230d"></script>
+    <script src="place-map.js?v=20261230d"></script>
+    <script src="talent.js?v=20261230d"></script>
+    <script src="cookie-consent.js?v=20261230d"></script>
 </body>
 </html>

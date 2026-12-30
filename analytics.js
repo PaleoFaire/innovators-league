@@ -39,6 +39,8 @@
   // Respect Do-Not-Track. We don't run analytics if the user opted out.
   var dnt = (navigator.doNotTrack === '1') || (window.doNotTrack === '1') ||
             (navigator.msDoNotTrack === '1') || (window.doNotTrack === 'yes');
+  // The same goes for a reader who pressed "Turn off" on the note in cookie-consent.js.
+  try { if (localStorage.getItem('il_cookie_consent') === 'rejected') dnt = true; } catch (e) { /* private window */ }
 
   // ───────── PLAUSIBLE ─────────
   if (PLAUSIBLE_DOMAIN && !dnt) {
