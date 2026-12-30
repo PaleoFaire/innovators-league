@@ -135,6 +135,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from statistics import median
 
+import job_descriptions as descriptions
 import job_ledger
 from job_labels import KIND_BY_FAMILY, SOFTWARE_SECTORS, hard_tech_role, job_level, level_from_years, names_a_trade, role_family, read_wording, title_level, role_scope_fits, title_wording, WORDING, work_type  # noqa: F401
 
@@ -959,10 +960,10 @@ SAL_PERIODS = {"hour": (HOURS_PER_YEAR, SAL_HOURLY_MIN, SAL_HOURLY_MAX), "day": 
                "week": (52, 400, 8_000), "month": (12, 1_500, 60_000)}
 
 # salary kinds stored in the cache / enriched records
-SAL_NONE, SAL_ATS, SAL_TEXT, SAL_TEXT_RATE, SAL_TEXT_PERIOD, SAL_TEXT_INFERRED = 0, 1, 2, 3, 4, 5
-# 3 = annualised from an hourly rate, 4 = from a day/week/month rate, 5 = hourly, but the posting left the unit out
+SAL_NONE, SAL_ATS, SAL_TEXT, SAL_TEXT_RATE, SAL_TEXT_PERIOD, SAL_TEXT_INFERRED, SAL_ATS_RATE = 0, 1, 2, 3, 4, 5, 6
+# 3 = annualised from an hourly rate, 4 = from a day/week/month rate, 5 = hourly, but the posting left the unit out, 6 = the system's own pay field, by the hour
 SAL_SOURCES = {SAL_ATS: "ats", SAL_TEXT: "posting", SAL_TEXT_RATE: "posting-hourly", SAL_TEXT_PERIOD: "posting-annualised",
-               SAL_TEXT_INFERRED: "posting-hourly-inferred"}
+               SAL_TEXT_INFERRED: "posting-hourly-inferred", SAL_ATS_RATE: "ats-hourly"}
 HOURLY_SOURCES = ("ats-hourly", "posting-hourly", "posting-hourly-inferred")
 
 # Sanity limits on yearly pay. Currencies are compared at rough rates: these only have to be
@@ -1390,6 +1391,11 @@ def lever_salary(job):
 # ATS description pass (clearance / US-person signals, Greenhouse first_published)
 # ─────────────────────────────────────────────────────────────────────────────
 
+def board_of_id(jid):
+    """'gh-acme-123' -> ('gh', 'acme'). Ashby, Lever and Rippling end an id with a 36-letter key, the rest with a short one."""
+    return (jid[:2], jid[3:-37] if jid[:2] in ("ab", "lv", "rp") else jid[3:].rsplit("-", 1)[0])
+
+
 def board_key(job):
     """('gh', token) etc. from a job id, so boards can be re-fetched."""
     jid = job.get("id") or ""
@@ -1400,7 +1406,7 @@ def board_key(job):
         return ("ab", jid[3:-37])
     if src == "lever" and jid.startswith("lv-") and len(jid) > 40:
         return ("lv", jid[3:-37])
-    return None
+    return descriptions.board_key(job)
 
 
 def _plain(html_text):
@@ -1478,8 +1484,38 @@ def extract_board_signals(kind, slug, data, today):
     return out
 
 
+def stated_pay(pay):
+    """A job system's own pay fields, (low, high, currency, period) -> (min, max, currency, kind) for a year, or None."""
+    if not pay:
+        return None
+    lo, hi, cur, period = pay
+    unit = next((u for u in SAL_PERIODS if u in (period or "")), "" if "year" in (period or "") or "ann" in (period or "") else None)
+    try:
+        lo, hi = float(lo), float(hi)
+    except (TypeError, ValueError):
+        return None
+    if unit is None:
+        return None
+    n = SAL_PERIODS[unit][0] if unit else 1
+    lo, hi = repair_range(lo * n, hi * n)
+    if not SAL_ANNUAL_MIN <= lo <= hi:
+        return None
+    return (round(lo), round(hi), cur.upper(), SAL_ATS_RATE if unit == "hour" else SAL_ATS)
+
+
+def described_row(r, today):
+    """One posting on a smaller system (a row from job_descriptions.py) -> its cache row."""
+    text = _plain(r["html"])
+    pay = (stated_pay(r["pay"]) or (parse_salary_text(f"Salary: {r['payLine']}") if r["payLine"] else None)
+           or parse_salary_text(_pay_text(r["html"])))
+    return _signal_row(r["html"], text, r["posted"], pay, r["closes"] or parse_deadline(text, today))
+
+
 def fetch_board_signals(kind, slug, today):
     """Download one board and return {job_id: signal row}; {} for a vanished board, None on failure."""
+    if kind in descriptions.FEED_CODES:
+        rows = descriptions.feed_rows(kind, slug)
+        return None if rows is None else {r["id"]: described_row(r, today) for r in rows}
     import requests  # only needed for the fetch pass
     headers = {"User-Agent": "InnovatorsLeague-JobsBot/1.0", "Accept": "application/json"}
     if kind == "gh":
@@ -1506,6 +1542,67 @@ def fetch_board_signals(kind, slug, today):
             return {}
         time.sleep(2 * (attempt + 1))
     return None
+
+
+POSTINGS_PER_RUN = 1500       # posting pages opened in one run at most, and
+POSTINGS_SECONDS = 600        # for this long at most; the rest wait for the next day's run
+POSTING_PAUSE = 0.25          # seconds between two pages of one employer
+POSTING_REFUSALS = 3          # pages in a row that don't open: that board is left alone until the next day
+
+
+def open_new_postings(jobs, cache, today, limit=POSTINGS_PER_RUN, only=None, force=False, workers=4, read=None):
+    """Rippling, BambooHR, JazzHR and Breezy give a posting's text on its own page. Each page is opened
+    once, when the posting first shows up; what it says, even if that is nothing, is kept in the cache."""
+    read = read or descriptions.posting_row
+    boards = {}
+    for j in jobs:
+        bk = board_key(j)
+        if bk and bk[0] in descriptions.PAGE_CODES and not (only and bk[1].lower() not in only):
+            boards.setdefault(bk, []).append(j)
+    todo, room = [], limit
+    for bk, rows in sorted(boards.items()):
+        old = force or int(cache["boards"].get(f"{bk[0]}:{bk[1]}", {}).get("sig") or 0) < SIGNAL_RULES_VERSION
+        new = [j for j in rows if old or j["id"] not in cache["jobs"]][:room]
+        room -= len(new)
+        if new:
+            todo.append((bk, new))
+    until = time.monotonic() + POSTINGS_SECONDS
+
+    def read_board(bk, new):
+        got, refused = {}, 0
+        for j in new:
+            if refused >= POSTING_REFUSALS or time.monotonic() > until:
+                break
+            row = read(bk[0], bk[1], j)
+            refused = 0 if row else refused + 1
+            if row:
+                got[j["id"]] = described_row(row, today)
+            time.sleep(POSTING_PAUSE)
+        return got
+
+    opened = 0
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
+        futs = {ex.submit(read_board, bk, new): (bk, new) for bk, new in todo}
+        for fut in concurrent.futures.as_completed(futs):
+            bk, new = futs[fut]
+            try:
+                got = fut.result()
+            except Exception as e:  # noqa: BLE001
+                print(f"[enrich]   {bk[0]}:{bk[1]}: error {e}")
+                continue
+            if not got:
+                continue
+            opened += len(got)
+            for j in new:                               # asked for and not read: no old row stays behind, so it is asked for again
+                cache["jobs"].pop(j["id"], None)
+            for jid, row in got.items():
+                if len(row) > 8:
+                    row[8] = [quote_key(q, cache["quotes"]) for q in row[8]]
+                cache["jobs"][jid] = row
+            cache["boards"][f"{bk[0]}:{bk[1]}"] = {"ids": "", "n": sum(1 for j in boards[bk] if j["id"] in cache["jobs"]), "sig": SIGNAL_RULES_VERSION}
+    asked = sum(len(new) for _, new in todo)
+    print(f"[enrich] posting pages: {sum(map(len, boards.values()))} on {len(boards)} boards, {asked} not read before, {opened} opened, {asked - opened} left for next time")
+    return opened
 
 
 def quote_key(sentence, quotes):
@@ -1557,7 +1654,7 @@ def refresh_signal_cache(jobs, cache, today, force=False, limit=None, workers=8,
     for bk, ids in sorted(boards.items()):
         key = f"{bk[0]}:{bk[1]}"
         h = hashlib.sha1("\n".join(sorted(ids)).encode()).hexdigest()[:16]
-        if only and bk[1].lower() not in only:
+        if only and bk[1].lower() not in only or bk[0] in descriptions.PAGE_CODES:      # one page for each posting: open_new_postings()
             continue
         if only or force or board_needs_fetch(cache["boards"].get(key), h):
             todo.append((bk, key, h))
@@ -1578,8 +1675,7 @@ def refresh_signal_cache(jobs, cache, today, force=False, limit=None, workers=8,
                 fail += 1
                 continue
             ok += 1
-            prefix = f"{bk[0]}-{bk[1]}-"
-            for jid in [k for k in cache["jobs"] if k.startswith(prefix)]:
+            for jid in [k for k in cache["jobs"] if board_of_id(k) == bk]:
                 del cache["jobs"][jid]
             for jid, row in res.items():
                 if len(row) > 8:
@@ -2081,6 +2177,7 @@ def enrich(today, fetch=True, force_fetch=False, fetch_limit=None, fetch_only=No
         try:
             refresh_signal_cache(raw, cache, today, force=force_fetch, limit=fetch_limit, only=fetch_only)
             cache_touched = True
+            open_new_postings(raw, cache, today, limit=POSTINGS_PER_RUN if fetch_limit is None else fetch_limit, only=fetch_only, force=force_fetch)
         except Exception as e:  # noqa: BLE001 — never let the network break the build
             print(f"[enrich] description pass skipped: {e}")
     desc_signals = cache.get("jobs", {})

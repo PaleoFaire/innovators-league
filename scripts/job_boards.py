@@ -246,6 +246,37 @@ def _dollars(cents):
     return cents // 100 if cents >= 1_000_000 or cents % 100 == 0 else cents / 100
 
 
+PER_YEAR = {"hour": 2080, "day": 260, "week": 52, "month": 12, "year": 1}
+_SIGNS = {"$": "USD", "US$": "USD", "€": "EUR", "£": "GBP", "CA$": "CAD", "C$": "CAD", "A$": "AUD", "AU$": "AUD", "NZ$": "NZD",
+          "S$": "SGD", "HK$": "HKD", "NT$": "TWD", "₹": "INR", "₪": "ILS", "¥": "JPY"}
+_PAY_LINE = re.compile(r"^\D*?([A-Z]{0,2}[$€£₹₪¥])\s?([\d,]+(?:\.\d+)?)(?:\s*(?:–|—|-|to)\s*(?:[A-Z]{0,2}[$€£₹₪¥])?\s?([\d,]+(?:\.\d+)?))?"
+                       r"\s*(?:/|per|an?)\s*(hour|day|week|month|year)\b", re.I)
+
+
+def stated_pay(lo, hi, currency, period):
+    """A board's own pay fields -> the salary arguments of _record(), for a year; {} when it states nothing usable."""
+    try:
+        lo, hi = float(lo or 0), float(hi or 0)
+    except (TypeError, ValueError):
+        return {}
+    unit = str(period or "").lower()
+    unit = next((u for u in PER_YEAR if u in unit), "year" if "ann" in unit else "")
+    if not (lo or hi) or not unit:
+        return {}
+    n = PER_YEAR[unit]
+    return {"salary_min": round(lo * n) or None, "salary_max": round(hi * n) or None, "salary_currency": (currency or "USD").upper(),
+            "salary_period": "hour" if unit == "hour" else None}
+
+
+def pay_line(text):
+    """"$55 – $65 / hour", the one line Breezy gives, -> the same arguments."""
+    m = _PAY_LINE.match(text or "")
+    if not m:
+        return {}
+    lo, hi = (float(x.replace(",", "")) if x else 0 for x in m.group(2, 3))
+    return stated_pay(lo, hi or lo, _SIGNS.get(m.group(1).upper(), "USD"), m.group(4))
+
+
 def _is_remote(location):
     loc = (location or "").lower()
     return "remote" in loc or "anywhere" in loc or "distributed" in loc
@@ -629,11 +660,13 @@ def fetch_recruitee(company, slug, sector="tech"):
     jobs = []
     for job in data.get("offers") or []:
         location = job.get("location") or ", ".join(x for x in (job.get("city"), job.get("country")) if x) or ""
+        pay = job.get("salary") if isinstance(job.get("salary"), dict) else {}
         jobs.append(_record("recruitee", slug, job.get("id"), company, job.get("title"), location, job.get("department"),
                             (job.get("employment_type_code") or "").replace("_", "-").title() or "Full-time",
                             (job.get("published_at") or job.get("created_at") or "")[:10],
                             job.get("careers_url") or f"https://{host}/o/{job.get('slug')}",
-                            job.get("remote") or _is_remote(location), sector))
+                            job.get("remote") or _is_remote(location), sector,
+                            **stated_pay(pay.get("min"), pay.get("max"), pay.get("currency"), pay.get("period"))))
     return jobs
 
 
@@ -675,7 +708,7 @@ def fetch_breezy(company, slug, sector="tech"):
         jobs.append(_record("breezy", slug, job.get("id"), company, job.get("name"), location, dept,
                             (job.get("type") or {}).get("name"), (job.get("published_date") or "")[:10],
                             job.get("url") or f"https://{slug}.breezy.hr/p/{job.get('friendly_id')}",
-                            loc.get("is_remote") or _is_remote(location), sector))
+                            loc.get("is_remote") or _is_remote(location), sector, **pay_line(job.get("salary"))))
     return jobs
 
 
@@ -692,11 +725,12 @@ def fetch_pinpoint(company, slug, sector="tech"):
         location = (loc.get("name") if isinstance(loc, dict) else loc) or ""
         dept = job.get("department") or {}
         dept = dept.get("name") if isinstance(dept, dict) else dept
+        pay = stated_pay(*(job.get(f"compensation_{k}") for k in ("minimum", "maximum", "currency", "frequency"))) if job.get("compensation_visible") else {}
         jobs.append(_record("pinpoint", slug, job.get("id"), company, job.get("title"), location, dept,
                             (job.get("employment_type") or "").replace("_", "-").title(),
                             (job.get("created_at") or job.get("published_at") or "")[:10],
                             job.get("url") or f"https://{slug}.pinpointhq.com/postings/{job.get('id')}",
-                            (job.get("workplace_type") == "remote") or _is_remote(location), sector))
+                            (job.get("workplace_type") == "remote") or _is_remote(location), sector, **pay))
     return jobs
 
 

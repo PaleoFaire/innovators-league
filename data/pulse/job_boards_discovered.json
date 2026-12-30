@@ -25,6 +25,31 @@
   ]
  },
  {
+  "company": "1AU Technologies",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 1
+  },
+  "candidates": [
+   {
+    "platform": "greenhouse",
+    "slug": "1autechnologies",
+    "confidence": "high",
+    "how": "domain-slug",
+    "evidence": "greenhouse:1autechnologies",
+    "jobs_seen": 13,
+    "org": "1AU Technologies",
+    "reason": "org '1AU Technologies' matches name",
+    "employer": "1AU Technologies",
+    "employer_site": ""
+   }
+  ]
+ },
+ {
   "company": "24M",
   "checked": "2026-12-03",
   "site": {
@@ -475,6 +500,20 @@
   ]
  },
  {
+  "company": "ANRA Technologies",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.anratechnologies.com/home/careers/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
   "company": "ANYbotics",
   "checked": "2026-09-25",
   "candidates": [
@@ -769,6 +808,20 @@
   ]
  },
  {
+  "company": "Active Surfaces",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.activesurfaces.xyz/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
   "company": "Acumino",
   "checked": "2026-12-03",
   "site": {
@@ -862,6 +915,33 @@
   "candidates": []
  },
  {
+  "company": "Advanced Space",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://advancedspace.com/careers/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "greenhouse",
+    "slug": "advancedspace",
+    "confidence": "high",
+    "how": "embed",
+    "evidence": "https://advancedspace.com/careers/",
+    "jobs_seen": 5,
+    "org": "Advanced Space",
+    "reason": "own-site",
+    "employer": "Advanced Space",
+    "employer_site": ""
+   }
+  ]
+ },
+ {
   "company": "Advanced Spade Company",
   "checked": "2026-12-03",
   "site": {
@@ -880,6 +960,49 @@
    "pages_scanned": 2
   },
   "candidates": []
+ },
+ {
+  "company": "Adyton",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.adyton.com/company/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [
+    [
+     "linkedin",
+     "adytonpbc",
+     "https://www.adyton.com/company/careers"
+    ]
+   ],
+   "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
+  "company": "Aegiq",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 1
+  },
+  "candidates": [
+   {
+    "platform": "workable",
+    "slug": "aegiq",
+    "confidence": "rejected",
+    "how": "link",
+    "evidence": "https://www.aegiq.com/",
+    "jobs_seen": 0,
+    "org": "",
+    "reason": "board not found"
+   }
+  ]
  },
  {
   "company": "Aeon Industrial",
@@ -947,20 +1070,6 @@
   ]
  },
  {
-  "company": "Ectro",
-  "checked": "2026-12-03",
-  "site": {
-   "reachable": true,
-   "careers_pages": [
-    "https://www.ectro.space/careers"
-   ],
-   "jsonld": false,
-   "unsupported": [],
-   "pages_scanned": 4
-  },
-  "candidates": []
- },
- {
   "company": "Aeva Technologies",
   "checked": "2026-12-03",
   "site": {
@@ -1021,6 +1130,40 @@
   ]
  },
  {
+  "company": "Agile Space Industries",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://agilespaceindustries.com/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [
+    [
+     "paylocity",
+     "d306a0c0-96a3-47d9-8d66-1e9775aad079",
+     "https://agilespaceindustries.com/careers"
+    ]
+   ],
+   "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
+  "company": "Agni Semiconductor",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://agnisemi.ai/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
   "company": "Agnikul Cosmos",
   "checked": "2026-12-03",
   "site": {
@@ -1033,6 +1176,61 @@
    "pages_scanned": 2
   },
   "candidates": []
+ },
+ {
+  "company": "Agon",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.agon.com/careers/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "ashby",
+    "slug": "agon",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://www.agon.com/careers/",
+    "jobs_seen": 4,
+    "org": "Agon Jobs",
+    "reason": "own-site",
+    "employer": "Agon",
+    "employer_site": "agon.com"
+   }
+  ]
+ },
+ {
+  "company": "Agtonomy",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://jobs.lever.co/agtonomy",
+    "https://www.agtonomy.com/about#careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 3
+  },
+  "candidates": [
+   {
+    "platform": "lever",
+    "slug": "agtonomy",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://www.agtonomy.com/",
+    "jobs_seen": 8,
+    "org": "Agtonomy",
+    "reason": "own-site",
+    "employer": "Agtonomy",
+    "employer_site": ""
+   }
+  ]
  },
  {
   "company": "AheadComputing",
@@ -1404,12 +1602,54 @@
   ]
  },
  {
+  "company": "AliciaBots",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://aliciabots.com/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 4
+  },
+  "candidates": []
+ },
+ {
   "company": "AlixLabs",
   "checked": "2026-12-03",
   "site": {
    "reachable": true,
    "careers_pages": [
     "https://alixlabs.com/about/#careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
+  "company": "All Power Labs",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.allpowerlabs.com#careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
+  "company": "All3",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://all3.com/about-us#careers"
    ],
    "jsonld": false,
    "unsupported": [],
@@ -1725,6 +1965,45 @@
     "reason": "own-site"
    }
   ]
+ },
+ {
+  "company": "American Advanced Materials",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://americanadvanced.com/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "ashby",
+    "slug": "americanadvanced",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://americanadvanced.com/careers",
+    "jobs_seen": 2,
+    "org": "American Advanced Materials Jobs",
+    "reason": "own-site",
+    "employer": "American Advanced Materials",
+    "employer_site": "americanadvanced.com"
+   }
+  ]
+ },
+ {
+  "company": "American Battery Technology Company",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": false,
+   "careers_pages": [],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 0
+  },
+  "candidates": []
  },
  {
   "company": "American Housing Corporation",
@@ -2139,6 +2418,45 @@
    "pages_scanned": 1
   },
   "candidates": []
+ },
+ {
+  "company": "Ansa Biotechnologies",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": false,
+   "careers_pages": [],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 0
+  },
+  "candidates": [
+   {
+    "platform": "greenhouse",
+    "slug": "ansa",
+    "confidence": "rejected",
+    "how": "domain-slug",
+    "evidence": "greenhouse:ansa",
+    "jobs_seen": 5,
+    "org": "Ansa",
+    "reason": "org 'Ansa' is part of the name, but posting never mentions 'biotechnologies'; HELD: board only says 'Ansa'; no link to the company's website",
+    "employer": "Ansa",
+    "employer_site": "",
+    "held": "board only says 'Ansa'; no link to the company's website",
+    "suspect": false
+   },
+   {
+    "platform": "greenhouse",
+    "slug": "ansabiotechnologies",
+    "confidence": "high",
+    "how": "name-slug",
+    "evidence": "greenhouse:ansabiotechnologies",
+    "jobs_seen": 6,
+    "org": "Ansa Biotechnologies",
+    "reason": "org 'Ansa Biotechnologies' matches name",
+    "employer": "Ansa Biotechnologies",
+    "employer_site": ""
+   }
+  ]
  },
  {
   "company": "Antares",
@@ -2608,6 +2926,20 @@
   "candidates": []
  },
  {
+  "company": "Apogee Semiconductor",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://apogeesemi.com/careers/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 4
+  },
+  "candidates": []
+ },
+ {
   "company": "Applied Atomics",
   "checked": "2026-09-25",
   "candidates": [
@@ -2670,6 +3002,21 @@
     "reason": "own-site"
    }
   ]
+ },
+ {
+  "company": "Apricity Robotics",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.apricityrobotics.com/careers",
+    "https://www.apricityrobotics.com/news/join-us-at-rsna-2026"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 5
+  },
+  "candidates": []
  },
  {
   "company": "Arbe Robotics",
@@ -2917,6 +3264,33 @@
   ]
  },
  {
+  "company": "Arkeus",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://arkeus.com/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "rippling",
+    "slug": "arkeuscareer",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://arkeus.com/careers",
+    "jobs_seen": 19,
+    "org": "",
+    "reason": "own-site",
+    "employer": "",
+    "employer_site": ""
+   }
+  ]
+ },
+ {
   "company": "Armadin",
   "checked": "2026-09-26",
   "candidates": [
@@ -2926,6 +3300,34 @@
     "confidence": "high",
     "evidence": "https://jobs.ashbyhq.com/armadin/09a0ea03-968a-4f3e-80a3-fa4d368584eb",
     "jobs_seen": 18
+   }
+  ]
+ },
+ {
+  "company": "Arondite",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://apply.workable.com/arondite/",
+    "https://www.arondite.com/team"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 3
+  },
+  "candidates": [
+   {
+    "platform": "workable",
+    "slug": "arondite",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://www.arondite.com/",
+    "jobs_seen": 31,
+    "org": "Arondite",
+    "reason": "own-site",
+    "employer": "Arondite",
+    "employer_site": ""
    }
   ]
  },
@@ -2978,6 +3380,35 @@
    "pages_scanned": 3
   },
   "candidates": []
+ },
+ {
+  "company": "Arzeda",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.arzeda.com/careers",
+    "https://www.arzeda.com/news/arzeda-and-mane-join-forces-to-bring-a-better-stevia-at-scale",
+    "https://www.arzeda.com/news/arzeda-announces-joint-development-agreement-with-w-l-gore-associates-to-further-leverage-the-po"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 4
+  },
+  "candidates": [
+   {
+    "platform": "jazzhr",
+    "slug": "arzeda",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://www.arzeda.com/careers",
+    "jobs_seen": 1,
+    "org": "Arzeda - Career Page",
+    "reason": "own-site",
+    "employer": "Arzeda - Career Page",
+    "employer_site": ""
+   }
+  ]
  },
  {
   "company": "AscendArc",
@@ -3227,6 +3658,20 @@
   "candidates": []
  },
  {
+  "company": "Astrobase",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.astrobase.in/careers"
+   ],
+   "jsonld": true,
+   "unsupported": [],
+   "pages_scanned": 4
+  },
+  "candidates": []
+ },
+ {
   "company": "Astrolab",
   "checked": "2026-10-15",
   "site": {
@@ -3279,6 +3724,35 @@
     "jobs_seen": 44,
     "org": "Astroscale",
     "reason": "own-site"
+   }
+  ]
+ },
+ {
+  "company": "Astrus",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.astrus.ai/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "lever",
+    "slug": "astrus",
+    "confidence": "rejected",
+    "how": "domain-slug",
+    "evidence": "lever:astrus",
+    "jobs_seen": 0,
+    "org": "Astrus",
+    "reason": "empty board, no own-site evidence; HELD: board only says 'Astrus'; no link to the company's website",
+    "employer": "Astrus",
+    "employer_site": "",
+    "held": "board only says 'Astrus'; no link to the company's website",
+    "suspect": false
    }
   ]
  },
@@ -3362,6 +3836,20 @@
    "reachable": true,
    "careers_pages": [
     "https://atanaelements.com/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
+  "company": "Ateios Systems",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://ateios.com/careers"
    ],
    "jsonld": false,
    "unsupported": [],
@@ -3714,6 +4202,21 @@
   ]
  },
  {
+  "company": "Autonomous Solutions",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://asirobots.com/careers",
+    "https://asirobots.com/asi-and-softbank-group-form-joint-venture-to-advance-autonomous-construction-at-scale/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 3
+  },
+  "candidates": []
+ },
+ {
   "company": "Avalanche Energy",
   "checked": "2026-11-02",
   "site": {
@@ -3793,6 +4296,20 @@
     "reason": "own-site"
    }
   ]
+ },
+ {
+  "company": "Avicena",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://avicena.tech/careers/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": []
  },
  {
   "company": "Avnos",
@@ -4299,6 +4816,33 @@
   ]
  },
  {
+  "company": "Axle Energy",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.axle.energy/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "ashby",
+    "slug": "axle-careers",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://www.axle.energy/careers",
+    "jobs_seen": 17,
+    "org": "Axle Energy Jobs",
+    "reason": "own-site",
+    "employer": "Axle Energy",
+    "employer_site": "axle.energy"
+   }
+  ]
+ },
+ {
   "company": "Axoft",
   "checked": "2026-12-03",
   "site": {
@@ -4372,6 +4916,46 @@
    "pages_scanned": 2
   },
   "candidates": []
+ },
+ {
+  "company": "BETA Technologies",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://beta.team/careers",
+    "https://beta.team/charge/grow-the-network"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 4
+  },
+  "candidates": [
+   {
+    "platform": "greenhouse",
+    "slug": "betatechnologiesinc",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://beta.team/open-positions",
+    "jobs_seen": 124,
+    "org": "BETA Technologies",
+    "reason": "org 'BETA Technologies' matches name",
+    "employer": "BETA Technologies",
+    "employer_site": ""
+   },
+   {
+    "platform": "greenhouse",
+    "slug": "summer2027",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://beta.team/open-positions",
+    "jobs_seen": 7,
+    "org": "BETA Technologies Summer 2027 Internships ",
+    "reason": "org 'BETA Technologies Summer 2027 Internships' matches name",
+    "employer": "BETA Technologies Summer 2027 Internships",
+    "employer_site": ""
+   }
+  ]
  },
  {
   "company": "BRINC Drones",
@@ -4516,6 +5100,41 @@
   ]
  },
  {
+  "company": "Beacon Photonics",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.beaconphotonics.com/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [
+    [
+     "linkedin",
+     "beacon-photonics",
+     "https://www.beaconphotonics.com/careers"
+    ]
+   ],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "workable",
+    "slug": "beacon",
+    "confidence": "rejected",
+    "how": "name-slug",
+    "evidence": "workable:beacon",
+    "jobs_seen": 0,
+    "org": "beacon",
+    "reason": "empty board, no own-site evidence; HELD: board only says 'beacon'; no link to the company's website",
+    "employer": "beacon",
+    "employer_site": "",
+    "held": "board only says 'beacon'; no link to the company's website",
+    "suspect": false
+   }
+  ]
+ },
+ {
   "company": "Becoming",
   "checked": "2026-09-26",
   "candidates": []
@@ -4643,6 +5262,33 @@
   "candidates": []
  },
  {
+  "company": "Benchmark Space Systems",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.benchmarkspacesystems.com/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "breezy",
+    "slug": "benchmark-space-systems-inc",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://www.benchmarkspacesystems.com/",
+    "jobs_seen": 3,
+    "org": "Benchmark Space Systems",
+    "reason": "own-site",
+    "employer": "Benchmark Space Systems",
+    "employer_site": ""
+   }
+  ]
+ },
+ {
   "company": "Besxar Space Industries",
   "checked": "2026-09-25",
   "candidates": [
@@ -4703,6 +5349,34 @@
     "confidence": "high",
     "evidence": "https://jobs.ashbyhq.com/beyondreachlabs/b91ef9fe-6acb-4284-b006-9e3f660a7bbf",
     "jobs_seen": 6
+   }
+  ]
+ },
+ {
+  "company": "Beyond Vision",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://careers.beyond-vision.com/",
+    "https://www.linkedin.com/company/beyondvision-join-the-future"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 3
+  },
+  "candidates": [
+   {
+    "platform": "teamtailor",
+    "slug": "careers.beyond-vision.com",
+    "confidence": "high",
+    "how": "embed",
+    "evidence": "https://careers.beyond-vision.com/",
+    "jobs_seen": 19,
+    "org": "Beyond Vision",
+    "reason": "own-site",
+    "employer": "Beyond Vision",
+    "employer_site": "beyond-vision.com"
    }
   ]
  },
@@ -4867,6 +5541,33 @@
     "confidence": "high",
     "evidence": "https://www.blacksemi.com/careers",
     "jobs_seen": 30
+   }
+  ]
+ },
+ {
+  "company": "BlackSky",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://blacksky.com/company/careers/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "greenhouse",
+    "slug": "blacksky",
+    "confidence": "high",
+    "how": "embed",
+    "evidence": "https://blacksky.com/company/careers/",
+    "jobs_seen": 32,
+    "org": "BlackSky",
+    "reason": "own-site",
+    "employer": "BlackSky",
+    "employer_site": ""
    }
   ]
  },
@@ -5208,6 +5909,20 @@
   "candidates": []
  },
  {
+  "company": "Boxabl",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.boxabl.com/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
   "company": "Boxbot",
   "checked": "2026-12-03",
   "site": {
@@ -5229,6 +5944,76 @@
     "jobs_seen": 5,
     "org": "Boxbot",
     "reason": "org 'Boxbot' is the name"
+   }
+  ]
+ },
+ {
+  "company": "Branch Energy",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://branchenergy.com/careers",
+    "https://branchenergy.com/jobs"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 3
+  },
+  "candidates": [
+   {
+    "platform": "ashby",
+    "slug": "branchenergy",
+    "confidence": "rejected",
+    "how": "domain-slug",
+    "evidence": "ashby:branchenergy",
+    "jobs_seen": 0,
+    "org": "Branch Energy Jobs",
+    "reason": "empty board, no own-site evidence",
+    "employer": "Branch Energy",
+    "employer_site": "branchenergy.com"
+   },
+   {
+    "platform": "greenhouse",
+    "slug": "branch",
+    "confidence": "rejected",
+    "how": "domain-slug",
+    "evidence": "greenhouse:branch",
+    "jobs_seen": 9,
+    "org": "Branch",
+    "reason": "org 'Branch' is part of the name, but posting never mentions 'energy'; HELD: board only says 'Branch'; no link to the company's website",
+    "employer": "Branch",
+    "employer_site": "",
+    "held": "board only says 'Branch'; no link to the company's website",
+    "suspect": false
+   },
+   {
+    "platform": "workable",
+    "slug": "branch",
+    "confidence": "rejected",
+    "how": "domain-slug",
+    "evidence": "workable:branch",
+    "jobs_seen": 0,
+    "org": "Branch",
+    "reason": "empty board, no own-site evidence; HELD: board only says 'Branch'; no link to the company's website",
+    "employer": "Branch",
+    "employer_site": "",
+    "held": "board only says 'Branch'; no link to the company's website",
+    "suspect": false
+   },
+   {
+    "platform": "rippling",
+    "slug": "branch",
+    "confidence": "rejected",
+    "how": "domain-slug",
+    "evidence": "rippling:branch",
+    "jobs_seen": 27,
+    "org": "",
+    "reason": "no name/domain match in postings; HELD: board names no employer; no link to the company's website",
+    "employer": "",
+    "employer_site": "",
+    "held": "board names no employer; no link to the company's website",
+    "suspect": false
    }
   ]
  },
@@ -5497,6 +6282,20 @@
    "reachable": true,
    "careers_pages": [
     "https://ccretetech.com/about/#careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
+  "company": "C-Motive Technologies",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://c-motive.com/about/careers/"
    ],
    "jsonld": false,
    "unsupported": [],
@@ -6391,6 +7190,33 @@
   ]
  },
  {
+  "company": "Carnegie Robotics",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://carnegierobotics.com/careers.html"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "breezy",
+    "slug": "carnegie-robotics",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://carnegierobotics.com/careers.html",
+    "jobs_seen": 9,
+    "org": "Carnegie Robotics",
+    "reason": "own-site",
+    "employer": "Carnegie Robotics",
+    "employer_site": ""
+   }
+  ]
+ },
+ {
   "company": "Cascade Space",
   "checked": "2026-12-03",
   "site": {
@@ -6434,6 +7260,33 @@
    "pages_scanned": 2
   },
   "candidates": []
+ },
+ {
+  "company": "Catharos",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://catharos.com/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "breezy",
+    "slug": "catharos",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://catharos.com/careers",
+    "jobs_seen": 12,
+    "org": "Catharos",
+    "reason": "own-site",
+    "employer": "Catharos",
+    "employer_site": ""
+   }
+  ]
  },
  {
   "company": "Causaly",
@@ -6538,6 +7391,35 @@
    "pages_scanned": 1
   },
   "candidates": []
+ },
+ {
+  "company": "Ceres",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://ceres.cc/careers"
+   ],
+   "jsonld": true,
+   "unsupported": [],
+   "pages_scanned": 4
+  },
+  "candidates": [
+   {
+    "platform": "ashby",
+    "slug": "ceres",
+    "confidence": "rejected",
+    "how": "domain-slug",
+    "evidence": "ashby:ceres",
+    "jobs_seen": 0,
+    "org": "Ceres Industries Incorporated Jobs",
+    "reason": "empty board, no own-site evidence; HELD: board's website is ceres.industries, the company's is ceres.cc",
+    "employer": "Ceres Industries Incorporated",
+    "employer_site": "ceres.industries",
+    "held": "board's website is ceres.industries, the company's is ceres.cc",
+    "suspect": false
+   }
+  ]
  },
  {
   "company": "CesiumAstro",
@@ -6895,6 +7777,61 @@
   "candidates": []
  },
  {
+  "company": "ChipAgents",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://chipagents.ai/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "ashby",
+    "slug": "alpha-design-ai-inc",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://chipagents.ai/careers",
+    "jobs_seen": 20,
+    "org": "ChipAgents Jobs",
+    "reason": "own-site",
+    "employer": "ChipAgents",
+    "employer_site": "chipagents.ai"
+   }
+  ]
+ },
+ {
+  "company": "Circ",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://circ.earth/careers/",
+    "https://forms.monday.com/forms/b5695b8b14b5ff13a0f280f5fac18006?r=use1"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 3
+  },
+  "candidates": [
+   {
+    "platform": "greenhouse",
+    "slug": "circ",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://circ.earth/careers/",
+    "jobs_seen": 1,
+    "org": "Circ",
+    "reason": "own-site",
+    "employer": "Circ",
+    "employer_site": ""
+   }
+  ]
+ },
+ {
   "company": "CircuitHub",
   "checked": "2026-12-03",
   "site": {
@@ -6974,6 +7911,41 @@
   "candidates": []
  },
  {
+  "company": "Civ Robotics",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.civrobotics.com/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [
+    [
+     "gem",
+     "civrobotics-com",
+     "https://www.civrobotics.com/careers"
+    ]
+   ],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "greenhouse",
+    "slug": "civ",
+    "confidence": "rejected",
+    "how": "domain-slug",
+    "evidence": "greenhouse:civ",
+    "jobs_seen": 0,
+    "org": "CIV",
+    "reason": "empty board, no own-site evidence; HELD: board only says 'CIV'; no link to the company's website",
+    "employer": "CIV",
+    "employer_site": "",
+    "held": "board only says 'CIV'; no link to the company's website",
+    "suspect": false
+   }
+  ]
+ },
+ {
   "company": "Clairity Technology",
   "checked": "2026-12-03",
   "site": {
@@ -6984,6 +7956,32 @@
    "jsonld": false,
    "unsupported": [],
    "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
+  "company": "Claros Technologies",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": false,
+   "careers_pages": [],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 0
+  },
+  "candidates": []
+ },
+ {
+  "company": "Claroty",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://claroty.com/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 3
   },
   "candidates": []
  },
@@ -8083,6 +9081,33 @@
   ]
  },
  {
+  "company": "Coreshell",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.coreshell.com/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "jazzhr",
+    "slug": "coreshelltech",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://www.coreshell.com/careers",
+    "jobs_seen": 2,
+    "org": "Coreshell Technologies - Career Page",
+    "reason": "own-site",
+    "employer": "Coreshell Technologies - Career Page",
+    "employer_site": ""
+   }
+  ]
+ },
+ {
   "company": "Corintis",
   "checked": "2026-12-03",
   "site": {
@@ -8093,6 +9118,20 @@
    "jsonld": false,
    "unsupported": [],
    "pages_scanned": 3
+  },
+  "candidates": []
+ },
+ {
+  "company": "Cornelis Networks",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.cornelis.com/company/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
   },
   "candidates": []
  },
@@ -8340,6 +9379,26 @@
   ]
  },
  {
+  "company": "Crewline",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://crewline.ai/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [
+    [
+     "notion",
+     "crewline-ai",
+     "https://crewline.ai/careers"
+    ]
+   ],
+   "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
   "company": "Critical Energy",
   "checked": "2026-09-25",
   "candidates": [
@@ -8427,6 +9486,45 @@
     "jobs_seen": 10
    }
   ]
+ },
+ {
+  "company": "CropX",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://cropx.com/about/careers/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "workable",
+    "slug": "cropx",
+    "confidence": "rejected",
+    "how": "link",
+    "evidence": "https://cropx.com/about/careers/",
+    "jobs_seen": 0,
+    "org": "",
+    "reason": "board not found"
+   }
+  ]
+ },
+ {
+  "company": "Cross Domain Systems",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.crossdomainsystems.com/capabilities/opportunity"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": []
  },
  {
   "company": "Crusoe Energy",
@@ -8715,6 +9813,45 @@
     "jobs_seen": 7
    }
   ]
+ },
+ {
+  "company": "DISA Technologies",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://disatech.com/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "workable",
+    "slug": "disa-technologies",
+    "confidence": "rejected",
+    "how": "link",
+    "evidence": "https://disatech.com/careers",
+    "jobs_seen": 0,
+    "org": "",
+    "reason": "board not found"
+   }
+  ]
+ },
+ {
+  "company": "Daimon Robotics",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.dmrobot.com/join.html"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": []
  },
  {
   "company": "Dandelion Energy",
@@ -9062,6 +10199,33 @@
     "jobs_seen": 9,
     "org": "Deterrence Defense, Inc.",
     "reason": "own-site"
+   }
+  ]
+ },
+ {
+  "company": "Dexory",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.dexory.com/career"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "greenhouse",
+    "slug": "dexory",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://www.dexory.com/career",
+    "jobs_seen": 25,
+    "org": "Dexory",
+    "reason": "own-site",
+    "employer": "Dexory",
+    "employer_site": ""
    }
   ]
  },
@@ -10042,6 +11206,18 @@
   ]
  },
  {
+  "company": "EGI Battery",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 1
+  },
+  "candidates": []
+ },
+ {
   "company": "EUV Tech",
   "checked": "2026-12-03",
   "site": {
@@ -10091,6 +11267,35 @@
    "pages_scanned": 2
   },
   "candidates": []
+ },
+ {
+  "company": "Eagle Wireless",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.eaglewireless.com/careers/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "rippling",
+    "slug": "eaglewireless",
+    "confidence": "rejected",
+    "how": "domain-slug",
+    "evidence": "rippling:eaglewireless",
+    "jobs_seen": 0,
+    "org": "",
+    "reason": "empty board, no own-site evidence; HELD: board names no employer; no link to the company's website",
+    "employer": "",
+    "employer_site": "",
+    "held": "board names no employer; no link to the company's website",
+    "suspect": false
+   }
+  ]
  },
  {
   "company": "Earth AI",
@@ -10201,6 +11406,44 @@
     "reason": "org 'Eclipse Space Technologies Corp' matches name"
    }
   ]
+ },
+ {
+  "company": "Ecocem",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": false,
+   "careers_pages": [],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 0
+  },
+  "candidates": []
+ },
+ {
+  "company": "Ecovative",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 1
+  },
+  "candidates": []
+ },
+ {
+  "company": "Ectro",
+  "checked": "2026-12-03",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.ectro.space/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 4
+  },
+  "candidates": []
  },
  {
   "company": "Eden Geopower",
@@ -10381,6 +11624,20 @@
     "reason": "own-site"
    }
   ]
+ },
+ {
+  "company": "ElectraMet",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://electramet.com/careers/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 4
+  },
+  "candidates": []
  },
  {
   "company": "Electric Air",
@@ -10642,6 +11899,33 @@
   ]
  },
  {
+  "company": "Embo",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://embo.com/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "ashby",
+    "slug": "Embo",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://embo.com/careers",
+    "jobs_seen": 9,
+    "org": "Embo Jobs",
+    "reason": "own-site",
+    "employer": "Embo",
+    "employer_site": "embo.com"
+   }
+  ]
+ },
+ {
   "company": "Emelody",
   "checked": "2026-12-03",
   "site": {
@@ -10718,6 +12002,20 @@
   ]
  },
  {
+  "company": "Enact",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://enact-intelligence.com/join/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
   "company": "Enapter",
   "checked": "2026-11-02",
   "site": {
@@ -10766,6 +12064,21 @@
     "reason": "own-site"
    }
   ]
+ },
+ {
+  "company": "Endolith",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.endolithmining.com/team",
+    "https://www.endolithmining.com/team#careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 3
+  },
+  "candidates": []
  },
  {
   "company": "Endurance Energy",
@@ -10909,6 +12222,33 @@
     "jobs_seen": 8,
     "org": "EON Jobs",
     "reason": "own-site"
+   }
+  ]
+ },
+ {
+  "company": "Eos Energy Enterprises",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.eose.com/careers/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "workday",
+    "slug": "eosenergystorage.wd1/EoS",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://www.eose.com/",
+    "jobs_seen": 70,
+    "org": "",
+    "reason": "own-site",
+    "employer": "",
+    "employer_site": ""
    }
   ]
  },
@@ -11335,6 +12675,48 @@
   ]
  },
  {
+  "company": "Exyn Technologies",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.exyn.com/about/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
+  "company": "FORT Robotics",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.fortrobotics.com/careers",
+    "https://www.fortrobotics.com/news/fort-joins-working-group-to-shape-first-functional-safety-standard-for-ai-systems"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 3
+  },
+  "candidates": [
+   {
+    "platform": "greenhouse",
+    "slug": "fortrobotics",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://www.fortrobotics.com/careers",
+    "jobs_seen": 5,
+    "org": "FORT Robotics",
+    "reason": "own-site",
+    "employer": "FORT Robotics",
+    "employer_site": ""
+   }
+  ]
+ },
+ {
   "company": "Fabri",
   "checked": "2026-12-03",
   "site": {
@@ -11380,6 +12762,29 @@
   ]
  },
  {
+  "company": "Falcomm",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 1
+  },
+  "candidates": [
+   {
+    "platform": "workable",
+    "slug": "falcomm",
+    "confidence": "rejected",
+    "how": "link",
+    "evidence": "https://www.falcomm.com/",
+    "jobs_seen": 0,
+    "org": "",
+    "reason": "board not found"
+   }
+  ]
+ },
+ {
   "company": "Farcast",
   "checked": "2026-10-15",
   "site": {
@@ -11401,6 +12806,32 @@
     "reason": "own-site"
    }
   ]
+ },
+ {
+  "company": "Feather Robotics",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://feather.dev/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
+  "company": "Federated Biologics",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 1
+  },
+  "candidates": []
  },
  {
   "company": "Fenix Space",
@@ -11680,6 +13111,20 @@
   "candidates": []
  },
  {
+  "company": "FluoRok",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.fluorok.com/about#careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
   "company": "Fluxnium",
   "checked": "2026-12-03",
   "site": {
@@ -11738,6 +13183,49 @@
     "jobs_seen": 38,
     "org": "Focused Jobs",
     "reason": "own-site"
+   }
+  ]
+ },
+ {
+  "company": "Folio Photonics",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://foliophotonics.com/#careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "ashby",
+    "slug": "folio",
+    "confidence": "rejected",
+    "how": "name-slug",
+    "evidence": "ashby:folio",
+    "jobs_seen": 5,
+    "org": "Folio Jobs",
+    "reason": "org 'Folio Jobs' is part of the name, but posting never mentions 'photonics'; HELD: board's website is folio.co, the company's is foliophotonics.com",
+    "employer": "Folio",
+    "employer_site": "folio.co",
+    "held": "board's website is folio.co, the company's is foliophotonics.com",
+    "suspect": false
+   },
+   {
+    "platform": "workable",
+    "slug": "folio",
+    "confidence": "rejected",
+    "how": "name-slug",
+    "evidence": "workable:folio",
+    "jobs_seen": 0,
+    "org": "Folio Collaborative",
+    "reason": "empty board, no own-site evidence; HELD: board only says 'Folio Collaborative'; no link to the company's website",
+    "employer": "Folio Collaborative",
+    "employer_site": "",
+    "held": "board only says 'Folio Collaborative'; no link to the company's website",
+    "suspect": false
    }
   ]
  },
@@ -12036,6 +13524,34 @@
     "jobs_seen": 2,
     "org": "FOSSA Jobs",
     "reason": "org 'FOSSA Jobs' is part of the name, but posting never mentions 'systems'"
+   }
+  ]
+ },
+ {
+  "company": "Foundation Alloy",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://foundationalloy.com/company/careers/",
+    "https://foundationalloy.com/company/about/#careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 3
+  },
+  "candidates": [
+   {
+    "platform": "rippling",
+    "slug": "foundation-alloy",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://foundationalloy.com/",
+    "jobs_seen": 3,
+    "org": "",
+    "reason": "own-site",
+    "employer": "",
+    "employer_site": ""
    }
   ]
  },
@@ -12400,6 +13916,33 @@
     "confidence": "high",
     "evidence": "https://foundryrobotics.ai",
     "jobs_seen": 22
+   }
+  ]
+ },
+ {
+  "company": "Fourier",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://fourier.earth/careers/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "ashby",
+    "slug": "Fourier",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://fourier.earth/careers/",
+    "jobs_seen": 2,
+    "org": "Fourier Jobs",
+    "reason": "own-site",
+    "employer": "Fourier",
+    "employer_site": "fourier.earth"
    }
   ]
  },
@@ -13215,6 +14758,33 @@
   "candidates": []
  },
  {
+  "company": "Gather AI",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://gather.ai/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "greenhouse",
+    "slug": "gatherai",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://gather.ai/careers",
+    "jobs_seen": 6,
+    "org": "Gather AI",
+    "reason": "own-site",
+    "employer": "Gather AI",
+    "employer_site": ""
+   }
+  ]
+ },
+ {
   "company": "Gatik",
   "checked": "2026-12-03",
   "site": {
@@ -13312,6 +14882,31 @@
     "jobs_seen": 0,
     "org": "",
     "reason": "own-site (empty board)"
+   }
+  ]
+ },
+ {
+  "company": "General Flash",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 1
+  },
+  "candidates": [
+   {
+    "platform": "ashby",
+    "slug": "generalflash",
+    "confidence": "high",
+    "how": "domain-slug",
+    "evidence": "ashby:generalflash",
+    "jobs_seen": 8,
+    "org": "General Flash Jobs",
+    "reason": "org 'General Flash Jobs' matches name",
+    "employer": "General Flash",
+    "employer_site": "generalflash.com"
    }
   ]
  },
@@ -13526,6 +15121,20 @@
   ]
  },
  {
+  "company": "GeologicAI",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://careers.geologicai.com/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 3
+  },
+  "candidates": []
+ },
+ {
   "company": "GigaCrop",
   "checked": "2026-12-03",
   "site": {
@@ -13589,6 +15198,33 @@
     "confidence": "high",
     "evidence": "https://glimp.se/careers",
     "jobs_seen": 2
+   }
+  ]
+ },
+ {
+  "company": "Glydways",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.glydways.com/careers/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "greenhouse",
+    "slug": "glydways",
+    "confidence": "high",
+    "how": "embed",
+    "evidence": "https://www.glydways.com/careers/",
+    "jobs_seen": 13,
+    "org": "Glydways",
+    "reason": "own-site",
+    "employer": "Glydways",
+    "employer_site": ""
    }
   ]
  },
@@ -13809,6 +15445,47 @@
   ]
  },
  {
+  "company": "Green Aero",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.greenaero.in/careers/"
+   ],
+   "jsonld": true,
+   "unsupported": [],
+   "pages_scanned": 4
+  },
+  "candidates": []
+ },
+ {
+  "company": "Grid Aero",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.grid.aero/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "breezy",
+    "slug": "grid-aero",
+    "confidence": "high",
+    "how": "embed",
+    "evidence": "https://www.grid.aero/careers",
+    "jobs_seen": 10,
+    "org": "Grid Aero",
+    "reason": "own-site",
+    "employer": "Grid Aero",
+    "employer_site": ""
+   }
+  ]
+ },
+ {
   "company": "Gridraven",
   "checked": "2026-12-03",
   "site": {
@@ -13908,6 +15585,33 @@
   "company": "Guardian RF",
   "checked": "2026-09-26",
   "candidates": []
+ },
+ {
+  "company": "Guidewheel",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.guidewheel.com/company/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "greenhouse",
+    "slug": "guidewheel",
+    "confidence": "high",
+    "how": "embed",
+    "evidence": "https://www.guidewheel.com/company/careers",
+    "jobs_seen": 7,
+    "org": "Guidewheel",
+    "reason": "own-site",
+    "employer": "Guidewheel",
+    "employer_site": "guidewheel.com"
+   }
+  ]
  },
  {
   "company": "H2Pro",
@@ -14527,6 +16231,33 @@
     "confidence": "high",
     "evidence": "https://jobs.ashbyhq.com/heliux/7902a54b-a95a-4d2d-bf9a-df3ffcebc178",
     "jobs_seen": 12
+   }
+  ]
+ },
+ {
+  "company": "Hellbender",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://hellbender.com/careers/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "jazzhr",
+    "slug": "hellbenderinc",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://hellbender.com/careers/",
+    "jobs_seen": 12,
+    "org": "Hellbender Inc. - Career Page",
+    "reason": "own-site",
+    "employer": "Hellbender Inc. - Career Page",
+    "employer_site": ""
    }
   ]
  },
@@ -15166,6 +16897,20 @@
   ]
  },
  {
+  "company": "Hydrosat",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://hydrosat.com/careers/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
   "company": "Hyfix",
   "checked": "2026-12-03",
   "site": {
@@ -15173,6 +16918,20 @@
    "careers_pages": [
     "https://hyfix.ai/careers",
     "https://hyfix.ai/jobs"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 3
+  },
+  "candidates": []
+ },
+ {
+  "company": "Hylio",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.hyl.io/hiring/job-board"
    ],
    "jsonld": false,
    "unsupported": [],
@@ -15490,6 +17249,35 @@
   ]
  },
  {
+  "company": "Icarus Robotics",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://icarusrobotics.com/company#careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "greenhouse",
+    "slug": "icarus",
+    "confidence": "rejected",
+    "how": "domain-slug",
+    "evidence": "greenhouse:icarus",
+    "jobs_seen": 30,
+    "org": "Icarus",
+    "reason": "org 'Icarus' is part of the name, but posting never mentions 'robotics'; HELD: board only says 'Icarus'; no link to the company's website",
+    "employer": "Icarus",
+    "employer_site": "",
+    "held": "board only says 'Icarus'; no link to the company's website",
+    "suspect": false
+   }
+  ]
+ },
+ {
   "company": "Ideon Technologies",
   "checked": "2026-12-03",
   "site": {
@@ -15535,6 +17323,18 @@
   "candidates": []
  },
  {
+  "company": "Impact Space Expedition & Exploration (iSEE)",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 1
+  },
+  "candidates": []
+ },
+ {
   "company": "Impossible Metals",
   "checked": "2026-12-03",
   "site": {
@@ -15546,6 +17346,18 @@
    "jsonld": false,
    "unsupported": [],
    "pages_scanned": 3
+  },
+  "candidates": []
+ },
+ {
+  "company": "Impossible Objects",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": false,
+   "careers_pages": [],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 0
   },
   "candidates": []
  },
@@ -15691,6 +17503,20 @@
   ]
  },
  {
+  "company": "Infinium",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://infinium.energy/news/infinium-joins-asafa-sustainable-aviation-fuel-asia-pacific"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
   "company": "Inflection Space Systems",
   "checked": "2026-12-03",
   "site": {
@@ -15792,6 +17618,35 @@
     "jobs_seen": 15,
     "org": "insitro Jobs",
     "reason": "org 'insitro Jobs' is the name"
+   }
+  ]
+ },
+ {
+  "company": "Instinct Robotics",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.instinct-robotics.com/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 4
+  },
+  "candidates": [
+   {
+    "platform": "ashby",
+    "slug": "instinct",
+    "confidence": "rejected",
+    "how": "name-slug",
+    "evidence": "ashby:instinct",
+    "jobs_seen": 0,
+    "org": "Instinct Jobs",
+    "reason": "empty board, no own-site evidence; HELD: board's website is instinct.co, the company's is instinct-robotics.com",
+    "employer": "Instinct",
+    "employer_site": "instinct.co",
+    "held": "board's website is instinct.co, the company's is instinct-robotics.com",
+    "suspect": false
    }
   ]
  },
@@ -15900,6 +17755,74 @@
   ]
  },
  {
+  "company": "Ion Storage Systems",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": false,
+   "careers_pages": [],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 0
+  },
+  "candidates": []
+ },
+ {
+  "company": "IonKraft",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://ionkraft.com/jobs/",
+    "https://ionkraft.com/contact/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 3
+  },
+  "candidates": [
+   {
+    "platform": "personio",
+    "slug": "ionkraft",
+    "confidence": "high",
+    "how": "embed",
+    "evidence": "https://ionkraft.com/jobs/",
+    "jobs_seen": 5,
+    "org": "Jobs bei IonKraft",
+    "reason": "own-site",
+    "employer": "Jobs bei IonKraft",
+    "employer_site": ""
+   }
+  ]
+ },
+ {
+  "company": "Ionic Mineral Technologies",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://ionicmt.com/company/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 4
+  },
+  "candidates": []
+ },
+ {
+  "company": "IperionX",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://iperionx.com/about/careers-development/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
   "company": "Ironstead",
   "checked": "2026-09-25",
   "candidates": [
@@ -15981,6 +17904,34 @@
     "confidence": "high",
     "evidence": "https://isomorphiclabs.com/join",
     "jobs_seen": 30
+   }
+  ]
+ },
+ {
+  "company": "Istari Digital",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.istaridigital.com/careers",
+    "https://www.istaridigital.com/work-with-us"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 3
+  },
+  "candidates": [
+   {
+    "platform": "lever",
+    "slug": "istaridigital.ai",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://www.istaridigital.com/",
+    "jobs_seen": 2,
+    "org": "",
+    "reason": "own-site",
+    "employer": "",
+    "employer_site": ""
    }
   ]
  },
@@ -16663,6 +18614,26 @@
   "candidates": []
  },
  {
+  "company": "Kymeta",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.kymetacorp.com/about/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [
+    [
+     "jobvite",
+     "kymetacorp",
+     "https://www.kymetacorp.com/about/careers"
+    ]
+   ],
+   "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
   "company": "Kyoto Fusioneering",
   "checked": "2026-12-03",
   "site": {
@@ -16843,6 +18814,50 @@
   ]
  },
  {
+  "company": "Latitude",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.latitude.eu/careers/",
+    "https://www.latitude.eu/jobs/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 4
+  },
+  "candidates": [
+   {
+    "platform": "greenhouse",
+    "slug": "latitude",
+    "confidence": "rejected",
+    "how": "domain-slug",
+    "evidence": "greenhouse:latitude",
+    "jobs_seen": 19,
+    "org": "Latitude AI",
+    "reason": "org 'Latitude AI' matches domain; HELD: on the review list (job_boards_held.json)",
+    "employer": "Latitude AI",
+    "employer_site": "",
+    "held": "on the review list (job_boards_held.json)",
+    "suspect": true
+   },
+   {
+    "platform": "workable",
+    "slug": "latitude",
+    "confidence": "rejected",
+    "how": "domain-slug",
+    "evidence": "workable:latitude",
+    "jobs_seen": 0,
+    "org": "Latitude",
+    "reason": "empty board, no own-site evidence; HELD: board only says 'Latitude'; no link to the company's website",
+    "employer": "Latitude",
+    "employer_site": "",
+    "held": "board only says 'Latitude'; no link to the company's website",
+    "suspect": false
+   }
+  ]
+ },
+ {
   "company": "Launchpad",
   "checked": "2026-12-03",
   "site": {
@@ -16875,6 +18890,18 @@
     "jobs_seen": 30
    }
   ]
+ },
+ {
+  "company": "Laza Medical",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": false,
+   "careers_pages": [],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 0
+  },
+  "candidates": []
  },
  {
   "company": "Lazarus Energy Systems",
@@ -17067,6 +19094,34 @@
    "jsonld": false,
    "unsupported": [],
    "pages_scanned": 1
+  },
+  "candidates": []
+ },
+ {
+  "company": "LionVolt",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://lionvolt.com/careers/"
+   ],
+   "jsonld": true,
+   "unsupported": [],
+   "pages_scanned": 4
+  },
+  "candidates": []
+ },
+ {
+  "company": "LionsBot",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.lionsbot.com/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
   },
   "candidates": []
  },
@@ -17298,6 +19353,33 @@
   "candidates": []
  },
  {
+  "company": "Lore Space",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://lorespace.io/team"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "rippling",
+    "slug": "lore-space-technologies",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://lorespace.io/",
+    "jobs_seen": 35,
+    "org": "",
+    "reason": "own-site",
+    "employer": "",
+    "employer_site": ""
+   }
+  ]
+ },
+ {
   "company": "Loyal",
   "checked": "2026-10-15",
   "site": {
@@ -17344,6 +19426,60 @@
     "jobs_seen": 0,
     "org": "Lucid Bots Jobs",
     "reason": "own-site (empty board)"
+   }
+  ]
+ },
+ {
+  "company": "Lucidean",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.lucidean-inc.com/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [
+    [
+     "linkedin",
+     "lucidean",
+     "https://www.lucidean-inc.com/"
+    ],
+    [
+     "linkedin",
+     "lucidean",
+     "https://www.lucidean-inc.com/careers"
+    ]
+   ],
+   "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
+  "company": "Ludwig Computing",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://ludwigcomputing.com/careers"
+   ],
+   "jsonld": true,
+   "unsupported": [],
+   "pages_scanned": 4
+  },
+  "candidates": [
+   {
+    "platform": "smartrecruiters",
+    "slug": "ludwig",
+    "confidence": "rejected",
+    "how": "name-slug",
+    "evidence": "smartrecruiters:ludwig",
+    "jobs_seen": 1,
+    "org": "",
+    "reason": "no name/domain match in postings; HELD: board names no employer; no link to the company's website",
+    "employer": "",
+    "employer_site": "",
+    "held": "board names no employer; no link to the company's website",
+    "suspect": false
    }
   ]
  },
@@ -17545,6 +19681,20 @@
    "reachable": true,
    "careers_pages": [
     "https://www.luxwall.com/careers/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
+  "company": "Luxonis",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.luxonis.com/careers"
    ],
    "jsonld": false,
    "unsupported": [],
@@ -17956,6 +20106,33 @@
   "candidates": []
  },
  {
+  "company": "Manex AI",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.manex.ai/en/careers"
+   ],
+   "jsonld": true,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "ashby",
+    "slug": "manex",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://www.manex.ai/en/careers",
+    "jobs_seen": 9,
+    "org": "Manex AI GmbH Jobs",
+    "reason": "own-site",
+    "employer": "Manex AI GmbH",
+    "employer_site": "manex.ai"
+   }
+  ]
+ },
+ {
   "company": "Mangrove Lithium",
   "checked": "2026-09-26",
   "candidates": [
@@ -18025,6 +20202,36 @@
   "candidates": []
  },
  {
+  "company": "Mantis Space",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://mantis.space/careers",
+    "https://mantis.space/press-releases-news-updates/dale-parkes-cto"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 5
+  },
+  "candidates": [
+   {
+    "platform": "greenhouse",
+    "slug": "mantis",
+    "confidence": "rejected",
+    "how": "domain-slug",
+    "evidence": "greenhouse:mantis",
+    "jobs_seen": 6,
+    "org": "Mantis",
+    "reason": "org 'Mantis' is part of the name, but posting never mentions 'space'; HELD: board only says 'Mantis'; no link to the company's website",
+    "employer": "Mantis",
+    "employer_site": "",
+    "held": "board only says 'Mantis'; no link to the company's website",
+    "suspect": false
+   }
+  ]
+ },
+ {
   "company": "Mara",
   "checked": "2026-12-03",
   "site": {
@@ -18071,6 +20278,41 @@
    "pages_scanned": 2
   },
   "candidates": []
+ },
+ {
+  "company": "Marble Technologies",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://seemarble.com/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [
+    [
+     "dover",
+     "Marble",
+     "https://seemarble.com/careers"
+    ]
+   ],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "ashby",
+    "slug": "marble",
+    "confidence": "rejected",
+    "how": "name-slug",
+    "evidence": "ashby:marble",
+    "jobs_seen": 3,
+    "org": "Marble Jobs",
+    "reason": "org 'Marble Jobs' is part of the name, but posting never mentions 'technologies'; HELD: board's website is marble.studio, the company's is seemarble.com",
+    "employer": "Marble",
+    "employer_site": "marble.studio",
+    "held": "board's website is marble.studio, the company's is seemarble.com",
+    "suspect": false
+   }
+  ]
  },
  {
   "company": "Mariana Minerals",
@@ -18258,6 +20500,31 @@
   ]
  },
  {
+  "company": "May Mobility",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": false,
+   "careers_pages": [],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 0
+  },
+  "candidates": [
+   {
+    "platform": "greenhouse",
+    "slug": "maymobility",
+    "confidence": "high",
+    "how": "domain-slug",
+    "evidence": "greenhouse:maymobility",
+    "jobs_seen": 37,
+    "org": "May Mobility",
+    "reason": "org 'May Mobility' matches name",
+    "employer": "May Mobility",
+    "employer_site": ""
+   }
+  ]
+ },
+ {
   "company": "Maybell Quantum",
   "checked": "2026-09-25",
   "candidates": [
@@ -18306,6 +20573,20 @@
   "candidates": []
  },
  {
+  "company": "Medical Microinstruments",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.mmimicro.com/about-mmi/careers/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
   "company": "Medra",
   "checked": "2026-09-25",
   "candidates": [
@@ -18334,6 +20615,18 @@
    "jsonld": false,
    "unsupported": [],
    "pages_scanned": 1
+  },
+  "candidates": []
+ },
+ {
+  "company": "Membrion",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": false,
+   "careers_pages": [],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 0
   },
   "candidates": []
  },
@@ -18613,6 +20906,21 @@
   "candidates": []
  },
  {
+  "company": "Minoic Intelligence",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.minoic.ai/careers",
+    "https://www.minoic.ai/about#careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 3
+  },
+  "candidates": []
+ },
+ {
   "company": "Mission Barns",
   "checked": "2026-12-03",
   "site": {
@@ -18702,6 +21010,34 @@
     "jobs_seen": 7,
     "org": "Modern Intelligence",
     "reason": "own-site"
+   }
+  ]
+ },
+ {
+  "company": "Modvion",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://modvion.com/careers/",
+    "https://modvion.com/news/vattenfall-enercon-and-modvion-join-forces-on-wind-turbine-towers-made-of-wood/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 3
+  },
+  "candidates": [
+   {
+    "platform": "teamtailor",
+    "slug": "modvion",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://modvion.com/careers/",
+    "jobs_seen": 2,
+    "org": "Modvion",
+    "reason": "own-site",
+    "employer": "Modvion",
+    "employer_site": ""
    }
   ]
  },
@@ -18866,6 +21202,35 @@
    "pages_scanned": 2
   },
   "candidates": []
+ },
+ {
+  "company": "Monolith",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://monolith-corp.com/about#careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "lever",
+    "slug": "monolith-corp",
+    "confidence": "rejected",
+    "how": "domain-slug",
+    "evidence": "lever:monolith-corp",
+    "jobs_seen": 0,
+    "org": "",
+    "reason": "empty board, no own-site evidence; HELD: board names no employer; no link to the company's website",
+    "employer": "",
+    "employer_site": "",
+    "held": "board names no employer; no link to the company's website",
+    "suspect": false
+   }
+  ]
  },
  {
   "company": "Monumental",
@@ -19047,6 +21412,35 @@
     "jobs_seen": 5
    }
   ]
+ },
+ {
+  "company": "Mundane",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://mundane.co/careers",
+    "https://mundane.co/contact"
+   ],
+   "jsonld": true,
+   "unsupported": [],
+   "pages_scanned": 5
+  },
+  "candidates": []
+ },
+ {
+  "company": "Myriota",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://myriota.com/careers-and-culture/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 4
+  },
+  "candidates": []
  },
  {
   "company": "Mythic",
@@ -19652,6 +22046,22 @@
   ]
  },
  {
+  "company": "NLM Photonics",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.nlmphotonics.com/join-us/",
+    "https://www.nlmphotonics.com/join-us/",
+    "https://www.nlmphotonics.com/2026/09/21/nlm-photonics-and-silorix-enter-into-joint-development-agreement/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 5
+  },
+  "candidates": []
+ },
+ {
   "company": "NODA AI",
   "checked": "2026-09-26",
   "candidates": [
@@ -19721,6 +22131,18 @@
   ]
  },
  {
+  "company": "Nadhi AI",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 1
+  },
+  "candidates": []
+ },
+ {
   "company": "Nano Nuclear Energy",
   "checked": "2026-12-03",
   "site": {
@@ -19772,6 +22194,20 @@
     "reason": "empty board, no own-site evidence"
    }
   ]
+ },
+ {
+  "company": "Natel Energy",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.natelenergy.com/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": []
  },
  {
   "company": "Natilus",
@@ -19827,6 +22263,20 @@
     "reason": "board not found"
    }
   ]
+ },
+ {
+  "company": "Near Earth Autonomy",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.nearearth.aero/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": []
  },
  {
   "company": "Near Space Labs",
@@ -20732,6 +23182,47 @@
   "candidates": []
  },
  {
+  "company": "Niowave",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://niowaveinc.com/careers/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
+  "company": "Niron Magnetics",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://nironmagnetics.com/careers/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "rippling",
+    "slug": "niron",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://nironmagnetics.com/careers/",
+    "jobs_seen": 12,
+    "org": "",
+    "reason": "own-site",
+    "employer": "",
+    "employer_site": ""
+   }
+  ]
+ },
+ {
   "company": "Nitricity",
   "checked": "2026-09-26",
   "candidates": [
@@ -20760,6 +23251,49 @@
   "company": "Noble Machines",
   "checked": "2026-09-26",
   "candidates": []
+ },
+ {
+  "company": "Noetive",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://noetive.ai/team"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
+  "company": "Nomadic",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://nomadicdrone.notion.site/join"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "workable",
+    "slug": "nomadic",
+    "confidence": "rejected",
+    "how": "name-slug",
+    "evidence": "workable:nomadic",
+    "jobs_seen": 0,
+    "org": "Nomadic",
+    "reason": "empty board, no own-site evidence; HELD: board only says 'Nomadic'; no link to the company's website",
+    "employer": "Nomadic",
+    "employer_site": "",
+    "held": "board only says 'Nomadic'; no link to the company's website",
+    "suspect": false
+   }
+  ]
  },
  {
   "company": "Nomagic",
@@ -22649,6 +25183,26 @@
   "candidates": []
  },
  {
+  "company": "Novarc",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.novarctech.com/company/careers/"
+   ],
+   "jsonld": false,
+   "unsupported": [
+    [
+     "adp",
+     "d355e8f6-9a6c-48a9-b7ba-45a41dc5daad",
+     "https://www.novarctech.com/company/careers/"
+    ]
+   ],
+   "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
   "company": "Noveon Magnetics",
   "checked": "2026-12-03",
   "site": {
@@ -22714,6 +25268,18 @@
     "reason": "board not found"
    }
   ]
+ },
+ {
+  "company": "NuCube Energy",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 1
+  },
+  "candidates": []
  },
  {
   "company": "NuScale Power",
@@ -22833,6 +25399,36 @@
   ]
  },
  {
+  "company": "Nusano",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://nusano.com/careers/",
+    "https://nusano.com/careers/now-hiring/",
+    "https://nusano.com/careers/nusano-careers-email-sign-up/",
+    "https://nusano.com/careers/life-in-utah/"
+   ],
+   "jsonld": true,
+   "unsupported": [],
+   "pages_scanned": 6
+  },
+  "candidates": [
+   {
+    "platform": "ashby",
+    "slug": "nusano",
+    "confidence": "high",
+    "how": "embed",
+    "evidence": "https://nusano.com/careers/now-hiring/",
+    "jobs_seen": 8,
+    "org": "Nusano Jobs",
+    "reason": "own-site",
+    "employer": "Nusano",
+    "employer_site": "nusano.com"
+   }
+  ]
+ },
+ {
   "company": "Nuvacore",
   "checked": "2026-09-26",
   "candidates": [
@@ -22946,6 +25542,49 @@
   ]
  },
  {
+  "company": "ORCA Computing",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://orcacomputing.com/careers/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "greenhouse",
+    "slug": "orca",
+    "confidence": "rejected",
+    "how": "name-slug",
+    "evidence": "greenhouse:orca",
+    "jobs_seen": 0,
+    "org": "ORCA Service Technologies",
+    "reason": "empty board, no own-site evidence; HELD: board only says 'ORCA Service Technologies'; no link to the company's website",
+    "employer": "ORCA Service Technologies",
+    "employer_site": "",
+    "held": "board only says 'ORCA Service Technologies'; no link to the company's website",
+    "suspect": false
+   },
+   {
+    "platform": "ashby",
+    "slug": "orca",
+    "confidence": "rejected",
+    "how": "name-slug",
+    "evidence": "ashby:orca",
+    "jobs_seen": 1,
+    "org": "Orca Jobs",
+    "reason": "org 'Orca Jobs' is part of the name, but posting never mentions 'computing'; HELD: board's website is orca.so, the company's is orcacomputing.com",
+    "employer": "Orca",
+    "employer_site": "orca.so",
+    "held": "board's website is orca.so, the company's is orcacomputing.com",
+    "suspect": false
+   }
+  ]
+ },
+ {
   "company": "OSH Cut",
   "checked": "2026-12-03",
   "site": {
@@ -22967,6 +25606,31 @@
     "confidence": "high",
     "evidence": "https://observable.space",
     "jobs_seen": 30
+   }
+  ]
+ },
+ {
+  "company": "Ocean Atomics",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 1
+  },
+  "candidates": [
+   {
+    "platform": "ashby",
+    "slug": "ocean-atomics",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://oceanatomics.com/",
+    "jobs_seen": 4,
+    "org": "Ocean Atomics Jobs",
+    "reason": "own-site",
+    "employer": "Ocean Atomics",
+    "employer_site": "oceanatomics.com"
    }
   ]
  },
@@ -23261,6 +25925,34 @@
    "pages_scanned": 2
   },
   "candidates": []
+ },
+ {
+  "company": "Optivolt",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://optivolt.com/order",
+    "https://optivolt.com/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 3
+  },
+  "candidates": [
+   {
+    "platform": "ashby",
+    "slug": "optivolt-labs",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://optivolt.com/careers",
+    "jobs_seen": 16,
+    "org": "Optivolt Jobs",
+    "reason": "own-site",
+    "employer": "Optivolt",
+    "employer_site": "optivolt.com"
+   }
+  ]
  },
  {
   "company": "Orangewood Labs",
@@ -24096,6 +26788,20 @@
   "candidates": []
  },
  {
+  "company": "Ozark Integrated Circuits",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.ozarkic.com/jobs/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
   "company": "PAVE Space",
   "checked": "2026-12-03",
   "site": {
@@ -24207,12 +26913,69 @@
   "candidates": []
  },
  {
+  "company": "Pairwise",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.pairwise.com/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "greenhouse",
+    "slug": "pairwise",
+    "confidence": "rejected",
+    "how": "domain-slug",
+    "evidence": "greenhouse:pairwise",
+    "jobs_seen": 0,
+    "org": "Pairwise:",
+    "reason": "empty board, no own-site evidence; HELD: board only says 'Pairwise:'; no link to the company's website",
+    "employer": "Pairwise:",
+    "employer_site": "",
+    "held": "board only says 'Pairwise:'; no link to the company's website",
+    "suspect": false
+   },
+   {
+    "platform": "lever",
+    "slug": "pairwise",
+    "confidence": "rejected",
+    "how": "domain-slug",
+    "evidence": "lever:pairwise",
+    "jobs_seen": 2,
+    "org": "Pairwise",
+    "reason": "org 'Pairwise' is the name; HELD: board only says 'Pairwise'; no link to the company's website",
+    "employer": "Pairwise",
+    "employer_site": "",
+    "held": "board only says 'Pairwise'; no link to the company's website",
+    "suspect": true
+   }
+  ]
+ },
+ {
   "company": "Pale Blue",
   "checked": "2026-12-03",
   "site": {
    "reachable": true,
    "careers_pages": [
     "https://pale-blue.co.jp/career/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 3
+  },
+  "candidates": []
+ },
+ {
+  "company": "Palladyne AI",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.palladyneai.com/careers/"
    ],
    "jsonld": false,
    "unsupported": [],
@@ -24278,6 +27041,27 @@
     "reason": "own-site"
    }
   ]
+ },
+ {
+  "company": "Paragon Space Development",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.paragonsdc.com/careers/",
+    "https://www.paragonsdc.com/julie-van-kleeck-joins-paragon-board-of-directors/"
+   ],
+   "jsonld": false,
+   "unsupported": [
+    [
+     "paylocity",
+     "b8df2c12-e6d9-49df-b7e9-a007432620f1",
+     "https://www.paragonsdc.com/careers/"
+    ]
+   ],
+   "pages_scanned": 3
+  },
+  "candidates": []
  },
  {
   "company": "Parallax",
@@ -24378,6 +27162,20 @@
   "candidates": []
  },
  {
+  "company": "Partcl",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://partcl.com/about/#careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
   "company": "Pascal",
   "checked": "2026-12-03",
   "site": {
@@ -24410,6 +27208,43 @@
    "pages_scanned": 4
   },
   "candidates": []
+ },
+ {
+  "company": "PassiveLogic",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.passivelogic.com/footer/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "teamtailor",
+    "slug": "www.passivelogic.com",
+    "confidence": "rejected",
+    "how": "embed",
+    "evidence": "https://www.passivelogic.com/footer/careers",
+    "jobs_seen": 0,
+    "org": "",
+    "reason": "board not found"
+   },
+   {
+    "platform": "teamtailor",
+    "slug": "passivelogic",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://www.passivelogic.com/footer/careers",
+    "jobs_seen": 6,
+    "org": "PassiveLogic",
+    "reason": "org 'PassiveLogic' is the name",
+    "employer": "PassiveLogic",
+    "employer_site": ""
+   }
+  ]
  },
  {
   "company": "Path Power",
@@ -24581,6 +27416,34 @@
   "candidates": []
  },
  {
+  "company": "Persim Labs",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://persimlabs.ai/join/",
+    "https://waitlist.persimlabs.ai/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 3
+  },
+  "candidates": [
+   {
+    "platform": "ashby",
+    "slug": "persimlabs",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://persimlabs.ai/join/",
+    "jobs_seen": 3,
+    "org": "Persim Labs Jobs",
+    "reason": "own-site",
+    "employer": "Persim Labs",
+    "employer_site": "persimlabs.ai"
+   }
+  ]
+ },
+ {
   "company": "Persona AI",
   "checked": "2026-09-26",
   "candidates": [
@@ -24702,6 +27565,18 @@
   ]
  },
  {
+  "company": "Phononic",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 1
+  },
+  "candidates": []
+ },
+ {
   "company": "Photon Queue",
   "checked": "2026-12-03",
   "site": {
@@ -24734,6 +27609,33 @@
   "company": "Photonium",
   "checked": "2026-09-25",
   "candidates": []
+ },
+ {
+  "company": "PhysicsX",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.physicsx.ai/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "greenhouse",
+    "slug": "physicsx",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://www.physicsx.ai/",
+    "jobs_seen": 42,
+    "org": "PhysicsX",
+    "reason": "own-site",
+    "employer": "PhysicsX",
+    "employer_site": ""
+   }
+  ]
  },
  {
   "company": "Pickle Robot Company",
@@ -24973,6 +27875,33 @@
   "candidates": []
  },
  {
+  "company": "Plus One Robotics",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.plusonerobotics.com/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "bamboohr",
+    "slug": "plusonerobotics",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://www.plusonerobotics.com/careers",
+    "jobs_seen": 2,
+    "org": "Plus One Robotics",
+    "reason": "own-site",
+    "employer": "Plus One Robotics",
+    "employer_site": ""
+   }
+  ]
+ },
+ {
   "company": "Podium Automation",
   "checked": "2026-09-26",
   "candidates": [
@@ -25112,6 +28041,31 @@
     "jobs_seen": 18,
     "org": "",
     "reason": "own-site"
+   }
+  ]
+ },
+ {
+  "company": "Polyphron",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 1
+  },
+  "candidates": [
+   {
+    "platform": "greenhouse",
+    "slug": "polyphron",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://www.polyphron.com/",
+    "jobs_seen": 9,
+    "org": "Polyphron, Inc",
+    "reason": "own-site",
+    "employer": "Polyphron, Inc",
+    "employer_site": ""
    }
   ]
  },
@@ -25468,6 +28422,20 @@
   "candidates": []
  },
  {
+  "company": "PowerPollen",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.powerpollen.com/contact-2-1"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 3
+  },
+  "candidates": []
+ },
+ {
   "company": "Powerlattice",
   "checked": "2026-12-03",
   "site": {
@@ -25491,6 +28459,21 @@
     "reason": "own-site"
    }
   ]
+ },
+ {
+  "company": "Powerus",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.power.us/careers",
+    "https://www.power.us/careers/internships"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 3
+  },
+  "candidates": []
  },
  {
   "company": "Pragmatic Semiconductor",
@@ -25582,6 +28565,62 @@
    "pages_scanned": 3
   },
   "candidates": []
+ },
+ {
+  "company": "Princeton Critical Minerals",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.pcmtech.com/about#careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "greenhouse",
+    "slug": "pcm",
+    "confidence": "rejected",
+    "how": "domain-slug",
+    "evidence": "greenhouse:pcm",
+    "jobs_seen": 16,
+    "org": "Connor, Clark & Lunn Private Capital Ltd. ",
+    "reason": "org is 'Connor, Clark & Lunn Private Capital Ltd.' (extra words: connor, clark, lunn); HELD: board belongs to 'Connor, Clark & Lunn Private Capital Ltd.'",
+    "employer": "Connor, Clark & Lunn Private Capital Ltd.",
+    "employer_site": "",
+    "held": "board belongs to 'Connor, Clark & Lunn Private Capital Ltd.'",
+    "suspect": false
+   }
+  ]
+ },
+ {
+  "company": "Princeton NuEnergy",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://pnecycle.com/careers/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "bamboohr",
+    "slug": "pnecycle",
+    "confidence": "high",
+    "how": "embed",
+    "evidence": "https://pnecycle.com/careers/",
+    "jobs_seen": 6,
+    "org": "Princeton Nuenergy",
+    "reason": "own-site",
+    "employer": "Princeton Nuenergy",
+    "employer_site": ""
+   }
+  ]
  },
  {
   "company": "Privateer",
@@ -25701,6 +28740,33 @@
   ]
  },
  {
+  "company": "Promise Robotics",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://promiserobotics.com/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "lever",
+    "slug": "promiserobotics",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://promiserobotics.com/careers",
+    "jobs_seen": 19,
+    "org": "Promise Robotics",
+    "reason": "own-site",
+    "employer": "Promise Robotics",
+    "employer_site": "promiserobotics.com"
+   }
+  ]
+ },
+ {
   "company": "Proteus Space",
   "checked": "2026-11-02",
   "site": {
@@ -25777,6 +28843,18 @@
    "jsonld": false,
    "unsupported": [],
    "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
+  "company": "PulpoSemi",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": false,
+   "careers_pages": [],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 0
   },
   "candidates": []
  },
@@ -25947,6 +29025,33 @@
   "candidates": []
  },
  {
+  "company": "QphoX",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://qphox.eu/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 4
+  },
+  "candidates": [
+   {
+    "platform": "greenhouse",
+    "slug": "qphox",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://qphox.eu/careers/microwave-quantum-scientist-d-f-m-5078996101",
+    "jobs_seen": 4,
+    "org": "QphoX",
+    "reason": "own-site",
+    "employer": "QphoX",
+    "employer_site": ""
+   }
+  ]
+ },
+ {
   "company": "QuEra Computing",
   "checked": "2026-10-15",
   "site": {
@@ -26071,6 +29176,34 @@
     "jobs_seen": 124,
     "org": "",
     "reason": "own-site"
+   }
+  ]
+ },
+ {
+  "company": "Quantized Technologies",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://quantizedtech.com/careers",
+    "https://www.opportunitycalgary.com/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 3
+  },
+  "candidates": [
+   {
+    "platform": "rippling",
+    "slug": "quantized-technologies",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://quantizedtech.com/careers",
+    "jobs_seen": 3,
+    "org": "",
+    "reason": "own-site",
+    "employer": "",
+    "employer_site": ""
    }
   ]
  },
@@ -26217,6 +29350,33 @@
     "confidence": "high",
     "evidence": "https://www.quantumspace.us",
     "jobs_seen": 39
+   }
+  ]
+ },
+ {
+  "company": "Quantum-Si",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.quantum-si.com/about/careers/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 4
+  },
+  "candidates": [
+   {
+    "platform": "greenhouse",
+    "slug": "quantumsi25",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://www.quantum-si.com/about/careers/6281740004/",
+    "jobs_seen": 3,
+    "org": "Quantum-Si",
+    "reason": "own-site",
+    "employer": "Quantum-Si",
+    "employer_site": ""
    }
   ]
  },
@@ -26422,6 +29582,35 @@
   ]
  },
  {
+  "company": "Quint Computing",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://career.quint-computing.com/en"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "lever",
+    "slug": "quint-computing",
+    "confidence": "rejected",
+    "how": "domain-slug",
+    "evidence": "lever:quint-computing",
+    "jobs_seen": 3,
+    "org": "Quint Computing Trial",
+    "reason": "org 'Quint Computing Trial' matches name; HELD: board only says 'Quint Computing Trial'; no link to the company's website",
+    "employer": "Quint Computing Trial",
+    "employer_site": "",
+    "held": "board only says 'Quint Computing Trial'; no link to the company's website",
+    "suspect": true
+   }
+  ]
+ },
+ {
   "company": "Quintessent",
   "checked": "2026-12-03",
   "site": {
@@ -26522,6 +29711,45 @@
   ]
  },
  {
+  "company": "R3 Lithium",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.r3lithium.com/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "rippling",
+    "slug": "r3-lithium-inc",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://www.r3lithium.com/careers",
+    "jobs_seen": 4,
+    "org": "",
+    "reason": "own-site",
+    "employer": "",
+    "employer_site": ""
+   }
+  ]
+ },
+ {
+  "company": "RBC Signals",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": false,
+   "careers_pages": [],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 0
+  },
+  "candidates": []
+ },
+ {
   "company": "REGENT Craft",
   "checked": "2026-09-25",
   "candidates": [
@@ -26583,6 +29811,21 @@
   "candidates": []
  },
  {
+  "company": "ROBOTERA",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.robotera.com/careers",
+    "https://www.robotera.com/jobs"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 3
+  },
+  "candidates": []
+ },
+ {
   "company": "Radia",
   "checked": "2026-12-03",
   "site": {
@@ -26623,6 +29866,47 @@
   "company": "Radian Forge",
   "checked": "2026-09-25",
   "candidates": []
+ },
+ {
+  "company": "Radiant",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": false,
+   "careers_pages": [],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 0
+  },
+  "candidates": [
+   {
+    "platform": "ashby",
+    "slug": "radiant",
+    "confidence": "rejected",
+    "how": "name-slug",
+    "evidence": "ashby:radiant",
+    "jobs_seen": 47,
+    "org": "Radiant Jobs",
+    "reason": "org 'Radiant Jobs' is the name, but it is a common word and the posting never names the domain; HELD: on the review list (job_boards_held.json)",
+    "employer": "Radiant",
+    "employer_site": "radiant.co",
+    "held": "on the review list (job_boards_held.json)",
+    "suspect": false
+   },
+   {
+    "platform": "workable",
+    "slug": "radiant",
+    "confidence": "rejected",
+    "how": "name-slug",
+    "evidence": "workable:radiant",
+    "jobs_seen": 0,
+    "org": "Radiant",
+    "reason": "empty board, no own-site evidence; HELD: board only says 'Radiant'; no link to the company's website",
+    "employer": "Radiant",
+    "employer_site": "",
+    "held": "board only says 'Radiant'; no link to the company's website",
+    "suspect": false
+   }
+  ]
  },
  {
   "company": "Radical AI",
@@ -26685,6 +29969,26 @@
     "jobs_seen": 26
    }
   ]
+ },
+ {
+  "company": "Raise Robotics",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://raiserobotics.ai/careers/"
+   ],
+   "jsonld": false,
+   "unsupported": [
+    [
+     "linkedin",
+     "raise-robotics",
+     "https://raiserobotics.ai/careers/"
+    ]
+   ],
+   "pages_scanned": 2
+  },
+  "candidates": []
  },
  {
   "company": "Ramon.Space",
@@ -26849,6 +30153,69 @@
   "candidates": []
  },
  {
+  "company": "ReSource Chemical",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.resourcechemicalcorp.com/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [
+    [
+     "linkedin",
+     "resource-chemical-corp",
+     "https://www.resourcechemicalcorp.com/careers"
+    ]
+   ],
+   "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
+  "company": "Reach Power",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://reachpower.com/careers/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "lever",
+    "slug": "reachpower",
+    "confidence": "rejected",
+    "how": "domain-slug",
+    "evidence": "lever:reachpower",
+    "jobs_seen": 2,
+    "org": "Reach",
+    "reason": "org 'Reach' is part of the name; rest of name in posting, locations agree; HELD: board only says 'Reach'; no link to the company's website",
+    "employer": "Reach",
+    "employer_site": "",
+    "held": "board only says 'Reach'; no link to the company's website",
+    "suspect": true
+   },
+   {
+    "platform": "ashby",
+    "slug": "reach",
+    "confidence": "rejected",
+    "how": "name-slug",
+    "evidence": "ashby:reach",
+    "jobs_seen": 6,
+    "org": "Reach Security Jobs",
+    "reason": "org 'Reach Security Jobs' has the distinctive word 'reach', but posting never mentions 'power'; HELD: board's website is reach.security, the company's is reachpower.com",
+    "employer": "Reach Security",
+    "employer_site": "reach.security",
+    "held": "board's website is reach.security, the company's is reachpower.com",
+    "suspect": false
+   }
+  ]
+ },
+ {
   "company": "Reaction Dynamics",
   "checked": "2026-10-15",
   "site": {
@@ -26872,6 +30239,20 @@
     "reason": "full name in posting"
    }
   ]
+ },
+ {
+  "company": "Reactive Technologies",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://reactive-technologies.com/careers/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 3
+  },
+  "candidates": []
  },
  {
   "company": "Realta Fusion",
@@ -26907,6 +30288,35 @@
   "candidates": []
  },
  {
+  "company": "Recast Systems",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.recastsystems.com/careers"
+   ],
+   "jsonld": true,
+   "unsupported": [],
+   "pages_scanned": 4
+  },
+  "candidates": [
+   {
+    "platform": "greenhouse",
+    "slug": "recast",
+    "confidence": "rejected",
+    "how": "domain-slug",
+    "evidence": "greenhouse:recast",
+    "jobs_seen": 3,
+    "org": "Recast",
+    "reason": "org 'Recast' is part of the name, but posting never mentions 'systems'; HELD: board only says 'Recast'; no link to the company's website",
+    "employer": "Recast",
+    "employer_site": "",
+    "held": "board only says 'Recast'; no link to the company's website",
+    "suspect": false
+   }
+  ]
+ },
+ {
   "company": "Red 6",
   "checked": "2026-09-26",
   "candidates": [
@@ -26934,6 +30344,32 @@
   "candidates": []
  },
  {
+  "company": "Redwire",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://rdw.com/careers/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 3
+  },
+  "candidates": []
+ },
+ {
+  "company": "RefleXion",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": false,
+   "careers_pages": [],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 0
+  },
+  "candidates": []
+ },
+ {
   "company": "Reflect Orbital",
   "checked": "2026-09-25",
   "candidates": [
@@ -26943,6 +30379,33 @@
     "confidence": "medium",
     "evidence": "https://jobs.ashbyhq.com/reflect-orbital/af305175-5d2d-4b36-8fa9-066ce71830c2",
     "jobs_seen": 22
+   }
+  ]
+ },
+ {
+  "company": "Reflection Robotics",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://reflectionrobotics.co/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "ashby",
+    "slug": "reflectionrobotics",
+    "confidence": "high",
+    "how": "domain-slug",
+    "evidence": "ashby:reflectionrobotics",
+    "jobs_seen": 5,
+    "org": "Reflection Robotics Jobs",
+    "reason": "org 'Reflection Robotics Jobs' matches name",
+    "employer": "Reflection Robotics",
+    "employer_site": "reflectionrobotics.co"
    }
   ]
  },
@@ -27018,6 +30481,21 @@
     "jobs_seen": 33
    }
   ]
+ },
+ {
+  "company": "Rekise Marine",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.rekise.com/careers",
+    "https://binary.so/rekise"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 3
+  },
+  "candidates": []
  },
  {
   "company": "Reliable Robotics",
@@ -27333,6 +30811,20 @@
   "candidates": []
  },
  {
+  "company": "Rhinoflux",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://rhinoflux.com/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
   "company": "Rhoda AI",
   "checked": "2026-12-03",
   "site": {
@@ -27629,6 +31121,20 @@
   ]
  },
  {
+  "company": "Rodatherm Energy",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://rodatherm.com/about/#careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
   "company": "Rollup",
   "checked": "2026-12-03",
   "site": {
@@ -27816,6 +31322,20 @@
     "reason": "own-site"
    }
   ]
+ },
+ {
+  "company": "SEEQC",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://seeqc.com/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": []
  },
  {
   "company": "SF Compute",
@@ -28318,6 +31838,26 @@
   "candidates": []
  },
  {
+  "company": "Sceye",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://sceye.com/career/"
+   ],
+   "jsonld": false,
+   "unsupported": [
+    [
+     "adp",
+     "8cfedb7b-cef1-4523-bcc1-03bc1adf676c",
+     "https://sceye.com/career/"
+    ]
+   ],
+   "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
   "company": "Science Corporation",
   "checked": "2026-12-03",
   "site": {
@@ -28440,6 +31980,20 @@
   ]
  },
  {
+  "company": "Seegrid",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://seegrid.com/careers/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
   "company": "SemiQon",
   "checked": "2026-12-03",
   "site": {
@@ -28487,6 +32041,20 @@
     "jobs_seen": 7
    }
   ]
+ },
+ {
+  "company": "SenseNet",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://sensenet.ai#careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": []
  },
  {
   "company": "Sequel Med Tech",
@@ -28970,6 +32538,20 @@
   ]
  },
  {
+  "company": "Silent Waves",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://silent-waves.com/team"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
   "company": "Silicon Box",
   "checked": "2026-12-03",
   "site": {
@@ -29101,6 +32683,20 @@
   ]
  },
  {
+  "company": "Sion Power",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://sionpower.com/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
   "company": "SirenOpt",
   "checked": "2026-09-26",
   "candidates": [
@@ -29110,6 +32706,35 @@
     "confidence": "high",
     "evidence": "https://job-boards.greenhouse.io/sirenopt/jobs/4002488009",
     "jobs_seen": 5
+   }
+  ]
+ },
+ {
+  "company": "Six Robotics",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://sixrobotics.com/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "workable",
+    "slug": "six",
+    "confidence": "rejected",
+    "how": "domain-slug",
+    "evidence": "workable:six",
+    "jobs_seen": 0,
+    "org": "Six",
+    "reason": "empty board, no own-site evidence; HELD: board only says 'Six'; no link to the company's website",
+    "employer": "Six",
+    "employer_site": "",
+    "held": "board only says 'Six'; no link to the company's website",
+    "suspect": false
    }
   ]
  },
@@ -29169,6 +32794,32 @@
   "candidates": []
  },
  {
+  "company": "Sky Spy",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 1
+  },
+  "candidates": []
+ },
+ {
+  "company": "SkyCool Systems",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://skycoolsystems.com/about#careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
   "company": "SkySafe",
   "checked": "2026-12-03",
   "site": {
@@ -29219,6 +32870,45 @@
   ]
  },
  {
+  "company": "Skydweller Aero",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.skydweller.aero/about/#careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "bamboohr",
+    "slug": "skydwellerus",
+    "confidence": "rejected",
+    "how": "link",
+    "evidence": "https://www.skydweller.aero/",
+    "jobs_seen": 5,
+    "org": "Skydweller US",
+    "reason": "org 'Skydweller US' is part of the name, but posting never mentions 'aero'",
+    "employer": "Skydweller US",
+    "employer_site": ""
+   },
+   {
+    "platform": "bamboohr",
+    "slug": "skydweller",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://www.skydweller.aero/",
+    "jobs_seen": 3,
+    "org": "Skydweller S.L.",
+    "reason": "org is 'Skydweller S.L.' (shares only 'skydweller') → slug is the company",
+    "employer": "Skydweller S.L.",
+    "employer_site": ""
+   }
+  ]
+ },
+ {
   "company": "Skyeton",
   "checked": "2026-12-03",
   "site": {
@@ -29229,6 +32919,20 @@
    "jsonld": true,
    "unsupported": [],
    "pages_scanned": 4
+  },
+  "candidates": []
+ },
+ {
+  "company": "Skyfire AI",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.skyfireai.com/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
   },
   "candidates": []
  },
@@ -29440,6 +33144,20 @@
   "candidates": []
  },
  {
+  "company": "Sofab Inks",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.sofabinks.com/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
   "company": "Sofant Technologies",
   "checked": "2026-12-03",
   "site": {
@@ -29467,6 +33185,33 @@
   ]
  },
  {
+  "company": "Software Defined Automation",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.softwaredefinedautomation.io/careers/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "personio",
+    "slug": "sda-software-defined-automation-gmbh",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://www.softwaredefinedautomation.io/careers/",
+    "jobs_seen": 5,
+    "org": "Jobs at Software Defined Automation",
+    "reason": "own-site",
+    "employer": "Jobs at Software Defined Automation",
+    "employer_site": ""
+   }
+  ]
+ },
+ {
   "company": "Solar Foods",
   "checked": "2026-12-03",
   "site": {
@@ -29478,6 +33223,20 @@
    "jsonld": false,
    "unsupported": [],
    "pages_scanned": 3
+  },
+  "candidates": []
+ },
+ {
+  "company": "Solarcore",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://solarcore.tech/careers/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
   },
   "candidates": []
  },
@@ -29599,6 +33358,44 @@
  {
   "company": "Somos",
   "checked": "2026-09-26",
+  "candidates": []
+ },
+ {
+  "company": "Sonic Fire Tech",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 1
+  },
+  "candidates": []
+ },
+ {
+  "company": "SonoMotion",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.sonomotion.com/careers/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
+  "company": "Sonocharge Energy",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 1
+  },
   "candidates": []
  },
  {
@@ -29766,6 +33563,31 @@
     "reason": "board not found"
    }
   ]
+ },
+ {
+  "company": "Space Tango",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://recruiting.paylocity.com/recruiting/jobs/All/57afc459-3130-4f92-b284-cd0828819ff0/Space-Tango-LLC"
+   ],
+   "jsonld": false,
+   "unsupported": [
+    [
+     "paylocity",
+     "57afc459-3130-4f92-b284-cd0828819ff0",
+     "https://spacetango.com/"
+    ],
+    [
+     "paylocity",
+     "57afc459-3130-4f92-b284-cd0828819ff0",
+     "https://recruiting.paylocity.com/recruiting/jobs/All/57afc459-3130-4f92-b284-cd0828819ff0/Space-Tango-LLC"
+    ]
+   ],
+   "pages_scanned": 2
+  },
+  "candidates": []
  },
  {
   "company": "Space42",
@@ -30170,6 +33992,34 @@
   ]
  },
  {
+  "company": "Spire Global",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://spire.com/careers/",
+    "https://spire.com/careers/job-openings/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 5
+  },
+  "candidates": [
+   {
+    "platform": "greenhouse",
+    "slug": "spire",
+    "confidence": "high",
+    "how": "domain-slug",
+    "evidence": "greenhouse:spire",
+    "jobs_seen": 13,
+    "org": "Spire",
+    "reason": "org 'Spire' is part of the name; rest of name in posting, locations agree",
+    "employer": "Spire",
+    "employer_site": "spire.com"
+   }
+  ]
+ },
+ {
   "company": "Spiritus",
   "checked": "2026-12-03",
   "site": {
@@ -30251,6 +34101,31 @@
     "confidence": "high",
     "evidence": "https://www.squint.ai/jobs",
     "jobs_seen": 6
+   }
+  ]
+ },
+ {
+  "company": "Stack AV",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": false,
+   "careers_pages": [],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 0
+  },
+  "candidates": [
+   {
+    "platform": "greenhouse",
+    "slug": "stackav",
+    "confidence": "high",
+    "how": "domain-slug",
+    "evidence": "greenhouse:stackav",
+    "jobs_seen": 12,
+    "org": "Stack AV",
+    "reason": "org 'Stack AV' matches name",
+    "employer": "Stack AV",
+    "employer_site": ""
    }
   ]
  },
@@ -30526,6 +34401,33 @@
   ]
  },
  {
+  "company": "Starforge",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.starforge.energy/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "ashby",
+    "slug": "starforge",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://www.starforge.energy/careers",
+    "jobs_seen": 10,
+    "org": "Starforge Jobs",
+    "reason": "own-site",
+    "employer": "Starforge",
+    "employer_site": "starforge.energy"
+   }
+  ]
+ },
+ {
   "company": "Stark Defence",
   "checked": "2026-10-15",
   "site": {
@@ -30558,6 +34460,21 @@
    "careers_pages": [
     "https://www.starpath.space/careers",
     "https://www.starpath.space/jobs"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 3
+  },
+  "candidates": []
+ },
+ {
+  "company": "Startorus Fusion",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://startorus.jobs.feishu.cn/419527/",
+    "https://startorus.jobs.feishu.cn/419527"
    ],
    "jsonld": false,
    "unsupported": [],
@@ -30922,6 +34839,33 @@
   "candidates": []
  },
  {
+  "company": "Sunrise Robotics",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://sunriserobotics.co/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "ashby",
+    "slug": "sunrise",
+    "confidence": "high",
+    "how": "embed",
+    "evidence": "https://sunriserobotics.co/careers",
+    "jobs_seen": 11,
+    "org": "Sunrise Robotics Corporation Jobs",
+    "reason": "own-site",
+    "employer": "Sunrise Robotics Corporation",
+    "employer_site": "sunriserobotics.co"
+   }
+  ]
+ },
+ {
   "company": "Supply Energetics",
   "checked": "2026-12-03",
   "site": {
@@ -30938,6 +34882,21 @@
     ]
    ],
    "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
+  "company": "Suprema",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://suprematape.com/careers",
+    "https://suprematape.com/jobs"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 3
   },
   "candidates": []
  },
@@ -31192,6 +35151,20 @@
   "candidates": []
  },
  {
+  "company": "Synera",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.synera.ai/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
   "company": "Synhelion",
   "checked": "2026-12-03",
   "site": {
@@ -31412,6 +35385,33 @@
   "candidates": []
  },
  {
+  "company": "Tekton Dynamics",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://tekton-dynamics.com/careers/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "ashby",
+    "slug": "tekton-dynamics",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://tekton-dynamics.com/careers/",
+    "jobs_seen": 1,
+    "org": "Tekton Dynamics Jobs",
+    "reason": "own-site",
+    "employer": "Tekton Dynamics",
+    "employer_site": "tekton-dynamics.com"
+   }
+  ]
+ },
+ {
   "company": "Telesat Lightspeed",
   "checked": "2026-10-15",
   "site": {
@@ -31480,6 +35480,20 @@
   ]
  },
  {
+  "company": "Tendrils Compute",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://tendrils.co/join"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
   "company": "Tenna Systems",
   "checked": "2026-12-03",
   "site": {
@@ -31517,6 +35531,33 @@
    "pages_scanned": 2
   },
   "candidates": []
+ },
+ {
+  "company": "Tera AI",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.tera-ai.com/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "ashby",
+    "slug": "tera-ai",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://www.tera-ai.com/careers",
+    "jobs_seen": 6,
+    "org": "Tera AI Jobs",
+    "reason": "own-site",
+    "employer": "Tera AI",
+    "employer_site": "tera-ai.com"
+   }
+  ]
  },
  {
   "company": "TeraWatt Technology",
@@ -31647,6 +35688,18 @@
   "candidates": []
  },
  {
+  "company": "TerraFerno",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 1
+  },
+  "candidates": []
+ },
+ {
   "company": "TerraFirma",
   "checked": "2026-09-26",
   "candidates": [
@@ -31690,6 +35743,20 @@
     "reason": "own-site"
    }
   ]
+ },
+ {
+  "company": "TerraWave Energy",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.terrawave.energy/about#careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": []
  },
  {
   "company": "Terraform Industries",
@@ -31739,6 +35806,33 @@
   ]
  },
  {
+  "company": "Terray Therapeutics",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": false,
+   "careers_pages": [],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 0
+  },
+  "candidates": [
+   {
+    "platform": "rippling",
+    "slug": "terraytx",
+    "confidence": "rejected",
+    "how": "domain-slug",
+    "evidence": "rippling:terraytx",
+    "jobs_seen": 8,
+    "org": "",
+    "reason": "slug equals domain 'terraytx', board names nobody else, but posting never mentions 'therapeutics'; HELD: board names no employer; no link to the company's website",
+    "employer": "",
+    "employer_site": "",
+    "held": "board names no employer; no link to the company's website",
+    "suspect": false
+   }
+  ]
+ },
+ {
   "company": "Terrestrial Energy",
   "checked": "2026-12-03",
   "site": {
@@ -31750,6 +35844,32 @@
    "jsonld": false,
    "unsupported": [],
    "pages_scanned": 3
+  },
+  "candidates": []
+ },
+ {
+  "company": "Terrion",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.terrion.io/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 3
+  },
+  "candidates": []
+ },
+ {
+  "company": "Tesser Atomics",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 1
   },
   "candidates": []
  },
@@ -31775,6 +35895,34 @@
     "jobs_seen": 4,
     "org": "Tessera Therapeutics",
     "reason": "own-site"
+   }
+  ]
+ },
+ {
+  "company": "Teton.ai",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.teton.ai/company/career",
+    "https://www.teton.ai/company/about-us"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 3
+  },
+  "candidates": [
+   {
+    "platform": "ashby",
+    "slug": "teton",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://www.teton.ai/",
+    "jobs_seen": 37,
+    "org": "Teton.ai Jobs",
+    "reason": "own-site",
+    "employer": "Teton.ai",
+    "employer_site": "teton.ai"
    }
   ]
  },
@@ -32017,6 +36165,21 @@
     "jobs_seen": 99
    }
   ]
+ },
+ {
+  "company": "The Fourth Law",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://thefourthlaw.ai/careers",
+    "https://thefourthlaw.ai/news/przemyslaw-kalinowski-joins-project-foundation-as-cto/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 4
+  },
+  "candidates": []
  },
  {
   "company": "The Lumber Manufactory",
@@ -32495,6 +36658,68 @@
   "candidates": []
  },
  {
+  "company": "Torus",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.torus.co/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "rippling",
+    "slug": "torus",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://www.torus.co/careers",
+    "jobs_seen": 41,
+    "org": "",
+    "reason": "own-site",
+    "employer": "",
+    "employer_site": ""
+   }
+  ]
+ },
+ {
+  "company": "Trace.Space",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.trace.space/about-us/careers"
+   ],
+   "jsonld": true,
+   "unsupported": [
+    [
+     "wellfound",
+     "trace-space-4",
+     "https://www.trace.space/"
+    ]
+   ],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "workable",
+    "slug": "trace",
+    "confidence": "rejected",
+    "how": "domain-slug",
+    "evidence": "workable:trace",
+    "jobs_seen": 0,
+    "org": "Trace",
+    "reason": "empty board, no own-site evidence; HELD: board only says 'Trace'; no link to the company's website",
+    "employer": "Trace",
+    "employer_site": "",
+    "held": "board only says 'Trace'; no link to the company's website",
+    "suspect": false
+   }
+  ]
+ },
+ {
   "company": "Tractian",
   "checked": "2026-12-03",
   "site": {
@@ -32533,6 +36758,35 @@
    "pages_scanned": 3
   },
   "candidates": []
+ },
+ {
+  "company": "Transcelestial",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://transcelestial.com/careers/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "rippling",
+    "slug": "transcelestial",
+    "confidence": "rejected",
+    "how": "domain-slug",
+    "evidence": "rippling:transcelestial",
+    "jobs_seen": 0,
+    "org": "",
+    "reason": "empty board, no own-site evidence; HELD: board names no employer; no link to the company's website",
+    "employer": "",
+    "employer_site": "",
+    "held": "board names no employer; no link to the company's website",
+    "suspect": false
+   }
+  ]
  },
  {
   "company": "Transmutex",
@@ -32692,6 +36946,61 @@
     "reason": "board not found"
    }
   ]
+ },
+ {
+  "company": "Tulip",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://tulip.co/careers/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 4
+  },
+  "candidates": [
+   {
+    "platform": "greenhouse",
+    "slug": "tulip",
+    "confidence": "rejected",
+    "how": "domain-slug",
+    "evidence": "greenhouse:tulip",
+    "jobs_seen": 61,
+    "org": "Tulip Interfaces",
+    "reason": "org is 'Tulip Interfaces' (shares only 'tulip')",
+    "employer": "Tulip Interfaces",
+    "employer_site": "tulip.co"
+   },
+   {
+    "platform": "workable",
+    "slug": "tulip",
+    "confidence": "rejected",
+    "how": "domain-slug",
+    "evidence": "workable:tulip",
+    "jobs_seen": 0,
+    "org": "Tulip",
+    "reason": "empty board, no own-site evidence; HELD: board only says 'Tulip'; no link to the company's website",
+    "employer": "Tulip",
+    "employer_site": "",
+    "held": "board only says 'Tulip'; no link to the company's website",
+    "suspect": false
+   }
+  ]
+ },
+ {
+  "company": "Tumbleweed",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://tumbleweed.com/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 4
+  },
+  "candidates": []
  },
  {
   "company": "TurbineOne",
@@ -33198,6 +37507,45 @@
   ]
  },
  {
+  "company": "UNMANND",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://unmannd.zohorecruit.com/jobs/Careers"
+   ],
+   "jsonld": false,
+   "unsupported": [
+    [
+     "zohorecruit",
+     "unmannd",
+     "https://www.unmannd.com/"
+    ],
+    [
+     "zohorecruit",
+     "unmannd",
+     "https://unmannd.zohorecruit.com/jobs/Careers"
+    ]
+   ],
+   "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
+  "company": "UbiQD",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.ubiqd.com/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
   "company": "Ubicquia",
   "checked": "2026-12-03",
   "site": {
@@ -33453,6 +37801,33 @@
     "confidence": "high",
     "evidence": "https://www.untillabs.com",
     "jobs_seen": 17
+   }
+  ]
+ },
+ {
+  "company": "Unusual Machines",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.unusualmachines.com/careers/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "greenhouse",
+    "slug": "unusualmachines",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://www.unusualmachines.com/careers/",
+    "jobs_seen": 14,
+    "org": "Unusual Machines",
+    "reason": "own-site",
+    "employer": "Unusual Machines",
+    "employer_site": ""
    }
   ]
  },
@@ -33730,6 +38105,18 @@
  {
   "company": "VICTUS Technologies",
   "checked": "2026-09-26",
+  "candidates": []
+ },
+ {
+  "company": "VRC Metal Systems",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": false,
+   "careers_pages": [],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 0
+  },
   "candidates": []
  },
  {
@@ -34209,6 +38596,18 @@
   ]
  },
  {
+  "company": "Versogen",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": false,
+   "careers_pages": [],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 0
+  },
+  "candidates": []
+ },
+ {
   "company": "Vertical Aerospace",
   "checked": "2026-10-15",
   "site": {
@@ -34543,6 +38942,21 @@
   "candidates": []
  },
  {
+  "company": "Viridi",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://viridiparente.com/careers/",
+    "https://viridiparente.com/sustainable-opportunity-policy/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 3
+  },
+  "candidates": []
+ },
+ {
   "company": "Viridian Space",
   "checked": "2026-12-03",
   "site": {
@@ -34553,6 +38967,20 @@
    "jsonld": false,
    "unsupported": [],
    "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
+  "company": "Virtual Incision",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://virtualincision.com/careers/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 4
   },
   "candidates": []
  },
@@ -34629,6 +39057,77 @@
     "confidence": "high",
     "evidence": "https://www.vital-lyfe.com/careers",
     "jobs_seen": 11
+   }
+  ]
+ },
+ {
+  "company": "Volantis",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://volantissemi.ai/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 4
+  },
+  "candidates": []
+ },
+ {
+  "company": "Volta Space Technologies",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.voltaspace.co/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "ashby",
+    "slug": "volta",
+    "confidence": "rejected",
+    "how": "domain-slug",
+    "evidence": "ashby:volta",
+    "jobs_seen": 60,
+    "org": "Volta Jobs",
+    "reason": "org 'Volta Jobs' is part of the name, but posting never mentions 'space'; HELD: board's website is volta.com, the company's is voltaspace.co",
+    "employer": "Volta",
+    "employer_site": "volta.com",
+    "held": "board's website is volta.com, the company's is voltaspace.co",
+    "suspect": false
+   }
+  ]
+ },
+ {
+  "company": "Voltify",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://careers.voltify.com/",
+    "https://www.voltify.com/about#careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 3
+  },
+  "candidates": [
+   {
+    "platform": "breezy",
+    "slug": "voltify",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://careers.voltify.com/",
+    "jobs_seen": 12,
+    "org": "Voltify",
+    "reason": "own-site",
+    "employer": "Voltify",
+    "employer_site": ""
    }
   ]
  },
@@ -34790,6 +39289,20 @@
   ]
  },
  {
+  "company": "VyomIC",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.vyomic.space/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 4
+  },
+  "candidates": []
+ },
+ {
   "company": "Vyoma",
   "checked": "2026-10-15",
   "site": {
@@ -34825,6 +39338,34 @@
    "pages_scanned": 2
   },
   "candidates": []
+ },
+ {
+  "company": "VÆRIDION",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://vaeridion.com/careers/",
+    "https://vaeridion.com/careers/?goto=open-positions"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 3
+  },
+  "candidates": [
+   {
+    "platform": "ashby",
+    "slug": "vaeridion",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://vaeridion.com/careers/",
+    "jobs_seen": 50,
+    "org": "VÆRIDION Jobs",
+    "reason": "own-site",
+    "employer": "VÆRIDION",
+    "employer_site": "vaeridion.com"
+   }
+  ]
  },
  {
   "company": "WB Group",
@@ -35631,6 +40172,33 @@
   "candidates": []
  },
  {
+  "company": "Wave Photonics",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.wavephotonics.com/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "workable",
+    "slug": "wavephotonics",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://www.wavephotonics.com/careers",
+    "jobs_seen": 0,
+    "org": "Wave Photonics",
+    "reason": "own-site (empty board)",
+    "employer": "Wave Photonics",
+    "employer_site": ""
+   }
+  ]
+ },
+ {
   "company": "Wayve",
   "checked": "2026-10-15",
   "site": {
@@ -35772,6 +40340,33 @@
   "company": "Wetstone",
   "checked": "2026-09-26",
   "candidates": []
+ },
+ {
+  "company": "Wild West Systems",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://wildwestsystems.com/careers/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "greenhouse",
+    "slug": "wws",
+    "confidence": "high",
+    "how": "embed",
+    "evidence": "https://wildwestsystems.com/careers/",
+    "jobs_seen": 8,
+    "org": "Wild West Systems Inc",
+    "reason": "own-site",
+    "employer": "Wild West Systems Inc",
+    "employer_site": ""
+   }
+  ]
  },
  {
   "company": "Wiliot",
@@ -36761,6 +41356,21 @@
     "jobs_seen": 44
    }
   ]
+ },
+ {
+  "company": "Xerion Advanced Battery",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.xerionbattery.com/blog/lattice-grain-and-texture-opportunities-for-performance-enhancement-of-layered-oxide-cathodes-informed-by-licoo2",
+    "https://www.xerionbattery.com/blog/xerion-joins-techmet-usa-techmet-ltds-new-u-s-critical-minerals-platform"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 3
+  },
+  "candidates": []
  },
  {
   "company": "Xona Space Systems",
@@ -38404,6 +43014,20 @@
   "candidates": []
  },
  {
+  "company": "Xynova",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://xynova.ai/career"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 3
+  },
+  "candidates": []
+ },
+ {
   "company": "Yard Stick",
   "checked": "2026-12-03",
   "site": {
@@ -38748,6 +43372,34 @@
   "candidates": []
  },
  {
+  "company": "bit.bio",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.bit.bio/open-roles",
+    "https://www.bit.bio/working-at-bit.bio"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 3
+  },
+  "candidates": [
+   {
+    "platform": "greenhouse",
+    "slug": "bitbio",
+    "confidence": "high",
+    "how": "embed",
+    "evidence": "https://www.bit.bio/open-roles",
+    "jobs_seen": 0,
+    "org": "bit.bio",
+    "reason": "own-site (empty board)",
+    "employer": "bit.bio",
+    "employer_site": ""
+   }
+  ]
+ },
+ {
   "company": "constellr",
   "checked": "2026-10-15",
   "site": {
@@ -38777,6 +43429,33 @@
     "jobs_seen": 0,
     "org": "",
     "reason": "empty board, no own-site evidence"
+   }
+  ]
+ },
+ {
+  "company": "coprod",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://coprod.co/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "ashby",
+    "slug": "coprod",
+    "confidence": "high",
+    "how": "link",
+    "evidence": "https://coprod.co/careers",
+    "jobs_seen": 11,
+    "org": "coprod Jobs",
+    "reason": "own-site",
+    "employer": "coprod",
+    "employer_site": "coprod.co"
    }
   ]
  },
@@ -39074,6 +43753,35 @@
     "jobs_seen": 21,
     "org": "Jobs at planqc GmbH",
     "reason": "own-site"
+   }
+  ]
+ },
+ {
+  "company": "restor3d",
+  "checked": "2026-12-30",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.restor3d.com/company/careers/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": [
+   {
+    "platform": "lever",
+    "slug": "restor3d",
+    "confidence": "rejected",
+    "how": "domain-slug",
+    "evidence": "lever:restor3d",
+    "jobs_seen": 2,
+    "org": "restor3d",
+    "reason": "org 'restor3d' is the name; HELD: board only says 'restor3d'; no link to the company's website",
+    "employer": "restor3d",
+    "employer_site": "",
+    "held": "board only says 'restor3d'; no link to the company's website",
+    "suspect": true
    }
   ]
  },

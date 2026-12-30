@@ -41,6 +41,13 @@ jobs:
       - name: Install dependencies
         run: pip install requests yfinance
 
+      - name: Look for the job pages of companies added since yesterday
+        # The full search runs monthly (pulse-discovery.yml). Without this step a company added
+        # on the 3rd showed no jobs until the 2nd of the next month. Each company is searched once.
+        run: python scripts/discover_job_boards.py --new --limit 150 --workers 10
+        continue-on-error: true
+        timeout-minutes: 12
+
       - name: Fetch jobs from company career pages
         run: python scripts/fetch_jobs.py
         continue-on-error: true
@@ -82,7 +89,8 @@ jobs:
         run: |
           git add data/jobs_auto.js data/jobs_raw.json data/jobs_stats.json \
                   data/jobs_enriched.json data/jobs_enriched.js data/jobs_desc_signals.json \
-                  data/jobs_company_index.js data/jobs_history.json data/jobs_first_seen.json data/pulse/job_boards_held.json \
+                  data/jobs_company_index.js data/jobs_history.json data/jobs_first_seen.json \
+                  data/pulse/job_boards.json data/pulse/job_boards_discovered.json data/pulse/job_boards_held.json \
                   data/stocks_auto.js data/stocks_raw.json data/stocks_stats.json \
                   data/public_multiples_auto.json data/public_multiples_auto.js 2>/dev/null || true
           if git diff --staged --quiet; then
