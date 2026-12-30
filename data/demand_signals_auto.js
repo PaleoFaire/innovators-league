@@ -1286,7 +1286,7 @@ const GOV_DEMAND_SIGNALS_AUTO = [
         ]
       },
       {
-        "name": "Aerospacelab",
+        "name": "Ectro",
         "score": 20,
         "matchReasons": [
           "tag: space",
@@ -1318,7 +1318,7 @@ const GOV_DEMAND_SIGNALS_AUTO = [
       "Synspective",
       "E-Space",
       "Quantum Space",
-      "Aerospacelab",
+      "Ectro",
       "TrustPoint",
       "Apex Space"
     ]
@@ -1649,7 +1649,7 @@ const GOV_DEMAND_SIGNALS_AUTO = [
         ]
       },
       {
-        "name": "Aerospacelab",
+        "name": "Ectro",
         "score": 20,
         "matchReasons": [
           "tag: space",
@@ -1678,7 +1678,7 @@ const GOV_DEMAND_SIGNALS_AUTO = [
       "Rangeview",
       "Dusty Robotics",
       "Apis Cor",
-      "Aerospacelab",
+      "Ectro",
       "GITAI",
       "Gravitics"
     ]
@@ -4884,8 +4884,8 @@ const GOV_PULL_SCORES_AUTO = {
       "Missile Tracking Layer Satellites"
     ]
   },
-  "Aerospacelab": {
-    "name": "Aerospacelab",
+  "Ectro": {
+    "name": "Ectro",
     "govPullScore": 27,
     "matchCount": 2,
     "topAgencies": [

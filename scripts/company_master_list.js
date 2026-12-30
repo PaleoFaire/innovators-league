@@ -8,7 +8,7 @@
  *
  * Coverage: 100% of companies in data.js
  * Total companies: 1655
- * Last updated: 2026-12-29
+ * Last updated: 2026-12-30
  * 
  * Each company has:
  *   - name: Official company name
@@ -1185,7 +1185,7 @@ const MASTER_COMPANY_LIST = [
   { name: "inVia Robotics", aliases: ["InViaRobotics"], sector: "robotics", ticker: null },
   { name: "nTop", aliases: [], sector: "robotics", ticker: null },
   { name: "APOLINK", aliases: [], sector: "space", ticker: null },
-  { name: "Aerospacelab", aliases: [], sector: "space", ticker: null },
+  { name: "Ectro", aliases: ["Aerospacelab"], sector: "space", ticker: null },
   { name: "Akash Systems", aliases: ["AkashSystems"], sector: "space", ticker: null },
   { name: "Ampaire", aliases: [], sector: "space", ticker: null },
   { name: "Argo Space", aliases: ["ArgoSpace"], sector: "space", ticker: null },

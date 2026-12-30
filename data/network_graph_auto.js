@@ -3144,7 +3144,7 @@ const NETWORK_GRAPH_AUTO = {
       "thesisCluster": ""
     },
     {
-      "id": "Aerospacelab",
+      "id": "Ectro",
       "sector": "Space & Aerospace",
       "thesisCluster": ""
     },

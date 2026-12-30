@@ -1,19 +1,5 @@
 [
   {
-    "company": "Blue Origin",
-    "totalRaised": "$10B+",
-    "totalRaisedRaw": 20000.0,
-    "lastRound": "Funding Round",
-    "lastRoundAmount": "$10B",
-    "lastRoundDate": "2026-12",
-    "valuation": "",
-    "leadInvestors": [
-      "Coatue",
-      "Undisclosed"
-    ],
-    "roundCount": 2
-  },
-  {
     "company": "Anduril Industries",
     "totalRaised": "$11B+",
     "totalRaisedRaw": 11000.0,
@@ -28,6 +14,19 @@
     "roundCount": 1
   },
   {
+    "company": "Blue Origin",
+    "totalRaised": "$10B+",
+    "totalRaisedRaw": 10000.0,
+    "lastRound": "Funding Round",
+    "lastRoundAmount": "$10B",
+    "lastRoundDate": "2026-12",
+    "valuation": "",
+    "leadInvestors": [
+      "Coatue"
+    ],
+    "roundCount": 1
+  },
+  {
     "company": "Isomorphic Labs",
     "totalRaised": "$7.7B",
     "totalRaisedRaw": 7700.0,
@@ -36,7 +35,7 @@
     "lastRoundDate": "2026-11",
     "valuation": "",
     "leadInvestors": [
-      "Undisclosed"
+      "Greenoaks, Sequoia Capital"
     ],
     "roundCount": 1
   },
@@ -54,19 +53,6 @@
       "Valor Equity Partners"
     ],
     "roundCount": 2
-  },
-  {
-    "company": "Waymo",
-    "totalRaised": "$5.0B+",
-    "totalRaisedRaw": 5000.0,
-    "lastRound": "Funding Round",
-    "lastRoundAmount": "$5B",
-    "lastRoundDate": "2026-10",
-    "valuation": "",
-    "leadInvestors": [
-      "Undisclosed"
-    ],
-    "roundCount": 1
   },
   {
     "company": "Commonwealth Fusion Systems",
@@ -106,6 +92,20 @@
       "Disruptive"
     ],
     "roundCount": 1
+  },
+  {
+    "company": "Physical Intelligence",
+    "totalRaised": "$3.5B+",
+    "totalRaisedRaw": 3500.0,
+    "lastRound": "Funding Round",
+    "lastRoundAmount": "$1.5B",
+    "lastRoundDate": "2026-12",
+    "valuation": "",
+    "leadInvestors": [
+      "Avenir, Lux Capital",
+      "Undisclosed"
+    ],
+    "roundCount": 2
   },
   {
     "company": "Helsing",
@@ -168,7 +168,7 @@
     "lastRoundDate": "2026-10",
     "valuation": "$6.2B",
     "leadInvestors": [
-      "Undisclosed"
+      "Trace Capital and Innovation X"
     ],
     "roundCount": 1
   },
@@ -181,14 +181,14 @@
     "lastRoundDate": "2026-08",
     "valuation": "$13B",
     "leadInvestors": [
-      "Undisclosed"
+      "Ribbit Capital, JPMorgan Chase Strategic Investment Group, Valor Equity Partners, Addition"
     ],
     "roundCount": 1
   },
   {
     "company": "Stoke Space",
-    "totalRaised": "$2.3B",
-    "totalRaisedRaw": 2300.0,
+    "totalRaised": "~$2.4B",
+    "totalRaisedRaw": 2400.0,
     "lastRound": "Series E",
     "lastRoundAmount": "$1B",
     "lastRoundDate": "2026-09",
@@ -273,7 +273,7 @@
     "lastRoundDate": "2026-08",
     "valuation": "$7.87B",
     "leadInvestors": [
-      "Undisclosed",
+      "137 Ventures, Valor Equity Partners, WCM Investment Management, Washington Harbour Partners, Baillie Gifford, JPMorgan Chase Strategic Investment Group",
       "Founders Fund",
       "Lux Capital"
     ],
@@ -294,20 +294,6 @@
     "roundCount": 2
   },
   {
-    "company": "Mind Robotics",
-    "totalRaised": "$1B+",
-    "totalRaisedRaw": 1400.0,
-    "lastRound": "Funding Round",
-    "lastRoundAmount": "$1B",
-    "lastRoundDate": "2026-10",
-    "valuation": "$3.4B",
-    "leadInvestors": [
-      "Undisclosed",
-      "Kleiner Perkins"
-    ],
-    "roundCount": 2
-  },
-  {
     "company": "Amca",
     "totalRaised": "$1.3B+",
     "totalRaisedRaw": 1300.0,
@@ -318,6 +304,19 @@
     "leadInvestors": [
       "Andreessen Horowitz",
       "Caffeinated Capital"
+    ],
+    "roundCount": 2
+  },
+  {
+    "company": "Shine Technologies",
+    "totalRaised": "$1.3B+",
+    "totalRaisedRaw": 1300.0,
+    "lastRound": "Series F",
+    "lastRoundAmount": "$300M",
+    "lastRoundDate": "2026-12",
+    "valuation": "",
+    "leadInvestors": [
+      "Undisclosed"
     ],
     "roundCount": 2
   },
@@ -398,7 +397,7 @@
     "lastRoundDate": "2026-05",
     "valuation": "$2.8B",
     "leadInvestors": [
-      "Undisclosed"
+      "Snowpoint Ventures, Franklin Templeton"
     ],
     "roundCount": 1
   },
@@ -435,7 +434,7 @@
     "lastRound": "Series D",
     "lastRoundAmount": "$465M",
     "lastRoundDate": "2026-12",
-    "valuation": "",
+    "valuation": "$4B",
     "leadInvestors": [
       "Paradigm"
     ],
@@ -506,15 +505,15 @@
     "roundCount": 1
   },
   {
-    "company": "Shine Technologies",
+    "company": "Mind Robotics",
     "totalRaised": "$1B+",
     "totalRaisedRaw": 1000.0,
-    "lastRound": "Series E",
-    "lastRoundAmount": "$240M",
-    "lastRoundDate": "2026-02",
-    "valuation": "",
+    "lastRound": "Funding Round",
+    "lastRoundAmount": "$400M",
+    "lastRoundDate": "2026-05",
+    "valuation": "$3B+",
     "leadInvestors": [
-      "Undisclosed"
+      "Kleiner Perkins"
     ],
     "roundCount": 1
   },
@@ -559,6 +558,19 @@
     "roundCount": 1
   },
   {
+    "company": "Science Corporation",
+    "totalRaised": "$900M+",
+    "totalRaisedRaw": 900.0,
+    "lastRound": "Series D",
+    "lastRoundAmount": "$400M",
+    "lastRoundDate": "2026-11",
+    "valuation": "$3.5B",
+    "leadInvestors": [
+      "Undisclosed"
+    ],
+    "roundCount": 1
+  },
+  {
     "company": "FuriosaAI",
     "totalRaised": "~$866M",
     "totalRaisedRaw": 866.0,
@@ -595,6 +607,19 @@
     "valuation": "$6B",
     "leadInvestors": [
       "Eclipse Ventures"
+    ],
+    "roundCount": 1
+  },
+  {
+    "company": "Oratomic",
+    "totalRaised": "$775M",
+    "totalRaisedRaw": 775.0,
+    "lastRound": "Series B",
+    "lastRoundAmount": "$475M",
+    "lastRoundDate": "2026-10",
+    "valuation": "$5.4B",
+    "leadInvestors": [
+      "ARCH Venture Partners"
     ],
     "roundCount": 1
   },
@@ -665,6 +690,19 @@
     "roundCount": 2
   },
   {
+    "company": "The Exploration Company",
+    "totalRaised": "~$680M",
+    "totalRaisedRaw": 680.0,
+    "lastRound": "Series C",
+    "lastRoundAmount": "$450M",
+    "lastRoundDate": "2026-09",
+    "valuation": "",
+    "leadInvestors": [
+      "Bessemer Venture Partners, Atomico, Scaleup Europe Fund"
+    ],
+    "roundCount": 1
+  },
+  {
     "company": "Cellares",
     "totalRaised": "$677M+",
     "totalRaisedRaw": 677.0,
@@ -676,6 +714,20 @@
       "BlackRock"
     ],
     "roundCount": 1
+  },
+  {
+    "company": "Halter",
+    "totalRaised": "~$675M",
+    "totalRaisedRaw": 675.0,
+    "lastRound": "Series F",
+    "lastRoundAmount": "$255M",
+    "lastRoundDate": "2026-12",
+    "valuation": "$5.3B",
+    "leadInvestors": [
+      "Blackbird",
+      "Founders Fund"
+    ],
+    "roundCount": 2
   },
   {
     "company": "Stark Defence",
@@ -699,7 +751,20 @@
     "lastRoundDate": "2026-11",
     "valuation": "",
     "leadInvestors": [
-      "Undisclosed"
+      "Tiger Global, Capricorn Investment Group, Ridgeline"
+    ],
+    "roundCount": 1
+  },
+  {
+    "company": "Kepler Communications",
+    "totalRaised": "$650M+",
+    "totalRaisedRaw": 650.0,
+    "lastRound": "Series D",
+    "lastRoundAmount": "$430M",
+    "lastRoundDate": "2026-11",
+    "valuation": "",
+    "leadInvestors": [
+      "Georgian"
     ],
     "roundCount": 1
   },
@@ -717,19 +782,6 @@
     "roundCount": 1
   },
   {
-    "company": "Kairos Power",
-    "totalRaised": "$500M+",
-    "totalRaisedRaw": 643.0,
-    "lastRound": "Funding Round",
-    "lastRoundAmount": "$643M",
-    "lastRoundDate": "2026-10",
-    "valuation": "",
-    "leadInvestors": [
-      "Undisclosed"
-    ],
-    "roundCount": 1
-  },
-  {
     "company": "Chai Discovery",
     "totalRaised": "~$630M",
     "totalRaisedRaw": 630.0,
@@ -739,6 +791,19 @@
     "valuation": "$3.8B",
     "leadInvestors": [
       "Undisclosed"
+    ],
+    "roundCount": 1
+  },
+  {
+    "company": "Path Robotics",
+    "totalRaised": "$610M+",
+    "totalRaisedRaw": 610.0,
+    "lastRound": "Series E",
+    "lastRoundAmount": "$300M",
+    "lastRoundDate": "2026-11",
+    "valuation": "$2.45B",
+    "leadInvestors": [
+      "Georgian"
     ],
     "roundCount": 1
   },
@@ -770,19 +835,6 @@
     "roundCount": 2
   },
   {
-    "company": "Physical Intelligence",
-    "totalRaised": "$600M+",
-    "totalRaisedRaw": 600.0,
-    "lastRound": "Series B",
-    "lastRoundAmount": "$600M",
-    "lastRoundDate": "2025-11",
-    "valuation": "$5.6B",
-    "leadInvestors": [
-      "Undisclosed"
-    ],
-    "roundCount": 1
-  },
-  {
     "company": "Varda Space Industries",
     "totalRaised": "$598M",
     "totalRaisedRaw": 598.0,
@@ -794,6 +846,20 @@
       "Lux Capital"
     ],
     "roundCount": 1
+  },
+  {
+    "company": "Mujin",
+    "totalRaised": "$579M",
+    "totalRaisedRaw": 579.0,
+    "lastRound": "Series D",
+    "lastRoundAmount": "$168M",
+    "lastRoundDate": "2026-12",
+    "valuation": "",
+    "leadInvestors": [
+      "Undisclosed",
+      "NTT Group"
+    ],
+    "roundCount": 2
   },
   {
     "company": "VulcanForms",
@@ -818,6 +884,19 @@
     "valuation": "$2.45B",
     "leadInvestors": [
       "Future Ventures"
+    ],
+    "roundCount": 1
+  },
+  {
+    "company": "fab2",
+    "totalRaised": "$556M+",
+    "totalRaisedRaw": 556.0,
+    "lastRound": "Series A",
+    "lastRoundAmount": "$500M",
+    "lastRoundDate": "2026-09",
+    "valuation": "$3.7B",
+    "leadInvestors": [
+      "Fundomo"
     ],
     "roundCount": 1
   },
@@ -855,7 +934,7 @@
     "lastRound": "Series D",
     "lastRoundAmount": "$355M",
     "lastRoundDate": "2026-12",
-    "valuation": "",
+    "valuation": "$5.9B",
     "leadInvestors": [
       "USIT"
     ],
@@ -871,19 +950,6 @@
     "valuation": "$1.6B",
     "leadInvestors": [
       "Fidelity"
-    ],
-    "roundCount": 1
-  },
-  {
-    "company": "fab2",
-    "totalRaised": "$515M+",
-    "totalRaisedRaw": 515.0,
-    "lastRound": "Series A",
-    "lastRoundAmount": "$500M",
-    "lastRoundDate": "2026-09",
-    "valuation": "$3.7B",
-    "leadInvestors": [
-      "Fundomo"
     ],
     "roundCount": 1
   },
@@ -917,6 +983,19 @@
     "roundCount": 2
   },
   {
+    "company": "Kairos Power",
+    "totalRaised": "$500M+",
+    "totalRaisedRaw": 500.0,
+    "lastRound": "Funding Round",
+    "lastRoundAmount": "$368M",
+    "lastRoundDate": "2026-10",
+    "valuation": "",
+    "leadInvestors": [
+      "Undisclosed"
+    ],
+    "roundCount": 1
+  },
+  {
     "company": "Boston Metal",
     "totalRaised": "$500M+",
     "totalRaisedRaw": 500.0,
@@ -937,19 +1016,6 @@
     "valuation": "$1B",
     "leadInvestors": [
       "Khosla Ventures"
-    ],
-    "roundCount": 1
-  },
-  {
-    "company": "Vast",
-    "totalRaised": "$300M+",
-    "totalRaisedRaw": 500.0,
-    "lastRound": "Series A",
-    "lastRoundAmount": "$500M",
-    "lastRoundDate": "2026-03",
-    "valuation": "",
-    "leadInvestors": [
-      "Balerion Space Ventures"
     ],
     "roundCount": 1
   },
@@ -1020,6 +1086,19 @@
     "roundCount": 1
   },
   {
+    "company": "Q-CTRL",
+    "totalRaised": "$422M",
+    "totalRaisedRaw": 422.0,
+    "lastRound": "Series C",
+    "lastRoundAmount": "$290M",
+    "lastRoundDate": "2026-11",
+    "valuation": "$1B+",
+    "leadInvestors": [
+      "Salesforce Ventures"
+    ],
+    "roundCount": 1
+  },
+  {
     "company": "Starcloud",
     "totalRaised": "$420M+",
     "totalRaisedRaw": 420.0,
@@ -1041,32 +1120,6 @@
     "lastRoundDate": "2026-05",
     "valuation": "",
     "leadInvestors": [],
-    "roundCount": 1
-  },
-  {
-    "company": "Halter",
-    "totalRaised": "$420M",
-    "totalRaisedRaw": 420.0,
-    "lastRound": "Series E",
-    "lastRoundAmount": "$220M",
-    "lastRoundDate": "2026-03",
-    "valuation": "$2B",
-    "leadInvestors": [
-      "Founders Fund"
-    ],
-    "roundCount": 1
-  },
-  {
-    "company": "Mujin",
-    "totalRaised": "$411M",
-    "totalRaisedRaw": 411.0,
-    "lastRound": "Series D",
-    "lastRoundAmount": "$233M",
-    "lastRoundDate": "2025-12",
-    "valuation": "",
-    "leadInvestors": [
-      "NTT Group"
-    ],
     "roundCount": 1
   },
   {
@@ -1135,6 +1188,19 @@
     "roundCount": 1
   },
   {
+    "company": "Nominal",
+    "totalRaised": "$395M+",
+    "totalRaisedRaw": 395.0,
+    "lastRound": "Series C",
+    "lastRoundAmount": "$240M",
+    "lastRoundDate": "2026-11",
+    "valuation": "$3B",
+    "leadInvestors": [
+      "Lightspeed Venture Partners"
+    ],
+    "roundCount": 1
+  },
+  {
     "company": "Panthalassa",
     "totalRaised": "$390M+",
     "totalRaisedRaw": 390.0,
@@ -1178,11 +1244,11 @@
     "totalRaised": "$380M",
     "totalRaisedRaw": 380.0,
     "lastRound": "Series D",
-    "lastRoundAmount": "$115M",
+    "lastRoundAmount": "$90M",
     "lastRoundDate": "2026-10",
     "valuation": "$1B+",
     "leadInvestors": [
-      "Undisclosed"
+      "Nimble Partners"
     ],
     "roundCount": 1
   },
@@ -1246,9 +1312,22 @@
     "lastRound": "Series B",
     "lastRoundAmount": "$320M",
     "lastRoundDate": "2026-12",
-    "valuation": "",
+    "valuation": "$1.6B",
     "leadInvestors": [
       "Interlagos"
+    ],
+    "roundCount": 1
+  },
+  {
+    "company": "Oxford Quantum Circuits",
+    "totalRaised": "$350M",
+    "totalRaisedRaw": 350.0,
+    "lastRound": "Series C",
+    "lastRoundAmount": "$350M",
+    "lastRoundDate": "2026-06",
+    "valuation": "",
+    "leadInvestors": [
+      "Bullhound Capital"
     ],
     "roundCount": 1
   },
@@ -1262,6 +1341,19 @@
     "valuation": "",
     "leadInvestors": [
       "Undisclosed"
+    ],
+    "roundCount": 1
+  },
+  {
+    "company": "Onodrim Industries",
+    "totalRaised": "~$345M",
+    "totalRaisedRaw": 345.0,
+    "lastRound": "Series A",
+    "lastRoundAmount": "$300M",
+    "lastRoundDate": "2026-11",
+    "valuation": "$1.3B",
+    "leadInvestors": [
+      "Lux Capital"
     ],
     "roundCount": 1
   },
@@ -1305,6 +1397,19 @@
     "roundCount": 1
   },
   {
+    "company": "Vast",
+    "totalRaised": "$300M+",
+    "totalRaisedRaw": 300.0,
+    "lastRound": "Series A",
+    "lastRoundAmount": "$300M",
+    "lastRoundDate": "2026-03",
+    "valuation": "",
+    "leadInvestors": [
+      "Balerion Space Ventures"
+    ],
+    "roundCount": 1
+  },
+  {
     "company": "Vinci",
     "totalRaised": "$296M",
     "totalRaisedRaw": 296.0,
@@ -1313,7 +1418,7 @@
     "lastRoundDate": "2026-10",
     "valuation": "$1.5B",
     "leadInvestors": [
-      "Undisclosed",
+      "Advent, Temasek, Xora Innovation",
       "Xora Innovation"
     ],
     "roundCount": 2
@@ -1332,6 +1437,19 @@
     "roundCount": 1
   },
   {
+    "company": "Auterion",
+    "totalRaised": "$280M+",
+    "totalRaisedRaw": 280.0,
+    "lastRound": "Series C",
+    "lastRoundAmount": "$150M",
+    "lastRoundDate": "2026-12",
+    "valuation": "$1.75B",
+    "leadInvestors": [
+      "Valor Equity Partners"
+    ],
+    "roundCount": 1
+  },
+  {
     "company": "Quaise Energy",
     "totalRaised": "$280M",
     "totalRaisedRaw": 280.0,
@@ -1341,6 +1459,19 @@
     "valuation": "",
     "leadInvestors": [
       "Undisclosed"
+    ],
+    "roundCount": 1
+  },
+  {
+    "company": "Standard Bots",
+    "totalRaised": "$263M+",
+    "totalRaisedRaw": 263.0,
+    "lastRound": "Series C",
+    "lastRoundAmount": "$200M",
+    "lastRoundDate": "2026-06",
+    "valuation": "$1B",
+    "leadInvestors": [
+      "RoboStrategy"
     ],
     "roundCount": 1
   },
@@ -1384,6 +1515,32 @@
     "roundCount": 1
   },
   {
+    "company": "Riverlane",
+    "totalRaised": "$250M+",
+    "totalRaisedRaw": 250.0,
+    "lastRound": "Series D",
+    "lastRoundAmount": "$140M",
+    "lastRoundDate": "2026-11",
+    "valuation": "$1.2B+",
+    "leadInvestors": [
+      "Planet First Partners"
+    ],
+    "roundCount": 1
+  },
+  {
+    "company": "SendCutSend",
+    "totalRaised": "$250M+",
+    "totalRaisedRaw": 250.0,
+    "lastRound": "Series B",
+    "lastRoundAmount": "$140.5M",
+    "lastRoundDate": "2026-10",
+    "valuation": "$2.1B",
+    "leadInvestors": [
+      "Spark Capital"
+    ],
+    "roundCount": 1
+  },
+  {
     "company": "BRINC Drones",
     "totalRaised": "$250M+",
     "totalRaisedRaw": 250.0,
@@ -1410,6 +1567,19 @@
     "roundCount": 1
   },
   {
+    "company": "Allen Control Systems",
+    "totalRaised": "$230M+",
+    "totalRaisedRaw": 230.0,
+    "lastRound": "Series B",
+    "lastRoundAmount": "$200M",
+    "lastRoundDate": "2026-06",
+    "valuation": "$2.2B",
+    "leadInvestors": [
+      "Smash Capital"
+    ],
+    "roundCount": 1
+  },
+  {
     "company": "VEIR",
     "totalRaised": "$225M",
     "totalRaisedRaw": 225.0,
@@ -1432,6 +1602,19 @@
     "valuation": "~$800M",
     "leadInvestors": [
       "S32"
+    ],
+    "roundCount": 1
+  },
+  {
+    "company": "Emerald AI",
+    "totalRaised": "$220M+",
+    "totalRaisedRaw": 220.0,
+    "lastRound": "Series A",
+    "lastRoundAmount": "$150M",
+    "lastRoundDate": "2026-08",
+    "valuation": "$1.05B",
+    "leadInvestors": [
+      "Energize Capital, DCVC"
     ],
     "roundCount": 1
   },
@@ -1475,32 +1658,6 @@
     "roundCount": 1
   },
   {
-    "company": "Allen Control Systems",
-    "totalRaised": "$200M",
-    "totalRaisedRaw": 200.0,
-    "lastRound": "Series B",
-    "lastRoundAmount": "$200M",
-    "lastRoundDate": "2026-06",
-    "valuation": "$2.2B",
-    "leadInvestors": [
-      "Smash Capital"
-    ],
-    "roundCount": 1
-  },
-  {
-    "company": "Standard Bots",
-    "totalRaised": "$200M",
-    "totalRaisedRaw": 200.0,
-    "lastRound": "Series C",
-    "lastRoundAmount": "$200M",
-    "lastRoundDate": "2026-06",
-    "valuation": "$1B",
-    "leadInvestors": [
-      "RoboStrategy"
-    ],
-    "roundCount": 1
-  },
-  {
     "company": "Havoc AI",
     "totalRaised": "$200M",
     "totalRaisedRaw": 200.0,
@@ -1527,6 +1684,32 @@
     "roundCount": 1
   },
   {
+    "company": "Mytra",
+    "totalRaised": "$200M+",
+    "totalRaisedRaw": 200.0,
+    "lastRound": "Series C",
+    "lastRoundAmount": "$120M",
+    "lastRoundDate": "2026-01",
+    "valuation": "",
+    "leadInvestors": [
+      "Avenir Growth"
+    ],
+    "roundCount": 1
+  },
+  {
+    "company": "Peak Energy",
+    "totalRaised": "$197M+",
+    "totalRaisedRaw": 197.0,
+    "lastRound": "Series B",
+    "lastRoundAmount": "$132M",
+    "lastRoundDate": "2026-10",
+    "valuation": "",
+    "leadInvestors": [
+      "GM Ventures"
+    ],
+    "roundCount": 1
+  },
+  {
     "company": "Pixxel",
     "totalRaised": "$195M",
     "totalRaisedRaw": 195.0,
@@ -1536,6 +1719,19 @@
     "valuation": "$400M-$450M",
     "leadInvestors": [
       "Temasek"
+    ],
+    "roundCount": 1
+  },
+  {
+    "company": "Ramon.Space",
+    "totalRaised": "$180M",
+    "totalRaisedRaw": 180.0,
+    "lastRound": "Series B",
+    "lastRoundAmount": "$124M",
+    "lastRoundDate": "2026-11",
+    "valuation": "",
+    "leadInvestors": [
+      "PSG"
     ],
     "roundCount": 1
   },
@@ -1553,19 +1749,6 @@
     "roundCount": 1
   },
   {
-    "company": "Emerald AI",
-    "totalRaised": "$174M+",
-    "totalRaisedRaw": 174.0,
-    "lastRound": "Series A",
-    "lastRoundAmount": "$150M",
-    "lastRoundDate": "2026-08",
-    "valuation": "$1.05B",
-    "leadInvestors": [
-      "Undisclosed"
-    ],
-    "roundCount": 1
-  },
-  {
     "company": "Efficient Computer",
     "totalRaised": "$173M",
     "totalRaisedRaw": 173.0,
@@ -1579,15 +1762,15 @@
     "roundCount": 1
   },
   {
-    "company": "Peak Energy",
-    "totalRaised": "$163M+",
-    "totalRaisedRaw": 163.0,
-    "lastRound": "Series B",
-    "lastRoundAmount": "$108M",
-    "lastRoundDate": "2026-10",
-    "valuation": "",
+    "company": "Raphe mPhibr",
+    "totalRaised": "$167M+",
+    "totalRaisedRaw": 167.0,
+    "lastRound": "Series C",
+    "lastRoundAmount": "$21.6M",
+    "lastRoundDate": "2026-12",
+    "valuation": "$2.25B",
     "leadInvestors": [
-      "GM Ventures"
+      "Undisclosed"
     ],
     "roundCount": 1
   },
@@ -1601,6 +1784,19 @@
     "valuation": "$1.1B",
     "leadInvestors": [
       "Undisclosed"
+    ],
+    "roundCount": 1
+  },
+  {
+    "company": "Xage Security",
+    "totalRaised": "$155M",
+    "totalRaisedRaw": 155.0,
+    "lastRound": "Growth",
+    "lastRoundAmount": "$65M",
+    "lastRoundDate": "2026-12",
+    "valuation": "",
+    "leadInvestors": [
+      "GI Partners"
     ],
     "roundCount": 1
   },
@@ -1653,6 +1849,19 @@
     "valuation": "",
     "leadInvestors": [
       "Undisclosed"
+    ],
+    "roundCount": 1
+  },
+  {
+    "company": "Rivan",
+    "totalRaised": "$147M",
+    "totalRaisedRaw": 147.0,
+    "lastRound": "Series B",
+    "lastRoundAmount": "$100M",
+    "lastRoundDate": "2026-12",
+    "valuation": "",
+    "leadInvestors": [
+      "Ribbit Capital"
     ],
     "roundCount": 1
   },
@@ -1735,6 +1944,19 @@
     "roundCount": 1
   },
   {
+    "company": "ZutaCore",
+    "totalRaised": "$125M+",
+    "totalRaisedRaw": 125.0,
+    "lastRound": "Series C",
+    "lastRoundAmount": "$25M",
+    "lastRoundDate": "2026-12",
+    "valuation": "",
+    "leadInvestors": [
+      "Undisclosed"
+    ],
+    "roundCount": 1
+  },
+  {
     "company": "Rainmaker",
     "totalRaised": "$125M+",
     "totalRaisedRaw": 125.0,
@@ -1801,6 +2023,32 @@
     "roundCount": 1
   },
   {
+    "company": "Atomic Industries",
+    "totalRaised": "$110M",
+    "totalRaisedRaw": 110.0,
+    "lastRound": "Series A",
+    "lastRoundAmount": "$25M",
+    "lastRoundDate": "2025-09",
+    "valuation": "",
+    "leadInvestors": [
+      "MaC Venture Capital"
+    ],
+    "roundCount": 1
+  },
+  {
+    "company": "Slip Robotics",
+    "totalRaised": "$105M",
+    "totalRaisedRaw": 105.0,
+    "lastRound": "Series C",
+    "lastRoundAmount": "$60M",
+    "lastRoundDate": "2026-12",
+    "valuation": "",
+    "leadInvestors": [
+      "Event Horizon Capital"
+    ],
+    "roundCount": 1
+  },
+  {
     "company": "Multiply Labs",
     "totalRaised": "$100M+",
     "totalRaisedRaw": 100.0,
@@ -1850,6 +2098,32 @@
     "valuation": "",
     "leadInvestors": [
       "Undisclosed"
+    ],
+    "roundCount": 1
+  },
+  {
+    "company": "Westmag",
+    "totalRaised": "$94M",
+    "totalRaisedRaw": 94.0,
+    "lastRound": "Series A",
+    "lastRoundAmount": "$80M",
+    "lastRoundDate": "2026-12",
+    "valuation": "",
+    "leadInvestors": [
+      "Andreessen Horowitz"
+    ],
+    "roundCount": 2
+  },
+  {
+    "company": "Project Omega",
+    "totalRaised": "$92M",
+    "totalRaisedRaw": 92.0,
+    "lastRound": "Series A",
+    "lastRoundAmount": "$80M",
+    "lastRoundDate": "2026-11",
+    "valuation": "",
+    "leadInvestors": [
+      "B Capital"
     ],
     "roundCount": 1
   },
@@ -1943,6 +2217,20 @@
     "roundCount": 1
   },
   {
+    "company": "Nox Metals",
+    "totalRaised": "~$80M",
+    "totalRaisedRaw": 80.0,
+    "lastRound": "Series A",
+    "lastRoundAmount": "$64M",
+    "lastRoundDate": "2026-12",
+    "valuation": "",
+    "leadInvestors": [
+      "Khosla Ventures",
+      "Undisclosed"
+    ],
+    "roundCount": 2
+  },
+  {
     "company": "Avalanche Energy",
     "totalRaised": "$80M",
     "totalRaisedRaw": 80.0,
@@ -1965,6 +2253,19 @@
     "valuation": "$400M",
     "leadInvestors": [
       "Elad Gil"
+    ],
+    "roundCount": 1
+  },
+  {
+    "company": "Humble Robotics",
+    "totalRaised": "$75M",
+    "totalRaisedRaw": 75.0,
+    "lastRound": "Series A",
+    "lastRoundAmount": "$51M",
+    "lastRoundDate": "2026-11",
+    "valuation": "",
+    "leadInvestors": [
+      "Obvious Ventures"
     ],
     "roundCount": 1
   },
@@ -2034,6 +2335,32 @@
     "roundCount": 1
   },
   {
+    "company": "QuamCore",
+    "totalRaised": "$63.6M",
+    "totalRaisedRaw": 63.6,
+    "lastRound": "Series A",
+    "lastRoundAmount": "$34M",
+    "lastRoundDate": "2026-12",
+    "valuation": "",
+    "leadInvestors": [
+      "Aleph"
+    ],
+    "roundCount": 1
+  },
+  {
+    "company": "Burro",
+    "totalRaised": "$63M",
+    "totalRaisedRaw": 63.0,
+    "lastRound": "Series C",
+    "lastRoundAmount": "$30M",
+    "lastRoundDate": "2026-12",
+    "valuation": "",
+    "leadInvestors": [
+      "Capri Ventures, Catalyst Investors"
+    ],
+    "roundCount": 1
+  },
+  {
     "company": "Endurance Energy",
     "totalRaised": "$63M",
     "totalRaisedRaw": 63.0,
@@ -2073,6 +2400,19 @@
     "roundCount": 1
   },
   {
+    "company": "Neion Bio",
+    "totalRaised": "~$60M",
+    "totalRaisedRaw": 60.0,
+    "lastRound": "Funding Round",
+    "lastRoundAmount": "$25M",
+    "lastRoundDate": "2026-12",
+    "valuation": "",
+    "leadInvestors": [
+      "Addition"
+    ],
+    "roundCount": 1
+  },
+  {
     "company": "Bluecore Energy",
     "totalRaised": "$60M",
     "totalRaisedRaw": 60.0,
@@ -2108,6 +2448,32 @@
     "valuation": "",
     "leadInvestors": [
       "Atomico"
+    ],
+    "roundCount": 1
+  },
+  {
+    "company": "Swarm Aero",
+    "totalRaised": "$59M",
+    "totalRaisedRaw": 59.0,
+    "lastRound": "Series A",
+    "lastRoundAmount": "$35M",
+    "lastRoundDate": "2026-03",
+    "valuation": "",
+    "leadInvestors": [
+      "Two Sigma Ventures, Silent Ventures"
+    ],
+    "roundCount": 1
+  },
+  {
+    "company": "Corintis",
+    "totalRaised": "$58M",
+    "totalRaisedRaw": 58.0,
+    "lastRound": "Series A1",
+    "lastRoundAmount": "$25M",
+    "lastRoundDate": "2025-12",
+    "valuation": "",
+    "leadInvestors": [
+      "Applied Digital"
     ],
     "roundCount": 1
   },
@@ -2204,19 +2570,6 @@
     "roundCount": 1
   },
   {
-    "company": "Atomic Industries",
-    "totalRaised": "$45M+",
-    "totalRaisedRaw": 45.0,
-    "lastRound": "Series A",
-    "lastRoundAmount": "$25M",
-    "lastRoundDate": "2025-09",
-    "valuation": "",
-    "leadInvestors": [
-      "MaC Venture Capital"
-    ],
-    "roundCount": 1
-  },
-  {
     "company": "Bedrock Energy",
     "totalRaised": "$44.5M",
     "totalRaisedRaw": 44.5,
@@ -2225,7 +2578,7 @@
     "lastRoundDate": "2026-11",
     "valuation": "",
     "leadInvestors": [
-      "Undisclosed"
+      "Clean Energy Ventures"
     ],
     "roundCount": 1
   },
@@ -2303,7 +2656,7 @@
     "lastRoundDate": "2026-08",
     "valuation": "",
     "leadInvestors": [
-      "Undisclosed"
+      "Catalyst Investors"
     ],
     "roundCount": 1
   },
@@ -2373,6 +2726,19 @@
     "roundCount": 1
   },
   {
+    "company": "SirenOpt",
+    "totalRaised": "$31.5M+",
+    "totalRaisedRaw": 31.5,
+    "lastRound": "Series A",
+    "lastRoundAmount": "$25M",
+    "lastRoundDate": "2026-11",
+    "valuation": "",
+    "leadInvestors": [
+      "At One Ventures"
+    ],
+    "roundCount": 1
+  },
+  {
     "company": "Furientis",
     "totalRaised": "$30M",
     "totalRaisedRaw": 30.0,
@@ -2408,7 +2774,7 @@
     "lastRoundDate": "2026-07",
     "valuation": "",
     "leadInvestors": [
-      "Undisclosed"
+      "Upfront Ventures"
     ],
     "roundCount": 1
   },
@@ -2447,7 +2813,7 @@
     "lastRoundDate": "2026-11",
     "valuation": "",
     "leadInvestors": [
-      "Undisclosed"
+      "Info Edge, South Park Commons, IndusBridge Ventures"
     ],
     "roundCount": 1
   },
@@ -2487,6 +2853,19 @@
     "valuation": "",
     "leadInvestors": [
       "Konvoy"
+    ],
+    "roundCount": 1
+  },
+  {
+    "company": "Airhart Aeronautics",
+    "totalRaised": "$20M+",
+    "totalRaisedRaw": 20.0,
+    "lastRound": "Series A",
+    "lastRoundAmount": "$15M",
+    "lastRoundDate": "2026-11",
+    "valuation": "",
+    "leadInvestors": [
+      "Undisclosed"
     ],
     "roundCount": 1
   },
@@ -2543,6 +2922,45 @@
     "roundCount": 1
   },
   {
+    "company": "Lightcell",
+    "totalRaised": "$18M",
+    "totalRaisedRaw": 18.0,
+    "lastRound": "Series A",
+    "lastRoundAmount": "$13M",
+    "lastRoundDate": "2026-12",
+    "valuation": "",
+    "leadInvestors": [
+      "Dustin Moskovitz"
+    ],
+    "roundCount": 1
+  },
+  {
+    "company": "Circularity Fuels",
+    "totalRaised": "~$17M",
+    "totalRaisedRaw": 17.0,
+    "lastRound": "Seed",
+    "lastRoundAmount": "$7M",
+    "lastRoundDate": "2026-11",
+    "valuation": "",
+    "leadInvestors": [
+      "Trucks Venture Capital, DCVC"
+    ],
+    "roundCount": 1
+  },
+  {
+    "company": "Odin Dynamics",
+    "totalRaised": "$17M",
+    "totalRaisedRaw": 17.0,
+    "lastRound": "Seed",
+    "lastRoundAmount": "$13.75M",
+    "lastRoundDate": "2026-11",
+    "valuation": "",
+    "leadInvestors": [
+      "Undisclosed"
+    ],
+    "roundCount": 1
+  },
+  {
     "company": "AGent Energy",
     "totalRaised": "$17M",
     "totalRaisedRaw": 17.0,
@@ -2552,19 +2970,6 @@
     "valuation": "",
     "leadInvestors": [
       "Spero Ventures"
-    ],
-    "roundCount": 1
-  },
-  {
-    "company": "Nox Metals",
-    "totalRaised": "$16.6M",
-    "totalRaisedRaw": 16.6,
-    "lastRound": "Seed",
-    "lastRoundAmount": "$11.5M",
-    "lastRoundDate": "2026-06",
-    "valuation": "",
-    "leadInvestors": [
-      "Undisclosed"
     ],
     "roundCount": 1
   },
@@ -2635,19 +3040,6 @@
     "roundCount": 1
   },
   {
-    "company": "Westmag",
-    "totalRaised": "$11M",
-    "totalRaisedRaw": 11.0,
-    "lastRound": "Seed",
-    "lastRoundAmount": "$11M",
-    "lastRoundDate": "2026-06",
-    "valuation": "",
-    "leadInvestors": [
-      "Andreessen Horowitz"
-    ],
-    "roundCount": 1
-  },
-  {
     "company": "Standard Thermal",
     "totalRaised": "$10.8M",
     "totalRaisedRaw": 10.8,
@@ -2709,7 +3101,20 @@
     "lastRoundDate": "2026-08",
     "valuation": "",
     "leadInvestors": [
-      "Undisclosed"
+      "Khosla Ventures, Andreessen Horowitz (a16z Speedrun)"
+    ],
+    "roundCount": 1
+  },
+  {
+    "company": "Loombotic",
+    "totalRaised": "$6.2M",
+    "totalRaisedRaw": 6.2,
+    "lastRound": "Seed",
+    "lastRoundAmount": "$5M",
+    "lastRoundDate": "2026-12",
+    "valuation": "",
+    "leadInvestors": [
+      "Root Ventures"
     ],
     "roundCount": 1
   },
@@ -2736,6 +3141,46 @@
     "valuation": "",
     "leadInvestors": [
       "Andreessen Horowitz"
+    ],
+    "roundCount": 1
+  },
+  {
+    "company": "Quandela",
+    "totalRaised": "$0",
+    "totalRaisedRaw": 0,
+    "lastRound": "",
+    "lastRoundAmount": "",
+    "lastRoundDate": "",
+    "valuation": "",
+    "leadInvestors": [
+      "Undisclosed"
+    ],
+    "roundCount": 1
+  },
+  {
+    "company": "Quobly",
+    "totalRaised": "$0",
+    "totalRaisedRaw": 0,
+    "lastRound": "",
+    "lastRoundAmount": "",
+    "lastRoundDate": "",
+    "valuation": "",
+    "leadInvestors": [
+      "ISALT",
+      "Bpifrance"
+    ],
+    "roundCount": 2
+  },
+  {
+    "company": "SatSure",
+    "totalRaised": "$0",
+    "totalRaisedRaw": 0,
+    "lastRound": "",
+    "lastRoundAmount": "",
+    "lastRoundDate": "",
+    "valuation": "",
+    "leadInvestors": [
+      "Antariksh Venture Capital Fund"
     ],
     "roundCount": 1
   },
@@ -2792,6 +3237,19 @@
     "roundCount": 1
   },
   {
+    "company": "HyImpulse",
+    "totalRaised": "$0",
+    "totalRaisedRaw": 0,
+    "lastRound": "",
+    "lastRoundAmount": "",
+    "lastRoundDate": "",
+    "valuation": "",
+    "leadInvestors": [
+      "JOIN Capital, Ace Capital Partners"
+    ],
+    "roundCount": 1
+  },
+  {
     "company": "QuantumDiamonds",
     "totalRaised": "$0",
     "totalRaisedRaw": 0,
@@ -2805,15 +3263,15 @@
     "roundCount": 1
   },
   {
-    "company": "Quobly",
+    "company": "Proxima Fusion",
     "totalRaised": "$0",
     "totalRaisedRaw": 0,
     "lastRound": "",
     "lastRoundAmount": "",
     "lastRoundDate": "",
-    "valuation": "",
+    "valuation": "$2.7B (\u20ac2.4B)",
     "leadInvestors": [
-      "Bpifrance"
+      "XTX Ventures, East X Ventures"
     ],
     "roundCount": 1
   },
@@ -2825,6 +3283,19 @@
     "lastRoundAmount": "",
     "lastRoundDate": "",
     "valuation": "",
+    "leadInvestors": [
+      "Undisclosed"
+    ],
+    "roundCount": 1
+  },
+  {
+    "company": "Isar Aerospace",
+    "totalRaised": "$0",
+    "totalRaisedRaw": 0,
+    "lastRound": "",
+    "lastRoundAmount": "",
+    "lastRoundDate": "",
+    "valuation": "~$2.3B (~\u20ac2B)",
     "leadInvestors": [
       "Undisclosed"
     ],

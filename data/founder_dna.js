@@ -15154,7 +15154,7 @@ const FOUNDER_DNA = [
     "sector": "Defense & Security"
   },
   {
-    "company": "Aerospacelab",
+    "company": "Ectro",
     "founderCount": 1,
     "teamStructure": "solo",
     "founders": [
