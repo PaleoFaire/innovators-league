@@ -10,7 +10,7 @@ A database of the companies building hard tech: defense, space, energy, nuclear,
 | Job | What it reads | When |
 |---|---|---|
 | [Daily data sync](.github/workflows/daily-data-sync.yml) | Funding rounds, SEC filings (8-K, Form 4, Form D, S-1), federal contracts and research awards, new federal rules, launches, news | Every day |
-| [Jobs and stocks](.github/workflows/jobs-stocks-sync.yml) | Every company's own job board, share prices | Four times a day |
+| [Jobs and stocks](.github/workflows/jobs-stocks-sync.yml) | Every company's own job board, share prices | Once a day, after the New York close |
 | [First-party watcher](.github/workflows/first-party-watcher.yml) | The companies' own newsrooms | Every day |
 | [Fund pages](.github/workflows/vc-portfolio-watcher.yml) | The portfolio pages of the funds we follow | Mondays |
 | [Weekly records](.github/workflows/weekly-records.yml) | Federal grants, clinical trials, FDA decisions, DARPA contracts; the lobbying register once a month | Mondays |

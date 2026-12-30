@@ -2,8 +2,8 @@ name: Jobs & Stocks Sync
 
 on:
   schedule:
-    # Jobs: Run every 6 hours
-    - cron: '0 */6 * * *'
+    # Jobs and prices: one read a day, after the New York close (see .github/workflows/jobs-stocks-sync.yml)
+    - cron: '45 21 * * *'
 
   # Allow manual trigger
   workflow_dispatch:

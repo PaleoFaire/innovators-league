@@ -1,14 +1,27 @@
 name: Jobs & Stocks Sync
 
-# Every 6h: pull Jobs (Greenhouse/Lever/Ashby/Workable) + Stock prices
+# Once a day: pull Jobs (every company's own job board) + Stock prices
 # Single-job pattern — fetch + commit in the same runner so there's no
 # artifact-marshalling layer to silently drop jobs_auto.js (historical bug).
 
 on:
   schedule:
-    # Every 6h at 01:15/07:15/13:15/19:15 UTC — offset from the on-the-hour
-    # pileup (daily-data-sync 06:00, comprehensive-data-sync 07:00).
-    - cron: '15 1,7,13,19 * * *'
+    # One read a day, at 21:45 UTC. One a day is the ceiling (decided 30 Dec 2026):
+    # do not add hours to this line. scripts/tests/test_read_cadence.py fails if a
+    # second scheduled read comes back, here or in another workflow.
+    #
+    # Why this hour:
+    #   - New York has closed (21:00 UTC in winter, 20:00 in summer), so each US share
+    #     price this run records is that session's close, not a price from mid-session.
+    #   - GitHub starts scheduled jobs late. The daily data sync, set for 06:00 UTC, has
+    #     started a median of six hours late, and eleven hours late one day in ten.
+    #     Started that late, this run still ends before New York reopens (13:30 UTC at
+    #     the earliest), and on most days before the daily data sync, which reads the
+    #     jobs this run wrote.
+    #
+    # Nothing downstream counts reads. Each rule counts days: CARRY_DAYS in
+    # fetch_jobs.py, GAP_DAYS and SAME_DAY in job_ledger.py, the limits in check_fresh.py.
+    - cron: '45 21 * * *'
   workflow_dispatch:
 
 permissions:
