@@ -2014,14 +2014,6 @@ const GOV_DEMAND_SIGNALS_AUTO = [
         ]
       },
       {
-        "name": "TAE Technologies",
-        "score": 25,
-        "matchReasons": [
-          "tag: fusion",
-          "tag: energy"
-        ]
-      },
-      {
         "name": "Valar Atomics",
         "score": 20,
         "matchReasons": [
@@ -2039,7 +2031,6 @@ const GOV_DEMAND_SIGNALS_AUTO = [
       "Avalanche Energy",
       "Tokamak Energy",
       "Renaissance Fusion",
-      "TAE Technologies",
       "Valar Atomics"
     ]
   },
@@ -5417,18 +5408,6 @@ const GOV_PULL_SCORES_AUTO = {
       "ARPA-E"
     ],
     "avgRelevance": 27,
-    "topSignals": [
-      "Compact Fusion Pilot Plant Technologies"
-    ]
-  },
-  "TAE Technologies": {
-    "name": "TAE Technologies",
-    "govPullScore": 19,
-    "matchCount": 1,
-    "topAgencies": [
-      "ARPA-E"
-    ],
-    "avgRelevance": 25,
     "topSignals": [
       "Compact Fusion Pilot Plant Technologies"
     ]

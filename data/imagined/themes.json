@@ -619,8 +619,7 @@
         ],
         "pattern": "agricultur\\w* robot|farm robot|weeding robot|harvest(ing)? robot|autonomous tractor|robotic (harvest|weeding|farm)",
         "include": [
-          "Tevel Aerobotics",
-          "Precision AI"
+          "Tevel Aerobotics"
         ],
         "exclude": [
           "Halter",

@@ -4673,30 +4673,6 @@ const FOUNDER_DNA = [
     "sector": "Climate & Energy"
   },
   {
-    "company": "TAE Technologies",
-    "founderCount": 2,
-    "teamStructure": "duo",
-    "founders": [
-      "Norman Rostoker",
-      "Michl Binderbauer"
-    ],
-    "mafiaConnections": [],
-    "mafiaCount": 0,
-    "serialFounders": [],
-    "hasSerialFounder": false,
-    "totalRaisedM": 1300.0,
-    "capitalPerFounderM": 650.0,
-    "scores": {
-      "mafiaPedigree": 0,
-      "capitalEfficiency": 9,
-      "serialBonus": 0,
-      "teamSizeSignal": 10,
-      "teamPedigree": 6
-    },
-    "dnaScore": 48,
-    "sector": "Nuclear Energy"
-  },
-  {
     "company": "Base Power",
     "founderCount": 2,
     "teamStructure": "duo",
@@ -17461,29 +17437,6 @@ const FOUNDER_DNA = [
     "sector": "Space & Aerospace"
   },
   {
-    "company": "Precision AI",
-    "founderCount": 1,
-    "teamStructure": "solo",
-    "founders": [
-      "Daniel McCann"
-    ],
-    "mafiaConnections": [],
-    "mafiaCount": 0,
-    "serialFounders": [],
-    "hasSerialFounder": false,
-    "totalRaisedM": 20.0,
-    "capitalPerFounderM": 20.0,
-    "scores": {
-      "mafiaPedigree": 0,
-      "capitalEfficiency": 6,
-      "serialBonus": 0,
-      "teamSizeSignal": 6,
-      "teamPedigree": 7
-    },
-    "dnaScore": 38,
-    "sector": "Drones & Autonomous"
-  },
-  {
     "company": "Near Space Labs",
     "founderCount": 1,
     "teamStructure": "solo",
@@ -19377,29 +19330,6 @@ const FOUNDER_DNA = [
     "hasSerialFounder": false,
     "totalRaisedM": 15.0,
     "capitalPerFounderM": 15.0,
-    "scores": {
-      "mafiaPedigree": 0,
-      "capitalEfficiency": 5,
-      "serialBonus": 0,
-      "teamSizeSignal": 6,
-      "teamPedigree": 7
-    },
-    "dnaScore": 36,
-    "sector": "Robotics & Manufacturing"
-  },
-  {
-    "company": "Aestus Industries",
-    "founderCount": 1,
-    "teamStructure": "solo",
-    "founders": [
-      "Ryan Hannifin"
-    ],
-    "mafiaConnections": [],
-    "mafiaCount": 0,
-    "serialFounders": [],
-    "hasSerialFounder": false,
-    "totalRaisedM": 10.0,
-    "capitalPerFounderM": 10.0,
     "scores": {
       "mafiaPedigree": 0,
       "capitalEfficiency": 5,

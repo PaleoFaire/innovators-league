@@ -709,8 +709,7 @@ const SBIR_TOPICS_AUTO = [
       "energy"
     ],
     "relevantCompanies": [
-      "Commonwealth Fusion",
-      "TAE Technologies"
+      "Commonwealth Fusion"
     ],
     "description": "Component technologies for compact fusion pilot plants targeting net energy by 2030.",
     "bidFit": [

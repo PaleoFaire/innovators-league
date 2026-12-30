@@ -174,13 +174,6 @@
     "hasFormD": false,
     "note": "Belgian company; no EDGAR entity."
   },
-  "Aestus Industries": {
-    "cik": "",
-    "confidence": "None",
-    "edgarName": "",
-    "hasFormD": false,
-    "note": "All 'Aestus' filers are capital/LP fund vehicles — not the company"
-  },
   "Aeva Technologies": {
     "cik": "1694869",
     "confidence": "High",
@@ -4248,13 +4241,6 @@
     "hasFormD": false,
     "note": "UK company; no EDGAR entity."
   },
-  "Precision AI": {
-    "cik": "",
-    "confidence": "None",
-    "edgarName": "",
-    "hasFormD": false,
-    "note": "Canadian company; no EDGAR entity"
-  },
   "Precision Neuroscience": {
     "cik": "1858288",
     "confidence": "High",
@@ -5549,13 +5535,6 @@
     "edgarName": "T1 Energy Inc.",
     "hasFormD": false,
     "note": "DE-inc, Austin TX; former name 'FREYR Battery, Inc. /DE/'. Old Luxembourg FREYR Battery is separate CIK 1844224 (deregistered)"
-  },
-  "TAE Technologies": {
-    "cik": "0001175549",
-    "confidence": "High",
-    "edgarName": "TRI ALPHA ENERGY INC",
-    "hasFormD": false,
-    "note": "TAE Technologies' former name; EDGAR address Foothill Ranch CA = TAE HQ. Only paper-era REGDEX Reg D notices 2002-2007; no electronic Form D since."
   },
   "TS Conductor": {
     "cik": "1892495",

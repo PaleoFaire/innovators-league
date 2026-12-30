@@ -39,7 +39,6 @@ const FUND_INTELLIGENCE_AUTO = {
         "Anduril Industries",
         "Atlas Atomics",
         "Atoms",
-        "Belisar",
         "CX2 Industries",
         "Castelion",
         "Chariot Defense",

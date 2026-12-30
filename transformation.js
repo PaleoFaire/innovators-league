@@ -283,7 +283,7 @@ const TRANSFORMATION_INDUSTRIES = {
         incumbents: [
           { name: 'ITER consortium', ticker: null, url: 'https://www.iter.org' }
         ],
-        frontier: ['Commonwealth Fusion Systems', 'Helion Energy', 'TAE Technologies', 'Pacific Fusion', 'Shine Technologies']
+        frontier: ['Commonwealth Fusion Systems', 'Helion Energy', 'Pacific Fusion', 'Shine Technologies']
       },
       {
         name: 'Geothermal & Enhanced',

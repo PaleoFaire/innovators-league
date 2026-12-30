@@ -961,18 +961,6 @@
   "candidates": []
  },
  {
-  "company": "Aestus Industries",
-  "checked": "2026-12-03",
-  "site": {
-   "reachable": true,
-   "careers_pages": [],
-   "jsonld": false,
-   "unsupported": [],
-   "pages_scanned": 1
-  },
-  "candidates": []
- },
- {
   "company": "Aeva Technologies",
   "checked": "2026-12-03",
   "site": {
@@ -4633,31 +4621,6 @@
    "pages_scanned": 4
   },
   "candidates": []
- },
- {
-  "company": "Belisar",
-  "checked": "2026-11-02",
-  "site": {
-   "reachable": true,
-   "careers_pages": [
-    "https://belisar.com/careers"
-   ],
-   "jsonld": false,
-   "unsupported": [],
-   "pages_scanned": 2
-  },
-  "candidates": [
-   {
-    "platform": "ashby",
-    "slug": "belisar",
-    "confidence": "high",
-    "how": "embed",
-    "evidence": "https://belisar.com/careers",
-    "jobs_seen": 3,
-    "org": "Belisar Jobs",
-    "reason": "own-site"
-   }
-  ]
  },
  {
   "company": "Bellatrix Aerospace",
@@ -25544,20 +25507,6 @@
   "candidates": []
  },
  {
-  "company": "Precision AI",
-  "checked": "2026-12-03",
-  "site": {
-   "reachable": true,
-   "careers_pages": [
-    "https://www.precision.ai/careers.html"
-   ],
-   "jsonld": false,
-   "unsupported": [],
-   "pages_scanned": 2
-  },
-  "candidates": []
- },
- {
   "company": "Precision Neuroscience",
   "checked": "2026-12-03",
   "site": {
@@ -31345,37 +31294,6 @@
     "jobs_seen": 57,
     "org": "T1 Energy Jobs",
     "reason": "org 'T1 Energy Jobs' is part of the name, but posting never mentions 'formerly'"
-   }
-  ]
- },
- {
-  "company": "TAE Technologies",
-  "checked": "2026-12-03",
-  "site": {
-   "reachable": true,
-   "careers_pages": [
-    "https://tae.com/careers/"
-   ],
-   "jsonld": false,
-   "unsupported": [
-    [
-     "ukg",
-     "TRI1021TRIAE",
-     "https://tae.com/careers/"
-    ]
-   ],
-   "pages_scanned": 2
-  },
-  "candidates": [
-   {
-    "platform": "ashby",
-    "slug": "tae-power-solutions__",
-    "confidence": "rejected",
-    "how": "link",
-    "evidence": "https://tae.com/careers/",
-    "jobs_seen": 0,
-    "org": "",
-    "reason": "board not found"
    }
   ]
  },

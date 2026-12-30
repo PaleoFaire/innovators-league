@@ -869,11 +869,6 @@ const NETWORK_GRAPH_AUTO = {
       "thesisCluster": "fusion-magnetic-confinement"
     },
     {
-      "id": "TAE Technologies",
-      "sector": "Nuclear Energy",
-      "thesisCluster": "fusion-magnetic-confinement"
-    },
-    {
       "id": "Mazama",
       "sector": "Climate & Energy",
       "thesisCluster": "geothermal-next-gen"
@@ -2544,11 +2539,6 @@ const NETWORK_GRAPH_AUTO = {
       "thesisCluster": "manufacturing-reshoring"
     },
     {
-      "id": "Aestus Industries",
-      "sector": "Robotics & Manufacturing",
-      "thesisCluster": "manufacturing-reshoring"
-    },
-    {
       "id": "Ouros Energy",
       "sector": "Climate & Energy",
       "thesisCluster": "battery-advanced-chemistry"
@@ -2977,11 +2967,6 @@ const NETWORK_GRAPH_AUTO = {
       "id": "Natilus",
       "sector": "Drones & Autonomous",
       "thesisCluster": "autonomous-logistics"
-    },
-    {
-      "id": "Precision AI",
-      "sector": "Drones & Autonomous",
-      "thesisCluster": "precision-agriculture"
     },
     {
       "id": "Near Space Labs",
@@ -5191,11 +5176,6 @@ const NETWORK_GRAPH_AUTO = {
     {
       "id": "Specter Aerospace",
       "sector": "Space & Aerospace",
-      "thesisCluster": ""
-    },
-    {
-      "id": "Belisar",
-      "sector": "Defense & Security",
       "thesisCluster": ""
     },
     {
@@ -8072,11 +8052,6 @@ const NETWORK_GRAPH_AUTO = {
     },
     {
       "src": "Helion",
-      "dst": "TAE Technologies",
-      "type": "competitor"
-    },
-    {
-      "src": "Helion",
       "dst": "Xcimer Energy",
       "type": "competitor"
     },
@@ -8503,11 +8478,6 @@ const NETWORK_GRAPH_AUTO = {
     {
       "src": "Commonwealth Fusion Systems",
       "dst": "OpenStar",
-      "type": "competitor"
-    },
-    {
-      "src": "OpenStar",
-      "dst": "TAE Technologies",
       "type": "competitor"
     },
     {

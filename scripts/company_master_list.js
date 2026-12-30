@@ -7,7 +7,7 @@
  * python3 scripts/sync_master_list.py (--check reports drift).
  *
  * Coverage: 100% of companies in data.js
- * Total companies: 1655
+ * Total companies: 1651
  * Last updated: 2026-12-30
  * 
  * Each company has:
@@ -94,7 +94,6 @@ const MASTER_COMPANY_LIST = [
   { name: "Fervo Energy", aliases: ["Fervo", "FervoEnergy", "geothermal", "drilling", "clean energy"], sector: "climate", ticker: null },
   { name: "Xcimer Energy", aliases: ["Xcimer", "XcimerEnergy", "laser", "inertial confinement"], sector: "climate", ticker: null },
   { name: "Helion", aliases: ["Helion Energy", "field-reversed"], sector: "climate", ticker: null },
-  { name: "TAE Technologies", aliases: ["TAETechnologies", "TAE Tech", "proton-boron"], sector: "climate", ticker: null },
   { name: "Mazama", aliases: ["geothermal", "supercritical"], sector: "climate", ticker: null },
   { name: "Quaise Energy", aliases: ["Quaise", "QuaiseEnergy", "geothermal", "deep drilling", "millimeter wave"], sector: "climate", ticker: null },
   { name: "Captura", aliases: ["carbon capture", "ocean"], sector: "climate", ticker: null },
@@ -535,7 +534,6 @@ const MASTER_COMPANY_LIST = [
   // Forming & Casting
   { name: "Foundry Lab", aliases: ["FoundryLab", "rapid casting", "digital casting"], sector: "manufacturing", ticker: null },
   { name: "Digital Metal", aliases: ["DigitalMetal", "binder jetting", "metal binder jetting"], sector: "manufacturing", ticker: null },
-  { name: "Aestus Industries", aliases: ["AestusIndustries", "Aestus casting", "advanced casting"], sector: "manufacturing", ticker: null },
 
   // Battery Manufacturing
   { name: "Ouros Energy", aliases: ["OurosEnergy", "battery manufacturing", "energy storage manufacturing"], sector: "energy", ticker: null },
@@ -743,7 +741,6 @@ const MASTER_COMPANY_LIST = [
   { name: "Odys Aviation", aliases: ["OdysAviation"], sector: "autonomous", ticker: null },
   { name: "Orb Aerospace", aliases: ["OrbAerospace"], sector: "autonomous", ticker: null },
   { name: "Orqa", aliases: [], sector: "autonomous", ticker: null },
-  { name: "Precision AI", aliases: ["PrecisionAI"], sector: "autonomous", ticker: null },
   { name: "PteroDynamics", aliases: [], sector: "autonomous", ticker: null },
   { name: "Pyka", aliases: [], sector: "autonomous", ticker: null },
   { name: "Sarla Aviation", aliases: ["SarlaAviation"], sector: "autonomous", ticker: null },
@@ -1007,7 +1004,6 @@ const MASTER_COMPANY_LIST = [
   { name: "Performance Drone Works", aliases: ["PerformanceDroneWorks"], sector: "defense", ticker: null },
   { name: "Perseus Defense", aliases: ["PerseusDefense"], sector: "defense", ticker: null },
   { name: "Primoco UAV", aliases: ["PrimocoUAV"], sector: "defense", ticker: "PRIMOCO" },
-  { name: "Belisar", aliases: ["Pryzm"], sector: "defense", ticker: null },
   { name: "Rivet Industries", aliases: ["RivetIndustries"], sector: "defense", ticker: null },
   { name: "Sagar Defence Engineering", aliases: ["SagarDefenceEngineering"], sector: "defense", ticker: null },
   { name: "Sandtable", aliases: [], sector: "defense", ticker: null },

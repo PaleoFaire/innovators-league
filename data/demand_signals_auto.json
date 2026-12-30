@@ -2003,14 +2003,6 @@
           ]
         },
         {
-          "name": "TAE Technologies",
-          "score": 25,
-          "matchReasons": [
-            "tag: fusion",
-            "tag: energy"
-          ]
-        },
-        {
           "name": "Valar Atomics",
           "score": 20,
           "matchReasons": [
@@ -2028,7 +2020,6 @@
         "Avalanche Energy",
         "Tokamak Energy",
         "Renaissance Fusion",
-        "TAE Technologies",
         "Valar Atomics"
       ]
     },
@@ -5383,18 +5374,6 @@
         "ARPA-E"
       ],
       "avgRelevance": 27,
-      "topSignals": [
-        "Compact Fusion Pilot Plant Technologies"
-      ]
-    },
-    "TAE Technologies": {
-      "name": "TAE Technologies",
-      "govPullScore": 19,
-      "matchCount": 1,
-      "topAgencies": [
-        "ARPA-E"
-      ],
-      "avgRelevance": 25,
       "topSignals": [
         "Compact Fusion Pilot Plant Technologies"
       ]

@@ -1409,13 +1409,6 @@ const GOV_CONTRACTS_AUTO = [
     lastUpdated: "2026-12-29"
   },
   {
-    company: "Belisar",
-    totalGovValue: "$0K",
-    contractCount: 1,
-    agencies: ["Department of Defense"],
-    lastUpdated: "2026-12-29"
-  },
-  {
     company: "Kayhan Space",
     totalGovValue: "$504K",
     contractCount: 1,

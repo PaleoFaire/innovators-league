@@ -3483,12 +3483,6 @@ const HEADCOUNT_ESTIMATES_AUTO = [
     lastUpdated: "2026-12-29",
   },
   {
-    company: "Belisar",
-    openPositions: 5,
-    sector: "defense & security",
-    lastUpdated: "2026-12-29",
-  },
-  {
     company: "Biosphere",
     openPositions: 5,
     sector: "biotech & health",
