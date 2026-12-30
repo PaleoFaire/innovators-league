@@ -1,30 +1,30 @@
 // Auto-generated news signals
-// Last updated: 2026-12-30T02:54:21.195Z
+// Last updated: 2026-12-30T09:36:10.413Z
 const COMPANY_SIGNALS_AUTO = [
   {
-    "id": 1798599261195,
+    "id": 1798623370413,
     "type": "ipo",
     "company": "SpaceX",
     "headline": "SpaceX Lunarlink 605 Satellite for Cislunar Comms and Positioning",
     "source": "Next Big Future",
-    "time": "1h ago",
+    "time": "8h ago",
     "impact": "low",
     "unread": true,
     "link": "https://www.nextbigfuture.com/2026/12/spacex-lunarlink-605-satellite-for-cislunar-comms-and-positioning.html"
   },
   {
-    "id": 1798599261196,
+    "id": 1798623370414,
     "type": "ipo",
     "company": "SpaceX",
     "headline": "SpaceX made Future Ventures&#8217; investors a lot of money. Now they want more.",
     "source": "TechCrunch",
-    "time": "7h ago",
+    "time": "13h ago",
     "impact": "low",
     "unread": true,
     "link": "https://techcrunch.com/2026/12/29/spacex-made-future-ventures-investors-a-lot-of-money-now-they-want-more/"
   },
   {
-    "id": 1798599261197,
+    "id": 1798623370415,
     "type": "news",
     "company": "OpenAI",
     "headline": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
@@ -35,18 +35,18 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/"
   },
   {
-    "id": 1798599261198,
+    "id": 1798623370416,
     "type": "ipo",
     "company": "SpaceX",
     "headline": "SpaceX Is Building Data Centers Faster Than Anyone — Are They Helping Or Hurting The Climate?",
     "source": "CleanTechnica",
-    "time": "2d ago",
+    "time": "3d ago",
     "impact": "low",
     "unread": true,
     "link": "https://cleantechnica.com/2026/12/26/spacex-is-building-data-centers-faster-than-anyone-are-they-helping-or-hurting-the-climate/"
   },
   {
-    "id": 1798599261199,
+    "id": 1798623370417,
     "type": "ipo",
     "company": "SpaceX",
     "headline": "Everyone is Agreeing that 2027 Added AI Build Will Be 50 GW and SpaceX Will Build 10+ GW",
@@ -57,18 +57,18 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://www.nextbigfuture.com/2026/12/everyone-is-agreeing-that-2027-added-ai-build-will-be-50-gw-and-spacex-will-build-10-gw.html"
   },
   {
-    "id": 1798599261200,
+    "id": 1798623370418,
     "type": "hire",
     "company": "SpaceX",
     "headline": "SpaceX Statement On Ukraine Fails To Save CEO Elon Musk From Congress",
     "source": "CleanTechnica",
-    "time": "5d ago",
+    "time": "6d ago",
     "impact": "low",
     "unread": false,
     "link": "https://cleantechnica.com/2026/12/23/ukraine-spacex-statement-elon-musk-congress-investigation/"
   },
   {
-    "id": 1798599261201,
+    "id": 1798623370419,
     "type": "contract",
     "company": "SpaceX",
     "headline": "SpaceX acknowledges slowing Ukrainian satellite services, citing contract violations",
@@ -79,7 +79,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://breakingdefense.com/2026/12/spacex-admits-to-slowing-ukrainian-starshield-speeds-citing-contract-violations/"
   },
   {
-    "id": 1798599261202,
+    "id": 1798623370420,
     "type": "news",
     "company": "X-Energy",
     "headline": "Vistra, Amazon eye 960-MW X-energy SMR deployment in Pennsylvania",
@@ -90,18 +90,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://www.utilitydive.com/news/vistra-amazon-eye-960-mw-x-energy-smr-deployment-in-pennsylvania/886568/"
   },
   {
-    "id": 1798599261203,
-    "type": "news",
-    "company": "Waymo",
-    "headline": "From 5 Cities to 15: How Waymo Scaled in 2026",
-    "source": "CleanTechnica",
-    "time": "6d ago",
-    "impact": "low",
-    "unread": false,
-    "link": "https://cleantechnica.com/2026/12/22/from-5-cities-to-15-how-waymo-scaled-in-2026/"
-  },
-  {
-    "id": 1798599261204,
+    "id": 1798623370421,
     "type": "contract",
     "company": "SpaceX",
     "headline": "Can the US leash Elon Musk before SpaceX eats the Pentagon?",
@@ -112,7 +101,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://www.defenseone.com/policy/2026/12/elon-musk-spacex-pentagon/417954/"
   },
   {
-    "id": 1798599261205,
+    "id": 1798623370422,
     "type": "news",
     "company": "Oxa",
     "headline": "Oxa NexSys physical AI becomes first to receive TÜV SÜD safety certification",
@@ -123,7 +112,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://electrek.co/2026/12/19/oxa-nexsys-physical-ai-becomes-first-to-receive-tuv-sud-safety-certification/"
   },
   {
-    "id": 1798599261206,
+    "id": 1798623370423,
     "type": "funding",
     "company": "Databricks",
     "headline": "The Week’s 10 Biggest Funding Rounds: Databricks, Ramp Lead A Robust Pre-Holiday Lineup",
@@ -134,7 +123,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://news.crunchbase.com/venture/biggest-funding-rounds-databricks-ramp-physical-intelligence/"
   },
   {
-    "id": 1798599261207,
+    "id": 1798623370424,
     "type": "news",
     "company": "Waymo",
     "headline": "Tesla claims zero Robotaxi injuries, but Waymo&#8217;s rules would count two",
@@ -145,7 +134,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://electrek.co/2026/12/17/tesla-robotaxi-zero-injuries-waymo-safety-data/"
   },
   {
-    "id": 1798599261208,
+    "id": 1798623370425,
     "type": "funding",
     "company": "Candela",
     "headline": "Candela raises another €25 million to scale its flying electric ferries around the world",
@@ -156,7 +145,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://electrek.co/2026/12/17/candela-raises-another-e25-million-to-scale-its-flying-electric-ferries-around-the-world/"
   },
   {
-    "id": 1798599261209,
+    "id": 1798623370426,
     "type": "hire",
     "company": "Agility Robotics",
     "headline": "Agility Robotics expects $183M in expenses in 2026, with &#8220;negligible&#8221; revenue",
@@ -167,7 +156,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://www.therobotreport.com/agility-robotics-expects-183m-in-expenses-in-2026-with-negligible-revenue/"
   },
   {
-    "id": 1798599261210,
+    "id": 1798623370427,
     "type": "hire",
     "company": "TerraPower",
     "headline": "TerraPower&#039;s novel reactor is a big test for the nuclear revival",
@@ -178,7 +167,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://www.canarymedia.com/articles/nuclear/terrapower-novel-reactor-nuclear-revival"
   },
   {
-    "id": 1798599261211,
+    "id": 1798623370428,
     "type": "ipo",
     "company": "Anthropic",
     "headline": "Anthropic’s Claude Still Falls for Old Jailbreak Exploits",

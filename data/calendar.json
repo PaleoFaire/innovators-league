@@ -96,16 +96,6 @@
   "label": "Launch",
   "company": "SpaceX",
   "sector": "Space & Aerospace",
-  "date": "2027-01-02",
-  "headline": "plans to launch Starlink Group 15-19 on Falcon 9 Block 5",
-  "detail": "Space Launch Complex 4E, Vandenberg SFB, CA, USA",
-  "source": "The Space Devs"
- },
- {
-  "kind": "launch",
-  "label": "Launch",
-  "company": "SpaceX",
-  "sector": "Space & Aerospace",
   "date": "2027-01-04",
   "headline": "plans to launch USSF-494 on Falcon 9 Block 5",
   "detail": "Space Launch Complex 4E, Vandenberg SFB, CA, USA",
@@ -120,6 +110,17 @@
   "detail": "On November 3, 2026, the Secretary of Commerce initiated an investigation to determine the effects on the national security of imports of batteries and their derivatives. For purposes of this investigation, the scope includes batteries and their parts and components, as well as battery energy storage systems, including",
   "source": "Bureau of Industry and Security, Federal Register",
   "url": "https://www.federalregister.gov/documents/2026/12/16/2026-25552/notice-of-request-for-public-comments-on-section-232-national-security-investigation-of-imports-of"
+ },
+ {
+  "kind": "listing",
+  "label": "Listing",
+  "company": "NuCube Energy",
+  "sector": "Nuclear Energy",
+  "date": "2027-01-07",
+  "headline": "reaches the deadline in its merger agreement with a listed shell",
+  "detail": "Agreed in June. The two sides moved the deadline to 7 January, and in December said they aim to close by the end of March.",
+  "source": "SEC filing",
+  "url": "https://www.sec.gov/Archives/edgar/data/2023676/000121390026129379/ea031542201ex99-1.htm"
  },
  {
   "kind": "rule",
@@ -305,6 +306,17 @@
   "company": "SpaceX",
   "sector": "Space & Aerospace",
   "date": "2027-01-31",
+  "headline": "plans to launch Starlink Group 15-19 on Falcon 9 Block 5",
+  "detail": "Space Launch Complex 4E, Vandenberg SFB, CA, USA",
+  "source": "The Space Devs",
+  "when": "January 2027, day not given"
+ },
+ {
+  "kind": "launch",
+  "label": "Launch",
+  "company": "SpaceX",
+  "sector": "Space & Aerospace",
+  "date": "2027-01-31",
   "headline": "plans to launch Starlink Group 30-1 (Starship Flight 17) on Starship",
   "detail": "Launch Complex 39A Starship Pad, Kennedy Space Center, FL, USA",
   "source": "The Space Devs",
@@ -402,6 +414,16 @@
   "detail": "The deadline to close moved from 31 December to 11 February, the seventh change to the agreement.",
   "source": "SEC filing",
   "url": "https://www.sec.gov/Archives/edgar/data/720762/000149315226058245/form8-k.htm"
+ },
+ {
+  "kind": "results",
+  "label": "Results",
+  "company": "American Battery Technology Company",
+  "sector": "Climate & Energy",
+  "date": "2027-02-11",
+  "headline": "is expected to report results",
+  "source": "Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/ABAT"
  },
  {
   "kind": "launch",
@@ -556,6 +578,16 @@
  {
   "kind": "results",
   "label": "Results",
+  "company": "Redwire",
+  "sector": "Space & Aerospace",
+  "date": "2027-02-24",
+  "headline": "is expected to report results",
+  "source": "Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/RDW"
+ },
+ {
+  "kind": "results",
+  "label": "Results",
   "company": "Arbe Robotics",
   "sector": "Drones & Autonomous",
   "date": "2027-02-25",
@@ -566,12 +598,32 @@
  {
   "kind": "results",
   "label": "Results",
+  "company": "BlackSky",
+  "sector": "Space & Aerospace",
+  "date": "2027-02-25",
+  "headline": "is expected to report results",
+  "source": "Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/BKSY"
+ },
+ {
+  "kind": "results",
+  "label": "Results",
   "company": "D-Wave Quantum",
   "sector": "Quantum Computing",
   "date": "2027-02-25",
   "headline": "is expected to report results",
   "source": "Yahoo Finance",
   "url": "https://finance.yahoo.com/quote/QBTS"
+ },
+ {
+  "kind": "results",
+  "label": "Results",
+  "company": "Eos Energy Enterprises",
+  "sector": "Climate & Energy",
+  "date": "2027-02-25",
+  "headline": "is expected to report results",
+  "source": "Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/EOSE"
  },
  {
   "kind": "results",
@@ -715,6 +767,16 @@
  {
   "kind": "results",
   "label": "Results",
+  "company": "Quantum-Si",
+  "sector": "Biotech & Health",
+  "date": "2027-03-03",
+  "headline": "is expected to report results",
+  "source": "Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/QSI"
+ },
+ {
+  "kind": "results",
+  "label": "Results",
   "company": "Xanadu Quantum Technologies",
   "sector": "Quantum Computing",
   "date": "2027-03-03",
@@ -741,6 +803,16 @@
   "headline": "is expected to report results",
   "source": "Yahoo Finance",
   "url": "https://finance.yahoo.com/quote/NWCL"
+ },
+ {
+  "kind": "results",
+  "label": "Results",
+  "company": "Palladyne AI",
+  "sector": "Defense & Security",
+  "date": "2027-03-04",
+  "headline": "is expected to report results",
+  "source": "Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/PDYN"
  },
  {
   "kind": "results",
@@ -782,6 +854,16 @@
   "headline": "is expected to report results",
   "source": "Yahoo Finance",
   "url": "https://finance.yahoo.com/quote/VOYG"
+ },
+ {
+  "kind": "results",
+  "label": "Results",
+  "company": "BETA Technologies",
+  "sector": "Transportation",
+  "date": "2027-03-09",
+  "headline": "is expected to report results",
+  "source": "Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/BETA"
  },
  {
   "kind": "results",
@@ -856,6 +938,16 @@
  {
   "kind": "results",
   "label": "Results",
+  "company": "Unusual Machines",
+  "sector": "Defense & Security",
+  "date": "2027-03-15",
+  "headline": "is expected to report results",
+  "source": "Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/UMAC"
+ },
+ {
+  "kind": "results",
+  "label": "Results",
   "company": "Oklo",
   "sector": "Nuclear Energy",
   "date": "2027-03-16",
@@ -872,6 +964,16 @@
   "headline": "is expected to report results",
   "source": "Yahoo Finance",
   "url": "https://finance.yahoo.com/quote/TSAT"
+ },
+ {
+  "kind": "results",
+  "label": "Results",
+  "company": "Spire Global",
+  "sector": "Space & Aerospace",
+  "date": "2027-03-17",
+  "headline": "is expected to report results",
+  "source": "Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/SPIR"
  },
  {
   "kind": "results",
@@ -1323,6 +1425,17 @@
   "source": "Organiser",
   "url": "https://xponential.org/",
   "ends": "2027-05-20"
+ },
+ {
+  "kind": "listing",
+  "label": "Listing",
+  "company": "May Mobility",
+  "sector": "Drones & Autonomous",
+  "date": "2027-05-26",
+  "headline": "reaches the deadline to close its merger with a listed shell",
+  "detail": "Filed its merger papers in November and updated them on 23 December. No date yet for the shareholder vote.",
+  "source": "SEC filing",
+  "url": "https://www.sec.gov/Archives/edgar/data/2111542/000121390026132502/ea0307637-06.htm"
  },
  {
   "kind": "trial",

@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-30T03:16:51+00:00",
+  "generated_at": "2026-12-30T09:49:03+00:00",
   "window": {
-    "since": "2026-12-27T03:16:49.202054+00:00",
-    "until": "2026-12-30T03:16:49.202054+00:00"
+    "since": "2026-12-27T09:48:49.808458+00:00",
+    "until": "2026-12-30T09:48:49.808458+00:00"
   },
   "sources": [
     {
@@ -24,6 +24,125 @@
       "kind": "wordpress",
       "items": 2,
       "funding": 2,
+      "error": null
+    },
+    {
+      "source": "Pulse 2.0",
+      "kind": "wordpress",
+      "items": 43,
+      "funding": 29,
+      "error": null
+    },
+    {
+      "source": "AI Insider",
+      "kind": "wordpress",
+      "items": 21,
+      "funding": 14,
+      "error": null
+    },
+    {
+      "source": "The Quantum Insider",
+      "kind": "wordpress",
+      "items": 7,
+      "funding": 3,
+      "error": null
+    },
+    {
+      "source": "SpaceNews",
+      "kind": "wordpress",
+      "items": 16,
+      "funding": 4,
+      "error": null
+    },
+    {
+      "source": "Payload",
+      "kind": "wordpress",
+      "items": 2,
+      "funding": 0,
+      "error": null
+    },
+    {
+      "source": "Tectonic",
+      "kind": "wordpress",
+      "items": 0,
+      "funding": 0,
+      "error": null
+    },
+    {
+      "source": "DefenseScoop",
+      "kind": "wordpress",
+      "items": 2,
+      "funding": 0,
+      "error": null
+    },
+    {
+      "source": "Robotics & Automation News",
+      "kind": "wordpress",
+      "items": 30,
+      "funding": 6,
+      "error": null
+    },
+    {
+      "source": "DroneLife",
+      "kind": "wordpress",
+      "items": 7,
+      "funding": 4,
+      "error": null
+    },
+    {
+      "source": "ESG News",
+      "kind": "wordpress",
+      "items": 177,
+      "funding": 62,
+      "error": null
+    },
+    {
+      "source": "ImpactAlpha",
+      "kind": "wordpress",
+      "items": 0,
+      "funding": 0,
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://impactalpha.com/wp-json/wp/v2/posts?after=2026-12-26T09%3A48%3A49&before=2026-12-31T09%3A48%3A49&per_page=100&page=1&orderby=date&order=desc&_fields=date_gmt%2Clink%2Ctitle%2Cexcerpt"
+    },
+    {
+      "source": "MedCity News",
+      "kind": "wordpress",
+      "items": 0,
+      "funding": 0,
+      "error": null
+    },
+    {
+      "source": "HIT Consultant",
+      "kind": "wordpress",
+      "items": 11,
+      "funding": 1,
+      "error": null
+    },
+    {
+      "source": "AlleyWatch",
+      "kind": "wordpress",
+      "items": 2,
+      "funding": 1,
+      "error": null
+    },
+    {
+      "source": "Silicon Republic",
+      "kind": "wordpress",
+      "items": 2,
+      "funding": 0,
+      "error": null
+    },
+    {
+      "source": "BetaKit",
+      "kind": "wordpress",
+      "items": 5,
+      "funding": 2,
+      "error": null
+    },
+    {
+      "source": "Startup Daily",
+      "kind": "wordpress",
+      "items": 2,
+      "funding": 1,
       "error": null
     },
     {

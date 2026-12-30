@@ -1,517 +1,621 @@
 [
-  {
-    "name": "Freebuff",
-    "amount": "$15M",
-    "round": "Funding Round",
-    "investors": [],
-    "source": "TechCrunch Startups",
-    "date": "2026-12",
-    "headline": "Freebuff raises $15M as it bets ads can pay for free AI tools",
-    "discoveredAt": "2026-12-16"
-  },
-  {
-    "name": "Three former Sequoia investors",
-    "amount": "$335M",
-    "round": "Funding Round",
-    "investors": [
-      "Sequoia"
-    ],
-    "source": "TechCrunch Venture",
-    "date": "2026-12",
-    "headline": "Three former Sequoia investors raise $335M to make 20 bets on Indian founders",
-    "discoveredAt": "2026-12-16"
-  },
-  {
-    "name": "SpaceX alum",
-    "amount": "$10M",
-    "round": "Pre-Seed",
-    "investors": [],
-    "source": "Sifted",
-    "date": "2026-12",
-    "headline": "SpaceX alum raises $10m pre-seed to launch low-cost missions to Mars",
-    "discoveredAt": "2026-12-16"
-  },
-  {
-    "name": "ClickHouse",
-    "amount": "$500M",
-    "round": "Funding Round",
-    "investors": [],
-    "source": "TechCrunch Startups",
-    "date": "2026-12",
-    "headline": "ClickHouse raises $500M at $25B valuation from Goldman Sachs",
-    "discoveredAt": "2026-12-15"
-  },
-  {
-    "name": "Kara",
-    "amount": "$8.2M",
-    "round": "Funding Round",
-    "investors": [],
-    "source": "TechCrunch Startups",
-    "date": "2026-12",
-    "headline": "Kara raises $8.2M to cool AI chips with lab-grown diamonds",
-    "discoveredAt": "2026-12-15"
-  },
-  {
-    "name": "SpaceX-inspired heat pump startup",
-    "amount": "$320M",
-    "round": "Funding Round",
-    "investors": [],
-    "source": "TechCrunch",
-    "date": "2026-12",
-    "headline": "SpaceX-inspired heat pump startup raises $320M to cool data centers",
-    "discoveredAt": "2026-12-11"
-  },
-  {
-    "name": "Runlayer",
-    "amount": "$90M",
-    "round": "Funding Round",
-    "investors": [],
-    "source": "TechCrunch Startups",
-    "date": "2026-12",
-    "headline": "Runlayer nabs $90M from Iconiq, Satya Nadella, and Mustafa Suleyman",
-    "discoveredAt": "2026-12-10"
-  },
-  {
-    "name": "AI search startup Exa",
-    "amount": "$500M",
-    "round": "Funding Round",
-    "investors": [],
-    "source": "TechCrunch Startups",
-    "date": "2026-12",
-    "headline": "AI search startup Exa raises $500M at $7B valuation, a 3x bump in 7 months",
-    "discoveredAt": "2026-12-09"
-  },
-  {
-    "name": "Founder who sold Fig to Amazon",
-    "amount": "$41M",
-    "round": "Funding Round",
-    "investors": [
-      "a16z",
-      "General Catalyst"
-    ],
-    "source": "TechCrunch Startups",
-    "date": "2026-12",
-    "headline": "Founder who sold Fig to Amazon raises $41M to bring vibe coding to businesses",
-    "discoveredAt": "2026-12-09"
-  },
-  {
-    "name": "Karta",
-    "amount": "$50M",
-    "round": "Series B",
-    "investors": [
-      "Norwest Venture Partners"
-    ],
-    "source": "TechCrunch Startups",
-    "date": "2026-12",
-    "headline": "Karta raises $50M Series B to help rich foreigners use American credit cards",
-    "discoveredAt": "2026-12-09"
-  },
-  {
-    "name": "AgentPhone",
-    "amount": "$4.5M",
-    "round": "Funding Round",
-    "investors": [],
-    "source": "TechCrunch Startups",
-    "date": "2026-12",
-    "headline": "AgentPhone raises $4.5M to give AI agents their own phone numbers",
-    "discoveredAt": "2026-12-09"
-  },
-  {
-    "name": "Robotics startup Mecka",
-    "amount": "$126M",
-    "round": "Funding Round",
-    "investors": [],
-    "source": "TechCrunch Startups",
-    "date": "2026-12",
-    "headline": "Robotics startup Mecka raises $126M at $1.4B valuation just 2 months after last round",
-    "discoveredAt": "2026-12-09"
-  },
-  {
-    "name": "Bites",
-    "amount": "$6M",
-    "round": "Funding Round",
-    "investors": [],
-    "source": "TechCrunch Startups",
-    "date": "2026-12",
-    "headline": "Grubhub co-founder\u2019s AI-native food ordering startup Bites raises $6 million",
-    "discoveredAt": "2026-12-08"
-  },
-  {
-    "name": "Inference startup Baseten",
-    "amount": "$3B",
-    "round": "Funding Round",
-    "investors": [],
-    "source": "TechCrunch Startups",
-    "date": "2026-12",
-    "headline": "Inference startup Baseten raises $3B at $30B valuation",
-    "discoveredAt": "2026-12-04"
-  },
-  {
-    "name": "T. Rowe Price",
-    "amount": "$880M",
-    "round": "Funding Round",
-    "investors": [],
-    "source": "TechCrunch Venture",
-    "date": "2026-12",
-    "headline": "T. Rowe Price raises $880M for late-stage startups",
-    "discoveredAt": "2026-12-04"
-  },
-  {
-    "name": "Discovery Loop",
-    "amount": "$1.2B",
-    "round": "Funding Round",
-    "investors": [],
-    "source": "TechCrunch Startups",
-    "date": "2026-12",
-    "headline": "Jeff Dean\u2019s new startup Discovery Loop raises whopping $1.2B seed",
-    "discoveredAt": "2026-12-03"
-  },
-  {
-    "name": "AI data startup Eon",
-    "amount": "$250M",
-    "round": "Funding Round",
-    "investors": [],
-    "source": "TechCrunch Startups",
-    "date": "2026-12",
-    "headline": "AI data startup Eon raises $250M at $7B valuation",
-    "discoveredAt": "2026-12-02"
-  },
-  {
-    "name": "Khosla Ventures files to",
-    "amount": "$6B",
-    "round": "Funding Round",
-    "investors": [
-      "Khosla Ventures"
-    ],
-    "source": "TechCrunch Startups",
-    "date": "2026-12",
-    "headline": "Khosla Ventures files to raise more than $6B across three new funds",
-    "discoveredAt": "2026-12-02"
-  },
-  {
-    "name": "FoodMarble",
-    "amount": "$8.9M",
-    "round": "Funding Round",
-    "investors": [],
-    "source": "TechCrunch Startups",
-    "date": "2026-12",
-    "headline": "FoodMarble raises $8.9M to use breath tests and AI to decode the gut microbiome",
-    "discoveredAt": "2026-12-02"
-  },
-  {
-    "name": "AI rollup startup Aries Global",
-    "amount": "$500M",
-    "round": "Funding Round",
-    "investors": [
-      "General Catalyst"
-    ],
-    "source": "TechCrunch Venture",
-    "date": "2026-12",
-    "headline": "AI rollup startup Aries Global lands $500M in nondilutive funding from General Catalyst",
-    "discoveredAt": "2026-12-02"
-  },
-  {
-    "name": "Maple",
-    "amount": "$5.3M",
-    "round": "Funding Round",
-    "investors": [],
-    "source": "TechCrunch Startups",
-    "date": "2026-11",
-    "headline": "Maple raises $5.3M to build AI products that protect your data, even from itself",
-    "discoveredAt": "2026-11-25"
-  },
-  {
-    "name": "Supertake",
-    "amount": "$20M",
-    "round": "Funding Round",
-    "investors": [],
-    "source": "TechCrunch Startups",
-    "date": "2026-11",
-    "headline": "Supertake raises $20M to let AI agents turn your market predictions into stock portfolios",
-    "discoveredAt": "2026-11-24"
-  },
-  {
-    "name": "Pedestal AI",
-    "amount": "$4.7M",
-    "round": "Funding Round",
-    "investors": [],
-    "source": "TechCrunch Startups",
-    "date": "2026-11",
-    "headline": "Pedestal AI raises $4.7 million to agentify the supply chain",
-    "discoveredAt": "2026-11-18"
-  },
-  {
-    "name": "Indian chip startup Bharat Semi",
-    "amount": "$24M",
-    "round": "Seed",
-    "investors": [],
-    "source": "TechCrunch Startups",
-    "date": "2026-11",
-    "headline": "Indian chip startup Bharat Semi lands $24M seed round as it eyes global AI sensor market",
-    "discoveredAt": "2026-11-16"
-  },
-  {
-    "name": "Proximal Ventures",
-    "amount": "$27.5M",
-    "round": "Funding Round",
-    "investors": [],
-    "source": "TechCrunch Venture",
-    "date": "2026-11",
-    "headline": "Proximal Ventures raises debut fund to back startups bringing AI to drug development",
-    "discoveredAt": "2026-11-11"
-  },
-  {
-    "name": "Trajectory",
-    "amount": "$45M",
-    "round": "Funding Round",
-    "investors": [],
-    "source": "TechCrunch Startups",
-    "date": "2026-11",
-    "headline": "Trajectory raises $45M to make AI model training accessible to nontechnical experts",
-    "discoveredAt": "2026-11-03"
-  },
-  {
-    "name": "Upwind",
-    "amount": "$400M",
-    "round": "Series C",
-    "investors": [],
-    "source": "TechCrunch Startups",
-    "date": "2026-10",
-    "headline": "Upwind raises $400M after walking away from Datadog acquisition offer",
-    "discoveredAt": "2026-10-29"
-  },
-  {
-    "name": "Disruptive",
-    "amount": "$10B",
-    "round": "Funding Round",
-    "investors": [],
-    "source": "TechCrunch Startups",
-    "date": "2026-10",
-    "headline": "Disruptive raises $10B fund to make big bets on at least 10 companies",
-    "discoveredAt": "2026-10-28"
-  },
-  {
-    "name": "Warhound",
-    "amount": "$200M",
-    "round": "Funding Round",
-    "investors": [],
-    "source": "TechCrunch Startups",
-    "date": "2026-10",
-    "headline": "Warhound raises $200M to engineer war dogs and arm them with Anduril gear",
-    "discoveredAt": "2026-10-23"
-  },
-  {
-    "name": "Year-old AI lab Flapping Airplanes",
-    "amount": "$1B",
-    "round": "Seed",
-    "investors": [],
-    "source": "TechCrunch Startups",
-    "date": "2026-10",
-    "headline": "Year-old AI lab Flapping Airplanes raises $1B at a $6B valuation",
-    "discoveredAt": "2026-10-22"
-  },
-  {
-    "name": "Legal AI startup Legora",
-    "amount": "$550M",
-    "round": "Series E",
-    "investors": [],
-    "source": "TechCrunch Startups",
-    "date": "2026-10",
-    "headline": "Legal AI startup Legora raises $550M Series E at $8.8B valuation",
-    "discoveredAt": "2026-10-22"
-  },
-  {
-    "name": "Mach9",
-    "amount": "$34M",
-    "round": "Funding Round",
-    "investors": [],
-    "source": "TechCrunch Startups",
-    "date": "2026-10",
-    "headline": "Mach9 raises $34M after pivoting to AI CAD software",
-    "discoveredAt": "2026-10-22"
-  },
-  {
-    "name": "Inspired Capital",
-    "amount": "$450M",
-    "round": "Funding Round",
-    "investors": [],
-    "source": "TechCrunch Venture",
-    "date": "2026-10",
-    "headline": "Inspired Capital closes $450M fourth fund as New York pushes back on Silicon Valley\u2019s gravitational pull",
-    "discoveredAt": "2026-10-21"
-  },
-  {
-    "name": "Scimplify",
-    "amount": "$25M",
-    "round": "Funding Round",
-    "investors": [],
-    "source": "TechCrunch Startups",
-    "date": "2026-10",
-    "headline": "Scimplify raises $25M to challenge China\u2019s grip on critical materials with AI",
-    "discoveredAt": "2026-10-14"
-  },
-  {
-    "name": "SpaceX alumni",
-    "amount": "$100M",
-    "round": "Funding Round",
-    "investors": [],
-    "source": "TechCrunch",
-    "date": "2026-10",
-    "headline": "SpaceX alumni nab $100M to rethink shipping with autonomous freight trains",
-    "discoveredAt": "2026-10-08"
-  },
-  {
-    "name": "Vesta",
-    "amount": "$30M",
-    "round": "Funding Round",
-    "investors": [],
-    "source": "TechCrunch Startups",
-    "date": "2026-10",
-    "headline": "Vesta raises $30M to bring swarms of agents to mortgage lenders",
-    "discoveredAt": "2026-10-08"
-  },
-  {
-    "name": "Healthleap",
-    "amount": "$38M",
-    "round": "Seed",
-    "investors": [
-      "Sequoia"
-    ],
-    "source": "TechCrunch Startups",
-    "date": "2026-10",
-    "headline": "Healthleap raises $38M for its AI that flags hospital patients who may need a closer look",
-    "discoveredAt": "2026-10-08"
-  },
-  {
-    "name": "Bloom",
-    "amount": "$3.6M",
-    "round": "Funding Round",
-    "investors": [],
-    "source": "TechCrunch Startups",
-    "date": "2026-10",
-    "headline": "Bloom raises $3.6M to become the \u2018Alibaba\u2019 of American manufacturing",
-    "discoveredAt": "2026-10-08"
-  },
-  {
-    "name": "AI computing startup Lambda to",
-    "amount": "$4B",
-    "round": "IPO",
-    "investors": [
-      "Coatue"
-    ],
-    "source": "TechCrunch Startups",
-    "date": "2026-10",
-    "headline": "AI computing startup Lambda to raise $4B ahead of planned IPO",
-    "discoveredAt": "2026-10-07"
-  },
-  {
-    "name": "Charter Space",
-    "amount": "$5M",
-    "round": "Funding Round",
-    "investors": [],
-    "source": "TechCrunch Startups",
-    "date": "2026-09",
-    "headline": "Charter Space raises $5M to bring insurance to the stars",
-    "discoveredAt": "2026-10-01"
-  },
-  {
-    "name": "Two Google alumni",
-    "amount": "$11.3M",
-    "round": "Funding Round",
-    "investors": [],
-    "source": "TechCrunch Startups",
-    "date": "2026-09",
-    "headline": "Two Google alumni raise $11.3M to back AI startups that enterprises will actually pay for",
-    "discoveredAt": "2026-10-01"
-  },
-  {
-    "name": "Ex-Tesla team",
-    "amount": "$12.5M",
-    "round": "Funding Round",
-    "investors": [],
-    "source": "TechCrunch Startups",
-    "date": "2026-09",
-    "headline": "Ex-Tesla team raises $12.5M to put supply chains on autopilot",
-    "discoveredAt": "2026-10-01"
-  },
-  {
-    "name": "Protego Ventures",
-    "amount": "$125M",
-    "round": "Funding Round",
-    "investors": [],
-    "source": "TechCrunch Venture",
-    "date": "2026-09",
-    "headline": "Protego Ventures closes debut $125M fund for Israeli defense tech",
-    "discoveredAt": "2026-10-01"
-  },
-  {
-    "name": "Insurtech Outmarket",
-    "amount": "$34.5M",
-    "round": "Funding Round",
-    "investors": [],
-    "source": "TechCrunch Startups",
-    "date": "2026-09",
-    "headline": "Insurtech Outmarket raises $34.5M just months after prior round",
-    "discoveredAt": "2026-09-30"
-  },
-  {
-    "name": "Enveda",
-    "amount": "$311M",
-    "round": "Funding Round",
-    "investors": [],
-    "source": "TechCrunch Startups",
-    "date": "2026-09",
-    "headline": "Enveda secures $311M to bring more nature-derived AI drugs into clinical trials",
-    "discoveredAt": "2026-09-24"
-  },
-  {
-    "name": "Corridor",
-    "amount": "$25M",
-    "round": "Funding Round",
-    "investors": [],
-    "source": "TechCrunch Startups",
-    "date": "2026-09",
-    "headline": "Corridor raises $25M seed to build a health benefits brokerage for SMBs",
-    "discoveredAt": "2026-09-22"
-  },
-  {
-    "name": "CloudNC",
-    "amount": "$20M",
-    "round": "Funding Round",
-    "investors": [],
-    "source": "TechCrunch Startups",
-    "date": "2026-09",
-    "headline": "CloudNC raises $20M to automate manufacturing\u2019s most pressing bottlenecks",
-    "discoveredAt": "2026-09-09"
-  },
-  {
-    "name": "Nuclear startup Bluecore Energy",
-    "amount": "$50M",
-    "round": "Pre-Seed",
-    "investors": [],
-    "source": "TechCrunch Startups",
-    "date": "2026-09",
-    "headline": "Nuclear startup Bluecore Energy raises $50M seed round, just two months after launch",
-    "discoveredAt": "2026-09-09"
-  },
-  {
-    "name": "Reach Capital",
-    "amount": "$265M",
-    "round": "Funding Round",
-    "investors": [],
-    "source": "TechCrunch Startups",
-    "date": "2026-08",
-    "headline": "Reach Capital raises $265M Fund V to back AI founders building to \u2018expand human potential\u2019",
-    "discoveredAt": "2026-08-19"
-  },
-  {
-    "name": "Repeat founder Ryan Williams",
-    "amount": "$10M",
-    "round": "Seed",
-    "investors": [],
-    "source": "TechCrunch Startups",
-    "date": "2026-07",
-    "headline": "Repeat founder Ryan Williams raises $10M seed for an AI startup for private credit managers",
-    "discoveredAt": "2026-08-01"
-  }
+ {
+  "name": "National Grid",
+  "amount": "$4.15B",
+  "round": "Funding Round",
+  "investors": [],
+  "source": "ESG News",
+  "date": "2026-12",
+  "headline": "National Grid Secures $4.15 Billion for UK Grid Upgrades",
+  "link": "https://esgnews.com/national-grid-financing-national-wealth-fund-transmission/",
+  "hardTech": true,
+  "discoveredAt": "2026-12-30"
+ },
+ {
+  "name": "Robbyant",
+  "amount": "$900M",
+  "round": "Series A",
+  "investors": [],
+  "source": "Pulse 2.0",
+  "date": "2026-12",
+  "headline": "Robbyant Raises RMB 6 Billion (About $900 Million) Series A For Embodied AI Models",
+  "link": "https://pulse2.com/robbyant-raises-rmb-6-billion-about-900-million-series-a-for-embodied-ai-models/",
+  "hardTech": true,
+  "discoveredAt": "2026-12-30"
+ },
+ {
+  "name": "Earthrise",
+  "amount": "$750M",
+  "round": "Funding Round",
+  "investors": [],
+  "source": "ESG News",
+  "date": "2026-12",
+  "headline": "Earthrise Closes $750 Million for Illinois Solar Project",
+  "link": "https://esgnews.com/earthrise-750-million-shelby-solar-illinois/",
+  "hardTech": true,
+  "discoveredAt": "2026-12-30"
+ },
+ {
+  "name": "Mecka",
+  "amount": "$126M",
+  "round": "Funding Round",
+  "investors": [],
+  "source": "TechCrunch Startups",
+  "date": "2026-12",
+  "headline": "Robotics startup Mecka raises $126M at $1.4B valuation just 2 months after last round",
+  "discoveredAt": "2026-12-09",
+  "hardTech": true
+ },
+ {
+  "name": "AI Clearing",
+  "amount": "$32M",
+  "round": "Series B",
+  "investors": [],
+  "source": "AI Insider",
+  "date": "2026-12",
+  "headline": "AI Clearing Secures $32M Series B to Scale Its AI-Native Platform for the Global Infrastructure Buildout",
+  "link": "https://theaiinsider.tech/2026/12/28/ai-clearing-secures-32m-series-b-to-scale-its-ai-native-platform-for-the-global-infrastructure-buildout/",
+  "hardTech": true,
+  "discoveredAt": "2026-12-30"
+ },
+ {
+  "name": "Scimplify",
+  "amount": "$25M",
+  "round": "Funding Round",
+  "investors": [],
+  "source": "TechCrunch Startups",
+  "date": "2026-10",
+  "headline": "Scimplify raises $25M to challenge China’s grip on critical materials with AI",
+  "discoveredAt": "2026-10-14",
+  "hardTech": true
+ },
+ {
+  "name": "CloudNC",
+  "amount": "$20M",
+  "round": "Funding Round",
+  "investors": [],
+  "source": "TechCrunch Startups",
+  "date": "2026-09",
+  "headline": "CloudNC raises $20M to automate manufacturing’s most pressing bottlenecks",
+  "discoveredAt": "2026-09-09",
+  "hardTech": true
+ },
+ {
+  "name": "Aniai",
+  "amount": "$15M",
+  "round": "Series A",
+  "investors": [],
+  "source": "Pulse 2.0",
+  "date": "2026-12",
+  "headline": "Aniai Raises $15 Million Series A From DI Dongil To Scale Alpha Grill Robot Production",
+  "link": "https://pulse2.com/aniai-raises-15-million-series-a-from-di-dongil-to-scale-alpha-grill-robot-production/",
+  "hardTech": true,
+  "discoveredAt": "2026-12-30"
+ },
+ {
+  "name": "Kara",
+  "amount": "$8.2M",
+  "round": "Funding Round",
+  "investors": [],
+  "source": "TechCrunch Startups",
+  "date": "2026-12",
+  "headline": "Kara raises $8.2M to cool AI chips with lab-grown diamonds",
+  "discoveredAt": "2026-12-15",
+  "hardTech": true
+ },
+ {
+  "name": "Bloom",
+  "amount": "$3.6M",
+  "round": "Funding Round",
+  "investors": [],
+  "source": "TechCrunch Startups",
+  "date": "2026-10",
+  "headline": "Bloom raises $3.6M to become the ‘Alibaba’ of American manufacturing",
+  "discoveredAt": "2026-10-08",
+  "hardTech": true
+ },
+ {
+  "name": "Long Plain First Nation",
+  "amount": "$3.1M",
+  "round": "Funding Round",
+  "investors": [],
+  "source": "ESG News",
+  "date": "2026-12",
+  "headline": "Long Plain First Nation Gets $3.1 Million for Electric Transit",
+  "link": "https://esgnews.com/long-plain-first-nation-electric-transit/",
+  "hardTech": true,
+  "discoveredAt": "2026-12-30"
+ },
+ {
+  "name": "Lambda",
+  "amount": "$4B",
+  "round": "IPO",
+  "investors": [
+   "Coatue"
+  ],
+  "source": "TechCrunch Startups",
+  "date": "2026-10",
+  "headline": "AI computing startup Lambda to raise $4B ahead of planned IPO",
+  "discoveredAt": "2026-10-07",
+  "hardTech": false
+ },
+ {
+  "name": "Baseten",
+  "amount": "$3B",
+  "round": "Funding Round",
+  "investors": [],
+  "source": "TechCrunch Startups",
+  "date": "2026-12",
+  "headline": "Inference startup Baseten raises $3B at $30B valuation",
+  "discoveredAt": "2026-12-04",
+  "hardTech": false
+ },
+ {
+  "name": "Aditya Birla",
+  "amount": "$1.8B",
+  "round": "Funding Round",
+  "investors": [],
+  "source": "ESG News",
+  "date": "2026-12",
+  "headline": "Aditya Birla Closes $1.8 Billion Sprng Energy Deal",
+  "link": "https://esgnews.com/aditya-birla-sprng-energy-acquisition-completed/",
+  "hardTech": false,
+  "discoveredAt": "2026-12-30"
+ },
+ {
+  "name": "Discovery Loop",
+  "amount": "$1.2B",
+  "round": "Funding Round",
+  "investors": [],
+  "source": "TechCrunch Startups",
+  "date": "2026-12",
+  "headline": "Jeff Dean’s new startup Discovery Loop raises whopping $1.2B seed",
+  "discoveredAt": "2026-12-03",
+  "hardTech": false
+ },
+ {
+  "name": "Flapping Airplanes",
+  "amount": "$1B",
+  "round": "Seed",
+  "investors": [],
+  "source": "TechCrunch Startups",
+  "date": "2026-10",
+  "headline": "Year-old AI lab Flapping Airplanes raises $1B at a $6B valuation",
+  "discoveredAt": "2026-10-22",
+  "hardTech": false
+ },
+ {
+  "name": "T. Rowe Price",
+  "amount": "$880M",
+  "round": "Funding Round",
+  "investors": [],
+  "source": "TechCrunch Venture",
+  "date": "2026-12",
+  "headline": "T. Rowe Price raises $880M for late-stage startups",
+  "discoveredAt": "2026-12-04",
+  "hardTech": false
+ },
+ {
+  "name": "Portsmouth Water",
+  "amount": "$809M",
+  "round": "Funding Round",
+  "investors": [],
+  "source": "ESG News",
+  "date": "2026-12",
+  "headline": "Portsmouth Water Secures $809 Million for Havant Thicket Reservoir",
+  "link": "https://esgnews.com/havant-thicket-reservoir-financing-portsmouth-water/",
+  "hardTech": false,
+  "discoveredAt": "2026-12-30"
+ },
+ {
+  "name": "Legora",
+  "amount": "$550M",
+  "round": "Series E",
+  "investors": [],
+  "source": "TechCrunch Startups",
+  "date": "2026-10",
+  "headline": "Legal AI startup Legora raises $550M Series E at $8.8B valuation",
+  "discoveredAt": "2026-10-22",
+  "hardTech": false
+ },
+ {
+  "name": "ClickHouse",
+  "amount": "$500M",
+  "round": "Funding Round",
+  "investors": [],
+  "source": "TechCrunch Startups",
+  "date": "2026-12",
+  "headline": "ClickHouse raises $500M at $25B valuation from Goldman Sachs",
+  "discoveredAt": "2026-12-15",
+  "hardTech": false
+ },
+ {
+  "name": "Exa",
+  "amount": "$500M",
+  "round": "Funding Round",
+  "investors": [],
+  "source": "TechCrunch Startups",
+  "date": "2026-12",
+  "headline": "AI search startup Exa raises $500M at $7B valuation, a 3x bump in 7 months",
+  "discoveredAt": "2026-12-09",
+  "hardTech": false
+ },
+ {
+  "name": "Aries Global",
+  "amount": "$500M",
+  "round": "Funding Round",
+  "investors": [
+   "General Catalyst"
+  ],
+  "source": "TechCrunch Venture",
+  "date": "2026-12",
+  "headline": "AI rollup startup Aries Global lands $500M in nondilutive funding from General Catalyst",
+  "discoveredAt": "2026-12-02",
+  "hardTech": false
+ },
+ {
+  "name": "Upwind",
+  "amount": "$400M",
+  "round": "Series C",
+  "investors": [],
+  "source": "TechCrunch Startups",
+  "date": "2026-10",
+  "headline": "Upwind raises $400M after walking away from Datadog acquisition offer",
+  "discoveredAt": "2026-10-29",
+  "hardTech": false
+ },
+ {
+  "name": "Eon",
+  "amount": "$250M",
+  "round": "Funding Round",
+  "investors": [],
+  "source": "TechCrunch Startups",
+  "date": "2026-12",
+  "headline": "AI data startup Eon raises $250M at $7B valuation",
+  "discoveredAt": "2026-12-02",
+  "hardTech": false
+ },
+ {
+  "name": "Conduent",
+  "amount": "$225M",
+  "round": "Funding Round",
+  "investors": [],
+  "source": "Pulse 2.0",
+  "date": "2026-12",
+  "headline": "Conduent Secures $225 Million Receivables Sale Facility With Sound Point Capital Management",
+  "link": "https://pulse2.com/conduent-secures-225-million-receivables-sale-facility-with-sound-point-capital-management/",
+  "hardTech": false,
+  "discoveredAt": "2026-12-30"
+ },
+ {
+  "name": "Goodfire",
+  "amount": "$200M",
+  "round": "Series C",
+  "investors": [
+   "NEA"
+  ],
+  "source": "AI Insider",
+  "date": "2026-12",
+  "headline": "Goodfire Raises $200M to Help AI Labs Understand How Their Models Behave",
+  "link": "https://theaiinsider.tech/2026/12/29/goodfire-raises-200m-to-help-ai-labs-understand-how-their-models-behave/",
+  "hardTech": false,
+  "discoveredAt": "2026-12-30"
+ },
+ {
+  "name": "Irregular",
+  "amount": "$200M",
+  "round": "Series B",
+  "investors": [
+   "Sequoia",
+   "Thrive Capital"
+  ],
+  "source": "AI Insider",
+  "date": "2026-12",
+  "headline": "Irregular Announces $200M in Funding at $1.5B Valuation to Keep Advanced AI Under Human Control",
+  "link": "https://theaiinsider.tech/2026/12/28/irregular-announces-200m-in-funding-at-1-5b-valuation-to-keep-advanced-ai-under-human-control/",
+  "hardTech": false,
+  "discoveredAt": "2026-12-30"
+ },
+ {
+  "name": "Mibanco",
+  "amount": "$100M",
+  "round": "Funding Round",
+  "investors": [],
+  "source": "ESG News",
+  "date": "2026-12",
+  "headline": "Mibanco Gets Up to $100 Million for Peru Microbusinesses",
+  "link": "https://esgnews.com/idb-invest-mibanco-peru-small-business-loan/",
+  "hardTech": false,
+  "discoveredAt": "2026-12-30"
+ },
+ {
+  "name": "Runlayer",
+  "amount": "$90M",
+  "round": "Funding Round",
+  "investors": [],
+  "source": "TechCrunch Startups",
+  "date": "2026-12",
+  "headline": "Runlayer nabs $90M from Iconiq, Satya Nadella, and Mustafa Suleyman",
+  "discoveredAt": "2026-12-10",
+  "hardTech": false
+ },
+ {
+  "name": "Canada",
+  "amount": "$59M",
+  "round": "Funding Round",
+  "investors": [],
+  "source": "ESG News",
+  "date": "2026-12",
+  "headline": "Canada Adds $59 Million for Indigenous Housing in the NWT",
+  "link": "https://esgnews.com/northwest-territories-indigenous-housing-funding/",
+  "hardTech": false,
+  "discoveredAt": "2026-12-30"
+ },
+ {
+  "name": "Karta",
+  "amount": "$50M",
+  "round": "Series B",
+  "investors": [
+   "Norwest Venture Partners"
+  ],
+  "source": "TechCrunch Startups",
+  "date": "2026-12",
+  "headline": "Karta raises $50M Series B to help rich foreigners use American credit cards",
+  "discoveredAt": "2026-12-09",
+  "hardTech": false
+ },
+ {
+  "name": "Trajectory",
+  "amount": "$45M",
+  "round": "Funding Round",
+  "investors": [],
+  "source": "TechCrunch Startups",
+  "date": "2026-11",
+  "headline": "Trajectory raises $45M to make AI model training accessible to nontechnical experts",
+  "discoveredAt": "2026-11-03",
+  "hardTech": false
+ },
+ {
+  "name": "Amazon",
+  "amount": "$41M",
+  "round": "Funding Round",
+  "investors": [
+   "a16z",
+   "General Catalyst"
+  ],
+  "source": "TechCrunch Startups",
+  "date": "2026-12",
+  "headline": "Founder who sold Fig to Amazon raises $41M to bring vibe coding to businesses",
+  "discoveredAt": "2026-12-09",
+  "hardTech": false
+ },
+ {
+  "name": "Healthleap",
+  "amount": "$38M",
+  "round": "Seed",
+  "investors": [
+   "Sequoia"
+  ],
+  "source": "TechCrunch Startups",
+  "date": "2026-10",
+  "headline": "Healthleap raises $38M for its AI that flags hospital patients who may need a closer look",
+  "discoveredAt": "2026-10-08",
+  "hardTech": false
+ },
+ {
+  "name": "Insurtech Outmarket",
+  "amount": "$34.5M",
+  "round": "Funding Round",
+  "investors": [],
+  "source": "TechCrunch Startups",
+  "date": "2026-09",
+  "headline": "Insurtech Outmarket raises $34.5M just months after prior round",
+  "discoveredAt": "2026-09-30",
+  "hardTech": false
+ },
+ {
+  "name": "Mach9",
+  "amount": "$34M",
+  "round": "Funding Round",
+  "investors": [],
+  "source": "TechCrunch Startups",
+  "date": "2026-10",
+  "headline": "Mach9 raises $34M after pivoting to AI CAD software",
+  "discoveredAt": "2026-10-22",
+  "hardTech": false
+ },
+ {
+  "name": "Calcore",
+  "amount": "€31M",
+  "round": "Seed",
+  "investors": [],
+  "source": "AI Insider",
+  "date": "2026-12",
+  "headline": "Calcore Secures €31M to Build AI Data Centers Where Europe Already Has Power",
+  "link": "https://theaiinsider.tech/2026/12/29/calcore-secures-e31m-to-build-ai-data-centers-where-europe-already-has-power/",
+  "hardTech": false,
+  "discoveredAt": "2026-12-30"
+ },
+ {
+  "name": "Vesta",
+  "amount": "$30M",
+  "round": "Funding Round",
+  "investors": [],
+  "source": "TechCrunch Startups",
+  "date": "2026-10",
+  "headline": "Vesta raises $30M to bring swarms of agents to mortgage lenders",
+  "discoveredAt": "2026-10-08",
+  "hardTech": false
+ },
+ {
+  "name": "Corridor",
+  "amount": "$25M",
+  "round": "Funding Round",
+  "investors": [],
+  "source": "TechCrunch Startups",
+  "date": "2026-09",
+  "headline": "Corridor raises $25M seed to build a health benefits brokerage for SMBs",
+  "discoveredAt": "2026-09-22",
+  "hardTech": false
+ },
+ {
+  "name": "Urban Harvest",
+  "amount": "₹210 crore",
+  "round": "Funding Round",
+  "investors": [],
+  "source": "Pulse 2.0",
+  "date": "2026-12",
+  "headline": "Urban Harvest Raises ₹210 Crore ($23 Million) At ₹2,410 Crore ($268 Million) Valuation",
+  "link": "https://pulse2.com/urban-harvest-raises-%e2%82%b9210-crore-23-million-at-%e2%82%b92410-crore-268-million-valuation/",
+  "hardTech": false,
+  "discoveredAt": "2026-12-30"
+ },
+ {
+  "name": "Supertake",
+  "amount": "$20M",
+  "round": "Funding Round",
+  "investors": [],
+  "source": "TechCrunch Startups",
+  "date": "2026-11",
+  "headline": "Supertake raises $20M to let AI agents turn your market predictions into stock portfolios",
+  "discoveredAt": "2026-11-24",
+  "hardTech": false
+ },
+ {
+  "name": "Freebuff",
+  "amount": "$15M",
+  "round": "Funding Round",
+  "investors": [],
+  "source": "TechCrunch Startups",
+  "date": "2026-12",
+  "headline": "Freebuff raises $15M as it bets ads can pay for free AI tools",
+  "discoveredAt": "2026-12-16",
+  "hardTech": false
+ },
+ {
+  "name": "Ajax",
+  "amount": "$13M",
+  "round": "Funding Round",
+  "investors": [],
+  "source": "AI Insider",
+  "date": "2026-12",
+  "headline": "Ajax Raises $13M Led by Fika Ventures, with 14 Customers Among Its Investors",
+  "link": "https://theaiinsider.tech/2026/12/28/ajax-raises-13m-led-by-fika-ventures-with-14-customers-among-its-investors/",
+  "hardTech": false,
+  "discoveredAt": "2026-12-30"
+ },
+ {
+  "name": "Plastic Labs",
+  "amount": "$10M",
+  "round": "Funding Round",
+  "investors": [],
+  "source": "AlleyWatch",
+  "date": "2026-12",
+  "headline": "Plastic Labs Raises $10M to Break the Context Bottleneck Facing AI Agents",
+  "link": "https://www.alleywatch.com/2026/12/plastic-labs-ai-agent-memory-continual-learning-honcho-infrastructure-vineeth-voruganti/",
+  "hardTech": false,
+  "discoveredAt": "2026-12-30"
+ },
+ {
+  "name": "FoodMarble",
+  "amount": "$8.9M",
+  "round": "Funding Round",
+  "investors": [],
+  "source": "TechCrunch Startups",
+  "date": "2026-12",
+  "headline": "FoodMarble raises $8.9M to use breath tests and AI to decode the gut microbiome",
+  "discoveredAt": "2026-12-02",
+  "hardTech": false
+ },
+ {
+  "name": "Bites",
+  "amount": "$6M",
+  "round": "Funding Round",
+  "investors": [],
+  "source": "TechCrunch Startups",
+  "date": "2026-12",
+  "headline": "Grubhub co-founder’s AI-native food ordering startup Bites raises $6 million",
+  "discoveredAt": "2026-12-08",
+  "hardTech": false
+ },
+ {
+  "name": "ReTo Eco-Solutions",
+  "amount": "$6M",
+  "round": "Funding Round",
+  "investors": [],
+  "source": "Pulse 2.0",
+  "date": "2026-12",
+  "headline": "ReTo Eco-Solutions Raises $6 Million In Registered Direct Offering At $2 Per Share",
+  "link": "https://pulse2.com/reto-eco-solutions-raises-6-million-in-registered-direct-offering-at-2-per-share/",
+  "hardTech": false,
+  "discoveredAt": "2026-12-30"
+ },
+ {
+  "name": "Maple",
+  "amount": "$5.3M",
+  "round": "Funding Round",
+  "investors": [],
+  "source": "TechCrunch Startups",
+  "date": "2026-11",
+  "headline": "Maple raises $5.3M to build AI products that protect your data, even from itself",
+  "discoveredAt": "2026-11-25",
+  "hardTech": false
+ },
+ {
+  "name": "Charter Space",
+  "amount": "$5M",
+  "round": "Funding Round",
+  "investors": [],
+  "source": "TechCrunch Startups",
+  "date": "2026-09",
+  "headline": "Charter Space raises $5M to bring insurance to the stars",
+  "discoveredAt": "2026-10-01",
+  "hardTech": false
+ },
+ {
+  "name": "Pedestal AI",
+  "amount": "$4.7M",
+  "round": "Funding Round",
+  "investors": [],
+  "source": "TechCrunch Startups",
+  "date": "2026-11",
+  "headline": "Pedestal AI raises $4.7 million to agentify the supply chain",
+  "discoveredAt": "2026-11-18",
+  "hardTech": false
+ },
+ {
+  "name": "AgentPhone",
+  "amount": "$4.5M",
+  "round": "Funding Round",
+  "investors": [],
+  "source": "TechCrunch Startups",
+  "date": "2026-12",
+  "headline": "AgentPhone raises $4.5M to give AI agents their own phone numbers",
+  "discoveredAt": "2026-12-09",
+  "hardTech": false
+ },
+ {
+  "name": "FaceSign",
+  "amount": "$3.7M",
+  "round": "Seed",
+  "investors": [],
+  "source": "AI Insider",
+  "date": "2026-12",
+  "headline": "FaceSign Secures $3.7M to Verify Humans Behind AI Agent Transactions",
+  "link": "https://theaiinsider.tech/2026/12/29/facesign-secures-3-7m-to-verify-humans-behind-ai-agent-transactions/",
+  "hardTech": false,
+  "discoveredAt": "2026-12-30"
+ },
+ {
+  "name": "Amorphous",
+  "amount": "$2.3M",
+  "round": "Pre-Seed",
+  "investors": [],
+  "source": "AI Insider",
+  "date": "2026-12",
+  "headline": "Amorphous Closes $2.3M Funding Round to Turn Patient Records Into Searchable Data With AI",
+  "link": "https://theaiinsider.tech/2026/12/29/amorphous-closes-2-3m-funding-round-to-turn-patient-records-into-searchable-data-with-ai/",
+  "hardTech": false,
+  "discoveredAt": "2026-12-30"
+ }
 ]

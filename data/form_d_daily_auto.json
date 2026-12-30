@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-30T03:19:20.995988+00:00",
+  "generated_at": "2026-12-30T09:52:38.001111+00:00",
   "lookback_days": 8,
-  "scanned": 794,
-  "total": 2,
+  "scanned": 858,
+  "total": 4,
   "filings": [
     {
       "match_method": "cik",
@@ -25,6 +25,55 @@
         "Lance Maul"
       ],
       "is_safe": false,
+      "source": "edgar-full-text-search"
+    },
+    {
+      "match_method": "cik",
+      "match_evidence": "filer CIK 1749043 == our recorded CIK",
+      "company": "Xage Security",
+      "issuer_name": "Xage Security, Inc.",
+      "form": "D",
+      "filed_date": "2026-12-28",
+      "cik": "1749043",
+      "accession": "0001749043-26-000004",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/1749043/000174904326000004/primary_doc.xml",
+      "offering_amount": "65000000",
+      "amount_sold": "64991844",
+      "amount_remaining": "8156",
+      "securities_type": "Equity",
+      "related_persons": [
+        "Duncan Greatwood",
+        "Sumant Mandal",
+        "Ricardo Angel",
+        "Susanto Irwan"
+      ],
+      "is_safe": false,
+      "source": "edgar-full-text-search"
+    },
+    {
+      "match_method": "cik",
+      "match_evidence": "filer CIK 1680126 == our recorded CIK",
+      "company": "SonoMotion",
+      "issuer_name": "Sonomotion Inc.",
+      "form": "D",
+      "filed_date": "2026-12-28",
+      "cik": "1680126",
+      "accession": "0001680126-26-000003",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/1680126/000168012626000003/primary_doc.xml",
+      "offering_amount": "76000000",
+      "amount_sold": "35134855",
+      "amount_remaining": "40865145",
+      "securities_type": "Equity",
+      "related_persons": [
+        "Oren Levy",
+        "Michael Bailey",
+        "Takashi Fukuyama",
+        "Jeff Barnes",
+        "Lyndon Rive",
+        "Kyle Dempsy",
+        "Abel Ang"
+      ],
+      "is_safe": true,
       "source": "edgar-full-text-search"
     },
     {

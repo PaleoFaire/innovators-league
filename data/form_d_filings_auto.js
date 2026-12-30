@@ -1,9 +1,9 @@
 // Auto-generated Form D + SAFE exempt-offering filings
 // Source: SEC EDGAR (public) — full-text search + daily index
-// Last updated: 2026-12-30 09:11:47 UTC
+// Last updated: 2026-12-30 09:52:38 UTC
 // Total: 297 filings across 233 companies
 const FORM_D_FILINGS = {
-  "generated_at": "2026-12-30T09:11:47.616652+00:00",
+  "generated_at": "2026-12-30T09:52:38.001111+00:00",
   "source": "SEC EDGAR Form D (full-text search + daily index)",
   "lookback_days": 60,
   "total_filings": 297,

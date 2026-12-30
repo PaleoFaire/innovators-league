@@ -1,5 +1,5 @@
 // Auto-updated SEC Form 4 insider transactions
-// Last updated: 2026-12-30 03:18:55 UTC
+// Last updated: 2026-12-30 09:52:17 UTC
 const INSIDER_TRANSACTIONS = [
   { ticker: "CBRS", company: "Cerebras", date: "2026-12-29", insider: "Lie Sean", title: "Chief Technology Officer", type: "Sale", shares: 4600, price: 124.65, value: 573390 },
   { ticker: "CBRS", company: "Cerebras", date: "2026-12-29", insider: "Lie Sean", title: "Chief Technology Officer", type: "Sale", shares: 2000, price: 123.99, value: 247980 },
@@ -21,14 +21,14 @@ const INSIDER_TRANSACTIONS = [
   { ticker: "CRDO", company: "Credo Semiconductor", date: "2026-12-28", insider: "Cheng Chi Fung", title: "Chief Technology Officer", type: "Sale", shares: 4300, price: 94.78, value: 407554 },
   { ticker: "CRDO", company: "Credo Semiconductor", date: "2026-12-28", insider: "Cheng Chi Fung", title: "Chief Technology Officer", type: "Sale", shares: 5000, price: 95.70, value: 478500 },
   { ticker: "CRDO", company: "Credo Semiconductor", date: "2026-12-28", insider: "Cheng Chi Fung", title: "Chief Technology Officer", type: "Sale", shares: 3000, price: 96.92, value: 290760 },
+  { ticker: "BETA", company: "BETA Technologies", date: "2026-12-28", insider: "Clark Kyle", title: "SEE REMARKS", type: "Sale", shares: 15000, price: 15.68, value: 235150 },
+  { ticker: "BETA", company: "BETA Technologies", date: "2026-12-28", insider: "Clark Kyle", title: "SEE REMARKS", type: "Sale", shares: 15000, price: 15.89, value: 238364 },
+  { ticker: "BETA", company: "BETA Technologies", date: "2026-12-28", insider: "Clark Kyle", title: "SEE REMARKS", type: "Sale", shares: 15000, price: 15.61, value: 234122 },
   { ticker: "SPCX", company: "SpaceX", date: "2026-12-23", insider: "Shotwell Gwynne", title: "President and COO", type: "Sale", shares: 41768, price: 151.66, value: 6334535 },
   { ticker: "SPCX", company: "SpaceX", date: "2026-12-23", insider: "Shotwell Gwynne", title: "President and COO", type: "Sale", shares: 71902, price: 152.19, value: 10942765 },
   { ticker: "SPCX", company: "SpaceX", date: "2026-12-23", insider: "Shotwell Gwynne", title: "President and COO", type: "Sale", shares: 3200, price: 153.22, value: 490304 },
   { ticker: "SPCX", company: "SpaceX", date: "2026-12-23", insider: "Shotwell Gwynne", title: "President and COO", type: "Sale", shares: 2500, price: 154.56, value: 386400 },
   { ticker: "SPCX", company: "SpaceX", date: "2026-12-23", insider: "Shotwell Gwynne", title: "President and COO", type: "Sale", shares: 3000, price: 155.56, value: 466680 },
   { ticker: "SPCX", company: "SpaceX", date: "2026-12-23", insider: "Shotwell Gwynne", title: "President and COO", type: "Sale", shares: 1600, price: 156.28, value: 250048 },
-  { ticker: "SLDP", company: "Solid Power", date: "2026-12-22", insider: "Goldberg Steven H", title: "", type: "Sale", shares: 75000, price: 1.54, value: 115552 },
-  { ticker: "QNT", company: "Quantinuum", date: "2026-12-22", insider: "Hazra Rajeeb", title: "President & CEO", type: "Sale", shares: 21625, price: 60.00, value: 1297500 },
-  { ticker: "PLTR", company: "Palantir", date: "2026-12-21", insider: "Glazer David A.", title: "See Remarks", type: "Sale", shares: 9000, price: 187.12, value: 1684080 },
-  { ticker: "PL", company: "Planet Labs", date: "2026-12-21", insider: "Johnson Ashley F.", title: "President & CFO", type: "Sale", shares: 55664, price: 12.07, value: 671959 },
+  { ticker: "BETA", company: "BETA Technologies", date: "2026-12-23", insider: "Hunter Mark William", title: "CHIEF ACCOUNTING OFFICER", type: "Sale", shares: 1065, price: 15.62, value: 16635 },
 ];

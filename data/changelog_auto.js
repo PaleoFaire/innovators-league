@@ -4,7 +4,7 @@ const CHANGELOG_WEEKLY = {
   "generated": "2026-12-30",
   "windowDays": 8,
   "baselineSha": "b06fa0e70620",
-  "companiesTracked": 1549,
+  "companiesTracked": 1627,
   "added": [
     {
       "name": "ANRA Technologies",
@@ -17,6 +17,11 @@ const CHANGELOG_WEEKLY = {
       "oneLine": "Many commercial roofs cannot carry standard panels, which leaves an opening for a light module. Perovskites have a history of degrading outdoors, so field li..."
     },
     {
+      "name": "Advanced Space",
+      "sector": "Space & Aerospace",
+      "oneLine": "A small firm that operated a NASA spacecraft around the Moon. Watch the Air Force Oracle mission."
+    },
+    {
       "name": "Adyton",
       "sector": "Defense & Security",
       "oneLine": "The software collects ground-level readiness data that higher-level military planning and AI tools depend on. Watch whether unit-level adoption turns into la..."
@@ -25,6 +30,16 @@ const CHANGELOG_WEEKLY = {
       "name": "Aegiq",
       "sector": "Quantum Computing",
       "oneLine": "The contract is several times the funding it had disclosed by 2022, so the UK government is now its main visible backer. Watch delivery of the ProQure machin..."
+    },
+    {
+      "name": "Agile Space Industries",
+      "sector": "Space & Aerospace",
+      "oneLine": "Lockheed Martin Ventures is an investor, and Payload reports orders now running into hundreds of thrusters. The CEO is Chris Pearson."
+    },
+    {
+      "name": "Agni Semiconductor",
+      "sector": "Chips & Semiconductors",
+      "oneLine": "Early and unproven in volume, with a first market in places where ordinary memory fails. Watch whether a foundry qualifies the process."
     },
     {
       "name": "Agon",
@@ -42,6 +57,11 @@ const CHANGELOG_WEEKLY = {
       "oneLine": "The company has long sold small gasifier generators and now emphasizes carbon products made from local waste biomass. Watch for who invested in the 2026 offe..."
     },
     {
+      "name": "American Battery Technology Company",
+      "sector": "Climate & Energy",
+      "oneLine": "Says it won its appeal against a terminated Energy Department grant. Watch the Tonopah Flats lithium project."
+    },
+    {
       "name": "Ansa Biotechnologies",
       "sector": "Biotech & Health",
       "oneLine": "AI-designed proteins and genes are raising demand for long, unusual DNA that chemical synthesis struggles to make. It competes with larger suppliers on price..."
@@ -52,9 +72,19 @@ const CHANGELOG_WEEKLY = {
       "oneLine": "Apogee supplies basic logic and power-protection parts that spacecraft need to tolerate radiation, with a focus on commercial space. Watch whether newer eval..."
     },
     {
+      "name": "Apricity Robotics",
+      "sector": "Biotech & Health",
+      "oneLine": "Sonographer strain and shortages are the problem being solved. Watch for regulatory clearance, which is still ahead."
+    },
+    {
       "name": "Arkeus",
       "sector": "Defense & Security",
       "oneLine": "Processing on the aircraft matters when radio links are jammed or slow. The Army purchase gives it a reference customer, and the next question is how large t..."
+    },
+    {
+      "name": "Arzeda",
+      "sector": "Biotech & Health",
+      "oneLine": "Co-founder David Baker shared the 2024 Nobel Prize in Chemistry. Watch product sales growth."
     },
     {
       "name": "Astrobase",
@@ -67,6 +97,16 @@ const CHANGELOG_WEEKLY = {
       "oneLine": "Most AI chip-design startups work on digital logic, where data is public; analog layout has almost none. Watch for named paying customers, since none have be..."
     },
     {
+      "name": "Ateios Systems",
+      "sector": "Climate & Energy",
+      "oneLine": "Buyers can add the electrodes to existing assembly lines, which lowers the barrier to trial. Watch for volume supply agreements."
+    },
+    {
+      "name": "Autonomous Solutions",
+      "sector": "Robotics & Manufacturing",
+      "oneLine": "A company from 2000 took a $225M SoftBank check 26 years in. Watch the joint venture on large civil construction sites."
+    },
+    {
       "name": "Avicena",
       "sector": "Chips & Semiconductors",
       "oneLine": "Three memory and processor makers have invested through their venture arms, which suggests interest in linking memory to compute with light. Watch the change..."
@@ -75,6 +115,36 @@ const CHANGELOG_WEEKLY = {
       "name": "Axle Energy",
       "sector": "Climate & Energy",
       "oneLine": "Home batteries and cars are becoming a source of grid balancing, and Axle earns by giving device makers access to it. The risks are changing market rules in..."
+    },
+    {
+      "name": "BETA Technologies",
+      "sector": "Transportation",
+      "oneLine": "BETA sells the aircraft, the motors and the chargers, so it can earn revenue before passenger air taxis are certified. Watch certification progress and how m..."
+    },
+    {
+      "name": "Benchmark Space Systems",
+      "sector": "Space & Aerospace",
+      "oneLine": "A propulsion supplier moving up to running a whole spacecraft mission is a large step. Watch the LASSO milestones and whether the December 2026 debt filing i..."
+    },
+    {
+      "name": "BlackSky",
+      "sector": "Space & Aerospace",
+      "oneLine": "Government demand for its own imaging capacity is lifting sales. Watch the Gen-3 satellite rollout and how much revenue rests on a few government buyers."
+    },
+    {
+      "name": "Boxabl",
+      "sector": "Housing & Construction",
+      "oneLine": "Listed through a SPAC that valued it at about $3.5B before the merger. Watch actual unit deliveries and revenue."
+    },
+    {
+      "name": "C-Motive Technologies",
+      "sector": "Robotics & Manufacturing",
+      "oneLine": "The motors target 1 to 4 horsepower jobs that now need a gearbox. Watch for production orders beyond engineering samples."
+    },
+    {
+      "name": "Carnegie Robotics",
+      "sector": "Robotics & Manufacturing",
+      "oneLine": "A 16-year-old, self-funded robotics company won a very large Army autonomy award. The figure is a ceiling, so watch the actual orders."
     },
     {
       "name": "Ceres",
@@ -97,6 +167,11 @@ const CHANGELOG_WEEKLY = {
       "oneLine": "The company is extending from layout marking into machine control, with a focus on solar and infrastructure sites. Watch for adoption of the newer CivNav pro..."
     },
     {
+      "name": "Claros Technologies",
+      "sector": "Climate & Energy",
+      "oneLine": "Daikin America and Veralto, both with a direct stake in PFAS or water, joined the round. Watch for commercial installations."
+    },
+    {
       "name": "Claroty",
       "sector": "Defense & Security",
       "oneLine": "Claroty is one of the larger independent specialists in operational technology security, a field where several rivals have been bought. Its CEO has pointed t..."
@@ -105,6 +180,11 @@ const CHANGELOG_WEEKLY = {
       "name": "Coreshell",
       "sector": "Climate & Energy",
       "oneLine": "US rules bar Chinese-linked battery materials from military use from 2028, which gives Coreshell a ready first market. The harder step is moving from small m..."
+    },
+    {
+      "name": "Cornelis Networks",
+      "sector": "Chips & Semiconductors",
+      "oneLine": "AI buyers want a second source for cluster networking, and this is one of few independent suppliers with shipping hardware. Watch adoption of the next genera..."
     },
     {
       "name": "CropX",
@@ -117,6 +197,11 @@ const CHANGELOG_WEEKLY = {
       "oneLine": "Vehicles that cross between air and water are a hard engineering problem with clear defense uses. Watch for follow-on government contracts beyond the 2020 Ph..."
     },
     {
+      "name": "DISA Technologies",
+      "sector": "Climate & Energy",
+      "oneLine": "BHP Ventures, Valor Equity Partners and Halliburton Labs are among the backers."
+    },
+    {
       "name": "Daimon Robotics",
       "sector": "Robotics & Manufacturing",
       "oneLine": "Selling sensors to other robot makers gives Daimon revenue and touch data whichever robot design wins. Shipment and customer figures come from the company an..."
@@ -127,9 +212,19 @@ const CHANGELOG_WEEKLY = {
       "oneLine": "Daily scans give Dexory data that warehouse software normally lacks, which it can sell as analytics on top of the robots. The funding total includes debt, so..."
     },
     {
+      "name": "EGI Battery",
+      "sector": "Climate & Energy",
+      "oneLine": "Drone makers need cells that meet defense sourcing rules and few U.S. sources exist. Watch whether its own production starts on time."
+    },
+    {
       "name": "Ecocem",
       "sector": "Climate & Energy",
       "oneLine": "ACT is designed to be adopted without major changes to existing cement and concrete production. The thing to watch is the start of the dedicated 300,000-tonn..."
+    },
+    {
+      "name": "Ecovative",
+      "sector": "Biotech & Health",
+      "oneLine": "Licenses its mycelium patents to other makers as well as growing its own food brand. Watch MyBacon sales."
     },
     {
       "name": "Ectro",
@@ -137,9 +232,29 @@ const CHANGELOG_WEEKLY = {
       "oneLine": "Constellations need satellites built like cars, not cathedrals. Europe currently buys most of its smallsats elsewhere, and a new integration plant in 2026 is..."
     },
     {
+      "name": "ElectraMet",
+      "sector": "Climate & Energy",
+      "oneLine": "New chip plants produce more metal-bearing wastewater. Watch for named chip-plant customers and new funding."
+    },
+    {
       "name": "Embo",
       "sector": "Robotics & Manufacturing",
       "oneLine": "The bet is that internet video and practice in simulated scenarios can reduce the need for robot demonstrations. Cortex results so far are the company's own,..."
+    },
+    {
+      "name": "Eos Energy Enterprises",
+      "sector": "Climate & Energy",
+      "oneLine": "Revenue is climbing fast but the company still loses money on a gross basis. Watch gross margin and the restart of its first production line in 2027."
+    },
+    {
+      "name": "Exyn Technologies",
+      "sector": "Robotics & Manufacturing",
+      "oneLine": "A micro-cap, so the public listing is a funding route more than a sign of scale. Watch revenue growth and cash."
+    },
+    {
+      "name": "Falcomm",
+      "sector": "Chips & Semiconductors",
+      "oneLine": "Amplifiers are a large market where small efficiency gains save real power. Watch for design wins with named customers."
     },
     {
       "name": "FluoRok",
@@ -150,6 +265,11 @@ const CHANGELOG_WEEKLY = {
       "name": "Fourier",
       "sector": "Climate & Energy",
       "oneLine": "The company's messaging now leads with multi-day energy storage as well as on-site industrial hydrogen. Watch for results from commercial-scale pilots and wh..."
+    },
+    {
+      "name": "Gather AI",
+      "sector": "Robotics & Manufacturing",
+      "oneLine": "Counting stock is slow manual work that software can now do daily. Watch how far the company spreads inside large logistics customers."
     },
     {
       "name": "GeologicAI",
@@ -172,9 +292,24 @@ const CHANGELOG_WEEKLY = {
       "oneLine": "Reading power draw lets factories connect older machines without deep control-system integration. Watch whether it expands from machine monitoring into a bro..."
     },
     {
+      "name": "Hellbender",
+      "sector": "Robotics & Manufacturing",
+      "oneLine": "Buyers who need electronics made outside China are a growing market. Watch sales of its own camera line against contract build work."
+    },
+    {
+      "name": "Hydrosat",
+      "sector": "Space & Aerospace",
+      "oneLine": "Backers include Statkraft Ventures and the Luxembourg Future Fund. Watch demand from government and defense buyers."
+    },
+    {
       "name": "Hylio",
       "sector": "Drones & Autonomous",
       "oneLine": "A farm drone maker is moving into government work as US policy restricts new foreign-made drones. Watch for actual government orders, since a Blue UAS listin..."
+    },
+    {
+      "name": "Impossible Objects",
+      "sector": "Robotics & Manufacturing",
+      "oneLine": "The release says the Rock Island Arsenal setup can support up to 10,000 drone bodies a month. Watch whether that capacity turns into larger Army orders."
     },
     {
       "name": "Infinium",
@@ -182,9 +317,29 @@ const CHANGELOG_WEEKLY = {
       "oneLine": "It is one of few e-fuel companies with a plant already running. The key test is whether Roadrunner is finished on budget and whether airlines keep paying mor..."
     },
     {
+      "name": "Ion Storage Systems",
+      "sector": "Climate & Energy",
+      "oneLine": "Customer qualification is a step many solid-state developers have not reached. Watch for volume orders and the factory expansion."
+    },
+    {
       "name": "Ionic Mineral Technologies",
       "sector": "Climate & Energy",
       "oneLine": "One clay feedstock could supply battery silicon, alumina and rare earths from US soil. The rare-earth claims are the company's own, so look for an independen..."
+    },
+    {
+      "name": "IperionX",
+      "sector": "Climate & Energy",
+      "oneLine": "The United States relies on imports for titanium metal supply, which gives a domestic maker a defense market. Watch the production ramp and actual task order..."
+    },
+    {
+      "name": "Istari Digital",
+      "sector": "Defense & Security",
+      "oneLine": "The founder ran Air Force buying, so the company knows the customer well. Watch whether the Series B closes in full and programs grow past pilots."
+    },
+    {
+      "name": "Kymeta",
+      "sector": "Space & Aerospace",
+      "oneLine": "A commercial terminal maker is winning sizable defense orders. Watch for follow-ons to the September 2026 order."
     },
     {
       "name": "Laza Medical",
@@ -205,6 +360,36 @@ const CHANGELOG_WEEKLY = {
       "name": "Manex AI",
       "sector": "Robotics & Manufacturing",
       "oneLine": "The company is pitching its software as a control layer for autonomous manufacturing. Watch for named production deployments beyond its first car-industry cu..."
+    },
+    {
+      "name": "Mantis Space",
+      "sector": "Space & Aerospace",
+      "oneLine": "Pitches itself as a power grid in orbit. Nothing has flown yet."
+    },
+    {
+      "name": "Marble Technologies",
+      "sector": "Robotics & Manufacturing",
+      "oneLine": "Profitable, and funded mostly by Nebraska investors."
+    },
+    {
+      "name": "May Mobility",
+      "sector": "Drones & Autonomous",
+      "oneLine": "Revenue is small against the cash it uses, about $10M in 2025 by press accounts. Watch whether the listing closes and how much cash survives redemptions."
+    },
+    {
+      "name": "Medical Microinstruments",
+      "sector": "Biotech & Health",
+      "oneLine": "Microsurgery has few skilled surgeons and had no robot built for it. Watch system placements and early research into new uses such as Alzheimer's disease."
+    },
+    {
+      "name": "Membrion",
+      "sector": "Climate & Energy",
+      "oneLine": "Ecolab and W.L. Gore co-led the round, two industrial companies that could also be channels to customers."
+    },
+    {
+      "name": "Monolith",
+      "sector": "Climate & Energy",
+      "oneLine": "Already runs a commercial pyrolysis plant. Watch financing for the Nebraska expansion."
     },
     {
       "name": "Mundane",
@@ -232,6 +417,21 @@ const CHANGELOG_WEEKLY = {
       "oneLine": "Fish passage is a constraint on upgrading and relicensing hydropower plants, which Natel's design aims to ease. Watch whether its large-plant design work, in..."
     },
     {
+      "name": "Near Earth Autonomy",
+      "sector": "Drones & Autonomous",
+      "oneLine": "Retrofitting existing helicopters is a shorter path to use than certifying a new aircraft. Watch whether demonstrations become programs of record."
+    },
+    {
+      "name": "Niowave",
+      "sector": "Nuclear Energy",
+      "oneLine": "Short supply of these isotopes holds up cancer drug trials. Watch the new plant, expected to operate in 2028."
+    },
+    {
+      "name": "Niron Magnetics",
+      "sector": "Climate & Energy",
+      "oneLine": "A Native American tribe that was an early investor is now also a lender. Watch the start of Sartell production, expected in 2027."
+    },
+    {
       "name": "Noetive",
       "sector": "Robotics & Manufacturing",
       "oneLine": "Eclipse helped build the company as well as leading its seed round. What to watch is whether design-partner work turns into disclosed paying deployments of b..."
@@ -242,9 +442,49 @@ const CHANGELOG_WEEKLY = {
       "oneLine": "Selling the vision software onto other makers' robots could reach far more welders than its own machines do. The 2026 shipbuilding agreements are memoranda,..."
     },
     {
+      "name": "NuCube Energy",
+      "sector": "Nuclear Energy",
+      "oneLine": "Co-founder Bill Gross started Idealab; Rob Walton and Jordan Rose Walton joined the round."
+    },
+    {
+      "name": "Nusano",
+      "sector": "Nuclear Energy",
+      "oneLine": "The company says its machine can make 25 isotopes. It was running with an interim CEO in mid-2026; watch the start of commercial supply."
+    },
+    {
+      "name": "OBSIDIA Semiconductors",
+      "sector": "Chips & Semiconductors",
+      "oneLine": "Its CEO says a buyer of 1,000 chips typically sends three to a lab and trusts the rest. Watch whether a test fast enough for every chip wins paying customers..."
+    },
+    {
+      "name": "Ozark Integrated Circuits",
+      "sector": "Chips & Semiconductors",
+      "oneLine": "Its electronics target heat far beyond what ordinary chips survive. Watch whether research contracts become product sales."
+    },
+    {
+      "name": "Pairwise",
+      "sector": "Biotech & Health",
+      "oneLine": "Licensing the toolkit lets many seed companies pay for one platform. Watch for edited crops reaching farms and more licensees."
+    },
+    {
+      "name": "Palladyne AI",
+      "sector": "Defense & Security",
+      "oneLine": "A robot-arm maker turned into a defense supplier. Watch backlog, which fell to $18.7M at the end of September 2026."
+    },
+    {
+      "name": "Paragon Space Development",
+      "sector": "Space & Aerospace",
+      "oneLine": "Two co-founders were crew members inside Biosphere 2. Watch spacesuit and commercial space station work."
+    },
+    {
       "name": "Partcl",
       "sector": "Chips & Semiconductors",
       "oneLine": "Faster design feedback could let chip engineers and AI agents test far more design options. Watch for named production customers and evidence that results ho..."
+    },
+    {
+      "name": "PassiveLogic",
+      "sector": "Climate & Energy",
+      "oneLine": "NVIDIA, Johnson Controls and Prologis all sit in the investor group. Watch deployments at scale."
     },
     {
       "name": "Persim Labs",
@@ -252,14 +492,39 @@ const CHANGELOG_WEEKLY = {
       "oneLine": "If plain video is enough, Persim avoids the cost of collecting robot training data by hand. There are no independent tests of its results yet."
     },
     {
+      "name": "Phononic",
+      "sector": "Chips & Semiconductors",
+      "oneLine": "Heat is becoming a limit on AI hardware, which puts a long-running cooling company in a fast market. Watch hyperscaler volumes and the reported sale talks, w..."
+    },
+    {
       "name": "PhysicsX",
       "sector": "Robotics & Manufacturing",
       "oneLine": "Engineering simulation is a bottleneck in designing complex hardware. Watch whether customers move these models from pilots into routine production engineering."
     },
     {
+      "name": "Plus One Robotics",
+      "sector": "Robotics & Manufacturing",
+      "oneLine": "Sells a depalletizing cell at a published starting price of $155,000."
+    },
+    {
       "name": "Polyphron",
       "sector": "Biotech & Health",
       "oneLine": "AI can propose drugs faster than anyone can test them, and Polyphron wants to be the test. It says itself that how far lab tissue predicts a whole patient is..."
+    },
+    {
+      "name": "PowerPollen",
+      "sector": "Biotech & Health",
+      "oneLine": "It lets seed growers choose when pollination happens. Watch expansion to Brazil and other crops."
+    },
+    {
+      "name": "Powerus",
+      "sector": "Defense & Security",
+      "oneLine": "A company founded in 2025 reached a public listing very quickly, partly by buying capability. Watch delivered contracts and revenue against the pace of deals."
+    },
+    {
+      "name": "Princeton NuEnergy",
+      "sector": "Climate & Energy",
+      "oneLine": "Battery factories generate scrap long before old car packs come back, which gives recyclers an early supply. Watch the Georgia grant negotiation and the comp..."
     },
     {
       "name": "PulpoSemi",
@@ -272,6 +537,11 @@ const CHANGELOG_WEEKLY = {
       "oneLine": "Quantum builders may need to join many small machines together to reach useful size, which is the need it is betting on. That demand is still early, and no p..."
     },
     {
+      "name": "Quantum-Si",
+      "sector": "Biotech & Health",
+      "oneLine": "Reading proteins is where DNA sequencing was years ago, with few tools a normal lab can buy. Watch whether Proteus launches on time and whether instrument sa..."
+    },
+    {
       "name": "Quint Computing",
       "sector": "Quantum Computing",
       "oneLine": "Error correction is the main cost of a useful quantum computer, and Quint expects to cut the overhead a hundredfold. That is a forecast; watch for the first..."
@@ -280,6 +550,11 @@ const CHANGELOG_WEEKLY = {
       "name": "R3 Lithium",
       "sector": "Climate & Energy",
       "oneLine": "It took over an already built plant, which cuts the capital needed to restart. The earlier owner failed at the same site, so steady output and feedstock supp..."
+    },
+    {
+      "name": "RBC Signals",
+      "sector": "Space & Aerospace",
+      "oneLine": "The new lead investor focuses on national security. Watch federal contract wins."
     },
     {
       "name": "Raise Robotics",
@@ -307,6 +582,11 @@ const CHANGELOG_WEEKLY = {
       "oneLine": "Cloud seeding has long struggled to show how much rain it actually causes. Watch for independent validation of Recast's measurements and new seeding material..."
     },
     {
+      "name": "Redwire",
+      "sector": "Space & Aerospace",
+      "oneLine": "A supplier to many space programs that has added drones. Watch whether the backlog turns into revenue on time, since delays have hit results."
+    },
+    {
       "name": "RefleXion",
       "sector": "Biotech & Health",
       "oneLine": "Clearance covers only lung and bone tumors, so growth depends on adding tracers and tumor types. Watch who the strategic investor turns out to be, since it c..."
@@ -322,6 +602,26 @@ const CHANGELOG_WEEKLY = {
       "oneLine": "The company claims over 40% electrical efficiency, against 10-30% for small plants that burn biomass. The main risk, which it acknowledges, is how long the e..."
     },
     {
+      "name": "Rodatherm Energy",
+      "sector": "Climate & Energy",
+      "oneLine": "The founder built a shale oil company first. The design is unproven until the pilot well is completed."
+    },
+    {
+      "name": "SEEQC",
+      "sector": "Quantum Computing",
+      "oneLine": "Has worked with NVIDIA on error correction hardware. Watch whether the listing closes."
+    },
+    {
+      "name": "Sceye",
+      "sector": "Drones & Autonomous",
+      "oneLine": "SoftBank is both investor and customer, and says it wants a commercial service from 2027. Watch for the first paid service."
+    },
+    {
+      "name": "Seegrid",
+      "sector": "Robotics & Manufacturing",
+      "oneLine": "One of the older mobile robot makers, now pushing from towing into lifting pallets. Watch adoption of the lift truck models."
+    },
+    {
       "name": "SenseNet",
       "sector": "Climate & Energy",
       "oneLine": "Utilities and insurers face large wildfire losses, which gives early detection a paying customer. Many camera and satellite rivals exist, so its ground senso..."
@@ -330,6 +630,11 @@ const CHANGELOG_WEEKLY = {
       "name": "Silent Waves",
       "sector": "Quantum Computing",
       "oneLine": "It sells a part that every superconducting quantum computer needs, whichever design wins. The market is still small, so growth depends on quantum builders sc..."
+    },
+    {
+      "name": "Sion Power",
+      "sector": "Climate & Energy",
+      "oneLine": "Backers have included LG Energy Solution and the family office of former Google CEO Eric Schmidt. The pivot from cars to drones is the thing to watch."
     },
     {
       "name": "Sky Spy",
@@ -342,6 +647,21 @@ const CHANGELOG_WEEKLY = {
       "oneLine": "Passive cooling could cut the electricity load of refrigeration, buildings and data centers. Watch whether the new offering fills and how the warehouse roof..."
     },
     {
+      "name": "Skydweller Aero",
+      "sector": "Drones & Autonomous",
+      "oneLine": "The lost prototype had just flown for more than eight days. Watch for a replacement aircraft and new Navy work."
+    },
+    {
+      "name": "Skyfire AI",
+      "sector": "Drones & Autonomous",
+      "oneLine": "Police and fire drone programs are short of pilots, which favors one-to-many control. Watch agency deployments and flight approvals."
+    },
+    {
+      "name": "Sofab Inks",
+      "sector": "Climate & Energy",
+      "oneLine": "Perovskite cells are efficient but wear out, so a materials fix has many possible buyers. Watch qualification by manufacturers."
+    },
+    {
       "name": "Software Defined Automation",
       "sector": "Robotics & Manufacturing",
       "oneLine": "Controller code is often poorly tracked, and a vendor-neutral record is useful for both uptime and security. No priced round has been found since 2022, so wa..."
@@ -352,6 +672,11 @@ const CHANGELOG_WEEKLY = {
       "oneLine": "Clothing and footwear proved the material; the larger test is whether battery, HVAC and defense buyers adopt it in volume. Its last announced round was in 20..."
     },
     {
+      "name": "Sonic Fire Tech",
+      "sector": "Robotics & Manufacturing",
+      "oneLine": "Certification takes years and decides whether buyers can rely on it. Watch safety approvals and independent test results."
+    },
+    {
       "name": "SonoMotion",
       "sector": "Biotech & Health",
       "oneLine": "Moving treatment out of the operating room would change where and how often stones are treated. The first commercial cases have only just happened, so hospit..."
@@ -360,6 +685,21 @@ const CHANGELOG_WEEKLY = {
       "name": "Sonocharge Energy",
       "sector": "Climate & Energy",
       "oneLine": "The approach targets ion transport limits without depending on a new battery chemistry. Watch for named battery or automaker deployments and independent test..."
+    },
+    {
+      "name": "Space Tango",
+      "sector": "Space & Aerospace",
+      "oneLine": "The station is due to be retired, so the business needs commercial successors. Watch which private platforms it signs with."
+    },
+    {
+      "name": "Spire Global",
+      "sector": "Space & Aerospace",
+      "oneLine": "Selling satellite manufacturing alongside data adds a second revenue line. Watch whether growth holds up and losses narrow."
+    },
+    {
+      "name": "Stack AV",
+      "sector": "Drones & Autonomous",
+      "oneLine": "The team carries over experience from Argo AI, and a truck maker partnership is the route to volume. Watch for the first driverless freight runs."
     },
     {
       "name": "Sunrise Robotics",
@@ -397,6 +737,16 @@ const CHANGELOG_WEEKLY = {
       "oneLine": "Its edge is chemistry data that rivals cannot buy. The test is whether that data produces drugs that work in people, and nothing has reached trials yet."
     },
     {
+      "name": "Tobe Energy",
+      "sector": "Climate & Energy",
+      "oneLine": "Its lead investor says delivered hydrogen sells for $25 to $35 a kilogram in markets like Oklahoma, so making it on site can pay before it matches the cheape..."
+    },
+    {
+      "name": "Torus",
+      "sector": "Climate & Energy",
+      "oneLine": "A storage maker is moving into selling AI computing capacity with its Foundry units. Watch deployments against the company goal for 2027."
+    },
+    {
       "name": "Transcelestial",
       "sector": "Space & Aerospace",
       "oneLine": "It sells a working ground product while most laser-link rivals depend on satellites alone. Watch whether its first space terminals perform in orbit and wheth..."
@@ -415,6 +765,36 @@ const CHANGELOG_WEEKLY = {
       "name": "UNMANND",
       "sector": "Defense & Security",
       "oneLine": "The thing to watch is whether FURY moves from proof of concept to paying customers; the company targets bringing it to Indian and overseas markets within 12..."
+    },
+    {
+      "name": "UbiQD",
+      "sector": "Climate & Energy",
+      "oneLine": "A national lab spinout selling into farming and solar at once. Watch solar adoption."
+    },
+    {
+      "name": "Unusual Machines",
+      "sector": "Defense & Security",
+      "oneLine": "Demand for drone parts not made in China is driving fast growth from a small base. Watch gross margin and how much profit swings with its investment holdings."
+    },
+    {
+      "name": "VRC Metal Systems",
+      "sector": "Robotics & Manufacturing",
+      "oneLine": "Owns an aircraft repair and parts company, Mid-America Aerotech, so it both makes the equipment and does the repairs."
+    },
+    {
+      "name": "Versogen",
+      "sector": "Climate & Energy",
+      "oneLine": "Cheaper electrolyzer materials matter if clean hydrogen is to compete on cost. Watch whether the Indian license leads to installed units."
+    },
+    {
+      "name": "Viridi",
+      "sector": "Climate & Energy",
+      "oneLine": "Installed one of the largest indoor battery systems in a U.S. residential building, per the AP."
+    },
+    {
+      "name": "Virtual Incision",
+      "sector": "Biotech & Health",
+      "oneLine": "A University of Nebraska spinout with a surgical robot small enough to carry between rooms. More than one million U.S. women have surgery for benign gynecolo..."
     },
     {
       "name": "Volta Space Technologies",
@@ -442,9 +822,19 @@ const CHANGELOG_WEEKLY = {
       "oneLine": "Arming small drones is hard because of weight and recoil, which is the problem its light weapons are built around. Watch for a first government contract and..."
     },
     {
+      "name": "Xerion Advanced Battery",
+      "sector": "Climate & Energy",
+      "oneLine": "China dominates refining of several of these metals, which gives a small domestic refiner a defense buyer. Watch the move from pilot to commercial scale."
+    },
+    {
       "name": "bit.bio",
       "sector": "Biotech & Health",
       "oneLine": "Regulators are moving away from animal testing, which should lift demand for human cells. It has raised two rounds in one year on fast growth from an undiscl..."
+    },
+    {
+      "name": "restor3d",
+      "sector": "Biotech & Health",
+      "oneLine": "Custom joint implants compete with a few large makers of standard sizes. Watch adoption of the newer joint products."
     }
   ],
   "removed": [
@@ -511,14 +901,64 @@ const CHANGELOG_WEEKLY = {
       "to": "$1.75B"
     },
     {
+      "name": "1AU Technologies",
+      "from": "",
+      "to": "$1.6B"
+    },
+    {
       "name": "Karman Industries",
       "from": "",
       "to": "$1.6B"
     },
     {
+      "name": "Alloy Therapeutics",
+      "from": "",
+      "to": "$1B"
+    },
+    {
+      "name": "Xynova",
+      "from": "",
+      "to": "$1B+"
+    },
+    {
       "name": "Agnikul Cosmos",
       "from": "",
       "to": "$500M"
+    },
+    {
+      "name": "Windborne",
+      "from": "",
+      "to": "$250M"
+    },
+    {
+      "name": "Dawn Aerospace",
+      "from": "",
+      "to": "$195M"
+    },
+    {
+      "name": "Furientis",
+      "from": "",
+      "to": "$125M"
+    },
+    {
+      "name": "Tera AI",
+      "from": "",
+      "to": "$96M"
+    },
+    {
+      "name": "North Vector Dynamics",
+      "from": "",
+      "to": "$90M+"
+    },
+    {
+      "name": "Alloy Robotics",
+      "from": "",
+      "to": "$80M"
+    },
+    {
+      "name": "Nomadic",
+      "from": "",
+      "to": "$50M"
     }
   ],
   "raisedChanges": [
@@ -1190,6 +1630,11 @@ const CHANGELOG_WEEKLY = {
       "to": "Public"
     },
     {
+      "name": "Gilmour Space Technologies",
+      "from": "Series D",
+      "to": "Series E"
+    },
+    {
       "name": "Groq",
       "from": "Private",
       "to": "Series A"
@@ -1248,6 +1693,11 @@ const CHANGELOG_WEEKLY = {
       "name": "Nth Cycle",
       "from": "Pre-IPO",
       "to": "Public"
+    },
+    {
+      "name": "Nyobolt",
+      "from": "Series B",
+      "to": "Series C"
     },
     {
       "name": "Odin Dynamics",
@@ -1550,6 +2000,12 @@ const CHANGELOG_WEEKLY = {
       "date": "2026-12"
     },
     {
+      "name": "Spire Global",
+      "type": "partnership",
+      "text": "Closed 2026 with multi-year contract wins and expanded satellite manufacturing.",
+      "date": "2026-12"
+    },
+    {
       "name": "Sophia Space",
       "type": "milestone",
       "text": "Named Dan Goldin chairman and co-founder Leon Alkalai CEO (December 2026)",
@@ -1727,12 +2183,6 @@ const CHANGELOG_WEEKLY = {
       "name": "Phantom Space",
       "type": "funding",
       "text": "Sold $32.4M of a $35M offering of shares to 46 investors (SEC filing, December 2026)",
-      "date": "2026-12"
-    },
-    {
-      "name": "Persim Labs",
-      "type": "funding",
-      "text": "Came out of stealth with $12M in seed funding from Spark Capital, Abstract, Sunflower and Ardent",
       "date": "2026-12"
     }
   ]

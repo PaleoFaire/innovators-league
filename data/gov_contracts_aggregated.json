@@ -117,7 +117,7 @@
   {
     "company": "Anduril Industries",
     "totalGovValue": "$2.2B+",
-    "contractCount": 148,
+    "contractCount": 158,
     "agencies": [
       "Department of Defense",
       "Department of Homeland Security",
@@ -125,13 +125,13 @@
       "National Aeronautics and Space Administration",
       "Department of Commerce"
     ],
-    "total": 2210760466,
+    "total": 2265073950,
     "buyers": [
       {
         "agency": "U.S. Special Operations Command",
         "department": "Department of Defense",
-        "total": 695230644,
-        "count": 47
+        "total": 737325805,
+        "count": 51
       },
       {
         "agency": "U.S. Customs and Border Protection",
@@ -148,14 +148,14 @@
       {
         "agency": "Department of the Army",
         "department": "Department of Defense",
-        "total": 301649861,
-        "count": 16
+        "total": 306955186,
+        "count": 18
       },
       {
         "agency": "Department of the Air Force",
         "department": "Department of Defense",
-        "total": 196637325,
-        "count": 35
+        "total": 197466529,
+        "count": 36
       },
       {
         "agency": "Department of Energy",
@@ -164,15 +164,15 @@
         "count": 5
       },
       {
+        "agency": "Defense Contract Management Agency",
+        "department": "Department of Defense",
+        "total": 7593557,
+        "count": 4
+      },
+      {
         "agency": "Immediate Office of the Secretary of Defense",
         "department": "Department of Defense",
         "total": 2500000,
-        "count": 1
-      },
-      {
-        "agency": "Defense Contract Management Agency",
-        "department": "Department of Defense",
-        "total": 1509763,
         "count": 1
       },
       {
@@ -244,8 +244,8 @@
   },
   {
     "company": "Palantir",
-    "totalGovValue": "$3.3B+",
-    "contractCount": 121,
+    "totalGovValue": "$3.4B+",
+    "contractCount": 122,
     "agencies": [
       "Department of Defense",
       "Department of Homeland Security",
@@ -253,13 +253,13 @@
       "Department of State",
       "Department of the Treasury"
     ],
-    "total": 3398287393,
+    "total": 3448712117,
     "buyers": [
       {
         "agency": "Department of the Army",
         "department": "Department of Defense",
-        "total": 1878494790,
-        "count": 48
+        "total": 1924807014,
+        "count": 49
       },
       {
         "agency": "U.S. Immigration and Customs Enforcement",
@@ -364,15 +364,15 @@
         "count": 1
       },
       {
-        "agency": "U.S. International Development Finance Corporation",
-        "department": "U.S. International Development Finance Corporation",
-        "total": 15975155,
+        "agency": "Department of Energy",
+        "department": "Department of Energy",
+        "total": 16450000,
         "count": 1
       },
       {
-        "agency": "Department of Energy",
-        "department": "Department of Energy",
-        "total": 12337500,
+        "agency": "U.S. International Development Finance Corporation",
+        "department": "U.S. International Development Finance Corporation",
+        "total": 15975155,
         "count": 1
       },
       {
@@ -424,7 +424,7 @@
     ],
     "largest": [
       {
-        "amount": 1078063802.87,
+        "amount": 1118376027.27,
         "signedAs": "Palantir USG",
         "agency": "Department of the Army",
         "description": "Cdao MSS task order off of contract w519tc25d0039",
@@ -469,7 +469,7 @@
   {
     "company": "SpaceX",
     "totalGovValue": "$14.4B+",
-    "contractCount": 97,
+    "contractCount": 98,
     "agencies": [
       "National Aeronautics and Space Administration",
       "Department of Defense",
@@ -477,7 +477,7 @@
       "Department of Homeland Security",
       "Department of Justice"
     ],
-    "total": 14420408822,
+    "total": 14433904762,
     "buyers": [
       {
         "agency": "National Aeronautics and Space Administration",
@@ -488,8 +488,8 @@
       {
         "agency": "Department of the Air Force",
         "department": "Department of Defense",
-        "total": 6550604656,
-        "count": 58
+        "total": 6564100596,
+        "count": 59
       },
       {
         "agency": "Defense Information Systems Agency",
@@ -602,7 +602,7 @@
   {
     "company": "Skydio",
     "totalGovValue": "$8M+",
-    "contractCount": 67,
+    "contractCount": 69,
     "agencies": [
       "Department of Defense",
       "Department of the Interior",
@@ -610,7 +610,7 @@
       "Department of State",
       "Department of Agriculture"
     ],
-    "total": 8319889,
+    "total": 8570899,
     "buyers": [
       {
         "agency": "Department of the Army",
@@ -621,8 +621,8 @@
       {
         "agency": "Departmental Offices",
         "department": "Department of the Interior",
-        "total": 1746091,
-        "count": 41
+        "total": 1997101,
+        "count": 43
       },
       {
         "agency": "Office of the Assistant Secretary for Administration and Management",
@@ -721,103 +721,14 @@
     "lastUpdated": "2026-12-30"
   },
   {
-    "company": "Archer Aviation",
-    "totalGovValue": "$321M+",
-    "contractCount": 41,
-    "agencies": [
-      "Department of Defense",
-      "Department of Homeland Security"
-    ],
-    "total": 321905865,
-    "buyers": [
-      {
-        "agency": "Department of the Navy",
-        "department": "Department of Defense",
-        "total": 167278848,
-        "count": 36
-      },
-      {
-        "agency": "U.S. Coast Guard",
-        "department": "Department of Homeland Security",
-        "total": 96144711,
-        "count": 1
-      },
-      {
-        "agency": "U.S. Special Operations Command",
-        "department": "Department of Defense",
-        "total": 55574722,
-        "count": 1
-      },
-      {
-        "agency": "Department of the Air Force",
-        "department": "Department of Defense",
-        "total": 2449926,
-        "count": 1
-      },
-      {
-        "agency": "Department of the Army",
-        "department": "Department of Defense",
-        "total": 457659,
-        "count": 2
-      }
-    ],
-    "signedAs": [
-      "Insitu",
-      "Wisk Aero"
-    ],
-    "largest": [
-      {
-        "amount": 96144710.58,
-        "signedAs": "Insitu",
-        "agency": "U.S. Coast Guard",
-        "description": "Install national security cutters (NSC) with unmanned aviation system (UAS) capability",
-        "date": "2018-06-06",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_70Z02318C2DAU0400_7008_-NONE-_-NONE-"
-      },
-      {
-        "amount": 55574721.64,
-        "signedAs": "Insitu",
-        "agency": "U.S. Special Operations Command",
-        "description": "Award of hero 4 site",
-        "date": "2022-09-29",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_H9240822F0012_9700_H9240820D0004_9700"
-      },
-      {
-        "amount": 23155608.0,
-        "signedAs": "Insitu",
-        "agency": "Department of the Navy",
-        "description": "Maritime sea vessel (MSV 2.0) follow-on",
-        "date": "2022-03-12",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_N0001922F0957_9700_N0001921G0007_9700"
-      },
-      {
-        "amount": 19757957.68,
-        "signedAs": "Insitu",
-        "agency": "Department of the Navy",
-        "description": "Rq-21a air vehicles, training, support equipment, and spares",
-        "date": "2023-04-01",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_N0001923F0319_9700_N0001922D0038_9700"
-      },
-      {
-        "amount": 18453000.0,
-        "signedAs": "Insitu",
-        "agency": "Department of the Navy",
-        "description": "UAS ISR services for surflant",
-        "date": "2025-09-25",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_N0001925F0933_9700_N0001921G0007_9700"
-      }
-    ],
-    "lastUpdated": "2026-12-30"
-  },
-  {
     "company": "Voyager Technologies",
-    "totalGovValue": "$63M+",
-    "contractCount": 41,
+    "totalGovValue": "$64M+",
+    "contractCount": 42,
     "agencies": [
       "Department of Defense",
       "National Aeronautics and Space Administration"
     ],
-    "total": 63747554,
+    "total": 64764127,
     "buyers": [
       {
         "agency": "Department of the Army",
@@ -838,16 +749,16 @@
         "count": 1
       },
       {
+        "agency": "Missile Defense Agency",
+        "department": "Department of Defense",
+        "total": 3709416,
+        "count": 6
+      },
+      {
         "agency": "Defense Contract Management Agency",
         "department": "Department of Defense",
         "total": 3275640,
         "count": 2
-      },
-      {
-        "agency": "Missile Defense Agency",
-        "department": "Department of Defense",
-        "total": 2692843,
-        "count": 5
       }
     ],
     "signedAs": [
@@ -899,6 +810,95 @@
         "description": "This contract is for nanoracks, llc, hereinafter referred to as \"nanoracks\", to administer the NASA high school students united with NASA to create hardware (HUNCH) program. These services will be pro",
         "date": "2026-10-08",
         "url": "https://www.usaspending.gov/award/CONT_AWD_80JSC027F0007_8000_80JSC027D0001_8000"
+      }
+    ],
+    "lastUpdated": "2026-12-30"
+  },
+  {
+    "company": "Archer Aviation",
+    "totalGovValue": "$324M+",
+    "contractCount": 41,
+    "agencies": [
+      "Department of Defense",
+      "Department of Homeland Security"
+    ],
+    "total": 324560012,
+    "buyers": [
+      {
+        "agency": "Department of the Navy",
+        "department": "Department of Defense",
+        "total": 167954848,
+        "count": 36
+      },
+      {
+        "agency": "U.S. Coast Guard",
+        "department": "Department of Homeland Security",
+        "total": 96144711,
+        "count": 1
+      },
+      {
+        "agency": "U.S. Special Operations Command",
+        "department": "Department of Defense",
+        "total": 55574722,
+        "count": 1
+      },
+      {
+        "agency": "Department of the Air Force",
+        "department": "Department of Defense",
+        "total": 4428073,
+        "count": 1
+      },
+      {
+        "agency": "Department of the Army",
+        "department": "Department of Defense",
+        "total": 457659,
+        "count": 2
+      }
+    ],
+    "signedAs": [
+      "Insitu",
+      "Wisk Aero"
+    ],
+    "largest": [
+      {
+        "amount": 96144710.58,
+        "signedAs": "Insitu",
+        "agency": "U.S. Coast Guard",
+        "description": "Install national security cutters (NSC) with unmanned aviation system (UAS) capability",
+        "date": "2018-06-06",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_70Z02318C2DAU0400_7008_-NONE-_-NONE-"
+      },
+      {
+        "amount": 55574721.64,
+        "signedAs": "Insitu",
+        "agency": "U.S. Special Operations Command",
+        "description": "Award of hero 4 site",
+        "date": "2022-09-29",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_H9240822F0012_9700_H9240820D0004_9700"
+      },
+      {
+        "amount": 23155608.0,
+        "signedAs": "Insitu",
+        "agency": "Department of the Navy",
+        "description": "Maritime sea vessel (MSV 2.0) follow-on",
+        "date": "2022-03-12",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_N0001922F0957_9700_N0001921G0007_9700"
+      },
+      {
+        "amount": 19757957.68,
+        "signedAs": "Insitu",
+        "agency": "Department of the Navy",
+        "description": "Rq-21a air vehicles, training, support equipment, and spares",
+        "date": "2023-04-01",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_N0001923F0319_9700_N0001922D0038_9700"
+      },
+      {
+        "amount": 19129000.0,
+        "signedAs": "Insitu",
+        "agency": "Department of the Navy",
+        "description": "UAS ISR services for surflant",
+        "date": "2025-09-25",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_N0001925F0933_9700_N0001921G0007_9700"
       }
     ],
     "lastUpdated": "2026-12-30"
@@ -1260,19 +1260,19 @@
   },
   {
     "company": "IonQ",
-    "totalGovValue": "$158M+",
+    "totalGovValue": "$159M+",
     "contractCount": 27,
     "agencies": [
       "Department of Defense",
       "Department of Commerce",
       "National Aeronautics and Space Administration"
     ],
-    "total": 158576276,
+    "total": 159383218,
     "buyers": [
       {
         "agency": "Department of the Air Force",
         "department": "Department of Defense",
-        "total": 119017973,
+        "total": 119824915,
         "count": 12
       },
       {
@@ -1330,7 +1330,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA701420F0205_9700_FA830720G0049_9700"
       },
       {
-        "amount": 26798539.78,
+        "amount": 27605481.34,
         "signedAs": "Seed Innovations",
         "agency": "Department of the Air Force",
         "description": "Abms CBC2 platform development support services",
@@ -1774,82 +1774,13 @@
     "lastUpdated": "2026-12-30"
   },
   {
-    "company": "Firestorm Labs",
-    "totalGovValue": "$54M+",
-    "contractCount": 14,
-    "agencies": [
-      "Department of Defense"
-    ],
-    "total": 54400970,
-    "buyers": [
-      {
-        "agency": "Department of the Air Force",
-        "department": "Department of Defense",
-        "total": 51114750,
-        "count": 12
-      },
-      {
-        "agency": "Department of the Army",
-        "department": "Department of Defense",
-        "total": 3286219,
-        "count": 2
-      }
-    ],
-    "signedAs": [
-      ""
-    ],
-    "largest": [
-      {
-        "amount": 18756584.0,
-        "signedAs": "",
-        "agency": "Department of the Air Force",
-        "description": "Firestorm expeditionary manufacturing cell (XCELL)",
-        "date": "2025-10-22",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_FA862926CB001_9700_-NONE-_-NONE-"
-      },
-      {
-        "amount": 6637500.0,
-        "signedAs": "",
-        "agency": "Department of the Air Force",
-        "description": "SOCPAC",
-        "date": "2026-04-03",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_FA228026F0010_9700_FA873025DB001_9700"
-      },
-      {
-        "amount": 4993750.0,
-        "signedAs": "",
-        "agency": "Department of the Air Force",
-        "description": "SOCPAC task order 3",
-        "date": "2026-01-29",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_FA228026F0005_9700_FA873025DB001_9700"
-      },
-      {
-        "amount": 4993750.0,
-        "signedAs": "",
-        "agency": "Department of the Air Force",
-        "description": "SBIR phase III idiq- decentralized- 1-integration of the tempest UAS into AFWERX prime proving ground research and development efforts to support of a2e 2- babbage flock and hale cluster 3-support of",
-        "date": "2026-02-01",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_FA228026F0004_9700_FA873025DB001_9700"
-      },
-      {
-        "amount": 4983750.0,
-        "signedAs": "",
-        "agency": "Department of the Air Force",
-        "description": "SOCPAC",
-        "date": "2026-03-04",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_FA228026F0007_9700_FA873025DB001_9700"
-      }
-    ],
-    "lastUpdated": "2026-12-30"
-  },
-  {
     "company": "Onebrief",
-    "totalGovValue": "$37M+",
-    "contractCount": 14,
+    "totalGovValue": "$38M+",
+    "contractCount": 15,
     "agencies": [
       "Department of Defense"
     ],
-    "total": 37842346,
+    "total": 38442346,
     "buyers": [
       {
         "agency": "Department of the Army",
@@ -1860,8 +1791,8 @@
       {
         "agency": "Department of the Air Force",
         "department": "Department of Defense",
-        "total": 13900000,
-        "count": 3
+        "total": 14500000,
+        "count": 4
       },
       {
         "agency": "Department of the Navy",
@@ -1931,6 +1862,158 @@
         "description": "Onebrief software license for acc",
         "date": "2025-12-23",
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA440726P0006_9700_-NONE-_-NONE-"
+      }
+    ],
+    "lastUpdated": "2026-12-30"
+  },
+  {
+    "company": "Shield AI",
+    "totalGovValue": "$75M+",
+    "contractCount": 14,
+    "agencies": [
+      "Department of Homeland Security",
+      "Department of Defense"
+    ],
+    "total": 75676147,
+    "buyers": [
+      {
+        "agency": "U.S. Coast Guard",
+        "department": "Department of Homeland Security",
+        "total": 50102565,
+        "count": 9
+      },
+      {
+        "agency": "Department of the Navy",
+        "department": "Department of Defense",
+        "total": 23555203,
+        "count": 3
+      },
+      {
+        "agency": "Defense Contract Management Agency",
+        "department": "Department of Defense",
+        "total": 2017879,
+        "count": 1
+      },
+      {
+        "agency": "Missile Defense Agency",
+        "department": "Department of Defense",
+        "total": 500,
+        "count": 1
+      }
+    ],
+    "signedAs": [
+      "",
+      "Heron Systems"
+    ],
+    "largest": [
+      {
+        "amount": 16033703.0,
+        "signedAs": "",
+        "agency": "U.S. Coast Guard",
+        "description": "Vbat shore based services. Task order for Puerto Rico.",
+        "date": "2026-02-27",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_70Z02326F93130005_7008_70Z02324D93130001_7008"
+      },
+      {
+        "amount": 11564476.15,
+        "signedAs": "",
+        "agency": "Department of the Navy",
+        "description": "V-bat VTOL unmanned aircraft",
+        "date": "2025-09-03",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_N0001925F0971_9700_FA865621DA045_9700"
+      },
+      {
+        "amount": 9131719.0,
+        "signedAs": "",
+        "agency": "Department of the Navy",
+        "description": "Procurement of the initial air vehicles (AVS), payloads, spares, support equipment, and training and program management services in support of air program management office (air pmo) armenia FMS case",
+        "date": "2026-09-30",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_N0001926F1062_9700_FA865621DA045_9700"
+      },
+      {
+        "amount": 8440414.45,
+        "signedAs": "",
+        "agency": "U.S. Coast Guard",
+        "description": "Task order for MR-UAS Guam shore expansion.",
+        "date": "2026-05-27",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_70Z02326F93130008_7008_70Z02324D93130001_7008"
+      },
+      {
+        "amount": 5891843.0,
+        "signedAs": "",
+        "agency": "U.S. Coast Guard",
+        "description": "To#3 for shore-based vbat deployments",
+        "date": "2025-10-01",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_70Z02325F93130002_7008_70Z02324D93130001_7008"
+      }
+    ],
+    "lastUpdated": "2026-12-30"
+  },
+  {
+    "company": "Firestorm Labs",
+    "totalGovValue": "$54M+",
+    "contractCount": 14,
+    "agencies": [
+      "Department of Defense"
+    ],
+    "total": 54400970,
+    "buyers": [
+      {
+        "agency": "Department of the Air Force",
+        "department": "Department of Defense",
+        "total": 51114750,
+        "count": 12
+      },
+      {
+        "agency": "Department of the Army",
+        "department": "Department of Defense",
+        "total": 3286219,
+        "count": 2
+      }
+    ],
+    "signedAs": [
+      ""
+    ],
+    "largest": [
+      {
+        "amount": 18756584.0,
+        "signedAs": "",
+        "agency": "Department of the Air Force",
+        "description": "Firestorm expeditionary manufacturing cell (XCELL)",
+        "date": "2025-10-22",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA862926CB001_9700_-NONE-_-NONE-"
+      },
+      {
+        "amount": 6637500.0,
+        "signedAs": "",
+        "agency": "Department of the Air Force",
+        "description": "SOCPAC",
+        "date": "2026-04-03",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA228026F0010_9700_FA873025DB001_9700"
+      },
+      {
+        "amount": 4993750.0,
+        "signedAs": "",
+        "agency": "Department of the Air Force",
+        "description": "SOCPAC task order 3",
+        "date": "2026-01-29",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA228026F0005_9700_FA873025DB001_9700"
+      },
+      {
+        "amount": 4993750.0,
+        "signedAs": "",
+        "agency": "Department of the Air Force",
+        "description": "SBIR phase III idiq- decentralized- 1-integration of the tempest UAS into AFWERX prime proving ground research and development efforts to support of a2e 2- babbage flock and hale cluster 3-support of",
+        "date": "2026-02-01",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA228026F0004_9700_FA873025DB001_9700"
+      },
+      {
+        "amount": 4983750.0,
+        "signedAs": "",
+        "agency": "Department of the Air Force",
+        "description": "SOCPAC",
+        "date": "2026-03-04",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA228026F0007_9700_FA873025DB001_9700"
       }
     ],
     "lastUpdated": "2026-12-30"
@@ -2028,89 +2111,6 @@
         "description": "Task order 1 for ground station as a service for cosmic-2 in west Africa",
         "date": "2022-07-01",
         "url": "https://www.usaspending.gov/award/CONT_AWD_1332KP22FNEEO0018_1330_1332KP22DNEEO0001_1330"
-      }
-    ],
-    "lastUpdated": "2026-12-30"
-  },
-  {
-    "company": "Shield AI",
-    "totalGovValue": "$66M+",
-    "contractCount": 13,
-    "agencies": [
-      "Department of Homeland Security",
-      "Department of Defense"
-    ],
-    "total": 66544428,
-    "buyers": [
-      {
-        "agency": "U.S. Coast Guard",
-        "department": "Department of Homeland Security",
-        "total": 50102565,
-        "count": 9
-      },
-      {
-        "agency": "Department of the Navy",
-        "department": "Department of Defense",
-        "total": 14423484,
-        "count": 2
-      },
-      {
-        "agency": "Defense Contract Management Agency",
-        "department": "Department of Defense",
-        "total": 2017879,
-        "count": 1
-      },
-      {
-        "agency": "Missile Defense Agency",
-        "department": "Department of Defense",
-        "total": 500,
-        "count": 1
-      }
-    ],
-    "signedAs": [
-      "",
-      "Heron Systems"
-    ],
-    "largest": [
-      {
-        "amount": 16033703.0,
-        "signedAs": "",
-        "agency": "U.S. Coast Guard",
-        "description": "Vbat shore based services. Task order for Puerto Rico.",
-        "date": "2026-02-27",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_70Z02326F93130005_7008_70Z02324D93130001_7008"
-      },
-      {
-        "amount": 11564476.15,
-        "signedAs": "",
-        "agency": "Department of the Navy",
-        "description": "V-bat VTOL unmanned aircraft",
-        "date": "2025-09-03",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_N0001925F0971_9700_FA865621DA045_9700"
-      },
-      {
-        "amount": 8440414.45,
-        "signedAs": "",
-        "agency": "U.S. Coast Guard",
-        "description": "Task order for MR-UAS Guam shore expansion.",
-        "date": "2026-05-27",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_70Z02326F93130008_7008_70Z02324D93130001_7008"
-      },
-      {
-        "amount": 5891843.0,
-        "signedAs": "",
-        "agency": "U.S. Coast Guard",
-        "description": "To#3 for shore-based vbat deployments",
-        "date": "2025-10-01",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_70Z02325F93130002_7008_70Z02324D93130001_7008"
-      },
-      {
-        "amount": 5158621.1,
-        "signedAs": "",
-        "agency": "U.S. Coast Guard",
-        "description": "Deployments and de-installation (san clemente island) shut down.",
-        "date": "2026-10-30",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_70ZA0127F93130001_7008_70Z02324D93130001_7008"
       }
     ],
     "lastUpdated": "2026-12-30"
@@ -3577,7 +3577,7 @@
         "signedAs": "",
         "agency": "Department of the Air Force",
         "description": "Spacecraft stability requirements and image resolution for x-ray payloads.",
-        "date": "2026-09-16",
+        "date": "2026-09-18",
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA230426C0031_9700_-NONE-_-NONE-"
       },
       {
@@ -4108,6 +4108,82 @@
     "lastUpdated": "2026-12-30"
   },
   {
+    "company": "Katalyst Space",
+    "totalGovValue": "$36M+",
+    "contractCount": 6,
+    "agencies": [
+      "National Aeronautics and Space Administration",
+      "Department of Defense"
+    ],
+    "total": 36415644,
+    "buyers": [
+      {
+        "agency": "National Aeronautics and Space Administration",
+        "department": "National Aeronautics and Space Administration",
+        "total": 29286960,
+        "count": 2
+      },
+      {
+        "agency": "Department of the Air Force",
+        "department": "Department of Defense",
+        "total": 7128184,
+        "count": 3
+      },
+      {
+        "agency": "Missile Defense Agency",
+        "department": "Department of Defense",
+        "total": 500,
+        "count": 1
+      }
+    ],
+    "signedAs": [
+      ""
+    ],
+    "largest": [
+      {
+        "amount": 29036960.0,
+        "signedAs": "",
+        "agency": "National Aeronautics and Space Administration",
+        "description": "SBIR phase III - 80nssc25c0510 - swift salvo",
+        "date": "2025-09-19",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC25C0510_8000_-NONE-_-NONE-"
+      },
+      {
+        "amount": 4000000.0,
+        "signedAs": "",
+        "agency": "Department of the Air Force",
+        "description": "Katalyst Space SBIR phase II TACFI: design, build, integrate, and test a prototype fuel delivery system for refueling spacecraft in orbit, including requirements development, design reviews, and final",
+        "date": "2026-09-30",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA881126CB002_9700_-NONE-_-NONE-"
+      },
+      {
+        "amount": 1899020.91,
+        "signedAs": "",
+        "agency": "Department of the Air Force",
+        "description": "The space force requires the ability to relocate our assets from contested areas to positions where they can be part of the solution, as our conflicts will be dynamic, and our adversaries will also ad",
+        "date": "2025-05-30",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA254125CB042_9700_-NONE-_-NONE-"
+      },
+      {
+        "amount": 1229163.0,
+        "signedAs": "",
+        "agency": "Department of the Air Force",
+        "description": "Evolved propellant transfer interface - high pressure propellant capable",
+        "date": "2024-08-28",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA864924P1028_9700_-NONE-_-NONE-"
+      },
+      {
+        "amount": 250000.0,
+        "signedAs": "",
+        "agency": "National Aeronautics and Space Administration",
+        "description": "SBIR phase III - lro repositioning baseline phase",
+        "date": "2026-08-17",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC26C0423_8000_-NONE-_-NONE-"
+      }
+    ],
+    "lastUpdated": "2026-12-30"
+  },
+  {
     "company": "Umbra",
     "totalGovValue": "$4M+",
     "contractCount": 6,
@@ -4342,12 +4418,12 @@
     "agencies": [
       "Department of Defense"
     ],
-    "total": 28310297,
+    "total": 28705994,
     "buyers": [
       {
         "agency": "Department of the Air Force",
         "department": "Department of Defense",
-        "total": 25268153,
+        "total": 25663850,
         "count": 4
       },
       {
@@ -4368,7 +4444,7 @@
     ],
     "largest": [
       {
-        "amount": 20047003.16,
+        "amount": 20442700.28,
         "signedAs": "",
         "agency": "Department of the Air Force",
         "description": "Storable rocket engine for hypersonic applications",
@@ -5010,82 +5086,6 @@
         "description": "Embedded entrepreneur initiative for (EEI) - cerberus: commercializing erbium emitters for robust ultrafast systems",
         "date": "2026-09-04",
         "url": "https://www.usaspending.gov/award/CONT_AWD_HR001126CE088_9700_-NONE-_-NONE-"
-      }
-    ],
-    "lastUpdated": "2026-12-30"
-  },
-  {
-    "company": "Katalyst Space",
-    "totalGovValue": "$32M+",
-    "contractCount": 5,
-    "agencies": [
-      "National Aeronautics and Space Administration",
-      "Department of Defense"
-    ],
-    "total": 32415644,
-    "buyers": [
-      {
-        "agency": "National Aeronautics and Space Administration",
-        "department": "National Aeronautics and Space Administration",
-        "total": 29286960,
-        "count": 2
-      },
-      {
-        "agency": "Department of the Air Force",
-        "department": "Department of Defense",
-        "total": 3128184,
-        "count": 2
-      },
-      {
-        "agency": "Missile Defense Agency",
-        "department": "Department of Defense",
-        "total": 500,
-        "count": 1
-      }
-    ],
-    "signedAs": [
-      ""
-    ],
-    "largest": [
-      {
-        "amount": 29036960.0,
-        "signedAs": "",
-        "agency": "National Aeronautics and Space Administration",
-        "description": "SBIR phase III - 80nssc25c0510 - swift salvo",
-        "date": "2025-09-19",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC25C0510_8000_-NONE-_-NONE-"
-      },
-      {
-        "amount": 1899020.91,
-        "signedAs": "",
-        "agency": "Department of the Air Force",
-        "description": "The space force requires the ability to relocate our assets from contested areas to positions where they can be part of the solution, as our conflicts will be dynamic, and our adversaries will also ad",
-        "date": "2025-05-30",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_FA254125CB042_9700_-NONE-_-NONE-"
-      },
-      {
-        "amount": 1229163.0,
-        "signedAs": "",
-        "agency": "Department of the Air Force",
-        "description": "Evolved propellant transfer interface - high pressure propellant capable",
-        "date": "2024-08-28",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_FA864924P1028_9700_-NONE-_-NONE-"
-      },
-      {
-        "amount": 250000.0,
-        "signedAs": "",
-        "agency": "National Aeronautics and Space Administration",
-        "description": "SBIR phase III - lro repositioning baseline phase",
-        "date": "2026-08-17",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC26C0423_8000_-NONE-_-NONE-"
-      },
-      {
-        "amount": 500.0,
-        "signedAs": "",
-        "agency": "Missile Defense Agency",
-        "description": "Scalable homeland innovative enterprise layered defense (SHIELD) initial order.",
-        "date": "2025-12-29",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FF068_9700_HQ085926DE823_9700"
       }
     ],
     "lastUpdated": "2026-12-30"
@@ -6029,6 +6029,95 @@
     "lastUpdated": "2026-12-30"
   },
   {
+    "company": "RaySecur",
+    "totalGovValue": "$1M+",
+    "contractCount": 5,
+    "agencies": [
+      "Department of Homeland Security",
+      "Department of Defense",
+      "Department of Justice"
+    ],
+    "total": 1836020,
+    "buyers": [
+      {
+        "agency": "Transportation Security Administration",
+        "department": "Department of Homeland Security",
+        "total": 1566739,
+        "count": 1
+      },
+      {
+        "agency": "Department of the Army",
+        "department": "Department of Defense",
+        "total": 85938,
+        "count": 1
+      },
+      {
+        "agency": "U.S. Immigration and Customs Enforcement",
+        "department": "Department of Homeland Security",
+        "total": 77098,
+        "count": 1
+      },
+      {
+        "agency": "Department of the Air Force",
+        "department": "Department of Defense",
+        "total": 72599,
+        "count": 1
+      },
+      {
+        "agency": "Federal Prison System / Bureau of Prisons",
+        "department": "Department of Justice",
+        "total": 33645,
+        "count": 1
+      }
+    ],
+    "signedAs": [
+      ""
+    ],
+    "largest": [
+      {
+        "amount": 1566739.0,
+        "signedAs": "",
+        "agency": "Transportation Security Administration",
+        "description": "Tsas alarm resolution initiative to develop a terahertz handheld secondary screener enabling precise, non-invasive secondary screening using terahertz imaging to detect concealed threats on-person.",
+        "date": "2026-09-30",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_70T04026C7573N006_7013_-NONE-_-NONE-"
+      },
+      {
+        "amount": 85938.03,
+        "signedAs": "",
+        "agency": "Department of the Army",
+        "description": "Mail security xray machine. Dimensions of scanner can be between 13 l x 5 w x 13.5 h to 36 l x 24 w. Training material for students and instructor.",
+        "date": "2026-09-18",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_W912JB26PA031_9700_-NONE-_-NONE-"
+      },
+      {
+        "amount": 77098.37,
+        "signedAs": "",
+        "agency": "U.S. Immigration and Customs Enforcement",
+        "description": "RaySecur mail scanner model ms300-t2-ms300-p-q1 for installation at buffalo federal detention facility (BFDF), batavia, NY.",
+        "date": "2024-01-10",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_70CDCR24FR0000016_7012_47QSWA20D00A9_4732"
+      },
+      {
+        "amount": 72599.13,
+        "signedAs": "",
+        "agency": "Department of the Air Force",
+        "description": "All in one mailroom scanner",
+        "date": "2023-10-15",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA875123P0038_9700_-NONE-_-NONE-"
+      },
+      {
+        "amount": 33645.36,
+        "signedAs": "",
+        "agency": "Federal Prison System / Bureau of Prisons",
+        "description": "FY26 mailsecur maintenance\\npop: 9/21/2026 - 9/20/2027",
+        "date": "2026-09-21",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_15BPCC26F00000147_1540_47QSWA20D00A9_4732"
+      }
+    ],
+    "lastUpdated": "2026-12-30"
+  },
+  {
     "company": "ANRA Technologies",
     "totalGovValue": "$2M+",
     "contractCount": 5,
@@ -6879,6 +6968,135 @@
     "lastUpdated": "2026-12-30"
   },
   {
+    "company": "Red 6",
+    "totalGovValue": "$31M+",
+    "contractCount": 4,
+    "agencies": [
+      "Department of Defense",
+      "General Services Administration"
+    ],
+    "total": 31958996,
+    "buyers": [
+      {
+        "agency": "Department of the Air Force",
+        "department": "Department of Defense",
+        "total": 20460332,
+        "count": 1
+      },
+      {
+        "agency": "Federal Acquisition Service",
+        "department": "General Services Administration",
+        "total": 10210297,
+        "count": 2
+      },
+      {
+        "agency": "Department of the Navy",
+        "department": "Department of Defense",
+        "total": 1288366,
+        "count": 1
+      }
+    ],
+    "signedAs": [
+      "Red Six Aerospace"
+    ],
+    "largest": [
+      {
+        "amount": 20460332.19,
+        "signedAs": "Red Six Aerospace",
+        "agency": "Department of the Air Force",
+        "description": "Project: augmented reality for aircrew and special teams (ARFAST) development and integration",
+        "date": "2024-11-04",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA002125C0001_9700_-NONE-_-NONE-"
+      },
+      {
+        "amount": 7895130.48,
+        "signedAs": "Red Six Aerospace",
+        "agency": "Federal Acquisition Service",
+        "description": "This is a SBIR phase iiired6 task order in support of the air force, under the sbiir RED6 base IDIQ contract, stemming from previous RED6 SBIR phase i & II contracts. The purpose is to award task orde",
+        "date": "2025-07-28",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_47QFCA25F0025_4732_47QFCA21D0003_4732"
+      },
+      {
+        "amount": 2315167.0,
+        "signedAs": "Red Six Aerospace",
+        "agency": "Federal Acquisition Service",
+        "description": "RED6 task order 5 (TO5) united states air force (USAF) f16 special programs office (SPO) system requirements review (SRR)",
+        "date": "2026-12-28",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_47QFCA27F0009_4732_47QFCA21D0003_4732"
+      },
+      {
+        "amount": 1288366.0,
+        "signedAs": "Red Six Aerospace",
+        "agency": "Department of the Navy",
+        "description": "SBIR phase II",
+        "date": "2024-07-31",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_N6833524C0227_9700_-NONE-_-NONE-"
+      }
+    ],
+    "lastUpdated": "2026-12-30"
+  },
+  {
+    "company": "Windborne",
+    "totalGovValue": "$9M+",
+    "contractCount": 4,
+    "agencies": [
+      "Department of Defense"
+    ],
+    "total": 9639507,
+    "buyers": [
+      {
+        "agency": "Department of the Air Force",
+        "department": "Department of Defense",
+        "total": 8895083,
+        "count": 3
+      },
+      {
+        "agency": "Department of the Navy",
+        "department": "Department of Defense",
+        "total": 744424,
+        "count": 1
+      }
+    ],
+    "signedAs": [
+      ""
+    ],
+    "largest": [
+      {
+        "amount": 5999995.0,
+        "signedAs": "",
+        "agency": "Department of the Air Force",
+        "description": "Windborne",
+        "date": "2025-09-29",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA233025CB008_9700_-NONE-_-NONE-"
+      },
+      {
+        "amount": 1702778.28,
+        "signedAs": "",
+        "agency": "Department of the Air Force",
+        "description": "The purpose of thus modification is to place the CWDP Windborne IDIQ first task order off of aflcmc Windborne IDIQ contract no. Fa233026db004",
+        "date": "2026-09-30",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA233026FB037_9700_FA233026DB004_9700"
+      },
+      {
+        "amount": 1192310.0,
+        "signedAs": "",
+        "agency": "Department of the Air Force",
+        "description": "In-theatre numerical weather prediction with deep learning-powered edge computing",
+        "date": "2024-08-07",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA864924P1065_9700_-NONE-_-NONE-"
+      },
+      {
+        "amount": 744424.0,
+        "signedAs": "",
+        "agency": "Department of the Navy",
+        "description": "SBIR phase II",
+        "date": "2026-03-31",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_N6833526C0221_9700_-NONE-_-NONE-"
+      }
+    ],
+    "lastUpdated": "2026-12-30"
+  },
+  {
     "company": "Vulcan Elements",
     "totalGovValue": "$4M+",
     "contractCount": 4,
@@ -7266,81 +7484,6 @@
         "description": "Scalable homeland innovative enterprise layered defense (SHIELD) initial order.",
         "date": "2025-12-29",
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FE454_9700_HQ085926DF855_9700"
-      }
-    ],
-    "lastUpdated": "2026-12-30"
-  },
-  {
-    "company": "RaySecur",
-    "totalGovValue": "$1M+",
-    "contractCount": 4,
-    "agencies": [
-      "Department of Homeland Security",
-      "Department of Defense",
-      "Department of Justice"
-    ],
-    "total": 1758922,
-    "buyers": [
-      {
-        "agency": "Transportation Security Administration",
-        "department": "Department of Homeland Security",
-        "total": 1566739,
-        "count": 1
-      },
-      {
-        "agency": "Department of the Army",
-        "department": "Department of Defense",
-        "total": 85938,
-        "count": 1
-      },
-      {
-        "agency": "Department of the Air Force",
-        "department": "Department of Defense",
-        "total": 72599,
-        "count": 1
-      },
-      {
-        "agency": "Federal Prison System / Bureau of Prisons",
-        "department": "Department of Justice",
-        "total": 33645,
-        "count": 1
-      }
-    ],
-    "signedAs": [
-      ""
-    ],
-    "largest": [
-      {
-        "amount": 1566739.0,
-        "signedAs": "",
-        "agency": "Transportation Security Administration",
-        "description": "Tsas alarm resolution initiative to develop a terahertz handheld secondary screener enabling precise, non-invasive secondary screening using terahertz imaging to detect concealed threats on-person.",
-        "date": "2026-09-30",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_70T04026C7573N006_7013_-NONE-_-NONE-"
-      },
-      {
-        "amount": 85938.03,
-        "signedAs": "",
-        "agency": "Department of the Army",
-        "description": "Mail security xray machine. Dimensions of scanner can be between 13 l x 5 w x 13.5 h to 36 l x 24 w. Training material for students and instructor.",
-        "date": "2026-09-18",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_W912JB26PA031_9700_-NONE-_-NONE-"
-      },
-      {
-        "amount": 72599.13,
-        "signedAs": "",
-        "agency": "Department of the Air Force",
-        "description": "All in one mailroom scanner",
-        "date": "2023-10-15",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_FA875123P0038_9700_-NONE-_-NONE-"
-      },
-      {
-        "amount": 33645.36,
-        "signedAs": "",
-        "agency": "Federal Prison System / Bureau of Prisons",
-        "description": "FY26 mailsecur maintenance\\npop: 9/21/2026 - 9/20/2027",
-        "date": "2026-09-21",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_15BPCC26F00000147_1540_47QSWA20D00A9_4732"
       }
     ],
     "lastUpdated": "2026-12-30"
@@ -8267,61 +8410,55 @@
     "lastUpdated": "2026-12-30"
   },
   {
-    "company": "Red 6",
-    "totalGovValue": "$29M+",
+    "company": "Ouster",
+    "totalGovValue": "$126K",
     "contractCount": 3,
     "agencies": [
-      "Department of Defense",
-      "General Services Administration"
+      "National Aeronautics and Space Administration",
+      "Department of Defense"
     ],
-    "total": 29643829,
+    "total": 125760,
     "buyers": [
       {
-        "agency": "Department of the Air Force",
-        "department": "Department of Defense",
-        "total": 20460332,
-        "count": 1
+        "agency": "National Aeronautics and Space Administration",
+        "department": "National Aeronautics and Space Administration",
+        "total": 125760,
+        "count": 2
       },
       {
-        "agency": "Federal Acquisition Service",
-        "department": "General Services Administration",
-        "total": 7895130,
-        "count": 1
-      },
-      {
-        "agency": "Department of the Navy",
+        "agency": "Department of the Army",
         "department": "Department of Defense",
-        "total": 1288366,
+        "total": 0,
         "count": 1
       }
     ],
     "signedAs": [
-      "Red Six Aerospace"
+      ""
     ],
     "largest": [
       {
-        "amount": 20460332.19,
-        "signedAs": "Red Six Aerospace",
-        "agency": "Department of the Air Force",
-        "description": "Project: augmented reality for aircrew and special teams (ARFAST) development and integration",
-        "date": "2024-11-04",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_FA002125C0001_9700_-NONE-_-NONE-"
+        "amount": 107170.0,
+        "signedAs": "",
+        "agency": "National Aeronautics and Space Administration",
+        "description": "Light detection and ranging sensor",
+        "date": "2026-12-28",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC27P0444_8000_-NONE-_-NONE-"
       },
       {
-        "amount": 7895130.48,
-        "signedAs": "Red Six Aerospace",
-        "agency": "Federal Acquisition Service",
-        "description": "This is a SBIR phase iiired6 task order in support of the air force, under the sbiir RED6 base IDIQ contract, stemming from previous RED6 SBIR phase i & II contracts. The purpose is to award task orde",
-        "date": "2025-07-28",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_47QFCA25F0025_4732_47QFCA21D0003_4732"
+        "amount": 18590.0,
+        "signedAs": "",
+        "agency": "National Aeronautics and Space Administration",
+        "description": "Shelf light detection and ranging sensor",
+        "date": "2026-10-15",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC27P0050_8000_-NONE-_-NONE-"
       },
       {
-        "amount": 1288366.0,
-        "signedAs": "Red Six Aerospace",
-        "agency": "Department of the Navy",
-        "description": "SBIR phase II",
-        "date": "2024-07-31",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_N6833524C0227_9700_-NONE-_-NONE-"
+        "amount": 0,
+        "signedAs": "",
+        "agency": "Department of the Army",
+        "description": "The contractor shall provide digital LIDAR sensors.",
+        "date": "2026-03-04",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_W912HZ26PA026_9700_-NONE-_-NONE-"
       }
     ],
     "lastUpdated": "2026-12-30"
@@ -8375,59 +8512,6 @@
         "description": "Scalable homeland innovative enterprise layered defense (SHIELD) initial order.",
         "date": "2025-12-29",
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FE654_9700_HQ085926DF524_9700"
-      }
-    ],
-    "lastUpdated": "2026-12-30"
-  },
-  {
-    "company": "Windborne",
-    "totalGovValue": "$7M+",
-    "contractCount": 3,
-    "agencies": [
-      "Department of Defense"
-    ],
-    "total": 7936729,
-    "buyers": [
-      {
-        "agency": "Department of the Air Force",
-        "department": "Department of Defense",
-        "total": 7192305,
-        "count": 2
-      },
-      {
-        "agency": "Department of the Navy",
-        "department": "Department of Defense",
-        "total": 744424,
-        "count": 1
-      }
-    ],
-    "signedAs": [
-      ""
-    ],
-    "largest": [
-      {
-        "amount": 5999995.0,
-        "signedAs": "",
-        "agency": "Department of the Air Force",
-        "description": "Windborne",
-        "date": "2025-09-29",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_FA233025CB008_9700_-NONE-_-NONE-"
-      },
-      {
-        "amount": 1192310.0,
-        "signedAs": "",
-        "agency": "Department of the Air Force",
-        "description": "In-theatre numerical weather prediction with deep learning-powered edge computing",
-        "date": "2024-08-07",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_FA864924P1065_9700_-NONE-_-NONE-"
-      },
-      {
-        "amount": 744424.0,
-        "signedAs": "",
-        "agency": "Department of the Navy",
-        "description": "SBIR phase II",
-        "date": "2026-03-31",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_N6833526C0221_9700_-NONE-_-NONE-"
       }
     ],
     "lastUpdated": "2026-12-30"
@@ -8604,7 +8688,7 @@
         "signedAs": "Danti AI",
         "agency": "Department of the Air Force",
         "description": "Mission aware workflows and operational integration",
-        "date": "2026-08-14",
+        "date": "2026-08-12",
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA230426P0002_9700_-NONE-_-NONE-"
       },
       {
@@ -8721,7 +8805,7 @@
         "signedAs": "",
         "agency": "Department of the Air Force",
         "description": "EraDrive artificial intelligence (ERA-AI) for space domain awareness",
-        "date": "2026-09-11",
+        "date": "2026-09-17",
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA230426C0034_9700_-NONE-_-NONE-"
       }
     ],
@@ -9849,52 +9933,6 @@
     "lastUpdated": "2026-12-30"
   },
   {
-    "company": "Ouster",
-    "totalGovValue": "$19K",
-    "contractCount": 2,
-    "agencies": [
-      "National Aeronautics and Space Administration",
-      "Department of Defense"
-    ],
-    "total": 18590,
-    "buyers": [
-      {
-        "agency": "National Aeronautics and Space Administration",
-        "department": "National Aeronautics and Space Administration",
-        "total": 18590,
-        "count": 1
-      },
-      {
-        "agency": "Department of the Army",
-        "department": "Department of Defense",
-        "total": 0,
-        "count": 1
-      }
-    ],
-    "signedAs": [
-      ""
-    ],
-    "largest": [
-      {
-        "amount": 18590.0,
-        "signedAs": "",
-        "agency": "National Aeronautics and Space Administration",
-        "description": "Shelf light detection and ranging sensor",
-        "date": "2026-10-15",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC27P0050_8000_-NONE-_-NONE-"
-      },
-      {
-        "amount": 0,
-        "signedAs": "",
-        "agency": "Department of the Army",
-        "description": "The contractor shall provide digital LIDAR sensors.",
-        "date": "2026-03-04",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_W912HZ26PA026_9700_-NONE-_-NONE-"
-      }
-    ],
-    "lastUpdated": "2026-12-30"
-  },
-  {
     "company": "Chariot Defense",
     "totalGovValue": "$843K",
     "contractCount": 2,
@@ -10052,6 +10090,51 @@
         "description": "This project will provide maintenance, and operations of autonomous tractor capabilities for the malabar annex, patrick SFB.",
         "date": "2024-06-24",
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA252124P0031_9700_-NONE-_-NONE-"
+      }
+    ],
+    "lastUpdated": "2026-12-30"
+  },
+  {
+    "company": "Strider Technologies",
+    "totalGovValue": "$3M+",
+    "contractCount": 2,
+    "agencies": [
+      "Department of Defense"
+    ],
+    "total": 3646545,
+    "buyers": [
+      {
+        "agency": "Department of the Air Force",
+        "department": "Department of Defense",
+        "total": 3354837,
+        "count": 1
+      },
+      {
+        "agency": "Department of the Army",
+        "department": "Department of Defense",
+        "total": 291708,
+        "count": 1
+      }
+    ],
+    "signedAs": [
+      ""
+    ],
+    "largest": [
+      {
+        "amount": 3354836.83,
+        "signedAs": "",
+        "agency": "Department of the Air Force",
+        "description": "Expanded support to saf/CDM office of commercial and economic analysis (OCEA)",
+        "date": "2026-09-30",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA714626C0031_9700_-NONE-_-NONE-"
+      },
+      {
+        "amount": 291707.81,
+        "signedAs": "",
+        "agency": "Department of the Army",
+        "description": "Supply chain intelligence",
+        "date": "2026-05-07",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_W9128Z26CA009_9700_-NONE-_-NONE-"
       }
     ],
     "lastUpdated": "2026-12-30"
@@ -12938,37 +13021,6 @@
         "description": "Seral g-z stewardship irsc - 12363n234024 stanislaus NF, summit rd awarded items: mandatory 1-10, opt 11, 12b(II), 15, 16b(II), 19, and 20b(II) cor: brady mcelroy",
         "date": "2023-09-27",
         "url": "https://www.usaspending.gov/award/CONT_AWD_12363N23C4024_12C2_-NONE-_-NONE-"
-      }
-    ],
-    "lastUpdated": "2026-12-30"
-  },
-  {
-    "company": "Strider Technologies",
-    "totalGovValue": "$292K",
-    "contractCount": 1,
-    "agencies": [
-      "Department of Defense"
-    ],
-    "total": 291708,
-    "buyers": [
-      {
-        "agency": "Department of the Army",
-        "department": "Department of Defense",
-        "total": 291708,
-        "count": 1
-      }
-    ],
-    "signedAs": [
-      ""
-    ],
-    "largest": [
-      {
-        "amount": 291707.81,
-        "signedAs": "",
-        "agency": "Department of the Army",
-        "description": "Supply chain intelligence",
-        "date": "2026-05-07",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_W9128Z26CA009_9700_-NONE-_-NONE-"
       }
     ],
     "lastUpdated": "2026-12-30"
