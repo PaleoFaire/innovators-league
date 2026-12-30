@@ -72,7 +72,7 @@
                         <span class="nav-panel-name">Who is buying</span>
                         <span class="nav-panel-desc">The federal agencies that buy from these companies, and how much.</span>
                     </a>
-                    <div class="nav-panel-foot"><a href="lab.html">Research lab</a> &mdash; the Frontier Index, network graph, portfolio builder and six more tools.</div>
+                    <div class="nav-panel-foot"><a href="lab.html">Research lab</a> &mdash; the network graph, portfolio builder and five more tools.</div>
                 </div>
             </div>
             <div class="nav-group" data-nav-group="new">
@@ -165,10 +165,6 @@
                         <span class="nav-panel-name">Valuations</span>
                         <span class="nav-panel-desc">What each company is worth, with the date and the source, and who is going public.</span>
                     </a>
-                    <a class="nav-panel-item" href="captable.html" data-nav-id="captable">
-                        <span class="nav-panel-name">Cap tables</span>
-                        <span class="nav-panel-desc">Ownership, dilution and investor stakes.</span>
-                    </a>
                     <a class="nav-panel-item" href="listed.html" data-nav-id="listed">
                         <span class="nav-panel-name">Listed companies</span>
                         <span class="nav-panel-desc">The companies here that trade on an exchange, with prices from the last close.</span>
@@ -219,18 +215,16 @@
             <button class="mobile-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
         </div>
     </nav>
-    <script src="nav.js?v=20261230d" defer></script>
+    <script src="nav.js?v=20261230e" defer></script>
     <nav class="page-tabs" aria-label="Research lab"><div><a href="lab.html" aria-current="page">Research lab</a><a href="giants.html">Giants and newcomers</a><a href="pulse.html">Build-Out Pulse</a><a href="research.html">Ask for research</a></div></nav>
 
     <!-- Sticky Section Navigation Sidebar -->
     <nav class="section-nav visible" id="section-nav" aria-label="Page sections">
         <div class="section-nav-inner">
-            <a href="#innovator-scores" class="section-nav-dot" data-section="innovator-scores" title="Frontier Index"><span>Index</span></a>
             <a href="#leaderboard" class="section-nav-dot" data-section="leaderboard" title="Valuation leaderboard"><span>Valuation</span></a>
             <a href="#thesis-collision" class="section-nav-dot" data-section="thesis-collision" title="Who else is building this?"><span>Thesis</span></a>
             <a href="#network-graph" class="section-nav-dot" data-section="network-graph" title="Network graph"><span>Network</span></a>
             <a href="#competitive-battlefield" class="section-nav-dot" data-section="competitive-battlefield" title="Competitive battlefield"><span>Battlefield</span></a>
-            <a href="#trl-rankings" class="section-nav-dot" data-section="trl-rankings" title="Technology readiness"><span>TRL</span></a>
             <a href="#portfolio-builder" class="section-nav-dot" data-section="portfolio-builder" title="Portfolio builder"><span>Portfolio</span></a>
             <a href="#pro-watchlist" class="section-nav-dot" data-section="pro-watchlist" title="Pro watchlist"><span>Watchlist</span></a>
             <a href="#request-for-startups" class="section-nav-dot" data-section="request-for-startups" title="Request for startups"><span>RFS</span></a>
@@ -239,18 +233,16 @@
 
     <header class="page-top" id="top">
         <h1>Research lab</h1>
-        <p>Rankings, graphs and simulators built on the database.</p>
+        <p>A valuation ranking, graphs and simulators built on the database.</p>
     </header>
 
     <section class="lab-index" id="lab-index">
         <div class="container">
             <div class="lab-grid">
-                <a class="lab-card" href="#innovator-scores"><b>Frontier Index</b><span>Our scoring methodology for frontier tech: capital momentum, government traction, technical moat, operator DNA, strategic alignment.</span><em>Rankings</em></a>
                 <a class="lab-card" href="#leaderboard"><b>Valuation leaderboard</b><span>Companies ranked by valuation and by capital efficiency.</span><em>Rankings</em></a>
                 <a class="lab-card" href="#thesis-collision"><b>Who else is building this?</b><span>76 thesis clusters: every company making a similar technical bet, and how their approaches differ.</span><em>Sectors</em></a>
                 <a class="lab-card" href="#network-graph"><b>Network graph</b><span>Investors, founders and board links. Find the degrees of separation between any two names.</span><em>Relationships</em></a>
                 <a class="lab-card" href="#competitive-battlefield"><b>Competitive battlefield</b><span>Which companies compete for the same contracts, investors and talent.</span><em>Relationships</em></a>
-                <a class="lab-card" href="#trl-rankings"><b>Technology readiness</b><span>NASA&rsquo;s 1&ndash;9 scale for how close each technology is to real-world deployment.</span><em>Technology</em></a>
                 <a class="lab-card" href="#portfolio-builder"><b>Portfolio builder</b><span>Build a hypothetical portfolio and run it through 40 geopolitical, technology and economic scenarios.</span><em>Simulators</em></a>
                 <a class="lab-card" href="#pro-watchlist"><b>Pro watchlist</b><span>A kanban for your own pipeline, saved in your browser.</span><em>Simulators</em></a>
                 <a class="lab-card" href="#request-for-startups"><b>Request for startups</b><span>Problems governments, corporations and institutions need solved.</span><em>Opportunities</em></a>
@@ -260,86 +252,6 @@
     </section>
 
     <!-- The tools below moved from the homepage on 15 Oct 2026 — markup unchanged, app.js renders them -->
-<section class="innovator-score-section" id="innovator-scores">
-        <div class="container">
-            <div class="section-header">
-                <p class="section-eyebrow">PROPRIETARY INTELLIGENCE</p>
-                <h2>The Frontier Index&trade;</h2>
-                <p>Our proprietary scoring methodology built for frontier tech — the only index that weights government traction, defense contracts, and geopolitical positioning.</p>
-            </div>
-            <div class="metric-methodology-box world-class">
-                <h4>🎯 Frontier Index™ Methodology (v3.0)</h4>
-                <p class="methodology-tagline">Purpose-built for defense, space, energy, and deep tech. Unlike generic startup scores, we weight what actually matters in frontier markets:</p>
-                <div class="methodology-grid">
-                    <div class="method-dimension momentum">
-                        <div class="method-header">
-                            <span class="method-weight">25%</span>
-                            <span class="method-name">Capital Momentum</span>
-                        </div>
-                        <p>Funding velocity, round size vs. sector median, investor quality tier, time since last raise</p>
-                    </div>
-                    <div class="method-dimension market">
-                        <div class="method-header">
-                            <span class="method-weight">25%</span>
-                            <span class="method-name">Government Traction</span>
-                        </div>
-                        <p>DoD/DoE contracts, SBIR/STTR awards, security clearances, prime contractor relationships</p>
-                    </div>
-                    <div class="method-dimension technology">
-                        <div class="method-header">
-                            <span class="method-weight">20%</span>
-                            <span class="method-name">Technical Moat</span>
-                        </div>
-                        <p>TRL advancement rate, ITAR/export control advantages, deep tech barriers</p>
-                    </div>
-                    <div class="method-dimension team">
-                        <div class="method-header">
-                            <span class="method-weight">15%</span>
-                            <span class="method-name">Operator DNA</span>
-                        </div>
-                        <p>Founder clearance level, defense/gov experience, technical depth, mafia network strength</p>
-                    </div>
-                    <div class="method-dimension geopolitical">
-                        <div class="method-header">
-                            <span class="method-weight">15%</span>
-                            <span class="method-name">Strategic Alignment</span>
-                        </div>
-                        <p>NDAA relevance, allied nation partnerships, critical supply chain position, regulatory tailwinds</p>
-                    </div>
-                </div>
-                <div class="score-tier-legend">
-                    <span class="tier-badge elite">👑 90+ Elite</span>
-                    <span class="tier-badge exceptional">🔥 80-89 Exceptional</span>
-                    <span class="tier-badge strong">⚡ 70-79 Strong</span>
-                    <span class="tier-badge promising">📈 60-69 Emerging</span>
-                </div>
-                <p class="methodology-note">Scores updated weekly. Each assessment includes documented evidence, prior period comparison, and trend analysis.</p>
-            </div>
-            <div class="iscore-methodology">
-                <div class="iscore-dimension-legend">
-                    <span class="iscore-dim" data-dim="capitalMomentum"><span class="iscore-dim-dot" style="background:#FF6B2C"></span>Capital Momentum <small>25%</small></span>
-                    <span class="iscore-dim" data-dim="govTraction"><span class="iscore-dim-dot" style="background:#3b82f6"></span>Gov Traction <small>25%</small></span>
-                    <span class="iscore-dim" data-dim="techMoat"><span class="iscore-dim-dot" style="background:#22c55e"></span>Technical Moat <small>20%</small></span>
-                    <span class="iscore-dim" data-dim="operatorDNA"><span class="iscore-dim-dot" style="background:#8b5cf6"></span>Operator DNA <small>15%</small></span>
-                    <span class="iscore-dim" data-dim="strategicAlignment"><span class="iscore-dim-dot" style="background:#f59e0b"></span>Strategic Align <small>15%</small></span>
-                </div>
-            </div>
-            <div class="iscore-controls">
-                <select id="iscore-sector" class="lb-filter-select">
-                    <option value="all">Sector: All</option>
-                </select>
-                <select id="iscore-tier" class="lb-filter-select">
-                    <option value="all">Tier: All</option>
-                    <option value="elite">Elite (90+)</option>
-                    <option value="strong">Strong (75-89)</option>
-                    <option value="promising">Promising (60-74)</option>
-                    <option value="early">Early (&lt;60)</option>
-                </select>
-            </div>
-            <div class="iscore-grid" id="iscore-grid"></div>
-        </div>
-    </section>
-
 <section class="leaderboard-section" id="leaderboard">
         <div class="container">
             <div class="section-header">
@@ -491,32 +403,6 @@
         </div>
     </section>
 
-
-<section class="trl-section" id="trl-rankings">
-        <div class="container">
-            <div class="section-header">
-                <p class="section-eyebrow">TECHNOLOGY MATURITY</p>
-                <h2>Technology Readiness Levels</h2>
-                <p>NASA's 1-9 scale measuring how close each technology is to real-world deployment. The scores are our own, last done in April 2026.</p>
-            </div>
-            <div class="metric-methodology-box compact">
-                <p><strong>TRL Scale:</strong> 1-3 = Research phase | 4-6 = Development & testing | 7-8 = Demonstration | 9 = Operational at scale. Higher TRL = lower technical risk, but potentially less upside.</p>
-            </div>
-            <div class="trl-legend" id="trl-legend"></div>
-            <div class="trl-controls" id="trl-controls">
-                <select id="trl-sector-filter" class="trl-filter-select">
-                    <option value="all">All Sectors</option>
-                </select>
-                <select id="trl-sort" class="trl-filter-select">
-                    <option value="trl-desc">By TRL (High &rarr; Low)</option>
-                    <option value="trl-asc">By TRL (Low &rarr; High)</option>
-                    <option value="velocity">By Velocity (Fastest)</option>
-                </select>
-            </div>
-            <div class="trl-velocity-stats" id="trl-velocity-stats"></div>
-            <div class="trl-grid" id="trl-grid"></div>
-        </div>
-    </section>
 
 <section class="portfolio-section" id="portfolio-builder">
         <div class="container">
@@ -703,7 +589,7 @@
         <div><h2>Companies</h2><a href="companies.html">Company database</a><a href="companies.html?view=map">Map of every company</a><a href="regions.html">Totals for any region</a><a href="compare.html">Compare companies</a><a href="customers.html">Who is buying</a></div>
         <div><h2>What&rsquo;s New</h2><a href="wire.html">The Wire</a><a href="wire.html?view=map">The Build-Out map</a><a href="rounds.html">Raised</a><a href="radar.html">Radar</a><a href="changes.html">This week&rsquo;s changes</a></div>
         <div><h2>Sectors &amp; Theses</h2><a href="sectors.html">All sectors</a><a href="defense.html">Defense</a><a href="nuclear.html">Nuclear</a><a href="space.html">Space</a><a href="reindustrialize.html">Reindustrialize</a><a href="spacex-alumni.html">SpaceX alumni</a><a href="il30.html">Innovators League 30</a><a href="imagined.html">Who&rsquo;s building it</a></div>
-        <div><h2>Capital</h2><a href="investors.html">Investors</a><a href="investor-intelligence.html">What the big funds are doing</a><a href="valuations.html">Valuations</a><a href="captable.html">Cap tables</a><a href="listed.html">Listed companies</a><a href="exitwatch.html">Exit Watch</a><a href="govradar.html">Government contracts</a></div>
+        <div><h2>Capital</h2><a href="investors.html">Investors</a><a href="investor-intelligence.html">What the big funds are doing</a><a href="valuations.html">Valuations</a><a href="listed.html">Listed companies</a><a href="exitwatch.html">Exit Watch</a><a href="govradar.html">Government contracts</a></div>
         <div><h2>Calendar</h2><a href="calendar.html">Coming up</a><a href="earnings-signals.html">Earnings signals</a><a href="regulatory.html">Regulatory</a></div>
         <div><h2>More</h2><a href="jobs.html">Jobs</a><a href="lab.html">Research lab</a><a href="giants.html">Giants and newcomers</a><a href="pulse.html">Build-Out Pulse</a><a href="research.html">Ask for research</a><a href="press.html">Press kit</a><a href="https://www.rationaloptimistsociety.com">Rational Optimist Society</a></div>
       </nav>
@@ -797,7 +683,7 @@
     <script src="utils.js?v=20261230d"></script>
     <script src="auth.js?v=20260501"></script>
     <script src="votes.js?v=20260501"></script>
-    <script src="data.js?v=20261230d"></script>
+    <script src="data.js?v=20261230e"></script>
     <script src="data/news_signals_auto.js?v=20260501"></script>
     <script src="data/stocks_auto.js?v=20261230d"></script>
     <script src="data/sec_filings_auto.js?v=20261230b"></script>
@@ -811,7 +697,7 @@
     <!-- Open roles per company, as the jobs board read them (used by the company pop-up) -->
     <script src="data/jobs_company_index.js?v=20261230d"></script>
     <script src="data/wire_auto.js?v=20261230d"></script>
-    <script src="app.js?v=20261230d"></script>
+    <script src="app.js?v=20261230e"></script>
     <script src="cookie-consent.js?v=20261230d"></script>
 </body>
 </html>

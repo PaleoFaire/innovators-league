@@ -186,21 +186,6 @@
     "roundCount": 3
   },
   {
-    "company": "Shield AI",
-    "totalRaised": "$2B+",
-    "totalRaisedRaw": 3000.0,
-    "lastRound": "Series H",
-    "lastRoundAmount": "$1B",
-    "lastRoundDate": "2026-11",
-    "valuation": "$28.8B",
-    "leadInvestors": [
-      "Blackstone",
-      "Advent International",
-      "JPMorganChase"
-    ],
-    "roundCount": 3
-  },
-  {
     "company": "Re:Build Manufacturing",
     "totalRaised": "$2.6B+",
     "totalRaisedRaw": 2600.0,
@@ -326,6 +311,21 @@
       "T. Rowe Price"
     ],
     "roundCount": 1
+  },
+  {
+    "company": "Shield AI",
+    "totalRaised": "$2B+",
+    "totalRaisedRaw": 2000.0,
+    "lastRound": "Preferred equity",
+    "lastRoundAmount": "$500M",
+    "lastRoundDate": "2026-03",
+    "valuation": "$12.7B",
+    "leadInvestors": [
+      "Blackstone",
+      "Advent International",
+      "JPMorganChase"
+    ],
+    "roundCount": 2
   },
   {
     "company": "Sierra Space",
@@ -4233,19 +4233,6 @@
     "roundCount": 1
   },
   {
-    "company": "Xynova",
-    "totalRaised": "$100M+",
-    "totalRaisedRaw": 100.0,
-    "lastRound": "Series A extension",
-    "lastRoundAmount": "~$100M",
-    "lastRoundDate": "2026-08",
-    "valuation": "$1B+",
-    "leadInvestors": [
-      "Meituan"
-    ],
-    "roundCount": 1
-  },
-  {
     "company": "ZwitterCo",
     "totalRaised": "~$100M",
     "totalRaisedRaw": 100.0,
@@ -4886,6 +4873,23 @@
     "valuation": "",
     "leadInvestors": [],
     "roundCount": 1
+  },
+  {
+    "company": "Xynova",
+    "totalRaised": "$70M+",
+    "totalRaisedRaw": 70.0,
+    "lastRound": "Series A+",
+    "lastRoundAmount": "~$70M",
+    "lastRoundDate": "2026-07",
+    "valuation": "$1B+",
+    "leadInvestors": [
+      "Meituan",
+      "Li Auto",
+      "CICC Capital",
+      "CICC Investment",
+      "JD.com"
+    ],
+    "roundCount": 3
   },
   {
     "company": "Eagle Wireless",
@@ -6877,7 +6881,7 @@
     "company": "Dawn Aerospace",
     "totalRaised": "$25M",
     "totalRaisedRaw": 25.0,
-    "lastRound": "Funding Round",
+    "lastRound": "Series B",
     "lastRoundAmount": "$25M",
     "lastRoundDate": "2026-06",
     "valuation": "$195M",
@@ -7801,7 +7805,7 @@
     "lastRound": "Seed",
     "lastRoundAmount": "~$6M",
     "lastRoundDate": "2026-11",
-    "valuation": "",
+    "valuation": "$50M",
     "leadInvestors": [
       "Foundamental",
       "TQ Ventures"

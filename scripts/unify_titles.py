@@ -22,7 +22,6 @@ PAGES = {
     "listed.html": ("Listed companies", "The companies in the ROS database that trade on a stock exchange: price, market value, the past year and the next results day."),
     "benchmark.html": ("Founder benchmark", "How one company compares with others like it on hiring, money raised, contracts and milestones."),
     "calendar.html": ("Calendar", "Dates ahead for the companies we track: rocket launches, results days, stock market listings, clinical trials, deadlines on federal rules and industry conferences."),
-    "captable.html": ("Cap tables", "An estimate of who owns what after each funding round, worked out from the rounds on record."),
     "changes.html": ("This week’s changes", "The companies added to the ROS database this week, with status changes, new prices and new money, read from the records each day."),
     "companies.html": ("Company database", "Search every company in the ROS database by sector, place, stage, money raised or investor. See them as a list, cards, a map or a market map, and download any list."),
     "company.html": ("Company", "One company’s founders, money raised, investors, federal contracts, open roles and news, with dates and sources."),

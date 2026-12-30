@@ -26,7 +26,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-NAV_JS_VERSION = "20261230d"
+NAV_JS_VERSION = "20261230e"
 
 # The sign-in service these pages used no longer exists, so the buttons are off.
 # True brings them back on every page (run this script afterwards).
@@ -50,8 +50,8 @@ NAV_GROUPS = [
             ("customers.html", "customers", "Who is buying",
              "The federal agencies that buy from these companies, and how much.", None, None),
         ],
-        "foot": '<a href="lab.html">Research lab</a> &mdash; the Frontier Index, network graph, '
-                'portfolio builder and six more tools.',
+        "foot": '<a href="lab.html">Research lab</a> &mdash; the network graph, '
+                'portfolio builder and five more tools.',
     },
     {
         "id": "new", "label": "What&rsquo;s New",
@@ -99,8 +99,6 @@ NAV_GROUPS = [
              "The rounds each one led, where it came back for more, and the newest names on its page.", None, None),
             ("valuations.html", "valuations", "Valuations",
              "What each company is worth, with the date and the source, and who is going public.", None, None),
-            ("captable.html", "captable", "Cap tables",
-             "Ownership, dilution and investor stakes.", None, None),
             ("listed.html", "listed", "Listed companies",
              "The companies here that trade on an exchange, with prices from the last close.", None, None),
             ("exitwatch.html", "exitwatch", "Exit Watch",

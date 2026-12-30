@@ -50,14 +50,12 @@
       { k: 'Open roles', v: now === null ? '—' : fmt(now), s: c.board ? `${growth === null ? '' : (growth >= 0 ? '+' : '') + fmt(growth) + '% over three months '}${vs(now, med.roles)}` : 'no public job board found' },
       { k: 'Atoms / bits', v: ab === null ? '—' : ab.toFixed(2), s: ab === null ? 'manufacturing vs software titles' : vs(ab, med.atoms_bits) },
       { k: 'Rank in bucket', v: c.rk ? `#${c.rk}` : '—', s: c.rk ? `of ${c.n} ${esc(c.b)} companies with a board, by three-month hiring growth` : `${esc(c.b)} — not ranked without a job board` },
-      { k: 'Pulse score', v: c.sc !== null && c.sc !== undefined ? fmt(c.sc) : '—', s: '0–100: hiring momentum, capital recency, awards, milestones' },
       { k: 'Last capital event', v: c.cap || 'none on record', s: 'deals feed · Form D · VC portfolio pages' },
       { k: 'Last federal award', v: c.con || 'none on record', s: 'USAspending' },
       { k: 'Ladder rung', v: c.rung ? `${c.rung}` : '—', s: c.rung ? rungNames[c.rung] || '' : 'not yet placed — send us the evidence' },
-      { k: 'Signals', v: [c.ff ? 'factory-coming' : null, c.atr ? 'about to raise' : null, c.atb ? 'about to build' : null].filter(Boolean).join(' · ') || 'none this month', s: 'derived from postings and events; a signal, not a verdict' },
     ];
     el.innerHTML = `
-      <div class="bench-head"><div><p class="section-eyebrow">FOUNDER BENCHMARK · ${esc(P.months[P.months.length - 1])}</p><h2>${esc(name)}</h2><p>${esc(c.b)}${c.st ? ' · ' + esc(c.st) : ''} · <a href="company.html?name=${encodeURIComponent(name)}" style="color:var(--accent)">company profile →</a></p></div></div>
+      <div class="bench-head"><div><h2>${esc(name)}</h2><p>${esc(c.b)}${c.st ? ' · ' + esc(c.st) : ''} · <a href="company.html?name=${encodeURIComponent(name)}" style="color:var(--accent)">company profile →</a></p></div></div>
       <div class="pulse-tiles">${tiles.map(t => `<div class="pulse-tile"><div class="k">${esc(t.k)}</div><div class="v" style="font-size:22px">${t.v}</div><div class="s">${t.s}</div></div>`).join('')}</div>
       <h3 style="margin-top:26px">Open roles, month by month — against the ${esc(c.b)} median</h3>
       <div class="pulse-chart small">${spark(r, med.roles)}</div>

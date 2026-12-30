@@ -75,7 +75,6 @@ BY_HAND = {
     "data/earnings_signals_auto.json": (120, "add the quotes from this quarter's earnings calls"),
     "data/imagined/themes.json": (365, "look at the ideas and who is working on them"),
     "data/geo/us_places.json": (365, "add the towns the jobs map cannot place"),
-    "data/moat_profiles.js": (120, "go over our own scores"),
 }
 # Files that other jobs look after. None at the moment.
 ELSEWHERE = set()

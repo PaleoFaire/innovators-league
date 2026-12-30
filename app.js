@@ -323,74 +323,6 @@ function renderStatusChip(company) {
 }
 window.renderStatusChip = renderStatusChip;
 
-// ─── INNOVATOR SCORE™ (Frontier Index — 6-dimension, 0-100 composite) ───
-// Data: INNOVATOR_SCORES array with fields: company, techMoat, momentum,
-//   teamPedigree, marketGravity, capitalEfficiency, govTraction, composite, tier, note
-
-function getInnovatorScoreLabel(score) {
-  if (!score) return { label: 'Unrated', class: 'unrated' };
-  const c = score.composite || 0;
-  if (c >= 90) return { label: 'Elite',       class: 'elite',       icon: '👑' };
-  if (c >= 80) return { label: 'Exceptional', class: 'exceptional', icon: '🔥' };
-  if (c >= 70) return { label: 'Leader',      class: 'leader',      icon: '⭐' };
-  if (c >= 60) return { label: 'Strong',      class: 'strong',      icon: '⚡' };
-  if (c >= 50) return { label: 'Promising',   class: 'promising',   icon: '📈' };
-  if (c >= 40) return { label: 'Emerging',    class: 'emerging',    icon: '🌱' };
-  return                { label: 'Early',      class: 'early',       icon: '🔬' };
-}
-
-function renderInnovatorScoreBadge(companyName) {
-  const score = getInnovatorScore(companyName);
-  if (!score) {
-    return renderLegacyScoreBadge(companyName);
-  }
-  const { label, class: cls, icon } = getInnovatorScoreLabel(score);
-  return `
-    <span class="innovator-score-badge ${cls}" title="${label}: ${score.composite.toFixed(0)}/100 | Tech Moat: ${score.techMoat}/10 | Momentum: ${score.momentum}/10 | Team: ${score.teamPedigree}/10 | Market: ${score.marketGravity}/10">
-      ${icon} ${score.composite.toFixed(0)} <span class="score-trend">${score.tier}</span>
-    </span>
-  `;
-}
-
-function renderInnovatorScoreDetail(companyName) {
-  const score = getInnovatorScore(companyName);
-  if (!score) return '';
-
-  const { label, class: cls } = getInnovatorScoreLabel(score);
-
-  return `
-    <div class="innovator-score-detail">
-      <div class="score-header">
-        <span class="score-total ${cls}">${score.composite.toFixed(0)}</span>
-        <span class="score-label">${label}</span>
-      </div>
-      <div class="score-dimensions">
-        <div class="score-dim" title="Technical moat and defensibility">
-          <span class="dim-label">Tech Moat</span>
-          <div class="dim-bar"><div class="dim-fill momentum" style="width: ${score.techMoat * 10}%"></div></div>
-          <span class="dim-value">${score.techMoat}/10</span>
-        </div>
-        <div class="score-dim" title="Growth trajectory and market activity">
-          <span class="dim-label">Momentum</span>
-          <div class="dim-bar"><div class="dim-fill market" style="width: ${score.momentum * 10}%"></div></div>
-          <span class="dim-value">${score.momentum}/10</span>
-        </div>
-        <div class="score-dim" title="Leadership quality and execution">
-          <span class="dim-label">Team</span>
-          <div class="dim-bar"><div class="dim-fill team" style="width: ${score.teamPedigree * 10}%"></div></div>
-          <span class="dim-value">${score.teamPedigree}/10</span>
-        </div>
-        <div class="score-dim" title="Market opportunity and positioning">
-          <span class="dim-label">Market</span>
-          <div class="dim-bar"><div class="dim-fill technology" style="width: ${score.marketGravity * 10}%"></div></div>
-          <span class="dim-value">${score.marketGravity}/10</span>
-        </div>
-      </div>
-      ${score.note ? `<div class="score-breakdown">${score.note}</div>` : ''}
-    </div>
-  `;
-}
-
 // Legacy scoring fallback for companies without Innovator Score
 function getAverageScore(scores) {
   if (!scores) return 0;
@@ -2046,14 +1978,12 @@ document.addEventListener('DOMContentLoaded', () => {
     // 'funding-tracker': REMOVED — same reason
     // 'market-pulse': REMOVED — stock prices now shown on company cards
     'leaderboard':            [initLeaderboard, initEfficiencyLeaderboard],
-    'trl-rankings':           [initTRLDashboard],
     'mafia-explorer':         [initMafiaExplorer],
     'request-for-startups':   [initRequestForStartups],
     // 'conviction-stack': MOVED to portfolio-builder
     'innovator50':            [initInnovator50, renderIL30Showcase],
     'events':                 [initEvents],
     'podcast-section':        [initPodcastSection],
-    'innovator-scores':       [initInnovatorScores],
     // 'predictive-scores': REMOVED — arbitrary heuristics without external validation
     'network-graph':          [initNetworkGraph],
     'competitive-battlefield':[initBattlefieldMap],
@@ -2188,11 +2118,6 @@ function resolveDataSourceDate(key) {
   return today;
 }
 
-// Sections backed by curated/editorial datasets (TRL_RANKINGS)
-// must never wear a live-data badge — the rows update on editorial passes,
-// not on a cron, so a "Live · Daily" label would misrepresent freshness.
-const CURATED_BADGE_SECTIONS = new Set(['trl-rankings']);
-
 function addSectionTimestamp(sectionId, dataSourceKey) {
   if (typeof DATA_SOURCES === 'undefined') return;
   const section = document.getElementById(sectionId);
@@ -2206,15 +2131,6 @@ function addSectionTimestamp(sectionId, dataSourceKey) {
 
   // Check if timestamp already exists
   if (header.querySelector('.section-timestamp')) return;
-
-  if (CURATED_BADGE_SECTIONS.has(sectionId)) {
-    const curatedTs = document.createElement('div');
-    curatedTs.className = 'section-timestamp';
-    curatedTs.innerHTML = `<span class="timestamp-dot" style="color:#6b7280">●</span> Curated`;
-    curatedTs.title = `Editorially curated dataset — updated on review passes, not on a live schedule.\nSource: ${source.source}`;
-    header.appendChild(curatedTs);
-    return;
-  }
 
   // Resolve "auto" dates from live data
   const dateStr = source.lastUpdated === 'auto' ? resolveDataSourceDate(dataSourceKey) : source.lastUpdated;
@@ -2394,11 +2310,9 @@ function initSectionTimestamps() {
     // Company Database (Daily + Manual enrichment)
     'companies': 'companies',
     'leaderboard': 'companies',
-    'innovator-scores': 'companies',
 
     // Market & Sector Intelligence (Weekly)
     'momentum': 'companies',
-    'trl-rankings': 'companies',
     'market-map': 'companies',
     'predictive-scores': 'companies',
     'network-graph': 'companies',
@@ -2927,7 +2841,7 @@ function initBackedByFilter() {
 
   if (window.INVESTOR_LIST) { buildSelect(); return; }
   const script = document.createElement('script');
-  script.src = 'investor-graph.js?v=20261230d';
+  script.src = 'investor-graph.js?v=20261230e';
   script.onload = buildSelect;
   document.head.appendChild(script);
 }
@@ -5009,196 +4923,6 @@ function initEvents() {
 }
 
 
-// ─── TRL DASHBOARD ───
-function initTRLDashboard() {
-  const legend = document.getElementById('trl-legend');
-  const grid = document.getElementById('trl-grid');
-  const statsEl = document.getElementById('trl-velocity-stats');
-  const sectorFilter = document.getElementById('trl-sector-filter');
-  const sortSelect = document.getElementById('trl-sort');
-  if (!grid || typeof TRL_DEFINITIONS === 'undefined' || typeof TRL_RANKINGS === 'undefined') return;
-
-  // Velocity display config
-  const VELOCITY_CONFIG = {
-    2:  { emoji: '\uD83D\uDE80', label: 'Fast',    cssClass: 'velocity-fast' },
-    1:  { emoji: '\u2191',       label: 'Moving',  cssClass: 'velocity-moving' },
-    0:  { emoji: '\u2192',       label: 'Steady',  cssClass: 'velocity-steady' },
-    '-1': { emoji: '\u2193',     label: 'Stalled', cssClass: 'velocity-stalled' }
-  };
-
-  // Render legend
-  if (legend) {
-    legend.innerHTML = Object.entries(TRL_DEFINITIONS).map(([level, def]) =>
-      `<div class="trl-legend-item">
-        <div class="trl-level-badge" style="background:${def.color};">${level}</div>
-        <div class="trl-legend-text">
-          <div class="trl-legend-label">${def.label}</div>
-        </div>
-      </div>`
-    ).join('');
-  }
-
-  // Populate sector filter from COMPANIES that match TRL_RANKINGS
-  if (sectorFilter && typeof COMPANIES !== 'undefined' && typeof SECTORS !== 'undefined') {
-    const trlCompanyNames = new Set(TRL_RANKINGS.map(r => r.company));
-    const sectors = new Set();
-    COMPANIES.forEach(c => {
-      if (trlCompanyNames.has(c.name) && c.sector) sectors.add(c.sector);
-    });
-    Array.from(sectors).sort().forEach(sector => {
-      const opt = document.createElement('option');
-      opt.value = sector;
-      opt.textContent = sector;
-      sectorFilter.appendChild(opt);
-    });
-  }
-
-  // Helper: get sector for a company
-  function getCompanySector(companyName) {
-    if (typeof COMPANIES === 'undefined') return null;
-    const comp = COMPANIES.find(x => x.name === companyName);
-    return comp ? comp.sector : null;
-  }
-
-  // Helper: get sector info
-  function getSectorInfo(companyName) {
-    if (typeof COMPANIES === 'undefined' || typeof SECTORS === 'undefined') return { icon: '\uD83D\uDCE6', color: '#6b7280' };
-    const comp = COMPANIES.find(x => x.name === companyName);
-    return comp ? (SECTORS[comp.sector] || { icon: '\uD83D\uDCE6', color: '#6b7280' }) : { icon: '\uD83D\uDCE6', color: '#6b7280' };
-  }
-
-  // Helper: render a velocity badge
-  function velocityBadge(velocity) {
-    const cfg = VELOCITY_CONFIG[velocity] || VELOCITY_CONFIG[0];
-    return `<span class="trl-velocity-badge ${cfg.cssClass}">${cfg.emoji} ${cfg.label}</span>`;
-  }
-
-  // Helper: render a company chip
-  function renderChip(c) {
-    const sectorInfo = getSectorInfo(c.company);
-    return `<div class="trl-company-chip" onclick="openCompanyModal('${c.company}')" title="${c.note}">
-      <span style="color:${sectorInfo.color}">${sectorInfo.icon}</span>
-      <span class="trl-company-name">${c.company}</span>
-      ${velocityBadge(c.velocity)}
-      <span class="trl-company-note">${c.note.substring(0, 60)}${c.note.length > 60 ? '...' : ''}</span>
-    </div>`;
-  }
-
-  // Render stats row
-  function renderStats(items) {
-    if (!statsEl) return;
-    const highTrl = items.filter(c => c.trl >= 7).length;
-    const advancing = items.filter(c => c.velocity > 0).length;
-    const sectorsSet = new Set();
-    items.forEach(c => {
-      const s = getCompanySector(c.company);
-      if (s) sectorsSet.add(s);
-    });
-    statsEl.innerHTML = `
-      <div class="trl-stat-item">
-        <span class="trl-stat-value">${highTrl}</span>
-        <span class="trl-stat-label">companies at TRL 7+</span>
-      </div>
-      <div class="trl-stat-item">
-        <span class="trl-stat-value">${advancing}</span>
-        <span class="trl-stat-label">advancing this year</span>
-      </div>
-      <div class="trl-stat-item">
-        <span class="trl-stat-value">${sectorsSet.size}</span>
-        <span class="trl-stat-label">sectors represented</span>
-      </div>
-    `;
-  }
-
-  // Main render function
-  function renderTRLGrid() {
-    grid.innerHTML = '';
-    const selectedSector = sectorFilter ? sectorFilter.value : 'all';
-    const sortMode = sortSelect ? sortSelect.value : 'trl-desc';
-
-    // Filter by sector
-    let items = TRL_RANKINGS;
-    if (selectedSector !== 'all') {
-      items = items.filter(c => getCompanySector(c.company) === selectedSector);
-    }
-
-    // Render stats for filtered set
-    renderStats(items);
-
-    if (sortMode === 'velocity') {
-      // Group by velocity level (descending: 2, 1, 0, -1)
-      const velocityLabels = {
-        2:  { title: 'Rapid Advancement', subtitle: 'Moved 2+ TRL levels', color: '#22c55e' },
-        1:  { title: 'Advancing', subtitle: 'Moved 1 TRL level', color: '#60a5fa' },
-        0:  { title: 'Steady', subtitle: 'Stable at current TRL', color: '#6b7280' },
-        '-1': { title: 'Setback', subtitle: 'Experienced regression', color: '#ef4444' }
-      };
-      const grouped = {};
-      items.forEach(item => {
-        const key = String(item.velocity);
-        if (!grouped[key]) grouped[key] = [];
-        grouped[key].push(item);
-      });
-      [2, 1, 0, -1].forEach(vel => {
-        const key = String(vel);
-        if (!grouped[key] || grouped[key].length === 0) return;
-        const info = velocityLabels[key];
-        const section = document.createElement('div');
-        section.className = 'trl-row';
-        const companies = grouped[key];
-        section.innerHTML = `
-          <div class="trl-row-header">
-            <div class="trl-row-badge" style="background:${info.color};">${VELOCITY_CONFIG[key].emoji} ${info.title}</div>
-            <div class="trl-row-info">
-              <span class="trl-row-label">${info.subtitle}</span>
-              <span class="trl-row-count">${companies.length} companies</span>
-            </div>
-          </div>
-          <div class="trl-row-companies">
-            ${companies.map(c => renderChip(c)).join('')}
-          </div>
-        `;
-        grid.appendChild(section);
-      });
-    } else {
-      // Group by TRL level
-      const grouped = {};
-      items.forEach(item => {
-        if (!grouped[item.trl]) grouped[item.trl] = [];
-        grouped[item.trl].push(item);
-      });
-      const sortedKeys = Object.keys(grouped).sort((a, b) =>
-        sortMode === 'trl-asc' ? a - b : b - a
-      );
-      sortedKeys.forEach(trl => {
-        const def = TRL_DEFINITIONS[trl];
-        const section = document.createElement('div');
-        section.className = 'trl-row';
-        const companies = grouped[trl];
-        section.innerHTML = `
-          <div class="trl-row-header">
-            <div class="trl-row-badge" style="background:${def.color};">TRL ${trl}</div>
-            <div class="trl-row-info">
-              <span class="trl-row-label">${def.label}</span>
-              <span class="trl-row-count">${companies.length} companies</span>
-            </div>
-          </div>
-          <div class="trl-row-companies">
-            ${companies.map(c => renderChip(c)).join('')}
-          </div>
-        `;
-        grid.appendChild(section);
-      });
-    }
-  }
-
-  // Attach event listeners
-  if (sectorFilter) sectorFilter.addEventListener('change', renderTRLGrid);
-  if (sortSelect) sortSelect.addEventListener('change', renderTRLGrid);
-
-  // Initial render
-  renderTRLGrid();
-}
 
 // ─── DEAL TRACKER ───
 function initDealTracker() {
@@ -5534,156 +5258,9 @@ function initRequestForStartups() {
 // ═══════════════════════════════════════════════════════════════
 
 
-function initInnovatorScores() {
-  if (typeof INNOVATOR_SCORES === 'undefined') return;
-  const grid = document.getElementById('iscore-grid');
-  if (!grid) return;
-
-
-  // Recalculate composites (Frontier Index™ v3.0 — published methodology)
-  // Capital Momentum 25% · Gov Traction 25% · Tech Moat 20% · Operator DNA 15% · Strategic Alignment 15%
-  // Capital Efficiency is shown as an auxiliary dim but not weighted in composite.
-  INNOVATOR_SCORES.forEach(s => {
-    s.composite = s.momentum * 2.5 + s.govTraction * 2.5 + s.techMoat * 2.0 +
-                  s.teamPedigree * 1.5 + s.marketGravity * 1.5;
-    s.composite = Math.round(s.composite * 10) / 10;
-    s.tier = s.composite >= 90 ? 'elite'
-           : s.composite >= 80 ? 'exceptional'
-           : s.composite >= 70 ? 'leader'
-           : s.composite >= 60 ? 'strong'
-           : s.composite >= 50 ? 'promising'
-           : s.composite >= 40 ? 'emerging'
-           : 'early';
-  });
-  INNOVATOR_SCORES.sort((a, b) => b.composite - a.composite);
-
-  // Populate sector filter
-  const sectorSelect = document.getElementById('iscore-sector');
-  if (sectorSelect) {
-    const companySectors = new Set();
-    INNOVATOR_SCORES.forEach(s => {
-      const co = COMPANIES.find(c => c.name === s.company);
-      if (co) companySectors.add(co.sector);
-    });
-    [...companySectors].sort().forEach(sec => {
-      const opt = document.createElement('option');
-      opt.value = sec;
-      opt.textContent = sec;
-      sectorSelect.appendChild(opt);
-    });
-  }
-
-  const ISCORE_INITIAL_COUNT = 20;
-  const ISCORE_STEP_SIZE = 20;
-  let iscoreShownCount = ISCORE_INITIAL_COUNT;
-
-  function renderScores(resetPagination) {
-    if (resetPagination) iscoreShownCount = ISCORE_INITIAL_COUNT;
-
-    const sectorVal = document.getElementById('iscore-sector')?.value || 'all';
-    const tierVal = document.getElementById('iscore-tier')?.value || 'all';
-    let filtered = INNOVATOR_SCORES.filter(s => {
-      if (tierVal !== 'all' && s.tier !== tierVal) return false;
-      if (sectorVal !== 'all') {
-        const co = COMPANIES.find(c => c.name === s.company);
-        if (!co || co.sector !== sectorVal) return false;
-      }
-      return true;
-    });
-
-    grid.innerHTML = '';
-    const total = filtered.length;
-    const visibleScores = filtered.slice(0, iscoreShownCount);
-
-    visibleScores.forEach((s, i) => {
-      const tierColors = {
-        elite:       '#22c55e',
-        exceptional: '#16a34a',
-        leader:      '#60a5fa',
-        strong:      '#3b82f6',
-        promising:   '#f59e0b',
-        emerging:    '#fb923c',
-        early:       '#6b7280',
-      };
-      const tierLabels = {
-        elite:       'ELITE',
-        exceptional: 'EXCEPTIONAL',
-        leader:      'LEADER',
-        strong:      'STRONG',
-        promising:   'PROMISING',
-        emerging:    'EMERGING',
-        early:       'EARLY',
-      };
-      const tc = tierColors[s.tier];
-      const row = document.createElement('div');
-      row.className = 'iscore-row';
-      row.style.cursor = 'pointer';
-      row.onclick = () => openCompanyModal(s.company);
-
-      const rankBadge = i < 3 ? ['🥇','🥈','🥉'][i] : `#${i + 1}`;
-
-      row.innerHTML = `
-        <div class="iscore-rank" style="${i < 3 ? 'font-size:20px;' : ''}">${rankBadge}</div>
-        <div class="iscore-info">
-          <div class="iscore-name">${s.company}</div>
-          <div class="iscore-note">${s.note || ''}</div>
-        </div>
-        <div class="iscore-dimensions">
-          <div class="iscore-bar" title="Tech Moat: ${s.techMoat}/10"><div class="iscore-bar-fill" style="width:${s.techMoat * 10}%; background:#60a5fa;"></div></div>
-          <div class="iscore-bar" title="Momentum: ${s.momentum}/10"><div class="iscore-bar-fill" style="width:${s.momentum * 10}%; background:#f59e0b;"></div></div>
-          <div class="iscore-bar" title="Team: ${s.teamPedigree}/10"><div class="iscore-bar-fill" style="width:${s.teamPedigree * 10}%; background:#8b5cf6;"></div></div>
-          <div class="iscore-bar" title="Market: ${s.marketGravity}/10"><div class="iscore-bar-fill" style="width:${s.marketGravity * 10}%; background:#22c55e;"></div></div>
-          <div class="iscore-bar" title="Efficiency: ${s.capitalEfficiency}/10"><div class="iscore-bar-fill" style="width:${s.capitalEfficiency * 10}%; background:#06b6d4;"></div></div>
-          <div class="iscore-bar" title="Gov't: ${s.govTraction}/10"><div class="iscore-bar-fill" style="width:${s.govTraction * 10}%; background:#dc2626;"></div></div>
-        </div>
-        <div class="iscore-composite" style="border-color:${tc};">
-          <span class="iscore-composite-value" style="color:${tc};">${s.composite.toFixed(0)}</span>
-          <span class="iscore-tier-badge" style="background:${tc}15; color:${tc}; border:1px solid ${tc}40;">${tierLabels[s.tier]}</span>
-        </div>
-      `;
-      grid.appendChild(row);
-    });
-
-    // Remove existing pagination actions (from previous render)
-    var existingActions = grid.parentElement.querySelector('.paginated-list-actions');
-    if (existingActions) existingActions.remove();
-
-    // Add pagination controls
-    if (total > ISCORE_INITIAL_COUNT) {
-      const remaining = total - iscoreShownCount;
-      const actions = document.createElement('div');
-      actions.className = 'paginated-list-actions';
-      if (remaining > 0) {
-        const nextBatch = Math.min(ISCORE_STEP_SIZE, remaining);
-        actions.innerHTML = `<button class="show-more-btn" type="button" data-iscore-action="show-more">Show ${nextBatch} more companies <span class="show-more-count">(${remaining} remaining)</span></button>`;
-      } else {
-        actions.innerHTML = `<button class="show-more-btn show-less-btn" type="button" data-iscore-action="show-less">Show less</button>`;
-      }
-      grid.after(actions);
-      const btn = actions.querySelector('[data-iscore-action]');
-      if (btn) {
-        btn.addEventListener('click', () => {
-          if (btn.getAttribute('data-iscore-action') === 'show-more') {
-            iscoreShownCount = Math.min(iscoreShownCount + ISCORE_STEP_SIZE, total);
-          } else {
-            iscoreShownCount = ISCORE_INITIAL_COUNT;
-            grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-          renderScores();
-        });
-      }
-    }
-  }
-
-  renderScores();
-  document.getElementById('iscore-sector')?.addEventListener('change', () => renderScores(true));
-  document.getElementById('iscore-tier')?.addEventListener('change', () => renderScores(true));
-}
-
-// Helper to get innovator score for a company
-function getInnovatorScore(companyName) {
-  if (typeof INNOVATOR_SCORES === 'undefined') return null;
-  return INNOVATOR_SCORES.find(s => s.company === companyName) || null;
+// The scores were taken off the site on 30 Dec 2026. Older code still asks, and shows nothing when the answer is null.
+function getInnovatorScore() {
+  return null;
 }
 
 
@@ -7243,13 +6820,6 @@ function initInnovator50() {
 
     const badges = (item.badges || []).map(b => `<span class="i50-badge">${b}</span>`).join('');
 
-    // Score display (if available)
-    let scoreDisplay = '';
-    if (item.totalScore) {
-      const scoreColor = item.totalScore >= 45 ? '#22c55e' : item.totalScore >= 40 ? '#60a5fa' : item.totalScore >= 35 ? '#f59e0b' : '#6b7280';
-      scoreDisplay = `<span class="i50-score" style="color: ${scoreColor}" title="ROS Score: ${item.totalScore}/50">${item.totalScore}/50</span>`;
-    }
-
     // Conviction indicator (if available)
     let convictionDisplay = '';
     if (item.convictionLevel) {
@@ -7279,7 +6849,6 @@ function initInnovator50() {
             ${item.highlights.slice(0, 2).map(h => `<li>${h}</li>`).join('')}
           </ul>
           <div class="i50-footer">
-            ${scoreDisplay}
             ${convictionDisplay}
             ${valuation ? `<span class="i50-valuation">${valuation}</span>` : ''}
           </div>
@@ -7304,24 +6873,6 @@ function initInnovator50() {
     if (!modal) {
       openCompanyModal(companyName);
       return;
-    }
-
-    // Build score breakdown if available
-    let scoreBreakdown = '';
-    if (item.scores) {
-      scoreBreakdown = `
-        <div class="i50-detail-scores">
-          <h4>ROS Score Breakdown</h4>
-          <div class="score-grid">
-            <div class="score-item"><span class="score-label">Tech Moat</span><span class="score-value">${item.scores.techMoat}/10</span></div>
-            <div class="score-item"><span class="score-label">Momentum</span><span class="score-value">${item.scores.momentum}/10</span></div>
-            <div class="score-item"><span class="score-label">Team</span><span class="score-value">${item.scores.team}/10</span></div>
-            <div class="score-item"><span class="score-label">Capital Efficiency</span><span class="score-value">${item.scores.capitalEfficiency}/10</span></div>
-            <div class="score-item"><span class="score-label">Gov Traction</span><span class="score-value">${item.scores.govTraction}/10</span></div>
-            <div class="score-total"><span class="score-label">Total</span><span class="score-value">${item.totalScore}/50</span></div>
-          </div>
-        </div>
-      `;
     }
 
     // Build bull/bear/bet section if available
@@ -7383,7 +6934,6 @@ function initInnovator50() {
           </ul>
         </div>
 
-        ${scoreBreakdown}
         ${investmentThesis}
         ${foundersNote}
         ${milestones}

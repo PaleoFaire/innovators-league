@@ -99,7 +99,6 @@
 
     // Render all sections
     renderHeroSection(currentCompany);
-    renderConvictionSection(currentCompany);
     renderTractionSection(currentCompany);
     renderOpenRoles(currentCompany);            // 💼 live postings from the jobs board (lazy-loaded)
     renderCompanyTimeline(currentCompany);
@@ -148,22 +147,7 @@
   function renderHeroSection(company) {
     const container = document.getElementById('profile-hero');
     const sectorInfo = typeof SECTORS !== 'undefined' ? SECTORS[company.sector] : { icon: '🏢', color: '#6b7280' };
-    const innovatorScore = typeof INNOVATOR_SCORES !== 'undefined' ? INNOVATOR_SCORES.find(s => s.company === company.name) : null;
     const country = getCountryFromLocation(company);
-
-    // Get score tier info
-    let scoreClass = 'promising';
-    let scoreTier = 'UNRATED';
-    let scoreValue = '--';
-
-    if (innovatorScore) {
-      scoreValue = innovatorScore.composite?.toFixed(0) || innovatorScore.total || '--';
-      const numScore = parseFloat(scoreValue);
-      if (numScore >= 90) { scoreClass = 'elite'; scoreTier = 'ELITE'; }
-      else if (numScore >= 80) { scoreClass = 'exceptional'; scoreTier = 'EXCEPTIONAL'; }
-      else if (numScore >= 70) { scoreClass = 'strong'; scoreTier = 'STRONG'; }
-      else { scoreClass = 'promising'; scoreTier = 'PROMISING'; }
-    }
 
     // One-liner: the first sentence of the description
     const oneLiner = company.description ? firstSentence(company.description) : 'Frontier technology company.';
@@ -195,11 +179,6 @@
             ${company.founded ? `<span class="meta-divider"></span><span class="meta-item">📅 Est. ${escapeHtml(company.founded)}</span>` : ''}
           </div>
         </div>
-        <div class="hero-score-card">
-          <div class="score-card-label">Frontier Index™</div>
-          <div class="score-card-value ${scoreClass}">${scoreValue}</div>
-          <span class="score-card-tier ${scoreClass}">${scoreTier}</span>
-        </div>
       </div>
 
       <div class="hero-stats-grid">
@@ -207,7 +186,6 @@
         ${company.totalRaised ? `<div class="hero-stat"><div class="hero-stat-value">${escapeHtml(company.totalRaised)}</div><div class="hero-stat-label">Total Raised</div></div>` : ''}
         ${company.valuation ? `<div class="hero-stat"><div class="hero-stat-value${String(company.valuation).toLowerCase() === 'undisclosed' ? ' valuation-undisclosed' : ''}">${escapeHtml(company.valuation)}</div>${company.valuationType === 'disclosed' ? `<span class="trust-chip" title="${escapeHtml(company.valuationAsOf || 'Disclosed valuation')}">✓ disclosed</span>` : ''}<div class="hero-stat-label">Valuation</div></div>` : `<div class="hero-stat"><div class="hero-stat-value valuation-undisclosed" style="font-size:14px; color:var(--text-muted);">Undisclosed</div><div class="hero-stat-label">Valuation</div></div>`}
         ${company.employees ? `<div class="hero-stat"><div class="hero-stat-value">${escapeHtml(company.employees)}</div><div class="hero-stat-label">Employees</div></div>` : ''}
-        ${getTRL(company) ? `<div class="hero-stat"><div class="hero-stat-value">TRL ${getTRL(company)}</div><div class="hero-stat-label">Tech Readiness</div></div>` : ''}
       </div>
 
       ${company.insight ? `
@@ -220,117 +198,7 @@
         </div>
       ` : ''}
 
-      ${innovatorScore ? renderScoreBreakdownMini(innovatorScore) : ''}
     `;
-  }
-
-  function renderScoreBreakdownMini(score) {
-    const dims = [
-      { key: 'techMoat', label: 'Tech', color: '#3b82f6', value: score.techMoat || 0 },
-      { key: 'momentum', label: 'Momentum', color: '#f59e0b', value: score.momentum || 0 },
-      { key: 'teamPedigree', label: 'Team', color: '#8b5cf6', value: score.teamPedigree || 0 },
-      { key: 'marketGravity', label: 'Market', color: '#22c55e', value: score.marketGravity || 0 },
-      { key: 'govTraction', label: "Gov't", color: '#dc2626', value: score.govTraction || 0 }
-    ];
-
-    return `
-      <div class="score-breakdown-mini">
-        ${dims.map(d => `
-          <div class="score-dim-mini">
-            <div class="score-dim-mini-bar">
-              <div class="score-dim-mini-fill" style="width:${d.value * 10}%; background:${d.color};"></div>
-            </div>
-            <span class="score-dim-mini-label">${d.label}</span>
-          </div>
-        `).join('')}
-      </div>
-    `;
-  }
-
-  // ═══════════════════════════════════════════════════════
-  // STEPHEN'S TAKE — CONVICTION SECTION
-  // ═══════════════════════════════════════════════════════
-
-  function renderConvictionSection(company) {
-    var heroContainer = document.getElementById('profile-hero');
-    if (!heroContainer) return;
-
-    var existing = document.getElementById('conviction-section');
-    if (existing) existing.remove();
-
-    var section = document.createElement('div');
-    section.id = 'conviction-section';
-    section.className = 'conviction-section';
-
-    // Gather data
-    var fieldNote = (typeof FIELD_NOTES !== 'undefined') ? FIELD_NOTES.find(function(n) { return n.company === company.name; }) : null;
-    var connection = (typeof FOUNDER_CONNECTIONS !== 'undefined') ? FOUNDER_CONNECTIONS[company.name] : null;
-    var conviction = fieldNote ? fieldNote.conviction : null;
-    var insight = fieldNote ? fieldNote.insight : (company.insight || null);
-    var quote = connection ? connection.exclusiveQuote : (fieldNote ? fieldNote.pullQuote : null);
-    var tripNotes = connection ? connection.tripNotes : null;
-    var metFounder = connection ? connection.metFounder : false;
-    var lastConversation = connection ? connection.lastConversation : null;
-    var isInterviewed = connection ? connection.interviewConducted : false;
-    var isSiteVisit = fieldNote ? fieldNote.type === 'site-visit' : false;
-    var isPodcast = fieldNote ? (fieldNote.type === 'podcast' || fieldNote.type === 'interview') : false;
-
-    // If nothing at all, show minimal placeholder
-    if (!insight && !quote && !tripNotes && !conviction && !metFounder) {
-      section.innerHTML = '<div class="conviction-empty"><span class="conviction-empty-label">STEPHEN\'S TAKE</span><p>No conviction note yet. This company is being tracked but has not been assessed.</p></div>';
-      heroContainer.parentNode.insertBefore(section, heroContainer.nextSibling);
-      return;
-    }
-
-    // Build conviction badge
-    var convictionBadges = {
-      'strong-buy': { label: 'STRONG BUY', cls: 'conviction-lg-strong-buy', icon: '🟢' },
-      'buy': { label: 'BUY', cls: 'conviction-lg-buy', icon: '🔵' },
-      'watch': { label: 'WATCH', cls: 'conviction-lg-watch', icon: '🟡' },
-      'caution': { label: 'CAUTION', cls: 'conviction-lg-caution', icon: '🔴' }
-    };
-    var cb = conviction ? convictionBadges[conviction] : null;
-
-    var html = '<div class="conviction-header"><span class="conviction-label">STEPHEN\'S TAKE</span>';
-    if (cb) html += '<span class="conviction-lg-badge ' + cb.cls + '">' + cb.icon + ' ' + cb.label + '</span>';
-    html += '</div>';
-
-    // Check for podcast episodes across all FIELD_NOTES (not just the first match)
-    if (!isPodcast && typeof FIELD_NOTES !== 'undefined') {
-      var podEpisodes = FIELD_NOTES.filter(function(n) {
-        return n.company === company.name && (n.type === 'podcast' || n.type === 'interview');
-      });
-      if (podEpisodes.length > 0) isPodcast = true;
-    }
-
-    // Connection badges
-    var badges = [];
-    if (metFounder) badges.push('<span class="connection-badge">🤝 Met Founder</span>');
-    if (isPodcast) badges.push('<span class="connection-badge">🎙️ Podcast Guest</span>');
-    if (isSiteVisit) badges.push('<span class="connection-badge">🏭 Site Visit</span>');
-    if (isInterviewed) badges.push('<span class="connection-badge">🎤 Interviewed</span>');
-    if (badges.length > 0) html += '<div class="connection-badges">' + badges.join('') + '</div>';
-
-    // Insight/thesis
-    if (insight) html += '<div class="conviction-thesis"><p>' + escapeHtml(insight) + '</p></div>';
-
-    // Founder quote
-    if (quote) {
-      html += '<div class="conviction-quote"><div class="conviction-quote-mark">"</div><blockquote>' + escapeHtml(quote) + '</blockquote>';
-      if (connection && connection.metFounder && company.founder) {
-        html += '<div class="conviction-quote-attr">— ' + escapeHtml(company.founder) + ', ' + escapeHtml(company.name) + '</div>';
-      }
-      html += '</div>';
-    }
-
-    // Trip notes
-    if (tripNotes) html += '<div class="conviction-trip"><span class="conviction-trip-label">📍 Field Notes</span><p>' + escapeHtml(tripNotes) + '</p></div>';
-
-    // Last conversation
-    if (lastConversation) html += '<div class="conviction-last-updated">Last conversation: ' + escapeHtml(lastConversation) + '</div>';
-
-    section.innerHTML = html;
-    heroContainer.parentNode.insertBefore(section, heroContainer.nextSibling);
   }
 
   // ═══════════════════════════════════════════════════════
@@ -684,7 +552,6 @@
     renderTransformationFeature(company);
     renderImaginedFeature(company);
     renderThesis(company);
-    renderMoatEvidence(company);
   }
 
   // Who's Building It (imagined.html): the ideas from science fiction this company works on.
@@ -833,145 +700,6 @@
         </div>
       ` : ''}
     `;
-  }
-
-  function renderMoatEvidence(company) {
-    var container = document.getElementById('moat-content');
-    if (!container) return;
-
-    // Check for rich moat profile
-    var moatProfile = (typeof MOAT_PROFILES !== 'undefined')
-      ? MOAT_PROFILES.find(function(m) { return m.company === company.name; })
-      : null;
-
-    if (moatProfile) {
-      renderRichMoatBreakdown(container, company, moatProfile);
-    } else {
-      renderBasicMoatEvidence(container, company);
-    }
-  }
-
-  function renderRichMoatBreakdown(container, company, profile) {
-    // Update card title
-    var cardTitle = document.querySelector('#moat-card h3');
-    if (cardTitle) cardTitle.textContent = 'Technical Moat Breakdown';
-
-    // Cross-reference data (alias-aware joins)
-    var govContract = federalContracts(company);
-    var trlEntry = (typeof TRL_RANKINGS !== 'undefined') ? TRL_RANKINGS.find(function(t) { return t.company === company.name; }) : null;
-    var trlVal = trlEntry ? trlEntry.trl : null;
-
-    // Dimension definitions
-    var dimDefs = [
-      { key: 'regulatoryMoat', icon: '\u{1F3DB}\uFE0F', name: 'Regulatory' },
-      { key: 'switchingCosts', icon: '\u{1F512}', name: 'Switching Costs' },
-      { key: 'manufacturingReadiness', icon: '\u{1F3ED}', name: 'Mfg Readiness' },
-      { key: 'dataAdvantage', icon: '\u{1F4CA}', name: 'Data Advantage' },
-      { key: 'supplyChainControl', icon: '\u26D3\uFE0F', name: 'Supply Chain' },
-      { key: 'talentDensity', icon: '\u{1F9E0}', name: 'Talent Density' }
-    ];
-
-    // Moat type labels
-    var typeLabels = {
-      'regulatory': 'Regulatory Moat',
-      'platform': 'Platform Moat',
-      'regulatory-platform': 'Regulatory + Platform',
-      'ip-data': 'IP & Data Moat',
-      'manufacturing': 'Manufacturing Moat',
-      'network': 'Network Effects',
-      'talent': 'Talent Moat'
-    };
-
-    // Trend display
-    var trendMap = {
-      'strengthening': { icon: '\u2191', label: 'Strengthening', cls: 'strong' },
-      'stable': { icon: '\u2192', label: 'Stable', cls: 'medium' },
-      'weakening': { icon: '\u2193', label: 'Weakening', cls: 'weak' }
-    };
-    var trend = trendMap[profile.moatTrend] || trendMap['stable'];
-
-    // Moat depth color
-    var depthColor = profile.moatDepth >= 70 ? '#22c55e' : profile.moatDepth >= 50 ? '#3b82f6' : profile.moatDepth >= 35 ? '#f59e0b' : '#6b7280';
-
-    // Build dimensions HTML
-    var dimsHtml = '';
-    dimDefs.forEach(function(d) {
-      var dim = profile.dimensions[d.key];
-      if (!dim) return;
-      var strength = dim.score >= 8 ? 'strong' : dim.score >= 5 ? 'medium' : 'weak';
-      var barWidth = (dim.score / 10) * 100;
-      dimsHtml += '<div class="moat-dimension">' +
-        '<div class="moat-dim-header">' +
-          '<span class="moat-dim-icon">' + d.icon + '</span>' +
-          '<span class="moat-dim-name">' + d.name + '</span>' +
-          '<span class="moat-dim-score ' + strength + '">' + dim.score + '/10</span>' +
-        '</div>' +
-        '<div class="moat-dim-bar"><div class="moat-dim-fill ' + strength + '" style="width:' + barWidth + '%"></div></div>' +
-        '<div class="moat-dim-label">' + escapeHtml(dim.label) + '</div>' +
-        '<div class="moat-dim-evidence">' + escapeHtml(dim.evidence) + '</div>' +
-      '</div>';
-    });
-
-    // Build milestones HTML
-    var milestonesHtml = '';
-    if (profile.keyMilestone) {
-      milestonesHtml += '<div class="moat-milestone-item">' +
-        '<span class="moat-milestone-icon">\u2B50</span>' +
-        '<div><div class="moat-milestone-label">Key Milestone</div>' +
-        '<div class="moat-milestone-text">' + escapeHtml(profile.keyMilestone) + '</div></div></div>';
-    }
-    if (profile.scalePath) {
-      milestonesHtml += '<div class="moat-milestone-item">' +
-        '<span class="moat-milestone-icon">\u{1F680}</span>' +
-        '<div><div class="moat-milestone-label">Scale Path</div>' +
-        '<div class="moat-milestone-text">' + escapeHtml(profile.scalePath) + '</div></div></div>';
-    }
-
-    // Build cross-references HTML
-    var crossrefsHtml = '';
-    if (govContract) {
-      crossrefsHtml += '<div class="moat-crossref">\u{1F3DB}\uFE0F Gov Contracts: <span class="moat-value strong">' + (govContract.known ? govContract.total : govContract.words) + '</span> \u2014 <a href="#contracts-card" class="moat-crossref-link">See Contracts</a></div>';
-    }
-    if (trlVal) {
-      crossrefsHtml += '<div class="moat-crossref">\u{1F52C} Tech Readiness: <span class="moat-value medium">TRL ' + trlVal + '</span> \u2014 Shown in Hero Stats</div>';
-    }
-
-    container.innerHTML =
-      '<div class="moat-header">' +
-        '<div class="moat-depth-score">' +
-          '<div class="moat-depth-value" style="background:linear-gradient(135deg,' + depthColor + ',' + depthColor + '99);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">' + profile.moatDepth + '</div>' +
-          '<div class="moat-depth-label">Moat Depth</div>' +
-        '</div>' +
-        '<div class="moat-meta">' +
-          '<span class="moat-type-badge">' + (typeLabels[profile.primaryMoatType] || profile.primaryMoatType) + '</span>' +
-          '<span class="moat-trend ' + trend.cls + '">' + trend.icon + ' ' + trend.label + '</span>' +
-        '</div>' +
-      '</div>' +
-      '<div class="moat-dimensions-grid">' + dimsHtml + '</div>' +
-      (profile.moatNarrative ?
-        '<div class="moat-narrative">' +
-          '<div class="moat-narrative-label">Moat Analysis</div>' +
-          '<p>' + escapeHtml(profile.moatNarrative) + '</p>' +
-        '</div>' : '') +
-      (milestonesHtml ? '<div class="moat-milestones">' + milestonesHtml + '</div>' : '') +
-      (crossrefsHtml ? '<div class="moat-crossrefs">' + crossrefsHtml + '</div>' : '');
-  }
-
-  function renderBasicMoatEvidence(container, company) {
-    // For companies without a MOAT_PROFILES entry: the two things we read for every company
-    var govContract = federalContracts(company);
-
-    var govMoat = govContract ? { value: govContract.known ? govContract.total : govContract.words, strength: 'strong' } : { value: 'None', strength: 'weak' };
-    // The second tile states what we read: open roles on the company's own job board. It used to say
-    // "Surging" or "Growing", which only meant that the company had many open roles.
-    var openRoles = (typeof getOpenRoles === 'function') ? getOpenRoles(company.name) : null;
-    var hiringTile = openRoles ? { value: openRoles.roles.toLocaleString('en-US'), strength: '' } : { value: 'None read', strength: 'weak' };
-
-    container.innerHTML =
-      '<div class="moat-grid">' +
-        '<div class="moat-item"><div class="moat-icon">\u{1F3DB}\uFE0F</div><div class="moat-label">Gov Contracts</div><div class="moat-value ' + govMoat.strength + '">' + govMoat.value + '</div></div>' +
-        '<div class="moat-item"><div class="moat-icon">\u{1F465}</div><div class="moat-label">Open Roles</div><div class="moat-value ' + hiringTile.strength + '">' + hiringTile.value + '</div></div>' +
-      '</div>';
   }
 
   // ═══════════════════════════════════════════════════════
@@ -1614,10 +1342,6 @@
     if (!company) return;
 
     // ─── Gather data from all available sources ───
-    var scores = company.scores || {};
-    var innovatorScore = (typeof INNOVATOR_SCORES !== 'undefined')
-      ? INNOVATOR_SCORES.find(function(s) { return s.company === company.name; }) : null;
-
     var fundingRounds = (typeof FUNDING_TRACKER !== 'undefined')
       ? FUNDING_TRACKER.filter(function(f) { return matchesCompany(f.company, company); }) : [];
     var dealEntries = (typeof DEAL_TRACKER !== 'undefined')
@@ -1626,11 +1350,8 @@
     var govAwards = federalContracts(company);
     var grants = federalGrants(company);
     var openRoles = (typeof getOpenRoles === 'function') ? getOpenRoles(company.name) : null;
-    var moat = (typeof MOAT_PROFILES !== 'undefined')
-      ? MOAT_PROFILES.find(function(m) { return m.company === company.name; }) : null;
     var clinicalTrials = (typeof CLINICAL_TRIALS !== 'undefined')
       ? CLINICAL_TRIALS.filter(function(t) { return t.company === company.name; }) : [];
-    var trl = getTRL(company);
 
     var today = new Date();
     var dateStr = today.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
@@ -1674,25 +1395,6 @@
     }
     setText('ts-company-desc', desc || 'No description available.');
 
-    // ─── Score block ───
-    var scoreValue = '—';
-    var scoreTier = 'UNRATED';
-    if (innovatorScore) {
-      var composite = innovatorScore.composite != null ? innovatorScore.composite : (innovatorScore.total != null ? innovatorScore.total : null);
-      if (composite != null) {
-        scoreValue = parseFloat(composite).toFixed(0);
-        var ns = parseFloat(scoreValue);
-        if (ns >= 90) scoreTier = 'ELITE';
-        else if (ns >= 80) scoreTier = 'EXCEPTIONAL';
-        else if (ns >= 70) scoreTier = 'STRONG';
-        else scoreTier = 'PROMISING';
-      }
-    } else if (scores.composite != null) {
-      scoreValue = String(scores.composite);
-    }
-    setText('ts-score-value', scoreValue);
-    setText('ts-score-tier', scoreTier);
-
     // ─── Key stats grid ───
     // Empty-UI rule: only push stats with a real value. No "—" placeholders.
     var keyStats = [];
@@ -1704,8 +1406,6 @@
     if (company.employees) keyStats.push({ label: 'Employees', value: company.employees });
     if (company.ticker) {
       keyStats.push({ label: 'Ticker', value: company.ticker });
-    } else if (trl) {
-      keyStats.push({ label: 'TRL', value: 'TRL ' + trl + '/9' });
     } else if (company.fundingStage) {
       keyStats.push({ label: 'Stage', value: company.fundingStage });
     }
@@ -1719,10 +1419,9 @@
 
     // ─── Founders / Leadership ───
     var foundersHtml = '';
-    if (company.founder) {
-      var names = String(company.founder).split(/,|\band\b|;/).map(function(n) { return n.trim(); }).filter(Boolean);
-      foundersHtml += names.map(function(n) {
-        return '<div class="ts-founder-row"><span class="ts-founder-name">' + escapeHtml(n) + '</span><span class="ts-founder-role">Founder</span></div>';
+    if (company.founder && !/^undisclosed$/i.test(company.founder)) {
+      foundersHtml += leadersOf(company.founder).map(function(who) {
+        return '<div class="ts-founder-row"><span class="ts-founder-name">' + escapeHtml(who.name) + '</span><span class="ts-founder-role">' + escapeHtml(who.role) + '</span></div>';
       }).join('');
     } else {
       foundersHtml = '<span class="ts-empty">Leadership data unavailable.</span>';
@@ -1787,9 +1486,6 @@
     }
     if (clinicalTrials.length > 0) {
       tractionItems.push({ label: 'Clinical trials', value: String(clinicalTrials.length), src: 'ClinicalTrials.gov' });
-    }
-    if (trl != null) {
-      tractionItems.push({ label: 'Tech readiness', value: 'TRL ' + trl + '/9', src: null });
     }
     if (company.signal) {
       tractionItems.push({ label: 'Signal', value: String(company.signal).toUpperCase(), src: null });
@@ -1870,25 +1566,8 @@
     }
     setHtml('ts-competitive', compHtml);
 
-    // ─── Risks & Moats ───
-    var rmHtml = '';
-    // Moats
-    var moatBullets = [];
-    if (moat && Array.isArray(moat.moats)) {
-      moat.moats.slice(0, 4).forEach(function(m) {
-        if (typeof m === 'string') moatBullets.push(m);
-        else if (m && m.title) moatBullets.push(m.title + (m.detail ? ' — ' + m.detail : ''));
-      });
-    }
-    if (!moatBullets.length && company.techApproach) {
-      moatBullets.push('Technical approach: ' + company.techApproach);
-    }
-    if (moatBullets.length > 0) {
-      rmHtml += '<div class="ts-thesis-label">Moats</div><ul>' +
-        moatBullets.map(function(b) { return '<li>' + escapeHtml(truncate(b, 180)) + '</li>'; }).join('') +
-      '</ul>';
-    }
-
+    // ─── Technical approach and risks ───
+    var rmHtml = company.techApproach ? '<div class="ts-thesis-label">Technical approach</div><p>' + escapeHtml(truncate(company.techApproach, 180)) + '</p>' : '';
     // Risks
     var riskBullets = [];
     if (company.thesis && Array.isArray(company.thesis.risks)) {
@@ -1902,9 +1581,9 @@
       '</ul>';
     }
     if (!rmHtml) {
-      rmHtml = '<span class="ts-empty">No risks or moats catalogued.</span>';
+      rmHtml = '<span class="ts-empty">None on record.</span>';
     }
-    setHtml('ts-risks-moats', rmHtml);
+    setHtml('ts-risks', rmHtml);
 
     // ─── Sources footer line — adapt based on what's actually used ───
     var sources = ['ROS research'];
@@ -1922,6 +1601,21 @@
   }
 
   // ─── Tear-sheet helpers ───
+  // "Kam Ghaffarian (founder, chairman); CEO Clay Sell" is two people, each with the role the record gives.
+  // A name with no role is a founder: that is what the field holds. A remark ("spun out of GE Ventures") is nobody.
+  function leadersOf(text) {
+    var title = /^((?:interim |acting |co-)?CEO|president|chair(?:man|woman)?|CTO|COO|CFO):?\s+(?=[A-ZÀ-Ž])/i;
+    return String(text).split(/[,;](?![^(]*\))|\s+(?:and|&)\s+(?![^(]*\))/).map(function(part) {
+      part = part.trim();
+      var brackets = part.match(/^(.+?)\s*\(([^)]*)\)$/), name = brackets ? brackets[1] : part, said = brackets ? brackets[2].split(';')[0].trim() : '';
+      var before = name.match(title), role = said || 'Founder';
+      if (before) {
+        name = name.slice(before[0].length);
+        role = before[1] + (/^(since|from)\b/i.test(said) ? ', ' + said : '');
+      }
+      return { name: name, role: truncate(role.charAt(0).toUpperCase() + role.slice(1), 60) };
+    }).filter(function(who) { return /^[^a-z]/.test(who.name) && who.name.split(' ').length <= 6 && !/\b(was|by|from|company|founded)\b/.test(who.name); });
+  }
   function setText(id, value) {
     var el = document.getElementById(id);
     if (el) el.textContent = (value == null || value === '') ? '—' : String(value);
@@ -1974,15 +1668,6 @@
     return company.state || 'Unknown';
   }
 
-  function getTRL(company) {
-    // Check TRL data if available
-    if (typeof TRL_RANKINGS !== 'undefined' && Array.isArray(TRL_RANKINGS)) {
-      var entry = TRL_RANKINGS.find(function(t) { return t.company === company.name; });
-      if (entry) return entry.trl;
-    }
-    return null;
-  }
-
   // ─── INTELLIGENCE BRIEF GENERATOR ───
   // Exposed globally for onclick handler
   window.generateIntelBrief = function() {
@@ -1991,9 +1676,6 @@
     var today = new Date().toISOString().split('T')[0];
 
     // Gather data from all sources
-    var scores = c.scores || {};
-    var trl = getTRL(c);
-
     // Funding history
     var fundingEntries = roundsOf(c);      // one row per round, however many investors led it
 
@@ -2001,12 +1683,6 @@
     var govAwards = federalContracts(c);
 
     var grants = federalGrants(c);
-
-    // Moat profile
-    var moat = null;
-    if (typeof MOAT_PROFILES !== 'undefined') {
-      moat = MOAT_PROFILES.find(function(m) { return m.company === c.name; });
-    }
 
     var newsItems = (typeof NEWS_FEED !== 'undefined') ? NEWS_FEED.filter(function(n) { return matchesCompany(n.company, c); }) : [];
 
@@ -2073,27 +1749,11 @@
     briefHTML += '<h2>1. Executive Summary</h2>';
     briefHTML += '<p>' + (c.description || 'No description available.') + '</p>';
     briefHTML += '<div class="stat-grid">';
-    briefHTML += '<div class="stat-box"><div class="label">Frontier Score</div><div class="value">' + (scores.composite || 'N/A') + '</div></div>';
     briefHTML += '<div class="stat-box"><div class="label">Founded</div><div class="value">' + (c.yearFounded || 'N/A') + '</div></div>';
     briefHTML += '<div class="stat-box"><div class="label">Total Raised</div><div class="value">' + (c.totalRaised || 'N/A') + '</div></div>';
     briefHTML += '<div class="stat-box"><div class="label">Valuation</div><div class="value">' + (c.valuation || 'N/A') + '</div></div>';
-    if (trl) briefHTML += '<div class="stat-box"><div class="label">TRL Level</div><div class="value">' + trl + '/9</div></div>';
     if (c.signal) briefHTML += '<div class="stat-box"><div class="label">Signal</div><div class="value">' + c.signal + '</div></div>';
     briefHTML += '</div>';
-
-    // Score dimensions
-    if (scores.dimensions) {
-      briefHTML += '<h3>Score Dimensions</h3>';
-      briefHTML += '<div class="stat-grid">';
-      var dims = scores.dimensions;
-      if (dims.innovation != null) briefHTML += '<div class="stat-box"><div class="label">Innovation</div><div class="value">' + dims.innovation + '</div></div>';
-      if (dims.execution != null) briefHTML += '<div class="stat-box"><div class="label">Execution</div><div class="value">' + dims.execution + '</div></div>';
-      if (dims.market != null) briefHTML += '<div class="stat-box"><div class="label">Market</div><div class="value">' + dims.market + '</div></div>';
-      if (dims.team != null) briefHTML += '<div class="stat-box"><div class="label">Team</div><div class="value">' + dims.team + '</div></div>';
-      if (dims.defensibility != null) briefHTML += '<div class="stat-box"><div class="label">Defensibility</div><div class="value">' + dims.defensibility + '</div></div>';
-      if (dims.momentum != null) briefHTML += '<div class="stat-box"><div class="label">Momentum</div><div class="value">' + dims.momentum + '</div></div>';
-      briefHTML += '</div>';
-    }
 
     // SECTION 2: Financial Intelligence
     briefHTML += '<h2>2. Financial Intelligence</h2>';
@@ -2136,9 +1796,6 @@
 
     // SECTION 4: Technology Assessment
     briefHTML += '<h2>4. Technology Assessment</h2>';
-    if (trl) {
-      briefHTML += '<p><strong>Technology Readiness Level:</strong> TRL ' + trl + '/9</p>';
-    }
     if (c.thesisCluster) {
       briefHTML += '<h3>Thesis Cluster</h3><p>' + c.thesisCluster + '</p>';
     }
@@ -2238,7 +1895,7 @@
     briefHTML += 'Federal contracts and research awards: <a href="https://www.usaspending.gov" target="_blank">USAspending.gov</a>. ';
     briefHTML += 'Patents are not counted here: search <a href="https://patents.google.com/?assignee=' + encodeURIComponent('"' + c.name + '"') + '" target="_blank">Google Patents</a> by owner. ';
     briefHTML += 'Public market multiples: <a href="https://finance.yahoo.com" target="_blank">Yahoo Finance</a>. ';
-    briefHTML += 'Scores, readiness levels and the bull and bear cases are our own judgement.';
+    briefHTML += 'The bull and bear cases are our own judgement.';
     briefHTML += '</p>';
 
     // Footer
