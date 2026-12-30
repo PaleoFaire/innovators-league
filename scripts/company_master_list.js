@@ -7,7 +7,7 @@
  * python3 scripts/sync_master_list.py (--check reports drift).
  *
  * Coverage: 100% of companies in data.js
- * Total companies: 1727
+ * Total companies: 1729
  * Last updated: 2026-12-30
  * 
  * Each company has:
@@ -1818,6 +1818,9 @@ const MASTER_COMPANY_LIST = [
   { name: "Space Tango", aliases: ["SpaceTango"], sector: "space", ticker: null },
   { name: "Spire Global", aliases: ["SpireGlobal"], sector: "space", ticker: "SPIR" },
   { name: "BETA Technologies", aliases: ["BETATechnologies"], sector: "transportation", ticker: "BETA" },
+  // ─── 30 Dec 2026 sync: data.js companies the list lacked (scripts/sync_master_list.py) ───
+  { name: "OBSIDIA Semiconductors", aliases: ["OBSIDIASemiconductors"], sector: "chips", ticker: null },
+  { name: "Tobe Energy", aliases: ["TobeEnergy"], sector: "climate", ticker: null },
 ];
 
 // ═══════════════════════════════════════════════════════════════════════════

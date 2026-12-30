@@ -1754,55 +1754,6 @@
       "js": "{\n    name: \"SysGit\",\n    status: \"active\",\n    sector: \"AI & Software\",\n    subsector: \"Industrial & Engineering Software\",\n    description: \"Los Angeles company (formerly Prewitt Ridge) making software for systems-engineering and hardware teams, mainly in the defense industrial base, to manage requirements and designs in a version-controlled, Git-style workflow. Founded by ex-SpaceX and Slingshot Aerospace systems engineers; raised a $4.1M seed led by Squadra Ventures in Sep 2023.\",\n    founder: \"Steve Massey (co-founder & CEO), Zeke Brechtel (co-founder & CTO)\",\n    location: \"Los Angeles, CA\",\n    state: \"CA\",\n    country: \"United States\",\n    lat: 34.0537,\n    lng: -118.2428,\n    founded: 2019,\n    fundingStage: \"Seed\",\n    totalRaised: \"$4.2M\",\n    valuation: \"Undisclosed\",\n    valuationType: \"undisclosed\",\n    website: \"https://sysgit.io\",\n    investors: [\"Squadra Ventures\", \"Stage Venture Partners\", \"Aurelia Foundry\", \"Wonder Ventures\", \"Techstars\"],\n    tags: [\"systems engineering\", \"requirements\", \"defense software\"],\n    insight: \"Bringing software-style version control to hardware requirements is overdue. SysGit and Rollup are attacking the same old problem from LA.\",\n    signal: \"watch\",\n    source: \"SoCal Hard Tech Landscape 7.0 (CREA / Space Dirt, May 2026); verified 1 Oct 2026: https://www.crunchbase.com/organization/prewitt-ridge; https://resources.sysgit.io/sysgit-origins-with-co-founders-steve-massey-and-zeke-brechtel-video/; https://www.squadra.vc/portcos/sysgit; https://www.vcbacked.co/company/sysgit\",\n    addedDate: \"2026-10\",\n  }"
     },
     {
-      "name": "OBSIDIA Semiconductor",
-      "cutDate": "2026-10-07",
-      "decision": "audit cut list",
-      "reason": "Seed amount undisclosed. Its website returns an error.",
-      "excludeKey": "obsidiasemiconductor",
-      "masterListLine": null,
-      "subsectorOverride": null,
-      "record": {
-        "name": "OBSIDIA Semiconductor",
-        "status": "active",
-        "insight": "Counterfeit chips are a supply chain problem you can't solve with paperwork. RF fingerprinting the silicon itself moves trust from documents to physics, right when reshoring makes provenance a national issue.",
-        "founded": 2025,
-        "sector": "Chips & Semiconductors",
-        "subsector": "General",
-        "rosLink": "https://rationaloptimistsociety.substack.com/",
-        "description": "Semiconductor supply chain security company developing RF-based silicon verification technology to eliminate fraud and counterfeiting at the chip level. Their ReelScan product provides trust and provenance for semiconductor components.",
-        "founder": "Erik Hosler, Adam Wilson",
-        "location": "San Jose, CA",
-        "state": "CA",
-        "country": "United States",
-        "lat": 37.3382,
-        "lng": -121.8863,
-        "fundingStage": "Seed",
-        "totalRaised": "Undisclosed",
-        "investors": [
-          "Rolling Fun"
-        ],
-        "website": "https://www.obsidiasemi.com",
-        "tags": [
-          "semiconductor security",
-          "supply chain",
-          "RF technology",
-          "hardware verification"
-        ],
-        "signal": "stealth",
-        "scores": {
-          "team": 8,
-          "traction": 4,
-          "techMoat": 8,
-          "market": 8,
-          "momentum": 5
-        },
-        "thesisCluster": "semiconductor-security",
-        "techApproach": "RF-based silicon-level authentication and verification to detect counterfeit semiconductors in the supply chain",
-        "addedDate": "2026-03"
-      },
-      "js": "{\n    name: \"OBSIDIA Semiconductor\",\n    status: \"active\",\n    insight: \"Counterfeit chips are a supply chain problem you can't solve with paperwork. RF fingerprinting the silicon itself moves trust from documents to physics, right when reshoring makes provenance a national issue.\",\n    founded: 2025,\n    sector: \"Chips & Semiconductors\",\n    subsector: \"General\",\n    rosLink: \"https://rationaloptimistsociety.substack.com/\",\n    description: \"Semiconductor supply chain security company developing RF-based silicon verification technology to eliminate fraud and counterfeiting at the chip level. Their ReelScan product provides trust and provenance for semiconductor components.\",\n    founder: \"Erik Hosler, Adam Wilson\",\n    location: \"San Jose, CA\",\n    state: \"CA\",\n    country: \"United States\",\n    lat: 37.3382,\n    lng: -121.8863,\n    fundingStage: \"Seed\",\n    totalRaised: \"Undisclosed\",\n    investors: [\"Rolling Fun\"],\n    website: \"https://www.obsidiasemi.com\",\n    tags: [\"semiconductor security\", \"supply chain\", \"RF technology\", \"hardware verification\"],\n    signal: \"stealth\",\n    scores: { team: 8, traction: 4, techMoat: 8, market: 8, momentum: 5 },\n    thesisCluster: \"semiconductor-security\",\n    techApproach: \"RF-based silicon-level authentication and verification to detect counterfeit semiconductors in the supply chain\",\n    addedDate: \"2026-03\"\n  }"
-    },
-    {
       "name": "Photonium",
       "cutDate": "2026-10-07",
       "decision": "audit cut list",
@@ -2212,51 +2163,6 @@
         ]
       },
       "js": "{\n    name: \"RMFG\",\n    status: \"active\",\n    insight: \"Every hardware startup hits the same wall: the local sheet-metal shop quotes in weeks and communicates by fax. Software-defined contract manufacturing sells speed, and speed is what startups actually pay for.\",\n    founded: 2024,\n    sector: \"Robotics & Manufacturing\",\n    subsector: \"Industrial Automation\",\n    rosLink: \"https://rationaloptimistsociety.substack.com/\",\n    description: \"Fast U.S. custom sheet-metal parts, weldments, and assemblies. Software-defined contract manufacturing for hardware startups.\",\n    founder: \"Kenneth Cassel\",\n    location: \"Fort Worth, TX\",\n    state: \"TX\",\n    country: \"United States\",\n    lat: 32.7555,\n    lng: -97.3308,\n    fundingStage: \"Seed\",\n    totalRaised: \"$4.5M\",\n    tags: [\"sheet metal\", \"contract manufacturing\", \"hardware startups\"],\n    signal: \"rising\",\n    scores: { team: 7, traction: 7, techMoat: 6, market: 8, momentum: 7 },\n    thesisCluster: \"manufacturing-reshoring\",\n    techApproach: \"Software-defined contract manufacturing platform producing custom sheet-metal parts and assemblies for hardware companies\",\n    addedDate: \"2026-02\",\n    website: \"https://rmfg.com\",\n    investors: [\"Y Combinator\", \"Day One Ventures\", \"Soma Capital\", \"Patrick Collison\", \"Charlie Songhurst\"]\n  }"
-    },
-    {
-      "name": "Tobe Energy",
-      "cutDate": "2026-10-07",
-      "decision": "audit 'your call' list, cut by Stephen",
-      "reason": "Borderline (lean cut); you chose to cut. For: Membrane-free electrolyzer, Oklahoma City. Against: Under $5M (the press shows a $1.8M round).",
-      "excludeKey": "tobeenergy",
-      "masterListLine": null,
-      "subsectorOverride": null,
-      "record": {
-        "name": "Tobe Energy",
-        "status": "active",
-        "sector": "Climate & Energy",
-        "subsector": "Fuels & Hydrogen",
-        "description": "Oklahoma City startup building membrane-free water electrolyzers that use a pulsed-waveform ('isothermal') power design to cut waste heat, claiming >90% system efficiency for industrial green hydrogen; built in Oklahoma City from ~95% US-sourced parts and scaled from 1 kW to 50 kW units.",
-        "founder": "Colby DeWeese, Caleb Lareau",
-        "location": "Oklahoma City, OK",
-        "country": "United States",
-        "state": "OK",
-        "lat": 35.4676,
-        "lng": -97.5164,
-        "founded": 2024,
-        "fundingStage": "Seed",
-        "totalRaised": "$4.6M",
-        "website": "https://tobe.energy",
-        "investors": [
-          "Cortado Ventures",
-          "FortySix Capital",
-          "Wave Function Ventures",
-          "i2E",
-          "Techstars",
-          "Hurricane Ventures"
-        ],
-        "tags": [
-          "green-hydrogen",
-          "electrolyzer",
-          "energy",
-          "wavefunction-portfolio"
-        ],
-        "source": "Wave Function Ventures portfolio",
-        "addedDate": "2026-06",
-        "insight": "Attacking the cost of green hydrogen with a simpler, membrane-free electrolyzer; UTulsa-founded, Wave Function-backed.",
-        "signal": "early"
-      },
-      "js": "{\n    name: \"Tobe Energy\",\n    status: \"active\",\n    sector: \"Climate & Energy\",\n    subsector: \"Fuels & Hydrogen\",\n    description: \"Oklahoma City startup building membrane-free water electrolyzers that use a pulsed-waveform ('isothermal') power design to cut waste heat, claiming >90% system efficiency for industrial green hydrogen; built in Oklahoma City from ~95% US-sourced parts and scaled from 1 kW to 50 kW units.\",\n    founder: \"Colby DeWeese, Caleb Lareau\",\n    location: \"Oklahoma City, OK\",\n    country: \"United States\",\n    state: \"OK\",\n    lat: 35.4676,\n    lng: -97.5164,\n    founded: 2024,\n    fundingStage: \"Seed\",\n    totalRaised: \"$4.6M\",\n    website: \"https://tobe.energy\",\n    investors: [\"Cortado Ventures\", \"FortySix Capital\", \"Wave Function Ventures\", \"i2E\", \"Techstars\", \"Hurricane Ventures\"],\n    tags: [\"green-hydrogen\", \"electrolyzer\", \"energy\", \"wavefunction-portfolio\"],\n    source: \"Wave Function Ventures portfolio\",\n    addedDate: \"2026-06\",\n    insight: \"Attacking the cost of green hydrogen with a simpler, membrane-free electrolyzer; UTulsa-founded, Wave Function-backed.\",\n    signal: \"early\"\n  }"
     },
     {
       "name": "Soaring",
@@ -2967,6 +2873,104 @@
       "subsectorOverride": null,
       "record": "{'name': 'Belisar', 'formerNames': ['Pryzm'], 'website': 'https://belisar.com', 'founded': 2022, 'sector': 'Defense & Security', 'subsector': 'Defense Software & Intelligence', 'status': 'active', 'description': 'AI software for government contracting: combines federal budget, contract and payment data with CRM and AI analysis so defense-tech companies (and government acquisition teams) can find, shape and win procurement opportunities. $12.2M seed led by a16z American Dynamism (Dec 2025).', 'founder': 'Nick LaRovere, Matt Hawkins, David Istrati, Justin Deckert', 'location': 'Boston, MA', 'lat': 42.3585, 'lng': -71.062, 'state': 'MA', 'country': 'United States', 'fundingStage': 'Seed', 'totalRaised': '$14.2M', 'valuation': 'Undisclosed', 'valuationType': 'undisclosed', 'investors': ['Andreessen Horowitz'], 'tags': ['defense'], 'signal': 'watch', 'source': 'buildlist-sweep-2026-08-13', 'addedDate': '2026-08'}",
       "js": "{\n    name: \"Belisar\",\n    formerNames: [\"Pryzm\"],\n    website: \"https://belisar.com\",\n    founded: 2022,\n    sector: \"Defense & Security\",\n    subsector: \"Defense Software & Intelligence\",\n    status: \"active\",\n    description: \"AI software for government contracting: combines federal budget, contract and payment data with CRM and AI analysis so defense-tech companies (and government acquisition teams) can find, shape and win procurement opportunities. $12.2M seed led by a16z American Dynamism (Dec 2025).\",\n    founder: \"Nick LaRovere, Matt Hawkins, David Istrati, Justin Deckert\",\n    location: \"Boston, MA\",\n    lat: 42.3585,\n    lng: -71.062,\n    state: \"MA\",\n    country: \"United States\",\n    fundingStage: \"Seed\",\n    totalRaised: \"$14.2M\",\n    valuation: \"Undisclosed\",\n    valuationType: \"undisclosed\",\n    investors: [\"Andreessen Horowitz\"],\n    tags: [\"defense\"],\n    signal: \"watch\",\n    source: \"buildlist-sweep-2026-08-13\",\n    addedDate: \"2026-08\",\n  }"
+    }
+  ],
+  "restored": [
+    {
+      "name": "OBSIDIA Semiconductor",
+      "cutDate": "2026-10-07",
+      "decision": "audit cut list",
+      "reason": "Seed amount undisclosed. Its website returns an error.",
+      "excludeKey": "obsidiasemiconductor",
+      "masterListLine": null,
+      "subsectorOverride": null,
+      "record": {
+        "name": "OBSIDIA Semiconductor",
+        "status": "active",
+        "insight": "Counterfeit chips are a supply chain problem you can't solve with paperwork. RF fingerprinting the silicon itself moves trust from documents to physics, right when reshoring makes provenance a national issue.",
+        "founded": 2025,
+        "sector": "Chips & Semiconductors",
+        "subsector": "General",
+        "rosLink": "https://rationaloptimistsociety.substack.com/",
+        "description": "Semiconductor supply chain security company developing RF-based silicon verification technology to eliminate fraud and counterfeiting at the chip level. Their ReelScan product provides trust and provenance for semiconductor components.",
+        "founder": "Erik Hosler, Adam Wilson",
+        "location": "San Jose, CA",
+        "state": "CA",
+        "country": "United States",
+        "lat": 37.3382,
+        "lng": -121.8863,
+        "fundingStage": "Seed",
+        "totalRaised": "Undisclosed",
+        "investors": [
+          "Rolling Fun"
+        ],
+        "website": "https://www.obsidiasemi.com",
+        "tags": [
+          "semiconductor security",
+          "supply chain",
+          "RF technology",
+          "hardware verification"
+        ],
+        "signal": "stealth",
+        "scores": {
+          "team": 8,
+          "traction": 4,
+          "techMoat": 8,
+          "market": 8,
+          "momentum": 5
+        },
+        "thesisCluster": "semiconductor-security",
+        "techApproach": "RF-based silicon-level authentication and verification to detect counterfeit semiconductors in the supply chain",
+        "addedDate": "2026-03"
+      },
+      "js": "{\n    name: \"OBSIDIA Semiconductor\",\n    status: \"active\",\n    insight: \"Counterfeit chips are a supply chain problem you can't solve with paperwork. RF fingerprinting the silicon itself moves trust from documents to physics, right when reshoring makes provenance a national issue.\",\n    founded: 2025,\n    sector: \"Chips & Semiconductors\",\n    subsector: \"General\",\n    rosLink: \"https://rationaloptimistsociety.substack.com/\",\n    description: \"Semiconductor supply chain security company developing RF-based silicon verification technology to eliminate fraud and counterfeiting at the chip level. Their ReelScan product provides trust and provenance for semiconductor components.\",\n    founder: \"Erik Hosler, Adam Wilson\",\n    location: \"San Jose, CA\",\n    state: \"CA\",\n    country: \"United States\",\n    lat: 37.3382,\n    lng: -121.8863,\n    fundingStage: \"Seed\",\n    totalRaised: \"Undisclosed\",\n    investors: [\"Rolling Fun\"],\n    website: \"https://www.obsidiasemi.com\",\n    tags: [\"semiconductor security\", \"supply chain\", \"RF technology\", \"hardware verification\"],\n    signal: \"stealth\",\n    scores: { team: 8, traction: 4, techMoat: 8, market: 8, momentum: 5 },\n    thesisCluster: \"semiconductor-security\",\n    techApproach: \"RF-based silicon-level authentication and verification to detect counterfeit semiconductors in the supply chain\",\n    addedDate: \"2026-03\"\n  }",
+      "restoredDate": "2026-12-30"
+    },
+    {
+      "name": "Tobe Energy",
+      "cutDate": "2026-10-07",
+      "decision": "audit 'your call' list, cut by Stephen",
+      "reason": "Borderline (lean cut); you chose to cut. For: Membrane-free electrolyzer, Oklahoma City. Against: Under $5M (the press shows a $1.8M round).",
+      "excludeKey": "tobeenergy",
+      "masterListLine": null,
+      "subsectorOverride": null,
+      "record": {
+        "name": "Tobe Energy",
+        "status": "active",
+        "sector": "Climate & Energy",
+        "subsector": "Fuels & Hydrogen",
+        "description": "Oklahoma City startup building membrane-free water electrolyzers that use a pulsed-waveform ('isothermal') power design to cut waste heat, claiming >90% system efficiency for industrial green hydrogen; built in Oklahoma City from ~95% US-sourced parts and scaled from 1 kW to 50 kW units.",
+        "founder": "Colby DeWeese, Caleb Lareau",
+        "location": "Oklahoma City, OK",
+        "country": "United States",
+        "state": "OK",
+        "lat": 35.4676,
+        "lng": -97.5164,
+        "founded": 2024,
+        "fundingStage": "Seed",
+        "totalRaised": "$4.6M",
+        "website": "https://tobe.energy",
+        "investors": [
+          "Cortado Ventures",
+          "FortySix Capital",
+          "Wave Function Ventures",
+          "i2E",
+          "Techstars",
+          "Hurricane Ventures"
+        ],
+        "tags": [
+          "green-hydrogen",
+          "electrolyzer",
+          "energy",
+          "wavefunction-portfolio"
+        ],
+        "source": "Wave Function Ventures portfolio",
+        "addedDate": "2026-06",
+        "insight": "Attacking the cost of green hydrogen with a simpler, membrane-free electrolyzer; UTulsa-founded, Wave Function-backed.",
+        "signal": "early"
+      },
+      "js": "{\n    name: \"Tobe Energy\",\n    status: \"active\",\n    sector: \"Climate & Energy\",\n    subsector: \"Fuels & Hydrogen\",\n    description: \"Oklahoma City startup building membrane-free water electrolyzers that use a pulsed-waveform ('isothermal') power design to cut waste heat, claiming >90% system efficiency for industrial green hydrogen; built in Oklahoma City from ~95% US-sourced parts and scaled from 1 kW to 50 kW units.\",\n    founder: \"Colby DeWeese, Caleb Lareau\",\n    location: \"Oklahoma City, OK\",\n    country: \"United States\",\n    state: \"OK\",\n    lat: 35.4676,\n    lng: -97.5164,\n    founded: 2024,\n    fundingStage: \"Seed\",\n    totalRaised: \"$4.6M\",\n    website: \"https://tobe.energy\",\n    investors: [\"Cortado Ventures\", \"FortySix Capital\", \"Wave Function Ventures\", \"i2E\", \"Techstars\", \"Hurricane Ventures\"],\n    tags: [\"green-hydrogen\", \"electrolyzer\", \"energy\", \"wavefunction-portfolio\"],\n    source: \"Wave Function Ventures portfolio\",\n    addedDate: \"2026-06\",\n    insight: \"Attacking the cost of green hydrogen with a simpler, membrane-free electrolyzer; UTulsa-founded, Wave Function-backed.\",\n    signal: \"early\"\n  }",
+      "restoredDate": "2026-12-30"
     }
   ]
 }
