@@ -99,6 +99,105 @@
     "isIPO": false
   },
   {
+    "company": "Quantum Space",
+    "ticker": "QSPC",
+    "form": "S-1",
+    "items": "",
+    "date": "2026-12-21",
+    "description": "ea0315672-01.htm",
+    "accessionNumber": "0001213900-26-131070",
+    "url": "https://www.sec.gov/Archives/edgar/data/2145371/000121390026131070/ea0315672-01.htm",
+    "isIPO": false
+  },
+  {
+    "company": "Quantum Space",
+    "ticker": "QSPC",
+    "form": "SCHEDULE 13G",
+    "items": "",
+    "date": "2026-12-16",
+    "description": "xslSCHEDULE_13G_X02/primary_doc.xml",
+    "accessionNumber": "0000908834-26-000619",
+    "url": "https://www.sec.gov/Archives/edgar/data/2145371/000090883426000619/xslSCHEDULE_13G_X02/primary_doc.xml",
+    "isIPO": false
+  },
+  {
+    "company": "Quantum Space",
+    "ticker": "QSPC",
+    "form": "SCHEDULE 13G",
+    "items": "",
+    "date": "2026-12-04",
+    "description": "xslSCHEDULE_13G_X02/primary_doc.xml",
+    "accessionNumber": "0001193125-26-488051",
+    "url": "https://www.sec.gov/Archives/edgar/data/2145371/000119312526488051/xslSCHEDULE_13G_X02/primary_doc.xml",
+    "isIPO": false
+  },
+  {
+    "company": "Quantum Space",
+    "ticker": "QSPC",
+    "form": "SCHEDULE 13G",
+    "items": "",
+    "date": "2026-12-01",
+    "description": "xslSCHEDULE_13G_X02/primary_doc.xml",
+    "accessionNumber": "0001213900-26-125659",
+    "url": "https://www.sec.gov/Archives/edgar/data/2145371/000121390026125659/xslSCHEDULE_13G_X02/primary_doc.xml",
+    "isIPO": false
+  },
+  {
+    "company": "Quantum Space",
+    "ticker": "QSPC",
+    "form": "8-K",
+    "items": "1.01,2.01,2.02,3.01,3.02,3.03,4.01,5.01,5.02,5.03,5.05,5.06,9.01",
+    "date": "2026-11-30",
+    "description": "ea0312588-8k_quantum.htm",
+    "accessionNumber": "0001213900-26-124660",
+    "url": "https://www.sec.gov/Archives/edgar/data/2145371/000121390026124660/ea0312588-8k_quantum.htm",
+    "isIPO": false
+  },
+  {
+    "company": "Quantum Space",
+    "ticker": "QSPC",
+    "form": "8-K",
+    "items": "3.03,5.03,7.01,8.01,9.01",
+    "date": "2026-11-23",
+    "description": "ea0313194-8k_quantum.htm",
+    "accessionNumber": "0001213900-26-123273",
+    "url": "https://www.sec.gov/Archives/edgar/data/2145371/000121390026123273/ea0313194-8k_quantum.htm",
+    "isIPO": false
+  },
+  {
+    "company": "Quantum Space",
+    "ticker": "QSPC",
+    "form": "S-4/A",
+    "items": "",
+    "date": "2026-10-27",
+    "description": "ea0301326-07.htm",
+    "accessionNumber": "0001213900-26-112739",
+    "url": "https://www.sec.gov/Archives/edgar/data/2145371/000121390026112739/ea0301326-07.htm",
+    "isIPO": false
+  },
+  {
+    "company": "Quantum Space",
+    "ticker": "QSPC",
+    "form": "S-4/A",
+    "items": "",
+    "date": "2026-10-23",
+    "description": "ea0301326-05.htm",
+    "accessionNumber": "0001213900-26-111830",
+    "url": "https://www.sec.gov/Archives/edgar/data/2145371/000121390026111830/ea0301326-05.htm",
+    "isIPO": false
+  },
+  {
+    "company": "Quantum Space",
+    "ticker": "QSPC",
+    "form": "S-4",
+    "items": "",
+    "date": "2026-10-05",
+    "description": "ea0301326-03.htm",
+    "accessionNumber": "0001213900-26-106599",
+    "url": "https://www.sec.gov/Archives/edgar/data/2145371/000121390026106599/ea0301326-03.htm",
+    "isIPO": false
+  },
+  {
     "company": "X-Energy",
     "ticker": "XE",
     "form": "4",
@@ -2314,6 +2413,17 @@
     "ticker": "CBRS",
     "form": "4",
     "items": "",
+    "date": "2026-12-29",
+    "description": "xslF345X06/wk-form4_1798583333.xml",
+    "accessionNumber": "0001628280-26-081434",
+    "url": "https://www.sec.gov/Archives/edgar/data/2021728/000162828026081434/xslF345X06/wk-form4_1798583333.xml",
+    "isIPO": false
+  },
+  {
+    "company": "Cerebras",
+    "ticker": "CBRS",
+    "form": "4",
+    "items": "",
     "date": "2026-12-16",
     "description": "xslF345X06/ownership.xml",
     "accessionNumber": "0001193125-26-499480",
@@ -2472,39 +2582,6 @@
     "description": "xslF345X06/ownership.xml",
     "accessionNumber": "0001193125-26-412337",
     "url": "https://www.sec.gov/Archives/edgar/data/2021728/000119312526412337/xslF345X06/ownership.xml",
-    "isIPO": false
-  },
-  {
-    "company": "Cerebras",
-    "ticker": "CBRS",
-    "form": "4",
-    "items": "",
-    "date": "2026-09-30",
-    "description": "xslF345X06/wk-form4_1790807735.xml",
-    "accessionNumber": "0001628280-26-064044",
-    "url": "https://www.sec.gov/Archives/edgar/data/2021728/000162828026064044/xslF345X06/wk-form4_1790807735.xml",
-    "isIPO": false
-  },
-  {
-    "company": "Cerebras",
-    "ticker": "CBRS",
-    "form": "4",
-    "items": "",
-    "date": "2026-09-30",
-    "description": "xslF345X06/wk-form4_1790807666.xml",
-    "accessionNumber": "0001628280-26-064042",
-    "url": "https://www.sec.gov/Archives/edgar/data/2021728/000162828026064042/xslF345X06/wk-form4_1790807666.xml",
-    "isIPO": false
-  },
-  {
-    "company": "Cerebras",
-    "ticker": "CBRS",
-    "form": "4",
-    "items": "",
-    "date": "2026-09-30",
-    "description": "xslF345X06/wk-form4_1790807613.xml",
-    "accessionNumber": "0001628280-26-064040",
-    "url": "https://www.sec.gov/Archives/edgar/data/2021728/000162828026064040/xslF345X06/wk-form4_1790807613.xml",
     "isIPO": false
   },
   {
@@ -2934,17 +3011,6 @@
     "description": "ea0307842-8k425_church11.htm",
     "accessionNumber": "0001213900-26-107259",
     "url": "https://www.sec.gov/Archives/edgar/data/2074973/000121390026107259/ea0307842-8k425_church11.htm",
-    "isIPO": false
-  },
-  {
-    "company": "Agility Robotics",
-    "ticker": "AGLT",
-    "form": "S-4/A",
-    "items": "",
-    "date": "2026-09-30",
-    "description": "ea0297114-05.htm",
-    "accessionNumber": "0001213900-26-105334",
-    "url": "https://www.sec.gov/Archives/edgar/data/2074973/000121390026105334/ea0297114-05.htm",
     "isIPO": false
   },
   {
@@ -4595,17 +4661,6 @@
     "description": "ny20082989x2_6k.htm",
     "accessionNumber": "0001140361-26-038557",
     "url": "https://www.sec.gov/Archives/edgar/data/2131813/000114036126038557/ny20082989x2_6k.htm",
-    "isIPO": false
-  },
-  {
-    "company": "Newcleo",
-    "ticker": "NWCL",
-    "form": "6-K",
-    "items": "",
-    "date": "2026-09-30",
-    "description": "dp254277_6k.htm",
-    "accessionNumber": "0000950103-26-014872",
-    "url": "https://www.sec.gov/Archives/edgar/data/2131813/000095010326014872/dp254277_6k.htm",
     "isIPO": false
   },
   {
@@ -6327,6 +6382,17 @@
   {
     "company": "LanzaTech",
     "ticker": "LNZA",
+    "form": "8-K",
+    "items": "1.01,2.03,3.02",
+    "date": "2026-12-29",
+    "description": "amci-20261221.htm",
+    "accessionNumber": "0001628280-26-081419",
+    "url": "https://www.sec.gov/Archives/edgar/data/1843724/000162828026081419/amci-20261221.htm",
+    "isIPO": false
+  },
+  {
+    "company": "LanzaTech",
+    "ticker": "LNZA",
     "form": "4",
     "items": "",
     "date": "2026-12-07",
@@ -6641,6 +6707,138 @@
     "description": "xslF345X06/wk-form4_1793831512.xml",
     "accessionNumber": "0001628280-26-070304",
     "url": "https://www.sec.gov/Archives/edgar/data/2007825/000162828026070304/xslF345X06/wk-form4_1793831512.xml",
+    "isIPO": false
+  },
+  {
+    "company": "Elroy Air",
+    "ticker": "ELRY",
+    "form": "4",
+    "items": "",
+    "date": "2026-12-28",
+    "description": "xslF345X06/ownership.xml",
+    "accessionNumber": "0001213900-26-133108",
+    "url": "https://www.sec.gov/Archives/edgar/data/2088805/000121390026133108/xslF345X06/ownership.xml",
+    "isIPO": false
+  },
+  {
+    "company": "Elroy Air",
+    "ticker": "ELRY",
+    "form": "8-K",
+    "items": "5.02,9.01",
+    "date": "2026-12-14",
+    "description": "ea0315319-8k_elroy.htm",
+    "accessionNumber": "0001213900-26-129325",
+    "url": "https://www.sec.gov/Archives/edgar/data/2088805/000121390026129325/ea0315319-8k_elroy.htm",
+    "isIPO": false
+  },
+  {
+    "company": "Elroy Air",
+    "ticker": "ELRY",
+    "form": "SCHEDULE 13G",
+    "items": "",
+    "date": "2026-12-09",
+    "description": "xslSCHEDULE_13G_X02/primary_doc.xml",
+    "accessionNumber": "0001213900-26-128120",
+    "url": "https://www.sec.gov/Archives/edgar/data/2088805/000121390026128120/xslSCHEDULE_13G_X02/primary_doc.xml",
+    "isIPO": false
+  },
+  {
+    "company": "Elroy Air",
+    "ticker": "ELRY",
+    "form": "4",
+    "items": "",
+    "date": "2026-12-03",
+    "description": "xslF345X06/ownership.xml",
+    "accessionNumber": "0001213900-26-126609",
+    "url": "https://www.sec.gov/Archives/edgar/data/2088805/000121390026126609/xslF345X06/ownership.xml",
+    "isIPO": false
+  },
+  {
+    "company": "Elroy Air",
+    "ticker": "ELRY",
+    "form": "8-K",
+    "items": "5.07,7.01,9.01",
+    "date": "2026-11-25",
+    "description": "ea0313601-8k425_inflection7.htm",
+    "accessionNumber": "0001213900-26-124196",
+    "url": "https://www.sec.gov/Archives/edgar/data/2088805/000121390026124196/ea0313601-8k425_inflection7.htm",
+    "isIPO": false
+  },
+  {
+    "company": "Elroy Air",
+    "ticker": "ELRY",
+    "form": "8-K",
+    "items": "1.01,9.01",
+    "date": "2026-11-23",
+    "description": "ea0313198-8k425_inflection7.htm",
+    "accessionNumber": "0001213900-26-122915",
+    "url": "https://www.sec.gov/Archives/edgar/data/2088805/000121390026122915/ea0313198-8k425_inflection7.htm",
+    "isIPO": false
+  },
+  {
+    "company": "Elroy Air",
+    "ticker": "ELRY",
+    "form": "8-K",
+    "items": "7.01,8.01,9.01",
+    "date": "2026-11-17",
+    "description": "ea0312543-8k425_inflection7.htm",
+    "accessionNumber": "0001213900-26-120995",
+    "url": "https://www.sec.gov/Archives/edgar/data/2088805/000121390026120995/ea0312543-8k425_inflection7.htm",
+    "isIPO": false
+  },
+  {
+    "company": "Elroy Air",
+    "ticker": "ELRY",
+    "form": "10-Q",
+    "items": "",
+    "date": "2026-11-13",
+    "description": "ea0311308-10q_inflection7.htm",
+    "accessionNumber": "0001213900-26-119889",
+    "url": "https://www.sec.gov/Archives/edgar/data/2088805/000121390026119889/ea0311308-10q_inflection7.htm",
+    "isIPO": false
+  },
+  {
+    "company": "Elroy Air",
+    "ticker": "ELRY",
+    "form": "8-K",
+    "items": "1.01,9.01",
+    "date": "2026-11-12",
+    "description": "ea0311912-8k425_inflection7.htm",
+    "accessionNumber": "0001213900-26-118444",
+    "url": "https://www.sec.gov/Archives/edgar/data/2088805/000121390026118444/ea0311912-8k425_inflection7.htm",
+    "isIPO": false
+  },
+  {
+    "company": "Elroy Air",
+    "ticker": "ELRY",
+    "form": "S-4/A",
+    "items": "",
+    "date": "2026-10-29",
+    "description": "ea0299133-05.htm",
+    "accessionNumber": "0001213900-26-113470",
+    "url": "https://www.sec.gov/Archives/edgar/data/2088805/000121390026113470/ea0299133-05.htm",
+    "isIPO": false
+  },
+  {
+    "company": "Elroy Air",
+    "ticker": "ELRY",
+    "form": "8-K",
+    "items": "1.01,9.01",
+    "date": "2026-10-28",
+    "description": "ea0309913-8k425_inflection7.htm",
+    "accessionNumber": "0001213900-26-113102",
+    "url": "https://www.sec.gov/Archives/edgar/data/2088805/000121390026113102/ea0309913-8k425_inflection7.htm",
+    "isIPO": false
+  },
+  {
+    "company": "Elroy Air",
+    "ticker": "ELRY",
+    "form": "S-4",
+    "items": "",
+    "date": "2026-10-08",
+    "description": "ea0299133-03.htm",
+    "accessionNumber": "0001213900-26-107728",
+    "url": "https://www.sec.gov/Archives/edgar/data/2088805/000121390026107728/ea0299133-03.htm",
     "isIPO": false
   },
   {
@@ -8166,6 +8364,17 @@
     "ticker": "CRDO",
     "form": "4",
     "items": "",
+    "date": "2026-12-29",
+    "description": "xslF345X06/wk-form4_1798589869.xml",
+    "accessionNumber": "0001628280-26-081452",
+    "url": "https://www.sec.gov/Archives/edgar/data/1807794/000162828026081452/xslF345X06/wk-form4_1798589869.xml",
+    "isIPO": false
+  },
+  {
+    "company": "Credo Semiconductor",
+    "ticker": "CRDO",
+    "form": "4",
+    "items": "",
     "date": "2026-12-28",
     "description": "xslF345X06/wk-form4_1798493704.xml",
     "accessionNumber": "0001628280-26-081315",
@@ -8929,6 +9138,171 @@
     "description": "xslF345X06/form4-10022026_081016.xml",
     "accessionNumber": "0002127288-26-000008",
     "url": "https://www.sec.gov/Archives/edgar/data/1750704/000212728826000008/xslF345X06/form4-10022026_081016.xml",
+    "isIPO": false
+  },
+  {
+    "company": "Nth Cycle",
+    "ticker": "NTH",
+    "form": "S-1",
+    "items": "",
+    "date": "2026-12-22",
+    "description": "nth-20261221.htm",
+    "accessionNumber": "0001193125-26-505865",
+    "url": "https://www.sec.gov/Archives/edgar/data/2102713/000119312526505865/nth-20261221.htm",
+    "isIPO": false
+  },
+  {
+    "company": "Nth Cycle",
+    "ticker": "NTH",
+    "form": "8-K",
+    "items": "1.01,1.02,2.01,3.02,3.03,4.01,5.01,5.02,5.03,5.05,5.06,9.01",
+    "date": "2026-12-09",
+    "description": "nth-20261203.htm",
+    "accessionNumber": "0001193125-26-492234",
+    "url": "https://www.sec.gov/Archives/edgar/data/2102713/000119312526492234/nth-20261203.htm",
+    "isIPO": false
+  },
+  {
+    "company": "Nth Cycle",
+    "ticker": "NTH",
+    "form": "8-K",
+    "items": "3.03,5.03,9.01",
+    "date": "2026-12-08",
+    "description": "nth-20261202.htm",
+    "accessionNumber": "0001193125-26-491060",
+    "url": "https://www.sec.gov/Archives/edgar/data/2102713/000119312526491060/nth-20261202.htm",
+    "isIPO": false
+  },
+  {
+    "company": "Nth Cycle",
+    "ticker": "NTH",
+    "form": "4",
+    "items": "",
+    "date": "2026-12-07",
+    "description": "xslF345X06/ownership.xml",
+    "accessionNumber": "0001193125-26-490127",
+    "url": "https://www.sec.gov/Archives/edgar/data/2102713/000119312526490127/xslF345X06/ownership.xml",
+    "isIPO": false
+  },
+  {
+    "company": "Nth Cycle",
+    "ticker": "NTH",
+    "form": "4",
+    "items": "",
+    "date": "2026-12-07",
+    "description": "xslF345X06/ownership.xml",
+    "accessionNumber": "0001193125-26-490126",
+    "url": "https://www.sec.gov/Archives/edgar/data/2102713/000119312526490126/xslF345X06/ownership.xml",
+    "isIPO": false
+  },
+  {
+    "company": "Nth Cycle",
+    "ticker": "NTH",
+    "form": "4",
+    "items": "",
+    "date": "2026-12-07",
+    "description": "xslF345X06/ownership.xml",
+    "accessionNumber": "0001193125-26-490125",
+    "url": "https://www.sec.gov/Archives/edgar/data/2102713/000119312526490125/xslF345X06/ownership.xml",
+    "isIPO": false
+  },
+  {
+    "company": "Nth Cycle",
+    "ticker": "NTH",
+    "form": "4",
+    "items": "",
+    "date": "2026-12-07",
+    "description": "xslF345X06/ownership.xml",
+    "accessionNumber": "0001193125-26-490121",
+    "url": "https://www.sec.gov/Archives/edgar/data/2102713/000119312526490121/xslF345X06/ownership.xml",
+    "isIPO": false
+  },
+  {
+    "company": "Nth Cycle",
+    "ticker": "NTH",
+    "form": "4",
+    "items": "",
+    "date": "2026-12-07",
+    "description": "xslF345X06/ownership.xml",
+    "accessionNumber": "0001193125-26-490119",
+    "url": "https://www.sec.gov/Archives/edgar/data/2102713/000119312526490119/xslF345X06/ownership.xml",
+    "isIPO": false
+  },
+  {
+    "company": "Nth Cycle",
+    "ticker": "NTH",
+    "form": "4",
+    "items": "",
+    "date": "2026-12-07",
+    "description": "xslF345X06/ownership.xml",
+    "accessionNumber": "0001193125-26-490117",
+    "url": "https://www.sec.gov/Archives/edgar/data/2102713/000119312526490117/xslF345X06/ownership.xml",
+    "isIPO": false
+  },
+  {
+    "company": "Nth Cycle",
+    "ticker": "NTH",
+    "form": "4",
+    "items": "",
+    "date": "2026-12-07",
+    "description": "xslF345X06/ownership.xml",
+    "accessionNumber": "0001193125-26-490092",
+    "url": "https://www.sec.gov/Archives/edgar/data/2102713/000119312526490092/xslF345X06/ownership.xml",
+    "isIPO": false
+  },
+  {
+    "company": "Nth Cycle",
+    "ticker": "NTH",
+    "form": "4",
+    "items": "",
+    "date": "2026-12-07",
+    "description": "xslF345X06/ownership.xml",
+    "accessionNumber": "0001193125-26-490091",
+    "url": "https://www.sec.gov/Archives/edgar/data/2102713/000119312526490091/xslF345X06/ownership.xml",
+    "isIPO": false
+  },
+  {
+    "company": "Nth Cycle",
+    "ticker": "NTH",
+    "form": "8-K",
+    "items": "5.07,7.01",
+    "date": "2026-12-02",
+    "description": "d156687d8k.htm",
+    "accessionNumber": "0001193125-26-485078",
+    "url": "https://www.sec.gov/Archives/edgar/data/2102713/000119312526485078/d156687d8k.htm",
+    "isIPO": false
+  },
+  {
+    "company": "Nth Cycle",
+    "ticker": "NTH",
+    "form": "10-Q",
+    "items": "",
+    "date": "2026-11-16",
+    "description": "d144919d10q.htm",
+    "accessionNumber": "0001193125-26-463690",
+    "url": "https://www.sec.gov/Archives/edgar/data/2102713/000119312526463690/d144919d10q.htm",
+    "isIPO": false
+  },
+  {
+    "company": "Nth Cycle",
+    "ticker": "NTH",
+    "form": "S-4/A",
+    "items": "",
+    "date": "2026-10-27",
+    "description": "kcac-20261027.htm",
+    "accessionNumber": "0001193125-26-434278",
+    "url": "https://www.sec.gov/Archives/edgar/data/2102713/000119312526434278/kcac-20261027.htm",
+    "isIPO": false
+  },
+  {
+    "company": "Nth Cycle",
+    "ticker": "NTH",
+    "form": "S-4/A",
+    "items": "",
+    "date": "2026-10-09",
+    "description": "kcac-20261008.htm",
+    "accessionNumber": "0001193125-26-418129",
+    "url": "https://www.sec.gov/Archives/edgar/data/2102713/000119312526418129/kcac-20261008.htm",
     "isIPO": false
   },
   {

@@ -5,10 +5,51 @@
   <link>https://paleofaire.github.io/innovators-league/changes.html</link>
   <description>New companies, status changes and funding updates in the ROS Innovators League database, from the daily data sync.</description>
   <language>en-us</language>
-  <lastBuildDate>Tue, 29 Dec 2026 06:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Wed, 30 Dec 2026 06:00:00 GMT</lastBuildDate>
   <atom:link href="https://paleofaire.github.io/innovators-league/data/feeds/changes.xml" rel="self" type="application/rss+xml"/>
   <docs>https://www.rssboard.org/rss-specification</docs>
   <generator>scripts/build_feeds.py</generator>
+  <item>
+    <title>Elroy Air is now public</title>
+    <link>https://paleofaire.github.io/innovators-league/company.html?slug=elroy-air</link>
+    <description>Status changed from active to public: Began trading on Nasdaq (ELRY) after a SPAC merger with about $175M of PIPE commitments (December 2026).</description>
+    <category>Status change</category>
+    <guid isPermaLink="false">tag:paleofaire.github.io,2026:innovators-league/changes/status/Elroy%20Air/2026-12-30</guid>
+    <pubDate>Wed, 30 Dec 2026 06:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Nth Cycle is now public</title>
+    <link>https://paleofaire.github.io/innovators-league/company.html?slug=nth-cycle</link>
+    <description>Status changed from active to public: Listed on the NYSE (NTH) through a SPAC merger with a $40M PIPE (December 2026).</description>
+    <category>Status change</category>
+    <guid isPermaLink="false">tag:paleofaire.github.io,2026:innovators-league/changes/status/Nth%20Cycle/2026-12-30</guid>
+    <pubDate>Wed, 30 Dec 2026 06:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Quantum Space is now public</title>
+    <link>https://paleofaire.github.io/innovators-league/company.html?slug=quantum-space</link>
+    <description>Status changed from active to public: Completed its SPAC merger and listed on the NYSE as QSPC (November 2026).</description>
+    <category>Status change</category>
+    <guid isPermaLink="false">tag:paleofaire.github.io,2026:innovators-league/changes/status/Quantum%20Space/2026-12-30</guid>
+    <pubDate>Wed, 30 Dec 2026 06:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>113 funding updates</title>
+    <link>https://paleofaire.github.io/innovators-league/changes.html</link>
+    <description>Includes Acumino, AheadComputing, Airhart Aeronautics, Allen Control Systems, Anello Photonics, Applied Intuition, Arbor Energy, Askari Defense, Atomic Industries, Auterion, Blue Energy, Blue Origin, Bravo Ordnance, Burro, Candela, Captura, Circularity Fuels, Code Metal, Deployable Energy, Distributed Spectrum, EarthGrid, ElectroFlow Technologies, Eliyan, Emerald AI, EraDrive, Exodys Energy, Fenix Space, Fossa Systems, Fuse Energy, Groq and 83 more.</description>
+    <category>Funding update</category>
+    <guid isPermaLink="false">tag:paleofaire.github.io,2026:innovators-league/changes/funding-batch/2026-12-30</guid>
+    <pubDate>Wed, 30 Dec 2026 06:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Ectro added to the database (Space &amp; Aerospace)</title>
+    <link>https://paleofaire.github.io/innovators-league/company.html?slug=ectro</link>
+    <description>Constellations need satellites built like cars, not cathedrals. Europe currently buys most of its smallsats elsewhere, and a new integration plant in 2026 is...</description>
+    <category>New company</category>
+    <category>Space &amp; Aerospace</category>
+    <guid isPermaLink="false">tag:paleofaire.github.io,2026:innovators-league/changes/added/Ectro/2026-12-30</guid>
+    <pubDate>Wed, 30 Dec 2026 06:00:00 GMT</pubDate>
+  </item>
   <item>
     <title>87 companies added to the database</title>
     <link>https://paleofaire.github.io/innovators-league/changes.html</link>
@@ -819,51 +860,6 @@
     <category>New company</category>
     <category>Defense &amp; Security</category>
     <guid isPermaLink="false">tag:paleofaire.github.io,2026:innovators-league/changes/added/Gallium%20Defense/2026-11-17</guid>
-    <pubDate>Tue, 17 Nov 2026 06:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>Hephaestus added to the database (Nuclear Energy)</title>
-    <link>https://paleofaire.github.io/innovators-league/company.html?slug=hephaestus</link>
-    <description>The HTS supply business could pay before fusion does, but the materials are only lab-validated; full-scale magnet performance and cost versus REBCO are the o...</description>
-    <category>New company</category>
-    <category>Nuclear Energy</category>
-    <guid isPermaLink="false">tag:paleofaire.github.io,2026:innovators-league/changes/added/Hephaestus/2026-11-17</guid>
-    <pubDate>Tue, 17 Nov 2026 06:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>Invisible AI added to the database (Robotics &amp; Manufacturing)</title>
-    <link>https://paleofaire.github.io/innovators-league/company.html?slug=invisible-ai</link>
-    <description>The prize is digitising manual labour on car lines that robots haven't replaced. No priced round since 2022 is the thing to watch; a pending acquisition of n...</description>
-    <category>New company</category>
-    <category>Robotics &amp; Manufacturing</category>
-    <guid isPermaLink="false">tag:paleofaire.github.io,2026:innovators-league/changes/added/Invisible%20AI/2026-11-17</guid>
-    <pubDate>Tue, 17 Nov 2026 06:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>Marble Imaging added to the database (Space &amp; Aerospace)</title>
-    <link>https://paleofaire.github.io/innovators-league/company.html?slug=marble-imaging</link>
-    <description>European defense demand for sovereign imagery is the tailwind; pre-launch, so the Morgana launch and image quality are the first real test.</description>
-    <category>New company</category>
-    <category>Space &amp; Aerospace</category>
-    <guid isPermaLink="false">tag:paleofaire.github.io,2026:innovators-league/changes/added/Marble%20Imaging/2026-11-17</guid>
-    <pubDate>Tue, 17 Nov 2026 06:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>memQ added to the database (Quantum Computing)</title>
-    <link>https://paleofaire.github.io/innovators-league/company.html?slug=memq</link>
-    <description>Networking is how quantum machines may scale past single-system limits; reported DARPA HARQ selection and evaluation by Atom Computing are early signs, but c...</description>
-    <category>New company</category>
-    <category>Quantum Computing</category>
-    <guid isPermaLink="false">tag:paleofaire.github.io,2026:innovators-league/changes/added/memQ/2026-11-17</guid>
-    <pubDate>Tue, 17 Nov 2026 06:00:00 GMT</pubDate>
-  </item>
-  <item>
-    <title>Mesa Quantum added to the database (Quantum Computing)</title>
-    <link>https://paleofaire.github.io/innovators-league/company.html?slug=mesa-quantum</link>
-    <description>Alt-PNT is a funded Space Force and DoD priority as GPS jamming spreads; the test is whether Mesa can move from component results to ruggedized, qualified cl...</description>
-    <category>New company</category>
-    <category>Quantum Computing</category>
-    <guid isPermaLink="false">tag:paleofaire.github.io,2026:innovators-league/changes/added/Mesa%20Quantum/2026-11-17</guid>
     <pubDate>Tue, 17 Nov 2026 06:00:00 GMT</pubDate>
   </item>
 </channel>

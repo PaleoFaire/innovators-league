@@ -1,5 +1,16 @@
-// Federal Register, read 2026-12-29: 33 of 1869 entries since 2026-11-14. Written by scripts/fetch_federal_register.py
+// Federal Register, read 2026-12-30: 34 of 1949 entries since 2026-11-15. Written by scripts/fetch_federal_register.py
 const FEDERAL_REGISTER = [
+ {
+  "docNum": "2026-26454",
+  "title": "Notice of Request for Public Comments on Section 232 National Security Investigation of Imports of Batteries and Their Derivatives, Extension of Comment Period",
+  "type": "Notice",
+  "date": "2026-12-29",
+  "agencies": "Bureau of Industry and Security",
+  "sectors": "Power and minerals",
+  "url": "https://www.federalregister.gov/documents/2026/12/29/2026-26454/notice-of-request-for-public-comments-on-section-232-national-security-investigation-of-imports-of",
+  "commentsClose": "2026-12-16",
+  "summary": "On December 16, 2025, the Bureau of Industry and Security (BIS) published in the Federal Register the notice, \"Notice of Request for Public Comments on Section 232 National Security Investigation of Imports of Batteries and their Derivatives\" with comments originally due January 6, 2027. This notification extends the d"
+ },
  {
   "docNum": "2026-26118",
   "title": "Impact on U.S. Industry of China's State Support and Pricing Practices in the Biotechnology Sector",

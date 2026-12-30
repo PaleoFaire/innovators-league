@@ -1,15 +1,5 @@
 [
  {
-  "kind": "launch",
-  "label": "LAUNCH",
-  "company": "SpaceX",
-  "sector": "Space & Aerospace",
-  "date": "2026-12-30",
-  "headline": "plans to launch USSF-494 on Falcon 9 Block 5",
-  "detail": "Space Launch Complex 4E, Vandenberg SFB, CA, USA",
-  "source": "The Space Devs"
- },
- {
   "kind": "listing",
   "label": "LISTING",
   "company": "Sagar Defence Engineering",
@@ -112,6 +102,16 @@
   "source": "The Space Devs"
  },
  {
+  "kind": "launch",
+  "label": "LAUNCH",
+  "company": "SpaceX",
+  "sector": "Space & Aerospace",
+  "date": "2027-01-04",
+  "headline": "plans to launch USSF-494 on Falcon 9 Block 5",
+  "detail": "Space Launch Complex 4E, Vandenberg SFB, CA, USA",
+  "source": "The Space Devs"
+ },
+ {
   "kind": "rule",
   "label": "RULE",
   "sector": "Climate & Energy",
@@ -173,6 +173,16 @@
   "source": "Organiser",
   "url": "https://commercialspaceweek.com/spacecom",
   "ends": "2027-01-14"
+ },
+ {
+  "kind": "launch",
+  "label": "LAUNCH",
+  "company": "SpaceX",
+  "sector": "Space & Aerospace",
+  "date": "2027-01-12",
+  "headline": "plans to launch NROL-159 on Falcon 9 Block 5",
+  "detail": "Space Launch Complex 4E, Vandenberg SFB, CA, USA",
+  "source": "The Space Devs"
  },
  {
   "kind": "rule",
@@ -317,7 +327,7 @@
   "label": "RESULTS",
   "company": "Palantir",
   "sector": "AI & Software",
-  "date": "2027-02-02",
+  "date": "2027-02-01",
   "headline": "is expected to report results",
   "source": "Yahoo Finance",
   "url": "https://finance.yahoo.com/quote/PLTR"
@@ -337,10 +347,30 @@
   "label": "RESULTS",
   "company": "Astera Labs",
   "sector": "Chips & Semiconductors",
-  "date": "2027-02-10",
+  "date": "2027-02-09",
   "headline": "is expected to report results",
   "source": "Yahoo Finance",
   "url": "https://finance.yahoo.com/quote/ALAB"
+ },
+ {
+  "kind": "results",
+  "label": "RESULTS",
+  "company": "SpaceX",
+  "sector": "Space & Aerospace",
+  "date": "2027-02-09",
+  "headline": "is expected to report results",
+  "source": "Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/SPCX"
+ },
+ {
+  "kind": "results",
+  "label": "RESULTS",
+  "company": "Aurora Innovation",
+  "sector": "Drones & Autonomous",
+  "date": "2027-02-10",
+  "headline": "is expected to report results",
+  "source": "Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/AUR"
  },
  {
   "kind": "results",
@@ -355,12 +385,12 @@
  {
   "kind": "results",
   "label": "RESULTS",
-  "company": "SpaceX",
-  "sector": "Space & Aerospace",
+  "company": "QuantumScape",
+  "sector": "Climate & Energy",
   "date": "2027-02-10",
   "headline": "is expected to report results",
   "source": "Yahoo Finance",
-  "url": "https://finance.yahoo.com/quote/SPCX"
+  "url": "https://finance.yahoo.com/quote/QS"
  },
  {
   "kind": "listing",
@@ -372,26 +402,6 @@
   "detail": "The deadline to close moved from 31 December to 11 February, the seventh change to the agreement.",
   "source": "SEC filing",
   "url": "https://www.sec.gov/Archives/edgar/data/720762/000149315226058245/form8-k.htm"
- },
- {
-  "kind": "results",
-  "label": "RESULTS",
-  "company": "Aurora Innovation",
-  "sector": "Drones & Autonomous",
-  "date": "2027-02-11",
-  "headline": "is expected to report results",
-  "source": "Yahoo Finance",
-  "url": "https://finance.yahoo.com/quote/AUR"
- },
- {
-  "kind": "results",
-  "label": "RESULTS",
-  "company": "QuantumScape",
-  "sector": "Climate & Energy",
-  "date": "2027-02-11",
-  "headline": "is expected to report results",
-  "source": "Yahoo Finance",
-  "url": "https://finance.yahoo.com/quote/QS"
  },
  {
   "kind": "launch",
@@ -414,6 +424,16 @@
   "url": "https://finance.yahoo.com/quote/PSQL"
  },
  {
+  "kind": "results",
+  "label": "RESULTS",
+  "company": "Nano Nuclear Energy",
+  "sector": "Nuclear Energy",
+  "date": "2027-02-16",
+  "headline": "is expected to report results",
+  "source": "Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/NNE"
+ },
+ {
   "kind": "rule",
   "label": "RULE",
   "sector": "Chips & Semiconductors",
@@ -422,16 +442,6 @@
   "detail": "The Bureau of Industry and Security (BIS) is implementing a worldwide licensing requirement on certain critical quantum and semiconductor commodities, software, and technologies that are essential to U.S. national security--namely, large-scale helium refrigeration systems, cryogenic electronic computer design automatio",
   "source": "Bureau of Industry and Security, Federal Register",
   "url": "https://www.federalregister.gov/documents/2026/12/15/2026-25447/implementation-of-certain-controls-on-critical-quantum-and-semiconductor-technologies"
- },
- {
-  "kind": "results",
-  "label": "RESULTS",
-  "company": "Nano Nuclear Energy",
-  "sector": "Nuclear Energy",
-  "date": "2027-02-17",
-  "headline": "is expected to report results",
-  "source": "Yahoo Finance",
-  "url": "https://finance.yahoo.com/quote/NNE"
  },
  {
   "kind": "rule",
@@ -468,10 +478,30 @@
   "label": "RESULTS",
   "company": "AbCellera",
   "sector": "Biotech & Health",
-  "date": "2027-02-24",
+  "date": "2027-02-23",
   "headline": "is expected to report results",
   "source": "Yahoo Finance",
   "url": "https://finance.yahoo.com/quote/ABCL"
+ },
+ {
+  "kind": "results",
+  "label": "RESULTS",
+  "company": "Solid Power",
+  "sector": "Climate & Energy",
+  "date": "2027-02-23",
+  "headline": "is expected to report results",
+  "source": "Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/SLDP"
+ },
+ {
+  "kind": "results",
+  "label": "RESULTS",
+  "company": "Aeva Technologies",
+  "sector": "Chips & Semiconductors",
+  "date": "2027-02-24",
+  "headline": "is expected to report results",
+  "source": "Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/AEVA"
  },
  {
   "kind": "results",
@@ -496,22 +526,32 @@
  {
   "kind": "results",
   "label": "RESULTS",
-  "company": "Solid Power",
-  "sector": "Climate & Energy",
+  "company": "IonQ",
+  "sector": "Quantum Computing",
   "date": "2027-02-24",
   "headline": "is expected to report results",
   "source": "Yahoo Finance",
-  "url": "https://finance.yahoo.com/quote/SLDP"
+  "url": "https://finance.yahoo.com/quote/IONQ"
  },
  {
   "kind": "results",
   "label": "RESULTS",
-  "company": "Aeva Technologies",
-  "sector": "Chips & Semiconductors",
-  "date": "2027-02-25",
+  "company": "Joby Aviation",
+  "sector": "Drones & Autonomous",
+  "date": "2027-02-24",
   "headline": "is expected to report results",
   "source": "Yahoo Finance",
-  "url": "https://finance.yahoo.com/quote/AEVA"
+  "url": "https://finance.yahoo.com/quote/JOBY"
+ },
+ {
+  "kind": "results",
+  "label": "RESULTS",
+  "company": "Recursion Pharmaceuticals",
+  "sector": "Biotech & Health",
+  "date": "2027-02-24",
+  "headline": "is expected to report results",
+  "source": "Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/RXRX"
  },
  {
   "kind": "results",
@@ -536,39 +576,9 @@
  {
   "kind": "results",
   "label": "RESULTS",
-  "company": "IonQ",
-  "sector": "Quantum Computing",
-  "date": "2027-02-25",
-  "headline": "is expected to report results",
-  "source": "Yahoo Finance",
-  "url": "https://finance.yahoo.com/quote/IONQ"
- },
- {
-  "kind": "results",
-  "label": "RESULTS",
-  "company": "Joby Aviation",
-  "sector": "Drones & Autonomous",
-  "date": "2027-02-25",
-  "headline": "is expected to report results",
-  "source": "Yahoo Finance",
-  "url": "https://finance.yahoo.com/quote/JOBY"
- },
- {
-  "kind": "results",
-  "label": "RESULTS",
-  "company": "Recursion Pharmaceuticals",
-  "sector": "Biotech & Health",
-  "date": "2027-02-25",
-  "headline": "is expected to report results",
-  "source": "Yahoo Finance",
-  "url": "https://finance.yahoo.com/quote/RXRX"
- },
- {
-  "kind": "results",
-  "label": "RESULTS",
   "company": "NuScale Power",
   "sector": "Nuclear Energy",
-  "date": "2027-02-26",
+  "date": "2027-02-25",
   "headline": "is expected to report results",
   "source": "Yahoo Finance",
   "url": "https://finance.yahoo.com/quote/SMR"
@@ -578,7 +588,7 @@
   "label": "RESULTS",
   "company": "Rocket Lab",
   "sector": "Space & Aerospace",
-  "date": "2027-02-26",
+  "date": "2027-02-25",
   "headline": "is expected to report results",
   "source": "Yahoo Finance",
   "url": "https://finance.yahoo.com/quote/RKLB"
@@ -657,7 +667,7 @@
   "label": "RESULTS",
   "company": "AST SpaceMobile",
   "sector": "Space & Aerospace",
-  "date": "2027-03-02",
+  "date": "2027-03-01",
   "headline": "is expected to report results",
   "source": "Yahoo Finance",
   "url": "https://finance.yahoo.com/quote/ASTS"
@@ -667,7 +677,7 @@
   "label": "RESULTS",
   "company": "Archer Aviation",
   "sector": "Drones & Autonomous",
-  "date": "2027-03-02",
+  "date": "2027-03-01",
   "headline": "is expected to report results",
   "source": "Yahoo Finance",
   "url": "https://finance.yahoo.com/quote/ACHR"
@@ -677,10 +687,20 @@
   "label": "RESULTS",
   "company": "Ouster",
   "sector": "Chips & Semiconductors",
-  "date": "2027-03-02",
+  "date": "2027-03-01",
   "headline": "is expected to report results",
   "source": "Yahoo Finance",
   "url": "https://finance.yahoo.com/quote/OUST"
+ },
+ {
+  "kind": "results",
+  "label": "RESULTS",
+  "company": "Credo Semiconductor",
+  "sector": "Chips & Semiconductors",
+  "date": "2027-03-03",
+  "headline": "is expected to report results",
+  "source": "Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/CRDO"
  },
  {
   "kind": "results",
@@ -695,12 +715,12 @@
  {
   "kind": "results",
   "label": "RESULTS",
-  "company": "Credo Semiconductor",
-  "sector": "Chips & Semiconductors",
-  "date": "2027-03-04",
+  "company": "Xanadu Quantum Technologies",
+  "sector": "Quantum Computing",
+  "date": "2027-03-03",
   "headline": "is expected to report results",
   "source": "Yahoo Finance",
-  "url": "https://finance.yahoo.com/quote/CRDO"
+  "url": "https://finance.yahoo.com/quote/XNDU"
  },
  {
   "kind": "results",
@@ -725,19 +745,9 @@
  {
   "kind": "results",
   "label": "RESULTS",
-  "company": "Xanadu Quantum Technologies",
-  "sector": "Quantum Computing",
-  "date": "2027-03-04",
-  "headline": "is expected to report results",
-  "source": "Yahoo Finance",
-  "url": "https://finance.yahoo.com/quote/XNDU"
- },
- {
-  "kind": "results",
-  "label": "RESULTS",
   "company": "Rigetti Computing",
   "sector": "Quantum Computing",
-  "date": "2027-03-05",
+  "date": "2027-03-04",
   "headline": "is expected to report results",
   "source": "Yahoo Finance",
   "url": "https://finance.yahoo.com/quote/RGTI"
@@ -758,7 +768,7 @@
   "label": "RESULTS",
   "company": "Standard Nuclear",
   "sector": "Nuclear Energy",
-  "date": "2027-03-09",
+  "date": "2027-03-08",
   "headline": "is expected to report results",
   "source": "Yahoo Finance",
   "url": "https://finance.yahoo.com/quote/STDN"
@@ -768,7 +778,7 @@
   "label": "RESULTS",
   "company": "Voyager Technologies",
   "sector": "Space & Aerospace",
-  "date": "2027-03-09",
+  "date": "2027-03-08",
   "headline": "is expected to report results",
   "source": "Yahoo Finance",
   "url": "https://finance.yahoo.com/quote/VOYG"
@@ -778,7 +788,7 @@
   "label": "RESULTS",
   "company": "Evolv Technology",
   "sector": "Defense & Security",
-  "date": "2027-03-10",
+  "date": "2027-03-09",
   "headline": "is expected to report results",
   "source": "Yahoo Finance",
   "url": "https://finance.yahoo.com/quote/EVLV"
@@ -788,7 +798,7 @@
   "label": "RESULTS",
   "company": "Kodiak AI",
   "sector": "Drones & Autonomous",
-  "date": "2027-03-10",
+  "date": "2027-03-09",
   "headline": "is expected to report results",
   "source": "Yahoo Finance",
   "url": "https://finance.yahoo.com/quote/KDK"
@@ -802,6 +812,16 @@
   "headline": "is expected to report results",
   "source": "Yahoo Finance",
   "url": "https://finance.yahoo.com/quote/FRVO"
+ },
+ {
+  "kind": "results",
+  "label": "RESULTS",
+  "company": "Merlin",
+  "sector": "Drones & Autonomous",
+  "date": "2027-03-11",
+  "headline": "is expected to report results",
+  "source": "Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/MRLN"
  },
  {
   "kind": "results",
@@ -826,19 +846,9 @@
  {
   "kind": "results",
   "label": "RESULTS",
-  "company": "Merlin",
-  "sector": "Drones & Autonomous",
-  "date": "2027-03-12",
-  "headline": "is expected to report results",
-  "source": "Yahoo Finance",
-  "url": "https://finance.yahoo.com/quote/MRLN"
- },
- {
-  "kind": "results",
-  "label": "RESULTS",
   "company": "Alto Neuroscience",
   "sector": "Biotech & Health",
-  "date": "2027-03-16",
+  "date": "2027-03-15",
   "headline": "is expected to report results",
   "source": "Yahoo Finance",
   "url": "https://finance.yahoo.com/quote/ANRO"
@@ -866,6 +876,56 @@
  {
   "kind": "results",
   "label": "RESULTS",
+  "company": "Cerebras",
+  "sector": "Chips & Semiconductors",
+  "date": "2027-03-18",
+  "headline": "is expected to report results",
+  "source": "Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/CBRS"
+ },
+ {
+  "kind": "results",
+  "label": "RESULTS",
+  "company": "Firefly Aerospace",
+  "sector": "Space & Aerospace",
+  "date": "2027-03-18",
+  "headline": "is expected to report results",
+  "source": "Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/FLY"
+ },
+ {
+  "kind": "results",
+  "label": "RESULTS",
+  "company": "HawkEye 360",
+  "sector": "Space & Aerospace",
+  "date": "2027-03-18",
+  "headline": "is expected to report results",
+  "source": "Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/HAWK"
+ },
+ {
+  "kind": "results",
+  "label": "RESULTS",
+  "company": "Planet Labs",
+  "sector": "Space & Aerospace",
+  "date": "2027-03-18",
+  "headline": "is expected to report results",
+  "source": "Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/PL"
+ },
+ {
+  "kind": "results",
+  "label": "RESULTS",
+  "company": "Satellogic",
+  "sector": "Space & Aerospace",
+  "date": "2027-03-18",
+  "headline": "is expected to report results",
+  "source": "Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/SATL"
+ },
+ {
+  "kind": "results",
+  "label": "RESULTS",
   "company": "X-Energy",
   "sector": "Nuclear Energy",
   "date": "2027-03-18",
@@ -876,59 +936,9 @@
  {
   "kind": "results",
   "label": "RESULTS",
-  "company": "Cerebras",
-  "sector": "Chips & Semiconductors",
-  "date": "2027-03-19",
-  "headline": "is expected to report results",
-  "source": "Yahoo Finance",
-  "url": "https://finance.yahoo.com/quote/CBRS"
- },
- {
-  "kind": "results",
-  "label": "RESULTS",
-  "company": "Firefly Aerospace",
-  "sector": "Space & Aerospace",
-  "date": "2027-03-19",
-  "headline": "is expected to report results",
-  "source": "Yahoo Finance",
-  "url": "https://finance.yahoo.com/quote/FLY"
- },
- {
-  "kind": "results",
-  "label": "RESULTS",
-  "company": "HawkEye 360",
-  "sector": "Space & Aerospace",
-  "date": "2027-03-19",
-  "headline": "is expected to report results",
-  "source": "Yahoo Finance",
-  "url": "https://finance.yahoo.com/quote/HAWK"
- },
- {
-  "kind": "results",
-  "label": "RESULTS",
-  "company": "Planet Labs",
-  "sector": "Space & Aerospace",
-  "date": "2027-03-19",
-  "headline": "is expected to report results",
-  "source": "Yahoo Finance",
-  "url": "https://finance.yahoo.com/quote/PL"
- },
- {
-  "kind": "results",
-  "label": "RESULTS",
-  "company": "Satellogic",
-  "sector": "Space & Aerospace",
-  "date": "2027-03-19",
-  "headline": "is expected to report results",
-  "source": "Yahoo Finance",
-  "url": "https://finance.yahoo.com/quote/SATL"
- },
- {
-  "kind": "results",
-  "label": "RESULTS",
   "company": "York Space Systems",
   "sector": "Space & Aerospace",
-  "date": "2027-03-19",
+  "date": "2027-03-18",
   "headline": "is expected to report results",
   "source": "Yahoo Finance",
   "url": "https://finance.yahoo.com/quote/YSS"
@@ -938,7 +948,7 @@
   "label": "RESULTS",
   "company": "Quantinuum",
   "sector": "Quantum Computing",
-  "date": "2027-03-24",
+  "date": "2027-03-23",
   "headline": "is expected to report results",
   "source": "Yahoo Finance",
   "url": "https://finance.yahoo.com/quote/QNT"
@@ -948,7 +958,7 @@
   "label": "RESULTS",
   "company": "Velo3D",
   "sector": "Robotics & Manufacturing",
-  "date": "2027-03-24",
+  "date": "2027-03-23",
   "headline": "is expected to report results",
   "source": "Yahoo Finance",
   "url": "https://finance.yahoo.com/quote/VELO"
@@ -968,7 +978,7 @@
   "label": "RESULTS",
   "company": "Nano One Materials",
   "sector": "Climate & Energy",
-  "date": "2027-03-26",
+  "date": "2027-03-25",
   "headline": "is expected to report results",
   "source": "Yahoo Finance",
   "url": "https://finance.yahoo.com/quote/NANO.TO"
@@ -1024,6 +1034,16 @@
   "headline": "is expected to report results",
   "source": "Yahoo Finance",
   "url": "https://finance.yahoo.com/quote/IAM"
+ },
+ {
+  "kind": "results",
+  "label": "RESULTS",
+  "company": "Infleqtion",
+  "sector": "Quantum Computing",
+  "date": "2027-03-31",
+  "headline": "is expected to report results",
+  "source": "Yahoo Finance",
+  "url": "https://finance.yahoo.com/quote/INFQ"
  },
  {
   "kind": "results",
@@ -1216,16 +1236,6 @@
   "source": "Company release",
   "url": "https://via.ritzau.dk/pressemeddelelse/15359566/prologium-technology-co-ltd?publisherId=90446",
   "when": "March 2027, day not given"
- },
- {
-  "kind": "results",
-  "label": "RESULTS",
-  "company": "Infleqtion",
-  "sector": "Quantum Computing",
-  "date": "2027-04-01",
-  "headline": "is expected to report results",
-  "source": "Yahoo Finance",
-  "url": "https://finance.yahoo.com/quote/INFQ"
  },
  {
   "kind": "event",

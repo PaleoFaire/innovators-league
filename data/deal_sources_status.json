@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-29T16:54:52+00:00",
+  "generated_at": "2026-12-30T03:16:51+00:00",
   "window": {
-    "since": "2026-12-26T16:54:49.663129+00:00",
-    "until": "2026-12-29T16:54:49.663129+00:00"
+    "since": "2026-12-27T03:16:49.202054+00:00",
+    "until": "2026-12-30T03:16:49.202054+00:00"
   },
   "sources": [
     {
@@ -15,8 +15,8 @@
     {
       "source": "TechCrunch",
       "kind": "wordpress",
-      "items": 25,
-      "funding": 2,
+      "items": 26,
+      "funding": 4,
       "error": null
     },
     {
@@ -43,15 +43,15 @@
     {
       "source": "TechCrunch Startups RSS",
       "kind": "rss",
-      "items": 9,
-      "funding": 2,
+      "items": 10,
+      "funding": 3,
       "error": null
     },
     {
       "source": "TechCrunch Venture RSS",
       "kind": "rss",
-      "items": 0,
-      "funding": 0,
+      "items": 2,
+      "funding": 2,
       "error": null
     }
   ]

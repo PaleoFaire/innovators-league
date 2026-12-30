@@ -1,6 +1,16 @@
 // Auto-updated SEC Form 4 insider transactions
-// Last updated: 2026-12-29 16:42:13 UTC
+// Last updated: 2026-12-30 03:18:55 UTC
 const INSIDER_TRANSACTIONS = [
+  { ticker: "CBRS", company: "Cerebras", date: "2026-12-29", insider: "Lie Sean", title: "Chief Technology Officer", type: "Sale", shares: 4600, price: 124.65, value: 573390 },
+  { ticker: "CBRS", company: "Cerebras", date: "2026-12-29", insider: "Lie Sean", title: "Chief Technology Officer", type: "Sale", shares: 2000, price: 123.99, value: 247980 },
+  { ticker: "CBRS", company: "Cerebras", date: "2026-12-29", insider: "Lie Sean", title: "Chief Technology Officer", type: "Sale", shares: 6000, price: 122.68, value: 736080 },
+  { ticker: "CBRS", company: "Cerebras", date: "2026-12-29", insider: "Lie Sean", title: "Chief Technology Officer", type: "Sale", shares: 25724, price: 121.93, value: 3136527 },
+  { ticker: "CBRS", company: "Cerebras", date: "2026-12-29", insider: "Lie Sean", title: "Chief Technology Officer", type: "Sale", shares: 13166, price: 121.09, value: 1594271 },
+  { ticker: "CBRS", company: "Cerebras", date: "2026-12-29", insider: "Lie Sean", title: "Chief Technology Officer", type: "Sale", shares: 4310, price: 119.68, value: 515821 },
+  { ticker: "CBRS", company: "Cerebras", date: "2026-12-29", insider: "Lie Sean", title: "Chief Technology Officer", type: "Sale", shares: 4200, price: 118.86, value: 499212 },
+  { ticker: "CRDO", company: "Credo Semiconductor", date: "2026-12-29", insider: "Cheng Chi Fung", title: "Chief Technology Officer", type: "Sale", shares: 19002, price: 89.70, value: 1704479 },
+  { ticker: "CRDO", company: "Credo Semiconductor", date: "2026-12-29", insider: "Cheng Chi Fung", title: "Chief Technology Officer", type: "Sale", shares: 7098, price: 90.36, value: 641375 },
+  { ticker: "CRDO", company: "Credo Semiconductor", date: "2026-12-29", insider: "Cheng Chi Fung", title: "Chief Technology Officer", type: "Sale", shares: 1400, price: 91.54, value: 128156 },
   { ticker: "XE", company: "X-Energy", date: "2026-12-28", insider: "Gross Daniel Andrew", title: "See Remarks", type: "Sale", shares: 23696, price: 10.08, value: 238789 },
   { ticker: "FRVO", company: "Fervo Energy", date: "2026-12-28", insider: "Gradl Christian", title: "SVP, GeoBlock Factory", type: "Sale", shares: 27767, price: 17.00, value: 472039 },
   { ticker: "NNE", company: "Nano Nuclear Energy", date: "2026-12-28", insider: "Berl Seth Jason", title: "", type: "Sale", shares: 1484, price: 7.97, value: 11830 },
@@ -21,14 +31,4 @@ const INSIDER_TRANSACTIONS = [
   { ticker: "QNT", company: "Quantinuum", date: "2026-12-22", insider: "Hazra Rajeeb", title: "President & CEO", type: "Sale", shares: 21625, price: 60.00, value: 1297500 },
   { ticker: "PLTR", company: "Palantir", date: "2026-12-21", insider: "Glazer David A.", title: "See Remarks", type: "Sale", shares: 9000, price: 187.12, value: 1684080 },
   { ticker: "PL", company: "Planet Labs", date: "2026-12-21", insider: "Johnson Ashley F.", title: "President & CFO", type: "Sale", shares: 55664, price: 12.07, value: 671959 },
-  { ticker: "PL", company: "Planet Labs", date: "2026-12-21", insider: "Schingler Robert H", title: "Co-Founder Chief Strategy Off.", type: "Sale", shares: 52241, price: 12.07, value: 630700 },
-  { ticker: "SATL", company: "Satellogic", date: "2026-12-21", insider: "Greer Dustin Yoshio", title: "CFO", type: "Purchase", shares: 20000, price: 2.18, value: 43596 },
-  { ticker: "AEVA", company: "Aeva Technologies", date: "2026-12-21", insider: "Maheshwari Rupesh", title: "See Remarks", type: "Sale", shares: 7197, price: 9.27, value: 66716 },
-  { ticker: "XE", company: "X-Energy", date: "2026-12-18", insider: "SELL JEFFREY CLAY", title: "Chief Executive Officer", type: "Sale", shares: 350000, price: 8.41, value: 2943500 },
-  { ticker: "INVZ", company: "Innoviz Technologies", date: "2026-12-18", insider: "Luski Ido", title: "Chief Operating Officer", type: "Purchase", shares: 8300, price: 1.84, value: 15250 },
-  { ticker: "CRDO", company: "Credo Semiconductor", date: "2026-12-18", insider: "Cheng Chi Fung", title: "Chief Technology Officer", type: "Sale", shares: 19846, price: 89.73, value: 1780698 },
-  { ticker: "CRDO", company: "Credo Semiconductor", date: "2026-12-18", insider: "Cheng Chi Fung", title: "Chief Technology Officer", type: "Sale", shares: 1006, price: 98.31, value: 98903 },
-  { ticker: "CRDO", company: "Credo Semiconductor", date: "2026-12-18", insider: "Cheng Chi Fung", title: "Chief Technology Officer", type: "Sale", shares: 1394, price: 99.10, value: 138146 },
-  { ticker: "CRDO", company: "Credo Semiconductor", date: "2026-12-18", insider: "Cheng Chi Fung", title: "Chief Technology Officer", type: "Sale", shares: 909, price: 100.51, value: 91364 },
-  { ticker: "CRDO", company: "Credo Semiconductor", date: "2026-12-18", insider: "Cheng Chi Fung", title: "Chief Technology Officer", type: "Sale", shares: 2791, price: 101.31, value: 282752 },
 ];

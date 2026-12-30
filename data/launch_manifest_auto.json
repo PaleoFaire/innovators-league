@@ -1,16 +1,5 @@
 [
  {
-  "date": "2026-10-30",
-  "when": "",
-  "outcome": "Launch Successful",
-  "vehicle": "GSLV Mk II",
-  "payload": "IRNSS-1L (NVS-03)",
-  "pad": "Satish Dhawan Space Centre Second Launch Pad, Satish Dhawan Space Centre, India",
-  "provider": "Indian Space Research Organization",
-  "trackedCompany": "",
-  "owner": ""
- },
- {
   "date": "2026-10-31",
   "when": "",
   "outcome": "Launch Successful",
@@ -638,17 +627,6 @@
   "owner": ""
  },
  {
-  "date": "2026-12-30",
-  "when": "",
-  "outcome": "",
-  "vehicle": "Falcon 9 Block 5",
-  "payload": "USSF-494",
-  "pad": "Space Launch Complex 4E, Vandenberg SFB, CA, USA",
-  "provider": "SpaceX",
-  "trackedCompany": "SpaceX",
-  "owner": ""
- },
- {
   "date": "2027-01-02",
   "when": "",
   "outcome": "",
@@ -660,6 +638,17 @@
   "owner": "SpaceX"
  },
  {
+  "date": "2027-01-04",
+  "when": "",
+  "outcome": "",
+  "vehicle": "Falcon 9 Block 5",
+  "payload": "USSF-494",
+  "pad": "Space Launch Complex 4E, Vandenberg SFB, CA, USA",
+  "provider": "SpaceX",
+  "trackedCompany": "SpaceX",
+  "owner": ""
+ },
+ {
   "date": "2027-01-10",
   "when": "",
   "outcome": "",
@@ -668,6 +657,17 @@
   "pad": "Yoshinobu Launch Complex LP-2, Tanegashima Space Center, Japan",
   "provider": "Mitsubishi Heavy Industries",
   "trackedCompany": "",
+  "owner": ""
+ },
+ {
+  "date": "2027-01-12",
+  "when": "",
+  "outcome": "",
+  "vehicle": "Falcon 9 Block 5",
+  "payload": "NROL-159",
+  "pad": "Space Launch Complex 4E, Vandenberg SFB, CA, USA",
+  "provider": "SpaceX",
+  "trackedCompany": "SpaceX",
   "owner": ""
  },
  {
@@ -1725,16 +1725,5 @@
   "provider": "SpaceX",
   "trackedCompany": "SpaceX",
   "owner": "Intuitive Machines"
- },
- {
-  "date": "2027-12-31",
-  "when": "Second half of 2027",
-  "outcome": "",
-  "vehicle": "Maia",
-  "payload": "Demo Flight",
-  "pad": "Soyuz Launch Complex, Guiana Space Centre, French Guiana",
-  "provider": "MaiaSpace",
-  "trackedCompany": "",
-  "owner": ""
  }
 ]

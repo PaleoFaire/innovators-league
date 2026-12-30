@@ -1,55 +1,5 @@
 {
-  "generated_at": "2026-12-29T12:23:32.864813+00:00",
+  "generated_at": "2026-12-30T03:19:20.995988+00:00",
   "note": "name-only matches. NOT shown to members. Confirm, then add the CIK to data/cik_map.json to promote.",
-  "candidates": [
-    {
-      "match_method": "name-strict",
-      "match_evidence": "'Folio Photonics Inc.' stems to 'Folio Photonics'",
-      "company": "Folio Photonics",
-      "issuer_name": "Folio Photonics Inc.",
-      "form": "D",
-      "filed_date": "2026-10-21",
-      "cik": "1699248",
-      "accession": "0001699248-26-000006",
-      "filing_url": "https://www.sec.gov/Archives/edgar/data/1699248/000169924826000006/primary_doc.xml",
-      "offering_amount": "15999983",
-      "amount_sold": "9078957",
-      "amount_remaining": "6921026",
-      "securities_type": "Equity",
-      "related_persons": [
-        "Steven Santamaria",
-        "Paul Deninger",
-        "Adam Sharkawy",
-        "Raymond Leach",
-        "Felix Brueck",
-        "Kevin Gwinnup",
-        "Greg Kittilson"
-      ],
-      "is_safe": false,
-      "source": "edgar-full-text-search"
-    },
-    {
-      "match_method": "name-strict",
-      "match_evidence": "'FuriosaAI, Inc.' stems to 'FuriosaAI'",
-      "company": "FuriosaAI",
-      "issuer_name": "FuriosaAI, Inc.",
-      "form": "D/A",
-      "filed_date": "2026-10-27",
-      "cik": "2149195",
-      "accession": "0000950103-26-016191",
-      "filing_url": "https://www.sec.gov/Archives/edgar/data/2149195/000095010326016191/primary_doc.xml",
-      "offering_amount": "Indefinite",
-      "amount_sold": "29765855",
-      "amount_remaining": "Indefinite",
-      "securities_type": "Equity",
-      "related_persons": [
-        "Joon Ho Baek",
-        "Hanjoon Kim",
-        "Hyungil Koo",
-        "Kyungho Lee"
-      ],
-      "is_safe": false,
-      "source": "edgar-full-text-search"
-    }
-  ]
+  "candidates": []
 }

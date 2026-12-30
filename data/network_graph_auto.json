@@ -1862,7 +1862,7 @@
     },
     {
       "id": "GITAI",
-      "sector": "Robotics & Manufacturing",
+      "sector": "Space & Aerospace",
       "thesisCluster": "space-habitats-manufacturing"
     },
     {
@@ -2943,7 +2943,7 @@
     {
       "id": "Radian Aerospace",
       "sector": "Space & Aerospace",
-      "thesisCluster": "reusable-launch"
+      "thesisCluster": "manufacturing-reshoring"
     },
     {
       "id": "Lunar Outpost",
@@ -2953,7 +2953,7 @@
     {
       "id": "Transmutex",
       "sector": "Nuclear Energy",
-      "thesisCluster": "nuclear-advanced"
+      "thesisCluster": "nuclear-services-fuel"
     },
     {
       "id": "MightyFly",
@@ -3963,7 +3963,7 @@
     {
       "id": "Space Machines Company",
       "sector": "Space & Aerospace",
-      "thesisCluster": "orbital-servicing"
+      "thesisCluster": "space-ssa"
     },
     {
       "id": "HEO",
@@ -4083,7 +4083,7 @@
     {
       "id": "Nimble Robotics",
       "sector": "Robotics & Manufacturing",
-      "thesisCluster": "fulfillment-robotics"
+      "thesisCluster": "humanoid-robotics"
     },
     {
       "id": "Sunday Robotics",
@@ -5677,7 +5677,7 @@
     },
     {
       "id": "Zendar",
-      "sector": "Chips & Semiconductors",
+      "sector": "Robotics & Manufacturing",
       "thesisCluster": ""
     },
     {
@@ -8633,11 +8633,6 @@
       "type": "competitor"
     },
     {
-      "src": "Radian Aerospace",
-      "dst": "Sierra Space",
-      "type": "competitor"
-    },
-    {
       "src": "Lunar Outpost",
       "dst": "ispace",
       "type": "competitor"
@@ -8645,16 +8640,6 @@
     {
       "src": "Intuitive Machines",
       "dst": "Lunar Outpost",
-      "type": "competitor"
-    },
-    {
-      "src": "Copenhagen Atomics",
-      "dst": "Transmutex",
-      "type": "competitor"
-    },
-    {
-      "src": "Terrestrial Energy",
-      "dst": "Transmutex",
       "type": "competitor"
     },
     {
@@ -9438,6 +9423,12 @@
       "cluster": "nuclear-services-fuel"
     },
     {
+      "src": "General Matter",
+      "dst": "Transmutex",
+      "type": "thesis",
+      "cluster": "nuclear-services-fuel"
+    },
+    {
       "src": "Alva Energy",
       "dst": "General Matter",
       "type": "thesis",
@@ -9456,6 +9447,12 @@
       "cluster": "nuclear-services-fuel"
     },
     {
+      "src": "Standard Nuclear",
+      "dst": "Transmutex",
+      "type": "thesis",
+      "cluster": "nuclear-services-fuel"
+    },
+    {
       "src": "Alva Energy",
       "dst": "Standard Nuclear",
       "type": "thesis",
@@ -9474,6 +9471,12 @@
       "cluster": "nuclear-services-fuel"
     },
     {
+      "src": "The Nuclear Company",
+      "dst": "Transmutex",
+      "type": "thesis",
+      "cluster": "nuclear-services-fuel"
+    },
+    {
       "src": "Alva Energy",
       "dst": "The Nuclear Company",
       "type": "thesis",
@@ -9486,14 +9489,32 @@
       "cluster": "nuclear-services-fuel"
     },
     {
+      "src": "Deep Isolation",
+      "dst": "Transmutex",
+      "type": "thesis",
+      "cluster": "nuclear-services-fuel"
+    },
+    {
       "src": "Alva Energy",
       "dst": "Deep Isolation",
       "type": "thesis",
       "cluster": "nuclear-services-fuel"
     },
     {
+      "src": "Hexium",
+      "dst": "Transmutex",
+      "type": "thesis",
+      "cluster": "nuclear-services-fuel"
+    },
+    {
       "src": "Alva Energy",
       "dst": "Hexium",
+      "type": "thesis",
+      "cluster": "nuclear-services-fuel"
+    },
+    {
+      "src": "Alva Energy",
+      "dst": "Transmutex",
       "type": "thesis",
       "cluster": "nuclear-services-fuel"
     },
@@ -10014,144 +10035,6 @@
       "cluster": "ai-autonomous-driving"
     },
     {
-      "src": "Agility Robotics",
-      "dst": "Figure AI",
-      "type": "thesis",
-      "cluster": "humanoid-robotics"
-    },
-    {
-      "src": "Artimus Robotics",
-      "dst": "Figure AI",
-      "type": "thesis",
-      "cluster": "humanoid-robotics"
-    },
-    {
-      "src": "Figure AI",
-      "dst": "Humanoid",
-      "type": "thesis",
-      "cluster": "humanoid-robotics"
-    },
-    {
-      "src": "Axibo AI",
-      "dst": "Figure AI",
-      "type": "thesis",
-      "cluster": "humanoid-robotics"
-    },
-    {
-      "src": "Agility Robotics",
-      "dst": "Apptronik",
-      "type": "thesis",
-      "cluster": "humanoid-robotics"
-    },
-    {
-      "src": "Agility Robotics",
-      "dst": "Artimus Robotics",
-      "type": "thesis",
-      "cluster": "humanoid-robotics"
-    },
-    {
-      "src": "Agility Robotics",
-      "dst": "Humanoid",
-      "type": "thesis",
-      "cluster": "humanoid-robotics"
-    },
-    {
-      "src": "Agility Robotics",
-      "dst": "Axibo AI",
-      "type": "thesis",
-      "cluster": "humanoid-robotics"
-    },
-    {
-      "src": "Apptronik",
-      "dst": "Neura Robotics",
-      "type": "thesis",
-      "cluster": "humanoid-robotics"
-    },
-    {
-      "src": "Apptronik",
-      "dst": "Artimus Robotics",
-      "type": "thesis",
-      "cluster": "humanoid-robotics"
-    },
-    {
-      "src": "1X Technologies",
-      "dst": "Apptronik",
-      "type": "thesis",
-      "cluster": "humanoid-robotics"
-    },
-    {
-      "src": "Apptronik",
-      "dst": "Humanoid",
-      "type": "thesis",
-      "cluster": "humanoid-robotics"
-    },
-    {
-      "src": "Apptronik",
-      "dst": "Axibo AI",
-      "type": "thesis",
-      "cluster": "humanoid-robotics"
-    },
-    {
-      "src": "Artimus Robotics",
-      "dst": "Neura Robotics",
-      "type": "thesis",
-      "cluster": "humanoid-robotics"
-    },
-    {
-      "src": "1X Technologies",
-      "dst": "Neura Robotics",
-      "type": "thesis",
-      "cluster": "humanoid-robotics"
-    },
-    {
-      "src": "Humanoid",
-      "dst": "Neura Robotics",
-      "type": "thesis",
-      "cluster": "humanoid-robotics"
-    },
-    {
-      "src": "Axibo AI",
-      "dst": "Neura Robotics",
-      "type": "thesis",
-      "cluster": "humanoid-robotics"
-    },
-    {
-      "src": "1X Technologies",
-      "dst": "Artimus Robotics",
-      "type": "thesis",
-      "cluster": "humanoid-robotics"
-    },
-    {
-      "src": "Artimus Robotics",
-      "dst": "Humanoid",
-      "type": "thesis",
-      "cluster": "humanoid-robotics"
-    },
-    {
-      "src": "Artimus Robotics",
-      "dst": "Axibo AI",
-      "type": "thesis",
-      "cluster": "humanoid-robotics"
-    },
-    {
-      "src": "1X Technologies",
-      "dst": "Humanoid",
-      "type": "thesis",
-      "cluster": "humanoid-robotics"
-    },
-    {
-      "src": "1X Technologies",
-      "dst": "Axibo AI",
-      "type": "thesis",
-      "cluster": "humanoid-robotics"
-    },
-    {
-      "src": "Axibo AI",
-      "dst": "Humanoid",
-      "type": "thesis",
-      "cluster": "humanoid-robotics"
-    },
-    {
       "src": "Atom Bodies",
       "dst": "Neuralink",
       "type": "thesis",
@@ -10312,6 +10195,174 @@
       "dst": "Synhelion",
       "type": "thesis",
       "cluster": "synfuels-solar"
+    },
+    {
+      "src": "Commonwealth Fusion Systems",
+      "dst": "Helion",
+      "type": "thesis",
+      "cluster": "fusion-magnetic-confinement"
+    },
+    {
+      "src": "Commonwealth Fusion Systems",
+      "dst": "Type One Energy",
+      "type": "thesis",
+      "cluster": "fusion-magnetic-confinement"
+    },
+    {
+      "src": "Commonwealth Fusion Systems",
+      "dst": "Nano Nuclear Energy",
+      "type": "thesis",
+      "cluster": "fusion-magnetic-confinement"
+    },
+    {
+      "src": "Commonwealth Fusion Systems",
+      "dst": "Tokamak Energy",
+      "type": "thesis",
+      "cluster": "fusion-magnetic-confinement"
+    },
+    {
+      "src": "Commonwealth Fusion Systems",
+      "dst": "Proxima Fusion",
+      "type": "thesis",
+      "cluster": "fusion-magnetic-confinement"
+    },
+    {
+      "src": "Commonwealth Fusion Systems",
+      "dst": "Renaissance Fusion",
+      "type": "thesis",
+      "cluster": "fusion-magnetic-confinement"
+    },
+    {
+      "src": "Commonwealth Fusion Systems",
+      "dst": "Kyoto Fusioneering",
+      "type": "thesis",
+      "cluster": "fusion-magnetic-confinement"
+    },
+    {
+      "src": "Helion",
+      "dst": "Type One Energy",
+      "type": "thesis",
+      "cluster": "fusion-magnetic-confinement"
+    },
+    {
+      "src": "Helion",
+      "dst": "Nano Nuclear Energy",
+      "type": "thesis",
+      "cluster": "fusion-magnetic-confinement"
+    },
+    {
+      "src": "Helion",
+      "dst": "Tokamak Energy",
+      "type": "thesis",
+      "cluster": "fusion-magnetic-confinement"
+    },
+    {
+      "src": "Helion",
+      "dst": "Proxima Fusion",
+      "type": "thesis",
+      "cluster": "fusion-magnetic-confinement"
+    },
+    {
+      "src": "Helion",
+      "dst": "Renaissance Fusion",
+      "type": "thesis",
+      "cluster": "fusion-magnetic-confinement"
+    },
+    {
+      "src": "Helion",
+      "dst": "Kyoto Fusioneering",
+      "type": "thesis",
+      "cluster": "fusion-magnetic-confinement"
+    },
+    {
+      "src": "Nano Nuclear Energy",
+      "dst": "Type One Energy",
+      "type": "thesis",
+      "cluster": "fusion-magnetic-confinement"
+    },
+    {
+      "src": "Tokamak Energy",
+      "dst": "Type One Energy",
+      "type": "thesis",
+      "cluster": "fusion-magnetic-confinement"
+    },
+    {
+      "src": "Proxima Fusion",
+      "dst": "Type One Energy",
+      "type": "thesis",
+      "cluster": "fusion-magnetic-confinement"
+    },
+    {
+      "src": "Renaissance Fusion",
+      "dst": "Type One Energy",
+      "type": "thesis",
+      "cluster": "fusion-magnetic-confinement"
+    },
+    {
+      "src": "Kyoto Fusioneering",
+      "dst": "Type One Energy",
+      "type": "thesis",
+      "cluster": "fusion-magnetic-confinement"
+    },
+    {
+      "src": "Nano Nuclear Energy",
+      "dst": "Tokamak Energy",
+      "type": "thesis",
+      "cluster": "fusion-magnetic-confinement"
+    },
+    {
+      "src": "Nano Nuclear Energy",
+      "dst": "Proxima Fusion",
+      "type": "thesis",
+      "cluster": "fusion-magnetic-confinement"
+    },
+    {
+      "src": "Nano Nuclear Energy",
+      "dst": "Renaissance Fusion",
+      "type": "thesis",
+      "cluster": "fusion-magnetic-confinement"
+    },
+    {
+      "src": "Kyoto Fusioneering",
+      "dst": "Nano Nuclear Energy",
+      "type": "thesis",
+      "cluster": "fusion-magnetic-confinement"
+    },
+    {
+      "src": "Proxima Fusion",
+      "dst": "Tokamak Energy",
+      "type": "thesis",
+      "cluster": "fusion-magnetic-confinement"
+    },
+    {
+      "src": "Renaissance Fusion",
+      "dst": "Tokamak Energy",
+      "type": "thesis",
+      "cluster": "fusion-magnetic-confinement"
+    },
+    {
+      "src": "Kyoto Fusioneering",
+      "dst": "Tokamak Energy",
+      "type": "thesis",
+      "cluster": "fusion-magnetic-confinement"
+    },
+    {
+      "src": "Proxima Fusion",
+      "dst": "Renaissance Fusion",
+      "type": "thesis",
+      "cluster": "fusion-magnetic-confinement"
+    },
+    {
+      "src": "Kyoto Fusioneering",
+      "dst": "Proxima Fusion",
+      "type": "thesis",
+      "cluster": "fusion-magnetic-confinement"
+    },
+    {
+      "src": "Kyoto Fusioneering",
+      "dst": "Renaissance Fusion",
+      "type": "thesis",
+      "cluster": "fusion-magnetic-confinement"
     },
     {
       "src": "Fervo Energy",
@@ -12565,13 +12616,31 @@
     },
     {
       "src": "Digantara",
+      "dst": "Space Machines Company",
+      "type": "thesis",
+      "cluster": "space-ssa"
+    },
+    {
+      "src": "Digantara",
       "dst": "Scout Space",
+      "type": "thesis",
+      "cluster": "space-ssa"
+    },
+    {
+      "src": "Space Machines Company",
+      "dst": "Vyoma",
       "type": "thesis",
       "cluster": "space-ssa"
     },
     {
       "src": "Scout Space",
       "dst": "Vyoma",
+      "type": "thesis",
+      "cluster": "space-ssa"
+    },
+    {
+      "src": "Scout Space",
+      "dst": "Space Machines Company",
       "type": "thesis",
       "cluster": "space-ssa"
     },
@@ -12797,11 +12866,6 @@
     },
     {
       "src": "SpaceX-alumni-hub",
-      "dst": "Terranova",
-      "type": "alumni"
-    },
-    {
-      "src": "SpaceX-alumni-hub",
       "dst": "Inversion Space",
       "type": "alumni"
     },
@@ -12937,10 +13001,10 @@
     }
   ],
   "counts": {
-    "total_nodes": 1559,
-    "total_edges": 902,
-    "competitor_edges": 190,
-    "thesis_edges": 658,
-    "alumni_edges": 54
+    "total_nodes": 1555,
+    "total_edges": 910,
+    "competitor_edges": 185,
+    "thesis_edges": 672,
+    "alumni_edges": 53
   }
 }
