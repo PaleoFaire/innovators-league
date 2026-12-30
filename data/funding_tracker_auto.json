@@ -365,6 +365,7 @@
     "valuation": "\u20ac10B+",
     "leadInvestors": [
       "General Atlantic",
+      "Scaleup Europe Fund",
       "General Catalyst"
     ],
     "roundCount": 2
@@ -4827,6 +4828,19 @@
     "roundCount": 1
   },
   {
+    "company": "FORT Robotics",
+    "totalRaised": "~$70M",
+    "totalRaisedRaw": 70.0,
+    "lastRound": "Funding Round",
+    "lastRoundAmount": "$10M",
+    "lastRoundDate": "2026-10",
+    "valuation": "",
+    "leadInvestors": [
+      "Tiger Global"
+    ],
+    "roundCount": 1
+  },
+  {
     "company": "Gallatin AI",
     "totalRaised": "$70M",
     "totalRaisedRaw": 70.0,
@@ -8077,6 +8091,20 @@
     "valuation": "",
     "leadInvestors": [
       "Spark Capital"
+    ],
+    "roundCount": 1
+  },
+  {
+    "company": "Reflection Robotics",
+    "totalRaised": "$12M",
+    "totalRaisedRaw": 12.0,
+    "lastRound": "Seed",
+    "lastRoundAmount": "$12M",
+    "lastRoundDate": "2026-12",
+    "valuation": "",
+    "leadInvestors": [
+      "Cota Capital",
+      "Fusion Fund"
     ],
     "roundCount": 1
   },

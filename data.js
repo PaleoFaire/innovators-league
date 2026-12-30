@@ -43179,7 +43179,7 @@ const FUNDING_TRACKER = [
   { company: "Form Energy", totalRaised: "$2B+", lastRound: "Series G", lastRoundAmount: "$750M", lastRoundDate: "2026-08", valuation: "~$2.5B", leadInvestors: ["T. Rowe Price"] },
   { company: "Sierra Space", totalRaised: "$2B", lastRound: "Series C", lastRoundAmount: "$550M", lastRoundDate: "2026-03", valuation: "$8B", leadInvestors: ["LuminArx Capital Management"] },
   { company: "Etched", totalRaised: "~$1.8B", lastRound: "Funding Round", lastRoundAmount: "$700M", lastRoundDate: "2026-08", valuation: "$21B", leadInvestors: ["Jane Street", "Sequoia Capital", "Stripes"] },
-  { company: "ICEYE", totalRaised: "$1.8B+", lastRound: "Series F", lastRoundAmount: "€450M", lastRoundDate: "2026-06", valuation: "€10B+", leadInvestors: ["General Atlantic", "General Catalyst"] },
+  { company: "ICEYE", totalRaised: "$1.8B+", lastRound: "Series F", lastRoundAmount: "€450M", lastRoundDate: "2026-06", valuation: "€10B+", leadInvestors: ["General Atlantic", "Scaleup Europe Fund", "General Catalyst"] },
   { company: "Atoms", totalRaised: "$1.7B", lastRound: "Funding Round", lastRoundAmount: "$1.7B", lastRoundDate: "2026-07", valuation: "", leadInvestors: ["a16z"] },
   { company: "Hadrian", totalRaised: "$1.7B+", lastRound: "Series D", lastRoundAmount: "$1.37B", lastRoundDate: "2026-08", valuation: "$7.87B", leadInvestors: ["137 Ventures", "Valor Equity Partners", "WCM Investment Management", "Washington Harbour Partners", "Baillie Gifford"] },
   { company: "Sila Nanotechnologies", totalRaised: "$1.6B", lastRound: "Funding Round", lastRoundAmount: "$300M", lastRoundDate: "2026-07", valuation: "~$2B", leadInvestors: ["Atreides Management", "Sutter Hill Ventures"] },
@@ -43518,6 +43518,7 @@ const FUNDING_TRACKER = [
   { company: "Enigma", totalRaised: "$71M", lastRound: "Seed", lastRoundAmount: "$71M", lastRoundDate: "2026-07", valuation: "", leadInvestors: ["Index Ventures", "Ribbit Capital"] },
   { company: "ORCA Computing", totalRaised: "~$71M", lastRound: "Series B", lastRoundAmount: "£32M", lastRoundDate: "2026-12", valuation: "", leadInvestors: ["Quantonation", "Moulton Goodies"] },
   { company: "Poseidon Aerospace", totalRaised: "$71M", lastRound: "Series A", lastRoundAmount: "$60M", lastRoundDate: "2026-09", valuation: "", leadInvestors: ["TQ Ventures"] },
+  { company: "FORT Robotics", totalRaised: "~$70M", lastRound: "Funding Round", lastRoundAmount: "$10M", lastRoundDate: "2026-10", valuation: "", leadInvestors: ["Tiger Global"] },
   { company: "Gallatin AI", totalRaised: "$70M", lastRound: "Series A", lastRoundAmount: "$50M", lastRoundDate: "2026-10", valuation: "", leadInvestors: [] },
   { company: "Portal Space Systems", totalRaised: "~$70M", lastRound: "Series A", lastRoundAmount: "$50M", lastRoundDate: "2026-04", valuation: "", leadInvestors: ["Geodesic Capital", "Mach33"] },
   { company: "Rivet Industries", totalRaised: "~$70M", lastRound: "Series A", lastRoundAmount: "~$58M", lastRoundDate: "2025-09", valuation: "", leadInvestors: [] },
@@ -43774,6 +43775,7 @@ const FUNDING_TRACKER = [
   { company: "Itera", totalRaised: "$12M", lastRound: "Funding Round", lastRoundAmount: "$12M", lastRoundDate: "2026-05", valuation: "", leadInvestors: [] },
   { company: "Katalyst Space", totalRaised: "$12M+", lastRound: "Funding Round", lastRoundAmount: "$12M", lastRoundDate: "2026-06", valuation: "", leadInvestors: [] },
   { company: "Persim Labs", totalRaised: "$12M", lastRound: "Seed", lastRoundAmount: "$12M", lastRoundDate: "2026-12", valuation: "", leadInvestors: ["Spark Capital"] },
+  { company: "Reflection Robotics", totalRaised: "$12M", lastRound: "Seed", lastRoundAmount: "$12M", lastRoundDate: "2026-12", valuation: "", leadInvestors: ["Cota Capital", "Fusion Fund"] },
   { company: "Unlimited Industries", totalRaised: "$12M", lastRound: "Seed", lastRoundAmount: "$12M", lastRoundDate: "2025-12", valuation: "", leadInvestors: ["Andreessen Horowitz", "CIV"] },
   { company: "Volund Manufacturing", totalRaised: "$12M", lastRound: "Seed", lastRoundAmount: "$12M", lastRoundDate: "2026-06", valuation: "", leadInvestors: ["Root Ventures", "Squadra"] },
   { company: "Impact Space Expedition & Exploration (iSEE)", totalRaised: "~$11.9M", lastRound: "Seed", lastRoundAmount: "€11M+", lastRoundDate: "2026-12", valuation: "", leadInvestors: ["Matterwave Ventures"] },
@@ -44309,6 +44311,8 @@ const DEAL_TRACKER = [
   { company: "Amca", investor: "Altimeter", amount: "$660M", round: "Series C", date: "2026-12", valuation: "", leadOrParticipant: "participant" },
   { company: "Amca", investor: "Lux Capital", amount: "$660M", round: "Series C", date: "2026-12", valuation: "", leadOrParticipant: "participant" },
   { company: "Amca", investor: "Construct Capital", amount: "$660M", round: "Series C", date: "2026-12", valuation: "", leadOrParticipant: "participant" },
+  { company: "Reflection Robotics", investor: "Cota Capital", amount: "$12M", round: "Seed", date: "2026-12", valuation: "", leadOrParticipant: "lead", headline: "Verified 30 Dec 2026: TechCrunch", source_url: "https://techcrunch.com/2026/12/09/reflection-robotics-new-model-aims-to-one-shot-electronics-manufacturing/", reported: "2026-12-09" },
+  { company: "Reflection Robotics", investor: "Fusion Fund", amount: "$12M", round: "Seed", date: "2026-12", valuation: "", leadOrParticipant: "lead" },
   { company: "Atom Computing", investor: "USIT", amount: "$355M", round: "Series D", date: "2026-12", valuation: "$5.9B", leadOrParticipant: "lead", headline: "Verified 30 Dec 2026: Pulse 2.0", source_url: "https://pulse2.com/atom-computing-raises-355-million-in-series-d-to-deploy-more-on-premises-quantum-computers/", reported: "2026-12-08" },
   { company: "Atom Computing", investor: "Third Point Ventures", amount: "$355M", round: "Series D", date: "2026-12", valuation: "$5.9B", leadOrParticipant: "participant" },
   { company: "Atom Computing", investor: "Liquid 2 Ventures", amount: "$355M", round: "Series D", date: "2026-12", valuation: "$5.9B", leadOrParticipant: "participant" },
@@ -44799,6 +44803,8 @@ const DEAL_TRACKER = [
   { company: "Enact", investor: "Redalpine", amount: "$30M", round: "Pre-Seed", date: "2026-10", valuation: "", leadOrParticipant: "participant", headline: "Verified 30 Dec 2026: The AI Insider", source_url: "https://theaiinsider.tech/2026/10/22/enact-emerges-from-stealth-with-30m-in-pre-seed-funding-to-build-force-and-touch-robot-intelligence/", reported: "2026-10-22" },
   { company: "Enact", investor: "Notion Capital", amount: "$30M", round: "Pre-Seed", date: "2026-10", valuation: "", leadOrParticipant: "participant" },
   { company: "Enact", investor: "Firstminute Capital", amount: "$30M", round: "Pre-Seed", date: "2026-10", valuation: "", leadOrParticipant: "participant" },
+  { company: "FORT Robotics", investor: "Tiger Global", amount: "$10M", round: "Funding Round", date: "2026-10", valuation: "", leadOrParticipant: "lead", headline: "Verified 30 Dec 2026: The AI Insider", source_url: "https://theaiinsider.tech/2026/10/22/fort-robotics-secures-20m-in-new-funding-ahead-of-planned-public-listing/", reported: "2026-10-22" },
+  { company: "FORT Robotics", investor: "Mark Cuban Companies", amount: "$10M", round: "Funding Round", date: "2026-10", valuation: "", leadOrParticipant: "participant" },
   { company: "ASI", investor: "Spark Capital", amount: "$325M", round: "Series C", date: "2026-10", valuation: "$3B", leadOrParticipant: "lead", headline: "Verified 30 Dec 2026: The AI Insider", source_url: "https://theaiinsider.tech/2026/10/21/asi-secures-325m-series-c-at-3b-valuation-to-scale-ai-for-physical-infrastructure/", reported: "2026-10-21" },
   { company: "Roboze", investor: "Rialto Ventures", amount: "$10M", round: "Funding Round", date: "2026-10", valuation: "", leadOrParticipant: "participant", headline: "Verified 30 Dec 2026: TCT Magazine", source_url: "https://www.tctmagazine.com/roboze-raises-10m-to-support-us-expansion/", reported: "2026-10-21" },
   { company: "Roboze", investor: "Club degli Investitori", amount: "$10M", round: "Funding Round", date: "2026-10", valuation: "", leadOrParticipant: "participant" },
@@ -45753,11 +45759,14 @@ const DEAL_TRACKER = [
   { company: "Project Prometheus", investor: "Undisclosed", amount: "$12B", round: "Funding Round", date: "2026-06", valuation: "$41B", leadOrParticipant: "lead", headline: "Verified 30 Dec 2026: TechCrunch", source_url: "https://techcrunch.com/2026/06/11/jeff-bezoss-prometheus-raises-12b-to-build-an-artificial-general-engineer-for-the-physical-world/", reported: "2026-06-11" },
   { company: "Neura Robotics", investor: "Undisclosed", amount: "Up to $1.4B", round: "Series C", date: "2026-06", valuation: "", leadOrParticipant: "lead", headline: "Verified 30 Dec 2026: The AI Insider", source_url: "https://theaiinsider.tech/2026/06/10/neura-robotics-announces-1-4b-series-c-including-nvidia-amazon-tether-and-qualcomm/", reported: "2026-06-10" },
   { company: "ICEYE", investor: "General Atlantic", amount: "€450M", round: "Series F", date: "2026-06", valuation: "€10B+", leadOrParticipant: "lead", headline: "Verified 30 Dec 2026: Tech.eu (over €1B with existing shares sold)", source_url: "https://tech.eu/2026/06/09/iceye-raises-eur450m-at-eur10b-valuation-as-demand-for-sovereign-space-intelligence-accelerates/", reported: "2026-06-09" },
+  { company: "ICEYE", investor: "Scaleup Europe Fund", amount: "€450M", round: "Series F", date: "2026-06", valuation: "€10B+", leadOrParticipant: "lead" },
   { company: "ICEYE", investor: "Solidium", amount: "€450M", round: "Series F", date: "2026-06", valuation: "€10B+", leadOrParticipant: "participant" },
   { company: "ICEYE", investor: "Tesi", amount: "€450M", round: "Series F", date: "2026-06", valuation: "€10B+", leadOrParticipant: "participant" },
   { company: "ICEYE", investor: "Varma", amount: "€450M", round: "Series F", date: "2026-06", valuation: "€10B+", leadOrParticipant: "participant" },
   { company: "ICEYE", investor: "Ilmarinen", amount: "€450M", round: "Series F", date: "2026-06", valuation: "€10B+", leadOrParticipant: "participant" },
   { company: "ICEYE", investor: "Lifeline Ventures", amount: "€450M", round: "Series F", date: "2026-06", valuation: "€10B+", leadOrParticipant: "participant" },
+  { company: "ICEYE", investor: "Nokia", amount: "€450M", round: "Series F", date: "2026-06", valuation: "€10B+", leadOrParticipant: "participant" },
+  { company: "ICEYE", investor: "Qatar Investment Authority", amount: "€450M", round: "Series F", date: "2026-06", valuation: "€10B+", leadOrParticipant: "participant" },
   { company: "Standard Bots", investor: "RoboStrategy", amount: "$200M", round: "Series C", date: "2026-06", valuation: "$1B", leadOrParticipant: "lead", headline: "Verified 30 Dec 2026: The AI Insider", source_url: "https://theaiinsider.tech/2026/06/09/standard-bots-raises-200m-in-series-c-funding-at-1b-valuation-to-scale-american-made-ai-native-industrial-robots/", reported: "2026-06-09" },
   { company: "Evotrex", investor: "GSR United Capital", amount: "$30M", round: "Series A", date: "2026-06", valuation: "", leadOrParticipant: "participant", headline: "Verified 30 Dec 2026: TechCrunch", source_url: "https://techcrunch.com/2026/06/09/anker-backed-evotrex-raises-30m-to-build-its-off-grid-rv/", reported: "2026-06-09" },
   { company: "Allen Control Systems", investor: "Smash Capital", amount: "$200M", round: "Series B", date: "2026-06", valuation: "$2.2B", leadOrParticipant: "lead", headline: "Verified 30 Dec 2026: Tectonic", source_url: "https://www.tectonicdefense.com/allen-control-systems-raises-200m-at-2-2b-valuation/", reported: "2026-06-08" },
@@ -51989,6 +51998,7 @@ const WATCHLIST_COLUMNS = [
 // Last updated: 2026-11-01
 // Auto-generated real-time signals
 // Last updated: 2026-11-02
+// Auto-generated real-time signals
 // Auto-generated real-time signals
 // Auto-generated real-time signals
 // Auto-generated real-time signals
