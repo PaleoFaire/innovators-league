@@ -70,7 +70,11 @@ import re
 import subprocess
 import sys
 from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from fetch_company_announcements import NEW_ROUND_OBJECT_RE, NEW_ROUND_TITLE_RE, stage_rank  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -82,9 +86,9 @@ OUT_JSON = DATA / "action_brief.json"
 # Form D outranks a press release because it is filed under penalty of perjury
 # and lands weeks before the announcement; a GitHub star count is a curiosity.
 BASE = {
-    "form_d": 45, "contract": 38, "funding": 35, "regulatory": 32,
+    "form_d": 45, "contract": 38, "funding": 35, "listing": 34, "fda": 32,
     "grant": 22, "exec": 20, "launch": 18, "announcement": 16,
-    "podcast": 12, "patent": 10, "growth": 8, "github": 4,
+    "deal": 24, "trial": 20, "podcast": 12, "growth": 8, "github": 4,
 }
 
 # What a relationship multiplies it by.
@@ -160,6 +164,7 @@ def companies_from_data_js() -> dict:
           'vm.runInContext(fs.readFileSync(process.argv[1],"utf8")'
           '+";globalThis.__n={c:COMPANIES.map(x=>({name:x.name,sector:x.sector||\'\','
           'location:x.location||\'\',founder:x.founder||\'\',stage:x.fundingStage||\'\','
+          'at:typeof x.lat===\'number\'&&typeof x.lng===\'number\'?[x.lat,x.lng]:null,'
           'raised:x.totalRaised||\'\'})),il30:(typeof INNOVATORS_LEAGUE_30!==\'undefined\'?INNOVATORS_LEAGUE_30:[])};",s);'
           'console.log(JSON.stringify(s.__n));')
     try:
@@ -208,122 +213,139 @@ def ev(kind, company, headline, detail="", date="", url="", value=0.0, source=""
 
 
 # ── collectors ───────────────────────────────────────────────────────────
+def clip(text, most=170) -> str:
+    """Whole words only."""
+    text = re.sub(r"\s+", " ", str(text or "")).strip()
+    return text if len(text) <= most else text[:most].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+
+
+def story_day(text):
+    """'Tue, 30 Jun 2026 12:40:00 GMT' or '2026-06-30T…' as 2026-06-30; '' when there is no date."""
+    text = str(text or "").strip()
+    if re.match(r"\d{4}-\d\d-\d\d", text):
+        return text[:10]
+    try:
+        return parsedate_to_datetime(text).strftime("%Y-%m-%d")
+    except (TypeError, ValueError, IndexError):
+        return ""
+
+
+def share_sale(r) -> str:
+    """What an SEC Form D says, in words."""
+    amt, sold = money(r.get("offering_amount")), money(r.get("amount_sold"))
+    what = "debt" if r.get("securities_type") == "Debt" else "shares"
+    if sold and (not amt or sold >= amt * 0.99):
+        return f"sold {fmt_money(sold)} of {what}"
+    if sold:
+        return f"has sold {fmt_money(sold)} of a {fmt_money(amt)} {'debt' if what == 'debt' else 'share'} offering"
+    return f"plans to sell up to {fmt_money(amt)} of {what}" if amt else "told the SEC it is selling shares privately"
+
+
+# What an 8-K reports, by the item number the company files it under. Officer changes (5.02) have their own reader.
+LAUNCHED = {"Launch Failure": "lost the launch of", "Launch was a Partial Failure": "partly lost the launch of"}
+EIGHT_K = {"1.01": "signed a material agreement", "2.01": "completed an acquisition or sale", "1.02": "ended a material agreement"}
+
+
 def collect(cutoff: str) -> list:
-    out = []
+    """Every dated record since `cutoff`. `says` marks a headline that is a sentence of its own."""
+    out, today = [], datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    long_ago = (datetime.now(timezone.utc) - timedelta(days=150)).strftime("%Y-%m-%d")
 
+    seen = set()
     for r in rows(load("form_d_daily"), "filings") + rows(load("form_d_filings"), "filings"):
-        if r.get("filed_date", "") < cutoff:
+        if r.get("filed_date", "") < cutoff or r.get("accession") in seen:
             continue
-        amt = money(r.get("offering_amount"))
-        sold = money(r.get("amount_sold"))
-        bits = []
-        if amt:
-            bits.append(f"{fmt_money(amt)} offering")
-        if sold:
-            bits.append(f"{fmt_money(sold)} already sold"
-                        + (" (fully subscribed)" if amt and sold >= amt * 0.99 else ""))
-        out.append(ev("form_d", r.get("company", ""),
-                      f"filed a Form D",
-                      "; ".join(bits) or "amount not disclosed in the filing",
-                      r.get("filed_date", ""), r.get("filing_url", ""),
-                      max(amt, sold), "SEC EDGAR"))
+        seen.add(r.get("accession"))
+        out.append(ev("form_d", r.get("company", ""), share_sale(r),
+                      "An update to an earlier filing" if r.get("form") == "D/A" else "",
+                      r.get("filed_date", ""), r.get("filing_url", "").replace("/primary_doc.xml", "/xslFormDX01/primary_doc.xml"),
+                      money(r.get("amount_sold")) or money(r.get("offering_amount")), "SEC Form D"))
 
-    for r in rows(load("gov_contracts_aggregated")):
-        for c in (r.get("recentContracts") or [])[:3]:
-            if str(c.get("date", ""))[:10] < cutoff:
-                continue
-            v = money(c.get("amount"))
-            out.append(ev("contract", r.get("company", ""),
-                          f"won {fmt_money(v)} from {c.get('agency','a federal agency')}",
-                          (c.get("description") or "")[:150],
-                          str(c.get("date", ""))[:10], "", v, "USASpending"))
-
-    for r in rows(load("deals")):
-        if str(r.get("date", "")) < cutoff[:7]:
+    for c in rows(load("gov_contracts_raw")):
+        signed, first = str(c.get("startDate") or "")[:10], str(c.get("firstSeen") or "")[:10]
+        shown = max(signed, first) if first else signed     # the day it appeared, when that is later
+        v = money(c.get("amount"))
+        if v < 100_000 or signed < long_ago or not cutoff <= shown <= today:
             continue
-        v = money(r.get("amount"))
-        inv = r.get("investor", "")
-        det = f"{r.get('round','round')}"
-        if inv and inv.lower() != "undisclosed":
-            det += f", led by {inv}"
-        if r.get("valuation"):
-            det += f", at {r['valuation']}"
-        out.append(ev("funding", r.get("company", ""), f"raised {r.get('amount','')}",
-                      det, str(r.get("date", "")) + "-01", "", v, "press"))
-
-    for r in rows(load("exec_moves")):
-        if r.get("date", "") < cutoff:
-            continue
-        out.append(ev("exec", r.get("company", ""),
-                      r.get("type", "leadership change"),
-                      (r.get("description") or "")[:150],
-                      r.get("date", ""), r.get("url", ""), 0, "SEC 8-K"))
-
-    for src, label in (("faa_certification", "FAA"), ("nrc_licensing", "NRC"),
-                       ("fcc_licenses", "FCC")):
-        for r in rows(load(src)):
-            d = str(r.get("lastUpdated") or r.get("filing_date") or "")[:10]
-            if d < cutoff:
-                continue
-            who = r.get("company") or r.get("applicant") or ""
-            what = (r.get("nextMilestone") or r.get("status") or
-                    r.get("purpose") or r.get("stage") or "filing update")
-            out.append(ev("regulatory", who, f"{label}: {what}",
-                          r.get("design") or r.get("aircraft") or r.get("service_type") or "",
-                          d, r.get("url", ""), 0, label))
+        what = clip(c.get("description"))
+        if first and signed and months_between(signed[:7], first[:7]):
+            what = f"{what} (started {signed})".strip()
+        out.append(ev("contract", c.get("company", ""), f"won {fmt_money(v)} from the {c.get('subAgency') or c.get('agency') or 'government'}",
+                      what, shown, c.get("url", ""), v, "USAspending"))
 
     for r in rows(load("federal_grants")):
-        d = str(r.get("lastUpdated") or "")[:10]
-        if d < cutoff:
+        v = money(r.get("amountUsd") or r.get("amount"))
+        if not cutoff <= str(r.get("date") or "")[:10] <= today:
             continue
-        v = money(r.get("amount"))
-        out.append(ev("grant", r.get("company", ""),
-                      f"{fmt_money(v) or 'a grant'} from {r.get('agency','')}",
-                      (r.get("title") or "")[:140], d, r.get("url", ""), v, "grants.gov"))
+        out.append(ev("grant", r.get("company", ""), f"won a {fmt_money(v)} grant from the {r.get('agency') or 'government'}",
+                      clip(r.get("title")), str(r.get("date"))[:10], r.get("url", ""), v, "USAspending"))
 
-    for r in rows(load("company_announcements")):
-        d = str(r.get("checked_at") or "")[:10]
-        if d < cutoff:
+    for r in rows(load("deals")):
+        day = str(r.get("reported") or "")[:10]
+        if (day or str(r.get("date", ""))) < (cutoff if day else cutoff[:7]):
             continue
-        for h in (r.get("hits") or [])[:2]:
-            # The headline must BE the news. "posted to its newsroom" says an
-            # event occurred without saying what it was — which forced the
-            # reader to click through to learn if it mattered, exactly what a
-            # brief exists to prevent. Title, else summary, else skip: a hit
-            # with neither carries no information worth a line.
-            head = (h.get("title") or "").strip() or (h.get("summary") or "").strip()[:110]
-            if not head:
-                continue
-            out.append(ev("announcement", r.get("company", ""),
-                          head[:110],
-                          h.get("summary", "")[:150] if h.get("title") else "", d,
-                          h.get("url") or r.get("website", ""),
-                          money(h.get("amount")), "company newsroom"))
+        det = r.get("round") or "Funding round"
+        if r.get("investor") and r["investor"].lower() != "undisclosed":
+            det += f", led by {r['investor']}"
+        if r.get("valuation"):
+            det += f", at {r['valuation']}"
+        e = ev("funding", r.get("company", ""), f"raised {r.get('amount', '')}", det,
+               day or str(r.get("date", "")) + "-01", r.get("source_url", ""), money(r.get("amount")), "news report")
+        if not day:
+            e["when"] = f"{datetime.strptime(r['date'], '%Y-%m'):%B %Y}, day not given"
+        out.append(e)
+
+    for r in rows(load("ipo_pipeline")):
+        if str(r.get("date") or "") >= cutoff:
+            out.append({**ev("listing", r.get("company", ""), clip(r.get("status")), clip(r.get("due") or r.get("value")),
+                             r["date"], r.get("url", ""), 0, r.get("source") or "filing"), "says": True})
+
+    for r in rows(load("exec_moves")):
+        if r.get("date", "") >= cutoff:
+            out.append({**ev("exec", r.get("company", ""), clip(r.get("description")), "", r["date"], r.get("url", ""), 0, "SEC 8-K"), "says": True})
+
+    said = {(r["url"], r["item"]): r["description"] for r in rows(load("agreements"))}
+    for r in rows(load("sec_filings_recent")):
+        if r.get("form") == "8-K" and r.get("date", "") >= cutoff:
+            items = [i for i in str(r.get("items") or "").split(",") if i in EIGHT_K]
+            told = [i for i in items if (r.get("url"), i) in said]
+            for item in told or items[:1]:          # one line a filing, in the filing's own words where we have them
+                words = said.get((r.get("url"), item))
+                out.append({**ev("deal", r.get("company", ""), clip(words, 260) if words else EIGHT_K[item], "", r["date"], r.get("url", ""), 0, "SEC 8-K"), **({"says": True} if words else {})})
+                break
+
+    for r in rows(load("fda_actions_raw")):
+        if r.get("date", "") >= cutoff:
+            out.append({**ev("fda", r.get("company", ""), f"{r.get('action', '')}: {r.get('product', '')}", "", r["date"], r.get("url", ""), 0, "FDA"), "says": True})
+
+    for r in rows(load("clinical_trials_active")):
+        if r.get("firstPosted", "") >= cutoff:
+            people = f"{r['enrollment']} people" if r.get("enrollment") else ""
+            out.append({**ev("trial", r.get("company", ""), f"Registered a trial: {clip(r.get('title'), 140)}",
+                             ", ".join(x for x in (people, ", ".join(r.get("conditions") or [])) if x), r["firstPosted"], r.get("url", ""), 0, "ClinicalTrials.gov"), "says": True})
+
+    # Only stories with a date of their own: a headline scraped off a page without one could be years old.
+    for r in rows(load("company_announcements"), "results"):
+        for h in r.get("hits") or []:
+            d = story_day(h.get("date"))
+            title, named = (h.get("title") or "").strip(), stage_rank(h.get("round"))
+            # The watcher keeps any post that mentions money: only a headline about a raise is news, and not one
+            # that names a round earlier than the stage we have on record.
+            is_raise = NEW_ROUND_TITLE_RE.search(title) and NEW_ROUND_OBJECT_RE.search(title)
+            if d >= cutoff and is_raise and h.get("link") and not -1 < named < stage_rank(h.get("known_stage")):
+                out.append({**ev("announcement", r.get("company", ""), clip(h["title"], 160), "", d, h["link"], 0, "company newsroom"), "says": True})
 
     for r in rows(load("podcast_mentions")):
         d = str(r.get("episode_date") or "")[:10]
-        if d < cutoff:
-            continue
-        out.append(ev("podcast", r.get("company", ""),
-                      f"discussed on {r.get('podcast','a podcast')}",
-                      (r.get("episode_title") or "")[:130], d, r.get("url", ""), 0, "podcast RSS"))
+        if d >= cutoff:
+            out.append(ev("podcast", r.get("company", ""), f"discussed on {r.get('podcast', 'a podcast')}",
+                          clip(r.get("episode_title")), d, r.get("url", ""), 0, "podcast RSS"))
 
     for r in rows(load("launch_manifest")):
         d = str(r.get("date") or "")[:10]
-        if d < cutoff or not r.get("trackedCompany"):
-            continue
-        out.append(ev("launch", r.get("trackedCompany", ""),
-                      f"payload on {r.get('vehicle','a launch')}",
-                      f"{r.get('payload','')} from {r.get('pad','')}".strip(" from"),
-                      d, r.get("url", ""), 0, "launch manifest"))
-
-    for r in rows(load("patent_velocity")):
-        if not r.get("qoqChangeNum") or r["qoqChangeNum"] < 40:
-            continue
-        out.append(ev("patent", r.get("company", ""),
-                      f"patent filings up {r['qoqChangeNum']}% QoQ",
-                      f"{r.get('patentCount','')} total, trend {r.get('trend','')}",
-                      datetime.now(timezone.utc).strftime("%Y-%m-%d"), "", 0, "USPTO"))
+        if d >= cutoff and (r["trackedCompany"] or r["owner"]) and r["outcome"]:
+            out.append(ev("launch", r["trackedCompany"] or r["owner"], f"{LAUNCHED.get(r['outcome'], 'launched')} {r['payload'] or r['vehicle']}" + (f" for {r['owner']}" if r["owner"] not in ("", r["trackedCompany"]) else ""),
+                          clip(", ".join(x for x in (r["vehicle"], r["pad"]) if x)), d, "", 0, "The Space Devs"))
 
     return [e for e in out if e["company"]]
 
@@ -355,7 +377,7 @@ def route(e: dict, tier: str, beat) -> list:
     # a live editorial thread, or a figure big enough to be the angle itself.
     if k in ("contract", "grant") and (v >= 2e7 or (related and v >= 5e6)):
         tags.append("MEDIA")
-    if k in ("regulatory", "launch") and (related or beat):
+    if k in ("fda", "trial", "launch") and (related or beat):
         tags.append("MEDIA")
     if k == "form_d" and (v >= 5e7 or (related and v >= 1e7)):
         tags.append("MEDIA")
@@ -472,10 +494,9 @@ def build_group(events: list, tier: str, beat, db_rec: dict, tracker: dict) -> d
 
 KICKER = {  # subject-line verb per kind — short, factual, present tense
     "form_d": "raising {amt}", "funding": "raised {amt}", "contract": "won {amt}",
-    "acquisition": "acquired", "grant": "won {amt}", "regulatory": "regulatory milestone",
+    "acquisition": "acquired", "grant": "won {amt}", "fda": "FDA decision", "trial": "new trial", "listing": "going public", "deal": "agreement",
     "exec": "leadership change", "launch": "launch", "announcement": "news",
     "stealth": "out of stealth", "podcast": "in the conversation",
-    "patent": "patent surge",
 }
 
 

@@ -93,8 +93,8 @@ class EveryScriptUsesTheGuard(unittest.TestCase):
         src = (ROOT / "scripts" / "calc_pulse_signals.py").read_text(encoding="utf-8")
         body = src[src.index("def same_reading"):]
         # four-week and twelve-week counts, the first-manufacturing and factory-coming hires,
-        # new locations, the constant set behind "new this quarter", and the prime ecosystems
-        self.assertEqual(len(re.findall(r"same_reading\(n, 4\)", body)), 3)
+        # new locations, and the constant set behind "new this quarter"
+        self.assertEqual(len(re.findall(r"same_reading\(n, 4\)", body)), 2)
         self.assertEqual(len(re.findall(r"same_reading\(n, 12\)", body)), 3)
         self.assertEqual(len(re.findall(r"same_reading\(n, 1\)", body)), 1)
         self.assertIn('n in prev["roles"] and same_reading(n, 1)', body)

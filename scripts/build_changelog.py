@@ -310,7 +310,8 @@ def build():
                     "to": n["status"],
                     "detail": ev.get("text", ""),
                 })
-        if changed(o["valuation"], n["valuation"]):
+        # A listed company's value follows its share price every day, which is not news.
+        if changed(o["valuation"], n["valuation"]) and n["status"] != "ipo":
             valuation_changes.append({"name": name, "from": o["valuation"], "to": n["valuation"]})
         if changed(o["totalRaised"], n["totalRaised"]):
             raised_changes.append({"name": name, "from": o["totalRaised"], "to": n["totalRaised"]})

@@ -9,8 +9,7 @@ function isInROS50(companyName) {
 }
 
 // ─── CANONICAL COMPANY NAME RESOLVER ───
-// Signal datasets (GOV_CONTRACTS, SAM_CONTRACTS, PATENT_INTEL, ALT_DATA_SIGNALS,
-// FUNDING_TRACKER, NEWS_FEED, …) sometimes use shorthand or legacy names that
+// Signal datasets (GOV_CONTRACTS, FUNDING_TRACKER, NEWS_FEED, …) sometimes use shorthand or legacy names that
 // don't exactly match a COMPANIES entry ("Anduril" vs "Anduril Industries").
 // resolveCompanyName() maps any such alias to its canonical COMPANIES name so
 // joins and click-through modals stop silently failing.
@@ -123,114 +122,6 @@ const STATE_NAMES = {
   'VT': 'Vermont', 'VA': 'Virginia', 'WA': 'Washington', 'WV': 'West Virginia',
   'WI': 'Wisconsin', 'WY': 'Wyoming', 'DC': 'Washington D.C.'
 };
-
-// Unambiguous international codes (no US state conflict).
-// Expanded in Round 7n to cover every non-US code actually used in COMPANIES.
-const INTL_CODES = {
-  // Canada — all province variants are suffixed -CAN so they never
-  // collide with US state codes. Plain "CA" stays ambiguous (California
-  // vs Canada) and is resolved from the location string below.
-  'CA-CAN': 'Canada', 'ON-CAN': 'Canada', 'QC-CAN': 'Canada',
-  'BC-CAN': 'Canada', 'NB-CAN': 'Canada', 'AB-CAN': 'Canada',
-  'MB-CAN': 'Canada', 'SK-CAN': 'Canada', 'NS-CAN': 'Canada',
-  'NL-CAN': 'Canada', 'PE-CAN': 'Canada',
-  // Europe
-  'UK': 'United Kingdom', 'GB': 'United Kingdom',
-  'FR': 'France', 'CH': 'Switzerland', 'NL': 'Netherlands',
-  'SE': 'Sweden', 'FI': 'Finland', 'NO': 'Norway', 'DK': 'Denmark',
-  'ES': 'Spain', 'IT': 'Italy', 'PL': 'Poland', 'EE': 'Estonia',
-  'PT': 'Portugal', 'CZ': 'Czech Republic', 'AT': 'Austria',
-  'BE': 'Belgium', 'GR': 'Greece', 'BG': 'Bulgaria',
-  'LT': 'Lithuania', 'LV': 'Latvia', 'RO': 'Romania', 'HU': 'Hungary',
-  'HR': 'Croatia', 'SI': 'Slovenia', 'SK': 'Slovakia',
-  'IE': 'Ireland', 'IS': 'Iceland', 'LU': 'Luxembourg',
-  // Asia / Pacific
-  'JP': 'Japan', 'KR': 'South Korea', 'TW': 'Taiwan',
-  'SG': 'Singapore', 'AU': 'Australia', 'NZ': 'New Zealand',
-  'HK': 'Hong Kong', 'MY': 'Malaysia', 'TH': 'Thailand',
-  'PH': 'Philippines', 'VN': 'Vietnam',
-  // NOTE: 'ID' (Indonesia) deliberately omitted — conflicts with Idaho US
-  // state code. Falls through to location-string lookup which has "Indonesia".
-  // Middle East / Africa
-  'AE': 'UAE', 'SA': 'Saudi Arabia', 'TR': 'Turkey',
-  'QA': 'Qatar', 'KW': 'Kuwait', 'BH': 'Bahrain', 'OM': 'Oman',
-  'JO': 'Jordan', 'LB': 'Lebanon', 'EG': 'Egypt',
-  'ZA': 'South Africa', 'NG': 'Nigeria', 'KE': 'Kenya',
-  // NOTE: 'MA' (Morocco) deliberately omitted — conflicts with Massachusetts.
-  // Americas (non-US)
-  'BR': 'Brazil', 'MX': 'Mexico', 'CL': 'Chile',
-  // NOTE: 'CO' (Colombia) deliberately omitted — conflicts with Colorado.
-  // Former Soviet
-  'UA': 'Ukraine',
-};
-
-// Location-string keywords — resolve ambiguous US state codes (CA=California
-// vs Canada, DE=Delaware vs Germany, IN=Indiana vs India, AR=Arkansas vs
-// Argentina) AND catch companies whose state field is "INT"/"International"/"".
-// Ordering matters only for the substring fallback; exact-tail matches win
-// first and are unambiguous.
-const LOCATION_COUNTRIES = {
-  // Canada / UK variants
-  'Canada': 'Canada',
-  'United Kingdom': 'United Kingdom', 'UK': 'United Kingdom',
-  'Scotland': 'United Kingdom', 'England': 'United Kingdom',
-  'Wales': 'United Kingdom', 'Northern Ireland': 'United Kingdom',
-  // Europe
-  'Germany': 'Germany', 'France': 'France', 'Switzerland': 'Switzerland',
-  'Netherlands': 'Netherlands', 'Sweden': 'Sweden', 'Finland': 'Finland',
-  'Norway': 'Norway', 'Denmark': 'Denmark', 'Spain': 'Spain', 'Italy': 'Italy',
-  'Poland': 'Poland', 'Estonia': 'Estonia', 'Portugal': 'Portugal',
-  'Czech Republic': 'Czech Republic', 'Czechia': 'Czech Republic',
-  'Austria': 'Austria', 'Belgium': 'Belgium', 'Greece': 'Greece',
-  'Bulgaria': 'Bulgaria', 'Lithuania': 'Lithuania', 'Latvia': 'Latvia',
-  'Romania': 'Romania', 'Hungary': 'Hungary', 'Croatia': 'Croatia',
-  'Slovenia': 'Slovenia', 'Slovakia': 'Slovakia',
-  'Ireland': 'Ireland', 'Iceland': 'Iceland', 'Luxembourg': 'Luxembourg',
-  // Americas
-  'Argentina': 'Argentina', 'Brazil': 'Brazil', 'Mexico': 'Mexico',
-  'Chile': 'Chile', 'Colombia': 'Colombia',
-  // Asia / Pacific
-  'India': 'India', 'Japan': 'Japan',
-  'South Korea': 'South Korea', 'Korea': 'South Korea',
-  'Taiwan': 'Taiwan', 'Singapore': 'Singapore',
-  'Australia': 'Australia', 'New Zealand': 'New Zealand',
-  'Hong Kong': 'Hong Kong', 'Malaysia': 'Malaysia', 'Thailand': 'Thailand',
-  'Philippines': 'Philippines', 'Vietnam': 'Vietnam', 'Indonesia': 'Indonesia',
-  // Middle East / Africa
-  'Israel': 'Israel', 'UAE': 'UAE', 'Abu Dhabi': 'UAE', 'Dubai': 'UAE',
-  'Saudi Arabia': 'Saudi Arabia', 'Turkey': 'Turkey',
-  'Qatar': 'Qatar', 'Kuwait': 'Kuwait', 'Bahrain': 'Bahrain', 'Oman': 'Oman',
-  'Jordan': 'Jordan', 'Lebanon': 'Lebanon', 'Egypt': 'Egypt',
-  'South Africa': 'South Africa', 'Nigeria': 'Nigeria', 'Kenya': 'Kenya',
-  'Morocco': 'Morocco',
-  // Former Soviet
-  'Ukraine': 'Ukraine',
-};
-
-function getCountry(stateCode, location) {
-  var loc = (location || '').trim();
-
-  // Step 1: location-string exact-segment match wins. We split on commas
-  // and check each trimmed segment against LOCATION_COUNTRIES, so
-  // "Tokyo, Japan" → "Japan" ✓ and "South Jordan, UT" → no match (neither
-  // "South Jordan" nor "UT" is a country). Single-word locations like
-  // "Singapore" are treated as a single segment. No substring matching —
-  // that was causing false positives like "Jordan" in "South Jordan".
-  if (loc) {
-    var parts = loc.split(',');
-    for (var p = 0; p < parts.length; p++) {
-      var seg = parts[p].trim();
-      if (seg && LOCATION_COUNTRIES[seg]) return LOCATION_COUNTRIES[seg];
-    }
-  }
-
-  // Step 2: unambiguous state/country code
-  if (INTL_CODES[stateCode]) return INTL_CODES[stateCode];
-
-  // Step 3: default US (every US state code + any ambiguous code that
-  // didn't match a country keyword above)
-  return 'United States';
-}
 
 // ─── COMPANY WEBSITE DIRECTORY ───
 const COMPANY_WEBSITES = {
@@ -380,6 +271,12 @@ function getCompanyMafias(companyName) {
   return results;
 }
 
+// Names of the companies in one curated founder network, for the filters.
+function getFounderNetworkSet(network) {
+  const net = (typeof FOUNDER_MAFIAS !== 'undefined') ? FOUNDER_MAFIAS[network] : null;
+  return new Set(((net && net.companies) || []).map(c => c.company));
+}
+
 // ─── SIGNAL HELPERS ───
 const SIGNAL_CONFIG = {
   hot:         { label: 'HOT', icon: '🔥', class: 'signal-hot' },
@@ -461,28 +358,12 @@ function renderInnovatorScoreDetail(companyName) {
 
   const { label, class: cls } = getInnovatorScoreLabel(score);
 
-  // Lazy-load weekly history + digest for sparkline/delta/badge (fire-and-forget)
-  if (WEEKLY_HISTORY_CACHE === null) { loadWeeklyHistory(); }
-  if (WEEKLY_DIGEST_CACHE === null) { loadWeeklyDigest(); }
-
-  const sparkline = renderSparkline(companyName, { width: 120, height: 30 });
-  const deltaBadge = renderCompositeDelta(companyName, { size: 13 });
-  const crossBadge = renderTierCrossingBadge(companyName);
-  const trendRow = sparkline ? `
-    <div style="display:flex;align-items:center;gap:10px;margin:8px 0 12px;padding:6px 10px;background:rgba(255,255,255,0.03);border-radius:8px;">
-      <span style="font-size:10px;letter-spacing:1px;color:var(--text-muted);text-transform:uppercase;">26-week trend</span>
-      ${sparkline}
-      ${deltaBadge ? `<span style="font-size:10px;color:var(--text-muted);">this week</span>${deltaBadge}` : ''}
-    </div>
-  ` : '';
-
   return `
     <div class="innovator-score-detail">
       <div class="score-header">
         <span class="score-total ${cls}">${score.composite.toFixed(0)}</span>
-        <span class="score-label">${label}${crossBadge}</span>
+        <span class="score-label">${label}</span>
       </div>
-      ${trendRow}
       <div class="score-dimensions">
         <div class="score-dim" title="Technical moat and defensibility">
           <span class="dim-label">Tech Moat</span>
@@ -1102,8 +983,8 @@ function openCompanyModal(companyName) {
       if (c.sector === company.sector) sim += 25;
 
       // 2. Tag overlap (weight: up to 30)
-      const tagsA = new Set((company.tags || []).map(t => t.toLowerCase()));
-      const tagsB = new Set((c.tags || []).map(t => t.toLowerCase()));
+      const tagsA = new Set(topicTags(company).map(t => t.toLowerCase()));
+      const tagsB = new Set(topicTags(c).map(t => t.toLowerCase()));
       const intersection = [...tagsA].filter(t => tagsB.has(t)).length;
       const union = new Set([...tagsA, ...tagsB]).size;
       if (union > 0) sim += (intersection / union) * 30;
@@ -1161,6 +1042,11 @@ function openCompanyModal(companyName) {
   const lastRound = typeof FUNDING_TRACKER !== 'undefined'
     ? FUNDING_TRACKER.find(f => f.company === company.name)
     : null;
+  // "$5B (2026-05)"; the round's name when no amount was given. Until 29 Dec 2026 this read two
+  // fields the tracker does not have, and 218 cards said "undefined (undefined)".
+  const lastRoundText = lastRound
+    ? [lastRound.lastRoundAmount || lastRound.lastRound, lastRound.lastRoundDate && `(${lastRound.lastRoundDate})`].filter(Boolean).join(' ')
+    : '';
 
   // Get key investors from DEAL_TRACKER if available
   const investors = typeof DEAL_TRACKER !== 'undefined'
@@ -1188,7 +1074,7 @@ function openCompanyModal(companyName) {
       ${company.fundingStage ? `<div class="modal-stat"><span class="modal-stat-label">Stage</span><span class="modal-stat-value">${company.fundingStage}</span></div>` : ''}
       ${company.totalRaised ? `<div class="modal-stat"><span class="modal-stat-label">Total Raised</span><span class="modal-stat-value">${company.totalRaised}</span></div>` : ''}
       ${company.valuation ? `<div class="modal-stat"><span class="modal-stat-label">Valuation</span><span class="modal-stat-value${String(company.valuation).toLowerCase() === 'undisclosed' ? ' valuation-undisclosed' : ''}">${company.valuation}</span>${company.valuationType === 'disclosed' ? `<span class="trust-chip" title="${escapeAttr(company.valuationAsOf || 'Disclosed valuation')}">✓ disclosed</span>` : ''}</div>` : ''}
-      ${lastRound ? `<div class="modal-stat"><span class="modal-stat-label">Last Round</span><span class="modal-stat-value">${lastRound.amount} (${lastRound.date})</span></div>` : ''}
+      ${lastRoundText ? `<div class="modal-stat"><span class="modal-stat-label">Last Round</span><span class="modal-stat-value">${escapeHtml(lastRoundText)}</span></div>` : ''}
     </div>
 
     ${investors.length > 0 ? `
@@ -1214,7 +1100,7 @@ function openCompanyModal(companyName) {
     <p class="modal-description">${company.description}</p>
 
     <div class="modal-tags">
-      ${company.tags.map(t => `<span class="tag">${t}</span>`).join('')}
+      ${topicTags(company).map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}
     </div>
 
     ${(() => {
@@ -1267,26 +1153,6 @@ function openCompanyModal(companyName) {
     })()}
 
     ${(() => {
-      const benchmarks = typeof VALUATION_BENCHMARKS !== 'undefined' ? VALUATION_BENCHMARKS[company.sector] : null;
-      if (!benchmarks || !company.fundingStage) return '';
-      const stage = company.fundingStage.toLowerCase();
-      let stageData = null;
-      if (stage.includes('seed') || stage.includes('pre-seed')) stageData = benchmarks.seed;
-      else if (stage.includes('series a') || stage === 'early stage') stageData = benchmarks.seriesA;
-      else if (stage.includes('series b')) stageData = benchmarks.seriesB;
-      else if (stage.includes('series c') || stage.includes('series d')) stageData = benchmarks.seriesC;
-      else if (stage.includes('growth') || stage.includes('late') || stage.includes('series e') || stage.includes('series f') || stage.includes('series g')) stageData = benchmarks.growth;
-      if (!stageData) return '';
-      return `
-        <div class="modal-valuation-context">
-          <div class="val-context-label">📊 Sector Valuation Context: ${company.sector}</div>
-          <div class="val-context-text">Median ${company.fundingStage} valuation: <strong>${stageData.median}</strong> (range: ${stageData.range}, ${stageData.deals} deals tracked)</div>
-          ${benchmarks.note ? `<div class="val-context-note">${benchmarks.note}</div>` : ''}
-        </div>
-      `;
-    })()}
-
-    ${(() => {
       const iscore = getInnovatorScore(company.name);
       if (!iscore) return '';
       const tierColors = { elite: '#22c55e', strong: '#60a5fa', promising: '#f59e0b', early: '#6b7280' };
@@ -1323,121 +1189,47 @@ function openCompanyModal(companyName) {
     })()}
 
     ${(() => {
-      const patent = typeof PATENT_INTEL !== 'undefined' ? PATENT_INTEL.find(p => p.company === company.name || resolveCompanyName(p.company) === company.name) : null;
-      // Auto-detected rows pending manual review carry a placeholder 5/10
-      // ipMoatScore and raw CPC codes — never present those as real intel.
-      if (!patent || (patent.note || '').includes('Pending manual review')) return '';
-      const moatColor = patent.ipMoatScore >= 8 ? '#22c55e' : patent.ipMoatScore >= 6 ? '#f59e0b' : '#6b7280';
-      return `
-        <div class="modal-patent">
-          <h4>Patent Intelligence</h4>
-          <div class="modal-patent-stats">
-            <div><span class="modal-patent-val">${patent.totalPatents}</span><span class="modal-patent-lbl">Patents</span></div>
-            <div><span class="modal-patent-val">${patent.velocity}</span><span class="modal-patent-lbl">Filing Rate</span></div>
-            <div><span class="modal-patent-val" style="color:${moatColor};">${patent.ipMoatScore}/10</span><span class="modal-patent-lbl">IP Moat</span></div>
-          </div>
-          <div class="modal-patent-areas">${(patent.techAreas || []).map(t => `<span class="patent-tech-tag">${t}</span>`).join('')}</div>
-        </div>
-      `;
-    })()}
-
-    ${(() => {
       // Government Intelligence — aggregate all gov data sources
       const govItems = [];
-      const nameLower = company.name.toLowerCase();
 
       // GOV_CONTRACTS_AUTO (USAspending federal contracts)
       const govContract = typeof GOV_CONTRACTS_AUTO !== 'undefined'
-        ? GOV_CONTRACTS_AUTO.find(g => g.company && nameLower.includes(g.company.toLowerCase()))
+        ? GOV_CONTRACTS_AUTO.find(g => recordIsFor(g.company, company))
         : null;
       if (govContract) {
         govItems.push({
           type: 'contract',
           icon: '🏛️',
           label: 'Federal Contracts',
-          value: govContract.totalGovValue,
-          detail: `${govContract.contractCount} contracts via ${(govContract.agencies || []).slice(0, 2).join(', ')}`,
+          value: awardTotal(govContract),
+          usd: govContract.total || dollarsIn(govContract.totalGovValue),
+          detail: `${govContract.contractCount} contract${govContract.contractCount === 1 ? '' : 's'} via ${(govContract.agencies || []).slice(0, 2).join(', ')}`,
         });
       }
 
-      // ARPA_E_PROJECTS_AUTO
-      const arpaE = typeof ARPA_E_PROJECTS_AUTO !== 'undefined'
-        ? ARPA_E_PROJECTS_AUTO.filter(p => {
-            const org = (p.organization || '').toLowerCase();
-            return org.includes(nameLower) || nameLower.includes(org.split(',')[0].split(' inc')[0].split(' llc')[0].trim());
-          })
-        : [];
-      if (arpaE.length > 0) {
-        const totalFunding = arpaE.reduce((s, p) => s + (p.awardAmount || 0), 0);
-        const formatted = totalFunding >= 1000000 ? `$${(totalFunding/1000000).toFixed(1)}M` : `$${(totalFunding/1000).toFixed(0)}K`;
-        const programs = [...new Set(arpaE.map(p => p.programAcronym).filter(Boolean))].slice(0, 3);
+      // Federal grants, from scripts/fetch_usaspending.py --grants. Research awards made as contracts are in the total above.
+      const grants = federalGrants(company);
+      if (grants) {
         govItems.push({
-          type: 'arpa-e',
-          icon: '⚡',
-          label: 'ARPA-E Funding',
-          value: formatted,
-          detail: `${arpaE.length} project${arpaE.length > 1 ? 's' : ''}${programs.length ? ' — ' + programs.join(', ') : ''}`,
-          status: arpaE.some(p => p.status === 'Active') ? 'Active' : 'Alumni',
-        });
-      }
-
-      // NIH_GRANTS_AUTO
-      const nihGrants = typeof NIH_GRANTS_AUTO !== 'undefined'
-        ? NIH_GRANTS_AUTO.filter(g => {
-            const org = (g.organization || '').toLowerCase();
-            return org.includes(nameLower) || nameLower.includes(org.split(',')[0].trim());
-          })
-        : [];
-      if (nihGrants.length > 0) {
-        const totalNih = nihGrants.reduce((s, g) => s + (g.awardAmount || 0), 0);
-        const formatted = totalNih >= 1000000 ? `$${(totalNih/1000000).toFixed(1)}M` : `$${(totalNih/1000).toFixed(0)}K`;
-        const sbirCount = nihGrants.filter(g => g.isSbir).length;
-        govItems.push({
-          type: 'nih',
-          icon: '🧬',
-          label: 'NIH Grants',
-          value: formatted,
-          detail: `${nihGrants.length} grant${nihGrants.length > 1 ? 's' : ''}${sbirCount ? ` (${sbirCount} SBIR)` : ''}`,
-        });
-      }
-
-      // SBIR_AWARDS_AUTO
-      const sbirAwards = typeof SBIR_AWARDS_AUTO !== 'undefined'
-        ? SBIR_AWARDS_AUTO.filter(a => {
-            const firm = (a.firm || '').toLowerCase();
-            return firm.includes(nameLower) || nameLower.includes(firm.split(',')[0].split(' inc')[0].split(' llc')[0].trim());
-          })
-        : [];
-      if (sbirAwards.length > 0) {
-        const totalSbir = sbirAwards.reduce((s, a) => s + (a.awardAmount || 0), 0);
-        const formatted = totalSbir >= 1000000 ? `$${(totalSbir/1000000).toFixed(1)}M` : `$${(totalSbir/1000).toFixed(0)}K`;
-        const agencies = [...new Set(sbirAwards.map(a => a.agency).filter(Boolean))].slice(0, 3);
-        govItems.push({
-          type: 'sbir',
-          icon: '🔬',
-          label: 'SBIR/STTR Awards',
-          value: formatted,
-          detail: `${sbirAwards.length} award${sbirAwards.length > 1 ? 's' : ''} — ${agencies.join(', ')}`,
+          type: 'grants',
+          icon: '📜',
+          label: 'Federal Grants',
+          value: formatCurrency(grants.total),
+          usd: grants.total,
+          detail: `${grants.count} grant${grants.count === 1 ? '' : 's'} via ${grants.agencies.slice(0, 2).join(', ')}`,
         });
       }
 
       if (govItems.length === 0) return '';
 
-      const totalGovValue = govItems.reduce((sum, item) => {
-        const numStr = item.value.replace(/[^0-9.]/g, '');
-        const num = parseFloat(numStr) || 0;
-        const mult = item.value.includes('B') ? 1000000000 : item.value.includes('M') ? 1000000 : item.value.includes('K') ? 1000 : 1;
-        return sum + (num * mult);
-      }, 0);
-      const totalFormatted = totalGovValue >= 1e9 ? `$${(totalGovValue/1e9).toFixed(1)}B+`
-        : totalGovValue >= 1e6 ? `$${(totalGovValue/1e6).toFixed(1)}M`
-        : `$${(totalGovValue/1e3).toFixed(0)}K`;
+      const totalGovValue = govItems.reduce((sum, item) => sum + item.usd, 0);
+      const totalFormatted = formatCurrency(totalGovValue);
 
       return `
         <div class="modal-govintel" style="border:1px solid rgba(34,197,94,0.25);border-radius:12px;padding:16px 20px;margin:12px 0;background:rgba(34,197,94,0.04);">
           <h4 style="margin:0 0 12px 0;display:flex;align-items:center;gap:8px;font-size:14px;">
             <span style="font-size:16px;">🏛️</span> Government Intelligence
-            <span style="margin-left:auto;font-size:13px;font-weight:700;color:#22c55e;">${totalFormatted} total</span>
+            ${totalGovValue > 0 ? `<span style="margin-left:auto;font-size:13px;font-weight:700;color:#22c55e;">${totalFormatted} total</span>` : ''}
           </h4>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">
             ${govItems.map(item => `
@@ -1457,30 +1249,8 @@ function openCompanyModal(companyName) {
     })()}
 
     ${(() => {
-      const alt = typeof ALT_DATA_SIGNALS !== 'undefined' ? ALT_DATA_SIGNALS.find(a => a.company === company.name) : null;
-      if (!alt) return '';
-      // Open roles are what the jobs board read (getOpenRoles, utils.js). This line used to read
-      // "SURGING (25K+)": a label that only meant many open roles, and a headcount worked out from them.
-      const open = typeof getOpenRoles === 'function' ? getOpenRoles(company.name) : null;
-      const keySignal = typeof altKeySignal === 'function' ? altKeySignal(alt) : '';
-      return `
-        <div class="modal-altdata">
-          <h4>Alternative Signals</h4>
-          <div class="modal-altdata-grid">
-            <div><span class="modal-altdata-lbl">Open roles</span><span>${open ? open.roles.toLocaleString('en-US') : '—'}</span></div>
-            <div><span class="modal-altdata-lbl">Traffic</span><span>${(alt.webTraffic || '').toUpperCase()}</span></div>
-            <div><span class="modal-altdata-lbl">Sentiment</span><span>${(alt.newsSentiment || '').toUpperCase()}</span></div>
-            <div><span class="modal-altdata-lbl">Signal</span><span>${alt.signalStrength}/10</span></div>
-          </div>
-          ${keySignal ? `<p class="modal-altdata-signal">${escapeHtml(keySignal)}</p>` : ''}
-        </div>
-      `;
-    })()}
-
-    ${(() => {
       // ─── DEAL HISTORY TIMELINE ───
-      // Combines HISTORICAL_TRACKING funding data + DEAL_TRACKER individual deals
-      const hist = typeof HISTORICAL_TRACKING !== 'undefined' ? HISTORICAL_TRACKING[company.name] : null;
+      // The rounds we track, each with the page it came from; otherwise the last round on the record.
       const deals = typeof DEAL_TRACKER !== 'undefined'
         ? DEAL_TRACKER.filter(d => d.company === company.name).sort((a, b) => (b.date || '').localeCompare(a.date || ''))
         : [];
@@ -1491,58 +1261,20 @@ function openCompanyModal(companyName) {
       // Build timeline events from all sources
       const timelineEvents = [];
 
-      // Source 1: HISTORICAL_TRACKING valuations (most reliable for round-by-round)
-      if (hist && hist.valuations) {
-        const seen = new Set();
-        hist.valuations.forEach(v => {
-          const key = v.date + v.event;
-          if (!seen.has(key)) {
-            seen.add(key);
-            timelineEvents.push({
-              date: v.date,
-              round: v.event,
-              valuation: v.value >= 1 ? '$' + v.value.toFixed(1) + 'B' : '$' + (v.value * 1000).toFixed(0) + 'M',
-              source: 'historical'
-            });
-          }
-        });
-      }
-
-      // Source 2: HISTORICAL_TRACKING funding (cumulative) — extract individual round amounts
-      if (hist && hist.funding) {
-        hist.funding.forEach((f, i) => {
-          const existing = timelineEvents.find(e => e.date === f.date);
-          const roundAmount = i > 0 ? f.cumulative - hist.funding[i-1].cumulative : f.cumulative;
-          const amtStr = roundAmount >= 1 ? '$' + roundAmount.toFixed(1) + 'B' : '$' + (roundAmount * 1000).toFixed(0) + 'M';
-          if (existing) {
-            existing.amount = amtStr;
-            existing.cumulative = f.cumulative >= 1 ? '$' + f.cumulative.toFixed(1) + 'B' : '$' + (f.cumulative * 1000).toFixed(0) + 'M';
-          } else {
-            timelineEvents.push({
-              date: f.date,
-              round: f.round,
-              amount: amtStr,
-              cumulative: f.cumulative >= 1 ? '$' + f.cumulative.toFixed(1) + 'B' : '$' + (f.cumulative * 1000).toFixed(0) + 'M',
-              source: 'funding'
-            });
-          }
-        });
-      }
-
-      // Source 3: DEAL_TRACKER entries (if no historical data exists)
-      if (timelineEvents.length === 0 && deals.length > 0) {
+      if (deals.length > 0) {
         deals.forEach(d => {
           timelineEvents.push({
             date: d.date,
             round: d.round,
             amount: d.amount,
             investors: d.investor,
+            url: roundSource(d).url,
+            from: roundSource(d).words,
             source: 'deal'
           });
         });
       }
 
-      // Source 4: If still nothing, use FUNDING_TRACKER last round
       if (timelineEvents.length === 0 && fundingEntry) {
         timelineEvents.push({
           date: fundingEntry.lastRoundDate,
@@ -1559,22 +1291,6 @@ function openCompanyModal(companyName) {
 
       if (timelineEvents.length === 0) return '';
 
-      // Add investor info from DEAL_TRACKER to historical events
-      if (deals.length > 0) {
-        timelineEvents.forEach(evt => {
-          if (!evt.investors) {
-            const matchingDeals = deals.filter(d => {
-              const dDate = (d.date || '').slice(0, 7);
-              const eDate = (evt.date || '').slice(0, 7);
-              return dDate === eDate || d.round === evt.round;
-            });
-            if (matchingDeals.length > 0) {
-              evt.investors = [...new Set(matchingDeals.map(d => d.investor).filter(i => i && i !== 'Undisclosed'))].join(', ');
-            }
-          }
-        });
-      }
-
       // Also add lead investors from FUNDING_TRACKER for the latest event
       if (fundingEntry && fundingEntry.leadInvestors && timelineEvents.length > 0) {
         const lastEvt = timelineEvents[timelineEvents.length - 1];
@@ -1587,12 +1303,12 @@ function openCompanyModal(companyName) {
         <div class="modal-deal-timeline">
           <h4>
             <span>💰</span> Deal History Timeline
-            <span class="deal-timeline-total">${fundingEntry ? fundingEntry.totalRaised : company.totalRaised || ''} raised</span>
+            ${readMoney(company.totalRaised) ? `<span class="deal-timeline-total">${escapeHtml(company.totalRaised)} raised</span>` : ''}
           </h4>
           <div class="deal-timeline-track">
             ${timelineEvents.map((evt, i) => {
               const isLatest = i === timelineEvents.length - 1;
-              const dateStr = evt.date ? new Date(evt.date + '-01').toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : '';
+              const dateStr = evt.date ? dayFrom(evt.date).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : '';
               return `
                 <div class="deal-timeline-event${isLatest ? ' latest' : ''}">
                   <div class="deal-timeline-dot${isLatest ? ' latest' : ''}"></div>
@@ -1601,6 +1317,7 @@ function openCompanyModal(companyName) {
                     <div class="deal-timeline-meta">
                       <span class="deal-timeline-date">${dateStr}</span>
                       ${evt.valuation ? '<span class="deal-timeline-val">@ ' + evt.valuation + '</span>' : ''}
+                      ${/^https?:\/\//.test(evt.url || '') ? '<a class="deal-timeline-source" href="' + escapeHtml(evt.url) + '" target="_blank" rel="noopener noreferrer">Source</a>' : evt.from ? '<span class="deal-timeline-date">Source: ' + escapeHtml(evt.from) + '</span>' : ''}
                     </div>
                     ${evt.investors ? '<div class="deal-timeline-investors">' + evt.investors + '</div>' : ''}
                   </div>
@@ -1615,99 +1332,28 @@ function openCompanyModal(companyName) {
     ${(() => {
       // ─── HIRING ───
       // What we read: the open roles on the company's own job board, counted as the jobs board counts
-      // them (getOpenRoles, utils.js). Where HISTORICAL_TRACKING holds a hand-entered headcount
-      // history, the chart is drawn from those points alone and each end is labelled with its year.
+      // them (getOpenRoles, utils.js).
       // Until 29 Dec 2026 this block showed "Estimated Employees", a "Vacancy Rate" and a "Hiring
       // Velocity", and ended the chart on the estimate. The estimate was open roles divided by an
       // assumed vacancy rate, so none of them was measured.
-      const hist = typeof HISTORICAL_TRACKING !== 'undefined' ? HISTORICAL_TRACKING[company.name] : null;
       const open = typeof getOpenRoles === 'function' ? getOpenRoles(company.name) : null;
-      const dataPoints = (hist && hist.headcount && hist.headcount.length >= 2)
-        ? hist.headcount.map(h => ({ date: h.date, count: h.count }))
-        : [];
 
-      if (!dataPoints.length && !open) return '';
+      if (!open) return '';
 
-      const openRolesStat = open
-        ? `<div class="headcount-stat"><span class="headcount-stat-val">${open.roles.toLocaleString('en-US')}</span><span class="headcount-stat-lbl">Open Roles</span></div>`
-        : '';
-      const postingsStat = (open && open.postings > open.roles)
+      const postingsStat = open.postings > open.roles
         ? `<div class="headcount-stat"><span class="headcount-stat-val">${open.postings.toLocaleString('en-US')}</span><span class="headcount-stat-lbl">Postings Across Locations</span></div>`
         : '';
-      const jobsLine = open
-        ? `<p style="margin:12px 0 0; font-size:12px; color:var(--text-muted);">Open roles are read from the company\u2019s own job board. <a href="jobs.html?company=${encodeURIComponent(company.name)}" style="color:var(--accent);">See them on the jobs board →</a></p>`
-        : '';
-
-      if (!dataPoints.length) {
-        return `
-          <div class="modal-headcount">
-            <h4><span>👥</span> Hiring</h4>
-            <div class="headcount-snapshot">
-              <div class="headcount-stat-main">
-                <span class="headcount-number">${open.roles.toLocaleString('en-US')}</span>
-                <span class="headcount-label">Open Roles</span>
-              </div>
-              ${postingsStat}
-            </div>
-            ${jobsLine}
-          </div>
-        `;
-      }
-
-      // Build SVG sparkline chart
-      const svgW = 460, svgH = 100, padL = 5, padR = 5, padT = 10, padB = 20;
-      const chartW = svgW - padL - padR;
-      const chartH = svgH - padT - padB;
-      const minCount = Math.min(...dataPoints.map(d => d.count)) * 0.8;
-      const maxCount = Math.max(...dataPoints.map(d => d.count)) * 1.1;
-      const range = maxCount - minCount || 1;
-
-      const points = dataPoints.map((d, i) => {
-        const x = padL + (i / (dataPoints.length - 1)) * chartW;
-        const y = padT + chartH - ((d.count - minCount) / range) * chartH;
-        return { x, y, ...d };
-      });
-
-      const linePath = points.map((p, i) => (i === 0 ? 'M' : 'L') + p.x.toFixed(1) + ',' + p.y.toFixed(1)).join(' ');
-      const areaPath = linePath + ' L' + points[points.length-1].x.toFixed(1) + ',' + (padT + chartH) + ' L' + points[0].x.toFixed(1) + ',' + (padT + chartH) + ' Z';
-
-      const firstCount = dataPoints[0].count;
-      const lastCount = dataPoints[dataPoints.length - 1].count;
-      const growth = firstCount > 0 ? ((lastCount / firstCount - 1) * 100).toFixed(0) : 0;
-      const firstYear = dataPoints[0].date.slice(0, 4);
-      const lastYear = dataPoints[dataPoints.length - 1].date.slice(0, 4);
-
       return `
         <div class="modal-headcount">
-          <h4>
-            <span>👥</span> ${open ? 'Team and Hiring' : 'Team'}
-            <span class="headcount-growth" style="color:${growth > 0 ? '#22c55e' : '#ef4444'};">${growth > 0 ? '+' : ''}${growth}% from ${firstYear} to ${lastYear}</span>
-          </h4>
-          <div class="headcount-chart-row">
-            <div class="headcount-chart-svg">
-              <svg viewBox="0 0 ${svgW} ${svgH}" preserveAspectRatio="none">
-                <defs>
-                  <linearGradient id="hcGrad-${company.name.replace(/[^a-zA-Z0-9]/g,'')}" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.3"/>
-                    <stop offset="100%" stop-color="#60a5fa" stop-opacity="0.02"/>
-                  </linearGradient>
-                </defs>
-                <path d="${areaPath}" fill="url(#hcGrad-${company.name.replace(/[^a-zA-Z0-9]/g,'')})" />
-                <path d="${linePath}" fill="none" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                ${points.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.5" fill="#60a5fa" stroke="#0a0f1a" stroke-width="1.5"/>`).join('')}
-                ${points.map((p, i) => `<text x="${p.x.toFixed(1)}" y="${(padT + chartH + 14).toFixed(1)}" text-anchor="${i === 0 ? 'start' : i === points.length - 1 ? 'end' : 'middle'}" fill="rgba(255,255,255,0.4)" font-size="8" font-family="Space Grotesk,sans-serif">${p.date.slice(0,4)}</text>`).join('')}
-              </svg>
+          <h4><span>👥</span> Hiring</h4>
+          <div class="headcount-snapshot">
+            <div class="headcount-stat-main">
+              <span class="headcount-number">${open.roles.toLocaleString('en-US')}</span>
+              <span class="headcount-label">Open Roles</span>
             </div>
-            <div class="headcount-stats-col">
-              <div class="headcount-stat-main">
-                <span class="headcount-number">${lastCount >= 1000 ? (lastCount/1000).toFixed(1) + 'K' : lastCount.toLocaleString()}</span>
-                <span class="headcount-label">${lastYear} Team</span>
-              </div>
-              <div class="headcount-stat"><span class="headcount-stat-val">${firstCount.toLocaleString()}</span><span class="headcount-stat-lbl">${firstYear} Team</span></div>
-              ${openRolesStat}
-            </div>
+            ${postingsStat}
           </div>
-          ${jobsLine}
+          <p style="margin:12px 0 0; font-size:12px; color:var(--text-muted);">Open roles are read from the company\u2019s own job board. <a href="jobs.html?company=${encodeURIComponent(company.name)}" style="color:var(--accent);">See them on the jobs board →</a></p>
         </div>
       `;
     })()}
@@ -1943,7 +1589,7 @@ function initCommandPalette() {
           type: 'company',
           icon: '🏢',
           title: c.name,
-          subtitle: `${c.sector || ''} · ${c.stage || ''}`,
+          subtitle: [c.sector, c.fundingStage].filter(Boolean).join(' · '),
           action: () => {
             if (typeof showCompanyModal === 'function') showCompanyModal(c.name);
             else window.location.href = `company.html?c=${encodeURIComponent(c.name)}`;
@@ -1954,14 +1600,21 @@ function initCommandPalette() {
 
     // Pages
     const pages = [
-      { title: 'Home', subtitle: 'Main dashboard', icon: '🏠', url: 'index.html' },
-      { title: 'Insights & Visualizations', subtitle: 'Charts and data views', icon: '📊', url: 'visualizations.html' },
-      { title: 'Investors', subtitle: 'Investor network intelligence', icon: '💰', url: 'investors.html' },
-      { title: 'Talent & Jobs', subtitle: 'Founder DNA, hiring signals', icon: '👥', url: 'jobs.html' },
-      { title: 'Valuations', subtitle: 'Revenue, multiples, IPO tracker', icon: '📈', url: 'valuations.html' },
-      { title: 'Earnings Signals', subtitle: 'Extracted signals from earnings calls', icon: '🎙️', url: 'earnings-signals.html' },
-      { title: 'Government Radar', subtitle: 'Contracts, SBIR, clearance', icon: '🏛️', url: 'govradar.html' },
-      { title: 'Regulatory', subtitle: 'Federal Register, compliance', icon: '📋', url: 'regulatory.html' },
+      { title: 'Companies', subtitle: 'Every company, with filters and a map', icon: '🏢', url: 'companies.html' },
+      { title: 'The Wire', subtitle: 'Everything dated: rounds, contracts, trials, people', icon: '📡', url: 'wire.html' },
+      { title: 'Calendar', subtitle: 'Launches, results days, trials, rules, conferences', icon: '📅', url: 'calendar.html' },
+      { title: 'Radar', subtitle: 'Share sales filed with the SEC', icon: '🟢', url: 'radar.html' },
+      { title: 'What the Big Funds Are Doing', subtitle: 'Rounds led, first bets, repeat bets', icon: '🏦', url: 'investor-intelligence.html' },
+      { title: 'Investors', subtitle: 'Who has backed whom', icon: '👥', url: 'investors.html' },
+      { title: 'Valuations', subtitle: 'Prices, dates and sources', icon: '📉', url: 'valuations.html' },
+      { title: 'What Washington Is Buying', subtitle: 'Contracts, grants, DARPA, lobbying', icon: '🎖️', url: 'govradar.html' },
+      { title: 'Who Is Buying', subtitle: 'Contracts by federal agency', icon: '🏛️', url: 'customers.html' },
+      { title: 'Rules and Permits', subtitle: 'Reactors, trials, FDA, Federal Register', icon: '⚖️', url: 'regulatory.html' },
+      { title: 'Totals for Any Region', subtitle: 'Draw a region, get its companies, money and jobs', icon: '🗺️', url: 'regions.html' },
+      { title: 'Founded by Ex-SpaceX', subtitle: 'Companies started by SpaceX alumni', icon: '🚀', url: 'spacex-alumni.html' },
+      { title: 'Jobs', subtitle: 'Open roles at every company', icon: '💼', url: 'jobs.html' },
+      { title: 'What Big Companies Say', subtitle: 'Quotes from results calls', icon: '🎙️', url: 'earnings-signals.html' },
+      { title: 'Data Viz', subtitle: 'Maps and charts', icon: '📊', url: 'visualizations.html' },
     ];
     pages.forEach(p => {
       items.push({
@@ -2193,8 +1846,8 @@ function initKeyboardShortcuts() {
           <div class="shortcut-row"><span class="shortcut-label">Go to Gov Radar</span><div class="shortcut-keys"><kbd>G</kbd><kbd>G</kbd></div></div>
           <div class="shortcut-row"><span class="shortcut-label">Go to Valuations</span><div class="shortcut-keys"><kbd>G</kbd><kbd>V</kbd></div></div>
           <div class="shortcut-row"><span class="shortcut-label">Go to Investors</span><div class="shortcut-keys"><kbd>G</kbd><kbd>I</kbd></div></div>
-          <div class="shortcut-row"><span class="shortcut-label">Go to Talent</span><div class="shortcut-keys"><kbd>G</kbd><kbd>T</kbd></div></div>
-          <div class="shortcut-row"><span class="shortcut-label">Go to Deal Flow</span><div class="shortcut-keys"><kbd>G</kbd><kbd>D</kbd></div></div>
+          <div class="shortcut-row"><span class="shortcut-label">Go to Jobs</span><div class="shortcut-keys"><kbd>G</kbd><kbd>T</kbd></div></div>
+          <div class="shortcut-row"><span class="shortcut-label">Go to the Wire</span><div class="shortcut-keys"><kbd>G</kbd><kbd>W</kbd></div></div>
         </div>
         <div class="shortcuts-group">
           <div class="shortcuts-group-title">Company Cards</div>
@@ -2227,7 +1880,7 @@ function initKeyboardShortcuts() {
     'v': 'valuations.html',
     'i': 'investors.html',
     't': 'jobs.html',
-    'd': 'earnings-signals.html',
+    'w': 'wire.html',
     'r': 'regulatory.html',
   };
 
@@ -2313,65 +1966,6 @@ function initKeyboardShortcuts() {
   });
 }
 
-// ─── WEEKLY MOVERS: Previous-week score deltas ───
-// PREV_WEEK_SCORES is loaded from data.js
-
-function getScoreDelta(companyName) {
-  if (!PREV_WEEK_SCORES || typeof INNOVATOR_SCORES === 'undefined') return null;
-  const current = INNOVATOR_SCORES.find(s => s.company === companyName);
-  const prev = PREV_WEEK_SCORES.find(s => s.company === companyName);
-  if (!current || !prev) return null;
-  const delta = (current.composite || 0) - (prev.composite || 0);
-  if (Math.abs(delta) < 2) return null;
-  return delta;
-}
-
-function renderMoversSection() {
-  const container = document.getElementById('movers-content');
-  const section = document.getElementById('weekly-movers');
-  if (!container || !section) return;
-  if (!PREV_WEEK_SCORES || typeof INNOVATOR_SCORES === 'undefined') return;
-
-  const deltas = INNOVATOR_SCORES.map(s => {
-    const prev = PREV_WEEK_SCORES.find(p => p.company === s.company);
-    if (!prev) return null;
-    return { company: s.company, current: s.composite, delta: (s.composite || 0) - (prev.composite || 0) };
-  }).filter(d => d && Math.abs(d.delta) >= 1);
-
-  if (deltas.length === 0) return;
-
-  const risers = deltas.filter(d => d.delta > 0).sort((a, b) => b.delta - a.delta).slice(0, 5);
-  const fallers = deltas.filter(d => d.delta < 0).sort((a, b) => a.delta - b.delta).slice(0, 5);
-
-  if (risers.length === 0 && fallers.length === 0) return;
-
-  const renderList = (items, direction) => items.map(item => `
-    <div class="mover-item" onclick="openCompanyModal('${item.company.replace(/'/g, "\\'")}')">
-      <span class="mover-name">${item.company}</span>
-      <span class="mover-score">
-        ${item.current.toFixed(0)} IS
-        <span class="score-delta ${direction === 'up' ? 'delta-up' : 'delta-down'}">
-          ${direction === 'up' ? '\u25B2' : '\u25BC'} ${Math.abs(item.delta).toFixed(0)}
-        </span>
-      </span>
-    </div>
-  `).join('');
-
-  container.innerHTML = `
-    <div class="movers-grid">
-      ${risers.length ? `<div class="movers-column">
-        <h3>\u25B2 Top Risers</h3>
-        ${renderList(risers, 'up')}
-      </div>` : ''}
-      ${fallers.length ? `<div class="movers-column">
-        <h3>\u25BC Biggest Drops</h3>
-        ${renderList(fallers, 'down')}
-      </div>` : ''}
-    </div>
-  `;
-
-  section.style.display = '';
-}
 
 // ─── CONVICTION STACK ───
 function renderConvictionStack() {
@@ -2424,9 +2018,6 @@ document.addEventListener('DOMContentLoaded', () => {
   // Show loading skeletons immediately
   showLoadingSkeletons();
 
-  // Render weekly movers (PREV_WEEK_SCORES loaded from data.js)
-  renderMoversSection();
-
   // Safe init helper — prevents one broken section from taking down the page
   function safeInit(fn, name) {
     try { fn(); } catch (e) { console.error('[TIL] ' + (name || fn.name) + ' failed:', e); }
@@ -2459,7 +2050,7 @@ document.addEventListener('DOMContentLoaded', () => {
   safeInit(initKeyboard);
   safeInit(initURLState);
   safeInit(initSmoothScroll);
-  safeInit(() => updateResultsCount(COMPANIES.length), 'updateResultsCount');
+  safeInit(() => typeof COMPANIES !== 'undefined' && updateResultsCount(COMPANIES.length), 'updateResultsCount');
   safeInit(initPremiumFeatures);
   safeInit(initSectionTimestamps);
   safeInit(initSectionNav);
@@ -2473,13 +2064,12 @@ document.addEventListener('DOMContentLoaded', () => {
   // Map of section IDs → functions to fire when that section enters the viewport
   var lazySections = {
     'discovery-hub':          [initDiscoveryHub],
-    'companies':              [initFilters, function() { renderCompanies(COMPANIES); }, initCompare, initMarketMap, initDatabaseViewToggle],
+    'companies':              [initFilters, renderFirstCompanies, initCompare, initMarketMap, initDatabaseViewToggle],
     'news-ticker':            [initNewsTicker],
     // 'intelligence-hub': REMOVED — redundant with Signals + Alerts panel was unreliable
     // 'capital-flows': REMOVED — fabricated amounts (Anthropic $380B etc.). Revenue moved to valuations.html
     // 'funding-tracker': REMOVED — same reason
     // 'market-pulse': REMOVED — stock prices now shown on company cards
-    'growth-signals':         [initGrowthSignals],
     'leaderboard':            [initLeaderboard, initEfficiencyLeaderboard],
     'trl-rankings':           [initTRLDashboard],
     'mafia-explorer':         [initMafiaExplorer],
@@ -2488,19 +2078,13 @@ document.addEventListener('DOMContentLoaded', () => {
     'innovator50':            [initInnovator50, renderIL30Showcase],
     'events':                 [initEvents],
     'podcast-section':        [initPodcastSection],
-    'momentum':               [initSectorMomentum],
-    // 'ipo-pipeline': REMOVED — moved to valuations.html IPO Readiness Tracker
     'innovator-scores':       [initInnovatorScores],
-    'gov-demand':             [initGovContracts],
-    'patent-intel':           [initPatentIntel],
     // 'predictive-scores': REMOVED — arbitrary heuristics without external validation
     'network-graph':          [initNetworkGraph],
     'competitive-battlefield':[initBattlefieldMap],
     'portfolio-builder':      [initPortfolioBuilder],
     // conviction-stack REMOVED entirely
-    // 'anomaly-alerts': REMOVED — Hot This Week section deleted (redundant with Growth Signals)
     // 'sector-reports': REMOVED
-    'historical-tracking':    [initHistoricalTracking],
     'thesis-collision':       [initThesisCollision]
   };
 
@@ -2625,15 +2209,14 @@ function resolveDataSourceDate(key) {
       const first = Object.values(STOCK_PRICES)[0];
       return first?.lastUpdated?.slice(0, 10) || today;
     }
-    if (key === 'patents' && typeof PATENT_INTEL !== 'undefined' && PATENT_INTEL.length > 0) return today;
   } catch(e) { /* ignore */ }
   return today;
 }
 
-// Sections backed by curated/editorial datasets (TRL_RANKINGS, PATENT_INTEL)
+// Sections backed by curated/editorial datasets (TRL_RANKINGS)
 // must never wear a live-data badge — the rows update on editorial passes,
 // not on a cron, so a "Live · Daily" label would misrepresent freshness.
-const CURATED_BADGE_SECTIONS = new Set(['trl-rankings', 'patent-intel']);
+const CURATED_BADGE_SECTIONS = new Set(['trl-rankings']);
 
 function addSectionTimestamp(sectionId, dataSourceKey) {
   if (typeof DATA_SOURCES === 'undefined') return;
@@ -2827,7 +2410,6 @@ function initSectionTimestamps() {
 
     // Government & Regulatory (Daily automated updates)
     'gov-contracts': 'govContracts',
-    'patent-intel': 'patents',
 
     // Funding & Deals (Daily from press releases)
     'capital-flows': 'fundingRounds',
@@ -2841,13 +2423,11 @@ function initSectionTimestamps() {
 
     // Market & Sector Intelligence (Weekly)
     'momentum': 'companies',
-    'ipo-pipeline': 'secFilings',
     'trl-rankings': 'companies',
     'market-map': 'companies',
     'predictive-scores': 'companies',
     'network-graph': 'companies',
     'mafia-explorer': 'companies',
-    'historical-tracking': 'companies',
     'request-for-startups': 'companies',
 
     // Stock data (Every 6 hours)
@@ -3077,33 +2657,16 @@ function switchDiscoveryTab(view) {
 }
 
 function getGovBadge(companyName) {
-  const nl = companyName.toLowerCase();
+  const company = { name: companyName };
   let hasGov = false;
   let badges = [];
 
-  if (typeof GOV_CONTRACTS_AUTO !== 'undefined' && GOV_CONTRACTS_AUTO.some(g => g.company && nl.includes(g.company.toLowerCase()))) {
+  if (typeof GOV_CONTRACTS_AUTO !== 'undefined' && GOV_CONTRACTS_AUTO.some(g => recordIsFor(g.company, company))) {
     badges.push('🏛️');
     hasGov = true;
   }
-  if (typeof ARPA_E_PROJECTS_AUTO !== 'undefined' && ARPA_E_PROJECTS_AUTO.some(p => {
-    const org = (p.organization || '').toLowerCase();
-    return org.includes(nl) || nl.includes(org.split(',')[0].split(' inc')[0].split(' llc')[0].trim());
-  })) {
-    if (!badges.includes('⚡')) badges.push('⚡');
-    hasGov = true;
-  }
-  if (typeof NIH_GRANTS_AUTO !== 'undefined' && NIH_GRANTS_AUTO.some(g => {
-    const org = (g.organization || '').toLowerCase();
-    return org.includes(nl) || nl.includes(org.split(',')[0].trim());
-  })) {
-    badges.push('🧬');
-    hasGov = true;
-  }
-  if (typeof SBIR_AWARDS_AUTO !== 'undefined' && SBIR_AWARDS_AUTO.some(a => {
-    const firm = (a.firm || '').toLowerCase();
-    return firm.includes(nl) || nl.includes(firm.split(',')[0].split(' inc')[0].split(' llc')[0].trim());
-  })) {
-    badges.push('🔬');
+  if (typeof FEDERAL_GRANTS !== 'undefined' && FEDERAL_GRANTS.some(g => g.company === companyName)) {
+    badges.push('📜');
     hasGov = true;
   }
 
@@ -3119,9 +2682,7 @@ function renderCompanyCardHTML(company) {
   const score = getInnovatorScore(company.name);
   let scoreDisplay = '';
   if (score && score.composite) {
-    const delta = getScoreDelta(company.name);
-    const deltaBadge = delta ? `<span class="score-delta ${delta > 0 ? 'delta-up' : 'delta-down'}">${delta > 0 ? '\u25B2' : '\u25BC'} ${Math.abs(delta).toFixed(0)}</span>` : '';
-    scoreDisplay = `<span class="card-score elite">${score.composite.toFixed(0)}</span>${deltaBadge}`;
+    scoreDisplay = `<span class="card-score elite">${score.composite.toFixed(0)}</span>`;
   } else if (company.scores) {
     const badge = renderScoreBadge(company.scores);
     if (badge) scoreDisplay = badge;
@@ -3205,6 +2766,7 @@ async function handleUpvoteClick(companyName, buttonEl) {
 function initFilters() {
   // Sector chips
   const chipContainer = document.getElementById('filter-chips');
+  if (!chipContainer) return;
   const sectors = Object.keys(SECTORS);
 
   sectors.forEach(sector => {
@@ -3309,14 +2871,16 @@ function initFilters() {
 
   // Stage dropdown
   const stageFilter = document.getElementById('stage-filter');
-  const stages = [...new Set(COMPANIES.map(c => c.fundingStage).filter(Boolean))].sort();
-  stages.forEach(stage => {
-    const opt = document.createElement('option');
-    opt.value = stage;
-    opt.textContent = stage;
-    stageFilter.appendChild(opt);
-  });
-  stageFilter.addEventListener('change', applyFilters);
+  if (stageFilter) {
+    const stages = [...new Set(COMPANIES.map(c => c.fundingStage).filter(Boolean))].sort();
+    stages.forEach(stage => {
+      const opt = document.createElement('option');
+      opt.value = stage;
+      opt.textContent = stage;
+      stageFilter.appendChild(opt);
+    });
+    stageFilter.addEventListener('change', applyFilters);
+  }
 
   // City filter — dynamically built from company locations.
   // FIX 2026-04: use the FULL location string as the key (e.g.
@@ -3355,7 +2919,7 @@ function initFilters() {
   initBackedByFilter();
 
   // Sort dropdown
-  document.getElementById('sort-filter').addEventListener('change', applyFilters);
+  document.getElementById('sort-filter')?.addEventListener('change', applyFilters);
 }
 
 // ─── 'BACKED BY' INVESTOR FILTER ───
@@ -3471,6 +3035,10 @@ function applyFilters() {
     } else if (special === 'recentFunding') {
       // Filter for companies with recent funding (has recentEvent with funding)
       filtered = filtered.filter(c => c.recentEvent && c.recentEvent.type === 'funding');
+    } else if (special === 'spacexAlumni') {
+      // Companies with a founder who worked at SpaceX (curated list in data.js)
+      const spacexAlumni = getFounderNetworkSet('SpaceX Mafia');
+      filtered = filtered.filter(c => spacexAlumni.has(c.name));
     }
   }
 
@@ -3577,6 +3145,8 @@ function applyFilters() {
   else url.searchParams.delete('country');
   if (stateCode && stateCode !== 'all') url.searchParams.set('state', stateCode);
   else url.searchParams.delete('state');
+  if (special && special !== 'all') url.searchParams.set('special', special);
+  else url.searchParams.delete('special');
   if (searchTerm) url.searchParams.set('q', searchTerm);
   else url.searchParams.delete('q');
   url.searchParams.delete('company');
@@ -3774,23 +3344,17 @@ function parseNumCriterion(str) {
   return { op: m[1] || '=', val };
 }
 
-// Normalize a money string like "$2.5B+" or "$50M" to a number.
+// The dollars in a money string like "$2.5B+" or "€50M" (readMoney, utils.js), or null.
 function moneyToNumber(s) {
-  if (!s) return null;
-  const m = /^[~$]?\s*(\d+(?:\.\d+)?)\s*([KMBT]?)/i.exec(String(s).replace(/,/g, ''));
-  if (!m) return null;
-  let val = parseFloat(m[1]);
-  const suffix = (m[2] || '').toUpperCase();
-  if (suffix === 'K') val *= 1e3;
-  else if (suffix === 'M') val *= 1e6;
-  else if (suffix === 'B') val *= 1e9;
-  else if (suffix === 'T') val *= 1e12;
-  return val;
+  const money = readMoney(s);
+  return money ? money.usd : null;
 }
 
-// Apply a parsed numeric criterion to a value.
+// Apply a parsed numeric criterion to a value. A value we don't have fails it: "raised:>1B" must
+// not list companies whose total is undisclosed.
 function matchesNumCriterion(value, criterion) {
-  if (criterion == null || value == null) return true;
+  if (criterion == null) return true;
+  if (value == null) return false;
   switch (criterion.op) {
     case '>':  return value >  criterion.val;
     case '<':  return value <  criterion.val;
@@ -3806,8 +3370,8 @@ function performGlobalSearch(query) {
 
   // Smart filter parsing — extract `field:value` pairs from the query
   const { filters, residualText } = parseSmartFilters(query);
-  const fuzzyText = residualText || query;
   const hasFilters = Object.keys(filters).length > 0;
+  const fuzzyText = residualText || (hasFilters ? '' : query);      // "raised:>1B" alone is a filter, not a name
 
   // Search companies with fuzzy matching across extended fields
   if (typeof COMPANIES !== 'undefined') {
@@ -4082,9 +3646,7 @@ function renderCompanies(companies) {
           const tc = { elite: '#22c55e', strong: '#60a5fa', promising: '#f59e0b', early: '#6b7280' }[iscore.tier];
           return `<span class="iscore-card-badge" style="background:${tc}15; color:${tc}; border:1px solid ${tc}30;">${iscore.composite.toFixed(0)} IS\u2122</span>`;
         })() : '';
-        const delta = getScoreDelta(company.name);
-        const deltaBadge = delta ? `<span class="score-delta ${delta > 0 ? 'delta-up' : 'delta-down'}">${delta > 0 ? '\u25B2' : '\u25BC'} ${Math.abs(delta).toFixed(0)}</span>` : '';
-        return `<div class="card-badges">${iscoreBadge}${deltaBadge}${renderSignalBadge(company.signal)}${renderScoreBadge(company.scores)}</div>`;
+        return `<div class="card-badges">${iscoreBadge}${renderSignalBadge(company.signal)}${renderScoreBadge(company.scores)}</div>`;
       })()}
       ${company.founder ? `<p class="card-founder">${company.founder}</p>` : ''}
       <p class="card-location">
@@ -4093,17 +3655,16 @@ function renderCompanies(companies) {
       </p>
       ${metaItems.length ? `<div class="card-meta">${metaItems.join('')}</div>` : ''}
       ${(() => {
-        if (!company.ticker || typeof STOCK_PRICES === 'undefined' || !STOCK_PRICES[company.ticker]) return '';
-        const sp = STOCK_PRICES[company.ticker];
+        const sp = stockOf(company);
         if (!sp || !sp.price) return '';
         const pct = parseFloat(sp.changePercent || 0);
         const dir = pct >= 0 ? 'up' : 'down';
         const sign = pct >= 0 ? '+' : '';
-        return `<div class="card-stock-badge stock-${dir}"><span class="stock-ticker">${company.ticker}</span><span class="stock-price">$${Number(sp.price).toFixed(2)}</span><span class="stock-change ${dir}">${sign}${pct.toFixed(1)}%</span></div>`;
+        return `<div class="card-stock-badge stock-${dir}"><span class="stock-ticker">${escapeHtml(company.ticker.split(':').pop())}</span><span class="stock-price">${escapeHtml(priceText(sp, sp.price))}</span><span class="stock-change ${dir}">${sign}${pct.toFixed(1)}%</span></div>`;
       })()}
       <p class="card-description">${company.description}</p>
       <div class="card-tags">
-        ${(company.tags || []).slice(0, 3).map(t => `<span class="tag">${t}</span>`).join('')}
+        ${topicTags(company).slice(0, 3).map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}
       </div>
       <div class="card-footer">
         ${company.rosLink ? `<a href="${company.rosLink}" target="_blank" rel="noopener" class="card-link" onclick="event.stopPropagation();">
@@ -4198,6 +3759,7 @@ function renderSectors() {
 function initModal() {
   const overlay = document.getElementById('modal-overlay');
   const closeBtn = document.getElementById('modal-close');
+  if (!overlay || !closeBtn) return;
 
   closeBtn.addEventListener('click', () => {
     closeModal();
@@ -4219,6 +3781,7 @@ function initModal() {
 
 // ─── COMPARE INIT ───
 function initCompare() {
+  if (!document.getElementById('compare-btn')) return;
   document.getElementById('compare-btn').addEventListener('click', openCompareView);
   document.getElementById('compare-clear').addEventListener('click', () => {
     compareList = [];
@@ -4270,6 +3833,19 @@ function initKeyboard() {
 }
 
 // ─── URL STATE ───
+// Filters a link can carry, e.g. companies.html?sector=Nuclear Energy or
+// ?special=spacexAlumni. They are read at load and applied by
+// renderFirstCompanies(), because the menus stay empty until the company
+// section scrolls into view.
+const LINK_FILTERS = {
+  sector: 'sector-filter',
+  country: 'country-filter',
+  state: 'state-filter',
+  special: 'special-filter',
+  q: 'search-input'
+};
+let linkFilters = {};
+
 function initURLState() {
   const params = new URLSearchParams(window.location.search);
 
@@ -4279,29 +3855,42 @@ function initURLState() {
     setTimeout(() => openCompanyModal(companyParam), 500);
   }
 
-  // Apply filters from URL
-  const sectorParam = params.get('sector');
-  if (sectorParam) {
-    document.getElementById('sector-filter').value = sectorParam;
-    const chips = document.querySelectorAll('.chip');
-    chips.forEach(c => {
-      c.classList.remove('active');
-      if (c.dataset.sector === sectorParam) c.classList.add('active');
-    });
-  }
+  linkFilters = {};
+  Object.entries(LINK_FILTERS).forEach(([param, id]) => {
+    if (params.get(param)) linkFilters[id] = params.get(param);
+  });
+}
 
-  const countryParam = params.get('country');
-  if (countryParam) {
-    document.getElementById('country-filter').value = countryParam;
-  }
+// First draw of the company grid, once the menus are filled. Goes through the
+// filters when the link (or a visitor who was quicker than the page) set any.
+function renderFirstCompanies() {
+  if (typeof COMPANIES === 'undefined') return;
+  // A page without the sector menu still has the sector chips
+  const sectorChip = !document.getElementById('sector-filter') &&
+    Array.from(document.querySelectorAll('#filter-chips .chip')).find(c => c.dataset.sector === linkFilters['sector-filter']);
+  Object.entries(linkFilters).forEach(([id, value]) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    // Ignore a value the menu doesn't offer, so a bad link shows everything.
+    if (el.options && !Array.from(el.options).some(o => o.value === value)) return;
+    el.value = value;
+  });
+  linkFilters = {};
 
-  const qParam = params.get('q');
-  if (qParam) {
-    document.getElementById('search-input').value = qParam;
-  }
-
-  if (sectorParam || countryParam || qParam) {
-    setTimeout(() => applyFilters(), 100);
+  const isSet = id => {
+    const el = document.getElementById(id);
+    return !!(el && el.value && el.value !== 'all');
+  };
+  if (isSet('country-filter')) updateStateFilterVisibility();
+  if (isSet('sector-filter')) {
+    // The menu's own handler also marks the chip and fills the vertical menu
+    document.getElementById('sector-filter').dispatchEvent(new Event('change'));
+  } else if (sectorChip) {
+    sectorChip.click();
+  } else if (Object.values(LINK_FILTERS).some(isSet)) {
+    applyFilters();
+  } else {
+    renderCompanies(COMPANIES);
   }
 }
 
@@ -4487,6 +4076,10 @@ function exportCompanyList() {
   if (city && city !== 'all') companies = companies.filter(c => c.location && c.location.trim() === city);
   if (special === 'innovator50') companies = companies.filter(c => isInROS50(c.name));
   if (special === 'govContracts') companies = companies.filter(c => getGovContractCompanySet().has(c.name));
+  if (special === 'spacexAlumni') {
+    const spacexAlumni = getFounderNetworkSet('SpaceX Mafia');
+    companies = companies.filter(c => spacexAlumni.has(c.name));
+  }
   if (backed && backed !== 'all') companies = companies.filter(c => matchesBackedFilter(c, backed));
   if (searchTerm) {
     companies = companies.filter(c => {
@@ -4516,33 +4109,8 @@ function exportCompanyList() {
 }
 
 // ─── VALUATION LEADERBOARD ───
-function parseValuation(val) {
-  if (!val) return 0;
-  // Extract number and unit (B/M/T) that appears immediately after
-  const match = val.match(/\$?([\d,.]+)\s*([BMTbmt])/);
-  if (!match) return 0;
-  const num = parseFloat(match[1].replace(/,/g, ''));
-  if (isNaN(num)) return 0;
-  const unit = match[2].toUpperCase();
-  if (unit === 'T') return num * 1000000000000;
-  if (unit === 'B') return num * 1000000000;
-  if (unit === 'M') return num * 1000000;
-  return num;
-}
-
-function parseFunding(val) {
-  if (!val) return 0;
-  // Extract number and unit (B/M/T) that appears immediately after
-  const match = val.match(/\$?([\d,.]+)\s*([BMTbmt])/);
-  if (!match) return 0;
-  const num = parseFloat(match[1].replace(/,/g, ''));
-  if (isNaN(num)) return 0;
-  const unit = match[2].toUpperCase();
-  if (unit === 'T') return num * 1000000000000;
-  if (unit === 'B') return num * 1000000000;
-  if (unit === 'M') return num * 1000000;
-  return num;
-}
+function parseValuation(val) { return dollarsIn(val); }
+function parseFunding(val) { return dollarsIn(val); }
 
 function initLeaderboard() {
   const grid = document.getElementById('leaderboard-grid');
@@ -4896,46 +4464,21 @@ function openCompareView() {
     `;
   }
 
-  // Build Patent/Alt Data comparison if available
+  // Open roles, where we read the company's job board
   let dataIntelSection = '';
-  const patentData = companies.map(c => typeof PATENT_INTEL !== 'undefined' ? PATENT_INTEL.find(p => p.company === c.name) : null);
-  const altData = companies.map(c => typeof ALT_DATA_SIGNALS !== 'undefined' ? ALT_DATA_SIGNALS.find(a => a.company === c.name) : null);
-  // Open roles are what the jobs board read (getOpenRoles, utils.js). The row shows whenever we hold
-  // postings for one of the companies, whether or not it has a row in ALT_DATA_SIGNALS.
+  // Open roles are what the jobs board read (getOpenRoles, utils.js).
   const openRoles = companies.map(c => typeof getOpenRoles === 'function' ? getOpenRoles(c.name) : null);
-  const hasPatentData = patentData.some(p => p !== null);
-  const hasAltData = altData.some(a => a !== null);
   const hasOpenRoles = openRoles.some(o => o !== null);
 
-  if (hasPatentData || hasAltData || hasOpenRoles) {
+  if (hasOpenRoles) {
     dataIntelSection = `
       <div class="compare-intel-section">
         <h3 style="font-family: var(--font-display); font-size: 16px; color: var(--text-primary); margin-bottom: 16px;">Data Intelligence</h3>
         <div class="compare-intel-grid" style="display: grid; grid-template-columns: ${gridCols};">
-          ${hasPatentData ? `
-            <div class="compare-intel-row" style="display: grid; grid-template-columns: ${gridCols};">
-              <div class="compare-label">Patents</div>
-              ${patentData.map(p => `<div class="compare-value" style="text-align: center;">${p ? p.totalPatents : 'N/A'}</div>`).join('')}
-            </div>
-            <div class="compare-intel-row" style="display: grid; grid-template-columns: ${gridCols};">
-              <div class="compare-label">IP Moat Score</div>
-              ${patentData.map(p => {
-                if (!p) return '<div class="compare-value" style="text-align: center;">N/A</div>';
-                const color = p.ipMoatScore >= 8 ? '#22c55e' : p.ipMoatScore >= 6 ? '#f59e0b' : '#6b7280';
-                return `<div class="compare-value" style="text-align: center; color: ${color}; font-weight: 600;">${p.ipMoatScore}/10</div>`;
-              }).join('')}
-            </div>
-          ` : ''}
           ${hasOpenRoles ? `
             <div class="compare-intel-row" style="display: grid; grid-template-columns: ${gridCols};">
               <div class="compare-label">Open Roles</div>
               ${openRoles.map(open => `<div class="compare-value" style="text-align: center;">${open ? open.roles.toLocaleString('en-US') : 'N/A'}</div>`).join('')}
-            </div>
-          ` : ''}
-          ${hasAltData ? `
-            <div class="compare-intel-row" style="display: grid; grid-template-columns: ${gridCols};">
-              <div class="compare-label">Signal Strength</div>
-              ${altData.map(a => `<div class="compare-value" style="text-align: center;">${a ? a.signalStrength + '/10' : 'N/A'}</div>`).join('')}
             </div>
           ` : ''}
         </div>
@@ -5126,9 +4669,7 @@ function initSmoothScroll() {
   });
 }
 
-// ─── LIVE TICKER — matches Growth Signals for consistent fresh data ───
-// Uses GROWTH_SIGNALS (same source as Signals section) as primary, plus
-// live deals_auto.json for funding rounds. Dates format as "April 16".
+// ─── LIVE TICKER ───
 function formatTickerDate(s) {
   if (!s) return '';
   const str = String(s).trim();
@@ -5141,7 +4682,7 @@ function formatTickerDate(s) {
     return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
   }
   // Handle YYYY-MM-DD and ISO
-  const d = new Date(str);
+  const d = dayFrom(str);
   if (!isNaN(d)) {
     return d.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
   }
@@ -5522,108 +5063,6 @@ function initEvents() {
   renderEvents();
 }
 
-// ─── SECTOR MOMENTUM INDEX ───
-function initSectorMomentum() {
-  const grid = document.getElementById('momentum-grid');
-  if (!grid || typeof SECTOR_MOMENTUM === 'undefined') return;
-
-  SECTOR_MOMENTUM.forEach((item, i) => {
-    const sectorInfo = SECTORS[item.sector] || { icon: '📊' };
-    const scoreClass = item.momentum >= 80 ? 'high' : item.momentum >= 60 ? 'mid' : 'low';
-    const trendClass = `momentum-trend-${item.trend}`;
-
-    const row = document.createElement('div');
-    row.className = 'momentum-row';
-    row.innerHTML = `
-      <div class="momentum-sector-name">
-        <span class="momentum-sector-icon">${sectorInfo.icon}</span>
-        ${item.sector}
-      </div>
-      <div class="momentum-score ${scoreClass}">${item.momentum}</div>
-      <div class="momentum-bar-bg">
-        <div class="momentum-bar-fill ${scoreClass}" style="width: 0%"></div>
-      </div>
-      <div class="momentum-trend ${trendClass}">${item.trend}</div>
-      <div class="momentum-funding">${item.fundingQ} Q1</div>
-    `;
-
-    grid.appendChild(row);
-
-    // Animate bar
-    setTimeout(() => {
-      row.querySelector('.momentum-bar-fill').style.width = `${item.momentum}%`;
-    }, 200 + i * 80);
-  });
-}
-
-// ─── IPO & EXIT PIPELINE ───
-function initIPOPipeline() {
-  const grid = document.getElementById('ipo-grid');
-  if (!grid || typeof IPO_PIPELINE === 'undefined') return;
-
-  const IPO_INITIAL_COUNT = 15;
-  const IPO_STEP_SIZE = 15;
-  let ipoShownCount = IPO_INITIAL_COUNT;
-
-  function renderIPOs() {
-    grid.innerHTML = '';
-    const total = IPO_PIPELINE.length;
-    const visible = IPO_PIPELINE.slice(0, ipoShownCount);
-
-    visible.forEach(item => {
-      const card = document.createElement('div');
-      card.className = 'ipo-card';
-
-      const sectorInfo = SECTORS[item.sector] || { icon: '', color: '#6b7280' };
-
-      card.innerHTML = `
-        <div style="font-size: 11px; color: ${sectorInfo.color}; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px;">${sectorInfo.icon} ${item.sector}</div>
-        <div class="ipo-company">${item.company}</div>
-        <div class="ipo-status ipo-status-${item.likelihood}">${item.status}</div>
-        <div class="ipo-meta">
-          <div class="ipo-meta-item">
-            <div class="ipo-meta-label">Timeline</div>
-            <div class="ipo-meta-value">${item.estimatedDate}</div>
-          </div>
-          <div class="ipo-meta-item">
-            <div class="ipo-meta-label">Est. Valuation</div>
-            <div class="ipo-meta-value" style="color: var(--accent);">${item.estimatedValuation}</div>
-          </div>
-        </div>
-      `;
-
-      card.addEventListener('click', () => openCompanyModal(item.company));
-      grid.appendChild(card);
-    });
-
-    if (total > IPO_INITIAL_COUNT) {
-      const remaining = total - ipoShownCount;
-      const actions = document.createElement('div');
-      actions.className = 'paginated-list-actions';
-      if (remaining > 0) {
-        const nextBatch = Math.min(IPO_STEP_SIZE, remaining);
-        actions.innerHTML = `<button class="show-more-btn" type="button" data-ipo-action="show-more">Show ${nextBatch} more <span class="show-more-count">(${remaining} remaining)</span></button>`;
-      } else {
-        actions.innerHTML = `<button class="show-more-btn show-less-btn" type="button" data-ipo-action="show-less">Show less</button>`;
-      }
-      grid.appendChild(actions);
-      const btn = actions.querySelector('[data-ipo-action]');
-      if (btn) {
-        btn.addEventListener('click', () => {
-          if (btn.getAttribute('data-ipo-action') === 'show-more') {
-            ipoShownCount = Math.min(ipoShownCount + IPO_STEP_SIZE, total);
-          } else {
-            ipoShownCount = IPO_INITIAL_COUNT;
-            grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-          renderIPOs();
-        });
-      }
-    }
-  }
-
-  renderIPOs();
-}
 
 // ─── TRL DASHBOARD ───
 function initTRLDashboard() {
@@ -5909,61 +5348,6 @@ function initDealTracker() {
   });
 }
 
-// ─── GROWTH SIGNALS ───
-function initGrowthSignals() {
-  const grid = document.getElementById('signals-grid');
-  if (!grid || typeof GROWTH_SIGNALS === 'undefined' || typeof SIGNAL_TYPES === 'undefined') return;
-
-  // Surface methodology callout so users understand how signals work
-  if (typeof GROWTH_SIGNAL_METHODOLOGY !== 'undefined') {
-    const meth = GROWTH_SIGNAL_METHODOLOGY;
-    const methBox = document.createElement('div');
-    methBox.className = 'metric-methodology-box compact';
-    methBox.innerHTML = `
-      <h4 style="margin:0 0 8px;font-size:14px;font-weight:700;">How Growth Signals Work</h4>
-      <p style="font-size:13px;color:var(--text-secondary);margin:0 0 12px;line-height:1.5;">
-        We track ${Object.keys(meth.signalTypes || {}).length} signal types across every company.
-        Each signal is assigned a strength (1-10 scale) and lead time indicating how far in advance it typically predicts performance.
-      </p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;">
-        ${Object.entries(meth.signalTypes || {}).slice(0, 6).map(([key, val]) => `
-          <div style="font-size:12px;padding:8px;background:rgba(255,255,255,0.03);border-radius:6px;">
-            <strong style="color:var(--text-primary);">${key.replace(/_/g, ' ')}</strong>
-            <span style="color:var(--text-muted);"> — Lead: ${val.leadTime || '?'}</span>
-          </div>
-        `).join('')}
-      </div>
-    `;
-    grid.parentElement.insertBefore(methBox, grid);
-  }
-
-  // Sort by strength (strong first) then date
-  const sorted = [...GROWTH_SIGNALS].sort((a, b) => {
-    const strengthOrder = { strong: 0, medium: 1, weak: 2 };
-    if (strengthOrder[a.strength] !== strengthOrder[b.strength]) return strengthOrder[a.strength] - strengthOrder[b.strength];
-    return b.date.localeCompare(a.date);
-  });
-
-  sorted.forEach((sig, i) => {
-    const type = SIGNAL_TYPES[sig.signal] || { icon: '📊', label: sig.signal };
-    const card = document.createElement('div');
-    card.className = `signal-card signal-${sig.strength}`;
-    card.style.animationDelay = `${i * 40}ms`;
-
-    card.innerHTML = `
-      <div class="signal-card-header">
-        <span class="signal-type-icon">${type.icon}</span>
-        <span class="signal-type-label">${type.label}</span>
-        <span class="signal-strength signal-strength-${sig.strength}">${sig.strength}</span>
-      </div>
-      <div class="signal-company" onclick="openCompanyModal('${sig.company}')">${sig.company}</div>
-      <div class="signal-detail">${sig.detail}</div>
-      <div class="signal-date">${sig.date}</div>
-    `;
-
-    grid.appendChild(card);
-  });
-}
 
 // ─── MARKET MAP ───
 function initMarketMap() {
@@ -5982,7 +5366,6 @@ function initMarketMap() {
     card.innerHTML = `
       <div class="market-map-header">
         <h3 class="market-map-title">${category}</h3>
-        <span class="market-map-tam">${data.totalTAM} TAM</span>
       </div>
       <p class="market-map-desc">${data.description}</p>
       <div class="market-map-trend">${data.keyTrend}</div>
@@ -6204,188 +5587,13 @@ function initRequestForStartups() {
 // ═══════════════════════════════════════════════════════════════
 // INNOVATOR SCORE™ RANKINGS
 // ═══════════════════════════════════════════════════════════════
-// Weekly digest cache — loaded lazily once per page view
-let WEEKLY_DIGEST_CACHE = null;
-async function loadWeeklyDigest() {
-  if (WEEKLY_DIGEST_CACHE !== null) return WEEKLY_DIGEST_CACHE;
-  try {
-    const resp = await fetch('data/weekly_scoring_digest.json', { cache: 'no-store' });
-    if (!resp.ok) { WEEKLY_DIGEST_CACHE = false; return false; }
-    WEEKLY_DIGEST_CACHE = await resp.json();
-    return WEEKLY_DIGEST_CACHE;
-  } catch (e) {
-    WEEKLY_DIGEST_CACHE = false;
-    return false;
-  }
-}
 
-// ─── Per-company weekly history (sparkline source) ───
-let WEEKLY_HISTORY_CACHE = null;
-async function loadWeeklyHistory() {
-  if (WEEKLY_HISTORY_CACHE !== null) return WEEKLY_HISTORY_CACHE;
-  try {
-    const resp = await fetch('data/weekly_history.json', { cache: 'no-store' });
-    if (!resp.ok) { WEEKLY_HISTORY_CACHE = false; return false; }
-    WEEKLY_HISTORY_CACHE = await resp.json();
-    return WEEKLY_HISTORY_CACHE;
-  } catch (e) {
-    WEEKLY_HISTORY_CACHE = false;
-    return false;
-  }
-}
-
-/** Return the composite-delta for a company from last-week to this-week.
- *  Returns null if history doesn't have 2 data points yet. */
-function getCompositeDelta(company) {
-  const h = WEEKLY_HISTORY_CACHE;
-  if (!h || !h.companies || !h.companies[company]) return null;
-  const hist = h.companies[company];
-  if (hist.length < 2) return null;
-  return hist[hist.length - 1].c - hist[hist.length - 2].c;
-}
-
-/** Return a compact SVG sparkline of a company's composite over the last
- *  8-26 weeks. width/height are px; color auto-selects green/red. */
-function renderSparkline(company, opts = {}) {
-  const h = WEEKLY_HISTORY_CACHE;
-  if (!h || !h.companies || !h.companies[company]) return '';
-  const hist = h.companies[company];
-  if (hist.length < 2) return '';
-
-  const w = opts.width || 80;
-  const hpx = opts.height || 22;
-  const pad = 2;
-
-  const values = hist.map(e => e.c);
-  const minV = Math.min(...values);
-  const maxV = Math.max(...values);
-  const range = (maxV - minV) || 1;
-  const dx = (w - pad * 2) / Math.max(1, values.length - 1);
-
-  // Build polyline
-  const pts = values.map((v, i) => {
-    const x = pad + i * dx;
-    const y = hpx - pad - ((v - minV) / range) * (hpx - pad * 2);
-    return `${x.toFixed(1)},${y.toFixed(1)}`;
-  }).join(' ');
-
-  const first = values[0];
-  const last = values[values.length - 1];
-  const color = last > first ? '#22c55e' : (last < first ? '#ef4444' : '#94a3b8');
-
-  return `
-    <svg width="${w}" height="${hpx}" viewBox="0 0 ${w} ${hpx}" style="vertical-align:middle;">
-      <polyline points="${pts}" fill="none" stroke="${color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="${(pad + (values.length - 1) * dx).toFixed(1)}" cy="${(hpx - pad - ((last - minV) / range) * (hpx - pad * 2)).toFixed(1)}" r="2" fill="${color}"/>
-    </svg>
-  `;
-}
-
-/** Render a small delta arrow next to a composite score.  E.g. "▲ +3.5" */
-function renderCompositeDelta(company, opts = {}) {
-  const delta = getCompositeDelta(company);
-  if (delta === null || Math.abs(delta) < 0.1) return '';
-  const up = delta > 0;
-  const arrow = up ? '▲' : '▼';
-  const color = up ? '#22c55e' : '#ef4444';
-  const sign = up ? '+' : '';
-  const size = opts.size || 11;
-  return `<span style="color:${color};font-size:${size}px;font-weight:600;margin-left:4px;white-space:nowrap;" title="Week-over-week change">${arrow} ${sign}${delta.toFixed(1)}</span>`;
-}
-
-/** Is this company one of this week's first-time-elite? */
-function isFirstTimeElite(company) {
-  const d = WEEKLY_DIGEST_CACHE;
-  if (!d || !d.first_time_elite) return false;
-  return d.first_time_elite.some(c => c.company === company);
-}
-
-/** Did this company cross up a tier this week? Returns { from, to } or null. */
-function getTierCrossing(company) {
-  const d = WEEKLY_DIGEST_CACHE;
-  if (!d || !d.tier_crossings) return null;
-  const hit = d.tier_crossings.find(c => c.company === company);
-  return hit ? { from: hit.from_tier, to: hit.to_tier, firstTimeElite: hit.first_time_elite } : null;
-}
-
-/** Render tier-crossing badge — "🏆 NEW ELITE" or "↑ Upgraded to LEADER" etc. */
-function renderTierCrossingBadge(company) {
-  const cross = getTierCrossing(company);
-  if (!cross) return '';
-  if (cross.firstTimeElite) {
-    return `<span class="tier-cross-badge first-elite" style="display:inline-block;padding:2px 8px;background:linear-gradient(135deg,#fbbf24 0%,#f59e0b 100%);color:#000;border-radius:10px;font-size:10px;font-weight:700;letter-spacing:0.5px;margin-left:6px;vertical-align:middle;" title="First time reaching Elite tier this week">🏆 NEW ELITE</span>`;
-  }
-  return `<span class="tier-cross-badge tier-up" style="display:inline-block;padding:2px 8px;background:rgba(34,197,94,0.15);color:#22c55e;border-radius:10px;font-size:10px;font-weight:700;letter-spacing:0.5px;margin-left:6px;vertical-align:middle;border:1px solid rgba(34,197,94,0.3);" title="Tier upgraded this week: ${cross.from} → ${cross.to}">↑ ${cross.to.toUpperCase()}</span>`;
-}
-
-// Render "This Week's Movers" block (injected above the Frontier Index table)
-async function renderWeeklyMovers() {
-  const digest = await loadWeeklyDigest();
-  if (!digest || !digest.movers_up_top20) return;
-  const target = document.getElementById('iscore-weekly-movers');
-  if (!target) return;
-  const up = digest.movers_up_top20 || [];
-  const down = digest.movers_down_top10 || [];
-  if (up.length === 0 && down.length === 0) return;
-
-  const card = (m, direction) => {
-    const arrow = direction === 'up' ? '▲' : '▼';
-    const color = direction === 'up' ? '#22c55e' : '#ef4444';
-    const sign = direction === 'up' ? '+' : '';
-    const reasonHtml = (m.reasons || []).slice(0, 1).map(r => {
-      return `<div style="font-size:11px;color:rgba(255,255,255,0.55);margin-top:4px;line-height:1.3;">${r.replace(/[<>&"]/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]))}</div>`;
-    }).join('');
-    return `
-      <div class="wkly-mover" style="padding:12px 14px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:10px;cursor:pointer;" onclick="openCompanyModal('${m.company.replace(/'/g, "\\'")}')">
-        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;">
-          <span style="font-weight:600;font-size:13px;">${m.company}</span>
-          <span style="color:${color};font-size:13px;font-weight:600;white-space:nowrap;">
-            ${arrow} ${sign}${m.delta.toFixed(1)}
-          </span>
-        </div>
-        <div style="display:flex;gap:6px;align-items:baseline;margin-top:2px;">
-          <span style="font-size:11px;color:var(--text-secondary);">${m.old_composite.toFixed(1)}</span>
-          <span style="font-size:10px;color:var(--text-muted);">→</span>
-          <span style="font-size:13px;font-weight:600;color:${color};">${m.new_composite.toFixed(1)}</span>
-          <span style="font-size:10px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.5px;margin-left:6px;">${m.new_tier}</span>
-        </div>
-        ${reasonHtml}
-      </div>
-    `;
-  };
-
-  target.innerHTML = `
-    <div style="margin:16px 0 28px;">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
-        <h3 style="margin:0;font-size:16px;letter-spacing:0.5px;">📊 THIS WEEK'S MOVERS</h3>
-        <span style="font-size:11px;color:var(--text-muted);">Week ending ${digest.week_ending} · ${digest.events_processed} events processed</span>
-      </div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;">
-        ${up.slice(0, 8).map(m => card(m, 'up')).join('')}
-        ${down.slice(0, 4).map(m => card(m, 'down')).join('')}
-      </div>
-    </div>
-  `;
-}
 
 function initInnovatorScores() {
   if (typeof INNOVATOR_SCORES === 'undefined') return;
   const grid = document.getElementById('iscore-grid');
   if (!grid) return;
 
-  // Ensure a mount point exists for weekly movers panel (inserted once, above grid)
-  if (!document.getElementById('iscore-weekly-movers')) {
-    const mount = document.createElement('div');
-    mount.id = 'iscore-weekly-movers';
-    grid.parentNode.insertBefore(mount, grid);
-    // Fetch and render asynchronously — also primes the history + digest cache
-    (async () => {
-      await Promise.all([loadWeeklyDigest(), loadWeeklyHistory()]);
-      renderWeeklyMovers();
-      // Re-render grid with sparklines + deltas now that history is loaded
-      if (typeof _iscoreReRender === 'function') _iscoreReRender(true);
-    })();
-  }
 
   // Recalculate composites (Frontier Index™ v3.0 — published methodology)
   // Capital Momentum 25% · Gov Traction 25% · Tech Moat 20% · Operator DNA 15% · Strategic Alignment 15%
@@ -6469,14 +5677,10 @@ function initInnovatorScores() {
 
       const rankBadge = i < 3 ? ['🥇','🥈','🥉'][i] : `#${i + 1}`;
 
-      const sparkline = renderSparkline(s.company, { width: 70, height: 20 });
-      const deltaBadge = renderCompositeDelta(s.company, { size: 11 });
-      const crossBadge = renderTierCrossingBadge(s.company);
-
       row.innerHTML = `
         <div class="iscore-rank" style="${i < 3 ? 'font-size:20px;' : ''}">${rankBadge}</div>
         <div class="iscore-info">
-          <div class="iscore-name">${s.company}${crossBadge}</div>
+          <div class="iscore-name">${s.company}</div>
           <div class="iscore-note">${s.note || ''}</div>
         </div>
         <div class="iscore-dimensions">
@@ -6487,10 +5691,8 @@ function initInnovatorScores() {
           <div class="iscore-bar" title="Efficiency: ${s.capitalEfficiency}/10"><div class="iscore-bar-fill" style="width:${s.capitalEfficiency * 10}%; background:#06b6d4;"></div></div>
           <div class="iscore-bar" title="Gov't: ${s.govTraction}/10"><div class="iscore-bar-fill" style="width:${s.govTraction * 10}%; background:#dc2626;"></div></div>
         </div>
-        <div class="iscore-sparkline" style="display:flex;align-items:center;opacity:0.8;min-width:72px;" title="Composite trend — last 26 weeks">${sparkline}</div>
         <div class="iscore-composite" style="border-color:${tc};">
           <span class="iscore-composite-value" style="color:${tc};">${s.composite.toFixed(0)}</span>
-          ${deltaBadge}
           <span class="iscore-tier-badge" style="background:${tc}15; color:${tc}; border:1px solid ${tc}40;">${tierLabels[s.tier]}</span>
         </div>
       `;
@@ -6529,8 +5731,6 @@ function initInnovatorScores() {
   }
 
   renderScores();
-  // Expose re-render hook so async data loaders (history, digest) can refresh
-  window._iscoreReRender = renderScores;
   document.getElementById('iscore-sector')?.addEventListener('change', () => renderScores(true));
   document.getElementById('iscore-tier')?.addEventListener('change', () => renderScores(true));
 }
@@ -6541,552 +5741,6 @@ function getInnovatorScore(companyName) {
   return INNOVATOR_SCORES.find(s => s.company === companyName) || null;
 }
 
-// ═══════════════════════════════════════════════════════════════
-// GOVERNMENT CONTRACT INTELLIGENCE
-// ═══════════════════════════════════════════════════════════════
-function initGovContracts() {
-  if (typeof GOV_CONTRACTS === 'undefined') return;
-  const readinessPanel = document.getElementById('gov-readiness-panel');
-  const demandPanel = document.getElementById('gov-demand-panel');
-  const contractsPanel = document.getElementById('gov-contracts-panel');
-  const budgetPanel = document.getElementById('gov-budget-panel');
-  const heatmapPanel = document.getElementById('gov-heatmap-panel');
-  if (!contractsPanel) return;
-
-  // Tab switching
-  document.querySelectorAll('.gov-tab').forEach(tab => {
-    tab.addEventListener('click', () => {
-      document.querySelectorAll('.gov-tab').forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      const tabName = tab.dataset.tab;
-      if (readinessPanel) readinessPanel.style.display = tabName === 'readiness' ? '' : 'none';
-      if (demandPanel) demandPanel.style.display = tabName === 'demand' ? '' : 'none';
-      contractsPanel.style.display = tabName === 'contracts' ? '' : 'none';
-      budgetPanel.style.display = tabName === 'budget' ? '' : 'none';
-      heatmapPanel.style.display = tabName === 'heatmap' ? '' : 'none';
-    });
-  });
-
-  // Government Demand Tracker moved to govradar.html — panel no longer
-  // rendered here (renderGovDemandTracker removed as dead code).
-
-  // Contractor Readiness Panel
-  if (typeof CONTRACTOR_READINESS !== 'undefined' && readinessPanel) {
-    // Round 7m: merge curated rows with auto-computed readiness (0-100 scale,
-    // derived from govTraction + contract counts + ITAR/clearance keywords).
-    const mergedReadiness = (typeof mergeAuto === 'function')
-      ? mergeAuto(CONTRACTOR_READINESS, getAutoGlobal('CONTRACTOR_READINESS_AUTO'), function(r) { return r && r.company; })
-      : CONTRACTOR_READINESS;
-    const sorted = [...mergedReadiness].sort((a, b) => b.readinessScore - a.readinessScore);
-    readinessPanel.innerHTML = `
-      <div class="readiness-explainer">
-        <p><strong>Contractor Readiness Score (0-100):</strong> Composite metric combining TRL level, SBIR phase, security clearances, CMMC certification, past performance ratings, and facility clearance status. Higher scores indicate lower procurement risk.</p>
-      </div>
-      <div class="readiness-grid">
-        ${sorted.map(c => {
-          const scoreColor = c.readinessScore >= 90 ? '#22c55e' : c.readinessScore >= 75 ? '#60a5fa' : c.readinessScore >= 60 ? '#f59e0b' : '#ef4444';
-          const scoreTier = c.readinessScore >= 90 ? 'PRIME' : c.readinessScore >= 75 ? 'READY' : c.readinessScore >= 60 ? 'DEVELOPING' : 'EARLY';
-          return `
-            <div class="readiness-card" onclick="openCompanyModal('${c.company.replace(/'/g, "\\'")}')">
-              <div class="readiness-header">
-                <span class="readiness-company">${c.company}</span>
-                <div class="readiness-score-badge" style="background: ${scoreColor}">
-                  <span class="readiness-score-num">${c.readinessScore}</span>
-                  <span class="readiness-score-tier">${scoreTier}</span>
-                </div>
-              </div>
-              <div class="readiness-metrics">
-                <div class="readiness-metric">
-                  <span class="readiness-label">TRL</span>
-                  <span class="readiness-value">${c.trlLevel}/9</span>
-                </div>
-                <div class="readiness-metric">
-                  <span class="readiness-label">SBIR</span>
-                  <span class="readiness-value">${c.sbirPhase}</span>
-                </div>
-                <div class="readiness-metric">
-                  <span class="readiness-label">Clearance</span>
-                  <span class="readiness-value">${c.clearanceLevel}</span>
-                </div>
-                <div class="readiness-metric">
-                  <span class="readiness-label">CMMC</span>
-                  <span class="readiness-value">Level ${c.cmmcLevel}</span>
-                </div>
-              </div>
-              <div class="readiness-performance">
-                <span class="perf-label">Past Performance:</span>
-                <span class="perf-contracts">${c.pastPerformance.contractsCompleted} contracts</span>
-                <span class="perf-ontime">${c.pastPerformance.onTimeRate}% on-time</span>
-                <span class="perf-rating">★ ${c.pastPerformance.avgRating}</span>
-              </div>
-              <div class="readiness-agencies">
-                ${c.keyAgencies.map(a => `<span class="gov-agency-tag">${a}</span>`).join('')}
-              </div>
-              <div class="readiness-factors">
-                ${c.readinessFactors.map(f => `<span class="readiness-factor">✓ ${f}</span>`).join('')}
-              </div>
-            </div>
-          `;
-        }).join('')}
-      </div>
-    `;
-  }
-
-  // Filter out duplicates
-  const contracts = GOV_CONTRACTS.filter(c => !c.notes?.includes('DUPLICATE'));
-
-  // Contracts Panel - sorted by total value
-  const sortedContracts = [...contracts].sort((a, b) => {
-    const parseGov = v => {
-      if (!v) return 0;
-      const m = v.match(/([\d.]+)\s*(B|M|K)?/i);
-      if (!m) return 0;
-      let val = parseFloat(m[1]);
-      const u = (m[2] || '').toUpperCase();
-      if (u === 'B') val *= 1000;
-      if (u === 'K') val *= 0.001;
-      return val;
-    };
-    return parseGov(b.totalGovValue) - parseGov(a.totalGovValue);
-  });
-
-  contractsPanel.innerHTML = sortedContracts.map(c => `
-    <div class="gov-contract-row" onclick="openCompanyModal('${(c.company || '').replace(/'/g, "\\'")}')">
-      <div class="gov-contract-header">
-        <span class="gov-company-name">${c.company}</span>
-        <span class="gov-total-value">${c.totalGovValue}</span>
-      </div>
-      <div class="gov-agencies">${(c.agencies || []).map(a => `<span class="gov-agency-tag">${a}</span>`).join('')}</div>
-      <div class="gov-contract-details">
-        ${(c.keyContracts || []).slice(0, 2).map(k => `
-          <div class="gov-key-contract">
-            <span class="gov-contract-agency">${k.agency}</span>
-            <span class="gov-contract-program">${k.program}</span>
-            <span class="gov-contract-value">${k.value}</span>
-          </div>
-        `).join('')}
-      </div>
-      <div class="gov-meta">
-        ${c.sbirStatus ? `<span class="sbir-badge sbir-${(c.sbirStatus || '').toLowerCase().replace(/\s/g, '')}">${c.sbirStatus}</span>` : ''}
-        ${c.clearanceLevel ? `<span class="clearance-badge cl-${(c.clearanceLevel || '').toLowerCase().replace(/[\s/]/g, '-')}">${c.clearanceLevel}</span>` : ''}
-        <span class="gov-rev-pct">${c.govRevenuePercent || ''} gov revenue</span>
-      </div>
-    </div>
-  `).join('');
-
-  // Budget Signals Panel (Round 7m: merge curated + auto sector-activity signals)
-  if (typeof BUDGET_SIGNALS !== 'undefined' && budgetPanel) {
-    const mergedBudget = (typeof mergeAuto === 'function')
-      ? mergeAuto(BUDGET_SIGNALS, getAutoGlobal('BUDGET_SIGNALS_AUTO'), function(b) { return b && b.category; })
-      : BUDGET_SIGNALS;
-    budgetPanel.innerHTML = mergedBudget.map(b => {
-      const change = b.change || '0%';
-      const changeCls = change.startsWith('-') ? 'negative' : 'positive';
-      const beneficiaries = Array.isArray(b.beneficiaries) ? b.beneficiaries : [];
-      const benefitHTML = beneficiaries.length
-        ? `<div class="budget-beneficiaries">
-             <span class="budget-beneficiaries-label">Beneficiaries:</span>
-             ${beneficiaries.map(name => `<span class="budget-beneficiary" onclick="openCompanyModal('${name.replace(/'/g, "\\'")}')">${name}</span>`).join('')}
-           </div>`
-        : '';
-      return `
-        <div class="budget-signal-card">
-          <div class="budget-signal-header">
-            <span class="budget-category">${b.category || ''}</span>
-            <span class="budget-change ${changeCls}">${change}</span>
-          </div>
-          <div class="budget-line-item">${b.budgetLineItem || ''}</div>
-          <div class="budget-allocation">${b.allocation || 'TBD'} · ${b.fy || ''}</div>
-          <p class="budget-description">${b.description || ''}</p>
-          ${benefitHTML}
-        </div>
-      `;
-    }).join('');
-  }
-
-  // Agency Heatmap Panel
-  if (heatmapPanel) {
-    const allAgencies = new Set();
-    contracts.forEach(c => (c.agencies || []).forEach(a => allAgencies.add(a)));
-    const agencies = [...allAgencies].sort().slice(0, 12);
-    const topCompanies = sortedContracts.slice(0, 20);
-
-    let html = '<div class="gov-heatmap-wrapper"><table class="gov-heatmap-table"><thead><tr><th>Company</th>';
-    agencies.forEach(a => { html += `<th class="gov-heatmap-agency">${a}</th>`; });
-    html += '</tr></thead><tbody>';
-
-    topCompanies.forEach(c => {
-      html += `<tr><td class="gov-heatmap-company">${c.company}</td>`;
-      agencies.forEach(a => {
-        const has = (c.agencies || []).includes(a);
-        html += `<td class="gov-heatmap-cell ${has ? 'gov-heatmap-active' : ''}"></td>`;
-      });
-      html += '</tr>';
-    });
-    html += '</tbody></table></div>';
-    heatmapPanel.innerHTML = html;
-  }
-}
-
-// ═══════════════════════════════════════════════════════════════
-// PATENT INTELLIGENCE & IP MOAT
-// ═══════════════════════════════════════════════════════════════
-function initPatentIntel() {
-  if (typeof PATENT_INTEL === 'undefined' && typeof PATENT_INTEL_AUTO === 'undefined') return;
-  const grid = document.getElementById('patent-grid');
-  if (!grid) return;
-
-  // Raw CPC classification codes (e.g. "C12Q", "G06N") mean nothing to
-  // readers — only render human-readable tech-area labels as tags.
-  const isRawCpcCode = t => /^[A-HY]\d{2}[A-Z]?\d*(\/\d+)?$/.test(String(t).trim());
-
-  // Merge editorial PATENT_INTEL with live PATENT_INTEL_AUTO
-  const editorialCompanies = new Set();
-  const allCards = [];
-
-  // Editorial entries first (have IP moat scores)
-  if (typeof PATENT_INTEL !== 'undefined') {
-    // Rows pending manual review carry placeholder scores (5/10) and raw CPC
-    // codes as "tech areas" — exclude them until an editor verifies them.
-    const reviewed = PATENT_INTEL.filter(p => !(p.note || '').includes('Pending manual review'));
-    const sorted = [...reviewed].sort((a, b) => (b.ipMoatScore || 0) - (a.ipMoatScore || 0));
-    sorted.forEach(p => {
-      editorialCompanies.add(p.company);
-      // Overlay live patent count if available
-      const live = typeof PATENT_INTEL_AUTO !== 'undefined' ? PATENT_INTEL_AUTO.find(lp => lp.company === p.company) : null;
-      const patentCount = live ? live.patentCount : p.totalPatents;
-
-      const moatColor = p.ipMoatScore >= 8 ? '#22c55e' : p.ipMoatScore >= 6 ? '#f59e0b' : '#6b7280';
-      const moatLabel = p.ipMoatScore >= 8 ? 'HIGH' : p.ipMoatScore >= 6 ? 'MID' : 'LOW';
-      allCards.push(`
-        <div class="patent-card" onclick="openCompanyModal('${(p.company || '').replace(/'/g, "\\'")}')">
-          <div class="patent-card-header">
-            <span class="patent-company">${p.company}</span>
-            <span class="patent-ip-score" style="background:${moatColor}15; color:${moatColor}; border:1px solid ${moatColor}40;">
-              IP: ${p.ipMoatScore}/10 · ${moatLabel}
-            </span>
-          </div>
-          <div class="patent-stats">
-            <div class="patent-stat">
-              <span class="patent-stat-value">${patentCount}</span>
-              <span class="patent-stat-label">Patents${live ? ' (USPTO)' : ''}</span>
-            </div>
-            <div class="patent-stat">
-              <span class="patent-stat-value">${p.velocity}</span>
-              <span class="patent-stat-label">Filing Rate</span>
-            </div>
-            <div class="patent-stat">
-              <span class="patent-stat-value patent-trend-${p.velocityTrend}">${p.velocityTrend === 'accelerating' ? '↑ Accel.' : p.velocityTrend === 'steady' ? '→ Steady' : '↓ Slow'}</span>
-              <span class="patent-stat-label">Trend</span>
-            </div>
-          </div>
-          <div class="patent-tech-areas">
-            ${(p.techAreas || []).filter(t => !isRawCpcCode(t)).map(t => `<span class="patent-tech-tag">${t}</span>`).join('')}
-          </div>
-          <p class="patent-note">${p.note || ''}</p>
-        </div>
-      `);
-    });
-  }
-
-  // Add live-only companies (from PATENT_INTEL_AUTO but not in editorial list)
-  if (typeof PATENT_INTEL_AUTO !== 'undefined') {
-    const liveOnly = PATENT_INTEL_AUTO
-      .filter(p => !editorialCompanies.has(p.company) && p.patentCount > 0)
-      .sort((a, b) => b.patentCount - a.patentCount);
-
-    liveOnly.forEach(p => {
-      const areas = (p.technologyAreas || []).filter(t => !isRawCpcCode(t)).slice(0, 4);
-      allCards.push(`
-        <div class="patent-card" onclick="openCompanyModal('${(p.company || '').replace(/'/g, "\\'")}')">
-          <div class="patent-card-header">
-            <span class="patent-company">${p.company}</span>
-            <span class="patent-ip-score" style="background:#60a5fa15; color:#60a5fa; border:1px solid #60a5fa40;">
-              USPTO Live
-            </span>
-          </div>
-          <div class="patent-stats">
-            <div class="patent-stat">
-              <span class="patent-stat-value">${p.patentCount}</span>
-              <span class="patent-stat-label">Patents</span>
-            </div>
-            <div class="patent-stat">
-              <span class="patent-stat-value">${areas.length}</span>
-              <span class="patent-stat-label">Tech Areas</span>
-            </div>
-            <div class="patent-stat">
-              <span class="patent-stat-value">${p.latestPatentDate || 'N/A'}</span>
-              <span class="patent-stat-label">Latest</span>
-            </div>
-          </div>
-          <div class="patent-tech-areas">
-            ${areas.map(t => `<span class="patent-tech-tag">${t}</span>`).join('')}
-          </div>
-        </div>
-      `);
-    });
-  }
-
-  // Show top 20 initially, with "Show More" button
-  var PATENT_INITIAL = 20;
-  grid.innerHTML = allCards.slice(0, PATENT_INITIAL).join('');
-
-  if (allCards.length > PATENT_INITIAL) {
-    var showMoreBtn = document.createElement('button');
-    showMoreBtn.className = 'show-more-btn';
-    showMoreBtn.textContent = 'Show All ' + allCards.length + ' Patents';
-    showMoreBtn.addEventListener('click', function() {
-      grid.innerHTML = allCards.join('');
-      showMoreBtn.remove();
-    });
-    grid.after(showMoreBtn);
-  }
-}
-
-// ═══════════════════════════════════════════════════════════════
-// ALTERNATIVE DATA SIGNALS
-// ═══════════════════════════════════════════════════════════════
-function initAltData() {
-  if (typeof ALT_DATA_SIGNALS === 'undefined') return;
-  const grid = document.getElementById('alt-data-grid');
-  if (!grid) return;
-
-  function renderAltData() {
-    const sortVal = document.getElementById('alt-sort')?.value || 'strength';
-    let sorted = [...ALT_DATA_SIGNALS];
-    // Hiring is the open roles the jobs board read (getOpenRoles, utils.js), not a label.
-    const openOf = s => (typeof getOpenRoles === 'function' ? getOpenRoles(s.company) : null);
-    const rolesOf = s => { const o = openOf(s); return o ? o.roles : 0; };
-
-    if (sortVal === 'strength') sorted.sort((a, b) => (b.signalStrength || 0) - (a.signalStrength || 0));
-    else if (sortVal === 'hiring') sorted.sort((a, b) => rolesOf(b) - rolesOf(a));
-    else sorted.sort((a, b) => (a.company || '').localeCompare(b.company || ''));
-
-    const trafficIcons = { up: '↑', flat: '→', down: '↓' };
-    const trafficColors = { up: '#22c55e', flat: '#f59e0b', down: '#ef4444' };
-    const sentimentColors = { positive: '#22c55e', mixed: '#f59e0b', neutral: '#6b7280', negative: '#ef4444' };
-
-    grid.innerHTML = sorted.map(s => `
-      <div class="alt-data-row" onclick="openCompanyModal('${(s.company || '').replace(/'/g, "\\'")}')">
-        <div class="alt-data-company">${s.company}</div>
-        <div class="alt-data-hiring">
-          ${openOf(s) ? formatOpenRoles(openOf(s)) : '—'}
-        </div>
-        <div class="alt-data-traffic" style="color:${trafficColors[s.webTraffic] || '#6b7280'}">
-          ${trafficIcons[s.webTraffic] || '?'} ${(s.webTraffic || '').toUpperCase()}
-        </div>
-        <div class="alt-data-sentiment" style="color:${sentimentColors[s.newsSentiment] || '#6b7280'}">
-          ${(s.newsSentiment || 'unknown').toUpperCase()}
-        </div>
-        <div class="alt-data-signal">
-          <div class="alt-signal-bar">
-            <div class="alt-signal-fill" style="width:${(s.signalStrength || 0) * 10}%;"></div>
-          </div>
-          <span class="alt-signal-value">${s.signalStrength || 0}/10</span>
-        </div>
-        <div class="alt-data-key-signal">${typeof altKeySignal === 'function' ? escapeHtml(altKeySignal(s)) : ''}</div>
-      </div>
-    `).join('');
-  }
-
-  renderAltData();
-  document.getElementById('alt-sort')?.addEventListener('change', renderAltData);
-}
-
-// ═══════════════════════════════════════════════════════
-// REAL-TIME ALERTS CENTER
-// ═══════════════════════════════════════════════════════
-// Build live alerts from real-time data sources — replaces hardcoded ALERTS_SYSTEM.recentAlerts
-// which was a Feb 2026 manual list. Merges news signals + deals + gov contracts.
-function buildLiveAlerts() {
-  const alerts = [];
-
-  // 1. News signals (auto-updated hourly from RSS)
-  const newsSource = (typeof COMPANY_SIGNALS_AUTO !== 'undefined' && Array.isArray(COMPANY_SIGNALS_AUTO))
-    ? COMPANY_SIGNALS_AUTO
-    : (typeof COMPANY_SIGNALS !== 'undefined' && Array.isArray(COMPANY_SIGNALS) ? COMPANY_SIGNALS : []);
-  newsSource.slice(0, 25).forEach((s, i) => {
-    alerts.push({
-      id: `news-${i}`,
-      date: s.date || s.time || new Date().toISOString().slice(0, 10),
-      time: s.time || '',
-      company: s.company || '',
-      category: s.type === 'funding' ? 'funding' : s.type === 'contract' ? 'contracts' : 'signals',
-      priority: s.impact === 'high' ? 'high' : (s.impact || 'medium'),
-      title: s.headline || s.title || s.text || '',
-      summary: s.summary || s.description || '',
-      source: s.source || 'RSS',
-      sourceUrl: s.link || s.url || '#',
-      relatedCompanies: []
-    });
-  });
-
-  // 2. Recent deals (FUNDING_FEED_AUTO is lazy-loaded, so fall back to COMPANIES deal data if present)
-  if (typeof FUNDING_FEED_AUTO !== 'undefined' && Array.isArray(FUNDING_FEED_AUTO)) {
-    FUNDING_FEED_AUTO.slice(0, 15).forEach((d, i) => {
-      alerts.push({
-        id: `deal-${i}`,
-        date: d.date || '',
-        time: '',
-        company: d.company || '',
-        category: 'funding',
-        priority: 'high',
-        title: `${d.company} raises ${d.amount || ''} ${d.round ? '(' + d.round + ')' : ''}`.trim(),
-        summary: d.headline || (Array.isArray(d.investors) ? `Lead investors: ${d.investors.join(', ')}` : ''),
-        source: d.source || 'Crunchbase',
-        sourceUrl: d.url || '#',
-        relatedCompanies: []
-      });
-    });
-  }
-
-  // 3. Recent gov contracts (SAM_CONTRACTS_AUTO if loaded)
-  if (typeof SAM_CONTRACTS_AUTO !== 'undefined' && Array.isArray(SAM_CONTRACTS_AUTO)) {
-    SAM_CONTRACTS_AUTO.slice(0, 10).forEach((c, i) => {
-      alerts.push({
-        id: `gov-${i}`,
-        date: c.date || c.awardDate || '',
-        time: '',
-        company: c.company || c.awardee || '',
-        category: 'contracts',
-        priority: 'high',
-        title: `${c.company || c.awardee || ''} wins ${c.amount || ''} government contract`.trim(),
-        summary: c.description || c.title || '',
-        source: c.agency || 'SAM.gov',
-        sourceUrl: c.url || 'https://sam.gov',
-        relatedCompanies: []
-      });
-    });
-  }
-
-  // Sort newest first, strip blank-title items
-  return alerts
-    .filter(a => a.title && a.company)
-    .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))
-    .slice(0, 40);
-}
-
-function initAlertsCenter() {
-  const feed = document.getElementById('alerts-feed');
-  if (!feed) return;
-
-  let currentCategory = 'all';
-  let criticalOnly = false;
-  const ALERTS_INITIAL_COUNT = 15;
-  const ALERTS_STEP_SIZE = 15;
-  let alertsShownCount = ALERTS_INITIAL_COUNT;
-
-  // Build alerts from LIVE data sources (not hardcoded ALERTS_SYSTEM.recentAlerts which was Feb 2026 stale)
-  const liveAlerts = buildLiveAlerts();
-
-  function renderAlerts(resetPagination) {
-    if (resetPagination) alertsShownCount = ALERTS_INITIAL_COUNT;
-
-    let alerts = liveAlerts;
-
-    // Filter by category
-    if (currentCategory !== 'all') {
-      alerts = alerts.filter(a => a.category === currentCategory);
-    }
-
-    // Filter by priority
-    if (criticalOnly) {
-      alerts = alerts.filter(a => a.priority === 'critical' || a.priority === 'high');
-    }
-
-    if (alerts.length === 0) {
-      feed.innerHTML = '<div style="text-align: center; padding: 40px; color: var(--text-muted);">No alerts match your filters</div>';
-      return;
-    }
-
-    const total = alerts.length;
-    const visibleAlerts = alerts.slice(0, alertsShownCount);
-
-    const alertsHTML = visibleAlerts.map(alert => {
-      const categoryIcon = {
-        funding: '💰',
-        contracts: '📋',
-        leadership: '👤',
-        regulatory: '⚖️',
-        signals: '📊',
-        patents: '📜'
-      }[alert.category] || '📌';
-
-      const relatedTags = (alert.relatedCompanies || []).slice(0, 3).map(c =>
-        `<span class="alert-tag">${c}</span>`
-      ).join('');
-
-      return `
-        <div class="alert-item priority-${alert.priority}">
-          <div class="alert-header">
-            <div class="alert-meta">
-              <span class="alert-category ${alert.category}">${categoryIcon} ${alert.category.toUpperCase()}</span>
-              <span class="alert-company">${alert.company}</span>
-            </div>
-            <div class="alert-timestamp">
-              <div>${alert.date}</div>
-              <div>${alert.time}</div>
-            </div>
-          </div>
-
-          <div class="alert-title">${alert.title}</div>
-          <div class="alert-summary">${alert.summary}</div>
-
-          <div class="alert-footer">
-            <div class="alert-tags">${relatedTags}</div>
-            <div class="alert-source">
-              Source: <a href="${alert.sourceUrl}" target="_blank" rel="noopener">${alert.source}</a>
-            </div>
-          </div>
-        </div>
-      `;
-    }).join('');
-
-    const remaining = total - alertsShownCount;
-    let paginationHTML = '';
-    if (total > ALERTS_INITIAL_COUNT) {
-      if (remaining > 0) {
-        const nextBatch = Math.min(ALERTS_STEP_SIZE, remaining);
-        paginationHTML = `<div class="paginated-list-actions"><button class="show-more-btn" type="button" data-alerts-action="show-more">Show ${nextBatch} more alerts <span class="show-more-count">(${remaining} remaining)</span></button></div>`;
-      } else {
-        paginationHTML = `<div class="paginated-list-actions"><button class="show-more-btn show-less-btn" type="button" data-alerts-action="show-less">Show less</button></div>`;
-      }
-    }
-
-    feed.innerHTML = alertsHTML + paginationHTML;
-
-    const btn = feed.querySelector('[data-alerts-action]');
-    if (btn) {
-      btn.addEventListener('click', () => {
-        if (btn.getAttribute('data-alerts-action') === 'show-more') {
-          alertsShownCount = Math.min(alertsShownCount + ALERTS_STEP_SIZE, total);
-        } else {
-          alertsShownCount = ALERTS_INITIAL_COUNT;
-          feed.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-        renderAlerts();
-      });
-    }
-  }
-
-  // Category filter buttons
-  document.querySelectorAll('.alert-filter').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.alert-filter').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentCategory = btn.dataset.category;
-      renderAlerts(true);
-    });
-  });
-
-  // Critical only checkbox
-  document.getElementById('critical-only')?.addEventListener('change', (e) => {
-    criticalOnly = e.target.checked;
-    renderAlerts(true);
-  });
-
-  renderAlerts();
-}
 
 // ═══════════════════════════════════════════════════════
 // INTELLIGENCE HUB (Tab Switching)
@@ -7115,570 +5769,8 @@ function initIntelligenceHub() {
     });
   });
 
-  // Populate Community & Regulatory panel
-  populateCommunityPanel();
 }
 
-function populateCommunityPanel() {
-  // HN Buzz feed
-  const hnFeed = document.getElementById('hn-buzz-feed');
-  if (hnFeed && typeof HN_BUZZ !== 'undefined' && HN_BUZZ.length > 0) {
-    hnFeed.innerHTML = HN_BUZZ.slice(0, 10).map(h => `
-      <a href="https://news.ycombinator.com/item?id=${h.id}" target="_blank" rel="noopener"
-         style="display:block;padding:10px 12px;background:var(--bg-secondary);border-radius:8px;border:1px solid var(--border);text-decoration:none;transition:border-color 0.2s;">
-        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
-          <span style="font-size:12px;font-weight:700;color:var(--accent);min-width:40px;">${h.score} pts</span>
-          <span style="font-size:11px;color:var(--text-muted);">${h.comments} comments</span>
-          ${h.companies ? `<span style="font-size:10px;padding:2px 6px;border-radius:4px;background:var(--accent)15;color:var(--accent);font-weight:600;">${h.companies}</span>` : ''}
-        </div>
-        <div style="font-size:13px;color:var(--text-primary);line-height:1.4;">${(h.title || '').substring(0, 100)}</div>
-        <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">${h.date || ''}</div>
-      </a>
-    `).join('');
-  } else if (hnFeed) {
-    hnFeed.innerHTML = '<p style="color:var(--text-muted);font-size:13px;">No Hacker News data available</p>';
-  }
-
-  // Federal Register + Press Releases feed
-  const regFeed = document.getElementById('regulatory-press-feed');
-  if (!regFeed) return;
-
-  const items = [];
-
-  // Add Federal Register docs
-  if (typeof FEDERAL_REGISTER !== 'undefined') {
-    FEDERAL_REGISTER.slice(0, 6).forEach(d => {
-      const typeColors = { Rule: '#22c55e', 'Proposed Rule': '#f59e0b', Notice: '#60a5fa' };
-      const color = typeColors[d.type] || '#6b7280';
-      items.push({
-        date: d.date || '',
-        html: `
-          <a href="https://www.federalregister.gov/documents/${d.docNum}" target="_blank" rel="noopener"
-             style="display:block;padding:10px 12px;background:var(--bg-secondary);border-radius:8px;border:1px solid var(--border);text-decoration:none;">
-            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
-              <span style="font-size:10px;padding:2px 6px;border-radius:4px;background:${color}15;color:${color};font-weight:600;">${d.type || ''}</span>
-              <span style="font-size:10px;color:var(--text-muted);">${d.date || ''}</span>
-            </div>
-            <div style="font-size:12px;color:var(--text-primary);line-height:1.4;">${(d.title || '').substring(0, 90)}</div>
-            <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">${d.agencies || ''}</div>
-          </a>
-        `
-      });
-    });
-  }
-
-  // Add Press Releases
-  if (typeof PRESS_RELEASES !== 'undefined') {
-    PRESS_RELEASES.slice(0, 5).forEach(p => {
-      items.push({
-        date: p.date || '',
-        html: `
-          <div style="display:block;padding:10px 12px;background:var(--bg-secondary);border-radius:8px;border:1px solid var(--border);">
-            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
-              <span style="font-size:10px;padding:2px 6px;border-radius:4px;background:#8b5cf615;color:#8b5cf6;font-weight:600;">PR</span>
-              ${p.companies ? `<span style="font-size:10px;color:var(--text-muted);">${p.companies}</span>` : ''}
-            </div>
-            <div style="font-size:12px;color:var(--text-primary);line-height:1.4;">${(p.title || '').substring(0, 90)}</div>
-            <div style="font-size:11px;color:var(--text-muted);margin-top:4px;">${p.source || ''}</div>
-          </div>
-        `
-      });
-    });
-  }
-
-  if (items.length > 0) {
-    // Interleave by date
-    items.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-    regFeed.innerHTML = items.slice(0, 10).map(i => i.html).join('');
-  } else {
-    regFeed.innerHTML = '<p style="color:var(--text-muted);font-size:13px;">No regulatory or press data available</p>';
-  }
-}
-
-// ═══════════════════════════════════════════════════════
-// PREDICTIVE SCORING
-// ═══════════════════════════════════════════════════════
-function initPredictiveScoring() {
-  if (typeof PREDICTIVE_SCORES === 'undefined') return;
-
-  const content = document.getElementById('predictive-content');
-  if (!content) return;
-
-  let currentTab = 'ipo';
-
-  function getScoreClass(score) {
-    if (score >= 80) return 'very-high';
-    if (score >= 60) return 'high';
-    if (score >= 40) return 'medium';
-    if (score >= 20) return 'low';
-    return 'very-low';
-  }
-
-  function getRiskClass(score) {
-    if (score <= 20) return 'risk-very-low';
-    if (score <= 40) return 'risk-low';
-    if (score <= 60) return 'risk-moderate';
-    if (score <= 80) return 'risk-elevated';
-    return 'risk-high';
-  }
-
-  function renderIPOReadiness() {
-    const companies = Object.entries(PREDICTIVE_SCORES.ipoReadiness.companies)
-      .sort((a, b) => b[1].score - a[1].score);
-
-    return `
-      <div class="predictive-grid">
-        ${companies.map(([name, data]) => {
-          const factors = Object.entries(data.factors).slice(0, 6);
-          return `
-            <div class="predictive-card">
-              <div class="predictive-header">
-                <div class="predictive-company">${name}</div>
-                <div class="predictive-score">
-                  <div class="score-circle ${getScoreClass(data.score)}">${data.score}</div>
-                  <div class="score-trend ${data.trend}">${data.trend === 'up' ? '↑ Rising' : data.trend === 'down' ? '↓ Falling' : '→ Stable'}</div>
-                </div>
-              </div>
-
-              <div class="predictive-factors">
-                ${factors.map(([factor, value]) => `
-                  <div class="factor-row">
-                    <span class="factor-name">${factor.replace(/([A-Z])/g, ' $1').trim()}</span>
-                    <div class="factor-bar"><div class="factor-fill" style="width: ${value}%"></div></div>
-                    <span class="factor-value">${value}</span>
-                  </div>
-                `).join('')}
-              </div>
-
-              <div class="predictive-analysis">${data.analysis}</div>
-
-              <div class="predictive-footer">
-                <span>Updated: ${data.lastUpdated}</span>
-                <span>IPO Readiness Score</span>
-              </div>
-            </div>
-          `;
-        }).join('')}
-      </div>
-    `;
-  }
-
-  function renderMATargets() {
-    const companies = Object.entries(PREDICTIVE_SCORES.maTarget.companies)
-      .sort((a, b) => b[1].score - a[1].score);
-
-    return `
-      <div class="predictive-grid">
-        ${companies.map(([name, data]) => {
-          const acquirers = (data.potentialAcquirers || []).map(a =>
-            `<span class="acquirer-tag">${a}</span>`
-          ).join('');
-
-          return `
-            <div class="predictive-card">
-              <div class="predictive-header">
-                <div class="predictive-company">${name}</div>
-                <div class="predictive-score">
-                  <div class="score-circle ${getScoreClass(data.score)}">${data.score}</div>
-                  <div class="score-trend ${data.trend}">${data.trend === 'up' ? '↑ Rising' : data.trend === 'down' ? '↓ Falling' : '→ Stable'}</div>
-                </div>
-              </div>
-
-              <div style="margin-bottom: 16px;">
-                <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px;">Potential Acquirers:</div>
-                <div class="acquirer-list">${acquirers}</div>
-              </div>
-
-              <div class="predictive-analysis">${data.analysis}</div>
-
-              <div class="predictive-footer">
-                <span>Updated: ${data.lastUpdated}</span>
-                <span>M&A Target Score</span>
-              </div>
-            </div>
-          `;
-        }).join('')}
-      </div>
-    `;
-  }
-
-  function renderFailureRisk() {
-    const companies = Object.entries(PREDICTIVE_SCORES.failureRisk.companies)
-      .sort((a, b) => b[1].score - a[1].score);
-
-    return `
-      <div class="predictive-grid">
-        ${companies.map(([name, data]) => {
-          const riskLevel = data.score <= 20 ? 'Very Low' :
-                           data.score <= 40 ? 'Low' :
-                           data.score <= 60 ? 'Moderate' :
-                           data.score <= 80 ? 'Elevated' : 'High';
-
-          return `
-            <div class="predictive-card">
-              <div class="predictive-header">
-                <div class="predictive-company">${name}</div>
-                <div class="predictive-score">
-                  <div class="score-circle ${getScoreClass(100 - data.score)}">${data.score}</div>
-                  <div class="score-trend ${data.trend === 'up' ? 'down' : data.trend === 'down' ? 'up' : 'stable'}">
-                    ${data.trend === 'up' ? '↑ Increasing' : data.trend === 'down' ? '↓ Decreasing' : '→ Stable'}
-                  </div>
-                </div>
-              </div>
-
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding: 12px; background: var(--bg-tertiary); border-radius: var(--radius-sm);">
-                <div>
-                  <div style="font-size: 11px; color: var(--text-muted);">RISK LEVEL</div>
-                  <div class="${getRiskClass(data.score)}" style="font-size: 16px; font-weight: 600;">${riskLevel}</div>
-                </div>
-                <div style="text-align: right;">
-                  <div style="font-size: 11px; color: var(--text-muted);">RUNWAY</div>
-                  <div style="font-size: 16px; font-weight: 600; color: var(--text-primary);">${data.runway}</div>
-                </div>
-              </div>
-
-              <div class="predictive-analysis">${data.analysis}</div>
-
-              <div class="predictive-footer">
-                <span>Updated: ${data.lastUpdated}</span>
-                <span>Failure Risk Score</span>
-              </div>
-            </div>
-          `;
-        }).join('')}
-      </div>
-    `;
-  }
-
-  function renderNextRound() {
-    const predictions = Object.entries(PREDICTIVE_SCORES.nextRound.predictions)
-      .sort((a, b) => b[1].confidence - a[1].confidence);
-
-    return `
-      <div class="predictive-grid">
-        ${predictions.map(([name, data]) => {
-          const confClass = data.confidence >= 70 ? 'high' : data.confidence >= 50 ? 'medium' : 'low';
-          const investors = (data.likelyInvestors || []).slice(0, 3).map(i =>
-            `<span class="holder-tag">${i}</span>`
-          ).join('');
-
-          return `
-            <div class="predictive-card">
-              <div class="predictive-header">
-                <div class="predictive-company">${name}</div>
-                <div class="predictive-score">
-                  <span class="confidence-badge ${confClass}">${data.confidence}% Confidence</span>
-                </div>
-              </div>
-
-              <div class="prediction-highlight">
-                <div class="prediction-item">
-                  <div class="label">Timing</div>
-                  <div class="value">${data.predictedTiming}</div>
-                </div>
-                <div class="prediction-item">
-                  <div class="label">Size</div>
-                  <div class="value">${data.predictedSize}</div>
-                </div>
-                <div class="prediction-item">
-                  <div class="label">Valuation</div>
-                  <div class="value">${data.predictedValuation}</div>
-                </div>
-              </div>
-
-              <div style="margin-bottom: 16px;">
-                <div style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px;">Likely Investors:</div>
-                <div class="secondary-holders">${investors}</div>
-              </div>
-
-              <div class="predictive-analysis"><strong>Catalyst:</strong> ${data.catalyst}</div>
-
-              <div class="predictive-footer">
-                <span>Updated: ${data.lastUpdated}</span>
-                <span>Next Round Prediction</span>
-              </div>
-            </div>
-          `;
-        }).join('')}
-      </div>
-    `;
-  }
-
-  function renderDealFlowSignals() {
-    if (typeof DEAL_FLOW_SIGNALS === 'undefined') {
-      return '<div style="text-align: center; padding: 40px; color: var(--text-muted);">Deal flow data loading...</div>';
-    }
-
-    const sorted = [...DEAL_FLOW_SIGNALS].sort((a, b) => b.probability - a.probability);
-
-    return `
-      <div class="deal-flow-explainer" style="background: var(--bg-tertiary); padding: 16px; border-radius: var(--radius); margin-bottom: 24px;">
-        <p><strong>Deal Flow Signals:</strong> Pre-raise indicators predicting which companies will raise in the next 6 months. Based on hiring patterns, runway estimates, milestone achievements, and investor activity.</p>
-      </div>
-      <div class="predictive-grid">
-        ${sorted.map(d => {
-          const probColor = d.probability >= 80 ? '#22c55e' : d.probability >= 60 ? '#60a5fa' : '#f59e0b';
-          return `
-            <div class="predictive-card deal-flow-card">
-              <div class="predictive-header">
-                <div class="predictive-company" onclick="openCompanyModal('${d.company.replace(/'/g, "\\'")}')" style="cursor: pointer;">${d.company}</div>
-                <div class="deal-prob-badge" style="background: ${probColor}">
-                  <span class="deal-prob-num">${d.probability}%</span>
-                  <span class="deal-prob-label">Probability</span>
-                </div>
-              </div>
-              <div class="deal-prediction-row">
-                <div class="deal-pred-item">
-                  <span class="deal-pred-label">Round</span>
-                  <span class="deal-pred-value">${d.expectedRound}</span>
-                </div>
-                <div class="deal-pred-item">
-                  <span class="deal-pred-label">Amount</span>
-                  <span class="deal-pred-value">${d.expectedAmount}</span>
-                </div>
-                <div class="deal-pred-item">
-                  <span class="deal-pred-label">Timing</span>
-                  <span class="deal-pred-value">${d.expectedTiming}</span>
-                </div>
-              </div>
-              <div class="deal-signals">
-                <div class="deal-signals-label">Signal Breakdown:</div>
-                ${d.signals.map(s => `
-                  <div class="deal-signal-row">
-                    <span class="deal-signal-type">${s.type}</span>
-                    <span class="deal-signal-desc">${s.description}</span>
-                    <div class="deal-signal-weight">
-                      <div class="deal-signal-bar" style="width: ${s.weight}%"></div>
-                    </div>
-                  </div>
-                `).join('')}
-              </div>
-              <div class="deal-leads">
-                <span class="deal-leads-label">Potential Leads:</span>
-                ${d.potentialLeads.map(l => `<span class="deal-lead-tag">${l}</span>`).join('')}
-              </div>
-            </div>
-          `;
-        }).join('')}
-      </div>
-    `;
-  }
-
-  function renderMAComps() {
-    if (typeof MA_COMPS === 'undefined') {
-      return '<div style="text-align: center; padding: 40px; color: var(--text-muted);">M&A comps data loading...</div>';
-    }
-
-    // Round 7m: merge curated comps with auto-extracted ones from news/press/SEC.
-    // Auto comps use `ev` instead of `dealValue/evRevenue`; normalize the shape
-    // so the same row template works for both.
-    var autoRaw = getAutoGlobal('MA_COMPS_AUTO') || [];
-    var autoAdapted = autoRaw.map(function(c) {
-      return {
-        target: c.target,
-        acquirer: c.acquirer,
-        sector: c.sector,
-        year: c.year,
-        dealValue: c.ev || c.dealValue || '',
-        evRevenue: c.evRevenue || 'N/A',
-        evFunding: c.evFunding || 'N/A',
-        type: c.type || 'Announced',
-        notes: c.notes || '',
-        source: c.source || '',
-        url: c.url || '',
-        autoGenerated: true
-      };
-    });
-    var merged = (typeof mergeAuto === 'function')
-      ? mergeAuto(MA_COMPS, autoAdapted, function(x) { return x && (x.target || '').toLowerCase() + '|' + (x.acquirer || '').toLowerCase(); })
-      : MA_COMPS;
-
-    return `
-      <div class="ma-comps-explainer" style="background: var(--bg-tertiary); padding: 16px; border-radius: var(--radius); margin-bottom: 24px;">
-        <p><strong>M&A Comparables:</strong> Historical acquisition data for valuation benchmarking. EV/Revenue and EV/Funding multiples help assess fair value for acquisition targets.</p>
-      </div>
-      <div class="ma-comps-table-wrapper">
-        <table class="ma-comps-table">
-          <thead>
-            <tr>
-              <th>Target</th>
-              <th>Acquirer</th>
-              <th>Sector</th>
-              <th>Year</th>
-              <th>Deal Value</th>
-              <th>EV/Rev</th>
-              <th>Type</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${merged.map(c => {
-              const typeClass = c.type === 'Completed' ? 'comp-completed' : c.type === 'Rumored' ? 'comp-rumored' : 'comp-pending';
-              return `
-                <tr class="${typeClass}">
-                  <td class="comp-target">${c.target}</td>
-                  <td class="comp-acquirer">${c.acquirer}</td>
-                  <td class="comp-sector">${c.sector}</td>
-                  <td>${c.year}</td>
-                  <td class="comp-value">${c.dealValue || 'N/A'}</td>
-                  <td class="comp-multiple">${c.evRevenue !== 'N/A' ? c.evRevenue + 'x' : 'N/A'}</td>
-                  <td><span class="comp-type-badge ${typeClass}">${c.type}</span></td>
-                </tr>
-              `;
-            }).join('')}
-          </tbody>
-        </table>
-      </div>
-      <div class="ma-comps-summary" style="margin-top: 24px; padding: 20px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);">
-        <h4 style="margin-bottom: 12px; color: var(--text-primary);">Sector Multiples Summary</h4>
-        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
-          <div>
-            <div style="font-size: 12px; color: var(--text-muted);">Defense & Security</div>
-            <div style="font-size: 20px; font-weight: 700; color: var(--accent);">5-15x Revenue</div>
-          </div>
-          <div>
-            <div style="font-size: 12px; color: var(--text-muted);">Space & Aerospace</div>
-            <div style="font-size: 20px; font-weight: 700; color: var(--accent);">2-5x Revenue</div>
-          </div>
-          <div>
-            <div style="font-size: 12px; color: var(--text-muted);">AI & Software</div>
-            <div style="font-size: 20px; font-weight: 700; color: var(--accent);">10-20x Revenue</div>
-          </div>
-        </div>
-      </div>
-    `;
-  }
-
-  function renderScoreChanges() {
-    const allMovers = [];
-
-    // Gather from IPO Readiness
-    if (PREDICTIVE_SCORES.ipoReadiness && PREDICTIVE_SCORES.ipoReadiness.companies) {
-      Object.entries(PREDICTIVE_SCORES.ipoReadiness.companies).forEach(([name, data]) => {
-        const changeScore = Math.abs(data.score - 50) * (data.trend === 'up' ? 1.2 : data.trend === 'down' ? 1.2 : 0.8);
-        allMovers.push({ name, category: 'IPO Readiness', score: data.score, trend: data.trend, analysis: data.analysis, changeScore });
-      });
-    }
-
-    // Gather from M&A Targets
-    if (PREDICTIVE_SCORES.maTarget && PREDICTIVE_SCORES.maTarget.companies) {
-      Object.entries(PREDICTIVE_SCORES.maTarget.companies).forEach(([name, data]) => {
-        const changeScore = Math.abs(data.score - 50) * (data.trend === 'up' ? 1.2 : data.trend === 'down' ? 1.2 : 0.8);
-        allMovers.push({ name, category: 'M&A Target', score: data.score, trend: data.trend, analysis: data.analysis, changeScore });
-      });
-    }
-
-    // Gather from Failure Risk
-    if (PREDICTIVE_SCORES.failureRisk && PREDICTIVE_SCORES.failureRisk.companies) {
-      Object.entries(PREDICTIVE_SCORES.failureRisk.companies).forEach(([name, data]) => {
-        const changeScore = Math.abs(data.score - 50) * (data.trend === 'up' ? 1.2 : data.trend === 'down' ? 1.2 : 0.8);
-        allMovers.push({ name, category: 'Failure Risk', score: data.score, trend: data.trend, analysis: data.analysis, changeScore });
-      });
-    }
-
-    // Sort by changeScore descending
-    allMovers.sort((a, b) => b.changeScore - a.changeScore);
-
-    return `
-      <div class="predictive-grid">
-        ${allMovers.map(item => {
-          const trendArrow = item.trend === 'up' ? '↑' : item.trend === 'down' ? '↓' : '→';
-          const trendLabel = item.trend === 'up' ? 'Rising' : item.trend === 'down' ? 'Falling' : 'Stable';
-          const badge = item.changeScore > 40 ? '<span class="change-badge hot">🔥 Hot Mover</span>' : item.changeScore < 20 ? '<span class="change-badge steady">📊 Steady</span>' : '<span class="change-badge moderate">📈 Notable</span>';
-          const categoryClass = item.category === 'IPO Readiness' ? 'cat-ipo' : item.category === 'M&A Target' ? 'cat-ma' : 'cat-risk';
-
-          return `
-            <div class="predictive-card">
-              <div class="predictive-header">
-                <div>
-                  <div class="predictive-company">${item.name}</div>
-                  <span class="change-category ${categoryClass}">${item.category}</span>
-                  ${badge}
-                </div>
-                <div class="predictive-score">
-                  <div class="score-circle ${getScoreClass(item.score)}">${item.score}</div>
-                  <div class="score-trend ${item.trend}">${trendArrow} ${trendLabel}</div>
-                </div>
-              </div>
-              <div class="predictive-analysis">
-                <p>${item.analysis || 'No analysis available.'}</p>
-              </div>
-              <div class="change-score-bar">
-                <div class="change-score-label">Movement Score</div>
-                <div class="change-score-track">
-                  <div class="change-score-fill" style="width: ${Math.min(item.changeScore, 60) / 60 * 100}%"></div>
-                </div>
-                <div class="change-score-value">${item.changeScore.toFixed(1)}</div>
-              </div>
-            </div>
-          `;
-        }).join('')}
-      </div>
-    `;
-  }
-
-  const PREDICTIVE_INITIAL = 20;
-
-  function renderTab() {
-    switch (currentTab) {
-      case 'ipo':
-        content.innerHTML = renderIPOReadiness();
-        break;
-      case 'ma':
-        content.innerHTML = renderMATargets();
-        break;
-      case 'ma-comps':
-        content.innerHTML = renderMAComps();
-        break;
-      case 'deal-flow':
-        content.innerHTML = renderDealFlowSignals();
-        break;
-      case 'risk':
-        content.innerHTML = renderFailureRisk();
-        break;
-      case 'next-round':
-        content.innerHTML = renderNextRound();
-        break;
-      case 'changes':
-        content.innerHTML = renderScoreChanges();
-        break;
-    }
-
-    // Limit cards to top 20 with a "Show All" expand button
-    const grid = content.querySelector('.predictive-grid');
-    if (grid) {
-      const cards = grid.querySelectorAll('.predictive-card');
-      if (cards.length > PREDICTIVE_INITIAL) {
-        cards.forEach((card, i) => {
-          if (i >= PREDICTIVE_INITIAL) card.style.display = 'none';
-        });
-        // Remove any existing expand button
-        const existingBtn = content.querySelector('.predictive-expand-btn');
-        if (existingBtn) existingBtn.remove();
-
-        const btn = document.createElement('button');
-        btn.className = 'show-more-btn predictive-expand-btn';
-        btn.innerHTML = `Show All ${cards.length} Companies <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>`;
-        btn.addEventListener('click', () => {
-          cards.forEach(card => card.style.display = '');
-          btn.remove();
-        });
-        grid.parentNode.insertBefore(btn, grid.nextSibling);
-      }
-    }
-  }
-
-  // Tab switching
-  document.querySelectorAll('.predictive-tab').forEach(tab => {
-    tab.addEventListener('click', () => {
-      document.querySelectorAll('.predictive-tab').forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      currentTab = tab.dataset.tab;
-      renderTab();
-    });
-  });
-
-  renderTab();
-}
 
 // ═══════════════════════════════════════════════════════
 // PHASE 2: INTERACTIVE NETWORK GRAPH (D3.js)
@@ -7961,19 +6053,6 @@ function initBattlefieldMap() {
       if (dims.sector && center.sector && other.sector && center.sector === other.sector) {
         overlap += 2;
         reasons.push({ dim: 'sector', detail: center.sector, color: '#60a5fa' });
-      }
-
-      // Patent area overlap
-      if (dims.patents && typeof PATENT_INTEL !== 'undefined') {
-        const cp = PATENT_INTEL.find(p => p.company === centerName);
-        const op = PATENT_INTEL.find(p => p.company === other.name);
-        if (cp && op && cp.keyAreas && op.keyAreas) {
-          const shared = cp.keyAreas.filter(a => op.keyAreas.some(b => b.toLowerCase().includes(a.toLowerCase().split(' ')[0])));
-          if (shared.length > 0) {
-            overlap += shared.length;
-            reasons.push({ dim: 'patents', detail: shared.join(', '), color: '#22c55e' });
-          }
-        }
       }
 
       if (overlap > 0) {
@@ -9393,7 +7472,7 @@ function initInnovator50() {
           highlights: [company.description ? company.description.substring(0, 120) : ''],
           thesis: company.description || '',
           rank: idx + 1,
-          badges: company.tags ? company.tags.slice(0, 3) : []
+          badges: topicTags(company).slice(0, 3)
         };
       }).filter(Boolean);
     } else {
@@ -9587,7 +7666,7 @@ function showInnovator50Methodology() {
     <div class="i50-methodology-modal">
       <span class="modal-sector-badge" style="background: linear-gradient(135deg, #ffd700, #ff6b2c); color: #000;">METHODOLOGY</span>
       <h2 class="modal-company-name" style="margin-top: 12px;">${meta.title} — ${meta.year}</h2>
-      <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 20px;">Released ${new Date(meta.releaseDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</p>
+      <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 20px;">Released ${dayFrom(meta.releaseDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</p>
 
       <div style="background: var(--bg-tertiary); border-radius: 8px; padding: 20px; margin-bottom: 20px;">
         <h3 style="font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 12px;">About the Ranking</h3>
@@ -9642,151 +7721,6 @@ function shareInnovator50Entry(rank, company) {
   }
 }
 
-// ═══════════════════════════════════════════════════════
-// ANOMALY ALERT CARDS - "HOT THIS WEEK"
-// ═══════════════════════════════════════════════════════
-function initAnomalyAlerts() {
-  const grid = document.getElementById('anomaly-grid');
-  if (!grid) return;
-
-  // Detect companies with converging signals
-  function detectAnomalies() {
-    const anomalies = [];
-    const now = new Date();
-    const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
-
-    COMPANIES.forEach(company => {
-      const signals = [];
-
-      // Check recent news/funding
-      if (typeof NEWS_FEED !== 'undefined') {
-        const recentNews = NEWS_FEED.filter(n =>
-          n.company === company.name &&
-          new Date(n.date) > thirtyDaysAgo
-        );
-        recentNews.forEach(n => {
-          if (n.category === 'funding') {
-            signals.push({ type: 'funding', text: n.headline, impact: n.impact, date: n.date });
-          } else if (n.category === 'contract') {
-            signals.push({ type: 'contract', text: n.headline, impact: n.impact, date: n.date });
-          } else if (n.category === 'milestone') {
-            signals.push({ type: 'milestone', text: n.headline, impact: n.impact, date: n.date });
-          } else if (n.category === 'partnership') {
-            signals.push({ type: 'partnership', text: n.headline, impact: n.impact, date: n.date });
-          }
-        });
-      }
-
-      // Check alt data signals. The hiring line states the open roles the jobs board read; it
-      // used to say "Hiring velocity: surging", which only meant 200 or more open roles.
-      if (typeof ALT_DATA_SIGNALS !== 'undefined') {
-        const altData = ALT_DATA_SIGNALS.find(a => a.company === company.name);
-        if (altData) {
-          const open = typeof getOpenRoles === 'function' ? getOpenRoles(company.name) : null;
-          if (open && open.roles >= 20) {
-            signals.push({ type: 'hiring', text: `${formatOpenRoles(open)} on its job board`, impact: open.roles >= 200 ? 'high' : 'medium' });
-          }
-          if (altData.signalStrength >= 8) {
-            signals.push({ type: 'momentum', text: `Signal strength: ${altData.signalStrength}/10`, impact: 'high' });
-          }
-        }
-      }
-
-      // Check government contracts
-      if (typeof GOV_CONTRACTS !== 'undefined') {
-        const recentContracts = GOV_CONTRACTS.filter(c =>
-          c.company === company.name &&
-          c.date && new Date(c.date) > thirtyDaysAgo
-        );
-        recentContracts.forEach(c => {
-          signals.push({ type: 'govContract', text: `${c.agency}: ${c.type} - ${c.amount}`, impact: 'high', date: c.date });
-        });
-      }
-
-      // Check recent events on company
-      if (company.recentEvent && company.recentEvent.date) {
-        const eventDate = new Date(company.recentEvent.date);
-        if (eventDate > thirtyDaysAgo) {
-          signals.push({ type: 'event', text: company.recentEvent.text, impact: 'medium', date: company.recentEvent.date });
-        }
-      }
-
-      // Check if company has IPO signal
-      if (company.signal === 'IPO Filing' || company.signal === 'IPO Candidate') {
-        signals.push({ type: 'ipo', text: company.signal, impact: 'high' });
-      }
-
-      // Deduplicate signals by type
-      const uniqueTypes = [...new Set(signals.map(s => s.type))];
-
-      if (uniqueTypes.length >= 3) {
-        anomalies.push({
-          company,
-          signals,
-          uniqueSignalCount: uniqueTypes.length,
-          highImpactCount: signals.filter(s => s.impact === 'high').length,
-          score: uniqueTypes.length * 2 + signals.filter(s => s.impact === 'high').length
-        });
-      }
-    });
-
-    // Sort by score (descending)
-    return anomalies.sort((a, b) => b.score - a.score).slice(0, 8);
-  }
-
-  const anomalies = detectAnomalies();
-
-  if (anomalies.length === 0) {
-    grid.innerHTML = '<div style="text-align: center; padding: 40px; color: var(--text-muted);">No significant signal convergence detected this period.</div>';
-    return;
-  }
-
-  const signalIcons = {
-    funding: { icon: '💰', label: 'Funding' },
-    contract: { icon: '📄', label: 'Contract' },
-    govContract: { icon: '🏛️', label: 'Gov Contract' },
-    milestone: { icon: '🎯', label: 'Milestone' },
-    hiring: { icon: '👥', label: 'Hiring' },
-    momentum: { icon: '📈', label: 'Momentum' },
-    partnership: { icon: '🤝', label: 'Partnership' },
-    event: { icon: '⚡', label: 'Event' },
-    ipo: { icon: '🔔', label: 'IPO Signal' }
-  };
-
-  grid.innerHTML = anomalies.map((a, i) => {
-    const sectorInfo = SECTORS[a.company.sector] || { icon: '📦', color: '#6b7280' };
-    const uniqueTypes = [...new Set(a.signals.map(s => s.type))];
-    const signalBadges = uniqueTypes.map(t => {
-      const info = signalIcons[t] || { icon: '📊', label: t };
-      return `<span class="anomaly-signal-badge">${info.icon} ${info.label}</span>`;
-    }).join('');
-
-    const latestSignal = a.signals[0];
-
-    return `
-      <div class="anomaly-card ${i < 3 ? 'top-anomaly' : ''}" onclick="openCompanyModal('${a.company.name.replace(/'/g, "\\'")}')">
-        <div class="anomaly-flame-badge">🔥 ${a.uniqueSignalCount} Signals</div>
-        <div class="anomaly-header">
-          <div class="anomaly-company">
-            <span class="anomaly-company-name">${a.company.name}</span>
-            <span class="anomaly-sector" style="color: ${sectorInfo.color}">${sectorInfo.icon} ${a.company.sector}</span>
-          </div>
-          ${a.company.valuation ? `<span class="anomaly-valuation">${a.company.valuation}</span>` : ''}
-        </div>
-        <div class="anomaly-signals">
-          ${signalBadges}
-        </div>
-        <div class="anomaly-summary">
-          ${latestSignal ? latestSignal.text : 'Multiple converging signals detected'}
-        </div>
-        <div class="anomaly-footer">
-          <span class="anomaly-impact ${a.highImpactCount >= 2 ? 'high' : 'medium'}">${a.highImpactCount} high-impact signals</span>
-          <span class="anomaly-action">View Details →</span>
-        </div>
-      </div>
-    `;
-  }).join('');
-}
 
 // ═══════════════════════════════════════════════════════
 // PHASE 3: REAL-TIME INTELLIGENCE FEED
@@ -10110,7 +8044,7 @@ function generateSectorPDF(sectorName) {
       addText(`${govCompanies.length} companies with federal contracts in this sector`, 9, 'normal', [180, 180, 190]);
       y += 2;
       govCompanies.slice(0, 5).forEach(g => {
-        addText(`\u2022 ${g.company}: $${g.totalGovValue} \u00b7 ${g.agencies.slice(0, 3).join(', ')}`, 9, 'normal', [160, 160, 170]);
+        addText(`\u2022 ${g.company}: ${awardTotal(g)} \u00b7 ${g.agencies.slice(0, 3).join(', ')}`, 9, 'normal', [160, 160, 170]);
       });
       y += 4;
     }
@@ -10128,151 +8062,6 @@ function generateSectorPDF(sectorName) {
   doc.save(`TIL_${sectorName.replace(/[^a-zA-Z0-9]/g, '_')}_Report.pdf`);
 }
 
-// ═══════════════════════════════════════════════════════════════════════════
-// HISTORICAL TRACKING (Time-Series Intelligence)
-// ═══════════════════════════════════════════════════════════════════════════
-function initHistoricalTracking() {
-  if (typeof HISTORICAL_TRACKING === 'undefined') return;
-
-  const companySelect = document.getElementById('historical-company');
-  const metricSelect = document.getElementById('historical-metric');
-  const chartContainer = document.getElementById('historical-chart');
-  const timelineContainer = document.getElementById('historical-timeline');
-
-  if (!companySelect || !chartContainer) return;
-
-  // Populate company dropdown
-  const companies = Object.keys(HISTORICAL_TRACKING);
-  companies.forEach(name => {
-    const opt = document.createElement('option');
-    opt.value = name;
-    opt.textContent = name;
-    companySelect.appendChild(opt);
-  });
-
-  function renderChart() {
-    const company = companySelect.value;
-    const metric = metricSelect?.value || 'valuation';
-
-    if (!company || !HISTORICAL_TRACKING[company]) {
-      chartContainer.innerHTML = '<div class="historical-placeholder">Select a company to view historical data</div>';
-      if (timelineContainer) timelineContainer.innerHTML = '';
-      return;
-    }
-
-    const data = HISTORICAL_TRACKING[company];
-    let chartData, yLabel, formatValue;
-
-    switch (metric) {
-      case 'valuation':
-        chartData = data.valuations || [];
-        yLabel = 'Valuation ($B)';
-        formatValue = v => '$' + v + 'B';
-        break;
-      case 'funding':
-        chartData = data.funding || [];
-        yLabel = 'Cumulative Funding ($B)';
-        formatValue = v => '$' + v + 'B';
-        break;
-      case 'headcount':
-        chartData = data.headcount || [];
-        yLabel = 'Employees';
-        formatValue = v => v.toLocaleString();
-        break;
-    }
-
-    if (chartData.length === 0) {
-      chartContainer.innerHTML = '<div class="historical-placeholder">No data available for this metric</div>';
-      return;
-    }
-
-    // Calculate chart dimensions
-    const maxValue = Math.max(...chartData.map(d => d.value || d.cumulative || d.count));
-    const minValue = Math.min(...chartData.map(d => d.value || d.cumulative || d.count));
-    const range = maxValue - minValue || 1;
-
-    // Create SVG chart
-    const width = chartContainer.clientWidth || 800;
-    const height = 300;
-    const padding = { top: 20, right: 60, bottom: 60, left: 80 };
-    const chartWidth = width - padding.left - padding.right;
-    const chartHeight = height - padding.top - padding.bottom;
-
-    // Build points for line chart
-    const points = chartData.map((d, i) => {
-      const x = padding.left + (i / (chartData.length - 1 || 1)) * chartWidth;
-      const val = d.value || d.cumulative || d.count;
-      const y = padding.top + chartHeight - ((val - minValue) / range) * chartHeight;
-      return { x, y, val, date: d.date, event: d.event || d.round };
-    });
-
-    const pathD = points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
-
-    chartContainer.innerHTML = `
-      <svg width="${width}" height="${height}" class="historical-svg">
-        <!-- Grid lines -->
-        ${[0, 0.25, 0.5, 0.75, 1].map(pct => {
-          const y = padding.top + (1 - pct) * chartHeight;
-          const val = minValue + pct * range;
-          return `
-            <line x1="${padding.left}" y1="${y}" x2="${width - padding.right}" y2="${y}" stroke="var(--border)" stroke-dasharray="4"/>
-            <text x="${padding.left - 10}" y="${y + 4}" fill="var(--text-muted)" font-size="11" text-anchor="end">${formatValue(val.toFixed(1))}</text>
-          `;
-        }).join('')}
-
-        <!-- Axis labels -->
-        <text x="${padding.left + chartWidth / 2}" y="${height - 10}" fill="var(--text-muted)" font-size="12" text-anchor="middle">Time</text>
-        <text x="15" y="${padding.top + chartHeight / 2}" fill="var(--text-muted)" font-size="12" text-anchor="middle" transform="rotate(-90, 15, ${padding.top + chartHeight / 2})">${yLabel}</text>
-
-        <!-- Line path -->
-        <path d="${pathD}" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-
-        <!-- Data points -->
-        ${points.map(p => `
-          <circle cx="${p.x}" cy="${p.y}" r="6" fill="var(--accent)" stroke="var(--bg)" stroke-width="2"/>
-          <text x="${p.x}" y="${p.y - 15}" fill="var(--text-primary)" font-size="11" text-anchor="middle" font-weight="600">${formatValue(p.val)}</text>
-        `).join('')}
-
-        <!-- X axis labels -->
-        ${points.map(p => `
-          <text x="${p.x}" y="${height - padding.bottom + 20}" fill="var(--text-muted)" font-size="10" text-anchor="middle">${p.date}</text>
-          <text x="${p.x}" y="${height - padding.bottom + 35}" fill="var(--text-secondary)" font-size="9" text-anchor="middle">${p.event || ''}</text>
-        `).join('')}
-      </svg>
-    `;
-
-    // Render timeline below
-    if (timelineContainer) {
-      timelineContainer.innerHTML = `
-        <div class="historical-timeline-header">
-          <h4>${company} Timeline</h4>
-        </div>
-        <div class="historical-timeline-events">
-          ${chartData.map(d => {
-            const val = d.value || d.cumulative || d.count;
-            return `
-              <div class="timeline-event">
-                <span class="timeline-date">${d.date}</span>
-                <span class="timeline-marker"></span>
-                <span class="timeline-label">${d.event || d.round || 'Update'}</span>
-                <span class="timeline-value">${formatValue(val)}</span>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      `;
-    }
-  }
-
-  companySelect.addEventListener('change', renderChart);
-  metricSelect?.addEventListener('change', renderChart);
-
-  // Initial render with first company
-  if (companies.length > 0) {
-    companySelect.value = companies[0];
-    renderChart();
-  }
-}
 
 // ═══════════════════════════════════════════════════════════════════════════
 // WORLD-CLASS INTELLIGENCE PLATFORM FEATURES
@@ -10572,7 +8361,6 @@ function initSignalsPanel() {
       <button class="signal-filter-btn" data-filter="funding">💰 Funding</button>
       <button class="signal-filter-btn" data-filter="contract">📋 Contracts</button>
       <button class="signal-filter-btn" data-filter="hire">👔 Hires</button>
-      <button class="signal-filter-btn" data-filter="patent">📜 Patents</button>
       <button class="signal-filter-btn" data-filter="news">📰 News</button>
     </div>
     <div class="signals-list" id="signals-list"></div>
@@ -10630,7 +8418,6 @@ function renderSignals(filter) {
     funding: '💰',
     contract: '📋',
     hire: '👔',
-    patent: '📜',
     news: '📰',
     ipo: '🚀'
   };

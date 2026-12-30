@@ -227,32 +227,10 @@ def load_public_multiples():
 
 
 # ────────────────────────────────────────────────────────────
-# Sector mapping (data.js sector names → public_multiples sector keys)
-
-SECTOR_TO_PUBLIC_KEY = {
-    "AI": "ai", "AI Software": "ai", "AI & Software": "ai", "AI & Compute": "ai",
-    "Defense": "defense", "Defense & Security": "defense",
-    "Defense & Dual-use": "defense",
-    "Space": "space", "Space & Aerospace": "space",
-    "Nuclear": "nuclear", "Nuclear Energy": "nuclear",
-    "Fusion": "fusion", "Fusion Energy": "fusion",
-    "Quantum": "quantum", "Quantum Computing": "quantum",
-    "Robotics": "robotics", "Robotics & Manufacturing": "robotics",
-    "Biotech": "biotech", "Biotech & Health": "biotech",
-    "Autonomy": "autonomy", "Autonomous Driving": "autonomy",
-    "Climate": "climate", "Climate & Energy": "climate",
-    "Energy Storage": "battery",
-    "EV": "ev", "Electric Vehicles": "ev", "EVs": "ev",
-    "evtol": "evtol", "EVTOL": "evtol", "Advanced Air Mobility": "evtol",
-    "Chips": "chips", "Chips & Semiconductors": "chips",
-    "Semiconductors": "chips",
-    "Supersonic & Hypersonic": "defense",
-}
-
+# data/public_multiples_auto.json groups listed companies under the site's own sector names.
 
 def public_key_for_sector(sector):
-    if not sector: return None
-    return SECTOR_TO_PUBLIC_KEY.get(sector)
+    return sector or None
 
 
 # ────────────────────────────────────────────────────────────

@@ -18,10 +18,18 @@ from collections import defaultdict
 
 DATA_DIR = Path(__file__).parent.parent / "data"
 DATA_JS_PATH = Path(__file__).parent.parent / "data.js"
+UTILS_JS_PATH = Path(__file__).parent.parent / "utils.js"
+
+# What one euro buys: the table the pages use, so the site has one set of rates.
+EURO_BUYS = json.loads(re.search(r"^var EURO_BUYS = (\{.*?\});", UTILS_JS_PATH.read_text(encoding="utf-8"),
+                                 re.S | re.M).group(1))
+SIGNS = {"$": "USD", "US$": "USD", "C$": "CAD", "CA$": "CAD", "A$": "AUD", "AU$": "AUD", "NZ$": "NZD", "S$": "SGD",
+         "€": "EUR", "£": "GBP", "₹": "INR", "¥": "JPY", "₩": "KRW", "₪": "ILS"}
+AMOUNT = re.compile(r"((?:US|CA|AU|NZ|C|A|S)?\$|[€£₹¥₩₪]|[A-Z]{3}(?=\s?\d))\s?(\d[\d,]*(?:\.\d+)?)\s*(T|B|M|K|crore|cr)(?![a-z])", re.I)
 
 
 def parse_amount(amount_str):
-    """Parse $600M or $2.5B to millions.
+    """Parse $600M, €2.5B or ₹87 crore to millions of dollars.
 
     Includes sanity cap: individual deal amounts above $15B are almost certainly
     misparses from news articles (market sizes, government budgets, etc.)
@@ -30,12 +38,15 @@ def parse_amount(amount_str):
     if not amount_str:
         return 0
     amount_str = amount_str.replace('+', '').replace('~', '').strip()
-    match = re.match(r'\$(\d+(?:\.\d+)?)\s*([TBMKtbmk])', amount_str)
-    if match:
-        num = float(match.group(1))
-        unit = match.group(2).upper()
-        multiplier = {"T": 1e6, "B": 1e3, "M": 1, "K": 0.001}.get(unit, 1)
+    match = AMOUNT.match(amount_str)
+    currency = match and SIGNS.get(match.group(1).upper(), match.group(1).upper())
+    if match and currency in EURO_BUYS:
+        num = float(match.group(2).replace(',', ''))
+        unit = match.group(3).upper()
+        multiplier = {"T": 1e6, "B": 1e3, "M": 1, "K": 0.001}.get(unit, 10)   # 10: a crore is ten million
         amount_m = num * multiplier
+        if currency != "USD":
+            amount_m = amount_m / EURO_BUYS[currency] * EURO_BUYS["USD"]
         # Sanity cap: reject deals > $15B ($15000M) — likely misparses
         # Even the largest real startup rounds (OpenAI $6.6B, Anthropic $8B) are below this
         if amount_m > 15000:
@@ -45,12 +56,20 @@ def parse_amount(amount_str):
 
 
 def format_amount(millions):
-    """Format millions to human-readable."""
+    """Format millions to human-readable; blank when we know no amount. Rounds down, because the
+    "+" says "at least": $4.72M is "$4M+", not "$5M+"."""
     if millions >= 1000:
-        return f"${millions/1000:.1f}B+"
+        return f"${int(millions / 100 + 1e-9) / 10:.1f}B+"
     elif millions >= 1:
-        return f"${millions:.0f}M+"
-    return "$0"
+        return f"${int(millions + 1e-9)}M+"
+    return ""
+
+
+def shown_total(record_total, rounds_m):
+    """The total to print: the company record's own words when they state a sum, in whatever currency,
+    otherwise the sum of the rounds we listed. Until 29 Dec 2026 only plain dollars counted as a sum, so
+    PLD Space ("€488M") was printed as "$0" and SpaceX ("$86B", above the cap) as its latest rounds."""
+    return record_total if AMOUNT.search(record_total or "") else format_amount(rounds_m)
 
 
 def load_deals():
@@ -177,7 +196,7 @@ def main():
             valuation = cur_val
         tracker.append({
             "company": company,
-            "totalRaised": cur_total if parse_amount(cur_total) > 0 else format_amount(data["total_raised_m"]),
+            "totalRaised": shown_total(cur_total, data["total_raised_m"]),
             "totalRaisedRaw": total_raw,
             "lastRound": data["latest_round"],
             "lastRoundAmount": data["latest_amount"],

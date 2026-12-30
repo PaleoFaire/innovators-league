@@ -32,10 +32,7 @@
   // ("Anduril" for "Anduril Industries"). Delegates to the shared resolver
   // in app.js so flagship profiles stop reporting "No data on record".
   function matchesCompany(datasetName, company) {
-    if (!datasetName || !company) return false;
-    if (datasetName === company.name) return true;
-    return (typeof resolveCompanyName === 'function') &&
-           resolveCompanyName(datasetName) === company.name;
+    return recordIsFor(datasetName, company);
   }
 
   // ─── INITIALIZATION ───
@@ -112,9 +109,7 @@
     // Valuation box hidden 24 Dec 2026 until its method is updated
     // (scripts/build_comp_sets.py).
     // renderCompSetSection(currentCompany);
-    renderFounderInsightsFeed(currentCompany);  // 🎙️ Founder Insights — verbatim quotes
     renderRelatedSection(currentCompany);
-    renderFounderSocialSignal(currentCompany);
     initActionButtons(currentCompany);
 
     // Show content
@@ -138,6 +133,12 @@
     if (ogDesc) ogDesc.content = company.description?.substring(0, 160) || '';
     if (twitterTitle) twitterTitle.content = `${company.name} | The ROS Innovators League`;
     if (metaDesc) metaDesc.content = company.description?.substring(0, 160) || '';
+  }
+
+  // A card with nothing in it is left out, so a page shows only what we know about the company.
+  function hideCard(id) {
+    const card = document.getElementById(id);
+    if (card) card.style.display = 'none';
   }
 
   // ═══════════════════════════════════════════════════════
@@ -348,87 +349,111 @@
   function renderFundingHistory(company) {
     const container = document.getElementById('funding-history');
 
-    // Get funding rounds from FUNDING_TRACKER
-    const rounds = typeof FUNDING_TRACKER !== 'undefined'
-      ? FUNDING_TRACKER.filter(f => matchesCompany(f.company, company)).sort((a, b) => new Date(b.date) - new Date(a.date))
-      : [];
-
+    const rounds = roundsOf(company);
     if (rounds.length === 0) {
       container.innerHTML = `
         <div class="no-data">
-          <p>No funding history available</p>
+          <p>We have not listed a round yet</p>
           ${company.totalRaised ? `<p style="margin-top:8px; color:var(--text);">Total raised: <strong>${escapeHtml(company.totalRaised)}</strong></p>` : ''}
         </div>
       `;
       return;
     }
 
+    const total = readMoney(company.totalRaised);
+    const listed = rounds.reduce((sum, round) => sum + dollarsIn(round.amount), 0);
     container.innerHTML = `
       <div class="funding-timeline">
         ${rounds.map(round => `
           <div class="funding-round">
-            <div class="funding-round-date">${formatDate(round.date)}</div>
+            <div class="funding-round-date">${escapeHtml(formatDate(round.date))}</div>
             <div class="funding-round-details">
-              <div class="funding-round-amount">${escapeHtml(round.amount)}</div>
-              <div class="funding-round-stage">${escapeHtml(round.stage || round.type || 'Funding Round')}</div>
-              ${round.investor ? `<div class="funding-round-investors">Lead: ${escapeHtml(round.investor)}</div>` : ''}
+              <div class="funding-round-amount">${escapeHtml(round.amount || 'Amount not given')}</div>
+              <div class="funding-round-stage">${escapeHtml(round.name)}${round.valuation ? ', valued at ' + escapeHtml(round.valuation) : ''}</div>
+              ${round.leads.length ? `<div class="funding-round-investors">Led by ${escapeHtml(round.leads.join(', '))}</div>` : ''}
+              ${round.others.length ? `<div class="funding-round-investors">With ${escapeHtml(round.others.join(', '))}</div>` : ''}
               <div class="funding-source">
-                <a href="https://www.google.com/search?q=${encodeURIComponent(company.name + ' ' + round.amount + ' funding')}" target="_blank" rel="noopener">Verify →</a>
+                ${round.url
+                  ? `<a href="${escapeHtml(round.url)}" target="_blank" rel="noopener noreferrer">Source</a>`
+                  : round.source ? `Source: ${escapeHtml(round.source)}`
+                  : `<a href="https://www.google.com/search?q=${encodeURIComponent([company.name, round.amount, round.name].join(' '))}" target="_blank" rel="noopener">Look it up →</a>`}
               </div>
             </div>
           </div>
         `).join('')}
       </div>
+      ${total ? `<p style="margin:12px 0 0; font-size:13px; color:var(--text-muted);">Total raised: <strong style="color:var(--text);">${escapeHtml(company.totalRaised)}</strong>${listed < total.usd * 0.95 ? ', including earlier rounds not listed here' : ''}</p>` : ''}
     `;
+  }
+
+  // The rounds we list for a company, newest first. DEAL_TRACKER has one row per lead investor, so a
+  // round led by two funds is two rows there and one round here. Until 29 Dec 2026 the card above read
+  // fields the tracker does not have, and showed a round with no date and no amount.
+  function roundsOf(company) {
+    const found = new Map();
+    (typeof DEAL_TRACKER !== 'undefined' ? DEAL_TRACKER : []).forEach(d => {
+      if (!matchesCompany(d.company, company)) return;
+      const key = [d.round, d.amount, d.date].join('|');
+      const round = found.get(key) || { date: d.date || '', name: d.round || 'Funding round', amount: d.amount || '', valuation: '', url: '', source: '', leads: [], others: [] };
+      if (d.investor && d.investor !== 'Undisclosed') (d.leadOrParticipant === 'participant' ? round.others : round.leads).push(d.investor);
+      round.valuation = round.valuation || (/\d/.test(d.valuation || '') ? d.valuation : '');
+      const from = roundSource(d);
+      round.url = round.url || from.url;
+      round.source = round.source || (from.words ? from.words + ', checked ' + from.checked : '');
+      found.set(key, round);
+    });
+    return [...found.values()].sort((a, b) => b.date.localeCompare(a.date));
   }
 
   function renderContracts(company) {
     const container = document.getElementById('contracts-list');
 
-    // Get contracts from GOV_CONTRACTS (alias-aware: "Anduril" rows must
-    // surface on the "Anduril Industries" profile)
-    const contracts = typeof GOV_CONTRACTS !== 'undefined'
-      ? GOV_CONTRACTS.filter(c => matchesCompany(c.company, company)).slice(0, 5)
-      : [];
-
-    // Also check GOV_CONTRACTS for intel
-    const contractIntel = typeof GOV_CONTRACTS !== 'undefined'
-      ? GOV_CONTRACTS.find(c => matchesCompany(c.company, company))
-      : null;
-
-    if (contracts.length === 0 && !contractIntel) {
-      container.innerHTML = '<div class="no-data"><p>No government contracts on record</p></div>';
+    const awards = federalContracts(company);
+    if (!awards) {
+      container.innerHTML = '<div class="no-data"><p>No federal contracts found for the past 12 months</p></div>';
       return;
     }
-
-    let html = '';
-
-    if (contractIntel) {
-      html += `
-        <div class="contract-summary" style="margin-bottom:16px; padding:12px; background:var(--bg); border-radius:8px;">
-          <div style="display:flex; gap:16px; flex-wrap:wrap;">
-            ${contractIntel.totalContracts ? `<div><strong>${escapeHtml(String(contractIntel.totalContracts))}</strong> <span style="color:var(--text-muted); font-size:12px;">Contracts</span></div>` : ''}
-            ${contractIntel.agencies ? `<div><strong>${contractIntel.agencies.length}</strong> <span style="color:var(--text-muted); font-size:12px;">Agencies</span></div>` : ''}
-            ${contractIntel.clearanceLevel ? `<div><strong>${escapeHtml(contractIntel.clearanceLevel)}</strong> <span style="color:var(--text-muted); font-size:12px;">Clearance</span></div>` : ''}
-          </div>
+    container.innerHTML = `
+      <div class="contract-item">
+        <div class="contract-header">
+          <span class="contract-agency">${escapeHtml(awards.words)}</span>
+          <span class="contract-value">${escapeHtml(awards.total)}</span>
         </div>
-      `;
-    }
+        <div class="contract-description">${awards.known ? 'Money committed on contracts active in the past 12 months' : 'Active in the past 12 months'}${awards.agencies.length ? ', through the ' + escapeHtml(awards.agencies.join(', ')) : ''}. Prototype agreements and subcontracts are not counted.</div>
+        <a href="https://www.usaspending.gov/" target="_blank" rel="noopener" class="contract-link">Source: USAspending.gov${awards.updated ? ', read ' + escapeHtml(awards.updated) : ''}</a>
+      </div>
+    `;
+    fetch('data/gov_contracts_aggregated.json').then(r => r.ok ? r.json() : []).then(rows => {
+      const row = rows.find(r => matchesCompany(r.company, company)) || {}, largest = row.largest || [];
+      if (!largest.length) return;
+      const names = (row.signedAs || []).filter(Boolean);
+      container.insertAdjacentHTML('beforeend', `
+        <h4 style="margin:18px 0 10px;font-size:13px;">The largest</h4>
+        ${names.length ? `<p style="margin:0 0 10px;font-size:12px;color:var(--text-muted);">${escapeHtml(signedAsWords(row.signedAs))}</p>` : ''}
+        <div class="news-list">${largest.map(c => recordItem(c.url, plainWords(c.description, 140) || 'Contract', [formatCurrency(c.amount), c.agency, c.date ? 'from ' + formatDateAbsolute(c.date) : '', c.signedAs && row.signedAs.length > 1 ? 'signed as ' + c.signedAs : ''])).join('')}</div>`);
+    }).catch(() => {});
+  }
 
-    if (contracts.length > 0) {
-      html += contracts.map(contract => `
-        <div class="contract-item">
-          <div class="contract-header">
-            <span class="contract-agency">${escapeHtml(contract.agency || 'Government')}</span>
-            <span class="contract-value">${escapeHtml(contract.value || 'Undisclosed')}</span>
-          </div>
-          <div class="contract-description">${escapeHtml(contract.description || contract.program || 'Contract details')}</div>
-          ${contract.samUrl ? `<a href="${sanitizeUrl(contract.samUrl)}" target="_blank" rel="noopener" class="contract-link">View on SAM.gov →</a>` : ''}
-        </div>
-      `).join('');
-    }
+  // One record as a link: what it is, then the facts about it.
+  function recordItem(url, title, facts) {
+    const safe = sanitizeUrl(url), linked = safe && safe !== '#';
+    return `<${linked ? `a href="${escapeAttr(safe)}" target="_blank" rel="noopener"` : 'div'} class="news-item">
+      <div class="news-title" style="font-size:12px;">${escapeHtml(title)}</div>
+      <div class="news-source">${facts.filter(Boolean).map(escapeHtml).join(' &middot; ')}</div>
+    </${linked ? 'a' : 'div'}>`;
+  }
 
-    container.innerHTML = html;
+  // GOV_CONTRACTS holds one row per company: the money, the number of contracts and the agencies, from
+  // scripts/fetch_usaspending.py. Until 29 Dec 2026 this page read each row as a single contract, so
+  // Anduril's card said "Government, Undisclosed, Contract details".
+  function federalContracts(company) {
+    const row = typeof GOV_CONTRACTS !== 'undefined' ? GOV_CONTRACTS.find(g => matchesCompany(g.company, company)) : null;
+    if (!row || !row.contractCount) return null;
+    return {
+      total: awardTotal(row), known: dollarsIn(row.totalGovValue) > 0, count: row.contractCount,
+      words: `${row.contractCount} federal contract${row.contractCount === 1 ? '' : 's'}`,
+      agencies: row.agencies || [], updated: row.lastUpdated || ''
+    };
   }
 
   // The hiring card says what we read: the open roles on the company's own job board, counted the
@@ -442,7 +467,7 @@
     const open = typeof getOpenRoles === 'function' ? getOpenRoles(company.name) : null;
 
     if (!open) {
-      container.innerHTML = '<div class="no-data"><p>No hiring data available</p></div>';
+      hideCard('hiring-card');
       return;
     }
 
@@ -598,7 +623,7 @@
     // Check news for milestones
     if (typeof NEWS_FEED !== 'undefined') {
       const companyNews = NEWS_FEED
-        .filter(n => n.companies?.some(cn => matchesCompany(cn, company)))
+        .filter(n => matchesCompany(n.company, company))
         .slice(0, 3)
         .map(n => ({
           date: n.date,
@@ -609,8 +634,7 @@
     }
 
     if (milestones.length === 0) {
-      const card = document.getElementById('milestones-card');
-      if (card) card.style.display = 'none';
+      hideCard('milestones-card');
       return;
     }
 
@@ -625,54 +649,20 @@
     `).join('');
   }
 
-  // Pull this company's upcoming events from the unified Catalyst Calendar
-  // feed (data/catalyst_calendar.json — refreshed hourly by the cron).
-  // Displayed beneath Product Milestones for forward-looking visibility.
+  // Dates ahead, from the Calendar's own file (scripts/build_calendar.py).
   function renderCatalystsAhead(company) {
-    const card = document.getElementById('catalysts-ahead-card');
-    const list = document.getElementById('catalysts-ahead-list');
-    if (!card || !list || !company) return;
-
-    fetch('data/catalyst_calendar.json?v=' + Date.now(), { cache: 'no-store' })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((feed) => {
-        if (!feed || !Array.isArray(feed.events)) return;
-        const cname = (company.name || '').toLowerCase();
-        // Match by exact company name or sub-string in title
-        const events = feed.events
-          .filter((e) => {
-            if (e.daysOut == null || e.daysOut < 0) return false;  // future only
-            const cos = (e.companies || []).map((c) => (c || '').toLowerCase());
-            if (cos.includes(cname)) return true;
-            return (e.title || '').toLowerCase().includes(cname);
-          })
-          .slice(0, 5);
-
-        if (!events.length) return;   // keep card hidden
-
-        const html = events.map((e) => {
-          const dColor =
-            e.importance === 'urgent' ? '#ef4444' :
-            e.importance === 'high'   ? '#ff8147' :
-            e.importance === 'medium' ? '#22c55e' : '#6b7280';
-          const dayLabel =
-            e.daysOut === 0 ? 'today' :
-            e.daysOut === 1 ? 'tomorrow' :
-            'in ' + e.daysOut + ' days';
-          return `
-            <div style="display:flex; gap:12px; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.05);">
-              <div style="width:6px; height:6px; border-radius:50%; background:${dColor}; margin-top:6px; flex-shrink:0;"></div>
-              <div style="flex:1; min-width:0;">
-                <div style="font-size:11px; color:#9ca3af; font-family:monospace;">${escapeHtml(e.date)} · ${dayLabel}</div>
-                <div style="font-size:13px; color:#f0f0fa; margin-top:2px;">${escapeHtml(e.title)}</div>
-                <div style="font-size:11px; color:#6b7280; margin-top:2px;">${escapeHtml(e.source || '')}</div>
-              </div>
-            </div>`;
-        }).join('');
-        list.innerHTML = html;
-        card.style.display = '';
-      })
-      .catch(() => { /* network error — leave card hidden */ });
+    const card = document.getElementById('catalysts-ahead-card'), list = document.getElementById('catalysts-ahead-list');
+    if (!card || !list) return;
+    fetch('data/calendar.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : []).then(rows => {
+      const today = new Date().toISOString().slice(0, 10);
+      const ahead = rows.filter(e => (e.company === company.name || e.also === company.name) && e.date >= today).slice(0, 5);
+      if (!ahead.length) return;
+      list.innerHTML = '<div class="news-list">' + ahead.map(e => {
+        const what = e.also === company.name ? e.company + ' ' + e.headline : e.headline.charAt(0).toUpperCase() + e.headline.slice(1);
+        return recordItem(e.url, what + (e.kind === 'trial' ? ': ' + truncate(e.detail, 110) : ''), [e.when || formatDateAbsolute(e.date), e.source]);
+      }).join('') + '</div>';
+      card.style.display = '';
+    }).catch(() => { /* the card stays hidden */ });
   }
 
   function renderRevenueIntel(company) {
@@ -683,25 +673,16 @@
       : null;
 
     if (!revenue) {
-      container.innerHTML = '<div class="no-data"><p>Revenue data not available</p><p style="font-size:12px; color:var(--text-muted); margin-top:4px;">Most private companies don\'t disclose</p></div>';
+      hideCard('revenue-card');
       return;
     }
-
-    const confidenceLevel = revenue.confidence || 'medium';
-    const confidenceWidth = confidenceLevel === 'high' ? 90 : confidenceLevel === 'medium' ? 60 : 30;
 
     container.innerHTML = `
       <div class="revenue-display">
         <div class="revenue-value">${escapeHtml(revenue.revenue)}</div>
         <div class="revenue-period">${escapeHtml(revenue.period)}</div>
-        ${revenue.growth ? `<div class="revenue-growth positive">${escapeHtml(revenue.growth)} growth</div>` : ''}
-        <div class="revenue-confidence">
-          <div class="confidence-label">Confidence Level</div>
-          <div class="confidence-bar">
-            <div class="confidence-fill ${confidenceLevel}" style="width:${confidenceWidth}%;"></div>
-          </div>
-          <p style="font-size:11px; color:var(--text-muted); margin-top:8px;">Source: ${escapeHtml(revenue.source || 'Industry estimates')}</p>
-        </div>
+        ${revenue.growth ? `<div class="revenue-growth${revenue.growth[0] === '-' ? '' : ' positive'}">${escapeHtml(revenue.growth.replace(' YoY', ''))} on the same period a year earlier</div>` : ''}
+        <p style="font-size:11px; color:var(--text-muted); margin-top:8px;">Source: ${revenue.url ? `<a href="${sanitizeUrl(revenue.url)}" target="_blank" rel="noopener">${escapeHtml(revenue.source)}</a>` : escapeHtml(revenue.source)}</p>
       </div>
     `;
   }
@@ -757,58 +738,49 @@
       'Climate & Energy': { slug: 'energy', label: 'Energy' },
       'Energy & Climate': { slug: 'energy', label: 'Energy' },
       'Space & Aerospace': { slug: 'space', label: 'Space' },
-      'Transportation': { slug: 'automotive', label: 'Automotive' },
-      'Biotech & Health': { slug: 'pharma', label: 'Pharma' },
-      'Biotech & Medical': { slug: 'pharma', label: 'Pharma' },
-      'Advanced Manufacturing': { slug: 'materials', label: 'Materials' },
-      'Robotics & Manufacturing': { slug: 'materials', label: 'Materials' },
-      'Robotics & Automation': { slug: 'materials', label: 'Materials' }
+      'Transportation': { slug: 'automotive', label: 'Automotive' }
     };
     const match = sectorToTransformation[company.sector];
     if (!match) { card.style.display = 'none'; return; }
 
-    if (descEl) descEl.textContent = `${escapeHtml(company.name)} is featured in the ${match.label} transformation report — the full stack breakdown, verified contract wins, capital flow, and earnings signals.`;
+    if (descEl) descEl.textContent = `Who leads each layer of the industry today, who is challenging them, the contracts newcomers have won and the money behind them.`;
     if (linkEl) linkEl.href = `transformation/${match.slug}.html`;
     card.style.display = '';
   }
 
+  // The companies nearest to this one: the same technical bet first, then the same corner of the
+  // sector, then shared topics, larger raises first. "General" is a leftover group, so it counts for nothing.
+  function closestCompanies(company, count) {
+    const topics = new Set(topicTags(company).map(tag => tag.toLowerCase()));
+    return COMPANIES.filter(c => c.name !== company.name).map(c => ({
+      company: c,
+      shared: topicTags(c).filter(tag => topics.has(tag.toLowerCase())),
+      closeness: (c.thesisCluster && c.thesisCluster === company.thesisCluster ? 4 : 0) +
+        (c.sector === company.sector && c.subsector && c.subsector === company.subsector && c.subsector !== 'General' ? 3 : 0)
+    })).map(c => ({ ...c, closeness: c.closeness + c.shared.length + (c.company.sector === company.sector ? 0.5 : 0) }))
+      .filter(c => c.closeness >= 1)
+      .sort((a, b) => b.closeness - a.closeness || dollarsIn(b.company.totalRaised) - dollarsIn(a.company.totalRaised))
+      .slice(0, count);
+  }
+
   function renderCompetitors(company) {
     const container = document.getElementById('competitors-list');
-
-    const competitors = (company.competitors || [])
-      .map(name => COMPANIES.find(c => c.name === name))
-      .filter(Boolean);
-
-    if (competitors.length === 0) {
-      // Find companies in same sector
-      const sectorPeers = COMPANIES
-        .filter(c => c.sector === company.sector && c.name !== company.name)
-        .slice(0, 5);
-
-      if (sectorPeers.length > 0) {
-        container.innerHTML = `
-          <p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">Sector peers:</p>
-          <div class="competitor-grid">
-            ${sectorPeers.map(c => `
-              <a href="company.html?slug=${profileSlug(c.name)}" class="competitor-chip">
-                ${escapeHtml(c.name)}
-              </a>
-            `).join('')}
-          </div>
-        `;
-      } else {
-        const card = document.getElementById('competitors-card');
-        if (card) card.style.display = 'none';
-      }
+    const card = document.getElementById('competitors-card');
+    const named = (company.competitors || []).map(name => COMPANIES.find(c => c.name === name)).filter(Boolean);
+    // With nobody named, the card beside this one already lists the companies making the same bet.
+    const sameBet = company.thesisCluster && COMPANIES.some(c => c.thesisCluster === company.thesisCluster && c.name !== company.name);
+    const show = named.length || sameBet ? named : closestCompanies(company, 6).map(c => c.company);
+    if (!show.length) {
+      if (card) card.style.display = 'none';
       return;
     }
-
+    if (!named.length && card) card.querySelector('h3').textContent = 'Closest Companies';
     container.innerHTML = `
       <div class="competitor-grid">
-        ${competitors.map(c => `
+        ${show.map(c => `
           <a href="company.html?slug=${profileSlug(c.name)}" class="competitor-chip">
             ${escapeHtml(c.name)}
-            ${c.valuation ? `<span style="color:var(--text-muted); font-size:11px;">${escapeHtml(c.valuation)}</span>` : ''}
+            ${dollarsIn(c.valuation) ? `<span style="color:var(--text-muted); font-size:11px;">${escapeHtml(c.valuation)}</span>` : ''}
           </a>
         `).join('')}
       </div>
@@ -914,9 +886,8 @@
     var cardTitle = document.querySelector('#moat-card h3');
     if (cardTitle) cardTitle.textContent = 'Technical Moat Breakdown';
 
-    // Cross-reference data (alias-aware joins; skip unreviewed patent rows)
-    var patent = (typeof PATENT_INTEL !== 'undefined') ? PATENT_INTEL.find(function(p) { return matchesCompany(p.company, company) && !(p.note || '').includes('Pending manual review'); }) : null;
-    var govContract = (typeof GOV_CONTRACTS !== 'undefined') ? GOV_CONTRACTS.find(function(g) { return matchesCompany(g.company, company); }) : null;
+    // Cross-reference data (alias-aware joins)
+    var govContract = federalContracts(company);
     var trlEntry = (typeof TRL_RANKINGS !== 'undefined') ? TRL_RANKINGS.find(function(t) { return t.company === company.name; }) : null;
     var trlVal = trlEntry ? trlEntry.trl : null;
 
@@ -988,12 +959,8 @@
 
     // Build cross-references HTML
     var crossrefsHtml = '';
-    if (patent) {
-      var ipStrength = patent.ipMoatScore >= 7 ? 'strong' : patent.ipMoatScore >= 5 ? 'medium' : 'weak';
-      crossrefsHtml += '<div class="moat-crossref">\u{1F4DC} IP Moat: <span class="moat-value ' + ipStrength + '">' + patent.ipMoatScore + '/10</span> \u2014 <a href="#patent-intel-card" class="moat-crossref-link">See Patent Intelligence</a></div>';
-    }
     if (govContract) {
-      crossrefsHtml += '<div class="moat-crossref">\u{1F3DB}\uFE0F Gov Contracts: <span class="moat-value strong">' + (govContract.totalGovValue || 'Active') + '</span> \u2014 <a href="#contracts-card" class="moat-crossref-link">See Contracts</a></div>';
+      crossrefsHtml += '<div class="moat-crossref">\u{1F3DB}\uFE0F Gov Contracts: <span class="moat-value strong">' + (govContract.known ? govContract.total : govContract.words) + '</span> \u2014 <a href="#contracts-card" class="moat-crossref-link">See Contracts</a></div>';
     }
     if (trlVal) {
       crossrefsHtml += '<div class="moat-crossref">\u{1F52C} Tech Readiness: <span class="moat-value medium">TRL ' + trlVal + '</span> \u2014 Shown in Hero Stats</div>';
@@ -1021,26 +988,18 @@
   }
 
   function renderBasicMoatEvidence(container, company) {
-    // Fallback: original 4-tile display for companies without MOAT_PROFILES entry
-    var patent = (typeof PATENT_INTEL !== 'undefined') ? PATENT_INTEL.find(function(p) { return matchesCompany(p.company, company) && !(p.note || '').includes('Pending manual review'); }) : null;
-    var govContract = (typeof GOV_CONTRACTS !== 'undefined') ? GOV_CONTRACTS.find(function(g) { return matchesCompany(g.company, company); }) : null;
+    // For companies without a MOAT_PROFILES entry: the two things we read for every company
+    var govContract = federalContracts(company);
 
-    var ipMoat = patent ? { value: patent.ipMoatScore + '/10', strength: patent.ipMoatScore >= 7 ? 'strong' : patent.ipMoatScore >= 5 ? 'medium' : 'weak' } : { value: '?', strength: 'weak' };
-    var govMoat = govContract ? { value: govContract.totalContracts ? govContract.totalContracts + ' contracts' : 'Active', strength: 'strong' } : { value: 'None', strength: 'weak' };
-    // The fourth tile states what we read: open roles on the company's own job board. It used to say
+    var govMoat = govContract ? { value: govContract.known ? govContract.total : govContract.words, strength: 'strong' } : { value: 'None', strength: 'weak' };
+    // The second tile states what we read: open roles on the company's own job board. It used to say
     // "Surging" or "Growing", which only meant that the company had many open roles.
     var openRoles = (typeof getOpenRoles === 'function') ? getOpenRoles(company.name) : null;
     var hiringTile = openRoles ? { value: openRoles.roles.toLocaleString('en-US'), strength: '' } : { value: 'None read', strength: 'weak' };
 
-    var supplyMoat = ['Defense & Security', 'Space & Aerospace', 'Nuclear Energy'].indexOf(company.sector) >= 0
-      ? { value: 'Strategic', strength: 'strong' }
-      : { value: 'Standard', strength: 'medium' };
-
     container.innerHTML =
       '<div class="moat-grid">' +
-        '<div class="moat-item"><div class="moat-icon">\u{1F4DC}</div><div class="moat-label">IP / Patents</div><div class="moat-value ' + ipMoat.strength + '">' + ipMoat.value + '</div></div>' +
         '<div class="moat-item"><div class="moat-icon">\u{1F3DB}\uFE0F</div><div class="moat-label">Gov Contracts</div><div class="moat-value ' + govMoat.strength + '">' + govMoat.value + '</div></div>' +
-        '<div class="moat-item"><div class="moat-icon">\u{1F517}</div><div class="moat-label">Supply Chain</div><div class="moat-value ' + supplyMoat.strength + '">' + supplyMoat.value + '</div></div>' +
         '<div class="moat-item"><div class="moat-icon">\u{1F465}</div><div class="moat-label">Open Roles</div><div class="moat-value ' + hiringTile.strength + '">' + hiringTile.value + '</div></div>' +
       '</div>';
   }
@@ -1051,126 +1010,21 @@
 
   function renderIntelligenceSection(company) {
     renderPatentIntel(company);
-    renderAltData(company);
     renderFounderNetwork(company);
     renderNewsFeed(company);
-    renderGitHubReleases(company);
-    renderResearchPapers(company);
     renderClinicalTrials(company);
     renderFDAActions(company);
-    renderHNBuzz(company);
     renderRegulatoryFeed(company);
     renderGovPrograms(company);
   }
 
+  // We hold no patent counts of our own, so the card is a search of the public register by owner.
   function renderPatentIntel(company) {
     const container = document.getElementById('patent-intel');
-
-    // Check editorial data first, then fall back to live USPTO data.
-    // Skip auto-detected editorial rows pending manual review — their 5/10
-    // ipMoatScore is a placeholder, not a real score.
-    const patent = typeof PATENT_INTEL !== 'undefined' ? PATENT_INTEL.find(p => matchesCompany(p.company, company) && !(p.note || '').includes('Pending manual review')) : null;
-    const livePatent = typeof PATENT_INTEL_AUTO !== 'undefined' ? PATENT_INTEL_AUTO.find(p => matchesCompany(p.company, company)) : null;
-
-    if (!patent && !livePatent) {
-      container.innerHTML = '<div class="no-data"><p>No patent data available</p></div>';
-      return;
-    }
-
-    if (patent) {
-      // Use editorial data (has IP moat score, tech areas, velocity)
-      const moatClass = patent.ipMoatScore >= 7 ? 'high' : patent.ipMoatScore >= 5 ? 'mid' : 'low';
-      const liveCount = livePatent ? livePatent.patentCount : null;
-
-      container.innerHTML = `
-        <div class="patent-stats">
-          <div class="patent-stat">
-            <div class="patent-stat-value">${escapeHtml(String(liveCount || patent.totalPatents))}</div>
-            <div class="patent-stat-label">Patents${liveCount ? ' (USPTO)' : ''}</div>
-          </div>
-          <div class="patent-stat">
-            <div class="patent-stat-value">${escapeHtml(patent.velocity)}</div>
-            <div class="patent-stat-label">Filing Rate</div>
-          </div>
-          <div class="patent-stat">
-            <div class="patent-stat-value" style="color:${moatClass === 'high' ? '#22c55e' : moatClass === 'mid' ? '#f59e0b' : '#6b7280'};">${escapeHtml(patent.trend || '→')}</div>
-            <div class="patent-stat-label">Trend</div>
-          </div>
-        </div>
-        <div class="ip-moat-score">
-          <span class="ip-moat-label">IP Moat Score</span>
-          <span class="ip-moat-value ${moatClass}">${escapeHtml(patent.ipMoatScore)}/10</span>
-        </div>
-        ${patent.techAreas && patent.techAreas.length > 0 ? `
-          <div class="patent-areas">
-            ${patent.techAreas.map(t => `<span class="patent-area-tag">${escapeHtml(t)}</span>`).join('')}
-          </div>
-        ` : ''}
-      `;
-    } else {
-      // Live USPTO data only (no editorial score)
-      const areas = (livePatent.technologyAreas || []).slice(0, 5);
-      container.innerHTML = `
-        <div class="patent-stats">
-          <div class="patent-stat">
-            <div class="patent-stat-value">${escapeHtml(String(livePatent.patentCount))}</div>
-            <div class="patent-stat-label">Patents (USPTO)</div>
-          </div>
-          <div class="patent-stat">
-            <div class="patent-stat-value">${areas.length}</div>
-            <div class="patent-stat-label">Tech Areas</div>
-          </div>
-          <div class="patent-stat">
-            <div class="patent-stat-value">${escapeHtml(livePatent.latestPatentDate || 'N/A')}</div>
-            <div class="patent-stat-label">Latest Filing</div>
-          </div>
-        </div>
-        ${areas.length > 0 ? `
-          <div class="patent-areas">
-            ${areas.map(t => `<span class="patent-area-tag">${escapeHtml(t)}</span>`).join('')}
-          </div>
-        ` : ''}
-        <p style="font-size:11px;color:var(--text-muted);margin-top:8px;">Source: USPTO PatentsView API</p>
-      `;
-    }
-  }
-
-  function renderAltData(company) {
-    const container = document.getElementById('alt-data');
-
-    const altData = typeof ALT_DATA_SIGNALS !== 'undefined' ? ALT_DATA_SIGNALS.find(a => matchesCompany(a.company, company)) : null;
-
-    if (!altData) {
-      container.innerHTML = '<div class="no-data"><p>No alternative data signals</p></div>';
-      return;
-    }
-
-    // Open roles come from the jobs board's own index, not from the ALT_DATA_SIGNALS row. The row
-    // used to carry a "hiring velocity" label that only meant the company had many open roles.
-    const open = typeof getOpenRoles === 'function' ? getOpenRoles(company.name) : null;
-    const keySignal = typeof altKeySignal === 'function' ? altKeySignal(altData) : '';
-
-    container.innerHTML = `
-      <div class="alt-data-grid">
-        <div class="alt-data-item">
-          <div class="alt-data-label">Open Roles</div>
-          <div class="alt-data-value">${open ? open.roles.toLocaleString('en-US') : '—'}</div>
-        </div>
-        <div class="alt-data-item">
-          <div class="alt-data-label">Web Traffic</div>
-          <div class="alt-data-value ${altData.webTraffic}">${escapeHtml((altData.webTraffic || 'Unknown').toUpperCase())}</div>
-        </div>
-        <div class="alt-data-item">
-          <div class="alt-data-label">News Sentiment</div>
-          <div class="alt-data-value">${escapeHtml((altData.newsSentiment || 'Neutral').toUpperCase())}</div>
-        </div>
-        <div class="alt-data-item">
-          <div class="alt-data-label">Signal Strength</div>
-          <div class="alt-data-value" style="color:var(--accent);">${escapeHtml(altData.signalStrength)}/10</div>
-        </div>
-      </div>
-      ${keySignal ? `<p style="margin-top:12px; font-size:13px; color:var(--text-muted); padding:12px; background:var(--bg); border-radius:8px;">${escapeHtml(keySignal)}</p>` : ''}
-    `;
+    if (!container) return;
+    const owner = company.formerNames && company.formerNames.length ? [company.name].concat(company.formerNames) : [company.name];
+    container.innerHTML = '<p style="font-size:13px;color:var(--text-secondary);margin:0 0 10px;">Search the public patent register by owner. A company may file under a parent or an earlier name.</p>' +
+      owner.slice(0, 3).map(n => `<a href="https://patents.google.com/?assignee=${encodeURIComponent('"' + n + '"')}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-size:13px;">Patents assigned to ${escapeHtml(n)} →</a>`).join('<br>');
   }
 
   function renderFounderNetwork(company) {
@@ -1183,7 +1037,7 @@
     const founderConnection = typeof FOUNDER_CONNECTIONS !== 'undefined' ? FOUNDER_CONNECTIONS[company.name] : null;
 
     if (mafias.length === 0 && !founderConnection) {
-      container.innerHTML = '<div class="no-data"><p>No founder network data</p></div>';
+      hideCard('founder-network-card');
       return;
     }
 
@@ -1223,11 +1077,11 @@
     const container = document.getElementById('news-feed');
 
     const news = typeof NEWS_FEED !== 'undefined'
-      ? NEWS_FEED.filter(n => n.companies?.some(cn => matchesCompany(cn, company)) || n.headline?.includes(company.name)).slice(0, 5)
+      ? NEWS_FEED.filter(n => matchesCompany(n.company, company)).slice(0, 5)
       : [];
 
     if (news.length === 0) {
-      container.innerHTML = '<div class="no-data"><p>No recent news</p></div>';
+      hideCard('news-card');
       return;
     }
 
@@ -1244,256 +1098,71 @@
     `;
   }
 
-  // ── GitHub Releases (for open-source / dev-tools companies) ──
-  function renderGitHubReleases(company) {
-    const card = document.getElementById('github-releases-card');
-    const container = document.getElementById('github-releases');
-    if (!card || !container) return;
+  // ── Clinical trials the company runs itself (scripts/fetch_clinical_trials.py) ──
+  const TRIAL_WORDS = {
+    RECRUITING: 'Recruiting', NOT_YET_RECRUITING: 'Not yet recruiting', ACTIVE_NOT_RECRUITING: 'Running, places filled',
+    ENROLLING_BY_INVITATION: 'By invitation', COMPLETED: 'Finished', TERMINATED: 'Stopped early', WITHDRAWN: 'Withdrawn before it began', SUSPENDED: 'Paused'
+  };
 
-    const releases = typeof GITHUB_RELEASES !== 'undefined'
-      ? GITHUB_RELEASES.filter(r => r.company === company.name).slice(0, 8)
-      : [];
-
-    if (releases.length === 0) return; // Keep card hidden
-
-    card.style.display = '';
-    container.innerHTML = `
-      <div class="news-list">
-        ${releases.map(r => `
-          <div class="news-item" style="cursor:default;">
-            <div class="news-date">${escapeHtml(r.date || '')}</div>
-            <div class="news-title" style="font-family:monospace;font-size:12px;">${escapeHtml(r.tag)}</div>
-            <div class="news-source">${escapeHtml(r.repo)}</div>
-          </div>
-        `).join('')}
-      </div>
-      <p style="font-size:11px;color:var(--text-muted);margin-top:8px;">Source: GitHub API</p>
-    `;
-  }
-
-  // ── Research Papers (arXiv — AI, robotics, quantum, etc.) ──
-  function renderResearchPapers(company) {
-    const card = document.getElementById('research-papers-card');
-    const container = document.getElementById('research-papers');
-    if (!card || !container) return;
-
-    if (typeof ARXIV_PAPERS === 'undefined') return;
-
-    const nameLower = company.name.toLowerCase();
-    const papers = ARXIV_PAPERS.filter(p => {
-      const text = `${p.title} ${p.authors || ''}`.toLowerCase();
-      return text.includes(nameLower);
-    }).slice(0, 6);
-
-    // Also show sector-relevant papers if company has few direct matches
-    const sectorPapers = papers.length < 3 && company.sector
-      ? ARXIV_PAPERS.filter(p => (p.sectors || '').includes(company.sector.toLowerCase())).slice(0, 4)
-      : [];
-
-    const allPapers = papers.length > 0 ? papers : sectorPapers;
-    if (allPapers.length === 0) return;
-
-    card.style.display = '';
-    const label = papers.length > 0 ? 'Company-related' : 'Sector research';
-    container.innerHTML = `
-      <p style="font-size:11px;color:var(--text-muted);margin-bottom:8px;">${label} papers from arXiv</p>
-      <div class="news-list">
-        ${allPapers.map(p => `
-          <a href="https://arxiv.org/abs/${encodeURIComponent(p.id)}" target="_blank" rel="noopener" class="news-item">
-            <div class="news-date">${escapeHtml(p.published || '')}</div>
-            <div class="news-title" style="font-size:12px;">${escapeHtml((p.title || '').substring(0, 100))}</div>
-            <div class="news-source">${escapeHtml(p.category || '')}</div>
-          </a>
-        `).join('')}
-      </div>
-    `;
-  }
-
-  // ── Clinical Trials (biotech / medtech companies) ──
   function renderClinicalTrials(company) {
-    const card = document.getElementById('clinical-trials-card');
-    const container = document.getElementById('clinical-trials');
-    if (!card || !container) return;
-
-    if (typeof CLINICAL_TRIALS === 'undefined') return;
-
-    const nameLower = company.name.toLowerCase();
-    const trials = CLINICAL_TRIALS.filter(t => {
-      const text = `${t.sponsor || ''} ${t.title || ''}`.toLowerCase();
-      return text.includes(nameLower);
-    }).slice(0, 6);
-
-    if (trials.length === 0) return;
-
-    const statusColors = { RECRUITING: '#22c55e', COMPLETED: '#3b82f6', NOT_YET_RECRUITING: '#f59e0b', ACTIVE_NOT_RECRUITING: '#6b7280' };
-
+    const card = document.getElementById('clinical-trials-card'), container = document.getElementById('clinical-trials');
+    if (!card || !container || typeof CLINICAL_TRIALS === 'undefined') return;
+    const trials = CLINICAL_TRIALS.filter(t => t.company === company.name);
+    if (!trials.length) return;
     card.style.display = '';
     container.innerHTML = `
-      <div class="news-list">
-        ${trials.map(t => {
-          const color = statusColors[t.status] || '#6b7280';
-          return `
-            <a href="https://clinicaltrials.gov/study/${encodeURIComponent(t.nctId)}" target="_blank" rel="noopener" class="news-item">
-              <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
-                <span style="font-size:10px;padding:2px 6px;border-radius:4px;background:${color}15;color:${color};font-weight:600;">${escapeHtml((t.status || '').replace(/_/g, ' '))}</span>
-                ${t.phase && t.phase !== 'N/A' ? `<span style="font-size:10px;color:var(--text-muted);">${escapeHtml(t.phase)}</span>` : ''}
-              </div>
-              <div class="news-title" style="font-size:12px;">${escapeHtml((t.title || '').substring(0, 100))}</div>
-              <div class="news-source">Enrollment: ${escapeHtml(t.enrollment || 'N/A')} &middot; ${escapeHtml(t.lastUpdated || '')}</div>
-            </a>
-          `;
-        }).join('')}
-      </div>
-      <p style="font-size:11px;color:var(--text-muted);margin-top:8px;">Source: ClinicalTrials.gov</p>
+      <div class="news-list">${trials.slice(0, 8).map(t => recordItem(t.url, truncate(t.title, 140), [
+        TRIAL_WORDS[t.status], t.enrollment ? Number(t.enrollment).toLocaleString('en-US') + ' patients' : '', t.completionDate ? 'due to finish ' + formatDateAbsolute(t.completionDate) : ''])).join('')}</div>
+      <p style="font-size:11px;color:var(--text-muted);margin-top:8px;">Source: ClinicalTrials.gov${trials.length > 8 ? `. ${trials.length} trials in all, listed on the <a href="regulatory.html#clinical-trials">regulatory page</a>` : ''}</p>
     `;
   }
 
-  // ── FDA Actions (biotech / medtech / pharma) ──
+  // ── FDA decisions (scripts/fetch_fda_approvals.py) ──
   function renderFDAActions(company) {
-    const card = document.getElementById('fda-actions-card');
-    const container = document.getElementById('fda-actions');
-    if (!card || !container) return;
-
-    if (typeof FDA_ACTIONS === 'undefined') return;
-
+    const card = document.getElementById('fda-actions-card'), container = document.getElementById('fda-actions');
+    if (!card || !container || typeof FDA_ACTIONS === 'undefined') return;
     const actions = FDA_ACTIONS.filter(a => a.company === company.name).slice(0, 8);
-    if (actions.length === 0) return;
-
+    if (!actions.length) return;
     card.style.display = '';
     container.innerHTML = `
-      <div class="news-list">
-        ${actions.map(a => `
-          <div class="news-item" style="cursor:default;">
-            <div class="news-date">${escapeHtml(a.date || '')}</div>
-            <div class="news-title" style="font-size:12px;">${escapeHtml(a.product || '')}</div>
-            <div class="news-source">${escapeHtml(a.type === 'device_510k' ? '510(k) Clearance' : a.type || '')} &middot; ${escapeHtml(a.status || '')}</div>
-          </div>
-        `).join('')}
-      </div>
-      <p style="font-size:11px;color:var(--text-muted);margin-top:8px;">Source: FDA openFDA</p>
+      <div class="news-list">${actions.map(a => recordItem(a.url, a.product, [a.action, formatDateAbsolute(a.date), a.number])).join('')}</div>
+      <p style="font-size:11px;color:var(--text-muted);margin-top:8px;">Source: openFDA</p>
     `;
   }
 
-  // ── Hacker News Buzz ──
-  function renderHNBuzz(company) {
-    const card = document.getElementById('hn-buzz-card');
-    const container = document.getElementById('hn-buzz');
-    if (!card || !container) return;
+  // ── New federal rules that touch the company's industry (scripts/fetch_federal_register.py) ──
+  const RULES_FOR = {
+    'Defense & Security': ['Defense'], 'Nuclear Energy': ['Nuclear'], 'Space & Aerospace': ['Space'], 'Supersonic & Hypersonic': ['Drones and aircraft', 'Defense'],
+    'AI & Software': ['Chips and AI'], 'Robotics & Manufacturing': ['Robots and cars'], 'Biotech & Health': ['Biotech'], 'Climate & Energy': ['Power and minerals'],
+    'Drones & Autonomous': ['Drones and aircraft'], 'Chips & Semiconductors': ['Chips and AI'], 'Transportation': ['Robots and cars'], 'Quantum Computing': ['Chips and AI']
+  };
 
-    if (typeof HN_BUZZ === 'undefined') return;
-
-    const nameLower = company.name.toLowerCase();
-    const stories = HN_BUZZ.filter(h => {
-      const companies = (h.companies || '').toLowerCase();
-      return companies.includes(nameLower);
-    }).slice(0, 6);
-
-    if (stories.length === 0) return;
-
-    card.style.display = '';
-    container.innerHTML = `
-      <div class="news-list">
-        ${stories.map(h => `
-          <a href="https://news.ycombinator.com/item?id=${h.id}" target="_blank" rel="noopener" class="news-item">
-            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
-              <span style="font-size:11px;font-weight:600;color:var(--accent);">${h.score} pts</span>
-              <span style="font-size:11px;color:var(--text-muted);">${h.comments} comments</span>
-            </div>
-            <div class="news-title" style="font-size:12px;">${escapeHtml(h.title)}</div>
-            <div class="news-source">${escapeHtml(h.date || '')}</div>
-          </a>
-        `).join('')}
-      </div>
-      <p style="font-size:11px;color:var(--text-muted);margin-top:8px;">Source: Hacker News</p>
-    `;
-  }
-
-  // ── Federal Register / Regulatory Activity ──
   function renderRegulatoryFeed(company) {
-    const card = document.getElementById('regulatory-card');
-    const container = document.getElementById('regulatory-feed');
-    if (!card || !container) return;
-
-    if (typeof FEDERAL_REGISTER === 'undefined') return;
-
-    // Match by sector keywords
-    const sectorLower = (company.sector || '').toLowerCase();
-    const docs = FEDERAL_REGISTER.filter(d => {
-      const sectors = (d.sectors || '').toLowerCase();
-      return sectors.includes(sectorLower) || (d.significant === true);
-    }).slice(0, 6);
-
-    if (docs.length === 0) return;
-
-    const typeColors = { Rule: '#22c55e', 'Proposed Rule': '#f59e0b', Notice: '#3b82f6' };
-
+    const card = document.getElementById('regulatory-card'), container = document.getElementById('regulatory-feed');
+    if (!card || !container || typeof FEDERAL_REGISTER === 'undefined') return;
+    const wanted = RULES_FOR[company.sector] || [];
+    const docs = FEDERAL_REGISTER.filter(d => (d.sectors || '').split(', ').some(x => wanted.includes(x))).slice(0, 6);
+    if (!docs.length) return;
     card.style.display = '';
     container.innerHTML = `
-      <p style="font-size:11px;color:var(--text-muted);margin-bottom:8px;">Sector-relevant federal documents</p>
-      <div class="news-list">
-        ${docs.map(d => {
-          const color = typeColors[d.type] || '#6b7280';
-          return `
-            <a href="https://www.federalregister.gov/documents/${encodeURIComponent(d.docNum)}" target="_blank" rel="noopener" class="news-item">
-              <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
-                <span style="font-size:10px;padding:2px 6px;border-radius:4px;background:${color}15;color:${color};font-weight:600;">${escapeHtml(d.type || '')}</span>
-                <span style="font-size:10px;color:var(--text-muted);">${escapeHtml(d.date || '')}</span>
-              </div>
-              <div class="news-title" style="font-size:12px;">${escapeHtml((d.title || '').substring(0, 100))}</div>
-              <div class="news-source">${escapeHtml(d.agencies || '')}</div>
-            </a>
-          `;
-        }).join('')}
-      </div>
+      <p style="font-size:11px;color:var(--text-muted);margin-bottom:8px;">New rules, permits and notices in this industry over the past 45 days, not only about this company</p>
+      <div class="news-list">${docs.map(d => recordItem(d.url, truncate(d.title, 160), [d.type, formatDateAbsolute(d.date), d.agencies])).join('')}</div>
     `;
   }
 
-  // ── Government Programs (DOE, NASA — energy/space/defense) ──
+  // ── Federal grants (scripts/fetch_usaspending.py --grants) ──
   function renderGovPrograms(company) {
-    const card = document.getElementById('gov-programs-card');
-    const container = document.getElementById('gov-programs');
+    const card = document.getElementById('gov-programs-card'), container = document.getElementById('gov-programs');
     if (!card || !container) return;
-
-    const programs = [];
-
-    // DOE programs
-    if (typeof DOE_PROGRAMS !== 'undefined') {
-      DOE_PROGRAMS.forEach(p => {
-        if ((p.companies || '').toLowerCase().includes(company.name.toLowerCase())) {
-          programs.push({ ...p, source: 'DOE' });
-        }
-      });
-    }
-
-    // NASA projects (may be empty)
-    if (typeof NASA_PROJECTS !== 'undefined') {
-      NASA_PROJECTS.forEach(p => {
-        if ((p.companies || '').toLowerCase().includes(company.name.toLowerCase())) {
-          programs.push({ ...p, source: 'NASA' });
-        }
-      });
-    }
-
-    if (programs.length === 0) return;
-
-    card.style.display = '';
-    container.innerHTML = `
-      <div class="news-list">
-        ${programs.map(p => `
-          <div class="news-item" style="cursor:default;">
-            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
-              <span style="font-size:10px;padding:2px 6px;border-radius:4px;background:#3b82f615;color:#3b82f6;font-weight:600;">${escapeHtml(p.source)}</span>
-              <span style="font-size:10px;color:var(--text-muted);">${escapeHtml(p.status || '')}</span>
-            </div>
-            <div class="news-title" style="font-size:12px;">${escapeHtml(p.program || p.title || '')}</div>
-            <div class="news-source">
-              ${p.funding ? `Funding: ${escapeHtml(p.funding)}` : ''}
-              ${p.agency ? ` &middot; ${escapeHtml(p.agency)}` : ''}
-            </div>
-          </div>
-        `).join('')}
-      </div>
-    `;
+    fetch('data/federal_grants_auto.json').then(r => r.ok ? r.json() : []).then(rows => {
+      const grants = rows.filter(g => g.company === company.name).sort((a, b) => b.amountUsd - a.amountUsd);
+      if (!grants.length) return;
+      card.style.display = '';
+      container.innerHTML = `
+        <div class="news-list">${grants.slice(0, 6).map(g => recordItem(g.url, truncate(g.title || 'Grant', 160), [g.amount, g.agency || g.department, g.date ? 'from ' + formatDateAbsolute(g.date) : '', g.signedAs ? 'signed as ' + g.signedAs : ''])).join('')}</div>
+        <p style="font-size:11px;color:var(--text-muted);margin-top:8px;">${grants.length === 1 ? 'One grant' : grants.length + ' grants'} worth ${escapeHtml(formatCurrency(grants.reduce((t, g) => t + g.amountUsd, 0)))} so far, active in the past two years. Source: USAspending.gov</p>
+      `;
+    }).catch(() => {});
   }
 
   // ═══════════════════════════════════════════════════════
@@ -1509,13 +1178,9 @@
     hasData = renderStockPrice(company) || hasData;
     hasData = renderSECFilings(company) || hasData;
     hasData = renderInsiderTrading(company) || hasData;
-    hasData = renderSectorMomentumContext(company) || hasData;
-    hasData = renderGovDemandMatch(company) || hasData;
 
     if (hasData) {
-      section.style.display = 'block';
-      const ts = document.getElementById('market-intel-updated');
-      if (ts) ts.textContent = 'Updated: ' + new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      section.style.display = 'block';   // each card carries the date of its own newest record
     }
   }
 
@@ -1524,22 +1189,7 @@
     const container = document.getElementById('stock-price-content');
     if (!card || !container) return false;
 
-    // Find stock data — check STOCK_PRICES object by matching company name
-    if (typeof STOCK_PRICES === 'undefined') return false;
-
-    let stockData = null;
-    for (const [ticker, data] of Object.entries(STOCK_PRICES)) {
-      if (data.company && company.name.toLowerCase().includes(data.company.toLowerCase())) {
-        stockData = data;
-        break;
-      }
-    }
-
-    // Also try matching by ticker in company data
-    if (!stockData && company.ticker) {
-      stockData = STOCK_PRICES[company.ticker];
-    }
-
+    const stockData = stockOf(company);
     if (!stockData) return false;
 
     const isPositive = stockData.changePercent >= 0;
@@ -1572,8 +1222,8 @@
 
     container.innerHTML = `
       <div class="stock-summary">
-        <div class="stock-ticker">${escapeHtml(stockData.ticker)} · ${escapeHtml(stockData.exchange || 'NYSE')}</div>
-        <div class="stock-price-large">$${stockData.price.toFixed(2)}</div>
+        <div class="stock-ticker">${escapeHtml(company.ticker || stockData.ticker)}</div>
+        <div class="stock-price-large">${escapeHtml(priceText(stockData, stockData.price))}</div>
         <div class="stock-change ${changeClass}">
           ${changeIcon} ${Math.abs(stockData.change).toFixed(2)} (${Math.abs(stockData.changePercent).toFixed(2)}%)
         </div>
@@ -1581,11 +1231,11 @@
         <div class="stock-details-grid">
           <div class="stock-detail">
             <span class="stock-detail-label">Day Range</span>
-            <span class="stock-detail-value">$${stockData.dayLow?.toFixed(2) || '--'} — $${stockData.dayHigh?.toFixed(2) || '--'}</span>
+            <span class="stock-detail-value">${escapeHtml(priceText(stockData, stockData.dayLow))} — ${escapeHtml(priceText(stockData, stockData.dayHigh))}</span>
           </div>
           <div class="stock-detail">
             <span class="stock-detail-label">52-Week Range</span>
-            <span class="stock-detail-value">$${stockData.fiftyTwoWeekLow?.toFixed(2) || '--'} — $${stockData.fiftyTwoWeekHigh?.toFixed(2) || '--'}</span>
+            <span class="stock-detail-value">${escapeHtml(priceText(stockData, stockData.fiftyTwoWeekLow))} — ${escapeHtml(priceText(stockData, stockData.fiftyTwoWeekHigh))}</span>
           </div>
           <div class="stock-detail">
             <span class="stock-detail-label">Volume</span>
@@ -1611,9 +1261,7 @@
     // Check both local sec_filings_auto.js data and data.js SEC_FILINGS_LIVE
     let filings = [];
     if (typeof SEC_FILINGS_LIVE !== 'undefined') {
-      filings = SEC_FILINGS_LIVE.filter(f =>
-        f.company && company.name.toLowerCase().includes(f.company.toLowerCase().split(' ')[0])
-      ).slice(0, 8);
+      filings = SEC_FILINGS_LIVE.filter(f => matchesCompany(f.company, company)).slice(0, 8);
     }
 
     if (filings.length === 0) return false;
@@ -1625,14 +1273,13 @@
     container.innerHTML = `
       <div class="filings-list">
         ${filings.map(f => {
-          const formClass = f.form === '10-K' || f.form === '10-Q' ? 'form-major' : f.form === '8-K' ? 'form-event' : 'form-insider';
-          const formIcon = f.form === '10-K' ? '📊' : f.form === '10-Q' ? '📈' : f.form === '8-K' ? '📰' : f.form === '4' ? '👤' : '📄';
+          const formClass = /^(10-[KQ]|20-F|40-F)$/.test(f.form) ? 'form-major' : /^(8|6)-K$/.test(f.form) ? 'form-event' : 'form-insider';
           return `
             <div class="filing-item">
-              <span class="filing-form ${formClass}">${formIcon} ${escapeHtml(f.form)}</span>
-              <span class="filing-company">${escapeHtml(f.company)}</span>
+              <span class="filing-form ${formClass}">${escapeHtml(f.form)}</span>
+              <span class="filing-company">${escapeHtml(filingName(f.form))}</span>
               <span class="filing-date">${formatDate(f.date)}</span>
-              ${f.ticker ? `<a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${encodeURIComponent(f.ticker)}&type=&dateb=&owner=include&count=10" target="_blank" rel="noopener" class="filing-link">EDGAR →</a>` : ''}
+              ${f.url ? `<a href="${sanitizeUrl(f.url)}" target="_blank" rel="noopener" class="filing-link">Read it →</a>` : ''}
             </div>
           `;
         }).join('')}
@@ -1648,9 +1295,7 @@
 
     if (typeof INSIDER_TRANSACTIONS === 'undefined' || INSIDER_TRANSACTIONS.length === 0) return false;
 
-    const transactions = INSIDER_TRANSACTIONS.filter(t =>
-      t.company && company.name.toLowerCase().includes(t.company.toLowerCase().split(' ')[0])
-    ).slice(0, 8);
+    const transactions = INSIDER_TRANSACTIONS.filter(t => matchesCompany(t.company, company)).slice(0, 8);
 
     if (transactions.length === 0) return false;
 
@@ -1681,301 +1326,36 @@
     return true;
   }
 
-  function renderSectorMomentumContext(company) {
-    const card = document.getElementById('sector-momentum-card');
-    const container = document.getElementById('sector-momentum-content');
-    if (!card || !container) return false;
-
-    if (typeof SECTOR_MOMENTUM === 'undefined') return false;
-
-    const sectorData = SECTOR_MOMENTUM.find(s =>
-      s.sector === company.sector || s.sector.toLowerCase().includes(company.sector?.toLowerCase().split(' ')[0] || '')
-    );
-
-    if (!sectorData) return false;
-
-    card.style.display = 'block';
-
-    const momentumClass = sectorData.momentum >= 85 ? 'momentum-high' : sectorData.momentum >= 70 ? 'momentum-mid' : 'momentum-low';
-    const trendIcon = sectorData.trend === 'accelerating' ? '🚀' : sectorData.trend === 'steady' ? '→' : '↘️';
-
-    container.innerHTML = `
-      <div class="sector-momentum-display">
-        <div class="momentum-score-container">
-          <div class="momentum-score-ring ${momentumClass}">
-            <span class="momentum-score-value">${sectorData.momentum}</span>
-            <span class="momentum-score-max">/100</span>
-          </div>
-          <div class="momentum-meta">
-            <span class="momentum-trend">${trendIcon} ${(sectorData.trend || 'unknown').charAt(0).toUpperCase() + (sectorData.trend || '').slice(1)}</span>
-            ${sectorData.fundingQ ? `<span class="momentum-funding">${escapeHtml(sectorData.fundingQ)} this quarter</span>` : ''}
-          </div>
-        </div>
-        ${sectorData.catalysts && sectorData.catalysts.length > 0 ? `
-          <div class="momentum-catalysts">
-            <span class="catalyst-label">Key Catalysts</span>
-            <div class="catalyst-tags">
-              ${sectorData.catalysts.map(c => `<span class="catalyst-tag">${escapeHtml(c)}</span>`).join('')}
-            </div>
-          </div>
-        ` : ''}
-      </div>
-    `;
-    return true;
-  }
-
-  function renderGovDemandMatch(company) {
-    const card = document.getElementById('gov-demand-card');
-    const container = document.getElementById('gov-demand-content');
-    if (!card || !container) return false;
-
-    // Merge curated + auto signals
-    const curated = (typeof GOV_DEMAND_TRACKER !== 'undefined') ? GOV_DEMAND_TRACKER : [];
-    const auto = (typeof GOV_DEMAND_SIGNALS_AUTO !== 'undefined') ? GOV_DEMAND_SIGNALS_AUTO : [];
-    const seenIds = {};
-    const allSignals = [];
-    curated.forEach(s => { seenIds[s.id] = true; allSignals.push(s); });
-    auto.forEach(s => { if (!seenIds[s.id]) allSignals.push(s); });
-
-    if (allSignals.length === 0) return false;
-
-    // Get Government Pull Score
-    const pullScores = (typeof GOV_PULL_SCORES_AUTO !== 'undefined') ? GOV_PULL_SCORES_AUTO : {};
-    const pullScore = pullScores[company.name];
-
-    // Find matches using multiple strategies
-    const matches = [];
-    const companyNameLower = company.name.toLowerCase();
-
-    allSignals.forEach(d => {
-      if (!d) return;
-
-      // Skip opportunities whose submission window has already closed —
-      // a past-deadline solicitation is not an actionable demand signal.
-      if (d.deadline && d.deadline !== 'Rolling') {
-        const dl = new Date(d.deadline);
-        if (!isNaN(dl.getTime()) && dl.getTime() < Date.now() - 86400000) return;
-      }
-
-      // Strategy 1: Pre-computed matchedCompanies (from auto-generated data)
-      const autoMatch = (d.matchedCompanies || []).find(mc => mc.name.toLowerCase() === companyNameLower);
-      if (autoMatch) {
-        matches.push({ signal: d, score: autoMatch.score, reasons: autoMatch.matchReasons || [] });
-        return;
-      }
-
-      // Strategy 2: Hardcoded relevantCompanies (from curated data)
-      if ((d.relevantCompanies || []).some(c => c.toLowerCase() === companyNameLower)) {
-        matches.push({ signal: d, score: 90, reasons: ['Curated match'] });
-        return;
-      }
-
-      // Strategy 3: Client-side fallback tag matching
-      const signalText = `${d.title || ''} ${d.description || ''} ${(d.techAreas || []).join(' ')}`.toLowerCase();
-      const tagHits = (company.tags || []).filter(tag => signalText.includes(tag.toLowerCase()));
-      if (tagHits.length >= 2) {
-        matches.push({ signal: d, score: Math.min(tagHits.length * 15, 60), reasons: tagHits.map(t => 'tag: ' + t) });
-      }
-    });
-
-    // Sort by score descending, take top 8
-    matches.sort((a, b) => b.score - a.score);
-    const topMatches = matches.slice(0, 8);
-
-    if (topMatches.length === 0 && !pullScore) return false;
-
-    card.style.display = 'block';
-
-    let html = '';
-
-    // Government Pull Score summary
-    if (pullScore) {
-      const pullClass = pullScore.govPullScore >= 60 ? 'gov-pull-high' : (pullScore.govPullScore >= 30 ? 'gov-pull-medium' : 'gov-pull-low');
-      const pullColor = pullScore.govPullScore >= 60 ? '#22c55e' : (pullScore.govPullScore >= 30 ? '#3b82f6' : '#f59e0b');
-      html += `<div style="display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--bg);border-radius:8px;margin-bottom:12px;">
-        <div style="width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:800;color:${pullColor};border:2px solid ${pullColor}30;background:${pullColor}15;">${pullScore.govPullScore}</div>
-        <div>
-          <div style="font-size:12px;font-weight:600;color:var(--text-primary);">Government Pull Score</div>
-          <div style="font-size:11px;color:var(--text-muted);">${pullScore.matchCount} matching signal${pullScore.matchCount !== 1 ? 's' : ''} across ${pullScore.topAgencies.length} agenc${pullScore.topAgencies.length !== 1 ? 'ies' : 'y'}</div>
-        </div>
-      </div>`;
-    }
-
-    // Matched signals with score bars
-    if (topMatches.length > 0) {
-      html += '<div class="demand-list">';
-      topMatches.forEach(m => {
-        const priorityClass = (m.signal.priority || '').toLowerCase() === 'critical' ? 'priority-critical' :
-                              (m.signal.priority || '').toLowerCase() === 'high' ? 'priority-high' : 'priority-medium';
-        const scoreColor = m.score >= 70 ? '#22c55e' : (m.score >= 40 ? '#3b82f6' : '#f59e0b');
-        const barColor = m.score >= 70 ? '#22c55e' : (m.score >= 40 ? '#3b82f6' : '#f59e0b');
-
-        html += `<div class="demand-item">
-          <div class="demand-header">
-            <span class="demand-agency">${escapeHtml(m.signal.agency || 'Government')}</span>
-            <div style="display:flex;align-items:center;gap:6px;">
-              <div style="width:40px;height:4px;background:rgba(255,255,255,0.1);border-radius:2px;overflow:hidden;"><div style="width:${m.score}%;height:100%;background:${barColor};border-radius:2px;"></div></div>
-              <span style="font-family:'Space Grotesk',sans-serif;font-size:11px;font-weight:700;color:${scoreColor};">${m.score}%</span>
-            </div>
-          </div>
-          <div class="demand-tech">${escapeHtml(m.signal.title || 'Technology Area')}</div>
-          ${m.signal.value && String(m.signal.value).trim().toUpperCase() !== 'TBD' ? `<div class="demand-value">${escapeHtml(m.signal.value)}</div>` : ''}
-          ${m.signal.deadline && m.signal.deadline !== 'Rolling' ? `<div class="demand-timeline">Deadline: ${escapeHtml(m.signal.deadline)}</div>` : ''}
-          ${m.reasons.length > 0 ? `<div style="font-size:10px;color:var(--text-muted);margin-top:2px;">${m.reasons.slice(0, 3).map(r => escapeHtml(r)).join(' + ')}</div>` : ''}
-        </div>`;
-      });
-      html += '</div>';
-    }
-
-    container.innerHTML = html;
-    return true;
-  }
-
   // ═══════════════════════════════════════════════════════
   // RELATED COMPANIES
   // ═══════════════════════════════════════════════════════
 
-  // ═══════════════════════════════════════════════════════
-  // SIMILARITY SCORING
-  // ═══════════════════════════════════════════════════════
-  // Given a target company, score every OTHER company on shared attributes
-  // and return the top N most similar. This replaces the old "random same
-  // sector" logic with a genuine recommender signal.
-  function _valuationBucket(val) {
-    if (!val || typeof val !== 'string') return null;
-    const s = val.toUpperCase().replace(/[$,+]/g, '').trim();
-    const num = parseFloat(s);
-    if (isNaN(num)) return null;
-    const multiplier = s.includes('T') ? 1000 : s.includes('B') ? 1 : s.includes('M') ? 0.001 : 0;
-    const billions = num * multiplier;
-    if (billions >= 50) return 'mega';
-    if (billions >= 10) return 'decacorn';
-    if (billions >= 1) return 'unicorn';
-    if (billions >= 0.1) return 'soonicorn';
-    return 'early';
-  }
-
-  function _stageBucket(stage) {
-    if (!stage || typeof stage !== 'string') return null;
-    const s = stage.toLowerCase();
-    if (/(public|ipo|listed|nasdaq|nyse)/.test(s)) return 'public';
-    if (/(pre-ipo|late|growth|series [ef-j])/.test(s)) return 'late';
-    if (/(series [cd])/.test(s)) return 'growth';
-    if (/(series [ab])/.test(s)) return 'early';
-    if (/(seed|angel|pre-seed)/.test(s)) return 'seed';
-    return null;
-  }
-
-  function _regionOf(location) {
-    if (!location || typeof location !== 'string') return null;
-    const l = location.toLowerCase();
-    if (/(uk|london|england|scotland|wales|britain|united kingdom)/.test(l)) return 'uk';
-    if (/(germany|berlin|munich|france|paris|netherlands|amsterdam|sweden|stockholm|finland|denmark|norway|spain|italy|switzerland|zurich|europe)/.test(l)) return 'europe';
-    if (/(china|beijing|shanghai|shenzhen|hong kong)/.test(l)) return 'china';
-    if (/(japan|tokyo|korea|seoul|singapore|india|bangalore|taiwan)/.test(l)) return 'asia';
-    if (/(canada|toronto|vancouver|montreal)/.test(l)) return 'canada';
-    if (/(israel|tel aviv|uae|abu dhabi|dubai|saudi)/.test(l)) return 'mena';
-    if (/(australia|sydney|melbourne)/.test(l)) return 'anz';
-    return 'americas'; // default, most US
-  }
-
-  function computeSimilarity(target, candidate) {
-    if (target.name === candidate.name) return 0;
-    let score = 0;
-
-    // 1. Same sector — the strongest signal
-    if (candidate.sector && candidate.sector === target.sector) score += 40;
-
-    // 2. Overlapping tags — topic/tech alignment
-    const tTags = new Set((target.tags || []).map(t => (t || '').toLowerCase()));
-    const cTags = (candidate.tags || []).map(t => (t || '').toLowerCase());
-    const overlap = cTags.filter(t => tTags.has(t)).length;
-    score += Math.min(overlap * 6, 24); // cap at 24
-
-    // 3. Funding stage proximity
-    const ts = _stageBucket(target.fundingStage);
-    const cs = _stageBucket(candidate.fundingStage);
-    if (ts && cs) {
-      if (ts === cs) score += 12;
-      else if ((ts === 'early' && cs === 'growth') || (ts === 'growth' && cs === 'early')
-             || (ts === 'growth' && cs === 'late') || (ts === 'late' && cs === 'growth')
-             || (ts === 'late' && cs === 'public') || (ts === 'public' && cs === 'late')) {
-        score += 6;
-      }
-    }
-
-    // 4. Valuation bucket
-    const tv = _valuationBucket(target.valuation);
-    const cv = _valuationBucket(candidate.valuation);
-    if (tv && cv && tv === cv) score += 8;
-
-    // 5. Geographic region
-    const tr = _regionOf(target.location);
-    const cr = _regionOf(candidate.location);
-    if (tr && cr && tr === cr) score += 6;
-
-    // 6. Both featured (IL30 or shortlist)
-    if (target.featured && candidate.featured) score += 4;
-
-    return score;
-  }
-
+  // Six companies worth reading next, from closestCompanies(). Until 29 Dec 2026 they were scored on
+  // sector, stage, valuation and region, which put a radar company next to a space station.
   function renderRelatedSection(company) {
     const container = document.getElementById('related-grid');
     if (!container) return;
-
-    // Compute a similarity score for every other company; pick top 6.
-    const scored = COMPANIES
-      .filter(c => c && c.name && c.name !== company.name)
-      .map(c => ({ company: c, score: computeSimilarity(company, c) }))
-      .filter(x => x.score > 0)
-      .sort((a, b) => b.score - a.score);
-
-    const related = scored.slice(0, 6).map(x => x.company);
-
-    if (related.length === 0) {
-      container.innerHTML = '<p style="color:var(--text-muted);">No related companies found</p>';
+    const related = closestCompanies(company, 6);
+    if (!related.length) {
+      const section = container.closest('section');
+      if (section) section.style.display = 'none';
       return;
     }
-
-    container.innerHTML = related.map((c, i) => {
-      const score = typeof INNOVATOR_SCORES !== 'undefined' ? INNOVATOR_SCORES.find(s => s.company === c.name) : null;
-      const scoreValue = score?.composite?.toFixed(0) || '--';
-      const sim = scored[i] ? scored[i].score : 0;
-      // Why-tag: surface the strongest reason
-      const tTags = new Set((company.tags || []).map(t => (t || '').toLowerCase()));
-      const sharedTags = (c.tags || []).filter(t => tTags.has((t || '').toLowerCase())).slice(0, 2);
-      let reason = '';
-      if (c.sector === company.sector && sharedTags.length) {
-        reason = `${escapeHtml(c.sector)} · ${sharedTags.map(escapeHtml).join(', ')}`;
-      } else if (c.sector === company.sector) {
-        reason = escapeHtml(c.sector);
-      } else if (sharedTags.length) {
-        reason = sharedTags.map(escapeHtml).join(', ');
-      } else if (c.fundingStage === company.fundingStage) {
-        reason = escapeHtml(c.fundingStage || 'Similar stage');
-      } else {
-        reason = _regionOf(c.location) === _regionOf(company.location) ? 'Same region' : 'Adjacent tech';
-      }
-
+    container.innerHTML = related.map(({ company: c, shared }) => {
+      const why = [c.subsector && c.subsector !== 'General' ? c.subsector : c.sector, ...shared.slice(0, 2)].filter(Boolean).join(' · ');
       return `
-        <a href="company.html?slug=${profileSlug(c.name)}" class="related-card" title="Similarity score: ${sim}">
+        <a href="company.html?slug=${profileSlug(c.name)}" class="related-card">
           <div class="related-card-header">
             <span class="related-card-name">${escapeHtml(c.name)}</span>
-            <span class="related-card-score">${escapeHtml(scoreValue)}</span>
+            <span class="related-card-score">${escapeHtml(dollarsIn(c.totalRaised) ? truncate(c.totalRaised.split(' (')[0], 16) : c.fundingStage || '')}</span>
           </div>
-          <div class="related-card-reason">${reason}</div>
-          <p class="related-card-desc">${escapeHtml((c.description || '').substring(0, 100))}${c.description && c.description.length > 100 ? '…' : ''}</p>
+          <div class="related-card-reason">${escapeHtml(why)}</div>
+          <p class="related-card-desc">${escapeHtml(truncate(c.description || '', 100))}</p>
         </a>
       `;
     }).join('');
   }
 
-  // ═══════════════════════════════════════════════════════
-  // FOUNDER SOCIAL SIGNAL (X / Twitter)
-  // Renders founder X presence from data/twitter_signals_auto.json.
-  // Hides itself if no record exists for this company.
-  // ═══════════════════════════════════════════════════════
   // ─── 💎 Comp-Set + Valuation Triangulation ───────────────────
   // Lazy-loads the per-company chunk from data/comp_sets/<slug>.json
   // (was previously a 6.5 MB blob loaded for every company profile).
@@ -2120,152 +1500,6 @@
     section.style.display = 'block';
   }
 
-  // ─── 🎙️ Founder Insights Feed ─────────────────────────────────
-  // Renders the per-founder "in their own words" section using
-  // window.FOUNDER_INSIGHTS_AUTO. If no insights for this company,
-  // section stays hidden (no-empty-UI rule).
-  function renderFounderInsightsFeed(company) {
-    var section = document.getElementById('profile-founder-insights');
-    var feed = document.getElementById('founder-insights-feed');
-    var titleEl = document.getElementById('founder-insights-title');
-    var subEl = document.getElementById('founder-insights-subtitle');
-    if (!section || !feed) return;
-
-    if (typeof FOUNDER_INSIGHTS_AUTO === 'undefined' ||
-        !FOUNDER_INSIGHTS_AUTO.byCompany ||
-        !FOUNDER_INSIGHTS_AUTO.byCompany[company.name]) {
-      // No insights yet — keep section hidden
-      return;
-    }
-
-    var data = FOUNDER_INSIGHTS_AUTO.byCompany[company.name];
-    var insights = data.insights || [];
-    if (insights.length === 0) return;
-
-    var founder = data.founder || company.founder || 'Founder';
-    var primaryFounder = founder.split(',')[0].trim();
-    if (titleEl) titleEl.textContent = primaryFounder + ' · In Their Own Words';
-    if (subEl) {
-      subEl.textContent = 'Verbatim quotes from ' + insights.length +
-        ' public source' + (insights.length !== 1 ? 's' : '') +
-        ' — podcast appearances, earnings calls, news interviews. Every quote linked back to the original source.';
-    }
-
-    var SOURCE_ICONS = {
-      podcast: '🎙️',
-      earnings: '📊',
-      news: '📰',
-      newsletter: '📬',
-      other: '🔗'
-    };
-
-    var html = insights.map(function(ins) {
-      var icon = SOURCE_ICONS[ins.source_type] || SOURCE_ICONS.other;
-      var paraphraseTag = ins.paraphrased
-        ? '<span class="founder-insight-paraphrase-tag" title="Paraphrased from source — not direct verbatim">paraphrase</span>'
-        : '';
-      var topicHtml = ins.topic
-        ? '<span class="founder-insight-topic">' + escapeHtml(ins.topic) + '</span>'
-        : '';
-      var dateHtml = ins.date
-        ? '<span class="founder-insight-date">' + escapeHtml(ins.date) + '</span>'
-        : '';
-      var paraphraseClass = ins.paraphrased ? ' founder-insight-paraphrased' : '';
-
-      return '<div class="founder-insight-card' + paraphraseClass + '">' +
-        '<p class="founder-insight-quote">' + escapeHtml(ins.quote) + paraphraseTag + '</p>' +
-        '<div class="founder-insight-meta">' +
-          topicHtml +
-          '<span class="founder-insight-source">' +
-            '<span class="founder-insight-source-icon">' + icon + '</span> ' +
-            escapeHtml(ins.source_name || ins.source_type || 'source') +
-          '</span>' +
-          dateHtml +
-          (ins.url ? '<a href="' + escapeHtml(ins.url) + '" target="_blank" rel="noopener" class="founder-insight-verify">Verify →</a>' : '') +
-        '</div>' +
-      '</div>';
-    }).join('');
-
-    feed.innerHTML = html;
-    section.style.display = 'block';
-  }
-
-  function renderFounderSocialSignal(company) {
-    const section = document.getElementById('profile-social');
-    const grid = document.getElementById('social-grid');
-    if (!section || !grid) return;
-
-    // Fetch twitter signals once and cache on window. Works whether loaded
-    // from data.js (for bundled signals) or fetched from data/*.json.
-    const dataUrl = 'data/twitter_signals_auto.json';
-    const showRecords = (records) => {
-      if (!Array.isArray(records) || records.length === 0) return;
-      // Match by company name (case-insensitive, trimmed)
-      const target = (company.name || '').trim().toLowerCase();
-      const matches = records.filter(r =>
-        (r.company || '').trim().toLowerCase() === target
-      );
-      if (matches.length === 0) return;
-
-      const formatFollowers = (n) => {
-        if (n == null || isNaN(n)) return null;
-        if (n >= 1e6) return (n / 1e6).toFixed(1) + 'M';
-        if (n >= 1e3) return (n / 1e3).toFixed(1) + 'K';
-        return String(n);
-      };
-
-      // Only ever show a VERIFIED handle. The fetcher used to guess one by
-      // concatenating the founder's name (Brett Adcock -> @brettadcock, whose
-      // real handle is @adcock_brett), so the panel linked members to
-      // strangers' X accounts under our founders' names. A handle is only
-      // trustworthy if the fetch actually resolved it — which is exactly what
-      // followers being present proves. Same rule as the website resolver: a
-      // wrong link is worse than no link.
-      const verified = matches.filter(m => m.placeholder !== true && m.followers);
-      if (verified.length === 0) return;
-
-      grid.innerHTML = verified.map(m => {
-        const handle = m.handle || '';
-        const cleanHandle = String(handle).replace(/^@/, '');
-        const followerLabel = formatFollowers(m.followers);
-        const topicsHtml = (Array.isArray(m.topics) && m.topics.length > 0)
-          ? `<div class="social-topics">${m.topics.slice(0, 4).map(t => `<span class="social-topic">#${escapeHtml(String(t))}</span>`).join('')}</div>`
-          : '';
-        const followersHtml = followerLabel
-          ? `<div class="social-followers">${escapeHtml(followerLabel)} followers · ${escapeHtml(String(m.recent_posts || 0))} recent posts</div>`
-          : '';
-        const xUrl = cleanHandle ? `https://x.com/${encodeURIComponent(cleanHandle)}` : '#';
-
-        return `
-          <div class="social-card">
-            <div class="social-founder">${escapeHtml(m.founder || '—')}</div>
-            ${cleanHandle ? `<a class="social-handle" href="${xUrl}" target="_blank" rel="noopener">𝕏 @${escapeHtml(cleanHandle)}</a>` : ''}
-            ${followersHtml}
-            ${topicsHtml}
-          </div>
-        `;
-      }).join('');
-      section.style.display = 'block';
-    };
-
-    // Prefer a preloaded array on window.TWITTER_SIGNALS if something else loaded it
-    if (window.TWITTER_SIGNALS && Array.isArray(window.TWITTER_SIGNALS)) {
-      showRecords(window.TWITTER_SIGNALS);
-      return;
-    }
-
-    // Otherwise lazy-fetch. Silently fail if file missing (e.g. in local dev).
-    fetch(dataUrl, { cache: 'no-cache' })
-      .then(r => r.ok ? r.json() : null)
-      .then(data => {
-        if (data) {
-          window.TWITTER_SIGNALS = data;
-          showRecords(data);
-        }
-      })
-      .catch(() => {});
-  }
-
   // ═══════════════════════════════════════════════════════
   // ACTION BUTTONS
   // ═══════════════════════════════════════════════════════
@@ -2395,6 +1629,10 @@
         : (ds && ds !== 'auto' ? ds : today);
       attrUpdated.textContent = `Last updated: ${stamp}`;
     }
+
+    // "Submit a correction" opens an email that already names the company
+    const fix = document.querySelector('.correction-btn');
+    if (fix) fix.href = 'mailto:contact@rationaloptimistsociety.com?subject=' + encodeURIComponent('Correction: ' + company.name) + '&body=' + encodeURIComponent('What is wrong, and a link that shows it:\n\n');
   }
 
   // ═══════════════════════════════════════════════════════
@@ -2415,23 +1653,13 @@
     var dealEntries = (typeof DEAL_TRACKER !== 'undefined')
       ? DEAL_TRACKER.filter(function(d) { return matchesCompany(d.company, company); }) : [];
 
-    var govContracts = (typeof GOV_CONTRACTS !== 'undefined')
-      ? GOV_CONTRACTS.filter(function(g) { return matchesCompany(g.company, company); }) : [];
-    var sbirAwards = (typeof SBIR_AWARDS !== 'undefined')
-      ? SBIR_AWARDS.filter(function(s) { return matchesCompany(s.company, company); }) : [];
-    var patents = (typeof PATENT_INTEL !== 'undefined')
-      ? PATENT_INTEL.find(function(p) { return matchesCompany(p.company, company) && !(p.note || '').includes('Pending manual review'); }) : null;
-    var headcount = (typeof HEADCOUNT_ESTIMATES !== 'undefined')
-      ? HEADCOUNT_ESTIMATES.find(function(h) { return matchesCompany(h.company, company); }) : null;
+    var govAwards = federalContracts(company);
+    var grants = federalGrants(company);
+    var openRoles = (typeof getOpenRoles === 'function') ? getOpenRoles(company.name) : null;
     var moat = (typeof MOAT_PROFILES !== 'undefined')
       ? MOAT_PROFILES.find(function(m) { return m.company === company.name; }) : null;
-    var founderDna = (typeof FOUNDER_DNA !== 'undefined')
-      ? FOUNDER_DNA.find(function(f) { return f.company === company.name; }) : null;
     var clinicalTrials = (typeof CLINICAL_TRIALS !== 'undefined')
-      ? CLINICAL_TRIALS.filter(function(t) {
-          var hay = ((t.sponsor || '') + ' ' + (t.title || '')).toLowerCase();
-          return hay.includes(company.name.toLowerCase());
-        }) : [];
+      ? CLINICAL_TRIALS.filter(function(t) { return t.company === company.name; }) : [];
     var trl = getTRL(company);
 
     var today = new Date();
@@ -2462,7 +1690,7 @@
     if (company.fundingStage) metaParts.push(escapeHtml(company.fundingStage));
     if (company.location) metaParts.push(escapeHtml(company.location));
     if (websiteDisplay) metaParts.push(escapeHtml(websiteDisplay));
-    if (company.ticker) metaParts.push('NYSE/NASDAQ: ' + escapeHtml(company.ticker));
+    if (company.ticker) metaParts.push(escapeHtml(company.ticker));
     setHtml('ts-company-meta', metaParts.join('<span class="ts-sep">·</span>'));
 
     // Description (limit to ~3 sentences / ~380 chars)
@@ -2503,8 +1731,7 @@
     if (company.totalRaised) keyStats.push({ label: 'Total Raised', value: company.totalRaised });
     if (company.valuation) keyStats.push({ label: 'Valuation', value: company.valuation });
     if (company.location) keyStats.push({ label: 'HQ', value: company.location });
-    var empVal = company.employees || (headcount && headcount.current ? String(headcount.current) : null);
-    if (empVal) keyStats.push({ label: 'Employees', value: empVal });
+    if (company.employees) keyStats.push({ label: 'Employees', value: company.employees });
     if (company.ticker) {
       keyStats.push({ label: 'Ticker', value: company.ticker });
     } else if (trl) {
@@ -2524,22 +1751,9 @@
     var foundersHtml = '';
     if (company.founder) {
       var names = String(company.founder).split(/,|\band\b|;/).map(function(n) { return n.trim(); }).filter(Boolean);
-      foundersHtml += names.map(function(n, i) {
-        var role = (i === 0) ? 'Founder &amp; CEO' : 'Co-founder';
-        return '<div class="ts-founder-row">' +
-          '<span class="ts-founder-name">' + escapeHtml(n) + '</span>' +
-          '<span class="ts-founder-role">' + role + '</span>' +
-        '</div>';
+      foundersHtml += names.map(function(n) {
+        return '<div class="ts-founder-row"><span class="ts-founder-name">' + escapeHtml(n) + '</span><span class="ts-founder-role">Founder</span></div>';
       }).join('');
-      if (founderDna) {
-        var dnaBits = [];
-        if (founderDna.serialFounder) dnaBits.push('Serial founder');
-        if (founderDna.dnaScore != null) dnaBits.push('DNA score: ' + founderDna.dnaScore);
-        if (founderDna.mafias && founderDna.mafias.length) dnaBits.push('Mafia: ' + founderDna.mafias.join(', '));
-        if (dnaBits.length) {
-          foundersHtml += '<p style="margin-top:4px;font-size:8.5pt;color:#555;">' + escapeHtml(dnaBits.join(' · ')) + '</p>';
-        }
-      }
     } else {
       foundersHtml = '<span class="ts-empty">Leadership data unavailable.</span>';
     }
@@ -2547,20 +1761,11 @@
 
     // ─── Funding History table ───
     var fundingHtml = '';
-    // Prefer DEAL_TRACKER entries (richer) if they exist, otherwise FUNDING_TRACKER summary
-    var rows = [];
-    if (dealEntries.length > 0) {
-      rows = dealEntries.slice().sort(function(a, b) {
-        return new Date(b.date || 0) - new Date(a.date || 0);
-      }).map(function(d) {
-        return {
-          date: d.date || '',
-          stage: d.round || d.type || '—',
-          amount: d.amount || '—',
-          lead: d.lead || d.investor || '—'
-        };
-      });
-    } else if (fundingRounds.length > 0) {
+    // One row per round, from the rounds we track; otherwise the last round on the company's record.
+    var rows = roundsOf(company).map(function(r) {
+      return { date: r.date, stage: r.name, amount: r.amount || '—', lead: r.leads.join(', ') || '—', url: r.url };
+    });
+    if (rows.length === 0) {
       rows = fundingRounds.map(function(f) {
         return {
           date: f.lastRoundDate || '',
@@ -2580,12 +1785,14 @@
           return '<tr>' +
             '<td>' + escapeHtml(formatRoundDate(r.date)) + '</td>' +
             '<td>' + escapeHtml(r.stage) + '</td>' +
-            '<td class="ts-num">' + escapeHtml(r.amount) + '</td>' +
+            '<td class="ts-num">' + (r.url
+              ? '<a href="' + escapeHtml(r.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(r.amount) + '</a>'
+              : escapeHtml(r.amount)) + '</td>' +
             '<td>' + escapeHtml(truncate(r.lead, 40)) + '</td>' +
           '</tr>';
         }).join('') +
         '</tbody></table>' +
-        '<p style="margin-top:3pt;font-size:7pt;color:#888;font-style:italic;">Source: Crunchbase · PitchBook · press releases</p>';
+        '<p style="margin-top:3pt;font-size:7pt;color:#888;font-style:italic;">Source: company releases, filings and news reports. An underlined amount links to its source.</p>';
     } else if (company.totalRaised) {
       fundingHtml = '<p>Total raised: <strong>' + escapeHtml(company.totalRaised) + '</strong>';
       if (company.valuation) fundingHtml += ' · Last valuation: <strong>' + escapeHtml(company.valuation) + '</strong>';
@@ -2599,31 +1806,14 @@
     var tractionItems = [];
     tractionItems.push({
       label: 'Gov contracts',
-      value: govContracts.length > 0 ? String(govContracts.length) + ' on record' : '—',
-      src: govContracts.length ? 'SAM.gov' : null
+      value: govAwards ? (govAwards.known ? govAwards.total + ' on ' : '') + govAwards.words : '—',
+      src: govAwards ? 'USAspending.gov' : null
     });
-    if (sbirAwards.length > 0) {
-      tractionItems.push({ label: 'SBIR/STTR', value: String(sbirAwards.length) + ' awards', src: 'SBIR.gov' });
+    if (grants) {
+      tractionItems.push({ label: 'Federal grants', value: formatCurrency(grants.total) + ' on ' + grants.count, src: 'USAspending.gov' });
     }
-    if (patents) {
-      if (patents.totalPatents != null) {
-        tractionItems.push({ label: 'Patents', value: String(patents.totalPatents), src: 'USPTO' });
-      } else if (patents.patentCount != null) {
-        tractionItems.push({ label: 'Patents', value: String(patents.patentCount), src: 'USPTO' });
-      }
-      if (patents.ipMoatScore != null) {
-        tractionItems.push({ label: 'IP moat', value: String(patents.ipMoatScore) + '/10', src: null });
-      }
-    }
-    if (headcount) {
-      if (headcount.current != null) {
-        tractionItems.push({ label: 'Headcount', value: String(headcount.current), src: 'LinkedIn est.' });
-      }
-      if (headcount.growth != null) {
-        var g = String(headcount.growth);
-        if (!g.startsWith('+') && !g.startsWith('-') && /^\d/.test(g)) g = '+' + g;
-        tractionItems.push({ label: '12-mo trend', value: g, src: null });
-      }
+    if (openRoles) {
+      tractionItems.push({ label: 'Open roles', value: openRoles.roles.toLocaleString('en-US'), src: 'Company job board' });
     }
     if (clinicalTrials.length > 0) {
       tractionItems.push({ label: 'Clinical trials', value: String(clinicalTrials.length), src: 'ClinicalTrials.gov' });
@@ -2723,10 +1913,6 @@
     if (!moatBullets.length && company.techApproach) {
       moatBullets.push('Technical approach: ' + company.techApproach);
     }
-    if (patents && patents.keyAreas && patents.keyAreas.length) {
-      moatBullets.push('IP in: ' + patents.keyAreas.slice(0, 3).join(', '));
-    }
-
     if (moatBullets.length > 0) {
       rmHtml += '<div class="ts-thesis-label">Moats</div><ul>' +
         moatBullets.map(function(b) { return '<li>' + escapeHtml(truncate(b, 180)) + '</li>'; }).join('') +
@@ -2752,10 +1938,9 @@
 
     // ─── Sources footer line — adapt based on what's actually used ───
     var sources = ['ROS research'];
-    if (govContracts.length || sbirAwards.length) sources.unshift('SAM.gov');
-    if (patents) sources.unshift('USPTO');
+    if (govAwards || grants) sources.unshift('USAspending.gov');
     if (company.ticker) sources.unshift('SEC EDGAR', 'Yahoo Finance');
-    if (dealEntries.length || fundingRounds.length) sources.push('Crunchbase');
+    if (dealEntries.length || fundingRounds.length) sources.push('Company releases and news reports');
     if (clinicalTrials.length) sources.push('ClinicalTrials.gov');
     // Deduplicate while preserving order
     var seen = {};
@@ -2778,7 +1963,7 @@
   function formatRoundDate(dateStr) {
     if (!dateStr) return '—';
     try {
-      var d = new Date(/^\d{4}-\d{2}$/.test(dateStr) ? dateStr + '-01' : dateStr);
+      var d = dayFrom(dateStr);
       if (isNaN(d.getTime())) return String(dateStr);
       return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
     } catch (e) { return String(dateStr); }
@@ -2795,7 +1980,7 @@
 
   function formatDate(dateStr) {
     if (!dateStr) return '';
-    const date = new Date(dateStr);
+    const date = dayFrom(dateStr);
     return date.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
   }
 
@@ -2840,40 +2025,12 @@
     var trl = getTRL(c);
 
     // Funding history
-    var fundingEntries = [];
-    if (typeof DEAL_TRACKER !== 'undefined') {
-      fundingEntries = DEAL_TRACKER.filter(function(d) { return matchesCompany(d.company, c); });
-    }
+    var fundingEntries = roundsOf(c);      // one row per round, however many investors led it
 
     // Gov contracts
-    var govContracts = [];
-    if (typeof GOV_CONTRACTS !== 'undefined') {
-      govContracts = GOV_CONTRACTS.filter(function(g) { return matchesCompany(g.company, c); });
-    }
+    var govAwards = federalContracts(c);
 
-    // SBIR awards
-    var sbirAwards = [];
-    if (typeof SBIR_AWARDS !== 'undefined') {
-      sbirAwards = SBIR_AWARDS.filter(function(s) { return matchesCompany(s.company, c); });
-    }
-
-    // Patent intel
-    var patents = null;
-    if (typeof PATENT_INTEL !== 'undefined') {
-      patents = PATENT_INTEL.find(function(p) { return matchesCompany(p.company, c) && !(p.note || '').includes('Pending manual review'); });
-    }
-
-    // Headcount
-    var headcount = null;
-    if (typeof HEADCOUNT_ESTIMATES !== 'undefined') {
-      headcount = HEADCOUNT_ESTIMATES.find(function(h) { return matchesCompany(h.company, c); });
-    }
-
-    // Founder DNA
-    var founderDna = null;
-    if (typeof FOUNDER_DNA !== 'undefined') {
-      founderDna = FOUNDER_DNA.find(function(f) { return f.company === c.name; });
-    }
+    var grants = federalGrants(c);
 
     // Moat profile
     var moat = null;
@@ -2881,29 +2038,7 @@
       moat = MOAT_PROFILES.find(function(m) { return m.company === c.name; });
     }
 
-    // Predictive scores
-    var predictive = null;
-    if (typeof PREDICTIVE_SCORES !== 'undefined') {
-      predictive = PREDICTIVE_SCORES.find(function(p) { return p.company === c.name; });
-    }
-
-    // Contractor readiness (Round 7m: fall back to auto-scored if curated missing)
-    var contractor = null;
-    if (typeof CONTRACTOR_READINESS !== 'undefined') {
-      contractor = CONTRACTOR_READINESS.find(function(cr) { return cr.company === c.name; });
-    }
-    if (!contractor && typeof getAutoGlobal === 'function') {
-      var autoList = getAutoGlobal('CONTRACTOR_READINESS_AUTO');
-      if (Array.isArray(autoList)) {
-        contractor = autoList.find(function(cr) { return cr.company === c.name; });
-      }
-    }
-
-    // News signals
-    var newsItems = [];
-    if (typeof NEWS_SIGNALS !== 'undefined') {
-      newsItems = NEWS_SIGNALS.filter(function(n) { return n.company === c.name; }).slice(0, 5);
-    }
+    var newsItems = (typeof NEWS_FEED !== 'undefined') ? NEWS_FEED.filter(function(n) { return matchesCompany(n.company, c); }) : [];
 
     // SEC filings
     var secFilings = [];
@@ -2942,7 +2077,6 @@
     // Header
     briefHTML += '<h1>INTELLIGENCE BRIEF: ' + c.name.toUpperCase() + '</h1>';
     briefHTML += '<div class="brief-meta">';
-    briefHTML += '<strong>Classification:</strong> UNCLASSIFIED // TIL<br>';
     briefHTML += '<strong>Date:</strong> ' + today + '<br>';
     briefHTML += '<strong>Analyst:</strong> Rational Optimist Society — The ROS Innovators League<br>';
     briefHTML += '<strong>Sector:</strong> ' + (c.sector || 'N/A') + ' | <strong>Stage:</strong> ' + (c.fundingStage || 'N/A') + ' | <strong>Location:</strong> ' + (c.location || 'N/A');
@@ -2953,15 +2087,13 @@
     briefHTML += '<div style="background:#FFF8F5; border-left:4px solid #FF6B2C; padding:18px 22px; margin-bottom:24px; border-radius:0 8px 8px 0;">';
     briefHTML += '<div style="font-size:11px; text-transform:uppercase; letter-spacing:1.5px; color:#FF6B2C; font-weight:700; margin-bottom:8px;">TL;DR · VC ONE-PAGER</div>';
     var tldrParts = [];
-    if (c.totalRaised) tldrParts.push('<strong>' + c.totalRaised + '</strong> raised across ' + (fundingEntries.length || (c.priorRounds ? c.priorRounds.length : 0) || '?') + ' tracked round' + (fundingEntries.length === 1 ? '' : 's'));
+    if (c.totalRaised) tldrParts.push('<strong>' + c.totalRaised + '</strong> raised' + (fundingEntries.length ? ', with ' + fundingEntries.length + ' round' + (fundingEntries.length === 1 ? '' : 's') + ' on our file' : ''));
     if (c.valuation) tldrParts.push('last valued at <strong>' + c.valuation + '</strong>');
-    if (govContracts.length > 0) tldrParts.push('<strong>' + govContracts.length + '</strong> tracked government contract' + (govContracts.length === 1 ? '' : 's'));
-    if (sbirAwards.length > 0) tldrParts.push('<strong>' + sbirAwards.length + '</strong> SBIR/STTR award' + (sbirAwards.length === 1 ? '' : 's'));
-    if (patents && patents.patentCount) tldrParts.push('<strong>' + patents.patentCount + '</strong> patents (USPTO)');
-    if (patents && patents.qoqChange) tldrParts.push('Q/Q patent velocity <strong>' + patents.qoqChange + '</strong>');
-    if (newsItems.length > 0) tldrParts.push('<strong>' + newsItems.length + '</strong> recent news signal' + (newsItems.length === 1 ? '' : 's') + ' tracked');
+    if (govAwards) tldrParts.push((govAwards.known ? '<strong>' + escapeHtml(govAwards.total) + '</strong> on ' : '') + escapeHtml(govAwards.words));
+    if (grants) tldrParts.push('<strong>' + formatCurrency(grants.total) + '</strong> on ' + grants.count + ' federal grant' + (grants.count === 1 ? '' : 's'));
+    if (newsItems.length > 0) tldrParts.push('<strong>' + newsItems.length + '</strong> news stor' + (newsItems.length === 1 ? 'y' : 'ies') + ' in our latest file');
     if (tldrParts.length === 0) {
-      briefHTML += '<p style="margin:0; font-size:13px; color:#666; font-style:italic;">Limited public datapoints on file — see Section 9 (Data Gaps) for what diligence still needs.</p>';
+      briefHTML += '<p style="margin:0; font-size:13px; color:#666; font-style:italic;">Limited public datapoints on file — see Section 10 (Diligence Gaps) for what diligence still needs.</p>';
     } else {
       briefHTML += '<p style="margin:0; font-size:14px; line-height:1.7;">' + (typeof escapeHtml === 'function' ? escapeHtml(c.name) : c.name) + ' — ' + tldrParts.join('; ') + '.</p>';
     }
@@ -2998,7 +2130,10 @@
     if (fundingEntries.length > 0) {
       briefHTML += '<table><tr><th>Date</th><th>Round</th><th>Amount</th><th>Valuation</th><th>Lead</th></tr>';
       fundingEntries.forEach(function(d) {
-        briefHTML += '<tr><td>' + (d.date || 'N/A') + '</td><td>' + (d.round || d.type || 'N/A') + '</td><td>' + (d.amount || 'N/A') + '</td><td>' + (d.valuation || '-') + '</td><td>' + (d.lead || '-') + '</td></tr>';
+        var amount = escapeHtml(d.amount || 'Not given');
+        briefHTML += '<tr><td>' + escapeHtml(d.date || 'Not given') + '</td><td>' + escapeHtml(d.name) + '</td><td>' +
+          (d.url ? '<a href="' + escapeAttr(sanitizeUrl(d.url)) + '" target="_blank" rel="noopener">' + amount + '</a>' : amount) +
+          '</td><td>' + escapeHtml(d.valuation || '-') + '</td><td>' + escapeHtml(d.leads.join(', ') || '-') + '</td></tr>';
       });
       briefHTML += '</table>';
     } else {
@@ -3013,34 +2148,20 @@
 
     // SECTION 3: Government Traction
     briefHTML += '<h2>3. Government Traction</h2>';
-    if (contractor) {
-      briefHTML += '<div class="stat-grid">';
-      briefHTML += '<div class="stat-box"><div class="label">Readiness Score</div><div class="value">' + (contractor.score || 'N/A') + '</div></div>';
-      if (contractor.clearance) briefHTML += '<div class="stat-box"><div class="label">Clearance</div><div class="value">' + contractor.clearance + '</div></div>';
-      if (contractor.cmmc) briefHTML += '<div class="stat-box"><div class="label">CMMC Level</div><div class="value">' + contractor.cmmc + '</div></div>';
-      briefHTML += '</div>';
+    if (govAwards) {
+      briefHTML += '<h3>Federal Contracts</h3>';
+      briefHTML += '<p><strong>' + escapeHtml(govAwards.total) + '</strong> on ' + escapeHtml(govAwards.words) + ' active in the past 12 months' +
+        (govAwards.agencies.length ? ', through the ' + escapeHtml(govAwards.agencies.join(', ')) : '') +
+        '. Prototype agreements and subcontracts are not counted. Source: USAspending.gov' + (govAwards.updated ? ', read ' + escapeHtml(govAwards.updated) : '') + '.</p>';
     }
 
-    if (govContracts.length > 0) {
-      briefHTML += '<h3>Government Contracts (' + govContracts.length + ')</h3>';
-      briefHTML += '<table><tr><th>Agency</th><th>Description</th><th>Value</th><th>Date</th></tr>';
-      govContracts.forEach(function(g) {
-        briefHTML += '<tr><td>' + (g.agency || 'N/A') + '</td><td>' + (g.description || g.title || '-').substring(0, 80) + '</td><td>' + (g.value || g.amount || '-') + '</td><td>' + (g.date || '-') + '</td></tr>';
-      });
-      briefHTML += '</table>';
+    if (grants) {
+      briefHTML += '<h3>Federal Grants</h3>';
+      briefHTML += '<p><strong>' + formatCurrency(grants.total) + '</strong> on ' + grants.count + ' grant' + (grants.count === 1 ? '' : 's') + ' active in the past two years, from the ' + escapeHtml(grants.agencies.join(', ')) + '. Source: USAspending.gov.</p>';
     }
 
-    if (sbirAwards.length > 0) {
-      briefHTML += '<h3>SBIR/STTR Awards (' + sbirAwards.length + ')</h3>';
-      briefHTML += '<table><tr><th>Agency</th><th>Phase</th><th>Topic</th><th>Amount</th></tr>';
-      sbirAwards.forEach(function(s) {
-        briefHTML += '<tr><td>' + (s.agency || 'N/A') + '</td><td>' + (s.phase || '-') + '</td><td>' + (s.topic || s.title || '-').substring(0, 60) + '</td><td>' + (s.amount || '-') + '</td></tr>';
-      });
-      briefHTML += '</table>';
-    }
-
-    if (!govContracts.length && !sbirAwards.length && !contractor) {
-      briefHTML += '<p class="section-note">No government traction data available.</p>';
+    if (!govAwards && !grants) {
+      briefHTML += '<p class="section-note">No federal contracts or grants found for this company.</p>';
     }
 
     // SECTION 4: Technology Assessment
@@ -3048,18 +2169,6 @@
     if (trl) {
       briefHTML += '<p><strong>Technology Readiness Level:</strong> TRL ' + trl + '/9</p>';
     }
-    if (patents) {
-      briefHTML += '<div class="stat-grid">';
-      if (patents.totalPatents != null) briefHTML += '<div class="stat-box"><div class="label">Total Patents</div><div class="value">' + patents.totalPatents + '</div></div>';
-      if (patents.pendingPatents != null) briefHTML += '<div class="stat-box"><div class="label">Pending</div><div class="value">' + patents.pendingPatents + '</div></div>';
-      if (patents.ipMoatScore != null) briefHTML += '<div class="stat-box"><div class="label">IP Moat Score</div><div class="value">' + patents.ipMoatScore + '</div></div>';
-      if (patents.patentVelocity != null) briefHTML += '<div class="stat-box"><div class="label">Patent Velocity</div><div class="value">' + patents.patentVelocity + '/yr</div></div>';
-      briefHTML += '</div>';
-      if (patents.keyAreas && patents.keyAreas.length > 0) {
-        briefHTML += '<h3>Key Patent Areas</h3><p>' + patents.keyAreas.join(', ') + '</p>';
-      }
-    }
-
     if (c.thesisCluster) {
       briefHTML += '<h3>Thesis Cluster</h3><p>' + c.thesisCluster + '</p>';
     }
@@ -3069,33 +2178,10 @@
     if (c.competitors && c.competitors.length > 0) {
       briefHTML += '<h3>Direct Competitors</h3><p>' + c.competitors.join(', ') + '</p>';
     }
-    if (predictive) {
-      briefHTML += '<div class="stat-grid">';
-      if (predictive.maTarget != null) briefHTML += '<div class="stat-box"><div class="label">M&A Target Prob.</div><div class="value">' + predictive.maTarget + '%</div></div>';
-      if (predictive.ipoReadiness != null) briefHTML += '<div class="stat-box"><div class="label">IPO Readiness</div><div class="value">' + predictive.ipoReadiness + '</div></div>';
-      if (predictive.failureRisk != null) briefHTML += '<div class="stat-box"><div class="label">Failure Risk</div><div class="value">' + predictive.failureRisk + '%</div></div>';
-      briefHTML += '</div>';
-    }
 
     // SECTION 6: Team & Network
     briefHTML += '<h2>6. Team & Network</h2>';
     if (c.founder) briefHTML += '<p><strong>Founder(s):</strong> ' + c.founder + '</p>';
-
-    if (founderDna) {
-      briefHTML += '<div class="stat-grid">';
-      if (founderDna.dnaScore != null) briefHTML += '<div class="stat-box"><div class="label">Founder DNA Score</div><div class="value">' + founderDna.dnaScore + '</div></div>';
-      if (founderDna.serialFounder) briefHTML += '<div class="stat-box"><div class="label">Serial Founder</div><div class="value">Yes</div></div>';
-      if (founderDna.mafias && founderDna.mafias.length > 0) briefHTML += '<div class="stat-box"><div class="label">Mafia Network</div><div class="value">' + founderDna.mafias.join(', ') + '</div></div>';
-      briefHTML += '</div>';
-    }
-
-    if (headcount) {
-      briefHTML += '<h3>Headcount</h3>';
-      briefHTML += '<div class="stat-grid">';
-      if (headcount.current != null) briefHTML += '<div class="stat-box"><div class="label">Current</div><div class="value">' + headcount.current + '</div></div>';
-      if (headcount.growth != null) briefHTML += '<div class="stat-box"><div class="label">Growth</div><div class="value">' + headcount.growth + '</div></div>';
-      briefHTML += '</div>';
-    }
 
     // SECTION 7: Risk Assessment
     briefHTML += '<h2>7. Risk Assessment</h2>';
@@ -3106,9 +2192,6 @@
       briefHTML += '<h3>Key Risks</h3><ul>';
       c.risks.forEach(function(r) { briefHTML += '<li>' + r + '</li>'; });
       briefHTML += '</ul>';
-    }
-    if (predictive && predictive.failureRisk != null) {
-      briefHTML += '<p><strong>Quantified Failure Risk:</strong> ' + predictive.failureRisk + '%</p>';
     }
 
     // SECTION 8: ROS Editorial Take
@@ -3135,13 +2218,7 @@
     briefHTML += '<h2>9. Public Market Comparable Set</h2>';
     var pubData = (typeof PUBLIC_MULTIPLES_AUTO !== 'undefined') ? PUBLIC_MULTIPLES_AUTO : null;
     if (pubData && pubData.sectors && c.sector) {
-      // Map the company sector to one of our public-multiples buckets.
-      var sectorKey = (c.sector || '').toLowerCase().replace(/\s+/g,'').replace(/&/g,'');
-      var sectorMatch = pubData.sectors.find(function(s) {
-        var sl = (s.sector || '').toLowerCase();
-        var sLab = (s.sectorLabel || '').toLowerCase().replace(/\s+/g,'').replace(/&/g,'');
-        return sl === sectorKey || sLab.indexOf(sectorKey) >= 0 || sectorKey.indexOf(sl) >= 0;
-      });
+      var sectorMatch = pubData.sectors.find(function(x) { return x.sector === c.sector; });
       if (sectorMatch && sectorMatch.priceToSales && sectorMatch.priceToSales.median != null) {
         briefHTML += '<p style="font-size:13px; color:#333;">Based on <strong>' + sectorMatch.n + '</strong> live public ticker' + (sectorMatch.n === 1 ? '' : 's') + ' in the <strong>' + sectorMatch.sectorLabel + '</strong> sector (Yahoo Finance, last refreshed ' + (pubData.generatedAt || 'today') + '):</p>';
         briefHTML += '<div class="stat-grid">';
@@ -3166,7 +2243,7 @@
     var gaps = [];
     if (!c.totalRaised && fundingEntries.length === 0) gaps.push('Verified total capital raised (only public-source rounds tracked)');
     if (!c.valuation) gaps.push('Latest post-money valuation (no public disclosure on file)');
-    if (!c.employeeCount && (!headcount || headcount.current == null)) gaps.push('Current full-time headcount');
+    if (!c.employeeCount) gaps.push('Current full-time headcount');
     if (!c.revenue && !c.arr) gaps.push('Annual recurring revenue (ARR) / TTM revenue');
     if (!c.grossMargin) gaps.push('Gross margin');
     if (!c.burnRate) gaps.push('Net cash burn rate / runway');
@@ -3175,7 +2252,7 @@
     if (!c.executiveTeam || (Array.isArray(c.executiveTeam) && c.executiveTeam.length === 0)) gaps.push('Full executive team beyond founder');
     if (!c.competitors || c.competitors.length === 0) gaps.push('Direct competitor mapping');
     if (!c.exitTerms) gaps.push('Liquidation preferences / exit terms (cap-table-level detail)');
-    if (govContracts.length === 0) gaps.push('Government contract pipeline / unawarded SBIR submissions');
+    if (!govAwards) gaps.push('Government work: prototype agreements and subcontracts are not in the public file we read');
     if (gaps.length === 0) {
       briefHTML += '<p style="color:#22c55e; font-size:13px;"><strong>✓ Coverage complete:</strong> all standard diligence datapoints are populated for this company.</p>';
     } else {
@@ -3187,14 +2264,11 @@
     // ─── NEW: Source Citations Footer ───
     briefHTML += '<h2>Source Citations</h2>';
     briefHTML += '<p style="font-size:11.5px; color:#666; line-height:1.7;">';
-    briefHTML += 'Funding rounds: <a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany" target="_blank">SEC EDGAR Form D</a>, public press releases, ROS curated dataset. ';
-    briefHTML += 'Government contracts: <a href="https://sam.gov" target="_blank">SAM.gov</a>. ';
-    briefHTML += 'SBIR/STTR awards: <a href="https://www.sbir.gov" target="_blank">SBIR.gov</a>. ';
-    briefHTML += 'Patents: <a href="https://patentsview.org" target="_blank">USPTO PatentsView</a>, <a href="https://patents.google.com" target="_blank">Google Patents</a>. ';
+    briefHTML += 'Funding rounds: company releases, SEC filings and news reports; where we hold the link, it is on the company page. ';
+    briefHTML += 'Federal contracts and research awards: <a href="https://www.usaspending.gov" target="_blank">USAspending.gov</a>. ';
+    briefHTML += 'Patents are not counted here: search <a href="https://patents.google.com/?assignee=' + encodeURIComponent('"' + c.name + '"') + '" target="_blank">Google Patents</a> by owner. ';
     briefHTML += 'Public market multiples: <a href="https://finance.yahoo.com" target="_blank">Yahoo Finance</a>. ';
-    briefHTML += 'News signals: aggregated RSS + ROS proprietary feeds. ';
-    briefHTML += 'All datapoints in this brief are linkable back to their primary source. ';
-    briefHTML += 'For corrections: <a href="https://innovators-league.com/index.html">submit feedback</a>.';
+    briefHTML += 'Scores, readiness levels and the bull and bear cases are our own judgement.';
     briefHTML += '</p>';
 
     // Footer
@@ -3219,57 +2293,39 @@
     if (!card || !container) return;
 
     var events = [];
-    var nameLower = company.name.toLowerCase();
 
     // Gather events from all data sources
     // 1. Funding rounds
-    if (typeof FUNDING_TRACKER !== 'undefined') {
-      FUNDING_TRACKER.filter(function(f) { return f.company === company.name; }).forEach(function(f) {
-        events.push({
-          date: f.date,
-          type: 'funding',
-          icon: '\uD83D\uDCB0',
-          title: escapeHtml((f.stage || f.type || 'Funding') + ' \u2014 ' + (f.amount || 'Undisclosed')),
-          detail: f.investor ? 'Lead: ' + escapeHtml(f.investor) : '',
-          color: '#22c55e'
-        });
+    roundsOf(company).forEach(function(r) {
+      events.push({
+        date: r.date,
+        type: 'funding',
+        icon: '\uD83D\uDCB0',
+        title: escapeHtml(r.name + (r.amount ? ' \u2014 ' + r.amount : '')),
+        detail: r.leads.length ? 'Led by ' + escapeHtml(r.leads.join(', ')) : '',
+        color: '#22c55e',
+        url: r.url
       });
-    }
-
-    // 2. Government contracts
-    if (typeof GOV_CONTRACTS !== 'undefined') {
-      GOV_CONTRACTS.filter(function(c) {
-        var cn = (c.company || '').toLowerCase();
-        return cn === nameLower || nameLower.includes(cn) || cn.includes(nameLower);
-      }).forEach(function(c) {
-        events.push({
-          date: c.date || c.awardDate,
-          type: 'contract',
-          icon: '\uD83C\uDFDB\uFE0F',
-          title: escapeHtml((c.agency || 'Government') + ' Contract'),
-          detail: escapeHtml(c.value || c.description || ''),
-          color: '#3b82f6'
-        });
-      });
-    }
+    });
 
     // 3. SEC filings
     if (typeof SEC_FILINGS_LIVE !== 'undefined') {
-      SEC_FILINGS_LIVE.filter(function(f) { return (f.company || '').toLowerCase().includes(nameLower); }).forEach(function(f) {
+      SEC_FILINGS_LIVE.filter(function(f) { return matchesCompany(f.company, company); }).forEach(function(f) {
         events.push({
-          date: f.date || f.filingDate,
+          date: f.date,
           type: 'sec',
           icon: '\uD83D\uDCC4',
-          title: escapeHtml('SEC Filing: ' + (f.form || f.type || 'Filing')),
-          detail: f.description ? escapeHtml(truncate(f.description, 80)) : '',
-          color: '#f59e0b'
+          title: escapeHtml(filingName(f.form)),
+          detail: 'SEC form ' + escapeHtml(f.form),
+          color: '#f59e0b',
+          url: f.url
         });
       });
     }
 
     // 4. News
     if (typeof NEWS_FEED !== 'undefined') {
-      NEWS_FEED.filter(function(n) { return (n.companies || []).includes(company.name) || (n.headline || '').includes(company.name); }).slice(0, 10).forEach(function(n) {
+      NEWS_FEED.filter(function(n) { return matchesCompany(n.company, company); }).slice(0, 10).forEach(function(n) {
         events.push({
           date: n.date,
           type: 'news',
@@ -3282,54 +2338,22 @@
       });
     }
 
-    // 5. Patent filings
-    if (typeof PATENT_INTEL_AUTO !== 'undefined') {
-      PATENT_INTEL_AUTO.filter(function(p) { return p.company === company.name; }).forEach(function(p) {
-        if (p.latestPatentDate) {
-          events.push({
-            date: p.latestPatentDate,
-            type: 'patent',
-            icon: '\uD83D\uDCDC',
-            title: escapeHtml('Patent Activity \u2014 ' + (p.patentCount || '') + ' patents'),
-            detail: (p.technologyAreas || []).slice(0, 3).map(function(t) { return escapeHtml(t); }).join(', '),
-            color: '#06b6d4'
-          });
-        }
-      });
-    }
-
-    // 6. Product launches
-    if (typeof PRODUCT_LAUNCHES !== 'undefined') {
-      PRODUCT_LAUNCHES.filter(function(p) { return (p.company || '').toLowerCase().includes(nameLower); }).forEach(function(p) {
-        events.push({
-          date: p.date,
-          type: 'product',
-          icon: '\uD83D\uDE80',
-          title: escapeHtml(p.title || 'Product Launch'),
-          detail: p.description ? escapeHtml(truncate(p.description, 80)) : '',
-          color: '#ec4899'
-        });
-      });
-    }
-
-    // 7. Clinical trials
+    // 5. Clinical trials
     if (typeof CLINICAL_TRIALS !== 'undefined') {
-      CLINICAL_TRIALS.filter(function(t) {
-        var text = ((t.sponsor || '') + ' ' + (t.title || '')).toLowerCase();
-        return text.includes(nameLower);
-      }).slice(0, 5).forEach(function(t) {
+      CLINICAL_TRIALS.filter(function(t) { return t.company === company.name; }).slice(0, 5).forEach(function(t) {
         events.push({
           date: t.lastUpdated || t.startDate,
           type: 'trial',
           icon: '\uD83E\uDDEC',
           title: escapeHtml(truncate(t.title || 'Clinical Trial', 80)),
-          detail: escapeHtml((t.status || '').replace(/_/g, ' ') + (t.phase ? ' \u2014 ' + t.phase : '')),
-          color: '#14b8a6'
+          detail: escapeHtml(TRIAL_WORDS[t.status] || ''),
+          color: '#14b8a6',
+          url: t.url
         });
       });
     }
 
-    // 8. Recent events from company data
+    // 6. Recent events from company data
     if (company.recentEvent) {
       events.push({
         date: company.recentEvent.date,
@@ -3364,7 +2388,7 @@
     var activeFilters = new Set(types);
 
     // Render filter chips
-    var typeLabels = { funding: 'Funding', contract: 'Contracts', sec: 'SEC Filings', news: 'News', patent: 'Patents', product: 'Products', trial: 'Trials', event: 'Events' };
+    var typeLabels = { funding: 'Funding', contract: 'Contracts', sec: 'SEC Filings', news: 'News', trial: 'Trials', event: 'Events' };
     filtersContainer.innerHTML = types.map(function(t) {
       return '<button class="timeline-filter-chip active" data-type="' + t + '">' + (typeLabels[t] || t) + '</button>';
     }).join('');

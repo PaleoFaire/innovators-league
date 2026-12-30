@@ -1,30 +1,30 @@
 {
-  "generatedAt": "2026-09-13T13:32:27+00:00",
+  "generatedAt": "2026-12-29T13:17:45+00:00",
   "lookbackDays": 14,
   "sources": [
     {
       "name": "Core Memory (Ashlee Vance)",
       "url": "https://www.corememory.com/feed",
       "totalItems": 20,
-      "recentItems": 7
+      "recentItems": 3
     },
     {
       "name": "Newcomer (Eric Newcomer)",
       "url": "https://www.newcomer.co/feed",
       "totalItems": 20,
-      "recentItems": 6
+      "recentItems": 9
     },
     {
       "name": "Latent Space (swyx)",
       "url": "https://www.latent.space/feed",
       "totalItems": 20,
-      "recentItems": 13
+      "recentItems": 20
     },
     {
       "name": "Construction Physics (Brian Potter)",
       "url": "https://www.construction-physics.com/feed",
       "totalItems": 20,
-      "recentItems": 4
+      "recentItems": 3
     },
     {
       "name": "The Generalist (Mario Gabriele)",
@@ -36,13 +36,19 @@
       "name": "Strange Loop Canon (Rohit Krishnan)",
       "url": "https://www.strangeloopcanon.com/feed",
       "totalItems": 20,
-      "recentItems": 1
+      "recentItems": 0
     },
     {
       "name": "Not Boring (Packy McCormick)",
       "url": "https://www.notboring.co/feed",
       "totalItems": 20,
-      "recentItems": 4
+      "recentItems": 2
+    },
+    {
+      "name": "Asianometry",
+      "url": "https://asianometry.substack.com/feed",
+      "totalItems": 20,
+      "recentItems": 0
     },
     {
       "name": "Bismarck Brief (Samo Burja)",
@@ -53,14 +59,14 @@
     {
       "name": "TechCrunch \u00b7 Venture",
       "url": "https://techcrunch.com/category/venture/feed/",
-      "totalItems": 15,
-      "recentItems": 15
+      "totalItems": 20,
+      "recentItems": 9
     },
     {
       "name": "Rest of World",
       "url": "https://restofworld.org/feed",
       "totalItems": 12,
-      "recentItems": 9
+      "recentItems": 4
     },
     {
       "name": "404 Media",
@@ -78,471 +84,1496 @@
       "name": "Stratechery (Ben Thompson)",
       "url": "https://stratechery.com/feed/",
       "totalItems": 10,
-      "recentItems": 9
+      "recentItems": 6
     },
     {
       "name": "Platformer (Casey Newton)",
       "url": "https://www.platformer.news/rss",
       "totalItems": 15,
-      "recentItems": 4
+      "recentItems": 2
+    },
+    {
+      "name": "Import AI (Jack Clark)",
+      "url": "https://importai.substack.com/feed",
+      "totalItems": 20,
+      "recentItems": 0
     }
   ],
-  "totalRawSignals": 24,
-  "uniqueCandidateCount": 24,
+  "totalRawSignals": 81,
+  "uniqueCandidateCount": 77,
   "candidates": [
     {
-      "name": "MySpace",
-      "totalScore": 11.4,
+      "name": "Databricks",
+      "totalScore": 26.1,
+      "sourceCount": 2,
+      "signals": [
+        {
+          "name": "Databricks",
+          "score": 10.8,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "attles fallout from  cyber attacks  &  China allegations . Sequoia launches a  Stripe-only fund  &  Databricks  raises a fresh $4 billion as private-market giants march ahead. Comparisons with the  do",
+          "source": "Newcomer (Eric Newcomer)",
+          "sourceUrl": "https://www.newcomer.co/feed",
+          "articleTitle": "AI Industry Powers Through Nvidia Scandal Even as the Drama Heats Up",
+          "articleUrl": "https://www.newcomer.co/p/ai-industry-powers-through-nvidia",
+          "articleDate": "Fri, 18 Dec 2026 15:29:54 GMT"
+        },
+        {
+          "name": "Databricks",
+          "score": 15.3,
+          "frontierTechScore": 5,
+          "mentions": 1,
+          "context": "ndroid virtualization ( Grok Build ,  Android ); Nous Research launched Hermes Mobile ( Nous ); and Databricks open-sourced Unity Ontology ( Latent Space ). In robotics, Unitree open-sourced UnifoLM-W",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Live Duplex AI from OpenAI, Google, and Thinking Machines, under minimum wage! Plus: Atlassian CEO pod",
+          "articleUrl": "https://latent.space/p/ainews-gpt-live-1-2/",
+          "articleDate": "Sat, 19 Dec 2026 06:17:33 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Android",
+      "totalScore": 22.95,
       "sourceCount": 1,
       "signals": [
         {
-          "name": "MySpace",
-          "score": 11.4,
+          "name": "Android",
+          "score": 22.95,
+          "frontierTechScore": 4,
+          "mentions": 2,
+          "context": "naged Agents ,  Projects ); Grok Build added macOS cloud agents for Xcode/iOS Simulator plus nested Android virtualization ( Grok Build ,  Android ); Nous Research launched Hermes Mobile ( Nous ); and",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Live Duplex AI from OpenAI, Google, and Thinking Machines, under minimum wage! Plus: Atlassian CEO pod",
+          "articleUrl": "https://latent.space/p/ainews-gpt-live-1-2/",
+          "articleDate": "Sat, 19 Dec 2026 06:17:33 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Developers",
+      "totalScore": 22.1,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Developers",
+          "score": 22.1,
+          "frontierTechScore": 3,
+          "mentions": 2,
+          "context": "@QuixiAI ,  @ivanfioravanti ,  @pupposandro ,  @ThePeterMick .  Licensing and network retaliation:  Developers launched the  MIT + NO CLAUDE  (MITNC)  license (reaching 4,800 GitHub stars in 18 hours)",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Claude Opus 5.6 and Sonnet 5.6 deliver SOTA LLM -and- 10x drop in cost of intelligence, amid #DeClaude controversy",
+          "articleUrl": "https://latent.space/p/ainews-claude-opus-sonnet-5-6/",
+          "articleDate": "Tue, 22 Dec 2026 03:18:21 GMT"
+        }
+      ]
+    },
+    {
+      "name": "GPUs",
+      "totalScore": 20.4,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "GPUs",
+          "score": 20.4,
           "frontierTechScore": 2,
           "mentions": 2,
-          "context": "rom the destruction of the incumbent\u2019s profit pool . Then there\u2019s Facebook, which faced off against MySpace and its 1 million users when it launched in 2004. MySpace is a joke now, but was a rocketshi",
+          "context": " places you can build an AI data center, even if it costs more. Starcloud has already launched test GPUs and solved the two hardest problems, dealing with radiation and getting rid of heat when there\u2019",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "How Y Combinator Reinvented Itself for AI | Jared Friedman, Y Combinator",
+          "articleUrl": "https://latent.space/p/how-y-combinator-reinvented-itself-for-ai-jared-friedman-y-combinator/",
+          "articleDate": "Mon, 21 Dec 2026 19:58:55 GMT"
+        }
+      ]
+    },
+    {
+      "name": "MITNC",
+      "totalScore": 17.85,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "MITNC",
+          "score": 17.85,
+          "frontierTechScore": 3,
+          "mentions": 2,
+          "context": " ,  @ThePeterMick .  Licensing and network retaliation:  Developers launched the  MIT + NO CLAUDE  (MITNC)  license (reaching 4,800 GitHub stars in 18 hours)  @mark_k  and  Robotic , a top Hacker News",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Claude Opus 5.6 and Sonnet 5.6 deliver SOTA LLM -and- 10x drop in cost of intelligence, amid #DeClaude controversy",
+          "articleUrl": "https://latent.space/p/ainews-claude-opus-sonnet-5-6/",
+          "articleDate": "Tue, 22 Dec 2026 03:18:21 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Nous Research",
+      "totalScore": 15.3,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Nous Research",
+          "score": 15.3,
+          "frontierTechScore": 5,
+          "mentions": 1,
+          "context": " cloud agents for Xcode/iOS Simulator plus nested Android virtualization ( Grok Build ,  Android ); Nous Research launched Hermes Mobile ( Nous ); and Databricks open-sourced Unity Ontology ( Latent S",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Live Duplex AI from OpenAI, Google, and Thinking Machines, under minimum wage! Plus: Atlassian CEO pod",
+          "articleUrl": "https://latent.space/p/ainews-gpt-live-1-2/",
+          "articleDate": "Sat, 19 Dec 2026 06:17:33 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Hermes Mobile",
+      "totalScore": 15.3,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Hermes Mobile",
+          "score": 15.3,
+          "frontierTechScore": 5,
+          "mentions": 1,
+          "context": "/iOS Simulator plus nested Android virtualization ( Grok Build ,  Android ); Nous Research launched Hermes Mobile ( Nous ); and Databricks open-sourced Unity Ontology ( Latent Space ). In robotics, Un",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Live Duplex AI from OpenAI, Google, and Thinking Machines, under minimum wage! Plus: Atlassian CEO pod",
+          "articleUrl": "https://latent.space/p/ainews-gpt-live-1-2/",
+          "articleDate": "Sat, 19 Dec 2026 06:17:33 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Nous",
+      "totalScore": 15.3,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Nous",
+          "score": 15.3,
+          "frontierTechScore": 5,
+          "mentions": 1,
+          "context": "lus nested Android virtualization ( Grok Build ,  Android ); Nous Research launched Hermes Mobile ( Nous ); and Databricks open-sourced Unity Ontology ( Latent Space ). In robotics, Unitree open-sourc",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Live Duplex AI from OpenAI, Google, and Thinking Machines, under minimum wage! Plus: Atlassian CEO pod",
+          "articleUrl": "https://latent.space/p/ainews-gpt-live-1-2/",
+          "articleDate": "Sat, 19 Dec 2026 06:17:33 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Goodfire",
+      "totalScore": 13.6,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Goodfire",
+          "score": 13.6,
+          "frontierTechScore": 4,
+          "mentions": 1,
+          "context": "ucture, safety, and agent startups announced large rounds alongside a robotics talent acquisition.  Goodfire ($200M Series C) : Raised to scale mechanistic interpretability and technical alignment ( @",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] GPT-6.3 Unshreds Paper and Shreds Minds",
+          "articleUrl": "https://latent.space/p/ainews-template-substack-style-bd107cc9b44bc123/",
+          "articleDate": "Wed, 16 Dec 2026 05:10:37 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Raised",
+      "totalScore": 13.6,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Raised",
+          "score": 13.6,
+          "frontierTechScore": 4,
+          "mentions": 1,
+          "context": "artups announced large rounds alongside a robotics talent acquisition.  Goodfire ($200M Series C) : Raised to scale mechanistic interpretability and technical alignment ( @eric_ho ).  All Purpose ($18",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] GPT-6.3 Unshreds Paper and Shreds Minds",
+          "articleUrl": "https://latent.space/p/ainews-template-substack-style-bd107cc9b44bc123/",
+          "articleDate": "Wed, 16 Dec 2026 05:10:37 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Unity Ontology",
+      "totalScore": 12.75,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Unity Ontology",
+          "score": 12.75,
+          "frontierTechScore": 6,
+          "mentions": 1,
+          "context": "Grok Build ,  Android ); Nous Research launched Hermes Mobile ( Nous ); and Databricks open-sourced Unity Ontology ( Latent Space ). In robotics, Unitree open-sourced UnifoLM-WBT-Dataset V3.0 (300+ ho",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Live Duplex AI from OpenAI, Google, and Thinking Machines, under minimum wage! Plus: Atlassian CEO pod",
+          "articleUrl": "https://latent.space/p/ainews-gpt-live-1-2/",
+          "articleDate": "Sat, 19 Dec 2026 06:17:33 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Latent Space",
+      "totalScore": 12.75,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Latent Space",
+          "score": 12.75,
+          "frontierTechScore": 6,
+          "mentions": 1,
+          "context": "roid ); Nous Research launched Hermes Mobile ( Nous ); and Databricks open-sourced Unity Ontology ( Latent Space ). In robotics, Unitree open-sourced UnifoLM-WBT-Dataset V3.0 (300+ hours, 25,760 G1 hu",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Live Duplex AI from OpenAI, Google, and Thinking Machines, under minimum wage! Plus: Atlassian CEO pod",
+          "articleUrl": "https://latent.space/p/ainews-gpt-live-1-2/",
+          "articleDate": "Sat, 19 Dec 2026 06:17:33 GMT"
+        }
+      ]
+    },
+    {
+      "name": "World Labs",
+      "totalScore": 11.9,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "World Labs",
+          "score": 11.9,
+          "frontierTechScore": 2,
+          "mentions": 2,
+          "context": "teractive worlds.   One of the biggest deals in the space this year was  AMD's $8.2B acquisition of World Labs .  Founded by computer vision researchers including ImageNet creator Fei-Fei Li, World La",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "AI Media in 2026: The Rise of AI Entertainment and Interactive Worlds",
+          "articleUrl": "https://latent.space/p/ai-media-2026/",
+          "articleDate": "Mon, 28 Dec 2026 15:00:00 GMT"
+        }
+      ]
+    },
+    {
+      "name": "LiDAR",
+      "totalScore": 11.9,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "LiDAR",
+          "score": 11.9,
+          "frontierTechScore": 3,
+          "mentions": 1,
+          "context": "depth/scale signal to improve or constrain the reconstruction.   A commenter raised whether  iPhone LiDAR  could be integrated to improve room reconstruction accuracy, suggesting a sensor-fusion path ",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Gemini Titanium: frontier blue/red team cybersecurity",
+          "articleUrl": "https://latent.space/p/ainews-gemini-titanium-frontier-blue-red-team-cybersecurity/",
+          "articleDate": "Thu, 17 Dec 2026 08:45:17 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Black Forest Labs",
+      "totalScore": 10.2,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Black Forest Labs",
+          "score": 10.2,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "flare's Clef 2 decision model arrived on Ollama Cloud ( Ollama ).  Video generation and upscaling : Black Forest Labs launched FLUX Video Upscaler V2 (480p-to-4K in one pass, clips up to 60s, up to 2x",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] The $100M market for your company's data",
+          "articleUrl": "https://latent.space/p/ainews-openhands-micro1/",
+          "articleDate": "Wed, 23 Dec 2026 07:44:11 GMT"
+        }
+      ]
+    },
+    {
+      "name": "While",
+      "totalScore": 10.2,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "While",
+          "score": 10.2,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": " cues in 3D worlds, games, and video ( @OpenAIDevs ,  @OpenAIDevs ).  Hardware and demo reactions : While several builders praised GPT-Ada's 3D/code generation, one hands-on reviewer called its 2GB Un",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Agent Oversight at OpenAI (EIM-1), Anthropic and Thinking Machines",
+          "articleUrl": "https://latent.space/p/ainews-agent-oversight/",
+          "articleDate": "Thu, 24 Dec 2026 08:09:05 GMT"
+        }
+      ]
+    },
+    {
+      "name": "GPT-Ada",
+      "totalScore": 10.2,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "GPT-Ada",
+          "score": 10.2,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "video ( @OpenAIDevs ,  @OpenAIDevs ).  Hardware and demo reactions : While several builders praised GPT-Ada's 3D/code generation, one hands-on reviewer called its 2GB Unreal Engine demo underwhelming;",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Agent Oversight at OpenAI (EIM-1), Anthropic and Thinking Machines",
+          "articleUrl": "https://latent.space/p/ainews-agent-oversight/",
+          "articleDate": "Thu, 24 Dec 2026 08:09:05 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Reviewers",
+      "totalScore": 10.2,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Reviewers",
+          "score": 10.2,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "ite spanning DNA to tissue ( @WeiminWu1199089 ).  INTACT-zero scrutiny and Figure's 400-robot lab : Reviewers praised the 5 ms RTX 5060 inference of  @DavidSunok47 's 18M sim-to-real INTACT-zero robot",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Agent Oversight at OpenAI (EIM-1), Anthropic and Thinking Machines",
+          "articleUrl": "https://latent.space/p/ainews-agent-oversight/",
+          "articleDate": "Thu, 24 Dec 2026 08:09:05 GMT"
+        }
+      ]
+    },
+    {
+      "name": "RTX",
+      "totalScore": 10.2,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "RTX",
+          "score": 10.2,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "( @WeiminWu1199089 ).  INTACT-zero scrutiny and Figure's 400-robot lab : Reviewers praised the 5 ms RTX 5060 inference of  @DavidSunok47 's 18M sim-to-real INTACT-zero robot demos but flagged the lack",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Agent Oversight at OpenAI (EIM-1), Anthropic and Thinking Machines",
+          "articleUrl": "https://latent.space/p/ainews-agent-oversight/",
+          "articleDate": "Thu, 24 Dec 2026 08:09:05 GMT"
+        }
+      ]
+    },
+    {
+      "name": "FLUX Video Upscaler",
+      "totalScore": 10.2,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "FLUX Video Upscaler",
+          "score": 10.2,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "el arrived on Ollama Cloud ( Ollama ).  Video generation and upscaling : Black Forest Labs launched FLUX Video Upscaler V2 (480p-to-4K in one pass, clips up to 60s, up to 2x faster in Precise mode at ",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] The $100M market for your company's data",
+          "articleUrl": "https://latent.space/p/ainews-openhands-micro1/",
+          "articleDate": "Wed, 23 Dec 2026 07:44:11 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Cubicle",
+      "totalScore": 10.2,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Cubicle",
+          "score": 10.2,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "d native Fireworks Nexus and Cubicle VM sandbox support ( architecture review ,  Fireworks Nexus ,  Cubicle ). Cognition launched Devin for iOS with native CallKit voice calls ( Cognition ,  CallKit )",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] The $100M market for your company's data",
+          "articleUrl": "https://latent.space/p/ainews-openhands-micro1/",
+          "articleDate": "Wed, 23 Dec 2026 07:44:11 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Cognition",
+      "totalScore": 10.2,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Cognition",
+          "score": 10.2,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "reworks Nexus and Cubicle VM sandbox support ( architecture review ,  Fireworks Nexus ,  Cubicle ). Cognition launched Devin for iOS with native CallKit voice calls ( Cognition ,  CallKit ), Perplexit",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] The $100M market for your company's data",
+          "articleUrl": "https://latent.space/p/ainews-openhands-micro1/",
+          "articleDate": "Wed, 23 Dec 2026 07:44:11 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Devin",
+      "totalScore": 10.2,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Devin",
+          "score": 10.2,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "ubicle VM sandbox support ( architecture review ,  Fireworks Nexus ,  Cubicle ). Cognition launched Devin for iOS with native CallKit voice calls ( Cognition ,  CallKit ), Perplexity Computer added Mo",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] The $100M market for your company's data",
+          "articleUrl": "https://latent.space/p/ainews-openhands-micro1/",
+          "articleDate": "Wed, 23 Dec 2026 07:44:11 GMT"
+        }
+      ]
+    },
+    {
+      "name": "CallKit",
+      "totalScore": 10.2,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "CallKit",
+          "score": 10.2,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "( architecture review ,  Fireworks Nexus ,  Cubicle ). Cognition launched Devin for iOS with native CallKit voice calls ( Cognition ,  CallKit ), Perplexity Computer added Modal-powered on-demand clou",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] The $100M market for your company's data",
+          "articleUrl": "https://latent.space/p/ainews-openhands-micro1/",
+          "articleDate": "Wed, 23 Dec 2026 07:44:11 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Instinct",
+      "totalScore": 10.2,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Instinct",
+          "score": 10.2,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "v ,  @gneubig ;  Factory  acquired  AutoComputer  for on-prem cyber defense models  @matanSF ; and  Instinct  launched the first official Amazon shopping integration for a third-party personal assista",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Claude Opus 5.6 and Sonnet 5.6 deliver SOTA LLM -and- 10x drop in cost of intelligence, amid #DeClaude controversy",
+          "articleUrl": "https://latent.space/p/ainews-claude-opus-sonnet-5-6/",
+          "articleDate": "Tue, 22 Dec 2026 03:18:21 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Activity",
+      "totalScore": 10.2,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Activity",
+          "score": 10.2,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "nse and Anthropic Research Backlash Over 550 Github repos adopted MITNC license in under 17 hours  (Activity: 2250):  Developers launched  MITNC-1.0 , a \u201cMIT + NO CLAUDE\u201d license that preserves MIT-li",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Claude Opus 5.6 and Sonnet 5.6 deliver SOTA LLM -and- 10x drop in cost of intelligence, amid #DeClaude controversy",
+          "articleUrl": "https://latent.space/p/ainews-claude-opus-sonnet-5-6/",
+          "articleDate": "Tue, 22 Dec 2026 03:18:21 GMT"
+        }
+      ]
+    },
+    {
+      "name": "LlamaIndex",
+      "totalScore": 10.2,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "LlamaIndex",
+          "score": 10.2,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "Video and Meta's Muse Video 2 tied for #1 on the Multimodal-to-Video Arena ( Intelligence_ai ); and LlamaIndex launched OCRia-1.7 for multilingual handwriting and scans ( Jerry Liu ). Separately, unco",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Live Duplex AI from OpenAI, Google, and Thinking Machines, under minimum wage! Plus: Atlassian CEO pod",
+          "articleUrl": "https://latent.space/p/ainews-gpt-live-1-2/",
+          "articleDate": "Sat, 19 Dec 2026 06:17:33 GMT"
+        }
+      ]
+    },
+    {
+      "name": "OCRia",
+      "totalScore": 10.2,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "OCRia",
+          "score": 10.2,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "e Video 2 tied for #1 on the Multimodal-to-Video Arena ( Intelligence_ai ); and LlamaIndex launched OCRia-1.7 for multilingual handwriting and scans ( Jerry Liu ). Separately, unconfirmed reports note",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Live Duplex AI from OpenAI, Google, and Thinking Machines, under minimum wage! Plus: Atlassian CEO pod",
+          "articleUrl": "https://latent.space/p/ainews-gpt-live-1-2/",
+          "articleDate": "Sat, 19 Dec 2026 06:17:33 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Vals",
+      "totalScore": 10.2,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Vals",
+          "score": 10.2,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "%) and Legal Research Bench v2 (66.8%) ahead of Gemini 4 Neon and Carbon ( @ValsAI ), while Harvey, Vals, and Artificial Analysis launched  LAB 2.0  (generative-reward-graded long-horizon legal tasks,",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Claude Conjectures \u2014 up to $100M to test hypotheses from 2.3 million AI-generated leads",
+          "articleUrl": "https://latent.space/p/ainews-claude-conjectures/",
+          "articleDate": "Fri, 18 Dec 2026 03:39:31 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Artificial Analysis",
+      "totalScore": 10.2,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Artificial Analysis",
+          "score": 10.2,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "al Research Bench v2 (66.8%) ahead of Gemini 4 Neon and Carbon ( @ValsAI ), while Harvey, Vals, and Artificial Analysis launched  LAB 2.0  (generative-reward-graded long-horizon legal tasks, where top",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Claude Conjectures \u2014 up to $100M to test hypotheses from 2.3 million AI-generated leads",
+          "articleUrl": "https://latent.space/p/ainews-claude-conjectures/",
+          "articleDate": "Fri, 18 Dec 2026 03:39:31 GMT"
+        }
+      ]
+    },
+    {
+      "name": "LAB",
+      "totalScore": 10.2,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "LAB",
+          "score": 10.2,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "head of Gemini 4 Neon and Carbon ( @ValsAI ), while Harvey, Vals, and Artificial Analysis launched  LAB 2.0  (generative-reward-graded long-horizon legal tasks, where top models pass lawyer-usability ",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Claude Conjectures \u2014 up to $100M to test hypotheses from 2.3 million AI-generated leads",
+          "articleUrl": "https://latent.space/p/ainews-claude-conjectures/",
+          "articleDate": "Fri, 18 Dec 2026 03:39:31 GMT"
+        }
+      ]
+    },
+    {
+      "name": "T2I",
+      "totalScore": 10.2,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "T2I",
+          "score": 10.2,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "  Intelligence AI ). Muse Image 2 reshapes the Image Arena Pareto frontier (#4 Multi Image Edit, #7 T2I) ( Arena ). Early creators praised seamless shot extension and in-frame text but flagged the 720",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Gemini Titanium: frontier blue/red team cybersecurity",
+          "articleUrl": "https://latent.space/p/ainews-gemini-titanium-frontier-blue-red-team-cybersecurity/",
+          "articleDate": "Thu, 17 Dec 2026 08:45:17 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Arena",
+      "totalScore": 10.2,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Arena",
+          "score": 10.2,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "ligence AI ). Muse Image 2 reshapes the Image Arena Pareto frontier (#4 Multi Image Edit, #7 T2I) ( Arena ). Early creators praised seamless shot extension and in-frame text but flagged the 720p ceili",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Gemini Titanium: frontier blue/red team cybersecurity",
+          "articleUrl": "https://latent.space/p/ainews-gemini-titanium-frontier-blue-red-team-cybersecurity/",
+          "articleDate": "Thu, 17 Dec 2026 08:45:17 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Early",
+      "totalScore": 10.2,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Early",
+          "score": 10.2,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "I ). Muse Image 2 reshapes the Image Arena Pareto frontier (#4 Multi Image Edit, #7 T2I) ( Arena ). Early creators praised seamless shot extension and in-frame text but flagged the 720p ceiling and me",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Gemini Titanium: frontier blue/red team cybersecurity",
+          "articleUrl": "https://latent.space/p/ainews-gemini-titanium-frontier-blue-red-team-cybersecurity/",
+          "articleDate": "Thu, 17 Dec 2026 08:45:17 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Dedalus Labs",
+      "totalScore": 10.2,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Dedalus Labs",
+          "score": 10.2,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "rtnered with CrowdStrike to run Falcon sensors inside its SPACE sandboxes (millions spun up daily), Dedalus Labs launched Dedalus Machines after zero-escape VM pentesting by Thoughtful Lab, and SkyPil",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Gemini Titanium: frontier blue/red team cybersecurity",
+          "articleUrl": "https://latent.space/p/ainews-gemini-titanium-frontier-blue-red-team-cybersecurity/",
+          "articleDate": "Thu, 17 Dec 2026 08:45:17 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Dedalus Machines",
+      "totalScore": 10.2,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Dedalus Machines",
+          "score": 10.2,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "ke to run Falcon sensors inside its SPACE sandboxes (millions spun up daily), Dedalus Labs launched Dedalus Machines after zero-escape VM pentesting by Thoughtful Lab, and SkyPilot open-sourced unpriv",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Gemini Titanium: frontier blue/red team cybersecurity",
+          "articleUrl": "https://latent.space/p/ainews-gemini-titanium-frontier-blue-red-team-cybersecurity/",
+          "articleDate": "Thu, 17 Dec 2026 08:45:17 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Stable Diffusion",
+      "totalScore": 9.35,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Stable Diffusion",
+          "score": 9.35,
+          "frontierTechScore": 4,
+          "mentions": 1,
+          "context": "ion models as backbones for robotic control.  Black Forest Labs, founded by the researchers behind  Stable Diffusion , expanded from image generation into video and audio with  FLUX 3  in July. Alongs",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "AI Media in 2026: The Rise of AI Entertainment and Interactive Worlds",
+          "articleUrl": "https://latent.space/p/ai-media-2026/",
+          "articleDate": "Mon, 28 Dec 2026 15:00:00 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Grok Build",
+      "totalScore": 9.35,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Grok Build",
+          "score": 9.35,
+          "frontierTechScore": 4,
+          "mentions": 1,
+          "context": "); Grok Build added macOS cloud agents for Xcode/iOS Simulator plus nested Android virtualization ( Grok Build ,  Android ); Nous Research launched Hermes Mobile ( Nous ); and Databricks open-sourced ",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Live Duplex AI from OpenAI, Google, and Thinking Machines, under minimum wage! Plus: Atlassian CEO pod",
+          "articleUrl": "https://latent.space/p/ainews-gpt-live-1-2/",
+          "articleDate": "Sat, 19 Dec 2026 06:17:33 GMT"
+        }
+      ]
+    },
+    {
+      "name": "America",
+      "totalScore": 7.2,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "America",
+          "score": 7.2,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "which I  wrote about here  and which makes motors and actuators for drones and robots right here in America, raised an $80 million Series A co-led by a16z and Lightspeed. Already, Westmag is \u201cprofitab",
           "source": "Not Boring (Packy McCormick)",
           "sourceUrl": "https://www.notboring.co/feed",
-          "articleTitle": "An Ode to Counter-Positioning",
-          "articleUrl": "https://www.notboring.co/p/an-ode-to-counter-positioning",
-          "articleDate": "Thu, 10 Sep 2026 12:45:19 GMT"
+          "articleTitle": "Weekly Dose of Optimism #224",
+          "articleUrl": "https://www.notboring.co/p/weekly-dose-of-optimism-224",
+          "articleDate": "Fri, 18 Dec 2026 13:55:05 GMT"
         }
       ]
     },
     {
-      "name": "H3 Max Director",
-      "totalScore": 10.2,
+      "name": "AlphaGo",
+      "totalScore": 6.3,
       "sourceCount": 1,
       "signals": [
         {
-          "name": "H3 Max Director",
-          "score": 10.2,
+          "name": "AlphaGo",
+          "score": 6.3,
           "frontierTechScore": 2,
           "mentions": 1,
-          "context": "ate persistent world state from changing state via  @c_valenzuelab  and  @agermanidis fal launched  H3 Max Director , a continuous real-time action-controlled long-form video model/API, with initial  ",
-          "source": "Latent Space (swyx)",
-          "sourceUrl": "https://www.latent.space/feed",
-          "articleTitle": "[AINews] GPT-6 Astra: OpenAI\u2019s biggest LLM launch of all time",
-          "articleUrl": "https://www.latent.space/p/ainews-gpt-6-astra-openais-biggest",
-          "articleDate": "Fri, 04 Sep 2026 05:18:11 GMT"
+          "context": "ligence raised a $1.1 billion  seed round  in April, although it hasn't released anything publicly. AlphaGo co-creator  Thore Graepel  also started his own  local lab  focused on reasoning. Enthusiasm",
+          "source": "Newcomer (Eric Newcomer)",
+          "sourceUrl": "https://www.newcomer.co/feed",
+          "articleTitle": "2026 YEAR IN REVIEW: Top Ten Things to Know About European Tech & VC",
+          "articleUrl": "https://www.newcomer.co/p/2026-year-in-review-top-ten-things",
+          "articleDate": "Wed, 23 Dec 2026 15:43:57 GMT"
         }
       ]
     },
     {
-      "name": "After",
-      "totalScore": 10.2,
+      "name": "Roche",
+      "totalScore": 6.3,
       "sourceCount": 1,
       "signals": [
         {
-          "name": "After",
-          "score": 10.2,
+          "name": "Roche",
+          "score": 6.3,
           "frontierTechScore": 2,
           "mentions": 1,
-          "context": " Max Director , an autoregressive continuous version of H3 Max with  up to two minutes of context . After a brief pause,  fal relaunched it  with  LLM-generated prompts  that viewers can upvote. In pa",
-          "source": "Latent Space (swyx)",
-          "sourceUrl": "https://www.latent.space/feed",
-          "articleTitle": "[AINews] Fal\u2019s H3 Max Live breaks the infinite videogen barrier",
-          "articleUrl": "https://www.latent.space/p/ainews-fals-h3-max-live-breaks-the",
-          "articleDate": "Tue, 01 Sep 2026 04:36:54 GMT"
+          "context": "y pre-revenue, no partnerships\u201d last year, it has since nabbed seven partnerships with the likes of Roche,  Pfizer, and Eli Lilly . Elena Viboch , who co-led the firm\u2019s Series B for General Catalyst, ",
+          "source": "Newcomer (Eric Newcomer)",
+          "sourceUrl": "https://www.newcomer.co/feed",
+          "articleTitle": "Drug Discovery Startups Aim to Show How AI Can Save Lives. Expectations & Valuations Are Sky-High.",
+          "articleUrl": "https://www.newcomer.co/p/drug-discovery-startups-aim-to-show",
+          "articleDate": "Mon, 21 Dec 2026 22:03:45 GMT"
         }
       ]
     },
     {
-      "name": "Reference",
-      "totalScore": 10.2,
+      "name": "Pfizer",
+      "totalScore": 6.3,
       "sourceCount": 1,
       "signals": [
         {
-          "name": "Reference",
-          "score": 10.2,
+          "name": "Pfizer",
+          "score": 6.3,
           "frontierTechScore": 2,
           "mentions": 1,
-          "context": "elaunched it  with  LLM-generated prompts  that viewers can upvote. In parallel, fal also launched  Reference-to-Video  for  MiniMax H3 Max , reporting  up to real-time factor 1  at 768p in  early pre",
+          "context": "venue, no partnerships\u201d last year, it has since nabbed seven partnerships with the likes of Roche,  Pfizer, and Eli Lilly . Elena Viboch , who co-led the firm\u2019s Series B for General Catalyst, told  Ne",
+          "source": "Newcomer (Eric Newcomer)",
+          "sourceUrl": "https://www.newcomer.co/feed",
+          "articleTitle": "Drug Discovery Startups Aim to Show How AI Can Save Lives. Expectations & Valuations Are Sky-High.",
+          "articleUrl": "https://www.newcomer.co/p/drug-discovery-startups-aim-to-show",
+          "articleDate": "Mon, 21 Dec 2026 22:03:45 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Eli Lilly",
+      "totalScore": 6.3,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Eli Lilly",
+          "score": 6.3,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "rtnerships\u201d last year, it has since nabbed seven partnerships with the likes of Roche,  Pfizer, and Eli Lilly . Elena Viboch , who co-led the firm\u2019s Series B for General Catalyst, told  Newcomer  that",
+          "source": "Newcomer (Eric Newcomer)",
+          "sourceUrl": "https://www.newcomer.co/feed",
+          "articleTitle": "Drug Discovery Startups Aim to Show How AI Can Save Lives. Expectations & Valuations Are Sky-High.",
+          "articleUrl": "https://www.newcomer.co/p/drug-discovery-startups-aim-to-show",
+          "articleDate": "Mon, 21 Dec 2026 22:03:45 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Elena Viboch",
+      "totalScore": 6.3,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Elena Viboch",
+          "score": 6.3,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "last year, it has since nabbed seven partnerships with the likes of Roche,  Pfizer, and Eli Lilly . Elena Viboch , who co-led the firm\u2019s Series B for General Catalyst, told  Newcomer  that \u201cTwo things",
+          "source": "Newcomer (Eric Newcomer)",
+          "sourceUrl": "https://www.newcomer.co/feed",
+          "articleTitle": "Drug Discovery Startups Aim to Show How AI Can Save Lives. Expectations & Valuations Are Sky-High.",
+          "articleUrl": "https://www.newcomer.co/p/drug-discovery-startups-aim-to-show",
+          "articleDate": "Mon, 21 Dec 2026 22:03:45 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Comparisons",
+      "totalScore": 6.3,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Comparisons",
+          "score": 6.3,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "a  Stripe-only fund  &  Databricks  raises a fresh $4 billion as private-market giants march ahead. Comparisons with the  dot-com era  show AI companies growing much faster with fewer people.  Ramp, P",
+          "source": "Newcomer (Eric Newcomer)",
+          "sourceUrl": "https://www.newcomer.co/feed",
+          "articleTitle": "AI Industry Powers Through Nvidia Scandal Even as the Drama Heats Up",
+          "articleUrl": "https://www.newcomer.co/p/ai-industry-powers-through-nvidia",
+          "articleDate": "Fri, 18 Dec 2026 15:29:54 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Founded",
+      "totalScore": 5.95,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Founded",
+          "score": 5.95,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "ds.   One of the biggest deals in the space this year was  AMD's $8.2B acquisition of World Labs .  Founded by computer vision researchers including ImageNet creator Fei-Fei Li, World Labs introduced ",
           "source": "Latent Space (swyx)",
           "sourceUrl": "https://www.latent.space/feed",
-          "articleTitle": "[AINews] Fal\u2019s H3 Max Live breaks the infinite videogen barrier",
-          "articleUrl": "https://www.latent.space/p/ainews-fals-h3-max-live-breaks-the",
-          "articleDate": "Tue, 01 Sep 2026 04:36:54 GMT"
+          "articleTitle": "AI Media in 2026: The Rise of AI Entertainment and Interactive Worlds",
+          "articleUrl": "https://latent.space/p/ai-media-2026/",
+          "articleDate": "Mon, 28 Dec 2026 15:00:00 GMT"
+        }
+      ]
+    },
+    {
+      "name": "ImageNet",
+      "totalScore": 5.95,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "ImageNet",
+          "score": 5.95,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "year was  AMD's $8.2B acquisition of World Labs .  Founded by computer vision researchers including ImageNet creator Fei-Fei Li, World Labs introduced  Atlas  in September,  a multimodal autoregressiv",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "AI Media in 2026: The Rise of AI Entertainment and Interactive Worlds",
+          "articleUrl": "https://latent.space/p/ai-media-2026/",
+          "articleDate": "Mon, 28 Dec 2026 15:00:00 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Fei-Fei Li",
+      "totalScore": 5.95,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Fei-Fei Li",
+          "score": 5.95,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "8.2B acquisition of World Labs .  Founded by computer vision researchers including ImageNet creator Fei-Fei Li, World Labs introduced  Atlas  in September,  a multimodal autoregressive diffusion model",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "AI Media in 2026: The Rise of AI Entertainment and Interactive Worlds",
+          "articleUrl": "https://latent.space/p/ai-media-2026/",
+          "articleDate": "Mon, 28 Dec 2026 15:00:00 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Hardware",
+      "totalScore": 5.95,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Hardware",
+          "score": 5.95,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "syncs audio directly to visual cues in 3D worlds, games, and video ( @OpenAIDevs ,  @OpenAIDevs ).  Hardware and demo reactions : While several builders praised GPT-Ada's 3D/code generation, one hands",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Agent Oversight at OpenAI (EIM-1), Anthropic and Thinking Machines",
+          "articleUrl": "https://latent.space/p/ainews-agent-oversight/",
+          "articleDate": "Thu, 24 Dec 2026 08:09:05 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Unreal Engine",
+      "totalScore": 5.95,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Unreal Engine",
+          "score": 5.95,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": ": While several builders praised GPT-Ada's 3D/code generation, one hands-on reviewer called its 2GB Unreal Engine demo underwhelming; separately, semiconductor analysis noted SNPS dropped 10% after GP",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Agent Oversight at OpenAI (EIM-1), Anthropic and Thinking Machines",
+          "articleUrl": "https://latent.space/p/ainews-agent-oversight/",
+          "articleDate": "Thu, 24 Dec 2026 08:09:05 GMT"
+        }
+      ]
+    },
+    {
+      "name": "INTACT",
+      "totalScore": 5.95,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "INTACT",
+          "score": 5.95,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "0 ), alongside an open-source life-science JEPA suite spanning DNA to tissue ( @WeiminWu1199089 ).  INTACT-zero scrutiny and Figure's 400-robot lab : Reviewers praised the 5 ms RTX 5060 inference of  ",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Agent Oversight at OpenAI (EIM-1), Anthropic and Thinking Machines",
+          "articleUrl": "https://latent.space/p/ainews-agent-oversight/",
+          "articleDate": "Thu, 24 Dec 2026 08:09:05 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Figure",
+      "totalScore": 5.95,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Figure",
+          "score": 5.95,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "urce life-science JEPA suite spanning DNA to tissue ( @WeiminWu1199089 ).  INTACT-zero scrutiny and Figure's 400-robot lab : Reviewers praised the 5 ms RTX 5060 inference of  @DavidSunok47 's 18M sim-",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Agent Oversight at OpenAI (EIM-1), Anthropic and Thinking Machines",
+          "articleUrl": "https://latent.space/p/ainews-agent-oversight/",
+          "articleDate": "Thu, 24 Dec 2026 08:09:05 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Ollama",
+      "totalScore": 5.95,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Ollama",
+          "score": 5.95,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "d 1/29th the cost of #2) ( Actively ); Cloudflare's Clef 2 decision model arrived on Ollama Cloud ( Ollama ).  Video generation and upscaling : Black Forest Labs launched FLUX Video Upscaler V2 (480p-",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] The $100M market for your company's data",
+          "articleUrl": "https://latent.space/p/ainews-openhands-micro1/",
+          "articleDate": "Wed, 23 Dec 2026 07:44:11 GMT"
         }
       ]
     },
     {
       "name": "Video",
-      "totalScore": 10.2,
+      "totalScore": 5.95,
       "sourceCount": 1,
       "signals": [
         {
           "name": "Video",
-          "score": 10.2,
+          "score": 5.95,
           "frontierTechScore": 2,
           "mentions": 1,
-          "context": " with  LLM-generated prompts  that viewers can upvote. In parallel, fal also launched  Reference-to-Video  for  MiniMax H3 Max , reporting  up to real-time factor 1  at 768p in  early preview . LeVJEP",
+          "context": "e cost of #2) ( Actively ); Cloudflare's Clef 2 decision model arrived on Ollama Cloud ( Ollama ).  Video generation and upscaling : Black Forest Labs launched FLUX Video Upscaler V2 (480p-to-4K in on",
           "source": "Latent Space (swyx)",
           "sourceUrl": "https://www.latent.space/feed",
-          "articleTitle": "[AINews] Fal\u2019s H3 Max Live breaks the infinite videogen barrier",
-          "articleUrl": "https://www.latent.space/p/ainews-fals-h3-max-live-breaks-the",
-          "articleDate": "Tue, 01 Sep 2026 04:36:54 GMT"
+          "articleTitle": "[AINews] The $100M market for your company's data",
+          "articleUrl": "https://latent.space/p/ainews-openhands-micro1/",
+          "articleDate": "Wed, 23 Dec 2026 07:44:11 GMT"
         }
       ]
     },
     {
-      "name": "MiniMax H3 Max",
-      "totalScore": 10.2,
+      "name": "Fireworks Nexus",
+      "totalScore": 5.95,
       "sourceCount": 1,
       "signals": [
         {
-          "name": "MiniMax H3 Max",
-          "score": 10.2,
+          "name": "Fireworks Nexus",
+          "score": 5.95,
           "frontierTechScore": 2,
           "mentions": 1,
-          "context": "enerated prompts  that viewers can upvote. In parallel, fal also launched  Reference-to-Video  for  MiniMax H3 Max , reporting  up to real-time factor 1  at 768p in  early preview . LeVJEPA presents a",
+          "context": "-UI workspace gained native Fireworks Nexus and Cubicle VM sandbox support ( architecture review ,  Fireworks Nexus ,  Cubicle ). Cognition launched Devin for iOS with native CallKit voice calls ( Cog",
           "source": "Latent Space (swyx)",
           "sourceUrl": "https://www.latent.space/feed",
-          "articleTitle": "[AINews] Fal\u2019s H3 Max Live breaks the infinite videogen barrier",
-          "articleUrl": "https://www.latent.space/p/ainews-fals-h3-max-live-breaks-the",
-          "articleDate": "Tue, 01 Sep 2026 04:36:54 GMT"
+          "articleTitle": "[AINews] The $100M market for your company's data",
+          "articleUrl": "https://latent.space/p/ainews-openhands-micro1/",
+          "articleDate": "Wed, 23 Dec 2026 07:44:11 GMT"
         }
       ]
     },
     {
-      "name": "Bluecore Energy",
-      "totalScore": 9.5,
+      "name": "ThePeterMick",
+      "totalScore": 5.95,
       "sourceCount": 1,
       "signals": [
         {
-          "name": "Bluecore Energy",
-          "score": 9.5,
+          "name": "ThePeterMick",
+          "score": 5.95,
           "frontierTechScore": 2,
-          "mentions": 2,
-          "context": "Nuclear startup Bluecore Energy raises $50M seed round, just two months after launch\nBluecore Energy announced Tuesd",
-          "source": "TechCrunch \u00b7 Venture",
-          "sourceUrl": "https://techcrunch.com/category/venture/feed/",
-          "articleTitle": "Nuclear startup Bluecore Energy raises $50M seed round, just two months after launch",
-          "articleUrl": "https://techcrunch.com/2026/09/08/nuclear-startup-bluecore-energy-raises-50m-seed-round-just-two-months-after-launch/",
-          "articleDate": "Tue, 08 Sep 2026 14:10:17 +0000"
+          "mentions": 1,
+          "context": "e-subscribe despite 5.6\u2019s benchmarks  @johnennis ,  @QuixiAI ,  @ivanfioravanti ,  @pupposandro ,  @ThePeterMick .  Licensing and network retaliation:  Developers launched the  MIT + NO CLAUDE  (MITNC",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Claude Opus 5.6 and Sonnet 5.6 deliver SOTA LLM -and- 10x drop in cost of intelligence, amid #DeClaude controversy",
+          "articleUrl": "https://latent.space/p/ainews-claude-opus-sonnet-5-6/",
+          "articleDate": "Tue, 22 Dec 2026 03:18:21 GMT"
         }
       ]
     },
     {
-      "name": "Roughly",
-      "totalScore": 7.2,
+      "name": "Licensing",
+      "totalScore": 5.95,
       "sourceCount": 1,
       "signals": [
         {
-          "name": "Roughly",
-          "score": 7.2,
-          "frontierTechScore": 3,
+          "name": "Licensing",
+          "score": 5.95,
+          "frontierTechScore": 2,
           "mentions": 1,
-          "context": " are leveraging modern AI technology and are getting traction and raising large amounts of funding. Roughly half of the VC funding for construction robot startups has gone to companies founded post-20",
-          "source": "Construction Physics (Brian Potter)",
-          "sourceUrl": "https://www.construction-physics.com/feed",
-          "articleTitle": "Where Has Construction Automation Been Successful?",
-          "articleUrl": "https://www.construction-physics.com/p/where-has-construction-automation",
-          "articleDate": "Fri, 11 Sep 2026 12:04:09 GMT"
+          "context": "ite 5.6\u2019s benchmarks  @johnennis ,  @QuixiAI ,  @ivanfioravanti ,  @pupposandro ,  @ThePeterMick .  Licensing and network retaliation:  Developers launched the  MIT + NO CLAUDE  (MITNC)  license (reac",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Claude Opus 5.6 and Sonnet 5.6 deliver SOTA LLM -and- 10x drop in cost of intelligence, amid #DeClaude controversy",
+          "articleUrl": "https://latent.space/p/ainews-claude-opus-sonnet-5-6/",
+          "articleDate": "Tue, 22 Dec 2026 03:18:21 GMT"
+        }
+      ]
+    },
+    {
+      "name": "METR",
+      "totalScore": 5.95,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "METR",
+          "score": 5.95,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "l Forum  @SpaceXSI ;  Neel Nanda  clarified in Fox/NYT interviews after leaving Google DeepMind for METR that he is not whistleblowing on secret malpractice, but raising alarms over industry-wide paci",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Claude Opus 5.6 and Sonnet 5.6 deliver SOTA LLM -and- 10x drop in cost of intelligence, amid #DeClaude controversy",
+          "articleUrl": "https://latent.space/p/ainews-claude-opus-sonnet-5-6/",
+          "articleDate": "Tue, 22 Dec 2026 03:18:21 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Okay",
+      "totalScore": 5.95,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Okay",
+          "score": 5.95,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "ch their their first satellites? Do you know? Or I guess they already have. Yeah. Oh, really? Yeah. Okay. Yeah. They don't have a production size data center, but they've launched test GPUs into orbit",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "How Y Combinator Reinvented Itself for AI | Jared Friedman, Y Combinator",
+          "articleUrl": "https://latent.space/p/how-y-combinator-reinvented-itself-for-ai-jared-friedman-y-combinator/",
+          "articleDate": "Mon, 21 Dec 2026 19:58:55 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Yeah",
+      "totalScore": 5.95,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Yeah",
+          "score": 5.95,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "ir their first satellites? Do you know? Or I guess they already have. Yeah. Oh, really? Yeah. Okay. Yeah. They don't have a production size data center, but they've launched test GPUs into orbit to sh",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "How Y Combinator Reinvented Itself for AI | Jared Friedman, Y Combinator",
+          "articleUrl": "https://latent.space/p/how-y-combinator-reinvented-itself-for-ai-jared-friedman-y-combinator/",
+          "articleDate": "Mon, 21 Dec 2026 19:58:55 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Multimodal",
+      "totalScore": 5.95,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Multimodal",
+          "score": 5.95,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": " fal, Runway, and Krea ( fal ,  Runway ); FLUX 3.1 Video and Meta's Muse Video 2 tied for #1 on the Multimodal-to-Video Arena ( Intelligence_ai ); and LlamaIndex launched OCRia-1.7 for multilingual ha",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Live Duplex AI from OpenAI, Google, and Thinking Machines, under minimum wage! Plus: Atlassian CEO pod",
+          "articleUrl": "https://latent.space/p/ainews-gpt-live-1-2/",
+          "articleDate": "Sat, 19 Dec 2026 06:17:33 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Video Arena",
+      "totalScore": 5.95,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Video Arena",
+          "score": 5.95,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "and Krea ( fal ,  Runway ); FLUX 3.1 Video and Meta's Muse Video 2 tied for #1 on the Multimodal-to-Video Arena ( Intelligence_ai ); and LlamaIndex launched OCRia-1.7 for multilingual handwriting and ",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Live Duplex AI from OpenAI, Google, and Thinking Machines, under minimum wage! Plus: Atlassian CEO pod",
+          "articleUrl": "https://latent.space/p/ainews-gpt-live-1-2/",
+          "articleDate": "Sat, 19 Dec 2026 06:17:33 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Jerry Liu",
+      "totalScore": 5.95,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Jerry Liu",
+          "score": 5.95,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "ena ( Intelligence_ai ); and LlamaIndex launched OCRia-1.7 for multilingual handwriting and scans ( Jerry Liu ). Separately, unconfirmed reports note Kimi K3.2 Flash rolling out to early testers ( kim",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Live Duplex AI from OpenAI, Google, and Thinking Machines, under minimum wage! Plus: Atlassian CEO pod",
+          "articleUrl": "https://latent.space/p/ainews-gpt-live-1-2/",
+          "articleDate": "Sat, 19 Dec 2026 06:17:33 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Separately",
+      "totalScore": 5.95,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Separately",
+          "score": 5.95,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "gence_ai ); and LlamaIndex launched OCRia-1.7 for multilingual handwriting and scans ( Jerry Liu ). Separately, unconfirmed reports note Kimi K3.2 Flash rolling out to early testers ( kimmonismus ).  ",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Live Duplex AI from OpenAI, Google, and Thinking Machines, under minimum wage! Plus: Atlassian CEO pod",
+          "articleUrl": "https://latent.space/p/ainews-gpt-live-1-2/",
+          "articleDate": "Sat, 19 Dec 2026 06:17:33 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Carbon",
+      "totalScore": 5.95,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Carbon",
+          "score": 5.95,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": " took #1 on Vals Legal Index (81.1%) and Legal Research Bench v2 (66.8%) ahead of Gemini 4 Neon and Carbon ( @ValsAI ), while Harvey, Vals, and Artificial Analysis launched  LAB 2.0  (generative-rewar",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Claude Conjectures \u2014 up to $100M to test hypotheses from 2.3 million AI-generated leads",
+          "articleUrl": "https://latent.space/p/ainews-claude-conjectures/",
+          "articleDate": "Fri, 18 Dec 2026 03:39:31 GMT"
+        }
+      ]
+    },
+    {
+      "name": "ValsAI",
+      "totalScore": 5.95,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "ValsAI",
+          "score": 5.95,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "n Vals Legal Index (81.1%) and Legal Research Bench v2 (66.8%) ahead of Gemini 4 Neon and Carbon ( @ValsAI ), while Harvey, Vals, and Artificial Analysis launched  LAB 2.0  (generative-reward-graded l",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Claude Conjectures \u2014 up to $100M to test hypotheses from 2.3 million AI-generated leads",
+          "articleUrl": "https://latent.space/p/ainews-claude-conjectures/",
+          "articleDate": "Fri, 18 Dec 2026 03:39:31 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Harvey",
+      "totalScore": 5.95,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Harvey",
+          "score": 5.95,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "ex (81.1%) and Legal Research Bench v2 (66.8%) ahead of Gemini 4 Neon and Carbon ( @ValsAI ), while Harvey, Vals, and Artificial Analysis launched  LAB 2.0  (generative-reward-graded long-horizon lega",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Claude Conjectures \u2014 up to $100M to test hypotheses from 2.3 million AI-generated leads",
+          "articleUrl": "https://latent.space/p/ainews-claude-conjectures/",
+          "articleDate": "Fri, 18 Dec 2026 03:39:31 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Multi Image Edit",
+      "totalScore": 5.95,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Multi Image Edit",
+          "score": 5.95,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "Arena ,  Higgsfield ,  Intelligence AI ). Muse Image 2 reshapes the Image Arena Pareto frontier (#4 Multi Image Edit, #7 T2I) ( Arena ). Early creators praised seamless shot extension and in-frame tex",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Gemini Titanium: frontier blue/red team cybersecurity",
+          "articleUrl": "https://latent.space/p/ainews-gemini-titanium-frontier-blue-red-team-cybersecurity/",
+          "articleDate": "Thu, 17 Dec 2026 08:45:17 GMT"
+        }
+      ]
+    },
+    {
+      "name": "HDR",
+      "totalScore": 5.95,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "HDR",
+          "score": 5.95,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "h Dec 21 ( Kling AI ,  Teknium );  HappyWan Prime 4K  went live on fal for up to 45s single-pass 4K HDR audio-video generation ( fal ); and  Cohere Parse 5.1  launched at $1/1,000 pages with ~4\u00d7 highe",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Gemini Titanium: frontier blue/red team cybersecurity",
+          "articleUrl": "https://latent.space/p/ainews-gemini-titanium-frontier-blue-red-team-cybersecurity/",
+          "articleDate": "Thu, 17 Dec 2026 08:45:17 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Thoughtful Lab",
+      "totalScore": 5.95,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Thoughtful Lab",
+          "score": 5.95,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "(millions spun up daily), Dedalus Labs launched Dedalus Machines after zero-escape VM pentesting by Thoughtful Lab, and SkyPilot open-sourced unprivileged cloud bucket mounting for Kubernetes pods via",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] Gemini Titanium: frontier blue/red team cybersecurity",
+          "articleUrl": "https://latent.space/p/ainews-gemini-titanium-frontier-blue-red-team-cybersecurity/",
+          "articleDate": "Thu, 17 Dec 2026 08:45:17 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Hyperagent",
+      "totalScore": 5.95,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Hyperagent",
+          "score": 5.95,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "shaw ,  @latentspacepod ). Former Airtable CEO Howie Liu raised $60M for multiplayer agent platform Hyperagent ( @kimmonismus ).  Genmo team to Amazon FAR : Genmo co-founders Paras Jain and Ajay Jain ",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] GPT-6.3 Unshreds Paper and Shreds Minds",
+          "articleUrl": "https://latent.space/p/ainews-template-substack-style-bd107cc9b44bc123/",
+          "articleDate": "Wed, 16 Dec 2026 05:10:37 GMT"
+        }
+      ]
+    },
+    {
+      "name": "Genmo",
+      "totalScore": 5.95,
+      "sourceCount": 1,
+      "signals": [
+        {
+          "name": "Genmo",
+          "score": 5.95,
+          "frontierTechScore": 2,
+          "mentions": 1,
+          "context": "mer Airtable CEO Howie Liu raised $60M for multiplayer agent platform Hyperagent ( @kimmonismus ).  Genmo team to Amazon FAR : Genmo co-founders Paras Jain and Ajay Jain plus teammates joined Pieter A",
+          "source": "Latent Space (swyx)",
+          "sourceUrl": "https://www.latent.space/feed",
+          "articleTitle": "[AINews] GPT-6.3 Unshreds Paper and Shreds Minds",
+          "articleUrl": "https://latent.space/p/ainews-template-substack-style-bd107cc9b44bc123/",
+          "articleDate": "Wed, 16 Dec 2026 05:10:37 GMT"
         }
       ]
     },
     {
       "name": "Texas",
-      "totalScore": 7.2,
+      "totalScore": 5.6,
       "sourceCount": 1,
       "signals": [
         {
           "name": "Texas",
-          "score": 7.2,
-          "frontierTechScore": 2,
-          "mentions": 1,
-          "context": "in The future of transport is safer, more enjoyable & gives you more time back Yesterday in Austin, Texas, Tesla launched the Cybercab, and starting at 5pm today, anyone in the Austin geofence can hai",
-          "source": "Not Boring (Packy McCormick)",
-          "sourceUrl": "https://www.notboring.co/feed",
-          "articleTitle": "Weekly Dose of Optimism #209",
-          "articleUrl": "https://www.notboring.co/p/weekly-dose-of-optimism-209",
-          "articleDate": "Fri, 04 Sep 2026 12:36:19 GMT"
-        }
-      ]
-    },
-    {
-      "name": "Cybercab",
-      "totalScore": 7.2,
-      "sourceCount": 1,
-      "signals": [
-        {
-          "name": "Cybercab",
-          "score": 7.2,
-          "frontierTechScore": 2,
-          "mentions": 1,
-          "context": " is safer, more enjoyable & gives you more time back Yesterday in Austin, Texas, Tesla launched the Cybercab, and starting at 5pm today, anyone in the Austin geofence can hail one from the Robotaxi ap",
-          "source": "Not Boring (Packy McCormick)",
-          "sourceUrl": "https://www.notboring.co/feed",
-          "articleTitle": "Weekly Dose of Optimism #209",
-          "articleUrl": "https://www.notboring.co/p/weekly-dose-of-optimism-209",
-          "articleDate": "Fri, 04 Sep 2026 12:36:19 GMT"
-        }
-      ]
-    },
-    {
-      "name": "Physical Superintelligence Raises",
-      "totalScore": 7.2,
-      "sourceCount": 1,
-      "signals": [
-        {
-          "name": "Physical Superintelligence Raises",
-          "score": 7.2,
-          "frontierTechScore": 2,
-          "mentions": 1,
-          "context": "responsibility!\u201d If Administrator Isaacson\u2019s NASA keeps this up, we may get to Mars after all.  (6) Physical Superintelligence Raises $58M to for Physics Takeoff Matthew Pines For most of human histor",
-          "source": "Not Boring (Packy McCormick)",
-          "sourceUrl": "https://www.notboring.co/feed",
-          "articleTitle": "Weekly Dose of Optimism #209",
-          "articleUrl": "https://www.notboring.co/p/weekly-dose-of-optimism-209",
-          "articleDate": "Fri, 04 Sep 2026 12:36:19 GMT"
-        }
-      ]
-    },
-    {
-      "name": "Physics Takeoff Matthew",
-      "totalScore": 7.2,
-      "sourceCount": 1,
-      "signals": [
-        {
-          "name": "Physics Takeoff Matthew",
-          "score": 7.2,
-          "frontierTechScore": 2,
-          "mentions": 1,
-          "context": "ASA keeps this up, we may get to Mars after all.  (6) Physical Superintelligence Raises $58M to for Physics Takeoff Matthew Pines For most of human history, genius was the rarest thing on Earth. The l",
-          "source": "Not Boring (Packy McCormick)",
-          "sourceUrl": "https://www.notboring.co/feed",
-          "articleTitle": "Weekly Dose of Optimism #209",
-          "articleUrl": "https://www.notboring.co/p/weekly-dose-of-optimism-209",
-          "articleDate": "Fri, 04 Sep 2026 12:36:19 GMT"
-        }
-      ]
-    },
-    {
-      "name": "Since Israel",
-      "totalScore": 7.2,
-      "sourceCount": 1,
-      "signals": [
-        {
-          "name": "Since Israel",
-          "score": 7.2,
-          "frontierTechScore": 2,
-          "mentions": 1,
-          "context": "Google Earth\u2019s AI experiment lasted 24 hours. The damage to trust will linger\nSince Israel and the U.S. launched strikes against Iran in February, plunging the Gulf region into c",
-          "source": "Rest of World",
-          "sourceUrl": "https://restofworld.org/feed",
-          "articleTitle": "Google Earth\u2019s AI experiment lasted 24 hours. The damage to trust will linger",
-          "articleUrl": "https://restofworld.org/2026/google-earth-ai-deepfake-iran-war/?utm_source=rss&utm_medium=rss&utm_campaign=feeds",
-          "articleDate": "Thu, 10 Sep 2026 10:00:00 +0000"
-        }
-      ]
-    },
-    {
-      "name": "Iran",
-      "totalScore": 7.2,
-      "sourceCount": 1,
-      "signals": [
-        {
-          "name": "Iran",
-          "score": 7.2,
-          "frontierTechScore": 2,
-          "mentions": 1,
-          "context": "lasted 24 hours. The damage to trust will linger\nSince Israel and the U.S. launched strikes against Iran in February, plunging the Gulf region into conflict, the countries have also been waging an inf",
-          "source": "Rest of World",
-          "sourceUrl": "https://restofworld.org/feed",
-          "articleTitle": "Google Earth\u2019s AI experiment lasted 24 hours. The damage to trust will linger",
-          "articleUrl": "https://restofworld.org/2026/google-earth-ai-deepfake-iran-war/?utm_source=rss&utm_medium=rss&utm_campaign=feeds",
-          "articleDate": "Thu, 10 Sep 2026 10:00:00 +0000"
-        }
-      ]
-    },
-    {
-      "name": "FDE",
-      "totalScore": 5.95,
-      "sourceCount": 1,
-      "signals": [
-        {
-          "name": "FDE",
-          "score": 5.95,
-          "frontierTechScore": 2,
-          "mentions": 1,
-          "context": "duct rather than sales , in a domain where a plausible wrong answer is worse than no answer at all. FDE misunderstandings A few months ago,  a16z launched the  Forward Deployed Engineer Fellowship  an",
-          "source": "Latent Space (swyx)",
-          "sourceUrl": "https://www.latent.space/feed",
-          "articleTitle": "The Rise of the Forward Deployed Engineer \u2014 and How To Do the Job Right",
-          "articleUrl": "https://www.latent.space/p/forward-deployed-engineer-best-practices",
-          "articleDate": "Sat, 12 Sep 2026 15:01:19 GMT"
-        }
-      ]
-    },
-    {
-      "name": "H3 Max",
-      "totalScore": 5.95,
-      "sourceCount": 1,
-      "signals": [
-        {
-          "name": "H3 Max",
-          "score": 5.95,
-          "frontierTechScore": 2,
-          "mentions": 1,
-          "context": "n :  @fal  said  fal.live  is powered by  H3 Max Director , an autoregressive continuous version of H3 Max with  up to two minutes of context . After a brief pause,  fal relaunched it  with  LLM-gener",
-          "source": "Latent Space (swyx)",
-          "sourceUrl": "https://www.latent.space/feed",
-          "articleTitle": "[AINews] Fal\u2019s H3 Max Live breaks the infinite videogen barrier",
-          "articleUrl": "https://www.latent.space/p/ainews-fals-h3-max-live-breaks-the",
-          "articleDate": "Tue, 01 Sep 2026 04:36:54 GMT"
-        }
-      ]
-    },
-    {
-      "name": "Parcelscope",
-      "totalScore": 5.6,
-      "sourceCount": 1,
-      "signals": [
-        {
-          "name": "Parcelscope",
           "score": 5.6,
           "frontierTechScore": 2,
           "mentions": 1,
-          "context": "ith concrete. [ YouTube ] A cool map which shows how LA got built year by year, starting in 1880. [ Parcelscope ] Manufacturing Fab2, the semiconductor equipment startup co-founded by Sam Zeloof (who ",
+          "context": "much from state to state. [ X ] Manufacturing Samsung plans three additional semiconductor fabs for Texas, raising its investment in the state to $133 billion from $37 billion. [ Samsung ] Mexico is a",
           "source": "Construction Physics (Brian Potter)",
           "sourceUrl": "https://www.construction-physics.com/feed",
-          "articleTitle": "Reading List \u2014 09/12/2026",
-          "articleUrl": "https://www.construction-physics.com/p/reading-list-09122026",
-          "articleDate": "Sat, 12 Sep 2026 12:32:46 GMT"
+          "articleTitle": "Reading List 12/19/26",
+          "articleUrl": "https://www.construction-physics.com/p/reading-list-121926",
+          "articleDate": "Sat, 19 Dec 2026 13:02:24 GMT"
         }
       ]
     },
     {
-      "name": "Manufacturing Fab2",
-      "totalScore": 5.6,
-      "sourceCount": 1,
-      "signals": [
-        {
-          "name": "Manufacturing Fab2",
-          "score": 5.6,
-          "frontierTechScore": 2,
-          "mentions": 1,
-          "context": "[ YouTube ] A cool map which shows how LA got built year by year, starting in 1880. [ Parcelscope ] Manufacturing Fab2, the semiconductor equipment startup co-founded by Sam Zeloof (who famously made ",
-          "source": "Construction Physics (Brian Potter)",
-          "sourceUrl": "https://www.construction-physics.com/feed",
-          "articleTitle": "Reading List \u2014 09/12/2026",
-          "articleUrl": "https://www.construction-physics.com/p/reading-list-09122026",
-          "articleDate": "Sat, 12 Sep 2026 12:32:46 GMT"
-        }
-      ]
-    },
-    {
-      "name": "Sam Zeloof",
-      "totalScore": 5.6,
-      "sourceCount": 1,
-      "signals": [
-        {
-          "name": "Sam Zeloof",
-          "score": 5.6,
-          "frontierTechScore": 2,
-          "mentions": 1,
-          "context": "ting in 1880. [ Parcelscope ] Manufacturing Fab2, the semiconductor equipment startup co-founded by Sam Zeloof (who famously made transistors in his parents garage) raised $500 million in funding at a",
-          "source": "Construction Physics (Brian Potter)",
-          "sourceUrl": "https://www.construction-physics.com/feed",
-          "articleTitle": "Reading List \u2014 09/12/2026",
-          "articleUrl": "https://www.construction-physics.com/p/reading-list-09122026",
-          "articleDate": "Sat, 12 Sep 2026 12:32:46 GMT"
-        }
-      ]
-    },
-    {
-      "name": "Yahoo",
-      "totalScore": 5.6,
-      "sourceCount": 1,
-      "signals": [
-        {
-          "name": "Yahoo",
-          "score": 5.6,
-          "frontierTechScore": 2,
-          "mentions": 1,
-          "context": "ing Fervo since the IPO, and was surprised to see its stock down about 50% since it went public.) [ Yahoo ] While US shale oil output was growing steadily for many years, for most major US shale basin",
-          "source": "Construction Physics (Brian Potter)",
-          "sourceUrl": "https://www.construction-physics.com/feed",
-          "articleTitle": "Reading List - 09/05/2026",
-          "articleUrl": "https://www.construction-physics.com/p/reading-list-09052026",
-          "articleDate": "Sat, 05 Sep 2026 12:03:33 GMT"
-        }
-      ]
-    },
-    {
-      "name": "Friendster",
+      "name": "Age",
       "totalScore": 4.2,
       "sourceCount": 1,
       "signals": [
         {
-          "name": "Friendster",
+          "name": "Age",
           "score": 4.2,
           "frontierTechScore": 2,
           "mentions": 1,
-          "context": "ow, but was a rocketship then. It launched in 2003, got to 1 million users in February 2004, passed Friendster the next month, and quintupled to five million users by November. Facebook counter-positi",
+          "context": "tal portfolio companies  Westmag ,  Neion Bio , and  Ramp  and non-portco Antares, co-founded by my Age of Miracles co-host Julia DeWahl, each announced big rounds to do great things.  Westmag, which ",
           "source": "Not Boring (Packy McCormick)",
           "sourceUrl": "https://www.notboring.co/feed",
-          "articleTitle": "An Ode to Counter-Positioning",
-          "articleUrl": "https://www.notboring.co/p/an-ode-to-counter-positioning",
-          "articleDate": "Thu, 10 Sep 2026 12:45:19 GMT"
+          "articleTitle": "Weekly Dose of Optimism #224",
+          "articleUrl": "https://www.notboring.co/p/weekly-dose-of-optimism-224",
+          "articleDate": "Fri, 18 Dec 2026 13:55:05 GMT"
         }
       ]
     },
     {
-      "name": "Mars",
+      "name": "Miracles",
       "totalScore": 4.2,
       "sourceCount": 1,
       "signals": [
         {
-          "name": "Mars",
+          "name": "Miracles",
           "score": 4.2,
           "frontierTechScore": 2,
           "mentions": 1,
-          "context": "ots of authority and responsibility!\u201d If Administrator Isaacson\u2019s NASA keeps this up, we may get to Mars after all.  (6) Physical Superintelligence Raises $58M to for Physics Takeoff Matthew Pines For",
+          "context": "tfolio companies  Westmag ,  Neion Bio , and  Ramp  and non-portco Antares, co-founded by my Age of Miracles co-host Julia DeWahl, each announced big rounds to do great things.  Westmag, which I  wrot",
           "source": "Not Boring (Packy McCormick)",
           "sourceUrl": "https://www.notboring.co/feed",
-          "articleTitle": "Weekly Dose of Optimism #209",
-          "articleUrl": "https://www.notboring.co/p/weekly-dose-of-optimism-209",
-          "articleDate": "Fri, 04 Sep 2026 12:36:19 GMT"
+          "articleTitle": "Weekly Dose of Optimism #224",
+          "articleUrl": "https://www.notboring.co/p/weekly-dose-of-optimism-224",
+          "articleDate": "Fri, 18 Dec 2026 13:55:05 GMT"
         }
       ]
     },
     {
-      "name": "Pines For",
+      "name": "Julia DeWahl",
       "totalScore": 4.2,
       "sourceCount": 1,
       "signals": [
         {
-          "name": "Pines For",
+          "name": "Julia DeWahl",
           "score": 4.2,
           "frontierTechScore": 2,
           "mentions": 1,
-          "context": "y get to Mars after all.  (6) Physical Superintelligence Raises $58M to for Physics Takeoff Matthew Pines For most of human history, genius was the rarest thing on Earth. The last time I heard from Ma",
+          "context": " Westmag ,  Neion Bio , and  Ramp  and non-portco Antares, co-founded by my Age of Miracles co-host Julia DeWahl, each announced big rounds to do great things.  Westmag, which I  wrote about here  and",
           "source": "Not Boring (Packy McCormick)",
           "sourceUrl": "https://www.notboring.co/feed",
-          "articleTitle": "Weekly Dose of Optimism #209",
-          "articleUrl": "https://www.notboring.co/p/weekly-dose-of-optimism-209",
-          "articleDate": "Fri, 04 Sep 2026 12:36:19 GMT"
+          "articleTitle": "Weekly Dose of Optimism #224",
+          "articleUrl": "https://www.notboring.co/p/weekly-dose-of-optimism-224",
+          "articleDate": "Fri, 18 Dec 2026 13:55:05 GMT"
         }
       ]
     },
     {
-      "name": "Gulf",
+      "name": "Already",
       "totalScore": 4.2,
       "sourceCount": 1,
       "signals": [
         {
-          "name": "Gulf",
+          "name": "Already",
           "score": 4.2,
           "frontierTechScore": 2,
           "mentions": 1,
-          "context": "trust will linger\nSince Israel and the U.S. launched strikes against Iran in February, plunging the Gulf region into conflict, the countries have also been waging an information war using tools powere",
-          "source": "Rest of World",
-          "sourceUrl": "https://restofworld.org/feed",
-          "articleTitle": "Google Earth\u2019s AI experiment lasted 24 hours. The damage to trust will linger",
-          "articleUrl": "https://restofworld.org/2026/google-earth-ai-deepfake-iran-war/?utm_source=rss&utm_medium=rss&utm_campaign=feeds",
-          "articleDate": "Thu, 10 Sep 2026 10:00:00 +0000"
+          "context": "nes and robots right here in America, raised an $80 million Series A co-led by a16z and Lightspeed. Already, Westmag is \u201cprofitably building one motor every 45 seconds with a resilient supply chain,\u201d ",
+          "source": "Not Boring (Packy McCormick)",
+          "sourceUrl": "https://www.notboring.co/feed",
+          "articleTitle": "Weekly Dose of Optimism #224",
+          "articleUrl": "https://www.notboring.co/p/weekly-dose-of-optimism-224",
+          "articleDate": "Fri, 18 Dec 2026 13:55:05 GMT"
         }
       ]
     }

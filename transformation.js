@@ -38,17 +38,9 @@ function til_fmt_amount(raw) {
   return raw || '';
 }
 
-function til_parse_amount_to_m(str) {
-  // parse strings like "$1.8B", "$392M", "$500k" → value in millions
-  if (!str || typeof str !== 'string') return 0;
-  const s = str.replace(/[,$\s+]/g, '').toLowerCase();
-  const m = s.match(/([\d.]+)\s*([bmk])?/);
-  if (!m) return 0;
-  const v = parseFloat(m[1]);
-  if (isNaN(v)) return 0;
-  if (m[2] === 'b') return v * 1000;
-  if (m[2] === 'k') return v / 1000;
-  return v;
+function tr_hide(el) {
+  const section = el && (el.closest('section') || el.parentElement);
+  if (section) section.style.display = 'none';
 }
 
 // ── industry configurations ──────────────────────────────
@@ -620,47 +612,9 @@ const TRANSFORMATION_INDUSTRIES = {
       }
     ],
     methodology_note: 'Funding figures and valuation sourced to company announcements. R&D spend from 10-K filings. Shutdowns (Cruise, Argo) are public record.'
-  },
-
-  pharma: {
-    slug: 'pharma',
-    label: 'Pharma',
-    icon: '🧬',
-    color: '#ec4899',
-    eyebrow: 'INDUSTRY TRANSFORMATION · PHARMA',
-    title: "Pharma transformation: Data pipeline in progress.",
-    subtitle: 'AI-native drug discovery, programmable biology, and clinical-trial automation are rewriting 20-year development cycles. Full report shipping soon.',
-    thesis: 'The multi-trillion-dollar biopharma industry is being reshaped by AI-enabled drug discovery (Xaira, Isomorphic, Recursion), programmable cell therapy (Cellares), and AI-run clinical trials.',
-    sector_match: ['Biotech & Health', 'Biotech & Medical', 'biotech & health'],
-    stack_layers: [],
-    legacy_rd_spend: [],
-    frontier_vc_note: 'Pharma transformation data pipeline is in progress. Full report shipping in the next release.',
-    frontier_vc_source_url: null,
-    displacements: [],
-    regulatory_tailwinds: [],
-    methodology_note: 'Pharma report pipeline is still being assembled. We only publish verified displacements — ship later rather than fabricate.',
-    placeholder: true
-  },
-
-  materials: {
-    slug: 'materials',
-    label: 'Materials',
-    icon: '⚙️',
-    color: '#78716c',
-    eyebrow: 'INDUSTRY TRANSFORMATION · MATERIALS',
-    title: 'Materials transformation: Data pipeline in progress.',
-    subtitle: 'Critical minerals, advanced alloys, high-volume 3D printing, and AI-driven materials discovery are rewriting how physical goods get made.',
-    thesis: 'Hadrian, Durin, and Orbital Composites are turning precision manufacturing into a software industry. Upstream — KoBold and Earth AI are redoing exploration with AI.',
-    sector_match: ['Advanced Manufacturing', 'Robotics & Manufacturing', 'Robotics & Automation'],
-    stack_layers: [],
-    legacy_rd_spend: [],
-    frontier_vc_note: 'Materials transformation data pipeline is in progress. Full report shipping in the next release.',
-    frontier_vc_source_url: null,
-    displacements: [],
-    regulatory_tailwinds: [],
-    methodology_note: 'Materials report pipeline is still being assembled. We only publish verified displacements — ship later rather than fabricate.',
-    placeholder: true
   }
+
+
 };
 
 // ── shared rendering helpers (used by every industry page) ──
@@ -690,30 +644,17 @@ function tr_computeIndustryStats(industry) {
   stats.challengers = matched.length;
   stats.challenger_names = matched.map(c => c.name);
 
-  // Capital flow: use deals_auto + funding_tracker_auto if present
-  const today = new Date();
-  const cutoff12 = new Date(today.getFullYear(), today.getMonth() - 12, 1);
-  const cutoff24 = new Date(today.getFullYear(), today.getMonth() - 24, 1);
-
-  const matchedNames = new Set(matched.map(c => c.name));
-  try {
-    const dealsSource = (typeof DEALS_AUTO !== 'undefined' && Array.isArray(DEALS_AUTO)) ? DEALS_AUTO : null;
-    if (dealsSource) {
-      dealsSource.forEach(d => {
-        if (!matchedNames.has(d.company)) return;
-        const parts = String(d.date || '').split('-');
-        if (parts.length < 2) return;
-        const dt = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, 1);
-        const amt = til_parse_amount_to_m(d.amount);
-        // Guard against obviously bogus parse values
-        if (amt > 100000) return;
-        if (dt >= cutoff12) { stats.last12mo_raised_m += amt; stats.deal_count_12mo += 1; }
-        if (dt >= cutoff24) { stats.last24mo_raised_m += amt; }
-      });
-    }
-  } catch (e) {
-    console.warn('[transformation] deals compute failed', e);
-  }
+  // Money: every round once (the list has a row per lead investor), in dollars.
+  const month = back => { const d = new Date(); return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - back, 1)).toISOString().slice(0, 7); };
+  const matchedNames = new Set(matched.map(c => c.name)), counted = new Set();
+  (typeof DEAL_TRACKER !== 'undefined' ? DEAL_TRACKER : []).forEach(d => {
+    const round = [d.company, d.round, d.amount, d.date].join('|');
+    if (!matchedNames.has(d.company) || counted.has(round) || !(d.date >= month(24))) return;
+    counted.add(round);
+    const millions = dollarsIn(d.amount) / 1e6;
+    if (d.date >= month(12)) { stats.last12mo_raised_m += millions; stats.deal_count_12mo += 1; }
+    stats.last24mo_raised_m += millions;
+  });
 
   return stats;
 }
@@ -761,7 +702,7 @@ function tr_renderStackLayer(layer, color) {
 
 function tr_renderDisplacements(industry) {
   if (!industry.displacements || industry.displacements.length === 0) {
-    return '<div class="tr-empty-note">Verified displacements pipeline in progress. We only publish contracts traceable to SAM.gov or official agency sources.</div>';
+    return '';
   }
   const rows = industry.displacements.map(d => `
     <tr>
@@ -817,7 +758,7 @@ function tr_renderCapitalFlow(industry, stats) {
       <div class="tr-capital-card">
         <div class="tr-capital-label">Frontier challenger VC — last 24 months</div>
         <div class="tr-capital-value">${frontier24 > 0 ? til_fmt_amount(frontier24) : '—'}</div>
-        <div class="tr-capital-note">Aggregated from disclosed rounds in <a href="data/deals_auto.json" target="_blank" rel="noopener">deals_auto.json</a></div>
+        <div class="tr-capital-note">Added up from the disclosed rounds on our own list</div>
       </div>
       <div class="tr-capital-card tr-capital-legacy">
         <div class="tr-capital-label">Legacy R&amp;D spend — 2024</div>
@@ -864,70 +805,37 @@ function tr_renderSimpleBar(industry, stats) {
   `;
 }
 
+// Quotes from the big companies' results calls (data/earnings_signals_auto.json), newest first.
+const TR_QUOTE_SUBJECTS = { defense: ['defense', 'autonomy', 'hypersonics'], energy: ['nuclear', 'fusion'], space: ['space'], automotive: ['autonomy'] };
 function tr_renderEarningsSignals(industry) {
-  // Load earnings_signals_auto.json (built in parallel pipeline). Graceful placeholder otherwise.
-  const targetVerticals = new Set((industry.sector_match || []).map(s => s.toLowerCase()));
-  targetVerticals.add(industry.slug);
-  if (industry.slug === 'defense') { targetVerticals.add('autonomy'); targetVerticals.add('defense'); }
-  if (industry.slug === 'energy')  { targetVerticals.add('nuclear'); targetVerticals.add('energy'); }
-
   const el = document.getElementById('tr-earnings-body');
   if (!el) return;
-
+  const wanted = TR_QUOTE_SUBJECTS[industry.slug] || [];
   const prefix = (typeof window.TIL_DATA_PREFIX === 'string') ? window.TIL_DATA_PREFIX : '';
-  fetch(prefix + 'data/earnings_signals_auto.json', { cache: 'no-store' })
-    .then(r => r.ok ? r.json() : [])
-    .then(rows => {
-      if (!Array.isArray(rows) || rows.length === 0) {
-        el.innerHTML = '<div class="tr-empty-note">Earnings-call signals pipeline is live but no verified quotes are published for this industry yet. Check back after the next earnings cycle.</div>';
-        return;
-      }
-      const matches = rows.filter(r => {
-        const v = String(r.target_vertical || '').toLowerCase();
-        return targetVerticals.has(v);
-      }).slice(0, 5);
-      if (matches.length === 0) {
-        el.innerHTML = '<div class="tr-empty-note">No high-significance earnings signals tagged to this industry in the current pipeline window.</div>';
-        return;
-      }
-      el.innerHTML = matches.map(m => `
+  fetch(prefix + 'data/earnings_signals_auto.json', { cache: 'no-cache' })
+    .then(r => r.ok ? r.json() : { signals: [] })
+    .then(file => {
+      const quotes = (file.signals || []).filter(q => wanted.includes(q.target_vertical))
+        .sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 5);
+      if (!quotes.length) return tr_hide(el);
+      el.innerHTML = quotes.map(q => `
         <blockquote class="tr-quote">
-          <p class="tr-quote-text">&ldquo;${til_escape(m.quote || m.text || '')}&rdquo;</p>
+          <p class="tr-quote-text">&ldquo;${til_escape(q.quote)}&rdquo;</p>
           <footer class="tr-quote-footer">
-            <span class="tr-quote-speaker">${til_escape(m.speaker || 'Executive')}</span>
+            <span class="tr-quote-company">${til_escape(q.incumbent)}</span>
             <span class="tr-quote-sep">·</span>
-            <span class="tr-quote-company">${til_escape(m.company || '')}</span>
-            <span class="tr-quote-sep">·</span>
-            <span class="tr-quote-date">${til_escape(m.date || '')}</span>
-            ${m.source_url ? `<a href="${til_escape(m.source_url)}" target="_blank" rel="noopener" class="tr-quote-src">Transcript &#8599;</a>` : ''}
+            <span class="tr-quote-date">${til_escape(formatDateAbsolute(q.date))}</span>
+            <a href="${til_escape(q.source_url)}" target="_blank" rel="noopener" class="tr-quote-src">Transcript &#8599;</a>
           </footer>
         </blockquote>
       `).join('');
     })
-    .catch(() => {
-      el.innerHTML = '<div class="tr-empty-note">Earnings-call signals pipeline is being built. This panel will populate once the first batch of verified quotes lands.</div>';
-    });
-}
-
-function tr_renderTalentFlow(industry) {
-  const el = document.getElementById('tr-talent-body');
-  if (!el) return;
-  // Hidden rather than filled with a promise.
-  //
-  // This used to render a panel saying talent-migration tracking was "live in
-  // the data pipeline" and would ship "with the next release", citing
-  // data/linkedin_headcount_auto.json. That feed stopped producing on
-  // 2026-04-15 and has now been removed, so the promise had no path to being
-  // kept. An empty section is honest; a section that says data is coming when
-  // nothing is building it is not.
-  const section = el.closest('section') || el.parentElement;
-  if (section) section.style.display = 'none';
-  el.innerHTML = '';
+    .catch(() => tr_hide(el));
 }
 
 function tr_renderRegulatory(industry) {
   if (!industry.regulatory_tailwinds || industry.regulatory_tailwinds.length === 0) {
-    return '<div class="tr-empty-note">Regulatory catalyst pipeline in progress.</div>';
+    return '';
   }
   return industry.regulatory_tailwinds.map(t => `
     <div class="tr-reg-card">
@@ -946,15 +854,7 @@ function tr_renderVerdict(industry) {
   fetch(prefix + file, { cache: 'no-store' })
     .then(r => r.ok ? r.text() : '')
     .then(text => {
-      if (!text || text.trim().length === 0) {
-        el.innerHTML = `
-          <div class="tr-verdict-placeholder">
-            <p><em>Stephen's verdict on ${til_escape(industry.label)} is being written.</em></p>
-            <p>Editable source: <code>${til_escape(file)}</code></p>
-          </div>
-        `;
-        return;
-      }
+      if (!text.trim()) return tr_hide(el);
       // Minimal markdown rendering: paragraphs + bold/italic + links
       const html = text
         .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -976,9 +876,7 @@ function tr_renderVerdict(industry) {
         .join('');
       el.innerHTML = html;
     })
-    .catch(() => {
-      el.innerHTML = `<div class="tr-verdict-placeholder"><p><em>Stephen's verdict on ${til_escape(industry.label)} is being written.</em></p></div>`;
-    });
+    .catch(() => tr_hide(el));
 }
 
 // ── full-page render entry point ──
@@ -1026,11 +924,7 @@ function tr_renderIndustryPage(slug) {
   // Stack
   const stackEl = document.getElementById('tr-stack');
   if (stackEl) {
-    if (industry.placeholder || !industry.stack_layers || industry.stack_layers.length === 0) {
-      stackEl.innerHTML = '<div class="tr-empty-note">Stack breakdown is being assembled for this industry. Shipping in the next release.</div>';
-    } else {
-      stackEl.innerHTML = industry.stack_layers.map(l => tr_renderStackLayer(l, industry.color)).join('');
-    }
+    stackEl.innerHTML = industry.stack_layers.map(l => tr_renderStackLayer(l, industry.color)).join('');
   }
 
   // Capital flow
@@ -1043,9 +937,6 @@ function tr_renderIndustryPage(slug) {
 
   // Earnings signals (async fetch)
   tr_renderEarningsSignals(industry);
-
-  // Talent flow placeholder
-  tr_renderTalentFlow(industry);
 
   // Regulatory
   const regEl = document.getElementById('tr-regulatory');
@@ -1071,7 +962,6 @@ function tr_renderHub() {
   if (!grid) return;
   const cards = Object.values(TRANSFORMATION_INDUSTRIES).map(ind => {
     const stats = tr_computeIndustryStats(ind);
-    const placeholder = !!ind.placeholder;
     const legacyB = (ind.legacy_rd_spend || []).reduce((a, r) => a + (r.amount_b || 0), 0);
     const dispCount = (ind.displacements || []).length;
     return `
@@ -1079,7 +969,7 @@ function tr_renderHub() {
         <div class="tr-hub-card-top">
           <span class="tr-hub-icon" style="background:${ind.color}20; color:${ind.color};">${ind.icon}</span>
           <div>
-            <div class="tr-hub-label">${til_escape(ind.label)}${placeholder ? ' <span class="tr-hub-tag">Preview</span>' : ''}</div>
+            <div class="tr-hub-label">${til_escape(ind.label)}</div>
             <div class="tr-hub-thesis">${til_escape(ind.thesis || '')}</div>
           </div>
         </div>
@@ -1089,30 +979,12 @@ function tr_renderHub() {
           <div class="tr-hub-stat"><span class="tr-hub-stat-num">${legacyB > 0 ? '$' + legacyB.toFixed(1) + 'B' : '—'}</span><span class="tr-hub-stat-label">Legacy R&amp;D</span></div>
           <div class="tr-hub-stat"><span class="tr-hub-stat-num">${dispCount || '—'}</span><span class="tr-hub-stat-label">Displacements</span></div>
         </div>
-        <div class="tr-hub-cta">${placeholder ? 'Preview report' : 'Explore full report'} &rarr;</div>
+        <div class="tr-hub-cta">Read the report &rarr;</div>
       </a>
     `;
   }).join('');
   grid.innerHTML = cards;
 }
-
-// ── DEALS_AUTO loader shim ──
-// deals_auto.json is JSON (not a .js bundle with window.DEALS_AUTO).
-// Pre-load it into window so tr_computeIndustryStats can see it.
-(function loadDealsAsync() {
-  if (typeof window === 'undefined') return;
-  if (window.DEALS_AUTO) return;
-  // Honor TIL_DATA_PREFIX set by sub-folder pages (e.g. '../' when served from /transformation/)
-  const prefix = (typeof window.TIL_DATA_PREFIX === 'string') ? window.TIL_DATA_PREFIX : '';
-  try {
-    fetch(prefix + 'data/deals_auto.json', { cache: 'no-store' })
-      .then(r => r.ok ? r.json() : [])
-      .then(rows => { if (Array.isArray(rows)) window.DEALS_AUTO = rows; })
-      .catch(() => { window.DEALS_AUTO = []; });
-  } catch (_) {
-    window.DEALS_AUTO = [];
-  }
-})();
 
 // Expose for pages that include this module
 if (typeof window !== 'undefined') {

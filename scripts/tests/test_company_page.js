@@ -123,4 +123,28 @@ test('the hiring card draws no chart: we hold today\'s count, not a monthly seri
   assert.ok(/id="hiring-details"/.test(html), 'the card is still on the page: it shows the open roles');
 });
 
+// ── which companies stand next to each other ──
+const nothing = () => {};
+const site = vm.createContext({ console, setTimeout: nothing, window: { addEventListener: nothing }, document: { readyState: 'loading', addEventListener: nothing } });
+vm.runInContext(fs.readFileSync(path.join(ROOT, 'utils.js'), 'utf8') + '\n' + fs.readFileSync(path.join(ROOT, 'data.js'), 'utf8'), site);
+vm.runInContext(SRC.slice(SRC.indexOf('  function closestCompanies('), SRC.indexOf('  function renderCompetitors(')), site);
+const closest = name => vm.runInContext('closestCompanies(COMPANIES.find(c => c.name === ' + JSON.stringify(name) + '), 6).map(c => c.company.name)', site);
+
+test('the closest companies do the same thing', () => {
+  const near = { 'Quaise Energy': ['Fervo Energy', 'Sage Geosystems'], 'Blue Origin': ['SpaceX', 'Rocket Lab', 'Stoke Space'], Vast: ['Axiom Space'], Saronic: ['Saildrone'] };
+  for (const [name, want] of Object.entries(near)) for (const other of want) assert.ok(closest(name).includes(other), name + ': ' + closest(name));
+  assert.ok(!closest('Claroty').includes('Anduril Industries'), 'sharing the leftover group "General" is no likeness: ' + closest('Claroty'));
+  assert.ok(!closest('Vast').includes('Vast'));
+});
+
+test('our own bookkeeping is never shown as a tag', () => {
+  const shown = new Set(vm.runInContext('COMPANIES.flatMap(topicTags)', site).map(t => t.toLowerCase()));
+  for (const label of ['user-restored', 'verified-add', 'vc-portfolio-add', '3x-cross-list-signal', 'ad50-2026', '2026-refresh', 'batch-2', 'spacex-alumni', 'frontier-tech']) assert.ok(!shown.has(label), label);
+  for (const topic of ['defense', 'fusion', 'geothermal', 'open-source', 'additive-manufacturing']) assert.ok(shown.has(topic), topic);
+  for (const file of ['app.js', 'company-profile.js', 'sectors.js']) {
+    const text = fs.readFileSync(path.join(ROOT, file), 'utf8');
+    assert.ok(!/class="tag">\$\{t\}/.test(text.replace(/rfs\.tags[^\n]*/g, '')), file + ' prints raw tags');
+  }
+});
+
 if (!process.exitCode) console.log('ok: ' + passed + ' passed');

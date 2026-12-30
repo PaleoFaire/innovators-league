@@ -227,19 +227,8 @@
   // (per-deal entries). Builds a sector-aware comp browser.
   const _rcState = { sector: '', stage: '', search: '' };
 
-  // Parse "$XB" / "$XM" / "$X.X" amounts → USD number (or null)
-  function parseAmount(s) {
-    if (!s) return null;
-    var m = String(s).match(/\$?\s*([\d,]+(?:\.\d+)?)\s*([KMBT]\+?)?/i);
-    if (!m) return null;
-    var n = parseFloat(m[1].replace(/,/g, ''));
-    var unit = (m[2] || '').toUpperCase().replace('+','');
-    if (unit === 'K') n *= 1e3;
-    else if (unit === 'M') n *= 1e6;
-    else if (unit === 'B') n *= 1e9;
-    else if (unit === 'T') n *= 1e12;
-    return isFinite(n) ? n : null;
-  }
+  // "$XB" / "€XM" → dollars, or null (readMoney, utils.js)
+  function parseAmount(s) { return dollarsIn(s) || null; }
 
   // Map a company name to its sector via the COMPANIES global
   function sectorFor(companyName) {
@@ -267,7 +256,7 @@
           leadInvestor: (Array.isArray(f.leadInvestors) ? f.leadInvestors.filter(function (x) { return x && x !== 'Undisclosed'; }).slice(0, 2).join(', ') : '') || (Array.isArray(f.leadInvestors) ? f.leadInvestors[0] : ''),
           date: f.lastRoundDate || '',
           sector: sectorFor(f.company),
-          source: 'FUNDING_TRACKER'
+          url: ''
         };
         var k = dedupKey(row);
         if (!seen.has(k)) { rows.push(row); seen.add(k); }
@@ -287,10 +276,14 @@
           leadInvestor: (d.investor && d.investor !== 'Undisclosed') ? d.investor : '',
           date: d.date || '',
           sector: sectorFor(d.company),
-          source: 'DEAL_TRACKER'
+          url: d.source_url || ''
         };
         var k = dedupKey(row);
-        if (!seen.has(k)) { rows.push(row); seen.add(k); }
+        if (!seen.has(k)) { rows.push(row); seen.add(k); return; }
+        // The same round again (one row per lead investor): it may bring the link or another lead.
+        var kept = rows.find(function (r) { return dedupKey(r) === k; });
+        if (kept && !kept.url) kept.url = row.url;
+        if (kept && row.leadInvestor && (kept.leadInvestor || '').indexOf(row.leadInvestor) === -1) kept.leadInvestor = (kept.leadInvestor ? kept.leadInvestor + ', ' : '') + row.leadInvestor;
       });
     }
 
@@ -341,7 +334,7 @@
         '<td>' + compLink + '</td>' +
         '<td>' + sectorCell + '</td>' +
         '<td><span class="brief-badge brief-badge-round" style="background:rgba(168,85,247,0.15); color:#c084fc; padding:2px 8px; border-radius:10px; font-size:11px;">' + esc(r.stage || '—') + '</span></td>' +
-        '<td class="pm-num">' + esc(r.amount || '') + '</td>' +
+        '<td class="pm-num">' + (r.url ? '<a href="' + escapeAttr(sanitizeUrl(r.url)) + '" target="_blank" rel="noopener" class="pm-verify-link">' + esc(r.amount) + '</a>' : esc(r.amount || '')) + '</td>' +
         '<td class="pm-num">' + valCell + '</td>' +
         '<td>' + leadCell + '</td>' +
         '<td>' + dateCell + '</td>' +
@@ -354,10 +347,10 @@
       var med = median(amounts);
       var medVal = median(vals);
       summary.innerHTML =
-        '<div class="rc-summary-card"><div class="rc-summary-lbl">Comp set size</div><div class="rc-summary-val">' + rows.length + '</div></div>' +
+        '<div class="rc-summary-card"><div class="rc-summary-lbl">Rounds</div><div class="rc-summary-val">' + rows.length + '</div></div>' +
         '<div class="rc-summary-card"><div class="rc-summary-lbl">Median round</div><div class="rc-summary-val">' + (med ? fmtCashPlain(med) : 'n/a') + '</div></div>' +
-        '<div class="rc-summary-card"><div class="rc-summary-lbl">Median valuation</div><div class="rc-summary-val">' + (medVal ? fmtCashPlain(medVal) : '<span style="font-size:13px; color:rgba(255,255,255,0.5);">no disclosed</span>') + '</div></div>' +
-        '<div class="rc-summary-card"><div class="rc-summary-lbl">With disclosed valuation</div><div class="rc-summary-val">' + vals.length + '/' + rows.length + '</div></div>';
+        '<div class="rc-summary-card"><div class="rc-summary-lbl">Median valuation</div><div class="rc-summary-val">' + (medVal ? fmtCashPlain(medVal) : '<span style="font-size:13px; color:rgba(255,255,255,0.5);">none disclosed</span>') + '</div></div>' +
+        '<div class="rc-summary-card"><div class="rc-summary-lbl">With a valuation</div><div class="rc-summary-val">' + vals.length + '/' + rows.length + '</div></div>';
     }
   }
 

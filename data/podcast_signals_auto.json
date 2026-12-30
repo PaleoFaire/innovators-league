@@ -1,309 +1,351 @@
 {
-  "generatedAt": "2026-09-13T13:32:48+00:00",
+  "generatedAt": "2026-12-29T13:18:24+00:00",
   "lookbackDays": 60,
   "sources": [
     {
       "name": "Core Memory",
       "host": "Ashlee Vance",
       "url": "https://www.corememory.com/feed/podcast/320996.rss",
-      "totalItems": 89,
-      "recentItems": 6
+      "totalItems": 106,
+      "recentItems": 10
     },
     {
       "name": "Acquired",
       "host": "Ben Gilbert + David Rosenthal",
       "url": "https://feeds.transistor.fm/acquired",
-      "totalItems": 216,
+      "totalItems": 219,
       "recentItems": 1
     },
     {
       "name": "Invest Like the Best",
       "host": "Patrick O'Shaughnessy",
       "url": "https://feeds.megaphone.fm/investlikethebest",
-      "totalItems": 596,
-      "recentItems": 8
+      "totalItems": 612,
+      "recentItems": 10
     },
     {
       "name": "20VC",
       "host": "Harry Stebbings",
       "url": "https://thetwentyminutevc.libsyn.com/rss",
-      "totalItems": 1508,
-      "recentItems": 26
+      "totalItems": 1552,
+      "recentItems": 24
     },
     {
       "name": "All-In",
       "host": "Chamath/Jason/Sacks/Friedberg",
       "url": "https://allinchamathjason.libsyn.com/rss",
-      "totalItems": 415,
-      "recentItems": 17
+      "totalItems": 453,
+      "recentItems": 12
     },
     {
       "name": "Lex Fridman Podcast",
       "host": "Lex Fridman",
       "url": "https://lexfridman.com/feed/podcast/",
-      "totalItems": 502,
-      "recentItems": 3
+      "totalItems": 507,
+      "recentItems": 4
     },
     {
       "name": "TBPN",
       "host": "John Coogan + Jordi Hays",
       "url": "https://feeds.transistor.fm/technology-brother",
-      "totalItems": 669,
-      "recentItems": 66
+      "totalItems": 799,
+      "recentItems": 67
     }
   ],
-  "totalRawSignals": 25,
-  "uniqueCandidates": 25,
+  "totalRawSignals": 27,
+  "uniqueCandidates": 27,
   "candidates": [
     {
-      "name": "Adrian Veres",
+      "name": "Ian Brooke",
       "score": 10.0,
       "episodes": [
         {
           "podcast": "Core Memory",
           "host": "Ashlee Vance",
-          "title": "Gene Therapies That Work? - EP 86 Adrian Veres",
-          "url": "https://www.corememory.com/p/gene-therapies-that-work-ep-86-adrian-veres-dyno",
-          "date": "Wed, 02 Sep 2026 16:42:52 GMT",
-          "context": "Gene Therapies That Work? - EP 86 Adrian Veres"
+          "title": "Inside The Bet To Revive Supersonic Flight - EP 101 Ian Brooke",
+          "url": "https://www.corememory.com/p/astro-mechanica-ian-brooke-supersonic-jet-engine",
+          "date": "Wed, 16 Dec 2026 18:12:40 GMT",
+          "context": "Inside The Bet To Revive Supersonic Flight - EP 101 Ian Brooke"
         }
       ]
     },
     {
-      "name": "Abhi Mahajan",
+      "name": "Soham Sankaran",
       "score": 10.0,
       "episodes": [
         {
           "podcast": "Core Memory",
           "host": "Ashlee Vance",
-          "title": "AI Will Cure Us All!! Or Not!! - EP 84 Abhi Mahajan",
-          "url": "https://www.corememory.com/p/ai-will-cure-us-all-or-not-abhi-mahajan-openai",
-          "date": "Thu, 20 Aug 2026 13:56:04 GMT",
-          "context": "AI Will Cure Us All!! Or Not!! - EP 84 Abhi Mahajan"
+          "title": "He\u2019s Trying To Fix Biotech And India - EP 100 Soham Sankaran",
+          "url": "https://www.corememory.com/p/hes-trying-to-fix-biotech-and-india-soham-sankaran-popvax",
+          "date": "Wed, 09 Dec 2026 11:00:53 GMT",
+          "context": "He\u2019s Trying To Fix Biotech And India - EP 100 Soham Sankaran"
         }
       ]
     },
     {
-      "name": "Alan Eustace",
+      "name": "Mikkel Vestergaard Frandsen",
       "score": 10.0,
       "episodes": [
         {
           "podcast": "Core Memory",
           "host": "Ashlee Vance",
-          "title": "The Google Engineer Who Set The Skydiving Record At 58 - EP 83 Alan Eustace",
-          "url": "https://www.corememory.com/p/the-google-engineer-who-set-the-skydiving-record-alan-eustace",
-          "date": "Wed, 22 Jul 2026 12:20:16 GMT",
-          "context": "The Google Engineer Who Set The Skydiving Record At 58 - EP 83 Alan Eustace"
+          "title": "He Spent $100 Million On A Sky Computer - EP 96 Mikkel Vestergaard Frandsen",
+          "url": "https://www.corememory.com/p/he-spent-100-million-on-a-sky-computer-sceye-mikkel-frandsen-stratosphere",
+          "date": "Thu, 12 Nov 2026 15:56:17 GMT",
+          "context": "He Spent $100 Million On A Sky Computer - EP 96 Mikkel Vestergaard Frandsen"
         }
       ]
     },
     {
-      "name": "AMD",
+      "name": "Naman Pushp",
+      "score": 10.0,
+      "episodes": [
+        {
+          "podcast": "Core Memory",
+          "host": "Ashlee Vance",
+          "title": "The Boy Wonder Of India\u2019s New Tech Scene - EP 95 Naman Pushp",
+          "url": "https://www.corememory.com/p/the-boy-wonder-of-india-naman-pushp-airbound-aircraft-carbon-fiber",
+          "date": "Wed, 04 Nov 2026 16:55:30 GMT",
+          "context": "The Boy Wonder Of India\u2019s New Tech Scene - EP 95 Naman Pushp"
+        }
+      ]
+    },
+    {
+      "name": "Zscaler",
       "score": 9.5,
       "episodes": [
         {
           "podcast": "TBPN",
           "host": "John Coogan + Jordi Hays",
-          "title": "AMD CEO Lisa Su Live on TBPN | Oliver Cameron, Mohammad Norouzi, Anjney Midha, Lisa Su",
-          "url": "https://share.transistor.fm/s/c0a83c4d",
-          "date": "Thu, 23 Jul 2026 14:16:09 -0700",
-          "context": "AMD CEO Lisa Su Live on TBPN | Oliver Cameron, Mohammad Norouzi, Anjney Midha, Lisa Su"
+          "title": "Post-Quantum Cryptography, Nvidia Hearing, Zscaler CEO on NSA News | Ethan Kurzweil, Anthony Fantano, Sam Sipe, Daniel Bulhosa Sol\u00f3rzano, Jay Chaudhry, Sam Jones, Gerard Williams III",
+          "url": "https://share.transistor.fm/s/5e69b04d",
+          "date": "Thu, 03 Dec 2026 13:51:05 -0800",
+          "context": "Post-Quantum Cryptography, Nvidia Hearing, Zscaler CEO on NSA News | Ethan Kurzweil, Anthony Fantano, Sam Sipe, Daniel Bulhosa Sol\u00f3rzano, Jay Chaudhry, Sam Jones, Gerard Williams III"
         }
       ]
     },
     {
-      "name": "Walter Russell Mead",
-      "score": 8.0,
-      "episodes": [
-        {
-          "podcast": "Invest Like the Best",
-          "host": "Patrick O'Shaughnessy",
-          "title": "Walter Russell Mead - How America Keeps Winning - [Invest Like the Best, EP.490]",
-          "url": "https://colossus.com/episode/god-gold-silicon/",
-          "date": "Tue, 08 Sep 2026 08:00:00 -0000",
-          "context": "Walter Russell Mead - How America Keeps Winning - [Invest Like the Best, EP.490]"
-        }
-      ]
-    },
-    {
-      "name": "Sarah Guo",
-      "score": 8.0,
-      "episodes": [
-        {
-          "podcast": "Invest Like the Best",
-          "host": "Patrick O'Shaughnessy",
-          "title": "Sarah Guo - Funding the Frontier - [Invest Like the Best, EP.489]",
-          "url": "https://colossus.com/episode/no-priors-just-conviction/",
-          "date": "Tue, 01 Sep 2026 08:00:00 -0000",
-          "context": "Sarah Guo - Funding the Frontier - [Invest Like the Best, EP.489]"
-        }
-      ]
-    },
-    {
-      "name": "Neil Movva",
-      "score": 8.0,
-      "episodes": [
-        {
-          "podcast": "Invest Like the Best",
-          "host": "Patrick O'Shaughnessy",
-          "title": "Neil Movva - Making AI 10x Cheaper - [Invest Like the Best, EP.488]",
-          "url": "https://colossus.com/episode/from-transistor-to-token/",
-          "date": "Tue, 25 Aug 2026 08:00:00 -0000",
-          "context": "Neil Movva - Making AI 10x Cheaper - [Invest Like the Best, EP.488]"
-        }
-      ]
-    },
-    {
-      "name": "Eric Vishria",
-      "score": 8.0,
-      "episodes": [
-        {
-          "podcast": "Invest Like the Best",
-          "host": "Patrick O'Shaughnessy",
-          "title": "Eric Vishria - A Decade of Lessons Investing in Software & Hardware - [Invest Like the Best, EP.486]",
-          "url": "https://colossus.com/episode/sandcastles-and-silicon/",
-          "date": "Tue, 11 Aug 2026 08:00:00 -0000",
-          "context": "Eric Vishria - A Decade of Lessons Investing in Software & Hardware - [Invest Like the Best, EP.486]"
-        }
-      ]
-    },
-    {
-      "name": "Gavin Baker",
-      "score": 8.0,
-      "episodes": [
-        {
-          "podcast": "Invest Like the Best",
-          "host": "Patrick O'Shaughnessy",
-          "title": "Gavin Baker - AI Market Jitters - [Invest Like the Best, EP.485]",
-          "url": "",
-          "date": "Tue, 04 Aug 2026 08:00:00 -0000",
-          "context": "Gavin Baker - AI Market Jitters - [Invest Like the Best, EP.485]"
-        }
-      ]
-    },
-    {
-      "name": "Matthew Smith",
-      "score": 8.0,
-      "episodes": [
-        {
-          "podcast": "Invest Like the Best",
-          "host": "Patrick O'Shaughnessy",
-          "title": "Matthew Smith \u2014 Natural Gas: The Next Bottleneck - [Invest Like the Best, EP.483]",
-          "url": "https://colossus.com/episode/americas-next-energy-crisis/",
-          "date": "Tue, 21 Jul 2026 08:00:00 -0000",
-          "context": "Matthew Smith \u2014 Natural Gas: The Next Bottleneck - [Invest Like the Best, EP.483]"
-        }
-      ]
-    },
-    {
-      "name": "DeepMind",
-      "score": 6.6499999999999995,
-      "episodes": [
-        {
-          "podcast": "TBPN",
-          "host": "John Coogan + Jordi Hays",
-          "title": "Demis Is Out as DeepMind CEO, Revolut Founder Yacht Drama, AI\u2019s Great Reverse Bank Run | Diet TBPN",
-          "url": "https://share.transistor.fm/s/75ae7b08",
-          "date": "Wed, 05 Aug 2026 15:59:28 -0700",
-          "context": "Demis Is Out as DeepMind CEO, Revolut Founder Yacht Drama, AI\u2019s Great Reverse Bank Run | Diet TBPN"
-        }
-      ]
-    },
-    {
-      "name": "Revolut",
-      "score": 6.6499999999999995,
-      "episodes": [
-        {
-          "podcast": "TBPN",
-          "host": "John Coogan + Jordi Hays",
-          "title": "Demis Is Out as DeepMind CEO, Revolut Founder Yacht Drama, AI\u2019s Great Reverse Bank Run | Diet TBPN",
-          "url": "https://share.transistor.fm/s/75ae7b08",
-          "date": "Wed, 05 Aug 2026 15:59:28 -0700",
-          "context": "Demis Is Out as DeepMind CEO, Revolut Founder Yacht Drama, AI\u2019s Great Reverse Bank Run | Diet TBPN"
-        }
-      ]
-    },
-    {
-      "name": "Apple Over Lawsuit",
-      "score": 6.6499999999999995,
-      "episodes": [
-        {
-          "podcast": "TBPN",
-          "host": "John Coogan + Jordi Hays",
-          "title": "Bending Spoons Buys Airtable, OpenAI Hits Back at Apple Over Lawsuit, Spider-Man Ads in BMWs | Diet TBPN",
-          "url": "https://share.transistor.fm/s/1bfdc068",
-          "date": "Tue, 04 Aug 2026 17:06:11 -0700",
-          "context": "Bending Spoons Buys Airtable, OpenAI Hits Back at Apple Over Lawsuit, Spider-Man Ads in BMWs | Diet TBPN"
-        }
-      ]
-    },
-    {
-      "name": "Disney",
-      "score": 5.6000000000000005,
-      "episodes": [
-        {
-          "podcast": "Acquired",
-          "host": "Ben Gilbert + David Rosenthal",
-          "title": "Disney: The Renaissance and the Empire",
-          "url": "https://www.acquired.fm/episodes/disney-the-renaissance-and-the-empire",
-          "date": "Sun, 09 Aug 2026 21:41:43 -0700",
-          "context": "Disney: The Renaissance and the Empire"
-        }
-      ]
-    },
-    {
-      "name": "Seamus Blackley",
-      "score": 5.0,
+      "name": "Shruti Rajagopalan",
+      "score": 7.0,
       "episodes": [
         {
           "podcast": "Core Memory",
           "host": "Ashlee Vance",
-          "title": "The Xbox Nearly Destroyed Him - EP 87 Seamus Blackley",
-          "url": "https://www.corememory.com/p/seamus-blackley-xbox-microsoft-cacao-chocolate-interview",
-          "date": "Wed, 09 Sep 2026 00:58:14 GMT",
-          "context": "The Xbox Nearly Destroyed Him - EP 87 Seamus Blackley"
+          "title": "The Economist Who Finds (And Funds) The Best and Brightest - EP 99 Shruti Rajagopalan",
+          "url": "https://www.corememory.com/p/the-economist-shruti-rajagopalan-emergent-ventures-india",
+          "date": "Wed, 02 Dec 2026 12:02:01 GMT",
+          "context": "The Economist Who Finds (And Funds) The Best and Brightest - EP 99 Shruti Rajagopalan"
         }
       ]
     },
     {
-      "name": "Saronic Founders",
+      "name": "Kevin Macdonald",
+      "score": 7.0,
+      "episodes": [
+        {
+          "podcast": "Core Memory",
+          "host": "Ashlee Vance",
+          "title": "What Tech Money Did To Movies And The Truth - EP 98 Kevin Macdonald",
+          "url": "https://www.corememory.com/p/what-tech-money-did-to-movies-and-truth-kevin-macdonald-films",
+          "date": "Wed, 25 Nov 2026 17:40:15 GMT",
+          "context": "What Tech Money Did To Movies And The Truth - EP 98 Kevin Macdonald"
+        }
+      ]
+    },
+    {
+      "name": "Mistral",
+      "score": 7.0,
+      "episodes": [
+        {
+          "podcast": "20VC",
+          "host": "Harry Stebbings",
+          "title": "20VC: Mistral CEO on Why Energy Is Not the Bottleneck to AI | Why OpenAI and Anthropic Will Come for Your Business | The Future of the Inference Market | Are Chinese Open-Source Models Truly Safe?",
+          "url": "https://thetwentyminutevc.libsyn.com/20vc-mistral-ceo-on-why-energy-is-not-the-bottleneck-to-ai-why-openai-and-anthropic-will-come-for-your-business-the-future-of-the-inference-market-are-chinese-open-source-models-truly-safe",
+          "date": "Mon, 09 Nov 2026 07:07:00 +0000",
+          "context": "20VC: Mistral CEO on Why Energy Is Not the Bottleneck to AI | Why OpenAI and Anthropic Will Come for Your Business | The Future of the Inference Market | Are Chinese Open-Source Models Truly Safe?"
+        }
+      ]
+    },
+    {
+      "name": "Modal",
+      "score": 7.0,
+      "episodes": [
+        {
+          "podcast": "20VC",
+          "host": "Harry Stebbings",
+          "title": "20VC: Who Wins the Inference Market | Has Open-Source LLM Inference Peaked? | What Happens to the Cost of Compute | The Real Limits of Post-Training and RL with Erik Bernhardsson, Modal CEO",
+          "url": "https://thetwentyminutevc.libsyn.com/20vc-who-wins-the-inference-market-has-open-source-llm-inference-peaked-what-happens-to-the-cost-of-compute-the-real-limits-of-post-training-and-rl-with-erik-bernhardsson-modal-ceo",
+          "date": "Mon, 02 Nov 2026 07:07:00 +0000",
+          "context": "20VC: Who Wins the Inference Market | Has Open-Source LLM Inference Peaked? | What Happens to the Cost of Compute | The Real Limits of Post-Training and RL with Erik Bernhardsson, Modal CEO"
+        }
+      ]
+    },
+    {
+      "name": "Mar-a-Lago",
+      "score": 6.6499999999999995,
+      "episodes": [
+        {
+          "podcast": "TBPN",
+          "host": "John Coogan + Jordi Hays",
+          "title": "Trump Hosts Tech Titans at Mar-a-Lago, Skydive Reactions, Warren Buffett\u2019s Will | Diet TBPN",
+          "url": "https://share.transistor.fm/s/e7109eef",
+          "date": "Tue, 15 Dec 2026 15:45:54 -0800",
+          "context": "Trump Hosts Tech Titans at Mar-a-Lago, Skydive Reactions, Warren Buffett\u2019s Will | Diet TBPN"
+        }
+      ]
+    },
+    {
+      "name": "Returns As NVIDIA",
+      "score": 6.6499999999999995,
+      "episodes": [
+        {
+          "podcast": "TBPN",
+          "host": "John Coogan + Jordi Hays",
+          "title": "Jensen Huang Returns As NVIDIA CEO | Diet TBPN",
+          "url": "https://share.transistor.fm/s/90952213",
+          "date": "Mon, 23 Nov 2026 13:11:56 -0800",
+          "context": "Jensen Huang Returns As NVIDIA CEO | Diet TBPN"
+        }
+      ]
+    },
+    {
+      "name": "Goldman Sachs",
+      "score": 6.6499999999999995,
+      "episodes": [
+        {
+          "podcast": "TBPN",
+          "host": "John Coogan + Jordi Hays",
+          "title": "Goldman Sachs CEO Reacts to Jensen Huang's Potential Return to NVIDIA",
+          "url": "https://share.transistor.fm/s/9ad0e6dc",
+          "date": "Tue, 17 Nov 2026 09:42:18 -0800",
+          "context": "Goldman Sachs CEO Reacts to Jensen Huang's Potential Return to NVIDIA"
+        }
+      ]
+    },
+    {
+      "name": "Take-Two Slander",
+      "score": 6.6499999999999995,
+      "episodes": [
+        {
+          "podcast": "TBPN",
+          "host": "John Coogan + Jordi Hays",
+          "title": "The Market Cries Out for Help, Neocloud FUD, Strauss Zelnick Fires Back at Take-Two Slander",
+          "url": "https://share.transistor.fm/s/2d88d61c",
+          "date": "Thu, 05 Nov 2026 12:55:29 -0800",
+          "context": "The Market Cries Out for Help, Neocloud FUD, Strauss Zelnick Fires Back at Take-Two Slander"
+        }
+      ]
+    },
+    {
+      "name": "Zach Reitano",
+      "score": 5.6000000000000005,
+      "episodes": [
+        {
+          "podcast": "Invest Like the Best",
+          "host": "Patrick O'Shaughnessy",
+          "title": "Zach Reitano - Building Ro and Why Healthcare Should Be 50% of GDP - [Invest Like the Best, EP.500]",
+          "url": "https://colossus.com/episode/the-patient-revolution/",
+          "date": "Wed, 11 Nov 2026 09:00:00 -0000",
+          "context": "Zach Reitano - Building Ro and Why Healthcare Should Be 50% of GDP - [Invest Like the Best, EP.500]"
+        }
+      ]
+    },
+    {
+      "name": "Ramtin Naimi",
+      "score": 5.6000000000000005,
+      "episodes": [
+        {
+          "podcast": "Invest Like the Best",
+          "host": "Patrick O'Shaughnessy",
+          "title": "Ramtin Naimi - The State of Venture - [Invest Like the Best, EP.499]",
+          "url": "https://colossus.com/episode/trillion-dollar-goalposts/",
+          "date": "Fri, 06 Nov 2026 09:00:00 -0000",
+          "context": "Ramtin Naimi - The State of Venture - [Invest Like the Best, EP.499]"
+        }
+      ]
+    },
+    {
+      "name": "Hugging Face",
       "score": 5.0,
       "episodes": [
         {
           "podcast": "All-In",
           "host": "Chamath/Jason/Sacks/Friedberg",
-          "title": "Saronic Founders: Autonomous Warships, China's 230X Advantage & Swarms of Robot Ships",
-          "url": "https://allinchamathjason.libsyn.com/saronic-founders-autonomous-warships-chinas-230x-advantage-swarms-of-robot-ships",
-          "date": "Wed, 05 Aug 2026 20:19:00 +0000",
-          "context": "Saronic Founders: Autonomous Warships, China's 230X Advantage & Swarms of Robot Ships"
+          "title": "Hugging Face CEO: Inside the OpenAI Hack, Selling to Nvidia & Fighting for Open Source",
+          "url": "https://allinchamathjason.libsyn.com/hugging-face-ceo-inside-the-openai-hack-selling-to-nvidia-fighting-for-open-source",
+          "date": "Thu, 24 Dec 2026 04:08:00 +0000",
+          "context": "Hugging Face CEO: Inside the OpenAI Hack, Selling to Nvidia & Fighting for Open Source"
         }
       ]
     },
     {
-      "name": "Four Robotics",
+      "name": "Hugging Face CEO",
       "score": 5.0,
       "episodes": [
         {
           "podcast": "All-In",
           "host": "Chamath/Jason/Sacks/Friedberg",
-          "title": "The $1/Hour Worker: Four Robotics CEOs on Humanoids at Home, China's Threat, and the End of Dangerous Jobs",
-          "url": "https://allinchamathjason.libsyn.com/the-1hour-worker-four-robotics-ceos-on-humanoids-at-home-chinas-threat-and-the-end-of-dangerous-jobs",
-          "date": "Tue, 28 Jul 2026 20:21:00 +0000",
-          "context": "The $1/Hour Worker: Four Robotics CEOs on Humanoids at Home, China's Threat, and the End of Dangerous Jobs"
+          "title": "Hugging Face CEO: Inside the OpenAI Hack, Selling to Nvidia & Fighting for Open Source",
+          "url": "https://allinchamathjason.libsyn.com/hugging-face-ceo-inside-the-openai-hack-selling-to-nvidia-fighting-for-open-source",
+          "date": "Thu, 24 Dec 2026 04:08:00 +0000",
+          "context": "Hugging Face CEO: Inside the OpenAI Hack, Selling to Nvidia & Fighting for Open Source"
         }
       ]
     },
     {
-      "name": "Home",
+      "name": "CrowdStrike",
       "score": 5.0,
       "episodes": [
         {
           "podcast": "All-In",
           "host": "Chamath/Jason/Sacks/Friedberg",
-          "title": "The $1/Hour Worker: Four Robotics CEOs on Humanoids at Home, China's Threat, and the End of Dangerous Jobs",
-          "url": "https://allinchamathjason.libsyn.com/the-1hour-worker-four-robotics-ceos-on-humanoids-at-home-chinas-threat-and-the-end-of-dangerous-jobs",
-          "date": "Tue, 28 Jul 2026 20:21:00 +0000",
-          "context": "The $1/Hour Worker: Four Robotics CEOs on Humanoids at Home, China's Threat, and the End of Dangerous Jobs"
+          "title": "CrowdStrike CEO: AI Cyberattack Wave, Hyperspeed Hacks, & The Patching Problem",
+          "url": "https://allinchamathjason.libsyn.com/crowdstrike-ceo-ai-cyberattack-wave-hyperspeed-hacks-the-patching-problem",
+          "date": "Tue, 24 Nov 2026 02:30:00 +0000",
+          "context": "CrowdStrike CEO: AI Cyberattack Wave, Hyperspeed Hacks, & The Patching Problem"
+        }
+      ]
+    },
+    {
+      "name": "CrowdStrike CEO",
+      "score": 5.0,
+      "episodes": [
+        {
+          "podcast": "All-In",
+          "host": "Chamath/Jason/Sacks/Friedberg",
+          "title": "CrowdStrike CEO: AI Cyberattack Wave, Hyperspeed Hacks, & The Patching Problem",
+          "url": "https://allinchamathjason.libsyn.com/crowdstrike-ceo-ai-cyberattack-wave-hyperspeed-hacks-the-patching-problem",
+          "date": "Tue, 24 Nov 2026 02:30:00 +0000",
+          "context": "CrowdStrike CEO: AI Cyberattack Wave, Hyperspeed Hacks, & The Patching Problem"
+        }
+      ]
+    },
+    {
+      "name": "Axon",
+      "score": 5.0,
+      "episodes": [
+        {
+          "podcast": "All-In",
+          "host": "Chamath/Jason/Sacks/Friedberg",
+          "title": "Freedom vs. Safety: Axon CEO Rick Smith on the Future of Policing",
+          "url": "https://allinchamathjason.libsyn.com/freedom-vs-safety-axon-ceo-rick-smith-on-the-future-of-policing",
+          "date": "Tue, 10 Nov 2026 23:03:00 +0000",
+          "context": "Freedom vs. Safety: Axon CEO Rick Smith on the Future of Policing"
+        }
+      ]
+    },
+    {
+      "name": "Which Major Tech",
+      "score": 4.8999999999999995,
+      "episodes": [
+        {
+          "podcast": "20VC",
+          "host": "Harry Stebbings",
+          "title": "20VC: 2027 Predictions: Biggest Acquisition of 2027 | Will IPO Floodgates Open | Which Mag 7 Stock To Buy vs Short | Which Major Tech CEO Will Lose Their Job in 2027",
+          "url": "https://thetwentyminutevc.libsyn.com/20vc-2027-predictions-biggest-acquisition-of-2027-will-ipo-floodgates-open-which-mag-7-stock-to-buy-vs-short-which-major-tech-ceo-will-lose-their-job-in-2027",
+          "date": "Mon, 28 Dec 2026 07:07:00 +0000",
+          "context": "20VC: 2027 Predictions: Biggest Acquisition of 2027 | Will IPO Floodgates Open | Which Mag 7 Stock To Buy vs Short | Which Major Tech CEO Will Lose Their Job in 2027"
         }
       ]
     },
@@ -314,698 +356,700 @@
         {
           "podcast": "20VC",
           "host": "Harry Stebbings",
-          "title": "20VC: The AI Boom Will Create Enormous Roadkill: Who Wins & Loses | Why Founders Should Never Take Multi-Stage Money at Seed | Why Triple, Triple, Double, Double is Good Enough",
-          "url": "https://thetwentyminutevc.libsyn.com/20vc-the-ai-boom-will-create-enormous-roadkill-who-wins-loses-why-founders-should-never-take-multi-stage-money-at-seed-why-triple-triple-double-double-is-good-enough",
-          "date": "Sat, 08 Aug 2026 12:56:00 +0000",
-          "context": "20VC: The AI Boom Will Create Enormous Roadkill: Who Wins & Loses | Why Founders Should Never Take Multi-Stage Money at Seed | Why Triple, Triple, Double, Double is Good Enough"
+          "title": "20VC: Why ARR Per Employee is a BS Metric | Message-Market Fit vs. Product-Market Fit: Why Founders Should Launch Broken Products | The Biggest Mistakes Founders Make When Scaling Sales Teams with Dav",
+          "url": "https://thetwentyminutevc.libsyn.com/20vc-why-arr-per-employee-is-a-bs-metric-message-market-fit-vs-product-market-fit-why-founders-should-launch-broken-products-the-biggest-mistakes-founders-make-when-scaling-sales-teams-with-david-paffenholz-juicebox",
+          "date": "Sat, 28 Nov 2026 07:07:00 +0000",
+          "context": "20VC: Why ARR Per Employee is a BS Metric | Message-Market Fit vs. Product-Market Fit: Why Founders Should Launch Broken Products | The Biggest Mistakes Founders Make When Scaling Sales Teams with Dav"
         }
       ]
     },
     {
-      "name": "Seed",
+      "name": "The Biggest Mistakes",
       "score": 4.8999999999999995,
       "episodes": [
         {
           "podcast": "20VC",
           "host": "Harry Stebbings",
-          "title": "20VC: The AI Boom Will Create Enormous Roadkill: Who Wins & Loses | Why Founders Should Never Take Multi-Stage Money at Seed | Why Triple, Triple, Double, Double is Good Enough",
-          "url": "https://thetwentyminutevc.libsyn.com/20vc-the-ai-boom-will-create-enormous-roadkill-who-wins-loses-why-founders-should-never-take-multi-stage-money-at-seed-why-triple-triple-double-double-is-good-enough",
-          "date": "Sat, 08 Aug 2026 12:56:00 +0000",
-          "context": "20VC: The AI Boom Will Create Enormous Roadkill: Who Wins & Loses | Why Founders Should Never Take Multi-Stage Money at Seed | Why Triple, Triple, Double, Double is Good Enough"
+          "title": "20VC: Why ARR Per Employee is a BS Metric | Message-Market Fit vs. Product-Market Fit: Why Founders Should Launch Broken Products | The Biggest Mistakes Founders Make When Scaling Sales Teams with Dav",
+          "url": "https://thetwentyminutevc.libsyn.com/20vc-why-arr-per-employee-is-a-bs-metric-message-market-fit-vs-product-market-fit-why-founders-should-launch-broken-products-the-biggest-mistakes-founders-make-when-scaling-sales-teams-with-david-paffenholz-juicebox",
+          "date": "Sat, 28 Nov 2026 07:07:00 +0000",
+          "context": "20VC: Why ARR Per Employee is a BS Metric | Message-Market Fit vs. Product-Market Fit: Why Founders Should Launch Broken Products | The Biggest Mistakes Founders Make When Scaling Sales Teams with Dav"
         }
       ]
     },
     {
-      "name": "Eric Weinstein",
+      "name": "Best",
+      "score": 3.5,
+      "episodes": [
+        {
+          "podcast": "20VC",
+          "host": "Harry Stebbings",
+          "title": "20VC: The 2026 Startup Awards: Best Founder, Best Investor, Biggest Comeback & Biggest Surprise of the Year",
+          "url": "https://thetwentyminutevc.libsyn.com/20vc-the-2026-startup-awards-best-founder-best-investor-biggest-comeback-biggest-surprise-of-the-year",
+          "date": "Tue, 22 Dec 2026 07:07:00 +0000",
+          "context": "20VC: The 2026 Startup Awards: Best Founder, Best Investor, Biggest Comeback & Biggest Surprise of the Year"
+        }
+      ]
+    },
+    {
+      "name": "Andy Jassy",
       "score": 3.5,
       "episodes": [
         {
           "podcast": "All-In",
           "host": "Chamath/Jason/Sacks/Friedberg",
-          "title": "Eric Weinstein: The State of American Science, Breakthrough Coverups, and the Danger of Physics",
-          "url": "https://allinchamathjason.libsyn.com/eric-weinstein-the-scientific-precariat-chinas-brain-drain-physics-stagnation-string-theorys-collapse-uaps",
-          "date": "Wed, 26 Aug 2026 23:00:00 +0000",
-          "context": "Eric Weinstein: The State of American Science, Breakthrough Coverups, and the Danger of Physics"
+          "title": "Andy Jassy: Amazon's AI Buildout, $1T AWS, Open Source, NYC vs Amazon & the Data Center Fight",
+          "url": "https://allinchamathjason.libsyn.com/andy-jassy-amazons-ai-buildout-1t-aws-open-source-nyc-vs-amazon-the-data-center-fight",
+          "date": "Wed, 16 Dec 2026 17:00:00 +0000",
+          "context": "Andy Jassy: Amazon's AI Buildout, $1T AWS, Open Source, NYC vs Amazon & the Data Center Fight"
         }
       ]
     },
     {
-      "name": "Flock",
+      "name": "Databricks",
       "score": 3.5,
       "episodes": [
         {
           "podcast": "All-In",
           "host": "Chamath/Jason/Sacks/Friedberg",
-          "title": "Flock CEO Garrett Langley on Controversy, \"Surveillance State\" Claims, and Privacy vs Safety",
-          "url": "https://allinchamathjason.libsyn.com/flock-ceo-garrett-langley-on-controversy-surveillance-state-claims-and-privacy-vs-safety",
-          "date": "Tue, 18 Aug 2026 00:47:00 +0000",
-          "context": "Flock CEO Garrett Langley on Controversy, \"Surveillance State\" Claims, and Privacy vs Safety"
+          "title": "Databricks CEO: AGI Is Already Here, Why Companies Are Behind, and the Superintelligence Debate",
+          "url": "https://allinchamathjason.libsyn.com/databricks-ceo-agi-is-already-here-why-companies-are-behind-and-the-superintelligence-debate",
+          "date": "Tue, 17 Nov 2026 21:43:00 +0000",
+          "context": "Databricks CEO: AGI Is Already Here, Why Companies Are Behind, and the Superintelligence Debate"
         }
       ]
     },
     {
-      "name": "Rahm Emanuel",
+      "name": "Databricks CEO",
       "score": 3.5,
       "episodes": [
         {
           "podcast": "All-In",
           "host": "Chamath/Jason/Sacks/Friedberg",
-          "title": "Rahm Emanuel: Trump's Foreign Policy, China, Europe's Decline, Immigration & DSA vs Democrats",
-          "url": "https://allinchamathjason.libsyn.com/rahm-emanuel-trumps-foreign-policy-china-europes-decline-immigration-dsa-vs-democrats",
-          "date": "Thu, 13 Aug 2026 02:10:00 +0000",
-          "context": "Rahm Emanuel: Trump's Foreign Policy, China, Europe's Decline, Immigration & DSA vs Democrats"
-        }
-      ]
-    },
-    {
-      "name": "Former Intel",
-      "score": 3.5,
-      "episodes": [
-        {
-          "podcast": "All-In",
-          "host": "Chamath/Jason/Sacks/Friedberg",
-          "title": "Former Intel CEO on What Went Wrong, What's Next + Lovable CEO on the Real Promise of Vibe Coding",
-          "url": "https://allinchamathjason.libsyn.com/former-intel-ceo-on-what-went-wrong-whats-next-lovable-ceo-on-the-real-promise-of-vibe-coding",
-          "date": "Wed, 15 Jul 2026 20:55:00 +0000",
-          "context": "Former Intel CEO on What Went Wrong, What's Next + Lovable CEO on the Real Promise of Vibe Coding"
-        }
-      ]
-    },
-    {
-      "name": "Lovable",
-      "score": 3.5,
-      "episodes": [
-        {
-          "podcast": "All-In",
-          "host": "Chamath/Jason/Sacks/Friedberg",
-          "title": "Former Intel CEO on What Went Wrong, What's Next + Lovable CEO on the Real Promise of Vibe Coding",
-          "url": "https://allinchamathjason.libsyn.com/former-intel-ceo-on-what-went-wrong-whats-next-lovable-ceo-on-the-real-promise-of-vibe-coding",
-          "date": "Wed, 15 Jul 2026 20:55:00 +0000",
-          "context": "Former Intel CEO on What Went Wrong, What's Next + Lovable CEO on the Real Promise of Vibe Coding"
+          "title": "Databricks CEO: AGI Is Already Here, Why Companies Are Behind, and the Superintelligence Debate",
+          "url": "https://allinchamathjason.libsyn.com/databricks-ceo-agi-is-already-here-why-companies-are-behind-and-the-superintelligence-debate",
+          "date": "Tue, 17 Nov 2026 21:43:00 +0000",
+          "context": "Databricks CEO: AGI Is Already Here, Why Companies Are Behind, and the Superintelligence Debate"
         }
       ]
     }
   ],
   "rawEpisodes": [
     {
+      "podcast": "Core Memory",
+      "host": "Ashlee Vance",
+      "title": "What Tech Money Did To Movies And The Truth - EP 98 Kevin Macdonald",
+      "url": "https://www.corememory.com/p/what-tech-money-did-to-movies-and-truth-kevin-macdonald-films",
+      "date": "Wed, 25 Nov 2026 17:40:15 GMT",
+      "summary": "This week\u2019s guest is Oscar-winning director Kevin Macdonald. He\u2019s fresh off directing  The Runner  with Gal Gadot (available on Amazon) and is now working on a project with, well, us. Macdonald has been one of the great filmmakers of the last three decades, working in both scripted and documentary films. He\u2019s made documentaries on Whitney Houston, Bob Marley, John Lennon and Yoko Ono - and on Mick"
+    },
+    {
+      "podcast": "Core Memory",
+      "host": "Ashlee Vance",
+      "title": "Would You Upload Your Brain To Live Forever? - EP 102 Michael Andregg",
+      "url": "https://www.corememory.com/p/would-you-upload-your-brain-eon-systems-michael-andregg",
+      "date": "Wed, 23 Dec 2026 14:09:24 GMT",
+      "summary": "This week\u2019s guest is Michael Andregg from Eon Systems. And Michael would like to upload your brain into a computer so that you can live forever in harmony with AIs and the universe. What\u2019s more, Michael thinks this can and will be done within a few years. Is mind uploading a new idea? Well, no. But we have reached the part of our civilizational program where people are now trying to make this happ"
+    },
+    {
+      "podcast": "Core Memory",
+      "host": "Ashlee Vance",
+      "title": "Inside India\u2019s Space Boom - EP 97 Skyroot Aerospace",
+      "url": "https://www.corememory.com/p/inside-indias-space-boom-ep-97-skyroot-aerospace-rockets",
+      "date": "Wed, 18 Nov 2026 16:56:04 GMT",
+      "summary": "This week\u2019s podcast takes place in India with the founders of Skyroot Aerospace, Pawan Kumar Chandana (CEO) and Naga Bharath Daka (CTO). Earlier this year, Skyroot pulled off a remarkable feat. It flew its first rocket \u2013 the Vikram-1 \u2013 to orbit. In so doing, Skyroot helped India join the U.S., China and New Zealand as the only countries to have a commercial rocket successfully reach space and comp"
+    },
+    {
+      "podcast": "Core Memory",
+      "host": "Ashlee Vance",
+      "title": "Inside The Bet To Revive Supersonic Flight - EP 101 Ian Brooke",
+      "url": "https://www.corememory.com/p/astro-mechanica-ian-brooke-supersonic-jet-engine",
+      "date": "Wed, 16 Dec 2026 18:12:40 GMT",
+      "summary": "Silicon Valley\u2019s favorite aerospace startup is getting its wings. Not in flight hours, but through a much more important milestone \u2014 joining the Core Memory podcast extended universe. This is our uncut sit-down interview with Ian Brooke, CEO of Astro Mechanica. We did a whole fancy episode that you  should watch on YouTube.  There are flames, giggles, and science. What more could you want? This on"
+    },
+    {
       "podcast": "All-In",
       "host": "Chamath/Jason/Sacks/Friedberg",
-      "title": "Eric Weinstein: The State of American Science, Breakthrough Coverups, and the Danger of Physics",
-      "url": "https://allinchamathjason.libsyn.com/eric-weinstein-the-scientific-precariat-chinas-brain-drain-physics-stagnation-string-theorys-collapse-uaps",
-      "date": "Wed, 26 Aug 2026 23:00:00 +0000",
-      "summary": "(0:00) Eric Weinstein joins the show!   (03:09) Has American science stalled? Cowboy science, Fauci, and the scientific precariat   (21:31) Weinstein's fix: Blow a hole in the Civil Rights Act, kill peer review, fund people not ideas   (41:36) Ed Witten drove physics off a cliff, and is Renaissance Technologies a secret Los Alamos?   (52:49) Boom, Vroom, Zoom: Did stagnant physics save the human s"
+      "title": "Andy Jassy: Amazon's AI Buildout, $1T AWS, Open Source, NYC vs Amazon & the Data Center Fight",
+      "url": "https://allinchamathjason.libsyn.com/andy-jassy-amazons-ai-buildout-1t-aws-open-source-nyc-vs-amazon-the-data-center-fight",
+      "date": "Wed, 16 Dec 2026 17:00:00 +0000",
+      "summary": "(0:00) Amazon CEO Andy Jassy joins Friedberg!   (1:25) Building AWS and Who Wins Enterprise AI   (8:54) How AI Is Rewriting Software Engineering   (13:17) Amazon's AI Stack and the $220B Infrastructure Bet   (22:28) Power Limits, Data Center Backlash, and the China Race   (33:15) AI's Near-Term Risk: Cybersecurity and Quantum   (40:53) Open vs. Closed Models: Who Controls AI?   (47:16) NYC vs Amaz"
     },
     {
-      "podcast": "Lex Fridman Podcast",
-      "host": "Lex Fridman",
-      "title": "#501 \u2013 DHH: Future of Programming, AI, Agentic Engineering, Vibe Coding & Linux",
-      "url": "https://lexfridman.com/dhh-2/?utm_source=rss&utm_medium=rss&utm_campaign=dhh-2",
-      "date": "Wed, 26 Aug 2026 21:47:04 +0000",
-      "summary": "DHH is the creator of Ruby on Rails, Omarchy Linux, CTO of 37signals, and a racecar driver. \nThank you for listening \u2764 Check out our sponsors:  https://lexfridman.com/sponsors/ep501-sc \nSee below for timestamps, transcript, and to give feedback, submit questions, contact Lex, etc. \n Transcript: \n https://lexfridman.com/dhh-2-transcript \n CONTACT LEX: \n Feedback  \u2013 give feedback to Lex:  https://le"
-    },
-    {
-      "podcast": "Core Memory",
-      "host": "Ashlee Vance",
-      "title": "The Realest Longevity Guru - EP 85 Alex Colville",
-      "url": "https://www.corememory.com/p/the-realest-longevity-guru-alex-colville-age1",
-      "date": "Wed, 26 Aug 2026 13:25:47 GMT",
-      "summary": "Over the past five years, Alex Colville has become one of the most influential figures in the longevity and aging fields. There\u2019s a decent chance you have not heard of him, which is a bit by design. Unlike many longevity gurus, Colville does not seek much attention and, for the most part, operates in the background where he\u2019s been doling out many millions of dollars in investments. Today, Colville"
-    },
-    {
-      "podcast": "Core Memory",
-      "host": "Ashlee Vance",
-      "title": "The Google Engineer Who Set The Skydiving Record At 58 - EP 83 Alan Eustace",
-      "url": "https://www.corememory.com/p/the-google-engineer-who-set-the-skydiving-record-alan-eustace",
-      "date": "Wed, 22 Jul 2026 12:20:16 GMT",
-      "summary": "Most people think that the Red Bull guy Felix Baumgartner holds the skydiving record. But this is not the case. The real record-holder is Alan Eustace. In 2014, at age 58, the Google engineer rode a helium-filled balloon into the stratosphere and then fell back to Earth from 135,890 feet. Eustace\u2019s fall lasted 4 minutes and 27 seconds, and he broke the sound barrier, reaching a max speed of 822 mp"
-    },
-    {
-      "podcast": "All-In",
-      "host": "Chamath/Jason/Sacks/Friedberg",
-      "title": "Former Intel CEO on What Went Wrong, What's Next + Lovable CEO on the Real Promise of Vibe Coding",
-      "url": "https://allinchamathjason.libsyn.com/former-intel-ceo-on-what-went-wrong-whats-next-lovable-ceo-on-the-real-promise-of-vibe-coding",
-      "date": "Wed, 15 Jul 2026 20:55:00 +0000",
-      "summary": "(0:00) Former Intel CEO Pat Gelsinger joins Jason!   (1:41) What Went Wrong at Intel   (15:19) Why a Taiwan Blockade Would Cripple the US Economy   (25:00) Lovable's Anton Osika: One Million New Apps a Week   (33:38) How Lovable is Bringing Down Builder Costs   Thanks to our partners for making this possible!   Airwallex is a leading global payments and financial platform for modern businesses, of"
-    },
-    {
-      "podcast": "Core Memory",
-      "host": "Ashlee Vance",
-      "title": "An Implant That Tracks And Treats Cancer Tumors - EP 82 Ben Woodington",
-      "url": "https://www.corememory.com/p/an-implant-that-tracks-and-treats-cancer-coherence-ben-woodington",
-      "date": "Wed, 15 Jul 2026 15:20:01 GMT",
-      "summary": "Treating cancer remains a crude practice. We cut, burn and poison tumors, and we do all this with relatively little precision around both the initial treatment and our ongoing monitoring of how effective the treatment is. You show up for scans now and again and hope that whatever you\u2019ve been doing has been working. Ben Woodington - who is an absolute unit - and the team  at Coherence  have come up"
-    },
-    {
-      "podcast": "Lex Fridman Podcast",
-      "host": "Lex Fridman",
-      "title": "#500 \u2013 Khabib Nurmagomedov: Dagestan, MMA, UFC, Islam, Conor, Fedor & Football",
-      "url": "https://lexfridman.com/khabib-nurmagomedov/?utm_source=rss&utm_medium=rss&utm_campaign=khabib-nurmagomedov",
-      "date": "Wed, 12 Aug 2026 13:11:45 +0000",
-      "summary": "Khabib Nurmagomedov is one of the greatest fighters of all time, who retired from the UFC undefeated with a perfect 29-0 record. We did this conversation entirely in Russian. It\u2019s translated and dubbed into English. Both language audio tracks (and subtitles) are available on YouTube. Here, only the English audio is available. We worked hard to make it enjoyable to listen to, by carefully dubbing t"
+      "podcast": "Invest Like the Best",
+      "host": "Patrick O'Shaughnessy",
+      "title": "Zach Reitano - Building Ro and Why Healthcare Should Be 50% of GDP - [Invest Like the Best, EP.500]",
+      "url": "https://colossus.com/episode/the-patient-revolution/",
+      "date": "Wed, 11 Nov 2026 09:00:00 -0000",
+      "summary": "\n         My guest today is  Zach Reitano , the co-founder and CEO of Ro, the country\u2019s leading provider of GLP-1s. In four years, Ro has grown from a $250 million run rate to over $3 billion, with fewer people than it had in 2021. \n The heart of our conversation is what he sees as the central flaw in American healthcare, which is that the patient is not the customer. He points to GLP-1s and LASIK"
     },
     {
       "podcast": "TBPN",
       "host": "John Coogan + Jordi Hays",
-      "title": "Apple\u2019s iPhone Duo, Meta\u2019s Muse AI Agent, Anthropic Researcher Quits Over AI Doom | Diet TBPN",
-      "url": "https://share.transistor.fm/s/36b0643c",
-      "date": "Wed, 09 Sep 2026 17:30:26 -0700",
+      "title": "Cloudflare Denies Breach Rumors, Perfect Raises $70M, The Rise of AI-Generated Media | Diet TBPN",
+      "url": "https://share.transistor.fm/s/4973fa38",
+      "date": "Wed, 09 Dec 2026 15:22:24 -0800",
       "summary": "\n         Diet TBPN delivers the best of today\u2019s TBPN episode in 30 minutes. TBPN is a live tech talk show hosted by John Coogan and Jordi Hays, streaming weekdays 11\u20132 PT on X and YouTube, with each episode posted to podcast platforms right after. Described by The New York Times as \u201cSilicon Valley\u2019s newest obsession,\u201d the show has recently featured Mark Zuckerberg, Sam Altman, Mark Cuban, and Sat"
     },
     {
       "podcast": "TBPN",
       "host": "John Coogan + Jordi Hays",
-      "title": "Apple Unveils iPhone Duo, Muse AI Agent, Keith Rabois Joins | David Cahn, Mikey Shulman, David Perell, Jim Reilly, Fletcher Richman",
-      "url": "https://share.transistor.fm/s/3cda42af",
-      "date": "Wed, 09 Sep 2026 14:34:58 -0700",
-      "summary": "\n         (01:44) - Apple Unveils iPhone Duo\n \n (13:08) - Steve Jobs Predicts ChatGPT\n \n (21:38) - Apple Kicks off Ternus Era\n \n (30:03) - Meta Launches Muse AI Agent\n \n (45:41) - Anthropic Researcher Quits Over AI\n \n (54:08) - David Cahn discusses how AI is reshaping venture capital through concentrated investment in leading private companies, an approaching wave of IPOs, and massive data-center "
+      "title": "War on Cloudflare, Apollo Elevates John Zito, Perfect Sparks AI Media Debate | RJ Scaringe & Dara Khosrowshahi, Rick Wilmer, Kristen Michal, Amir Sadeghian, Pejman Nozad",
+      "url": "https://share.transistor.fm/s/001b291a",
+      "date": "Wed, 09 Dec 2026 13:31:30 -0800",
+      "summary": "\n         (01:16) - Apollo Elevates John Zito \n (07:09) - OpenAI Takes on Automotive Design \n (09:12) - The War on Cloudflare \n (13:21) - Perfect Sparks AI Media Debate \n (38:12) - RJ Scaringe & Dara Khosrowshahi discuss Rivian\u2019s partnership with Uber to develop the D2, a driverless rideshare vehicle built on the R2 platform and planned for launch in 2028. The Rivian founder and CEO explains its a"
     },
     {
       "podcast": "Core Memory",
       "host": "Ashlee Vance",
-      "title": "The Xbox Nearly Destroyed Him - EP 87 Seamus Blackley",
-      "url": "https://www.corememory.com/p/seamus-blackley-xbox-microsoft-cacao-chocolate-interview",
-      "date": "Wed, 09 Sep 2026 00:58:14 GMT",
-      "summary": "This episode is nerd catnip unlike anything I\u2019ve ever seen before. Ashlee sat down with Seamus Blackley, who you might know as the man who talked Microsoft into building the Xbox. Nowadays, you can find Blackley in a Pasadena laboratory making the world\u2019s best chocolate. If you\u2019re just here for the cacao, well,  we did a video on it . Blackley grew up in rural New Mexico and studied electrical eng"
-    },
-    {
-      "podcast": "All-In",
-      "host": "Chamath/Jason/Sacks/Friedberg",
-      "title": "Saronic Founders: Autonomous Warships, China's 230X Advantage & Swarms of Robot Ships",
-      "url": "https://allinchamathjason.libsyn.com/saronic-founders-autonomous-warships-chinas-230x-advantage-swarms-of-robot-ships",
-      "date": "Wed, 05 Aug 2026 20:19:00 +0000",
-      "summary": "(0:00) Saronic founders join the show!   (4:56) The Navy's first autonomous rescue in the Strait of Hormuz, and how China out builds America 230-to-1   (13:04) $3B destroyers vs. Marauder   (21:25) Killing cost-plus, the new primes, and why only 1% of the budget goes to autonomy   (25:55) Could 10,000 Corsairs actually lock down a 20-mile strait?   (31:25) China's arming robot dogs: will our AI we"
+      "title": "He\u2019s Trying To Fix Biotech And India - EP 100 Soham Sankaran",
+      "url": "https://www.corememory.com/p/hes-trying-to-fix-biotech-and-india-soham-sankaran-popvax",
+      "date": "Wed, 09 Dec 2026 11:00:53 GMT",
+      "summary": "\u201cOur elites are cowards.\u201d So says this week\u2019s guest, Soham Sankaran, founder of PopVax, a biotech startup based in Hyderabad. PopVax  is one of India\u2019s most talked about young companies. It\u2019s looking to handle everything from developing therapies for a variety of illnesses to testing and manufacturing them. Sankaran started the company to push India up the biotech food chain so it can better compe"
     },
     {
       "podcast": "Core Memory",
       "host": "Ashlee Vance",
-      "title": "Gene Therapies That Work? - EP 86 Adrian Veres",
-      "url": "https://www.corememory.com/p/gene-therapies-that-work-ep-86-adrian-veres-dyno",
-      "date": "Wed, 02 Sep 2026 16:42:52 GMT",
-      "summary": "We have been promised glorious gene therapies for decades. This is supposed to be the stuff of reprogramming the body to blunt or cure diseases with something approaching a permanent fix. While gene therapy progress has been made, treatments remain rare and expensive, and it\u2019s very tough to get the therapies to go into the desired parts of the body. Our guest this week is here to help. He\u2019s Adrian"
-    },
-    {
-      "podcast": "TBPN",
-      "host": "John Coogan + Jordi Hays",
-      "title": "Another AI Safety Kerfuffle, Markiplier\u2019s Stake in GoPro, SpaceX Getting Into Turbines | Diet TBPN",
-      "url": "https://share.transistor.fm/s/fe7b131b",
-      "date": "Wed, 02 Sep 2026 14:43:59 -0700",
-      "summary": "\n         Diet TBPN delivers the best of today\u2019s TBPN episode in 30 minutes. TBPN is a live tech talk show hosted by John Coogan and Jordi Hays, streaming weekdays 11\u20132 PT on X and YouTube, with each episode posted to podcast platforms right after. Described by The New York Times as \u201cSilicon Valley\u2019s newest obsession,\u201d the show has recently featured Mark Zuckerberg, Sam Altman, Mark Cuban, and Sat"
-    },
-    {
-      "podcast": "TBPN",
-      "host": "John Coogan + Jordi Hays",
-      "title": "Jimmy Iovine on AI: \u201cThe Great Artists Will Show the World How to Use It\u201d",
-      "url": "https://share.transistor.fm/s/dcf3a038",
-      "date": "Wed, 02 Sep 2026 14:36:29 -0700",
-      "summary": "\n         This is our full interview with Jimmy Iovine. We discuss why he and Dr. Dre started a school at USC, how they built Beats into the world's biggest headphone company, what he learned from Steve Jobs, why software companies struggle to build great hardware, how AI will transform music, what's broken about Spotify and streaming, and more. TBPN is made possible by: Ramp - https://ramp.com Pu"
-    },
-    {
-      "podcast": "TBPN",
-      "host": "John Coogan + Jordi Hays",
-      "title": "Yapping in Neuralese, GoPro v2, Jimmy Iovine in the Ultradome | Nikesh Arora & Andrei Serban, Kurt Tenenbaum, Philip Johnston",
-      "url": "https://share.transistor.fm/s/96af1d81",
-      "date": "Wed, 02 Sep 2026 14:02:39 -0700",
-      "summary": "\n         (00:58) - Yapping in Neuralese\n \n (08:50) - \ud835\udd4f Timeline Reactions\n \n (11:47) - Markiplier Sends GoPro Stock Flying\n \n (19:42) - \ud835\udd4f Timeline Reactions\n \n (36:13) - Elon Wants to Make Power Turbine Components\n \n (41:29) - Maersk Brings Sails Back\n \n (44:04) - Nikesh Arora, chairman and CEO of Palo Alto Networks, discusses the growing cybersecurity risks posed by increasingly powerful AI mode"
-    },
-    {
-      "podcast": "All-In",
-      "host": "Chamath/Jason/Sacks/Friedberg",
-      "title": "The $1/Hour Worker: Four Robotics CEOs on Humanoids at Home, China's Threat, and the End of Dangerous Jobs",
-      "url": "https://allinchamathjason.libsyn.com/the-1hour-worker-four-robotics-ceos-on-humanoids-at-home-chinas-threat-and-the-end-of-dangerous-jobs",
-      "date": "Tue, 28 Jul 2026 20:21:00 +0000",
-      "summary": "(0:00) Intro: Humanoids, Robots, & AI+   (0:57) ANYbotics' Dr. P\u00e9ter Fankhauser: Why ANYbotics Bet the Company on Four-Legged Robot Dogs, Not Humanoids   (13:18) Dr. P\u00e9ter Fankhauser: China's Armed Robot Dogs Are \"Stupid and Risky\" \u2014 Inside the Terminator Debate   (15:01) NEO's Bernt B\u00f8rnich: Neo Ships in 2026 and Becomes an Open Robot Platform   (22:18) Bernt B\u00f8rnich: Robots Building Robots in Ju"
-    },
-    {
-      "podcast": "Lex Fridman Podcast",
-      "host": "Lex Fridman",
-      "title": "#499 \u2013 Gary Gallagher: American Civil War, Slavery, Lincoln, Grant & Lee",
-      "url": "https://lexfridman.com/gary-gallagher/?utm_source=rss&utm_medium=rss&utm_campaign=gary-gallagher",
-      "date": "Tue, 28 Jul 2026 20:06:06 +0000",
-      "summary": "Gary Gallagher is a historian of the American Civil War. \nThank you for listening \u2764 Check out our sponsors:  https://lexfridman.com/sponsors/ep499-sc \nSee below for timestamps, transcript, and to give feedback, submit questions, contact Lex, etc. \n Transcript: \n https://lexfridman.com/gary-gallagher-transcript \n CONTACT LEX: \n Feedback  \u2013 give feedback to Lex:  https://lexfridman.com/survey \n AMA "
+      "title": "The Boy Wonder Of India\u2019s New Tech Scene - EP 95 Naman Pushp",
+      "url": "https://www.corememory.com/p/the-boy-wonder-of-india-naman-pushp-airbound-aircraft-carbon-fiber",
+      "date": "Wed, 04 Nov 2026 16:55:30 GMT",
+      "summary": "This week\u2019s guest is Naman Pushp, the founder and CEO of Airbound. Pushp is all of 21 years old and trying to build an aerospace giant in India. His company,  Airbound , produces carbon fiber to create very lightweight, very efficient aircraft used for the moment to deliver small packages of cargo  around the country . Pushp\u2019s core thesis is that the aviation industry has not been aggressive enoug"
     },
     {
       "podcast": "Invest Like the Best",
       "host": "Patrick O'Shaughnessy",
-      "title": "Sam Altman - How to Make an Abundant Future - [Invest Like the Best, EP.484]",
-      "url": "https://colossus.com/episode/how-to-make-an-abundant-future/",
-      "date": "Tue, 28 Jul 2026 08:00:00 -0000",
-      "summary": "\n         My guest today is  Sam Altman , CEO of OpenAI. \n It's a conversation spanning the history, present, and future of OpenAI, from the origin of ChatGPT through Codex, hardware, and their new Jalapeno chip. \n We discuss the early decision to buy compute at a scale nobody thought was rational, and the plan to build a gigawatt of new capacity every week.\u00a0 \n We talk about Kimi and distillation,"
+      "title": "Martin Casado on Frontier Model Economics, AI's Slowdown, and the Cursor Deal - [Invest Like the Best, EP.498]",
+      "url": "https://colossus.com/episode/the-productive-investor/",
+      "date": "Wed, 04 Nov 2026 09:00:00 -0000",
+      "summary": "\n         My guest today is  Martin Casado , General Partner at Andreessen Horowitz.\u00a0 \n Martin has spent three decades building and investing in technology infrastructure. We discuss why traditional approaches to investing often fail to capture disruptive technologies, how AI is reshaping the economics of software, and why the ability to turn capital directly into technological progress may be the"
+    },
+    {
+      "podcast": "Core Memory",
+      "host": "Ashlee Vance",
+      "title": "The Economist Who Finds (And Funds) The Best and Brightest - EP 99 Shruti Rajagopalan",
+      "url": "https://www.corememory.com/p/the-economist-shruti-rajagopalan-emergent-ventures-india",
+      "date": "Wed, 02 Dec 2026 12:02:01 GMT",
+      "summary": "This week\u2019s guest is the economist, writer and grant-maker extraordinaire Shruti Rajagopalan. Rajagopalan has become an inciting incident in India. Through her work with  Emergent Ventures,  she has been doling out grants to promising young minds, some just 13 years old. The money gives people a chance to chase their big ideas and has been beyond effective. Many of the most promising start-ups in "
     },
     {
       "podcast": "Invest Like the Best",
       "host": "Patrick O'Shaughnessy",
-      "title": "Neil Movva - Making AI 10x Cheaper - [Invest Like the Best, EP.488]",
-      "url": "https://colossus.com/episode/from-transistor-to-token/",
-      "date": "Tue, 25 Aug 2026 08:00:00 -0000",
-      "summary": "\n         My guest today is  Neil Movva , founder of Sail. Sail is building what Neil calls a token factory, an inference company designed for a specific kind of future, one where AI agents run in the background for hours or days at a time rather than answering a human in real time.\u00a0 \n In that world, latency matters less and cost matters more, and Neil has built the whole company around driving th"
+      "title": "Max Levchin on the PayPal Mafia, Building Affirm, and AI's Blind Spot - [Invest Like the Best, EP.507]",
+      "url": "https://colossus.com/episode/return-on-ideas/",
+      "date": "Tue, 29 Dec 2026 13:00:00 -0000",
+      "summary": "\n         Max Levchin is the CEO of Affirm, which he founded to build a more honest financial product. A bank executive warned him it wouldn't work, but 15 years later, Affirm has issued about $200 billion in loans and still hasn't charged a late fee. \n He got the idea from his credit score, which was still suffering from payments he'd missed as a teenager, years after the sale of PayPal had made "
     },
     {
       "podcast": "Invest Like the Best",
       "host": "Patrick O'Shaughnessy",
-      "title": "Matthew Smith \u2014 Natural Gas: The Next Bottleneck - [Invest Like the Best, EP.483]",
-      "url": "https://colossus.com/episode/americas-next-energy-crisis/",
-      "date": "Tue, 21 Jul 2026 08:00:00 -0000",
-      "summary": "\n         My guest today is  Matthew Smith . Matthew is the founder and CIO of Chronometer Partners, which invests in energy, industrials, materials, power and utilities, and related infrastructure. \n For the last 18 months he and his team have modeled nearly every natural gas well, pipeline, and processing asset in the United States. He's reached a conclusion most of the market doesn't share.\u00a0 \n "
-    },
-    {
-      "podcast": "Invest Like the Best",
-      "host": "Patrick O'Shaughnessy",
-      "title": "Ben Thompson on Big Tech, China, and the AI Boom Running Out of Money - [Invest Like the Best, EP.487]",
-      "url": "https://colossus.com/episode/winners-losers-ai-era/",
-      "date": "Tue, 18 Aug 2026 08:00:00 -0000",
-      "summary": "\n         My guest today is  Ben Thompson , the founder and author of  Stratechery . Ben is one of my favorite business thinkers and I love talking to him about everything happening in markets and technology.\u00a0 \n We go through every important company, including OpenAI, Nvidia, Intel, Apple, Microsoft, Google, and Amazon. We also discuss why he thinks it would be dangerous for the United States to w"
-    },
-    {
-      "podcast": "All-In",
-      "host": "Chamath/Jason/Sacks/Friedberg",
-      "title": "Flock CEO Garrett Langley on Controversy, \"Surveillance State\" Claims, and Privacy vs Safety",
-      "url": "https://allinchamathjason.libsyn.com/flock-ceo-garrett-langley-on-controversy-surveillance-state-claims-and-privacy-vs-safety",
-      "date": "Tue, 18 Aug 2026 00:47:00 +0000",
-      "summary": "(0:00) The most controversial company in privacy right now, Flock CEO joins the show!   (7:23) License plate data retention: 7 days solves 90% of crimes   (13:00) Camera vandalism, felony charges, and privacy concerns   (18:15) Dirty cops exposed: Flock's audit tool got 9 Georgia officers fired   (28:25) AI, drones, facial recognition, and avoiding predictive policing   (39:43) Safety is a privile"
-    },
-    {
-      "podcast": "Invest Like the Best",
-      "host": "Patrick O'Shaughnessy",
-      "title": "Eric Vishria - A Decade of Lessons Investing in Software & Hardware - [Invest Like the Best, EP.486]",
-      "url": "https://colossus.com/episode/sandcastles-and-silicon/",
-      "date": "Tue, 11 Aug 2026 08:00:00 -0000",
-      "summary": "\n         My guest today is  Eric Vishria , a General Partner at Benchmark.\u00a0 \n Eric has spent his career in software and cloud, and few people know the history of these markets as well as he does. What makes him special is his ability to use that history to make sense of today.\u00a0 \n We discuss what the rise of AWS teaches us about AI, what he has learned from investing in Fireworks, Sierra, and Cere"
-    },
-    {
-      "podcast": "TBPN",
-      "host": "John Coogan + Jordi Hays",
-      "title": "OpenAI Cracks Navier-Stokes, Tech Trailers, AI Jobs Apocalypse on Hold | Diet TBPN",
-      "url": "https://share.transistor.fm/s/70b172a9",
-      "date": "Tue, 08 Sep 2026 16:49:34 -0700",
-      "summary": "\n         Diet TBPN delivers the best of today\u2019s TBPN episode in 30 minutes. TBPN is a live tech talk show hosted by John Coogan and Jordi Hays, streaming weekdays 11\u20132 PT on X and YouTube, with each episode posted to podcast platforms right after. Described by The New York Times as \u201cSilicon Valley\u2019s newest obsession,\u201d the show has recently featured Mark Zuckerberg, Sam Altman, Mark Cuban, and Sat"
-    },
-    {
-      "podcast": "TBPN",
-      "host": "John Coogan + Jordi Hays",
-      "title": "Math Wars, GG Navier Stokes, Greg Brockman Joins | Dan Wright, Eric Seufert, Scott Wu, Sahir Jaggi, Andrew Borovsky, Harry Mellsop",
-      "url": "https://share.transistor.fm/s/f5316429",
-      "date": "Tue, 08 Sep 2026 14:50:34 -0700",
-      "summary": "\n         (00:57) - Math Wars\n \n (14:38) - Astra Reactions\n \n (26:47) - Trailer Zone\n \n (39:19) - AI Job Boom Beats the Doom\n \n (52:57) - \ud835\udd4f Timeline Reactions\n \n (01:02:27) - Dan Wright discusses Armada\u2019s mission to bring modular AI infrastructure to underserved regions as the \u201chyperscaler for the edge.\u201d He highlights the company\u2019s rapid growth, scalable Galleon data centers, use of stranded renew"
-    },
-    {
-      "podcast": "TBPN",
-      "host": "John Coogan + Jordi Hays",
-      "title": "Greg Brockman on Astra and the Future of OpenAI",
-      "url": "https://share.transistor.fm/s/b4fe5e02",
-      "date": "Tue, 08 Sep 2026 14:50:23 -0700",
-      "summary": "\n         This is our full interview with OpenAI Co-Founder and President Greg Brockman. We discuss how OpenAI solved the Navier-Stokes Millennium Prize problem, what Astra reveals about the future of computer use, why AI is shifting from chatbots to agents that can actually do work for you, how ChatGPT could transform healthcare, why image generation is unlocking entirely new applications, what O"
-    },
-    {
-      "podcast": "Invest Like the Best",
-      "host": "Patrick O'Shaughnessy",
-      "title": "Walter Russell Mead - How America Keeps Winning - [Invest Like the Best, EP.490]",
-      "url": "https://colossus.com/episode/god-gold-silicon/",
-      "date": "Tue, 08 Sep 2026 08:00:00 -0000",
-      "summary": "\n         My guest today is Walter Russell Mead. Walter is a columnist at the Wall Street Journal and the author of Special Providence and God and Gold, two of the best books written on American power.\u00a0 \n He has spent decades studying how the United States came to dominate the world, and our conversation is about whether it can keep doing so.\u00a0 \n Walter lays out the five step playbook that carried "
-    },
-    {
-      "podcast": "Invest Like the Best",
-      "host": "Patrick O'Shaughnessy",
-      "title": "Gavin Baker - AI Market Jitters - [Invest Like the Best, EP.485]",
+      "title": "Scott Wu on Cybersecurity, Compute, and the Future of Engineering - [Invest Like the Best, EP.502]",
       "url": "",
-      "date": "Tue, 04 Aug 2026 08:00:00 -0000",
-      "summary": "\n         My guest today is  Gavin Baker , founding partner and CIO of Atreides Management. This is our seventh conversation, and just two months after Gavin's last appearance. \n It's about the gap between what the market is doing and what companies are seeing. It's been a tough month or so for public AI names, but there's no sign of a slowdown on the ground in Silicon Valley. \n We discuss the lat"
-    },
-    {
-      "podcast": "TBPN",
-      "host": "John Coogan + Jordi Hays",
-      "title": "LIVE From CrowdStrike's Fal.Con 2026 | George Kurtz, Michael Sentonas, Daniel Bernard & Justin Boitano",
-      "url": "https://share.transistor.fm/s/005b6ef7",
-      "date": "Tue, 01 Sep 2026 15:21:37 -0700",
-      "summary": "\n         (00:03) - George Kurtz discusses CrowdStrike\u2019s new AI security products, including Falcon Guardian and an agentic security platform developed with Nvidia. The CrowdStrike co-founder and CEO explains how AI is accelerating cyberattacks and defenses, emphasizing scalable threat detection, deterministic security, continuous red-team/blue-team learning, and responsible AI adoption.\n \n (20:31"
-    },
-    {
-      "podcast": "Invest Like the Best",
-      "host": "Patrick O'Shaughnessy",
-      "title": "Sarah Guo - Funding the Frontier - [Invest Like the Best, EP.489]",
-      "url": "https://colossus.com/episode/no-priors-just-conviction/",
-      "date": "Tue, 01 Sep 2026 08:00:00 -0000",
-      "summary": "\n         My guest today is  Sarah Guo , founder and managing partner of Conviction, the venture firm she built to back AI-native companies from their earliest days.\u00a0 \n Sarah has become one of the most sought-after early-stage investors in AI, often the first check into the companies defining the frontier.\u00a0 \n In this conversation, we go inside that frontier: what the small group of people actually"
-    },
-    {
-      "podcast": "20VC",
-      "host": "Harry Stebbings",
-      "title": "20VC: Jensen's Open-Weights Letter | Travis Kalanick Raises $1.7B for Atoms | Google Cloud Grows 82% But The Market Tanks | Francisco Partners Raises $21BN | Etched Raises $300M to Take on Nvidia",
-      "url": "https://thetwentyminutevc.libsyn.com/20vc-jensens-open-weights-letter-travis-kalanick-raises-17b-for-atoms-google-cloud-grows-82-but-the-market-tanks-francisco-partners-raises-21bn-etched-raises-300m-to-take-on-nvidia",
-      "date": "Thu, 30 Jul 2026 07:07:00 +0000",
-      "summary": "AGENDA:   05:00 Jensen's Open-Weights Letter Puts Anthropic on an Island  10:00 OpenAI's Model Targets Hugging Face in a Cyber-Security Scare  18:00 America's Open-Model Push Accelerates as China Looms Large  30:00 Etched Raises $300M to Take on Nvidia  34:00 Google Cloud Grows 82%\u2014So Why Did the Market Panic?  41:00 Travis Kalanick Raises $1.7B for Atoms and Physical AI  51:00 Francisco Partners "
-    },
-    {
-      "podcast": "20VC",
-      "host": "Harry Stebbings",
-      "title": "20VC: NVIDIA Bonanza: Buys Poolside & Invests in Mercor and Perplexity | Anthropic's $30TRN Revenue Assumption & OpenAI Confirms IPO | Why Customer Service, Defence and Robotics are Overinflated",
-      "url": "https://thetwentyminutevc.libsyn.com/20vc-nvidia-bonanza-buys-poolside-invests-in-mercor-and-perplexity-anthropics-30trn-revenue-assumption-openai-confirms-ipo-why-customer-service-defence-and-robotics-are-overinflated",
-      "date": "Thu, 27 Aug 2026 07:07:00 +0000",
-      "summary": "AGENDA:\u00a0   00:00 NVIDIA Launches a Three-Deal Blitz Across the AI Stack  04:31 NVIDIA's $12BN Poolside Deal Exposes Frontier AI's Capital Wall  15:39 NVIDIA Moves to Back Mercor at $20BN and Perplexity at $30BN  26:55 OpenAI Confirms 2027 IPO as Anthropic Seizes the Lead  40:42 Hugging Face Draws $13BN Takeover Interest as Open Models Boom  44:56 Citadel Cashes Out 80% of Its Leopold Aschenbrenner"
-    },
-    {
-      "podcast": "Core Memory",
-      "host": "Ashlee Vance",
-      "title": "AI Will Cure Us All!! Or Not!! - EP 84 Abhi Mahajan",
-      "url": "https://www.corememory.com/p/ai-will-cure-us-all-or-not-abhi-mahajan-openai",
-      "date": "Thu, 20 Aug 2026 13:56:04 GMT",
-      "summary": "Every couple of days, a new AI-meets-biotech startup sends me a pitch, and the pitches all sound the same. AI is amazing, and it can now tame biology. We\u2019re on the cusp of producing new cures for diseases at a rapid rate, and these startups know just how to get the job done. To which you should wonder \u2013 is this at all true? On this week\u2019s Core Memory episode, we have brought in the big brains to a"
-    },
-    {
-      "podcast": "20VC",
-      "host": "Harry Stebbings",
-      "title": "20VC: SpaceX Buys Cursor for $60BN | Stripe's $8BN OpenRouter Bet | Anthropic's First Profit & The Math Behind Reaching $600BN in Revenue? | Lovable and Higgsfield Raise Mega Rounds",
-      "url": "https://thetwentyminutevc.libsyn.com/20vc-spacex-buys-cursor-for-60bn-stripes-8bn-openrouter-bet-anthropics-first-profit-the-math-behind-reaching-600bn-in-revenue-lovable-and-higgsfield-raise-mega-rounds",
-      "date": "Thu, 20 Aug 2026 07:07:00 +0000",
-      "summary": "AGENDA:   04:20 Elon's Deal of the Decade: SpaceX Buys Cursor for $60BN  06:10 Why Cursor Was Surprisingly Cheap at $60BN  07:00 Why Zuckerberg Failed to Buy the AI Prize Elon Secured  12:00 Elon vs Zuck: Who Would You Rather Work For?  14:00 Will Microsoft or Amazon Now Race to Buy Cognition?  17:05 Stripe's $7BN OpenRouter Deal Creates Huge VC Winners  25:00 OpenRouter's Fatal Risk: Enterprises "
-    },
-    {
-      "podcast": "20VC",
-      "host": "Harry Stebbings",
-      "title": "20VC: Canva Slashes Growth: How Much is it Really Worth | Demis Hassabis and Jeff Dean: Talent Exodus at Google | Revolut's $50BN CEO Pay Package | Elon Musk's $55BN Terrafab",
-      "url": "https://thetwentyminutevc.libsyn.com/20vc-canva-slashes-growth-how-much-is-it-really-worth-demis-hassabis-and-jeff-dean-talent-exodus-at-google-revoluts-50bn-ceo-pay-package-elon-musks-55bn-terrafab",
-      "date": "Thu, 13 Aug 2026 07:07:00 +0000",
-      "summary": "AGENDA:     05:00 Canva's Growth Gets Slashed as AI Costs Explode   20:00 The Great Software Reset: Why 2026 Will Punish AI Hesitancy   29:00 Canva's Valuation Reality Check\u2014and the LP Liquidity Trap   35:00 Google's AI Brain Drain: Jeff Dean Leaves, Demis Steps Back   43:00 Why Google Can't Afford to Cure Alzheimer's   50:00 The Data-Centre Revolt: Can AI Survive the Political Backlash?   55:00 E"
+      "date": "Tue, 24 Nov 2026 15:00:00 -0000",
+      "summary": "\n         Scott Wu is the CEO and co-founder of Cognition, the company behind the AI coding agent Devin. \n Cognition made its first dollar of revenue in September 2024. Less than two years later, it crossed a $1 billion run rate, and Citi is rolling Devin out to about 14,000 engineers as it brings software projects in-house. We talk about what that means for the job of an engineer, and the trade-o"
     },
     {
       "podcast": "All-In",
       "host": "Chamath/Jason/Sacks/Friedberg",
-      "title": "Rahm Emanuel: Trump's Foreign Policy, China, Europe's Decline, Immigration & DSA vs Democrats",
-      "url": "https://allinchamathjason.libsyn.com/rahm-emanuel-trumps-foreign-policy-china-europes-decline-immigration-dsa-vs-democrats",
-      "date": "Thu, 13 Aug 2026 02:10:00 +0000",
-      "summary": "(0:00) Jason and Friedberg welcome Rahm Emanuel   (1:16) Lessons from working with Clinton and Obama   (7:45) China: How to approach conflict, new economic bloc, isolation, and Taiwan   (28:49) Europe: Reasons for the decay of the West   (38:37) Immigration: US solutions, who to emulate, subsidizing college for Americans   (46:55) National debt, government interference in markets, fixing education"
+      "title": "CrowdStrike CEO: AI Cyberattack Wave, Hyperspeed Hacks, & The Patching Problem",
+      "url": "https://allinchamathjason.libsyn.com/crowdstrike-ceo-ai-cyberattack-wave-hyperspeed-hacks-the-patching-problem",
+      "date": "Tue, 24 Nov 2026 02:30:00 +0000",
+      "summary": "(0:00) CrowdStrike CEO, George Kurtz joins the show!   (1:38) Are the Outages Cyberattacks?   (10:36) How AI Lets Anyone Hack Like a Nation-State Level Threat   (16:33) Patching, Technical Debt, and Outages   (33:40) Open-Weight and Local AI: Risk and Defense   (42:38) Hackers Don't Break In, They Log In   \u00a0   Thanks to our partners for making this possible:   As wealth grows, complexity compounds"
+    },
+    {
+      "podcast": "Invest Like the Best",
+      "host": "Patrick O'Shaughnessy",
+      "title": "Jeremy Stern on Art, Culture, and Politics in the Shadow of AI - [Invest Like the Best, EP.506]",
+      "url": "https://colossus.com/episode/human-watermarks/",
+      "date": "Tue, 22 Dec 2026 13:00:00 -0000",
+      "summary": "\n         My guest today is Jeremy Stern, the editor-in-chief of Colossus. Over lunch, he and I were trying to put into words what we could spend the next few decades studying together. The phrase he landed on was \"human excellence.\" \n When I asked him who best embodied that idea, he told me about David, a bomb technician from East Texas who served alongside him in the Army. David turned down ever"
+    },
+    {
+      "podcast": "20VC",
+      "host": "Harry Stebbings",
+      "title": "20VC: The 2026 Startup Awards: Best Founder, Best Investor, Biggest Comeback & Biggest Surprise of the Year",
+      "url": "https://thetwentyminutevc.libsyn.com/20vc-the-2026-startup-awards-best-founder-best-investor-biggest-comeback-biggest-surprise-of-the-year",
+      "date": "Tue, 22 Dec 2026 07:07:00 +0000",
+      "summary": "AGENDA:   03:47 \u2013 Best Founder of the Year  09:58 \u2013 Breakout Founder of the Year  13:35 \u2013 Comeback of the Year  19:42 \u2013 Best Supporting Actor of the Year  24:13 \u2013 Investor of the Year  32:24 \u2013 Best Emerging Investor of the Year  35:17 \u2013 Best Product of the Year  42:30 \u2013 Biggest Surprise of the Year  47:04 \u2013 Deal of the Year  47:18 \u2013 The \"We Owe You an Apology\" Award   \u00a0"
+    },
+    {
+      "podcast": "All-In",
+      "host": "Chamath/Jason/Sacks/Friedberg",
+      "title": "Databricks CEO: AGI Is Already Here, Why Companies Are Behind, and the Superintelligence Debate",
+      "url": "https://allinchamathjason.libsyn.com/databricks-ceo-agi-is-already-here-why-companies-are-behind-and-the-superintelligence-debate",
+      "date": "Tue, 17 Nov 2026 21:43:00 +0000",
+      "summary": "(0:00) Ali Ghodsi joins the show: Databricks' early bets on cloud, AI, and open source   (8:50) Is AGI Already Here? Why Enterprise AI Is Falling Behind   (22:04) Live Demo: How Databricks Uses Agentic AI For Efficiency   (38:25) Databricks IPO: The Case for Staying Private   (44:02) RSI, Cyber Risk & the Doom Debate   \u00a0   Thanks to our partner for making this possible:   \u00a0   Airwallex is a leadin"
+    },
+    {
+      "podcast": "Invest Like the Best",
+      "host": "Patrick O'Shaughnessy",
+      "title": "Brad Gerstner & Geoffrey Canada - Raising the Floor for Every American Child - [Invest Like the Best, EP.501]",
+      "url": "https://colossus.com/episode/restoring-the-american-dream/",
+      "date": "Tue, 17 Nov 2026 13:00:00 -0000",
+      "summary": "\n         My guests today are Brad Gerstner, founder of Altimeter Capital, and Geoffrey Canada, founder of Harlem Children's Zone. Geoffrey spent decades helping disadvantaged kids get a great education, but it takes more than that to achieve the American dream. Without savings, you\u2019re one emergency away from bankruptcy. \n Brad set out to change that. When he first called me about Invest America i"
     },
     {
       "podcast": "TBPN",
       "host": "John Coogan + Jordi Hays",
-      "title": "AI Safety Timeline Takeover, Bending Spoons Acquires Miro, iPhone Duo Reactions | Diet TBPN",
-      "url": "https://share.transistor.fm/s/f1dc8adf",
-      "date": "Thu, 10 Sep 2026 14:55:55 -0700",
+      "title": "Trump Hosts Tech Titans at Mar-a-Lago, Skydive Reactions, Warren Buffett\u2019s Will | Diet TBPN",
+      "url": "https://share.transistor.fm/s/e7109eef",
+      "date": "Tue, 15 Dec 2026 15:45:54 -0800",
       "summary": "\n         Diet TBPN delivers the best of today\u2019s TBPN episode in 30 minutes. TBPN is a live tech talk show hosted by John Coogan and Jordi Hays, streaming weekdays 11\u20132 PT on X and YouTube, with each episode posted to podcast platforms right after. Described by The New York Times as \u201cSilicon Valley\u2019s newest obsession,\u201d the show has recently featured Mark Zuckerberg, Sam Altman, Mark Cuban, and Sat"
     },
     {
       "podcast": "TBPN",
       "host": "John Coogan + Jordi Hays",
-      "title": "YC Demo Day, Spoon = Bent (Again), iPhone Duo Reactions | Garry Tan, Om Buddhdev, Karen Serfaty, Antonio Li, Edward Ge, Alfredo Gonzalez",
-      "url": "https://share.transistor.fm/s/35e8db3b",
-      "date": "Thu, 10 Sep 2026 13:10:18 -0700",
-      "summary": "\n         (01:47) - The Future of AI\n \n (10:57) - AI Safety Takes Over the Timeline\n \n (12:48) - Spoon = Bent (Again)\n \n (17:54) - iPhone Duo Reactions\n \n (24:17) - Garry Tan discusses Y Combinator\u2019s growing focus on hard tech and how AI enables small teams to build ambitious hardware, software, defense, and gaming companies with fewer resources. The Y Combinator CEO predicts AI-native startups wi"
+      "title": "Skydiving into Mar-a-Lago, Warren Buffett's Will, Stolen Cows | Blake Scholl, Ronnie Chatterji, Dan Lahav, Kris Beevers, Tuhin Srivastava, Eric Ho, Philip Zhu",
+      "url": "https://share.transistor.fm/s/934f5b5f",
+      "date": "Tue, 15 Dec 2026 14:32:55 -0800",
+      "summary": "\n         (03:08) - Skydiving into Mar-a-Lago \n (07:43) - The Internet Reacts to Skydive \n (34:21) - Inside Warren Buffett's Will \n (39:20) - The Economics of Stealing Cows \n (46:15) - Blake Scholl, founder and CEO of Boom Supersonic, discusses the unanimous congressional passage of legislation to legalize supersonic flight in the United States. He explains his founder-led lobbying efforts, the st"
     },
     {
-      "podcast": "20VC",
-      "host": "Harry Stebbings",
-      "title": "20VC: Jensen Huang Declares AGI Has Arrived | GPT Astra and Fable 5.1 Accelerate the Model Race | Tesla Launches Cybercabs | Index Pulls Out of Town & Anthropic Pulls From Descartes Acquisition",
-      "url": "https://thetwentyminutevc.libsyn.com/20vc-jensen-huang-declares-agi-has-arrived-gpt-astra-and-fable-51-accelerate-the-model-race-tesla-launches-cybercabs-index-pulls-out-of-town-anthropic-pulls-from-descartes-acquisition",
-      "date": "Thu, 10 Sep 2026 07:07:00 +0000",
-      "summary": "AGENDA:\u00a0   00:00 Jensen Huang Declares AGI Has Arrived  04:05 Instinct and GrokBot Ignite the AI Assistant War  13:32 OpenAI's GPT Astra Redefines What AGI Means  26:00 GPT Astra and Fable 5.1 Accelerate the Model Race  30:38 OpenAI's Chief Scientist Calls for Enforced AI Safety Limits  40:50 Tesla Launches Cybercabs as Travis Kalanick Returns to Robotaxis  45:55 Index Pulls Out of Town Deal Follo"
+      "podcast": "Invest Like the Best",
+      "host": "Patrick O'Shaughnessy",
+      "title": "Todd Combs on Learning From Buffett, Backing Anthropic, and Rebuilding What America Outsourced - [Invest Like the Best, EP.505]",
+      "url": "https://colossus.com/episode/the-price-of-certainty/",
+      "date": "Tue, 15 Dec 2026 13:00:00 -0000",
+      "summary": "\n         My guest today is Todd Combs, who spent 15 years investing alongside Warren Buffett at Berkshire Hathaway and now runs JPMorgan\u2019s Strategic Investment Group. \n In 2018, I joined Todd for one of Warren\u2019s famous six-hour dinners. Someone asked Warren how long he'd spent going through the loan book of a company he was buying. I\u2019ll never forget his answer: \u201cPrice is my diligence.\u201d We discuss"
     },
     {
-      "podcast": "20VC",
-      "host": "Harry Stebbings",
-      "title": "20VC: Airtable Sold for $1.285BN | Leo Achenbrenner's Situational Awareness Blows Up | Moonshot AI Raises $3.5B at $35B | Anthropic Model Breaches Three Companies' Security | Big Tech Earnings: Why Pa",
-      "url": "https://thetwentyminutevc.libsyn.com/20vc-airtable-sold-for-1285bn-leo-achenbrenners-situational-awareness-blows-up-moonshot-ai-raises-35b-at-35b-anthropic-model-breaches-three-companies-security-big-tech-earnings-why-palantir-beat-the-rest",
-      "date": "Thu, 06 Aug 2026 07:07:00 +0000",
-      "summary": "Special Guest: Nikesh Arora, CEO @ Palo Alto Networks.\u00a0   AGENDA:   04:50 Airtable Sold to Bending Spoons for $1.285B\u00a0  17:00 Leo Aschenbrenner's Situational Awareness Blows Up as Citadel Buys His $16BN Book  22:30 Anthropic's AI Models Breach Three Companies as Cyber Threat Accelerates  33:35 Moonshot AI Raises $3.5B at $35B as Chinese Models Crush AI Prices  38:05 Valar Atomics Triples to $6B as"
+      "podcast": "Lex Fridman Podcast",
+      "host": "Lex Fridman",
+      "title": "#504 \u2013 Russia-Ukraine War: Putin, Zelenskyy, Drones and the Future of Warfare",
+      "url": "https://lexfridman.com/ukraine-war-preston-stewart-michael-kofman/?utm_source=rss&utm_medium=rss&utm_campaign=ukraine-war-preston-stewart-michael-kofman",
+      "date": "Tue, 10 Nov 2026 23:52:44 +0000",
+      "summary": "Preston Stewart is a West Point graduate and Afghanistan veteran who covers the Ukraine war extensively on his YouTube channel, his podcast called War and Conflict, and his newsletter called Defense Tech News. Michael Kofman is a world-class military analyst specializing in the Russian and Ukrainian militaries. He is a senior fellow at the Carnegie Endowment and he hosts The Russia Contingency pod"
+    },
+    {
+      "podcast": "All-In",
+      "host": "Chamath/Jason/Sacks/Friedberg",
+      "title": "Freedom vs. Safety: Axon CEO Rick Smith on the Future of Policing",
+      "url": "https://allinchamathjason.libsyn.com/freedom-vs-safety-axon-ceo-rick-smith-on-the-future-of-policing",
+      "date": "Tue, 10 Nov 2026 23:03:00 +0000",
+      "summary": "(0:00) Axon CEO Rick Smith joins David Friedberg   (2:39) History of TASER/Axon: brink of bankruptcy to IPO   (9:05) Going public during the dot-com crash, selling to police, battling shorts and an SEC investigation, pivoting to software   (20:47) Creating the police body cam, surveillance state concerns around Flock   (35:25) Freedom vs safety, Skydio deal, Taser drone project controversy   (45:2"
     },
     {
       "podcast": "TBPN",
       "host": "John Coogan + Jordi Hays",
-      "title": "Model Mayhem, GPT-6 Astra, Why Nvidia Bought Hugging Face | Diet TBPN",
-      "url": "https://share.transistor.fm/s/2593cfdb",
-      "date": "Thu, 03 Sep 2026 16:43:59 -0700",
+      "title": "Frontier Labs Lock Down Encryption Research, Clav & Lil Pump on BTC, CA Eyes AI Audits | Diet TBPN",
+      "url": "https://share.transistor.fm/s/97d012d3",
+      "date": "Tue, 08 Dec 2026 18:23:00 -0800",
       "summary": "\n         Diet TBPN delivers the best of today\u2019s TBPN episode in 30 minutes. TBPN is a live tech talk show hosted by John Coogan and Jordi Hays, streaming weekdays 11\u20132 PT on X and YouTube, with each episode posted to podcast platforms right after. Described by The New York Times as \u201cSilicon Valley\u2019s newest obsession,\u201d the show has recently featured Mark Zuckerberg, Sam Altman, Mark Cuban, and Sat"
     },
     {
       "podcast": "TBPN",
       "host": "John Coogan + Jordi Hays",
-      "title": "Pablo Torre Explains the Steve Ballmer & Kawhi Leonard Scandal",
-      "url": "https://share.transistor.fm/s/2bfd5175",
-      "date": "Thu, 03 Sep 2026 14:38:19 -0700",
-      "summary": "\n         This is our full interview with Pablo Torre. We discuss how he uncovered the alleged scheme to funnel $48 million to Kawhi Leonard, why Steve Ballmer risked circumventing the NBA salary cap, how money was routed through companies tied to the Clippers, why the NBA handed Ballmer a historic punishment, whether he could be forced to sell the team, what happens if he goes to war with the NBA"
+      "title": "Encryption Research Pause, California AI Safety Audit Force, TBPN in GQ | Mart\u00edn Escobari, Allie Kline, Dev Ittycheria, TK Kong, Mokhtar Bacha",
+      "url": "https://share.transistor.fm/s/6a41d28c",
+      "date": "Tue, 08 Dec 2026 13:49:28 -0800",
+      "summary": "\n         (01:05) - OpenAI and Anthropic Tighten Security \n (06:25) - Clav and Lil Pump Weigh in on Crypto Security \n (17:23) - OpenAI Doubles Down on Ads \n (22:02) - California Seeks to Audit AI Labs \n (34:32) - TBPN Makes GQ Debut \n (37:19) - The Future of Britain's Who's Who \n (46:35) - Wall Street's Elite Tailor \n (49:16) - The King of Xmas Goes to War \n (56:18) - Martin Escobarri is co-presid"
     },
     {
-      "podcast": "TBPN",
-      "host": "John Coogan + Jordi Hays",
-      "title": "Model Mayhem, NVIDIA x Hugging Face Deal, GPT-6 Astra | Pablo Torre, Mohit Aron, Akshay Narisetti, Hari Ravichandran, Matt Caldwell & Jordy Leiser, Jeff Thornburg, Charlie O\u2019Neill, Sridhar Ramaswamy",
-      "url": "https://share.transistor.fm/s/aeb93c8c",
-      "date": "Thu, 03 Sep 2026 14:12:23 -0700",
-      "summary": "\n         (00:19) - Model Mayhem\n \n (13:12) - Why NVIDIA Bought Hugging Face\n \n (23:55) - \ud835\udd4f Timeline Reactions\n \n (31:25) - Pablo Torre discusses his investigation into an alleged salary-cap circumvention scheme involving Clippers owner Steve Ballmer and Kawhi Leonard. The investigative journalist and host of Pablo Torre Finds Out explains the evidence, the NBA\u2019s punishment, and why Ballmer\u2019s thre"
+      "podcast": "Lex Fridman Podcast",
+      "host": "Lex Fridman",
+      "title": "#506 \u2013 Threat of Superintelligent AI and the Future of Human Civilization",
+      "url": "https://lexfridman.com/daniel-kokotajlo/?utm_source=rss&utm_medium=rss&utm_campaign=daniel-kokotajlo",
+      "date": "Tue, 01 Dec 2026 22:43:29 +0000",
+      "summary": "Daniel Kokotajlo is an AI researcher, executive director of the AI Futures Project, lead author of AI 2027 and co-author of AI 2040, detailed scenarios of how the transition to superintelligent AI could unfold. \nThank you for listening \u2764 Check out our sponsors:  https://lexfridman.com/sponsors/ep506-sc \nSee below for timestamps, transcript, and to give feedback, submit questions, contact Lex, etc."
     },
     {
       "podcast": "20VC",
       "host": "Harry Stebbings",
-      "title": "20VC: NVIDIA Crushes Quarter and Buys Hugging Face | OpenAI Cuts Off Cursor | Instinct Hits $2.5BN Valuation and The Race for AI Assistants | Cognition Raises at $46BN, Linear $2.5BN and Clay $7BN",
-      "url": "https://thetwentyminutevc.libsyn.com/20vc-nvidia-crushes-quarter-and-buys-hugging-face-openai-cuts-off-cursor-instinct-hits-25bn-valuation-and-the-race-for-ai-assistants-cognition-raises-at-46bn-linear-25bn-and-clay-7bn",
-      "date": "Thu, 03 Sep 2026 07:07:00 +0000",
-      "summary": "AGENDA:\u00a0   00:00 Nvidia crushes $96.2B quarter and nears $12.9B Hugging Face deal  13:52 OpenAI cuts off Cursor as the Altman\u2013Musk feud escalates  17:40 OpenAI's 1,000-agent cyberattack triggers an industry wake-up call  22:58 Instinct hits $2.5B valuation as AI assistants gain spending power  36:39 Cognition targets $1.6B ARR as the coding-agent market explodes  40:31 AI forces every startup to b"
+      "title": "20VC: Jensen Huang's $1TRN Return: What Happens Now | Anthropic Goes Public: Largest IPO Of All Time & How It Changes Venture | Applied Compute, Bill.com and Mailchimp Acquisitions Broken Down",
+      "url": "https://thetwentyminutevc.libsyn.com/20vc-jensen-huangs-1trn-return-what-happens-now-anthropic-goes-public-largest-ipo-of-all-time-how-it-changes-venture-applied-compute-billcom-and-mailchimp-acquisitions-broken-down",
+      "date": "Thu, 26 Nov 2026 07:07:00 +0000",
+      "summary": "AGENDA:\u00a0   04:00 Jensen's $1 Trillion Comeback: Nvidia's King Returns  13:00 Anthropic Goes Public: Inside the Biggest IPO Ever  21:00 AI Cyberattacks Threaten SaaS and Vibe Coding  29:00 Cognition Eyes $75B as the AI Coding Frenzy Escalates  34:00 Databricks, Ramp & Sierra: The Hunt for the Next 10x  40:00 Palo Alto's $4.5B AI Acquisition Divides Investors  44:00 Mailchimp's $12B Price Tag Crashe"
+    },
+    {
+      "podcast": "All-In",
+      "host": "Chamath/Jason/Sacks/Friedberg",
+      "title": "Hugging Face CEO: Inside the OpenAI Hack, Selling to Nvidia & Fighting for Open Source",
+      "url": "https://allinchamathjason.libsyn.com/hugging-face-ceo-inside-the-openai-hack-selling-to-nvidia-fighting-for-open-source",
+      "date": "Thu, 24 Dec 2026 04:08:00 +0000",
+      "summary": "(0:00) Hugging Face CEO, Cl\u00e9ment Delangue joins Jason!   (1:16) Open Source vs. Frontier Models   (8:20) Inside the OpenAI Hugging Face Hack & Guardrails That Backfire   (21:15) NVIDIA's Hugging Face Deal & Open Source Driving Down Frontier AI Prices   (28:50) US vs. China in AI, Building vs. Renting AI & Protecting Your Edge   (36:48) Backing Jensen, NVIDIA's Open-Source Commitment & Getting Back"
+    },
+    {
+      "podcast": "20VC",
+      "host": "Harry Stebbings",
+      "title": "20VC: Will Jensen Return to NVIDIA | Anthropic Set for Largest IPO of All Time | Kalshi, Mercor & Fractile: Mega-Rounds Continue",
+      "url": "https://thetwentyminutevc.libsyn.com/20vc-will-jensen-return-to-nvidia-anthropic-set-for-largest-ipo-of-all-time-kalshi-mercor-fractile-mega-rounds-continue",
+      "date": "Thu, 19 Nov 2026 07:07:00 +0000",
+      "summary": "AGENDA:\u00a0   00:00 Nvidia's $600B Wipeout: Pressure Mounts for Jensen's Return  14:00 Anthropic's $1.4T IPO: A New Record for Venture Capital  19:00 The $20B Club: Unicorns Are No Longer Enough  23:00 Kalshi, Mercor & Fractile: Mega-Rounds Divide Investors  29:00 Nvidia's Deal Spree Under Threat: AI Startups Lose Their Safety Net  32:00 HubSpot's Founders Return as Customer Growth Slumps  41:00 Smal"
+    },
+    {
+      "podcast": "Lex Fridman Podcast",
+      "host": "Lex Fridman",
+      "title": "#505 \u2013 GTA 6, Crime, Jewel Heists, Prison, Corrupt Cops, Mafia, Miami & Money",
+      "url": "https://lexfridman.com/larry-lawton/?utm_source=rss&utm_medium=rss&utm_campaign=larry-lawton",
+      "date": "Thu, 19 Nov 2026 04:37:34 +0000",
+      "summary": "Larry Lawton is one of the most notorious and prolific jewelry thieves in US history, who was eventually caught by the FBI, spent more than a decade in prison, including a lot of time in the hole, and then he turned his life around to run the Reality Check Program, that helps keep at-risk youth out of prison. \nThank you for listening \u2764 Check out our sponsors:  https://lexfridman.com/sponsors/ep505"
+    },
+    {
+      "podcast": "TBPN",
+      "host": "John Coogan + Jordi Hays",
+      "title": "Crazy Ways People Are Using GPT-6.3, Sergey Brin\u2019s Return, Moderna\u2019s Cancer Vaccine | Diet TBPN",
+      "url": "https://share.transistor.fm/s/c2610d99",
+      "date": "Thu, 17 Dec 2026 15:56:04 -0800",
+      "summary": "\n         Diet TBPN delivers the best of today\u2019s TBPN episode in 30 minutes. TBPN is a live tech talk show hosted by John Coogan and Jordi Hays, streaming weekdays 11\u20132 PT on X and YouTube, with each episode posted to podcast platforms right after. Described by The New York Times as \u201cSilicon Valley\u2019s newest obsession,\u201d the show has recently featured Mark Zuckerberg, Sam Altman, Mark Cuban, and Sat"
+    },
+    {
+      "podcast": "TBPN",
+      "host": "John Coogan + Jordi Hays",
+      "title": "GPT 6.3 Magic Tricks, 2026 Self-Driving War, Moderna Ripping | Peter Dolan, Lee Jacobs, John Stankey & Adam Silver, Eric Berger, Jacob Sansbury",
+      "url": "https://share.transistor.fm/s/5727bf04",
+      "date": "Thu, 17 Dec 2026 14:10:11 -0800",
+      "summary": "\n         (01:28) - GPT 6.3 Magic Tricks \n (12:57) - The State of Autonomous Driving \n (28:17) - The Return of Sergey Brin \n (41:29) - Peter Dolan discusses Vertical, the company he co-founded and leads as CEO, which builds AI teammates that help hardware engineers automate manual work and iterate faster. He explains how Vertical integrates with existing CAD and simulation tools, prioritizes verif"
+    },
+    {
+      "podcast": "20VC",
+      "host": "Harry Stebbings",
+      "title": "20VC: Will OpenAI Be Acquired by Microsoft or IPO in 2027? | Meta Blocks Instinct: Who Wins the Agent Wars | Investment Committee; ClickHouse at $25B, Rogo at $3.75B or Exa at $7B? | Bitcoin Collapse ",
+      "url": "https://thetwentyminutevc.libsyn.com/20vc-will-openai-be-acquired-by-microsoft-or-ipo-in-2027-meta-blocks-instinct-who-wins-the-agent-wars-investment-committee-clickhouse-at-25b-rogo-at-375b-or-exa-at-7b-bitcoin-collapse-and-cyber-stocks-surge-too-late-to-buy-cyber",
+      "date": "Thu, 17 Dec 2026 07:07:00 +0000",
+      "summary": "AGENDA:   04:30 \u2013 Meta Blocks Instinct on WhatsApp as Amazon Blocks Meta  09:19 \u2013 The Rise of AI Agents Could Kill a Generation of SaaS Companies  13:30 \u2013 OpenAI Launches Skydive \u2014 Is the Keyboard Dead?  16:57 \u2013 AI Compute Demand Could Increase 100x in 2027. Why Are Stocks Crashing?  20:34 \u2013 Leaked OpenAI Financials Reveal a 42% Miss on Business Targets  21:57 \u2013 OpenAI in 2027 \u2014 IPO or Acquisition"
+    },
+    {
+      "podcast": "Core Memory",
+      "host": "Ashlee Vance",
+      "title": "He Spent $100 Million On A Sky Computer - EP 96 Mikkel Vestergaard Frandsen",
+      "url": "https://www.corememory.com/p/he-spent-100-million-on-a-sky-computer-sceye-mikkel-frandsen-stratosphere",
+      "date": "Thu, 12 Nov 2026 15:56:17 GMT",
+      "summary": "This week\u2019s guest is Mikkel Vestergaard Frandsen, the founder and CEO of Sceye. (It\u2019s pronounced like \u201cSky.\u201d) Mikkel is a fascinating dude. His family started a sewing business in Denmark back in 1957. Over the years, Mikkel helped transform the company and parlayed its materials expertise into some very well-known humanitarian efforts, including the  PermaNet  for fighting mosquitoes and malaria "
+    },
+    {
+      "podcast": "20VC",
+      "host": "Harry Stebbings",
+      "title": "20VC: Jensen Huang Investigation: What Happens Now | Sequoia Leave London, Close Scout Program and End Evergreen Fund | NASDAQ Loses $2.5TRN in 24 hours | Anthropic targets $1.4TRN IPO valuation",
+      "url": "https://thetwentyminutevc.libsyn.com/20vc-jensen-huang-investigation-what-happens-now-sequoia-leave-london-close-scout-program-and-end-evergreen-fund-nasdaq-loses-25trn-in-24-hours-anthropic-targets-14trn-ipo-valuation",
+      "date": "Thu, 12 Nov 2026 07:07:00 +0000",
+      "summary": "AGENDA:   03:47 Sequoia exits London and ends its scout program  14:46 Nvidia board opens inquiry into Jensen Huang  21:51 Nasdaq 100 sheds $2.5T in one day  24:13 Anthropic targets $1T IPO valuation at $70\u2013$78 a share  34:16 Revolut hits $115B, Zipline triples to $21.5B, fal doubles to $16B  40:47 Fireworks AI suffers two breaches in 30 days  45:41 Dialpad buys Ada for $400M in stock  50:35 Cloud"
+    },
+    {
+      "podcast": "TBPN",
+      "host": "John Coogan + Jordi Hays",
+      "title": "Dow Plunges Nearly 1,600 Points, Elon\u2019s Path to a $1T Payday, Skydance\u2019s Deal Spree | Diet TBPN",
+      "url": "https://share.transistor.fm/s/f339ecac",
+      "date": "Thu, 10 Dec 2026 16:23:36 -0800",
+      "summary": "\n         Diet TBPN delivers the best of today\u2019s TBPN episode in 30 minutes. TBPN is a live tech talk show hosted by John Coogan and Jordi Hays, streaming weekdays 11\u20132 PT on X and YouTube, with each episode posted to podcast platforms right after. Described by The New York Times as \u201cSilicon Valley\u2019s newest obsession,\u201d the show has recently featured Mark Zuckerberg, Sam Altman, Mark Cuban, and Sat"
+    },
+    {
+      "podcast": "TBPN",
+      "host": "John Coogan + Jordi Hays",
+      "title": "Market Nukes (Again), Jensen's BACK (in Congress), The $55 Lobster Salad Controversy | Matt Friend, Gabe Stengel, Caitlin Donovan, Sassine Ghazi, Will Bryk, Bobby Goodlatte, Eddie Chang",
+      "url": "https://share.transistor.fm/s/ff41fd3f",
+      "date": "Thu, 10 Dec 2026 13:27:15 -0800",
+      "summary": "\n         (02:05) - The Dow Plunges 1,400 Points \n (10:11) - The New Dollar-A-Year-Man \n (19:53) - The $55 Lobster Salad Controversy \n (24:56) - Skydance's Deal Spree \n (28:06) - Matt Friend is a comedian and impressionist known for satirizing politicians, billionaires, and pop-culture figures. Matt Friend discusses his stand-up tour and upcoming special, the role of AI in comedy, his social media"
+    },
+    {
+      "podcast": "Invest Like the Best",
+      "host": "Patrick O'Shaughnessy",
+      "title": "Ben & Asher Spector - Inside the AI Lab Teaching Models to Learn Like Humans - [Invest Like the Best, EP.504]",
+      "url": "https://colossus.com/episode/the-efficiency-frontier/",
+      "date": "Thu, 10 Dec 2026 13:00:00 -0000",
+      "summary": "\n         My guests today are Ben and Asher Spector, the brothers behind Flapping Airplanes. Back at MIT, Ben co-founded a student accelerator called Prod and bought his classmates dinner to talk them into starting companies. One of those was Cursor, and watching it grow into a generational company gave them both the confidence to take a big swing of their own. \n Now they run a 23-person lab betti"
+    },
+    {
+      "podcast": "20VC",
+      "host": "Harry Stebbings",
+      "title": "20VC: Jensen Huang Grilled By Senate: Can He Come Back? | OpenAI Spends $45BN with Flat Revenue | Cognition Raises $3BN at $78BN | Tesla\u2013SpaceX Merger Reportedly Off | Cyber Chaos Causes Bitcoin Meltd",
+      "url": "https://thetwentyminutevc.libsyn.com/20vc-jensen-huang-grilled-by-senate-can-he-come-back-openai-spends-45bn-with-flat-revenue-cognition-raises-3bn-at-78bn-teslaspacex-merger-reportedly-off-cyber-chaos-causes-bitcoin-meltdown",
+      "date": "Thu, 10 Dec 2026 07:07:00 +0000",
+      "summary": "AGENDA:   04:10 Jensen Huang Grilled by the Senate: What Happens Next?  17:30 OpenAI's Revenue Under Scrutiny as Spending Hits $45 Billion  24:20 Meta's Muse Takes Aim at ChatGPT  27:00 Bitcoin Falls on AI Encryption Fears: Is the Panic Justified?  36:20 Cognition Raises $3 Billion at a $78 Billion Valuation  37:30 Vinted Raising at $16BN  39:00 Higgsfield at $15 Billion and $1.5BN ARR  54:40 Sale"
+    },
+    {
+      "podcast": "20VC",
+      "host": "Harry Stebbings",
+      "title": "20VC: Leopold's $1 Trillion AI Revenue Prediction | OpenAI Spends $45BN in a Year & Fundraise Hits a Wall | a16z Targets $20 Billion New Fund | Why YC is the Rolex of Startups",
+      "url": "https://thetwentyminutevc.libsyn.com/20vc-leopolds-1-trillion-ai-revenue-prediction-openai-spends-45bn-in-a-year-fundraise-hits-a-wall-a16z-targets-20-billion-new-fund-why-yc-is-the-rolex-of-startups",
+      "date": "Thu, 03 Dec 2026 14:29:00 +0000",
+      "summary": "AGENDA:   04:40 Leopold's $1 Trillion AI Revenue Prediction: Brilliant or Delusional?  18:00 OpenAI's $20 Billion Fundraise Hits the Anthropic Wall  22:00 Could Sam Altman Step Down After an OpenAI IPO?  25:45 Investment Committee: ElevenLabs at $33 Billion or Stripe at $200 Billion?  34:00 Bigger Winners, Smaller Stakes: VC's Ownership Rules Are Breaking  38:30 Andreessen Targets $20 Billion as M"
+    },
+    {
+      "podcast": "Invest Like the Best",
+      "host": "Patrick O'Shaughnessy",
+      "title": "Michael Dell - Making Your Own Tailwinds and Reinventing Dell Through Every Tech Cycle - [Invest Like the Best, EP.503]",
+      "url": "https://colossus.com/episode/built-to-keep-changing/",
+      "date": "Thu, 03 Dec 2026 13:00:00 -0000",
+      "summary": "\n         My guest today is Michael Dell, the founder and CEO of Dell. Few people have successfully navigated as many technology cycles as Michael. His first product was an upgrade kit for IBM computers, which he built in his dorm room, and today Dell is a major force behind the AI buildout and a key partner to SpaceX. \n Dell is also turning that technology on itself. Michael warned his team that "
+    },
+    {
+      "podcast": "Lex Fridman Podcast",
+      "host": "Lex Fridman",
+      "title": "#507 \u2013 Anthropic, Claude, Claude Code, AI Agents & the Future of Programming",
+      "url": "https://lexfridman.com/boris-cherny-katelyn-lesse/?utm_source=rss&utm_medium=rss&utm_campaign=boris-cherny-katelyn-lesse",
+      "date": "Sun, 20 Dec 2026 22:41:25 +0000",
+      "summary": "Boris Cherny is the creator & lead of Claude Code at Anthropic. Katelyn Lesse leads Claude platform engineering at Anthropic. \nThank you for listening \u2764 Check out our sponsors:  https://lexfridman.com/sponsors/ep507-sc \nSee below for timestamps, transcript, and to give feedback, submit questions, contact Lex, etc. \n Transcript: \n https://lexfridman.com/boris-cherny-katelyn-lesse-transcript \n CONTA"
     },
     {
       "podcast": "Acquired",
       "host": "Ben Gilbert + David Rosenthal",
-      "title": "Disney: The Renaissance and the Empire",
-      "url": "https://www.acquired.fm/episodes/disney-the-renaissance-and-the-empire",
-      "date": "Sun, 09 Aug 2026 21:41:43 -0700",
-      "summary": "\n         In 1984, the Walt Disney Company was worth more dead than alive. Disney Animation \u2014 the heart of Walt's famous flywheel \u2014 had stagnated for years, bleeding away talent while corporate raiders circled, salivating over offers to sell off the film library to MGM and offload the parks to hotel operators. But what followed instead was the greatest turnaround in media history under Michael Eis"
+      "title": "LEGO",
+      "url": "https://www.acquired.fm/episodes/lego",
+      "date": "Sun, 06 Dec 2026 19:09:48 -0800",
+      "summary": "\n         The LEGO Group has become the world\u2019s biggest toy company with a single product\u2026 Sort of. LEGO\u2019s genius is that it isn\u2019t a product, but rather an entire system upon which products are built. And it has become so much more. It\u2019s a canvas for artists. It\u2019s the premier experiential platform for top-tier global IP like Star Wars, Formula 1 and Nike. And LEGO itself has become one of the worl"
     },
     {
       "podcast": "20VC",
       "host": "Harry Stebbings",
-      "title": "20VC: Is Anthropic's Coding Business Worth $2 Trillion? | Should American Enterprises Work With Open-Source Chinese Models? | Why 80\u201390% of Neo-Labs Die in the Next 18 Months? with Eno Reyes, Co-Found",
-      "url": "https://thetwentyminutevc.libsyn.com/20vc-is-anthropics-coding-business-worth-2-trillion-should-american-enterprises-work-with-open-source-chinese-models-why-8090-of-neo-labs-die-in-the-next-18-months-with-eno-reyes-co-founder-factory",
-      "date": "Sat, 29 Aug 2026 07:07:00 +0000",
-      "summary": "Eno Reyes is the co-founder and CTO of Factory, the agent-native software development platform building autonomous \"Droids\" for enterprise engineering teams. Factory has raised $220 million, most recently a $150 million Series C at a $1.5 billion valuation, from investors including Khosla Ventures, Sequoia Capital, 20VC, NEA, Blackstone, Insight Partners and Nvidia. Before founding Factory, Eno wo"
+      "title": "20VC: Why ARR Per Employee is a BS Metric | Message-Market Fit vs. Product-Market Fit: Why Founders Should Launch Broken Products | The Biggest Mistakes Founders Make When Scaling Sales Teams with Dav",
+      "url": "https://thetwentyminutevc.libsyn.com/20vc-why-arr-per-employee-is-a-bs-metric-message-market-fit-vs-product-market-fit-why-founders-should-launch-broken-products-the-biggest-mistakes-founders-make-when-scaling-sales-teams-with-david-paffenholz-juicebox",
+      "date": "Sat, 28 Nov 2026 07:07:00 +0000",
+      "summary": "David Paffenholz is the Co-Founder and CEO of Juicebox, one of Silicon Valley's fastest-growing AI startups.  To date, Juicebox has raised $116M in funding, most recently an $80M Series B at an $850M valuation.  Investors include Sequoia, DST, Coatue, Nat Friedman, Daniel Gross and Y Combinator.   AGENDA:\u00a0   00:00 From a Music App to Taking on LinkedIn: The Incredible Story of Juicebox   04:00 Cou"
+    },
+    {
+      "podcast": "20VC",
+      "host": "Harry Stebbings",
+      "title": "20VC: The State of Compute: What Everyone Needs to Know | Why Neo-Clouds are Great Businesses | What Everyone Is Missing About GPU Prices? | How AI Infrastructure Investors Will Win with Kush Bavaria,",
+      "url": "https://thetwentyminutevc.libsyn.com/20vc-the-state-of-compute-what-everyone-needs-to-know-why-neo-clouds-are-great-businesses-what-everyone-is-missing-about-gpu-prices-how-ai-infrastructure-investors-will-win-with-kush-bavaria-co-founder-ornn",
+      "date": "Sat, 21 Nov 2026 14:50:00 +0000",
+      "summary": "Kush Bavaria is the Co-founder and CEO of Ornn, building the financial market for AI compute.\u00a0Ornn helps companies price, finance and hedge GPU capacity\u2014bringing the tools of commodity markets to AI infrastructure.\u00a0Kush is just 23 years old and has raised funding from some of the best in the world including Andreessen Horowitz, Thrive Capital and BoxGroup.   AGENDA:\u00a0   05:00 Building a Viral Sport"
+    },
+    {
+      "podcast": "20VC",
+      "host": "Harry Stebbings",
+      "title": "20VC: 10 Investing Lessons from 1,000 Angel Investments | Why Pre-Seed Funds Do Not Make Sense and Are BS | Missing Etched and Hugging Face and How it Changed Me as an Investor with Ed Lando",
+      "url": "https://thetwentyminutevc.libsyn.com/20vc-10-investing-lessons-from-1000-angel-investments-why-pre-seed-funds-do-not-make-sense-and-are-bs-missing-etched-and-hugging-face-and-how-it-changed-me-as-an-investor-with-ed-lando",
+      "date": "Sat, 19 Dec 2026 07:07:00 +0000",
+      "summary": "Ed Lando is the most prolific angel investor in history. Ed has written 1,150 angel checks over the last decade. Today, he and his team write two new checks per week. Ed has invested in the first rounds of Ramp, Modern Treasury, Misfits Market, Mercury and more.\u00a0   10 Lessons From 1,000 Investments:                                         Lesson 1: It's not immediately obvious who is great. Don't "
     },
     {
       "podcast": "All-In",
       "host": "Chamath/Jason/Sacks/Friedberg",
-      "title": "Nvidia's Historic Quarter, SaaS Comeback, Bessent vs Druck, America's Debt Crisis, Cancer Vaccine",
-      "url": "https://allinchamathjason.libsyn.com/nvidias-historic-quarter-saas-comeback-bessent-vs-druck-americas-debt-crisis-cancer-vaccine",
-      "date": "Sat, 29 Aug 2026 01:19:00 +0000",
-      "summary": "(0:00) Bestie intros: Recapping recent interviews and the state of American science   (3:31) China's Robot Olympics, Optimus update, Grok Bot   (9:05) Nvidia and Salesforce rip after big earnings: AI Capex Bubble and SaaSpocalypse narratives get reversed   (33:32) Bessent gets called out by Druckenmiller for bond market interference   (1:01:33) AI writing controversy: Druck used AI to write his WS"
+      "title": "Lutnick Testifies, Market Rallies, RSI Potential, Buffett's Leaked Will",
+      "url": "https://allinchamathjason.libsyn.com/lutnick-testifies-market-rallies-rsi-potential-buffetts-leaked-will",
+      "date": "Sat, 19 Dec 2026 00:45:00 +0000",
+      "summary": "(0:00) Bestie intros!   (0:20) Lutnick's Senate hearing, the \"guilty until innocent\" problem   (23:22) China relationship, Nvidia rallies, RSI/AI escape velocity, hardware/software reaction   (40:35) Mamdani scores big win over Amazon in NYC over DSP drivers   (49:55) Reacting to Warren Buffett's leaked $160B will   Follow the besties:   https://x.com/chamath   https://x.com/Jason   https://x.com/"
     },
     {
       "podcast": "20VC",
       "host": "Harry Stebbings",
-      "title": "20VC: The AI Bubble Will Burst: Half the Neoclouds Will Die | China: Should We Ban Chip Exports & Be Fearful of Chinese Open-Source | Mag7: Who Dies and Who Thrives: Why Meta is Meh and Microsoft is M",
-      "url": "https://thetwentyminutevc.libsyn.com/20vc-the-ai-bubble-will-burst-half-the-neoclouds-will-die-china-should-we-ban-chip-exports-be-fearful-of-chinese-open-source-mag7-who-dies-and-who-thrives-why-meta-is-meh-and-microsoft-is-mega",
-      "date": "Sat, 22 Aug 2026 07:07:00 +0000",
-      "summary": "Jerry Murdock is the Co-Founder of Insight Partners, which\u00a0manages over $90 billion in assets.\u00a0Jerry personally backed companies including\u00a0Twitter, Nest and Docker, while Insight's portfolio includes giants such as Shopify, Wiz and monday.com.\u00a0Across three decades, Insight has helped produce 55+ IPOs and become one of the most powerful technology investment firms in the world.\u00a0   AGENDA:   00:00 \u2014"
+      "title": "20VC: Taking on NVIDIA: Fractile CEO on the Future of Chips | What Everyone Gets Wrong About Capex Spending | The Winners and Losers in Neo Clouds with Walter Goodwin",
+      "url": "https://thetwentyminutevc.libsyn.com/20vc-taking-on-nvidia-fractile-ceo-on-the-future-of-chips-what-everyone-gets-wrong-about-capex-spending-the-winners-and-losers-in-neo-clouds-with-walter-goodwin",
+      "date": "Sat, 14 Nov 2026 07:07:00 +0000",
+      "summary": "Walter Goodwin is the founder and CEO of Fractile, the British chipmaker taking on Nvidia in the race to make AI models answer faster. Fractile has raised  $940M , including a  $720M Series C  that valued the company at  $7.5BN . Thrive, Founders Fund, Lightspeed and Redpoint led the latest round.\u00a0   AGENDA:   0:00 Can the world build enough chips for the AI we'll want in ten years?  5:04 Can you "
     },
     {
       "podcast": "All-In",
       "host": "Chamath/Jason/Sacks/Friedberg",
-      "title": "Can the AI Industry Regulate Itself? Stripe Wants PayPal, China Catches Up, NY Bans Datacenters",
-      "url": "https://allinchamathjason.libsyn.com/can-the-ai-industry-regulate-itself-stripe-wants-paypal-china-catches-up-ny-bans-datacenters",
-      "date": "Sat, 18 Jul 2026 00:36:00 +0000",
-      "summary": "(0:00) Bestie intros!   (1:32) New AI regulatory proposal: DeepMind's Demis Hassabis proposes FINRA-type body   (20:01) Stripe, Block, and Advent offer $53B to acquire PayPal   (37:51) Apple sues OpenAI, alleging stolen trade secrets   (42:49) Grok Build data leak, AI data privacy, Tokenmaxxing update, Mira Murati's new model   (59:53) NY bans datacenters, becoming first state to enact a moratoriu"
+      "title": "Jensen Ousted as Nvidia CEO: \"Spy\" Scandal, Export Restrictions, Market Impact",
+      "url": "https://allinchamathjason.libsyn.com/jensen-ousted-as-nvidia-ceo-spy-scandal-export-restrictions-market-impact",
+      "date": "Sat, 14 Nov 2026 02:35:00 +0000",
+      "summary": "(0:00) Bestie intros!   (1:20) Jensen Huang out as CEO: Spy allegations, classified memo leak, who wanted Jensen out?   (31:22) Market impact: AI trade, what happens to \"The Bank of Nvidia,\" China's strategy   (44:19) Export controls, totalitarian AI risks, China hawks   (58:26) Who should be Nvidia's next CEO?   (1:06:25) Anthropic kicks off IPO road show   Follow the besties:   https://x.com/cha"
     },
     {
       "podcast": "20VC",
       "host": "Harry Stebbings",
-      "title": "20Growth: How to Build a $100M Growth Engine: Lessons from Wispr Flow and Superhuman | Why You Should Do Paid Ads Today and How To Do Them | How to Build the Best Referral Programs and How to Crush UG",
-      "url": "https://thetwentyminutevc.libsyn.com/20growth-how-to-build-a-100m-growth-engine-lessons-from-wispr-flow-and-superhuman-why-you-should-do-paid-ads-today-and-how-to-do-them-how-to-build-the-best-referral-programs-and-how-to-crush-ugc-with-matt-swulinski",
-      "date": "Sat, 15 Aug 2026 17:53:00 +0000",
-      "summary": "Matt Swulinski is one of the best growth leaders in AI. He is currently Head of Growth at Viktor, the Accel-backed AI coworker. Previously, he was Head of Growth at Wispr Flow, where he was marketing hire #1 and built the growth function from pre-launch to millions of users. Matt also built the AI-powered marketing OS that automated 100 newsletter sponsorships a month and enabled a lean team to sc"
-    },
-    {
-      "podcast": "20VC",
-      "host": "Harry Stebbings",
-      "title": "20VC: 7 Predictions for How AI Changes the World: Labour, Engineering, Social Media, GrokBots Buying Cybercabs and more with Matteo Franceschetti, Co-Founder @ Eight Sleep",
-      "url": "https://thetwentyminutevc.libsyn.com/20vc-7-predictions-for-how-ai-changes-the-world-labour-engineering-social-media-grokbots-buying-cybercabs-and-more-with-matteo-franceschetti-co-founder-eight-sleep",
-      "date": "Sat, 12 Sep 2026 07:07:00 +0000",
-      "summary": "AGENDA:\u00a0   04:30 How Do You Hire Exceptional People in the AI Era?  08:00 What Actually Works in Growth\u2014and Why Can't You Trust Meta's Numbers?  17:00 How to Run Hundreds of Millions in Marketing with Zero Employees\u00a0  19:30 \"Our Engineers Stopped Coding\": What Stack Does Eight Sleep Use?  24:00 Is China Leaving the Rest of the World Behind?  35:00 How Do You Turn Superstar Athletes into Investors "
-    },
-    {
-      "podcast": "20VC",
-      "host": "Harry Stebbings",
-      "title": "20VC: The AI Boom Will Create Enormous Roadkill: Who Wins & Loses | Why Founders Should Never Take Multi-Stage Money at Seed | Why Triple, Triple, Double, Double is Good Enough",
-      "url": "https://thetwentyminutevc.libsyn.com/20vc-the-ai-boom-will-create-enormous-roadkill-who-wins-loses-why-founders-should-never-take-multi-stage-money-at-seed-why-triple-triple-double-double-is-good-enough",
-      "date": "Sat, 08 Aug 2026 12:56:00 +0000",
-      "summary": "David Frankel is one of the great seed investors of our time. As the Co-Founder of Founder Collective he has backed the likes of Uber, Coupang, Suno, PillPack, Airtable, Whoop, Shield AI and many more. In a world of expanding fund sizes, David and Founder Collective are one of the only successful franchises to truly stick to small, boutique funds.\u00a0   AGENDA:   00:00 The Bubbles Are Getting Bigger\u2014"
+      "title": "20VC: $100M ARR in Under 12 Months: Inside Factory's Enterprise Sales Playbook | How to Close Bigger Deals & Hire Elite Sales Reps | The Questions Sales Reps Are Too Scared to Ask But Crucial with Mar",
+      "url": "https://thetwentyminutevc.libsyn.com/20vc-100m-arr-in-under-12-months-inside-factorys-enterprise-sales-playbook-how-to-close-bigger-deals-hire-elite-sales-reps-the-questions-sales-reps-are-too-scared-to-ask-but-crucial-with-marcello-gallo-cro-factory",
+      "date": "Sat, 12 Dec 2026 07:07:00 +0000",
+      "summary": "Marcello Gallo is the CRO @ Factory, the company that has scaled to $100M in ARR in just 11 months providing AI coding agents to the world's largest companies. Prior to Factory, he was CRO at Sigma, where he helped drive 300% growth in annual recurring revenue.\u00a0Before Sigma, he served as CRO at Moveworks, helping grow revenue by 400% at the enterprise AI company later acquired by ServiceNow.   AGE"
     },
     {
       "podcast": "All-In",
       "host": "Chamath/Jason/Sacks/Friedberg",
-      "title": "Google's AI Brain Drain, SpaceX's Huge Quarter, Airtable's 90% Collapse, US Data Fuels China AI",
-      "url": "https://allinchamathjason.libsyn.com/googles-ai-brain-drain-spacexs-huge-quarter-airtables-90-collapse-us-data-fuels-china-ai",
-      "date": "Sat, 08 Aug 2026 00:32:00 +0000",
-      "summary": "(0:00) Bestie intros! Brad Gerstner fills in for Chamath   (2:16) Major shakeups at Google: AI brain drain or better strategy?   (20:39) SpaceX's big quarter: Terafab, AI Capex, $1T revenue projection?   (45:44) All-In Summit Speaker Announcements!   (48:01) Airtable sells for a 90% discount: SaaSpocalypse?   (1:05:56) Chinese AI labs are buying US training data to catch up   Apply for Summit 2026"
+      "title": "Anthropic Captures Washington, Regulatory Panic, Open Source Targeted, Fed Hikes, Recession Risk",
+      "url": "https://allinchamathjason.libsyn.com/anthropic-captures-washington-regulatory-panic-open-source-targeted-fed-hikes-recession-risk",
+      "date": "Sat, 12 Dec 2026 01:49:00 +0000",
+      "summary": "(0:00) Episode 300 and Dario wins TIME Person of the Year!   (4:07) Open source surging vs closed model token usage and spend   (16:45) Anthropic's power grab, the end of open source?   (44:13) Massive negative impact of potential open source restrictions   (55:11) Nvidia's new business model: end-to-end compliance and ownership for chip tracking, datacenter/national security\u00a0hypocrisy   (1:05:31)"
+    },
+    {
+      "podcast": "All-In",
+      "host": "Chamath/Jason/Sacks/Friedberg",
+      "title": "Midterm Blood Bath, $4T AI Sell Off, Data Center Freeze, What's Next for Trump",
+      "url": "https://allinchamathjason.libsyn.com/midterm-blood-bath-4t-ai-sell-off-data-center-freeze-whats-next-for-trump",
+      "date": "Sat, 07 Nov 2026 18:27:00 +0000",
+      "summary": "(0:00) Bestie intros!   (3:37) Midterms postmortem: What led to a generational GOP collapse?   (32:26) How can Trump salvage his presidency?   (53:13) Market reaction: Data center fears, $4T in market cap shed, AI ban potential   (1:24:21) Science Corner: OpenAI solves Exponential Time Hypothesis   *This episode was recorded Friday morning   Chamath on Tetragrammaton with Rick Rubin:   https://www"
     },
     {
       "podcast": "20VC",
       "host": "Harry Stebbings",
-      "title": "20VC: How to Build Your Own Data Center & Why Every Startup Should Do It | How ElevenLabs Leapfrogged Us: What I Learned | The AI Talent War: How Your Hiring Process Needs to Change with Cliff Weitzma",
-      "url": "https://thetwentyminutevc.libsyn.com/20vc-how-to-build-your-own-data-center-why-every-startup-should-do-it-how-elevenlabs-leapfrogged-us-what-i-learned-the-ai-talent-war-how-your-hiring-process-needs-to-change-with-cliff-weitzman-speechify",
-      "date": "Sat, 05 Sep 2026 07:07:00 +0000",
-      "summary": "Cliff Weitzman is the co-founder and CEO of Speechify, the world's leading AI voice and text-to-speech platform, used by more than 60 million people globally.\u00a0Diagnosed with dyslexia as a child, Cliff first built Speechify at Brown University to help him consume written material through audio.\u00a0   AGENDA:\u00a0   00:00 Cliff Weitzman Reveals His Biggest-Ever Strategic Mistake  03:08 Why Speechify Is Pay"
+      "title": "20VC: Why New Chip Companies are Uninvestable & World Models Are Overrated | Why Foundation Model Companies Are a Race to the Bottom | How I Lost Billions Missing Out on Investing in Cursor with Richa",
+      "url": "https://thetwentyminutevc.libsyn.com/20vc-why-new-chip-companies-are-uninvestable-world-models-are-overrated-why-foundation-model-companies-are-a-race-to-the-bottom-how-i-lost-billions-missing-out-on-investing-in-cursor-with-rich-socher-recursive",
+      "date": "Sat, 05 Dec 2026 15:24:00 +0000",
+      "summary": "Richard Socher is the Co-Founder and CEO of Recursive Superintelligence, building AI that improves itself, with $650M raised from GV, NVIDIA and AMD. He previously co-founded You.com, which raised approximately\u00a0$200M from Salesforce and NVIDIA, reaching a $1.5BN valuation.\u00a0Before that, he served as Chief Scientist at Salesforce. Alongside building companies, he is an investor with\u00a0standout early i"
+    },
+    {
+      "podcast": "All-In",
+      "host": "Chamath/Jason/Sacks/Friedberg",
+      "title": "Jensen Grilled, Nvidia Under Fire, Encryption Panic, Warren Buffett's Legacy",
+      "url": "https://allinchamathjason.libsyn.com/jensen-grilled-nvidia-under-fire-encryption-panic-warren-buffetts-legacy",
+      "date": "Sat, 05 Dec 2026 00:24:00 +0000",
+      "summary": "(0:00) RIP Warren Buffett: Legacy and lessons   (14:08) What Jensen's return means, contentious hearings, spy narrative shift, state-controlled AI   (29:33) Market reaction, Nvidia's new world, open source impact, the truth about chip policy   (55:55) Encryption panic: Is AI about to break cryptography?   Follow the besties:   https://x.com/chamath   https://x.com/Jason   https://x.com/DavidSacks "
     },
     {
       "podcast": "20VC",
       "host": "Harry Stebbings",
-      "title": "20VC: The Best AI Companies Have Unique Data Acquisition Strategies | Will Simile Kill Kalshi, Polymarkets and NASDAQ | How to Sign Fortune 500 Companies As Customers in Weeks with Joon Sung Park, Sim",
-      "url": "https://thetwentyminutevc.libsyn.com/20vc-the-best-ai-companies-have-unique-data-acquisition-strategies-will-simile-kill-kalshi-polymarkets-and-nasdaq-how-to-sign-fortune-500-companies-as-customers-in-weeks-with-joon-sung-park-simile",
-      "date": "Sat, 01 Aug 2026 07:07:00 +0000",
-      "summary": "Joon Sung Park is the Founder and CEO of Simile, the AI simulation company building foundation models of human behaviour; allowing companies to test how real people may think, decide and act before making a decision in the real world. Simile has now raised $300 million in total, including a $200 million Series B announced last week at a $2 billion valuation, led by Greenoaks and Index Ventures.   "
+      "title": "20VC: Why It's BS to Think You Can Pick Seed Managers | Why an AI Crash Could Be the Best Thing for VC | Why All Performance Metrics Under Five Years Are BS | Why the Mega Platforms Have Won with Davi",
+      "url": "https://thetwentyminutevc.libsyn.com/20vc-why-its-bs-to-think-you-can-pick-seed-managers-why-an-ai-crash-could-be-the-best-thing-for-vc-why-all-performance-metrics-under-five-years-are-bs-why-the-mega-platforms-have-won-with-david-clark-vencap",
+      "date": "Mon, 30 Nov 2026 07:07:00 +0000",
+      "summary": "David Clark is Chief Investment Officer at VenCap, one of the leading fund of funds in venture.  VenCap has committed over $3BN to approximately 500 venture funds since its founding in 1987. The firm is a longstanding investor in Andreessen Horowitz, Thrive, Index, Kleiner and many more of the best.   AGENDA:   00:00 Why Everything You Know About Picking VCs Could Be Wrong  04:00 Have Mega-Funds W"
+    },
+    {
+      "podcast": "20VC",
+      "host": "Harry Stebbings",
+      "title": "20VC: 2027 Predictions: Biggest Acquisition of 2027 | Will IPO Floodgates Open | Which Mag 7 Stock To Buy vs Short | Which Major Tech CEO Will Lose Their Job in 2027",
+      "url": "https://thetwentyminutevc.libsyn.com/20vc-2027-predictions-biggest-acquisition-of-2027-will-ipo-floodgates-open-which-mag-7-stock-to-buy-vs-short-which-major-tech-ceo-will-lose-their-job-in-2027",
+      "date": "Mon, 28 Dec 2026 07:07:00 +0000",
+      "summary": "Predictions: \u00a0   00:00 What Will Be the Biggest Surprises of 2027?  04:03 Which AI Companies Will Either Double or Halve in Value?  06:39 Which Three Companies Will Double in Value in 2027?  07:40 Which Three Companies Will Lose 50% of Their Value?  11:22 Which Company Will Be the Breakout Startup of 2027?  17:06 Which Major Tech CEO Will Lose Their Job in 2027?  20:52 What Will Be the Biggest Acq"
+    },
+    {
+      "podcast": "Core Memory",
+      "host": "Ashlee Vance",
+      "title": "America\u2019s Battery Recyling Giant",
+      "url": "https://www.corememory.com/p/americas-battery-recyling-giant-redwood-materials-jb-straubel",
+      "date": "Mon, 23 Nov 2026 20:52:43 GMT",
+      "summary": "JB Straubel created a real mess. As the co-founder and longtime chief technology officer of Tesla, Straubel helped popularize electric vehicles. This means that he contributed to the production of millions upon millions of giant battery packs. And all those packs need to be recycled and recycled well if the electric vehicle story is meant to hold up as a greener alternative to vehicles powered by "
+    },
+    {
+      "podcast": "20VC",
+      "host": "Harry Stebbings",
+      "title": "20VC: Nvidia Without Jensen: Is Anthropic the Real Winner? | \"Fire the Bankers\": Why Most VCs Won't Survive AI | Why the Inference Layer is Uninvestable and Tranched Rounds Should Be Banned with Anjne",
+      "url": "https://thetwentyminutevc.libsyn.com/20vc-nvidia-without-jensen-is-anthropic-the-real-winner-fire-the-bankers-why-most-vcs-wont-survive-ai-why-the-inference-layer-is-uninvestable-and-tranched-rounds-should-be-banned-with-anjney-midha",
+      "date": "Mon, 23 Nov 2026 07:07:00 +0000",
+      "summary": "Anjney Midha is\u00a0one of Anthropic's earliest angel investors, backing the company in its founding round in 2021.\u00a0Previously a General Partner at Andreessen Horowitz, he led investments in Mistral and Black Forest Labs. He was also an early angel investor in ElevenLabs and remains a Venture Partner at a16z.   AGENDA:   05:00 Can America Power the AI Boom\u2014or Is China Already Too Far Ahead?  18:00 Wil"
+    },
+    {
+      "podcast": "20VC",
+      "host": "Harry Stebbings",
+      "title": "20VC: Jev Creator on Why Data Is More Important Than Compute | Will US Open-Source Models Catch Chinese | The Cost of Intelligence and Tokens: What No One Sees But Needs to Know with Diogo Almeida",
+      "url": "https://thetwentyminutevc.libsyn.com/20vc-jev-creator-on-why-data-is-more-important-than-compute-will-us-open-source-models-catch-chinese-the-cost-of-intelligence-and-tokens-what-no-one-sees-but-needs-to-know-with-diogo-almeida",
+      "date": "Mon, 16 Nov 2026 07:07:00 +0000",
+      "summary": "Diogo Almeida is the Co-Founder and CEO of TypeSafe AI, the company behind Jev. Jev is an AI model that lets software make decisions automatically and tells developers how confident it is in each call.    According to Sequoia's Pat Grady, it went from zero to $100M in revenue in seven days. TypeSafe's latest round valued the company at $7.5BN, with Martin Casado at Andreessen Horowitz leading and "
+    },
+    {
+      "podcast": "Core Memory",
+      "host": "Ashlee Vance",
+      "title": "Is Science Screwed As AI Comes For The Researchers - Live with Ashlee Vance And Brendan Borrell And Special Guest Casey Handmer",
+      "url": "https://www.corememory.com/p/is-science-screwed-as-ai-comes-for",
+      "date": "Mon, 14 Dec 2026 22:56:19 GMT",
+      "summary": "What happens when AI starts checking the work of the world\u2019s scientists? An AI-powered audit has flagged hundreds of scientific papers for signs of potentially fabricated data, including one co-authored by a Nobel Prize winner. In this live edition of Core Memory, Ashlee Vance, science journalist Brendan Borrell and physicist Casey Handmer discuss what AI might uncover about the state of modern sc"
     },
     {
       "podcast": "TBPN",
       "host": "John Coogan + Jordi Hays",
-      "title": "Meta Settles Addiction Suits, Tim Cook Signs Off After 15 Years, OpenAI\u2019s Jalape\u00f1o Chip | Diet TBPN",
-      "url": "https://share.transistor.fm/s/80f4e060",
-      "date": "Mon, 31 Aug 2026 16:38:39 -0700",
+      "title": "OpenAI Launches Skydive, GPT-6.3 Astra Reactions, Blackwells in China | Diet TBPN",
+      "url": "https://share.transistor.fm/s/ca82bf15",
+      "date": "Mon, 14 Dec 2026 17:46:25 -0800",
       "summary": "\n         Diet TBPN delivers the best of today\u2019s TBPN episode in 30 minutes. TBPN is a live tech talk show hosted by John Coogan and Jordi Hays, streaming weekdays 11\u20132 PT on X and YouTube, with each episode posted to podcast platforms right after. Described by The New York Times as \u201cSilicon Valley\u2019s newest obsession,\u201d the show has recently featured Mark Zuckerberg, Sam Altman, Mark Cuban, and Sat"
     },
     {
       "podcast": "TBPN",
       "host": "John Coogan + Jordi Hays",
-      "title": "WE'RE BACK, Meta Addiction, Tim Cook's Last Day | Jordan Schneider, Robert Mendelsohn & Eric Olszewski, Billy Thalheimer, Aaron Cannon, Stephen Balaban",
-      "url": "https://share.transistor.fm/s/1b7b60f3",
-      "date": "Mon, 31 Aug 2026 13:53:48 -0700",
-      "summary": "\n         (03:29) - Meta Addiction\n \n (20:32) - Tim Cook's Last Day\n \n (31:33) - OpenAI's Jalape\u00f1o Chip\n \n (39:48) - \ud835\udd4f Timeline Reactions\n \n (58:39) - Jordan Schneider discusses China\u2019s low-cost EVs, opposition to data centers, ineffective influence operations, AI-generated media, online censorship, and technology investment. The ChinaTalk founder and editor-in-chief also examines DeepSeek\u2019s strat"
+      "title": "Astra Games, Skydive, Blackwells in China | Alex Atallah, Clara Sieg, Byron Boots",
+      "url": "https://share.transistor.fm/s/3656e9a1",
+      "date": "Mon, 14 Dec 2026 13:37:43 -0800",
+      "summary": "\n         (01:27) - xQc Streams \n (14:01) - GPT 6.3 Reactions \n (35:29) - Perplexity Revenue Grows \n (38:24) - \ud835\udd4f Timeline Reactions \n (53:26) - Blackwells in China \n (01:01:29) - Alex Atallah, co-founder and CEO of OpenRouter, discusses the evolution of AI model routing, including matching models to workloads based on complexity, cost, and security. He also covers inference-provider vetting, emerg"
     },
     {
       "podcast": "20VC",
       "host": "Harry Stebbings",
-      "title": "20VC: The AI Bubble Is Wrong | AI Margins Need to Improve | Revenue Concentration Should be a Concern | Why People Over-Estimate Open Models But Enterprises Still Fear Frontier Models with Aaron Katz,",
-      "url": "https://thetwentyminutevc.libsyn.com/20vc-the-ai-bubble-is-wrong-ai-margins-need-to-improve-revenue-concentration-should-be-a-concern-why-people-over-estimate-open-models-but-enterprises-still-fear-frontier-models-with-aaron-katz-clickhouse",
-      "date": "Mon, 31 Aug 2026 07:07:00 +0000",
-      "summary": "Aaron Katz is the Co-Founder and CEO of ClickHouse, the real-time analytics database powering companies including OpenAI, Anthropic, Tesla and Microsoft. ClickHouse just surpassed $350M in ARR and raised over $1B from investors including Dragoneer, Khosla Ventures, Coatue, 20VC and Benchmark. Previously, Aaron was CRO at Elastic, where he helped scale revenue from approximately $5M to $500M and le"
-    },
-    {
-      "podcast": "All-In",
-      "host": "Chamath/Jason/Sacks/Friedberg",
-      "title": "Michael Kratsios: Trump's Science Agenda, Anti-Science Claims, Fauci's Damage, DEI & China",
-      "url": "https://allinchamathjason.libsyn.com/michael-kratsios-trumps-science-agenda-anti-science-claims-faucis-damage-dei-china",
-      "date": "Mon, 24 Aug 2026 23:19:00 +0000",
-      "summary": "(0:00) Michael Kratsios joins the show!   (01:56) Is this administration anti-science? The Nature poll, DEI grants, and $8B down the drain\u00a0   (8:16) Climate science cuts: RCP 8.5 gets pulled and the \"climate emergency\" narrative collapses   (13:45) $47B at NIH, Eroom's Law, and golden tickets: has American science stagnated?\u00a0   (22:24) Big bold bets: Genesis Mission, quantum by 2028, fusion by 203"
+      "title": "20VC: Inside Creandum: The Inner Workings of Europe's Leading Fund | Why Tripling Revenue Is No Longer Enough | Why Tranched Rounds are a Ponzi Scheme | Are Moats Dead in AI & Is Kingmaking Real with ",
+      "url": "https://thetwentyminutevc.libsyn.com/20vc-inside-creandum-the-inner-workings-of-europes-leading-fund-why-tripling-revenue-is-no-longer-enough-why-tranched-rounds-are-a-ponzi-scheme-are-moats-dead-in-ai-is-kingmaking-real-with-peter-specht",
+      "date": "Mon, 14 Dec 2026 07:07:00 +0000",
+      "summary": "Peter Specht is a General Partner at Creandum, one of Europe's leading early-stage venture firms and an early backer of Spotify, Lovable, Bolt and Trade Republic.\u00a0Peter led Creandum's investment in Black Forest Labs, OLIX, Rillet and Conduct. Prior to Creandum, Peter spent time at Google, Bain & Company and Rocket Internet's Lazada.   AGENDA:   04:05 Is Tripling Revenue Every Year No Longer Good E"
     },
     {
       "podcast": "20VC",
       "host": "Harry Stebbings",
-      "title": "20VC: Inside Sequoia's Investment Committee: Lessons from Don Valentine, Doug Leone and Alfred Lin | How the SpaceX and Citadel Deals Went Down | What Sequoia Specifically Looks for in Founders with J",
-      "url": "https://thetwentyminutevc.libsyn.com/20vc-inside-sequoias-investment-committee-lessons-from-don-valentine-doug-leone-and-alfred-lin-how-the-spacex-and-citadel-deals-went-down-what-sequoia-specifically-looks-for-in-founders-with-julien-bek",
-      "date": "Mon, 24 Aug 2026 07:07:00 +0000",
-      "summary": "Julien Bek is a Partner at Sequoia Capital, one of the most renowned venture firms in the world.\u00a0 At Sequoia, he has partnered with companies including Rillet, Tacto, and Auctor.\u00a0Before joining Sequoia, Julien spent five years at Accel, where he worked with companies including Miro, Melio, and BeReal.\u00a0He is also an angel investor in Revolut and Attio.   AGENDA:   06:35 \u2013 What did Julien only disco"
-    },
-    {
-      "podcast": "All-In",
-      "host": "Chamath/Jason/Sacks/Friedberg",
-      "title": "Mark Cuban on the AI Bubble: Who Actually Gets Wiped Out?",
-      "url": "https://allinchamathjason.libsyn.com/mark-cuban-on-the-ai-bubble-who-actually-gets-wiped-out",
-      "date": "Mon, 20 Jul 2026 18:51:00 +0000",
-      "summary": "(0:00) Bubble talk: Comparing today's AI market to the dot-com bubble   (7:50) AI's real-world limits: why enterprise AI is harder than expected   (16:38) Transitioning to an AI-First Workspace   (21:26) Health & AI: self-directed healthcare and biometric data   (24:30) Politics, wealth tax, and AI as a truth-seeking force   (35:12) Knicks & Sports Talk   Thanks to our partners for making this pos"
-    },
-    {
-      "podcast": "20VC",
-      "host": "Harry Stebbings",
-      "title": "20VC: Uber President on The Untold Uber Stories: Travis, China and Self-Driving | Why Autonomy Is Existential | How to Beat DoorDash to #1 in Food with Andrew MacDonald",
-      "url": "https://thetwentyminutevc.libsyn.com/20vc-uber-president-on-budgeting-ai-at-uber-how-ai-helps-and-hurts-uber-why-autonomy-is-existential-how-to-beat-doordash-to-1-in-food-the-untold-stories-of-travis-kalanick-dara-khosrowshahi-and-china-with-andrew-macdonald",
-      "date": "Mon, 17 Aug 2026 16:04:00 +0000",
-      "summary": "Andrew Macdonald (Mac) is the longest-serving employee at Uber. Today, he is the President and COO. No one on the planet has spent more time mastering ride-sharing than Mac. Uber now does 300M rides per week, has 200M users, and is one of the most recognised brands on the planet. Mac never does interviews and so this was a rare look behind the scenes at the Uber machine.\u00a0   AGENDA:   05:39 \u2013 How w"
-    },
-    {
-      "podcast": "20VC",
-      "host": "Harry Stebbings",
-      "title": "20VC: Will OpenRouter Sell for $10BN to Stripe? | Why Chinese Open Models Are Beating America\u2014and What Happens Next | Why Enterprises Are More Fearful of Anthropic and OpenAI Than China | Is the Routi",
-      "url": "https://thetwentyminutevc.libsyn.com/20vc-will-openrouter-sell-for-10bn-to-stripe-why-chinese-open-models-are-beating-americaand-what-happens-next-why-enterprises-are-more-fearful-of-anthropic-and-openai-than-china-is-the-routing-layer-becoming-a-commodity-with-alex-atallah",
-      "date": "Mon, 10 Aug 2026 07:07:00 +0000",
-      "summary": "Alex Atallah is the Founder and CEO @ OpenRouter, the unified interface for LLMs. The company has raised over $153M in funding, with the latest valuation pricing the company at $1.3BN. OpenRouter is reportedly in an acquisition process with Stripe for $10BN.\u00a0   AGENDA:   00:00 Is OpenRouter Selling to Stripe for $10 Billion?  04:05 What Did Alex Learn From Scaling OpenSea?  06:38 What Did OpenRout"
-    },
-    {
-      "podcast": "20VC",
-      "host": "Harry Stebbings",
-      "title": "20VC: The $100 Billion AI Assistant Race: Town vs Instinct vs GrokBot | We Spend $75K Per Engineer on AI Tools | Why the AI Assistant Market Is Not a Bubble & AI Assistants Will Replace Every App on Y",
-      "url": "https://thetwentyminutevc.libsyn.com/20vc-the-100-billion-ai-assistant-race-town-vs-instinct-vs-grokbot-we-spend-75k-per-engineer-on-ai-tools-why-the-ai-assistant-market-is-not-a-bubble-ai-assistants-will-replace-every-app-on-your-phone-with-jd-founder-of-town",
-      "date": "Mon, 07 Sep 2026 07:07:00 +0000",
-      "summary": "Jean-Denis \"JD\" Gr\u00e8ze is the Co-Founder and CEO of Town, the AI work assistant reportedly in talks to raise funding at a $1BN valuation. Before founding Town, JD spent seven years as CTO of Plaid. Before Plaid, he was Director of Engineering at Dropbox.\u00a0He is also a prolific angel investor backing companies including Modal, BaseTen, Merge and NexHealth.   AGENDA:   00:00 Why AI Assistants Are Sili"
-    },
-    {
-      "podcast": "20VC",
-      "host": "Harry Stebbings",
-      "title": "20VC: 70% of Neolabs Will Die | There Will be a $100BN US Open-Source Model | Data is a Trillion $ Market | Governments Cannot Regulate Models: It is Too Late | The Cyber Attacks to Come Will be Insan",
-      "url": "https://thetwentyminutevc.libsyn.com/20vc-70-of-neolabs-will-die-there-will-be-a-100bn-us-open-source-model-data-is-a-trillion-market-governments-cannot-regulate-models-it-is-too-late-the-cyber-attacks-to-come-will-be-insane-with-anastasios-angelopoulos-arena",
-      "date": "Mon, 03 Aug 2026 07:07:00 +0000",
-      "summary": "Anastasios Angelopoulos is the co-founder and CEO of Arena, the real-world evaluation platform that has become a leading referee of the global AI model race. Arena has raised $250 million, with the latest round valuing the company at $1.7BN.  Arena recently surpassed $100M ARR just eight months after launching its enterprise offering, powered by more than 30 million monthly users.   AGENDA:   00:0"
-    },
-    {
-      "podcast": "All-In",
-      "host": "Chamath/Jason/Sacks/Friedberg",
-      "title": "Chip Stocks Crash, $20B Fund Margin Called, Frontier Labs: SLOW DOWN AI, Mamdani's Grocery Stores",
-      "url": "https://allinchamathjason.libsyn.com/chip-stocks-crash-20b-fund-margin-called-frontier-labs-slow-down-ai-mamdanis-grocery-stores",
-      "date": "Fri, 31 Jul 2026 22:23:00 +0000",
-      "summary": "(0:00) Bestie intros   (1:19) Chip stocks crash, Leopold Aschenbrenner's $20B fund gets margin called   (20:20) China's advantage and green shoots for the US economy   (34:12) Frontier Labs say \"SLOW DOWN AI\"   (1:01:15) Why are frontier labs \"burning books\"?   (1:14:45) Socialism Corner: Mamdani's grocery stores and the \"Socialist Spectacle\"   (1:24:44) Science Corner: Understanding and mapping t"
-    },
-    {
-      "podcast": "All-In",
-      "host": "Chamath/Jason/Sacks/Friedberg",
-      "title": "The Fight Over Open Source AI, Anthropic's $1.5B Payout, NYC Socialists: Evictions = Violence?",
-      "url": "https://allinchamathjason.libsyn.com/the-fight-over-open-source-ai-anthropics-15b-payout-nyc-socialists-evictions-violence",
-      "date": "Fri, 24 Jul 2026 20:46:00 +0000",
-      "summary": "(0:00) Bestie intros!   (0:18) The fight to save open source AI: Kimi K3 panic, Anthropic/OpenAI regulatory capture   (27:38) Anthropic/OpenAI historic growth rates, China's long game   (48:29) Anthropic's $1.5B piracy settlement and the great IP theft hypocrisy   (1:07:12) Google and Tesla stocks tank on surging AI capex   (1:17:19) Socialism Corner: \"Evictions = Violence\" and the threat to priva"
-    },
-    {
-      "podcast": "All-In",
-      "host": "Chamath/Jason/Sacks/Friedberg",
-      "title": "Dario Defends Himself, Datacenter Panic, AI Doomer Trap, Senate Toss-Up",
-      "url": "https://allinchamathjason.libsyn.com/dario-defends-himself-datacenter-panic-ai-doomer-trap-senate-toss-up",
-      "date": "Fri, 21 Aug 2026 14:14:00 +0000",
-      "summary": "(00:00) Besties are back!   (00:13) Dario's two-part essay: regulatory capture, doomerism, and the data center backlash   (10:25) FINRA for AI vs. MPAA for AI: SROs, thinking tokens, and the \"DMV for AI\"   (30:12) Is an open source ban coming? Harnesses, FDI, jobs, and recursive self-improvement   (56:33) a16z under DOJ investigation over \"interlocking directorates\"   (1:01:15) Midterms: broken po"
-    },
-    {
-      "podcast": "All-In",
-      "host": "Chamath/Jason/Sacks/Friedberg",
-      "title": "Anthropic's $2T IPO, Zuck's AI Manifesto, Nvidia's $500B AI Bet, Grok's Comeback",
-      "url": "https://allinchamathjason.libsyn.com/anthropics-2t-ipo-zucks-ai-manifesto-nvidias-500b-ai-bet-groks-comeback",
-      "date": "Fri, 14 Aug 2026 20:11:00 +0000",
-      "summary": "(0:00) Gavin Baker joins the show!   (2:36) Anthropic IPO report: $2T valuation, $100B+ run rate, October listing   (27:32) Zuck's AI manifesto: What it means for Meta and frontier AI   (56:41) All-In Summit Speaker Announcements!   (58:13) Nvidia's $500B financing plan, how the AI market could fall apart   (1:14:29) NJ and Mamdani take on Amazon over subcontracted drivers   (1:27:32) Grok 4.6 lau"
-    },
-    {
-      "podcast": "All-In",
-      "host": "Chamath/Jason/Sacks/Friedberg",
-      "title": "AI Kills Everybody or Doomer Psyop? OpenAI's Math Breakthrough, Nike's $200B Collapse",
-      "url": "https://allinchamathjason.libsyn.com/ai-kills-everybody-or-doomer-psyop-openais-math-breakthrough-nikes-200b-collapse",
-      "date": "Fri, 11 Sep 2026 23:32:00 +0000",
-      "summary": "(0:00) Bestie intros!   (0:35) AI Doomsday: Valid concern or Doomer psyop?   (33:40) Steelmanning AI Doomsday scenarios and the impact on Anthropic's IPO   (58:45) OpenAI says it cracked a 200 year old math problem, but did it front-run users with their own data?   (1:19:55) Nike removed from S&P 100 after stock tanks 80%: What went wrong?   Follow the besties:   https://x.com/chamath   https://x."
+      "title": "20VC: Mistral CEO on Why Energy Is Not the Bottleneck to AI | Why OpenAI and Anthropic Will Come for Your Business | The Future of the Inference Market | Are Chinese Open-Source Models Truly Safe?",
+      "url": "https://thetwentyminutevc.libsyn.com/20vc-mistral-ceo-on-why-energy-is-not-the-bottleneck-to-ai-why-openai-and-anthropic-will-come-for-your-business-the-future-of-the-inference-market-are-chinese-open-source-models-truly-safe",
+      "date": "Mon, 09 Nov 2026 07:07:00 +0000",
+      "summary": "Arthur Mensch is the Co-Founder and CEO @ Mistral, the last remaining hope for frontier intelligence in Europe. Mistral has raised approximately $7.5BN, including debt, and reached a valuation above $24BN.\u00a0Previously a researcher at Google DeepMind, Arthur co-authored the landmark Chinchilla research, showing how smaller, better-trained AI models could outperform much larger rivals.   AGENDA:\u00a0   0"
     },
     {
       "podcast": "TBPN",
       "host": "John Coogan + Jordi Hays",
-      "title": "Washington Hones in on AI Safety, What Are AI Doomers Proposing | Diet TBPN",
-      "url": "https://share.transistor.fm/s/67d605b2",
-      "date": "Fri, 11 Sep 2026 16:40:02 -0700",
+      "title": "SpaceX\u2013Tesla Merger Talks End, Blue Origin Raises $10B+ at $140B, Meta\u2019s New App: IRL | Diet TBPN",
+      "url": "https://share.transistor.fm/s/383e4afc",
+      "date": "Mon, 07 Dec 2026 17:58:31 -0800",
+      "summary": "\n         Diet TBPN delivers the best of today\u2019s TBPN episode in 30 minutes. TBPN is a live tech talk show hosted by John Coogan and Jordi Hays, streaming weekdays 11\u20132 PT on X and YouTube, with each episode posted to podcast platforms right after. Described by The New York Times as \u201cSilicon Valley\u2019s newest obsession,\u201d the show has recently featured Mark Zuckerberg, Sam Altman, Mark Cuban, and Sat"
+    },
+    {
+      "podcast": "20VC",
+      "host": "Harry Stebbings",
+      "title": "20VC: Why OpenAI May Not Survive | Why No Good Engineer Wants to Work at Meta | The Elon Musk No One Gets to See | Bull Case & Bear Case for Data Centres in Space | Tesla Underpriced or Waymo Over-Pri",
+      "url": "https://thetwentyminutevc.libsyn.com/20vc-why-openai-may-not-survive-why-no-good-engineer-wants-to-work-at-spacex-the-elon-musk-no-one-gets-to-see-bull-case-bear-case-for-data-centres-in-space-tesla-underpriced-or-waymo-over-priced-with-steve-jurvetson",
+      "date": "Mon, 07 Dec 2026 16:17:00 +0000",
+      "summary": "Steve Jurvetson is an early investor in Tesla and SpaceX, backing two of the most consequential companies of our time.\u00a0One of Elon Musk's closest friends and longtime confidants, he has served on SpaceX's board since 2009 and sat on Tesla's board from 2009 to 2020, witnessing their transformation from ambitious startups into global giants.   AGENDA: \u00a0   04:00 Why Controlling Superintelligent AI Is"
+    },
+    {
+      "podcast": "TBPN",
+      "host": "John Coogan + Jordi Hays",
+      "title": "SpaceXSITesla on Hold, Blue Origin Raise, Letterboxd to NYT | Molly Cantillon, Sir Peter Beck, Ari Morcos, David Tuttle, Alex Mashrabov",
+      "url": "https://share.transistor.fm/s/5519bdc9",
+      "date": "Mon, 07 Dec 2026 13:35:34 -0800",
+      "summary": "\n         (00:55) - SpaceXSITesla on Hold \n (20:43) - Blue Origin Raise \n (26:30) - Letterboxd to NYT \n (35:15) - Meta's New App: IRL \n (49:23) - Eli Lilly's New Trial \n (55:10) - A24 Raises $400M \n (01:06:20) - Molly Cantillon discusses launching Caspian, an AI personal assistant that users text to complete real-world tasks, including making phone calls, scheduling appointments, and coordinating "
+    },
+    {
+      "podcast": "All-In",
+      "host": "Chamath/Jason/Sacks/Friedberg",
+      "title": "Anthropic S-1 Shocker, Greatest Business Ever? Google's $500B Wipeout, Midterm Predictions",
+      "url": "https://allinchamathjason.libsyn.com/anthropic-s-1-shocker-greatest-business-ever-googles-500b-wipeout-midterm-predictions",
+      "date": "Fri, 30 Oct 2026 21:44:00 +0000",
+      "summary": "(0:00) Bestie Intros   (3:22) Anthropic S-1 Breakdown: Greatest Business Ever?   (32:47) AI's Biggest Problem and Anthropic's Doomer Showdown   (1:01:57) Google Sheds $500B Market Cap in Worst Day Ever: What Went Wrong?   (1:14:17) Final Midterms Predictions and Scenarios   Follow the besties:   https://x.com/chamath   https://x.com/Jason   https://x.com/DavidSacks   https://x.com/friedberg   Foll"
+    },
+    {
+      "podcast": "All-In",
+      "host": "Chamath/Jason/Sacks/Friedberg",
+      "title": "Anthropic Goes Public, Nvidia in Crisis, Markets Tank, Open Source Crackdown?",
+      "url": "https://allinchamathjason.libsyn.com/anthropic-goes-public-nvidia-in-crisis-markets-tank-open-source-crackdown",
+      "date": "Fri, 20 Nov 2026 22:14:00 +0000",
+      "summary": "(0:00) Chamath's theory on 10 AI Megacorps that go \"Dirt to Application\"   (3:27) Anthropic goes public, how companies are handling AI disruption   (16:41) Bull/bear case for Anthropic and the market   (36:41) White House weighs new open source disclosure rule for Chinese models   (59:17) State of Nvidia: Tanking stock, talent crisis, legal issues, Jensen's future   Follow the besties:   https://x"
+    },
+    {
+      "podcast": "TBPN",
+      "host": "John Coogan + Jordi Hays",
+      "title": "TBPN Year in Review, Hallmark's Christmas Cruise, Timeline Reactions | Diet TBPN",
+      "url": "https://share.transistor.fm/s/df8ffad5",
+      "date": "Fri, 18 Dec 2026 14:52:22 -0800",
       "summary": "\n         Diet TBPN delivers the best of today\u2019s TBPN episode in 30 minutes. TBPN is a live tech talk show hosted by John Coogan and Jordi Hays, streaming weekdays 11\u20132 PT on X and YouTube, with each episode posted to podcast platforms right after. Described by The New York Times as \u201cSilicon Valley\u2019s newest obsession,\u201d the show has recently featured Mark Zuckerberg, Sam Altman, Mark Cuban, and Sat"
     },
     {
       "podcast": "TBPN",
       "host": "John Coogan + Jordi Hays",
-      "title": "Fruitfly Hard Takeoff, Washington on AI Risk, \ud835\udd4f Timeline Reactions | Thijs Simonian, Alex Heath & Guy Oseary, Mitesh Agrawal",
-      "url": "https://share.transistor.fm/s/e0816bdf",
-      "date": "Fri, 11 Sep 2026 13:26:45 -0700",
-      "summary": "\n         (01:54) - Washington on AI Risk \n (23:07) - \ud835\udd4f Timeline Reactions \n (34:23) - Fruitfly Hard Takeoff \n (41:07) - Thijs Simonian discusses his exploratory robotics work as an OpenAI intern, including connecting Codex to an inexpensive, open-source robotic arm that can plan, paint, monitor its progress, and improve through iteration. He highlights the potential for affordable robots to handl"
-    },
-    {
-      "podcast": "All-In",
-      "host": "Chamath/Jason/Sacks/Friedberg",
-      "title": "GPT-6 Hits AGI? Tech Euphoria 2.0, SF Mansion Shortage, NYC Bans AI in Schools & Venezuela Oil Deal",
-      "url": "https://allinchamathjason.libsyn.com/gpt-6-hits-agi-tech-euphoria-20-sf-mansion-shortage-nyc-bans-ai-in-schools-venezuela-oil-deal",
-      "date": "Fri, 04 Sep 2026 23:10:00 +0000",
-      "summary": "(0:00) Bestie intros: Happy 50th Chamath!   (1:17) OpenAI releases GPT-6 Astra: Have they reached AGI?   (19:01) All-In Summit: Scholarships available!   (19:56) Dwarkesh's Hugging Face hack article sparks a Bernie Sanders AI ban   (37:03) EAs, AI-brained influencers, and the conflicts of interest   (59:26) Mamdani bans AI in NYC schools K-8\u00a0   (1:18:58) US-Venezuela oil deal   \u00a0   The All-In Summ"
+      "title": "Season Finale, Year in Review, The Business of Christmas | Adeeb Shihadeh, Delian Asparouhov, Andrew Steele, Kip Mock",
+      "url": "https://share.transistor.fm/s/ddbb9869",
+      "date": "Fri, 18 Dec 2026 13:47:24 -0800",
+      "summary": "\n         (01:23) - TBPN Year in Review \n (10:16) - $89k Cruise to the North Pole \n (13:54) - Hallmark Christmas Cruise \n (19:46) - \ud835\udd4f Timeline Reactions \n (34:32) - Adeeb Shihadeh discusses his work as chief product officer at Comma AI, which develops aftermarket self-driving technology for hundreds of vehicle models. He outlines OpenPilot 1.0\u2019s end-to-end, human-data-driven approach, recent advan"
     },
     {
       "podcast": "TBPN",
       "host": "John Coogan + Jordi Hays",
-      "title": "Jobs Boom, Astra Reactions, Cybercab Roll Out, The Dyson Debate | Hunter Somerville, Bar Winkler, Bridgit Mendler, Carina Hong & Ken Ono",
-      "url": "https://share.transistor.fm/s/007570ec",
-      "date": "Fri, 04 Sep 2026 19:04:08 -0700",
-      "summary": "\n         (00:49) - Astra Reactions\n \n (21:43) - Jobs Report\n \n (41:20) - The Dyson Debate\n \n (51:17) - Cybercab Roll Out\n \n (58:00) - Hunter Somerville discusses his role as co-head of venture and growth equity at StepStone Group, where he invests across funds, direct deals, and secondary transactions. He examines the difficult fundraising environment for emerging managers, inflated valuations an"
+      "title": "Astra 6.3 Launch, Instinct vs Meta, Jared Sleeper's 2027 Outlook | Soren Monroe-Anderson & Jeff Miller, Jed Rosenzweig, Jared Sleeper, David Tearse, Michael Martocci",
+      "url": "https://share.transistor.fm/s/f3a21916",
+      "date": "Fri, 11 Dec 2026 14:18:19 -0800",
+      "summary": "\n         (00:39) - Astra 6.3 Launch \n (11:23) - Instinct Expands Beyond iMessage \n (23:51) - \ud835\udd4f Timeline Reactions \n (32:56) - Soren Monroe-Anderson & Jeff Miller. Soren Monroe, a leader at drone manufacturer Neros, discusses an international autonomous-drone competition in which teams optimized software on identical hardware to achieve the fastest lap. He highlights AI-assisted coding, reinforcem"
     },
     {
       "podcast": "TBPN",
       "host": "John Coogan + Jordi Hays",
-      "title": "Astra Reactions, Jobs Print, Cybercab Launch | Diet TBPN",
-      "url": "https://share.transistor.fm/s/e73e051c",
-      "date": "Fri, 04 Sep 2026 17:14:06 -0700",
+      "title": "OpenAI Launches GPT-6.3 Astra, Instinct Expands Beyond iMessage | Diet TBPN",
+      "url": "https://share.transistor.fm/s/4b896305",
+      "date": "Fri, 11 Dec 2026 13:57:15 -0800",
       "summary": "\n         Diet TBPN delivers the best of today\u2019s TBPN episode in 30 minutes. TBPN is a live tech talk show hosted by John Coogan and Jordi Hays, streaming weekdays 11\u20132 PT on X and YouTube, with each episode posted to podcast platforms right after. Described by The New York Times as \u201cSilicon Valley\u2019s newest obsession,\u201d the show has recently featured Mark Zuckerberg, Sam Altman, Mark Cuban, and Sat"
+    },
+    {
+      "podcast": "Invest Like the Best",
+      "host": "Patrick O'Shaughnessy",
+      "title": "Ramtin Naimi - The State of Venture - [Invest Like the Best, EP.499]",
+      "url": "https://colossus.com/episode/trillion-dollar-goalposts/",
+      "date": "Fri, 06 Nov 2026 09:00:00 -0000",
+      "summary": "\n         My guest today is  Ramtin Naimi , the founder of Abstract Ventures, back for our second conversation. Few people see as many companies as Ramtin and his firm, so this time we zoom in on what they\u2019re seeing right now. \n The question he keeps coming back to is whether this is 2019 or 2021: early in a run, or at the top of one. Hot rounds now come with a second, pricier tranche for the firm"
+    },
+    {
+      "podcast": "TBPN",
+      "host": "John Coogan + Jordi Hays",
+      "title": "US Sheds 6K Jobs, OpenAI Ads Hit $3B Run Rate, McLaren Sues Gordon Murray Automotive | Diet TBPN",
+      "url": "https://share.transistor.fm/s/984e6be6",
+      "date": "Fri, 04 Dec 2026 16:13:09 -0800",
+      "summary": "\n         Diet TBPN delivers the best of today\u2019s TBPN episode in 30 minutes. TBPN is a live tech talk show hosted by John Coogan and Jordi Hays, streaming weekdays 11\u20132 PT on X and YouTube, with each episode posted to podcast platforms right after. Described by The New York Times as \u201cSilicon Valley\u2019s newest obsession,\u201d the show has recently featured Mark Zuckerberg, Sam Altman, Mark Cuban, and Sat"
+    },
+    {
+      "podcast": "TBPN",
+      "host": "John Coogan + Jordi Hays",
+      "title": "Jobs Slip, Oscars Pay Cut, McLaren Sues | Ofir Ehrlich, Feross Aboukhadijeh, Kash Nathan, Mert Mumtaz",
+      "url": "https://share.transistor.fm/s/1d355d92",
+      "date": "Fri, 04 Dec 2026 13:28:42 -0800",
+      "summary": "\n         (00:49) - Jobs Slip \n (12:05) - \ud835\udd4f Timeline Reactions \n (18:15) - Oscars Pay Cut \n (25:35) - McLaren Sues \n (42:26) - \ud835\udd4f Timeline Reactions \n (52:19) - Ofir Ehrlich discusses Eon, the data infrastructure company he co-founded and leads as CEO. He explains how Eon helps enterprises securely protect, organize, and use historical data to train AI models, test agents in digital-twin environmen"
     }
   ]
 }

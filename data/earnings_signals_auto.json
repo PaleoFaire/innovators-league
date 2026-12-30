@@ -1,471 +1,289 @@
 {
-  "_meta": {
-    "generated_at": "2026-09-19 11:54:29 UTC",
-    "total_signals": 25,
-    "by_vertical": {
-      "space": 3,
-      "defense": 5,
-      "autonomy": 5,
-      "ai_compute": 7,
-      "humanoid": 2,
-      "quantum": 2,
-      "hypersonics": 1
-    },
-    "by_signal_type": {
-      "forward_guidance": 12,
-      "rd_investment": 6,
-      "capital_shift": 3,
-      "partnership": 3,
-      "supply_chain": 1
-    },
-    "by_significance": {
-      "high": 17,
-      "medium": 7,
-      "low": 1
-    },
-    "source": "llm_extraction"
+ "_meta": {
+  "checked_against_source": "2026-12-29",
+  "quotes": 25
+ },
+ "signals": [
+  {
+   "incumbent": "Lockheed Martin",
+   "ticker": "LMT",
+   "quarter": "2025-Q4",
+   "date": "2026-01-29",
+   "signal_type": "forward_guidance",
+   "target_vertical": "space",
+   "frontier_companies_mentioned": [],
+   "quote": "We're building an operable space-based interceptor that we wanna fly in space by 2028.",
+   "source_url": "https://www.fool.com/earnings/call-transcripts/2026/01/29/lockheed-martin-lmt-q4-2025-earnings-transcript/"
   },
-  "signals": [
-    {
-      "incumbent": "Lockheed Martin",
-      "ticker": "LMT",
-      "quarter": "2025-Q4",
-      "date": "2026-01-29",
-      "signal_type": "forward_guidance",
-      "target_vertical": "space",
-      "frontier_companies_mentioned": [],
-      "quote": "We're building an operable space-based interceptor that we wanna fly in space by 2028.",
-      "implications": [
-        "Active development of space-based defense systems",
-        "Concrete 2028 timeline for orbital interceptor deployment",
-        "Expansion into space-based missile defense capabilities"
-      ],
-      "significance": "high",
-      "sentiment": "bullish",
-      "source_url": "https://www.fool.com/earnings/call-transcripts/2026/01/29/lockheed-martin-lmt-q4-2025-earnings-transcript/"
-    },
-    {
-      "incumbent": "Lockheed Martin",
-      "ticker": "LMT",
-      "quarter": "2025-Q4",
-      "date": "2026-01-29",
-      "signal_type": "forward_guidance",
-      "target_vertical": "defense",
-      "frontier_companies_mentioned": [],
-      "quote": "We successfully used the shipboard laser system, Lockheed Martin's Helios, to knock an incoming UAV right out of the sky.",
-      "implications": [
-        "Operational validation of directed energy weapons",
-        "Proven capability against UAV threats",
-        "Advancement in laser-based defense systems"
-      ],
-      "significance": "high",
-      "sentiment": "bullish",
-      "source_url": "https://www.fool.com/earnings/call-transcripts/2026/01/29/lockheed-martin-lmt-q4-2025-earnings-transcript/"
-    },
-    {
-      "incumbent": "Lockheed Martin",
-      "ticker": "LMT",
-      "quarter": "2025-Q4",
-      "date": "2026-01-29",
-      "signal_type": "rd_investment",
-      "target_vertical": "defense",
-      "frontier_companies_mentioned": [],
-      "quote": "Capital and IRAD investment is expected to approach $5 billion in 2026.",
-      "implications": [
-        "Significant R&D spending commitment for 2026",
-        "Sustained internal investment in advanced technologies",
-        "Multi-billion dollar innovation funding pipeline"
-      ],
-      "significance": "high",
-      "sentiment": "bullish",
-      "source_url": "https://www.fool.com/earnings/call-transcripts/2026/01/29/lockheed-martin-lmt-q4-2025-earnings-transcript/"
-    },
-    {
-      "incumbent": "Northrop Grumman",
-      "ticker": "NOC",
-      "quarter": "2025-Q4",
-      "date": "2026-01-27",
-      "signal_type": "capital_shift",
-      "target_vertical": "defense",
-      "frontier_companies_mentioned": [],
-      "quote": "Since 2021, we have successfully doubled our production capacity for tactical solid rocket motors at our ABL facility in West Virginia and are now advancing efforts to further increase that capacity by another 50%.",
-      "implications": [
-        "Significant production scaling in rocket motor capacity",
-        "150% total capacity increase from 2021 baseline planned",
-        "Major capital allocation to tactical propulsion systems"
-      ],
-      "significance": "high",
-      "sentiment": "bullish",
-      "source_url": "https://www.benzinga.com/insights/news/26/01/50191849/northrop-grumman-q-2026-earnings-call-transcript"
-    },
-    {
-      "incumbent": "Northrop Grumman",
-      "ticker": "NOC",
-      "quarter": "2025-Q4",
-      "date": "2026-01-27",
-      "signal_type": "forward_guidance",
-      "target_vertical": "space",
-      "frontier_companies_mentioned": [],
-      "quote": "Space security or capabilities to protect space assets represent a tremendous growth opportunity for our company given our proven technology and experience in this domain.",
-      "implications": [
-        "Space security identified as key growth vertical",
-        "Existing technological capabilities positioned for expansion",
-        "Focus on space asset protection systems"
-      ],
-      "significance": "high",
-      "sentiment": "bullish",
-      "source_url": "https://www.benzinga.com/insights/news/26/01/50191849/northrop-grumman-q-2026-earnings-call-transcript"
-    },
-    {
-      "incumbent": "Boeing",
-      "ticker": "BA",
-      "quarter": "2025-Q4",
-      "date": "2026-01-27",
-      "signal_type": "forward_guidance",
-      "target_vertical": "autonomy",
-      "frontier_companies_mentioned": [],
-      "quote": "The US Navy's MQ-25 successfully completed its inaugural engine run, moving it closer to first flight.",
-      "implications": [
-        "MQ-25 autonomous refueling tanker progressing toward operational deployment",
-        "Boeing advancing military autonomy capabilities",
-        "Milestone achieved in Navy unmanned aerial vehicle program"
-      ],
-      "significance": "medium",
-      "sentiment": "bullish",
-      "source_url": "https://www.fool.com/earnings/call-transcripts/2026/01/27/boeing-ba-q4-2025-earnings-call-transcript/"
-    },
-    {
-      "incumbent": "NVIDIA Corporation",
-      "ticker": "NVDA",
-      "quarter": "2026-Q4",
-      "date": "2026-02-25",
-      "signal_type": "forward_guidance",
-      "target_vertical": "autonomy",
-      "frontier_companies_mentioned": [],
-      "quote": "Physical AI is here, having already contributed north of $6,000,000,000 in NVIDIA Corporation revenue in fiscal year 2026.",
-      "implications": [
-        "Physical AI (autonomy/robotics) represents significant revenue stream at $6B+",
-        "Validates commercial scaling of autonomy applications",
-        "NVIDIA positioning as infrastructure provider for physical AI market"
-      ],
-      "significance": "high",
-      "sentiment": "bullish",
-      "source_url": "https://www.fool.com/earnings/call-transcripts/2026/02/25/nvidia-nvda-q4-2026-earnings-call-transcript/"
-    },
-    {
-      "incumbent": "NVIDIA Corporation",
-      "ticker": "NVDA",
-      "quarter": "2026-Q4",
-      "date": "2026-02-25",
-      "signal_type": "forward_guidance",
-      "target_vertical": "ai_compute",
-      "frontier_companies_mentioned": [],
-      "quote": "Rubin will deliver improved resiliency and serviceability relative to Blackwell.",
-      "implications": [
-        "Next-generation Rubin architecture improvements announced",
-        "Focus on operational reliability for AI compute infrastructure",
-        "Product roadmap extending beyond current Blackwell generation"
-      ],
-      "significance": "medium",
-      "sentiment": "bullish",
-      "source_url": "https://www.fool.com/earnings/call-transcripts/2026/02/25/nvidia-nvda-q4-2026-earnings-call-transcript/"
-    },
-    {
-      "incumbent": "AMD",
-      "ticker": "AMD",
-      "quarter": "2025-Q4",
-      "date": "2026-02-03",
-      "signal_type": "partnership",
-      "target_vertical": "ai_compute",
-      "frontier_companies_mentioned": [
-        "OpenAI"
-      ],
-      "quote": "In addition to our multi-generation partnership with OpenAI to deploy six gigawatts of Instinct GPUs, we are in active discussions with other customers on at-scale multi-year deployments.",
-      "implications": [
-        "Major long-term AI compute partnership with OpenAI spanning multiple product generations",
-        "6 gigawatt scale deployment represents significant AI infrastructure commitment",
-        "Pipeline of additional large-scale customers signals growing AI compute demand"
-      ],
-      "significance": "high",
-      "sentiment": "bullish",
-      "source_url": "https://www.fool.com/earnings/call-transcripts/2026/02/03/amd-amd-q4-2025-earnings-call-transcript/"
-    },
-    {
-      "incumbent": "AMD",
-      "ticker": "AMD",
-      "quarter": "2025-Q4",
-      "date": "2026-02-03",
-      "signal_type": "forward_guidance",
-      "target_vertical": "ai_compute",
-      "frontier_companies_mentioned": [],
-      "quote": "With the MI350 series, we are entering the next phase of Instinct adoption.",
-      "implications": [
-        "Next-generation MI350 GPU series positioned to expand AI compute market share",
-        "Signals continued product roadmap execution in AI accelerator space"
-      ],
-      "significance": "medium",
-      "sentiment": "bullish",
-      "source_url": "https://www.fool.com/earnings/call-transcripts/2026/02/03/amd-amd-q4-2025-earnings-call-transcript/"
-    },
-    {
-      "incumbent": "Constellation Energy",
-      "ticker": "CEG",
-      "quarter": "2025-Q4",
-      "date": "2026-02-24",
-      "signal_type": "partnership",
-      "target_vertical": "ai_compute",
-      "frontier_companies_mentioned": [
-        "CyrusOne"
-      ],
-      "quote": "Constellation's subsidiary Calpine LLC signed a new 380-megawatt agreement with Dallas-based CyrusOne to connect and serve a new data center adjacent to the Freestone Energy Center in Freestone County, Texas.",
-      "implications": [
-        "Major power supply agreement for data center infrastructure",
-        "Direct connection between nuclear/energy assets and AI compute facilities",
-        "380MW capacity indicates hyperscale data center deployment"
-      ],
-      "significance": "high",
-      "sentiment": "bullish",
-      "source_url": "https://www.constellationenergy.com/news/2026/02/constellation-reports-fourth-quarter-and-full-year-2025-results.html"
-    },
-    {
-      "incumbent": "Tesla",
-      "ticker": "TSLA",
-      "quarter": "2025-Q4",
-      "date": "2026-01-28",
-      "signal_type": "capital_shift",
-      "target_vertical": "humanoid",
-      "frontier_companies_mentioned": [],
-      "quote": "We are going to take the Model S and X production space in our Fremont factory and convert that into an Optimus factory with a long-term goal of having a million units a year of Optimus robots.",
-      "implications": [
-        "Significant capital reallocation from automotive to humanoid robotics",
-        "Tesla targeting mass production scale for humanoid robots",
-        "Repurposing existing manufacturing capacity reduces capex requirements"
-      ],
-      "significance": "high",
-      "sentiment": "bullish",
-      "source_url": "https://www.fool.com/earnings/call-transcripts/2026/01/28/tesla-tsla-q4-2025-earnings-call-transcript/"
-    },
-    {
-      "incumbent": "Tesla",
-      "ticker": "TSLA",
-      "quarter": "2025-Q4",
-      "date": "2026-01-28",
-      "signal_type": "forward_guidance",
-      "target_vertical": "humanoid",
-      "frontier_companies_mentioned": [],
-      "quote": "We expect to start production in April.",
-      "implications": [
-        "Optimus humanoid robot production starting Q2 2026",
-        "Near-term commercialization timeline for humanoid robotics"
-      ],
-      "significance": "high",
-      "sentiment": "bullish",
-      "source_url": "https://www.fool.com/earnings/call-transcripts/2026/01/28/tesla-tsla-q4-2025-earnings-call-transcript/"
-    },
-    {
-      "incumbent": "Palantir Technologies",
-      "ticker": "PLTR",
-      "quarter": "2025-Q4",
-      "date": "2026-02-02",
-      "signal_type": "rd_investment",
-      "target_vertical": "autonomy",
-      "frontier_companies_mentioned": [],
-      "quote": "We completed a live-fire exercise with Maven coordinating with UAV assets through our new Maven Edge agent called MAGE.",
-      "implications": [
-        "Palantir developing edge AI agents for autonomous UAV coordination",
-        "Live-fire testing indicates advanced stage of Maven Edge deployment",
-        "MAGE platform enables real-time autonomous system orchestration"
-      ],
-      "significance": "high",
-      "sentiment": "bullish",
-      "source_url": "https://www.fool.com/earnings/call-transcripts/2026/02/02/palantir-pltr-q4-2025-earnings-call-transcript/"
-    },
-    {
-      "incumbent": "Palantir Technologies",
-      "ticker": "PLTR",
-      "quarter": "2025-Q4",
-      "date": "2026-02-02",
-      "signal_type": "rd_investment",
-      "target_vertical": "defense",
-      "frontier_companies_mentioned": [],
-      "quote": "Maven is also pushing to the edge. We completed a live-fire exercise with Maven coordinating with UAV assets through our new Maven Edge agent called MAGE.",
-      "implications": [
-        "Maven platform expanding into tactical edge environments",
-        "Live-fire validation demonstrates operational readiness for defense applications",
-        "Integration of AI coordination capabilities in contested environments"
-      ],
-      "significance": "high",
-      "sentiment": "bullish",
-      "source_url": "https://www.fool.com/earnings/call-transcripts/2026/02/02/palantir-pltr-q4-2025-earnings-call-transcript/"
-    },
-    {
-      "incumbent": "Lockheed Martin",
-      "ticker": "LMT",
-      "quarter": "2025-Q4",
-      "date": "2026-01-29",
-      "signal_type": "rd_investment",
-      "target_vertical": "autonomy",
-      "frontier_companies_mentioned": [],
-      "quote": "You don't need a pilot in there.",
-      "implications": [
-        "Optionally-piloted Black Hawk capability is now demonstrated, not theoretical.",
-        "Signal to Shield AI, Anduril, Red Cat: primes are going full autonomy in rotary-wing."
-      ],
-      "significance": "medium",
-      "sentiment": "bullish",
-      "source_url": "https://www.fool.com/earnings/call-transcripts/2026/01/29/lockheed-martin-lmt-q4-2025-earnings-transcript/"
-    },
-    {
-      "incumbent": "RTX",
-      "ticker": "RTX",
-      "quarter": "2025-Q4",
-      "date": "2026-01-27",
-      "signal_type": "forward_guidance",
-      "target_vertical": "defense",
-      "frontier_companies_mentioned": [],
-      "quote": "Other key awards in the quarter included over $900 million of classified bookings.",
-      "implications": [
-        "Classified portfolio continues to scale \u2014 signal that black-budget programs (Golden Dome, space, hypersonics) are funding at pace."
-      ],
-      "significance": "medium",
-      "sentiment": "bullish",
-      "source_url": "https://www.fool.com/earnings/call-transcripts/2026/01/27/rtx-rtx-q4-2025-earnings-call-transcript/"
-    },
-    {
-      "incumbent": "RTX",
-      "ticker": "RTX",
-      "quarter": "2025-Q4",
-      "date": "2026-01-27",
-      "signal_type": "rd_investment",
-      "target_vertical": "ai_compute",
-      "frontier_companies_mentioned": [],
-      "quote": "We've deployed our proprietary data analytics and AI tools across our factories.",
-      "implications": [
-        "Factory AI is table-stakes for primes; vendors of industrial AI (Palantir, C3, Cognite) likely beneficiaries."
-      ],
-      "significance": "low",
-      "sentiment": "neutral",
-      "source_url": "https://www.fool.com/earnings/call-transcripts/2026/01/27/rtx-rtx-q4-2025-earnings-call-transcript/"
-    },
-    {
-      "incumbent": "Palantir Technologies",
-      "ticker": "PLTR",
-      "quarter": "2025-Q4",
-      "date": "2026-02-02",
-      "signal_type": "forward_guidance",
-      "target_vertical": "ai_compute",
-      "frontier_companies_mentioned": [],
-      "quote": "AIP continues to fundamentally transform how quickly our customers realize value, collapsing the time from initial engagement to transformational impact.",
-      "implications": [
-        "Enterprise AI adoption timeline compressing \u2014 commercial tail-wind for AI platform players."
-      ],
-      "significance": "medium",
-      "sentiment": "bullish",
-      "source_url": "https://www.fool.com/earnings/call-transcripts/2026/02/02/palantir-pltr-q4-2025-earnings-call-transcript/"
-    },
-    {
-      "incumbent": "Rocket Lab",
-      "ticker": "RKLB",
-      "quarter": "2025-Q4",
-      "date": "2026-02-26",
-      "signal_type": "forward_guidance",
-      "target_vertical": "space",
-      "frontier_companies_mentioned": [],
-      "quote": "The priority will always be to bring a reliable rocket to market, even if it means taking a few extra months.",
-      "implications": [
-        "Neutron first launch slipping to Q4 2026 \u2014 rideshare / constellation customers must replan.",
-        "SpaceX medium-lift dominance extends through 2026."
-      ],
-      "significance": "high",
-      "sentiment": "bearish",
-      "source_url": "https://www.fool.com/earnings/call-transcripts/2026/02/26/rocket-lab-rklb-q4-2025-earnings-call-transcript/"
-    },
-    {
-      "incumbent": "IonQ",
-      "ticker": "IONQ",
-      "quarter": "2025-Q4",
-      "date": "2026-02-25",
-      "signal_type": "partnership",
-      "target_vertical": "quantum",
-      "frontier_companies_mentioned": [],
-      "quote": "In quantum networking, among numerous deployments we partnered with the U.S. Air Force Research Lab to achieve the first qubit-to-photon frequency conversion in a field-deployable system.",
-      "implications": [
-        "Field-deployable quantum networking is no longer lab-bench \u2014 DoD procurement pathway is open.",
-        "Pulls forward demand for quantum-safe crypto and entanglement-distribution startups."
-      ],
-      "significance": "high",
-      "sentiment": "bullish",
-      "source_url": "https://www.fool.com/earnings/call-transcripts/2026/02/25/ionq-ionq-q4-2025-earnings-call-transcript/"
-    },
-    {
-      "incumbent": "IonQ",
-      "ticker": "IONQ",
-      "quarter": "2025-Q4",
-      "date": "2026-02-25",
-      "signal_type": "supply_chain",
-      "target_vertical": "quantum",
-      "frontier_companies_mentioned": [
-        "SkyWater Technology"
-      ],
-      "quote": "By leveraging Skywater's unique expertise and pioneering quantum semiconductor scaling within secure, trusted environments, we will be positioned to accelerate manufacturability of IonQ, Inc.'s entire quantum platform roadmap.",
-      "implications": [
-        "IonQ acquiring a US-based Tier 1 foundry \u2014 vertical integration of quantum stack.",
-        "Secure/trusted fab capacity becomes a strategic lever; watch RigettiComputing and Atom Computing response."
-      ],
-      "significance": "high",
-      "sentiment": "bullish",
-      "source_url": "https://www.fool.com/earnings/call-transcripts/2026/02/25/ionq-ionq-q4-2025-earnings-call-transcript/"
-    },
-    {
-      "incumbent": "Kratos Defense",
-      "ticker": "KTOS",
-      "quarter": "2025-Q4",
-      "date": "2026-02-23",
-      "signal_type": "rd_investment",
-      "target_vertical": "hypersonics",
-      "frontier_companies_mentioned": [],
-      "quote": "Kratos has been selected by the Pentagon to develop highly maneuverable Mach 5+ hypersonic missiles including advancing in-flight steering and propulsion systems.",
-      "implications": [
-        "Kratos is now a prime on hypersonic propulsion \u2014 no longer just a target-drone shop.",
-        "Competitive pressure on Hermeus, Castelion, Venus Aerospace to show flight hardware."
-      ],
-      "significance": "high",
-      "sentiment": "bullish",
-      "source_url": "https://www.fool.com/earnings/call-transcripts/2026/02/23/kratos-ktos-q4-2025-earnings-call-transcript/"
-    },
-    {
-      "incumbent": "Kratos Defense",
-      "ticker": "KTOS",
-      "quarter": "2025-Q4",
-      "date": "2026-02-23",
-      "signal_type": "forward_guidance",
-      "target_vertical": "autonomy",
-      "frontier_companies_mentioned": [],
-      "quote": "The Marines are expected to field the first CCA. We will not let them down.",
-      "implications": [
-        "Collaborative Combat Aircraft program pulling into the field \u2014 Kratos Valkyrie has first-mover customer.",
-        "Watch Anduril Fury, GA-ASI Gambit to respond at Kratos price point."
-      ],
-      "significance": "medium",
-      "sentiment": "bullish",
-      "source_url": "https://www.fool.com/earnings/call-transcripts/2026/02/23/kratos-ktos-q4-2025-earnings-call-transcript/"
-    },
-    {
-      "incumbent": "Meta Platforms",
-      "ticker": "META",
-      "quarter": "2025-Q4",
-      "date": "2026-01-28",
-      "signal_type": "capital_shift",
-      "target_vertical": "ai_compute",
-      "frontier_companies_mentioned": [],
-      "quote": "We are now seeing a major AI acceleration.",
-      "implications": [
-        "Meta 2026 capex guided $115B-$135B \u2014 step function in data-center buildout.",
-        "Validates massive demand tail for power, cooling, networking, memory, and optical components."
-      ],
-      "significance": "high",
-      "sentiment": "bullish",
-      "source_url": "https://www.fool.com/earnings/call-transcripts/2026/01/28/meta-meta-q4-2025-earnings-call-transcript/"
-    }
-  ]
+  {
+   "incumbent": "Lockheed Martin",
+   "ticker": "LMT",
+   "quarter": "2025-Q4",
+   "date": "2026-01-29",
+   "signal_type": "forward_guidance",
+   "target_vertical": "defense",
+   "frontier_companies_mentioned": [],
+   "quote": "We successfully used the shipboard laser system, Lockheed Martin's Helios, to knock an incoming UAV right out of the sky.",
+   "source_url": "https://www.fool.com/earnings/call-transcripts/2026/01/29/lockheed-martin-lmt-q4-2025-earnings-transcript/"
+  },
+  {
+   "incumbent": "Lockheed Martin",
+   "ticker": "LMT",
+   "quarter": "2025-Q4",
+   "date": "2026-01-29",
+   "signal_type": "rd_investment",
+   "target_vertical": "defense",
+   "frontier_companies_mentioned": [],
+   "quote": "… with capital and independent research and development approaching $5 billion in 2026, which is a step function increase in internal investment.",
+   "source_url": "https://www.fool.com/earnings/call-transcripts/2026/01/29/lockheed-martin-lmt-q4-2025-earnings-transcript/"
+  },
+  {
+   "incumbent": "Northrop Grumman",
+   "ticker": "NOC",
+   "quarter": "2025-Q4",
+   "date": "2026-01-27",
+   "signal_type": "capital_shift",
+   "target_vertical": "defense",
+   "frontier_companies_mentioned": [],
+   "quote": "Since 2021, we have successfully doubled our production capacity for tactical solid rocket motors at our ABL facility in West Virginia and are now advancing efforts to further increase that capacity by another 50%.",
+   "source_url": "https://www.fool.com/earnings/call-transcripts/2026/01/27/northrop-grumman-noc-q4-2025-earnings-transcript/"
+  },
+  {
+   "incumbent": "Northrop Grumman",
+   "ticker": "NOC",
+   "quarter": "2025-Q4",
+   "date": "2026-01-27",
+   "signal_type": "forward_guidance",
+   "target_vertical": "space",
+   "frontier_companies_mentioned": [],
+   "quote": "Space security or capabilities to protect space assets represent a tremendous growth opportunity for our company given our proven technology and experience in this domain.",
+   "source_url": "https://www.fool.com/earnings/call-transcripts/2026/01/27/northrop-grumman-noc-q4-2025-earnings-transcript/"
+  },
+  {
+   "incumbent": "Boeing",
+   "ticker": "BA",
+   "quarter": "2025-Q4",
+   "date": "2026-01-27",
+   "signal_type": "forward_guidance",
+   "target_vertical": "autonomy",
+   "frontier_companies_mentioned": [],
+   "quote": "The US Navy's MQ-25 successfully completed its inaugural engine run, moving it closer to first flight.",
+   "source_url": "https://www.fool.com/earnings/call-transcripts/2026/01/27/boeing-ba-q4-2025-earnings-call-transcript/"
+  },
+  {
+   "incumbent": "NVIDIA Corporation",
+   "ticker": "NVDA",
+   "quarter": "2026-Q4",
+   "date": "2026-02-25",
+   "signal_type": "forward_guidance",
+   "target_vertical": "autonomy",
+   "frontier_companies_mentioned": [],
+   "quote": "Physical AI is here, having already contributed north of $6,000,000,000 in NVIDIA Corporation revenue in fiscal year 2026.",
+   "source_url": "https://www.fool.com/earnings/call-transcripts/2026/02/25/nvidia-nvda-q4-2026-earnings-call-transcript/"
+  },
+  {
+   "incumbent": "NVIDIA Corporation",
+   "ticker": "NVDA",
+   "quarter": "2026-Q4",
+   "date": "2026-02-25",
+   "signal_type": "forward_guidance",
+   "target_vertical": "ai_compute",
+   "frontier_companies_mentioned": [],
+   "quote": "Rubin will deliver improved resiliency and serviceability relative to Blackwell.",
+   "source_url": "https://www.fool.com/earnings/call-transcripts/2026/02/25/nvidia-nvda-q4-2026-earnings-call-transcript/"
+  },
+  {
+   "incumbent": "AMD",
+   "ticker": "AMD",
+   "quarter": "2025-Q4",
+   "date": "2026-02-03",
+   "signal_type": "partnership",
+   "target_vertical": "ai_compute",
+   "frontier_companies_mentioned": [
+    "OpenAI"
+   ],
+   "quote": "In addition to our multi-generation partnership with OpenAI to deploy six gigawatts of Instinct GPUs, we are in active discussions with other customers on at-scale multi-year deployments.",
+   "source_url": "https://www.fool.com/earnings/call-transcripts/2026/02/03/amd-amd-q4-2025-earnings-call-transcript/"
+  },
+  {
+   "incumbent": "AMD",
+   "ticker": "AMD",
+   "quarter": "2025-Q4",
+   "date": "2026-02-03",
+   "signal_type": "forward_guidance",
+   "target_vertical": "ai_compute",
+   "frontier_companies_mentioned": [],
+   "quote": "With the MI350 series, we are entering the next phase of Instinct adoption.",
+   "source_url": "https://www.fool.com/earnings/call-transcripts/2026/02/03/amd-amd-q4-2025-earnings-call-transcript/"
+  },
+  {
+   "incumbent": "Constellation Energy",
+   "ticker": "CEG",
+   "quarter": "2025-Q4",
+   "date": "2026-02-24",
+   "signal_type": "partnership",
+   "target_vertical": "ai_compute",
+   "frontier_companies_mentioned": [
+    "CyrusOne"
+   ],
+   "quote": "Our subsidiary Calpine LLC signed a new 380-megawatt (MW) agreement with Dallas-based CyrusOne, a leading global data center developer and operator, to connect and serve a new data center adjacent to the Freestone Energy Center, in Freestone County, Texas.",
+   "source_url": "https://www.constellationenergy.com/news/2026/02/constellation-reports-fourth-quarter-and-full-year-2025-results.html"
+  },
+  {
+   "incumbent": "Tesla",
+   "ticker": "TSLA",
+   "quarter": "2025-Q4",
+   "date": "2026-01-28",
+   "signal_type": "capital_shift",
+   "target_vertical": "humanoid",
+   "frontier_companies_mentioned": [],
+   "quote": "We are going to take the Model S and X production space in our Fremont factory and convert that into an Optimus factory with a long-term goal of having a million units a year of Optimus robots.",
+   "source_url": "https://www.fool.com/earnings/call-transcripts/2026/01/28/tesla-tsla-q4-2025-earnings-call-transcript/"
+  },
+  {
+   "incumbent": "Tesla",
+   "ticker": "TSLA",
+   "quarter": "2025-Q4",
+   "date": "2026-01-28",
+   "signal_type": "forward_guidance",
+   "target_vertical": "humanoid",
+   "frontier_companies_mentioned": [],
+   "quote": "We expect to start production in April.",
+   "source_url": "https://www.fool.com/earnings/call-transcripts/2026/01/28/tesla-tsla-q4-2025-earnings-call-transcript/"
+  },
+  {
+   "incumbent": "Palantir Technologies",
+   "ticker": "PLTR",
+   "quarter": "2025-Q4",
+   "date": "2026-02-02",
+   "signal_type": "rd_investment",
+   "target_vertical": "autonomy",
+   "frontier_companies_mentioned": [],
+   "quote": "We completed a live-fire exercise with Maven coordinating with UAV assets through our new Maven Edge agent called MAGE.",
+   "source_url": "https://www.fool.com/earnings/call-transcripts/2026/02/02/palantir-pltr-q4-2025-earnings-call-transcript/"
+  },
+  {
+   "incumbent": "Palantir Technologies",
+   "ticker": "PLTR",
+   "quarter": "2025-Q4",
+   "date": "2026-02-02",
+   "signal_type": "rd_investment",
+   "target_vertical": "defense",
+   "frontier_companies_mentioned": [],
+   "quote": "Maven is also pushing to the edge. We completed a live-fire exercise with Maven coordinating with UAV assets through our new Maven Edge agent called MAGE.",
+   "source_url": "https://www.fool.com/earnings/call-transcripts/2026/02/02/palantir-pltr-q4-2025-earnings-call-transcript/"
+  },
+  {
+   "incumbent": "Lockheed Martin",
+   "ticker": "LMT",
+   "quarter": "2025-Q4",
+   "date": "2026-01-29",
+   "signal_type": "rd_investment",
+   "target_vertical": "autonomy",
+   "frontier_companies_mentioned": [],
+   "quote": "You don't need a pilot in there.",
+   "source_url": "https://www.fool.com/earnings/call-transcripts/2026/01/29/lockheed-martin-lmt-q4-2025-earnings-transcript/"
+  },
+  {
+   "incumbent": "RTX",
+   "ticker": "RTX",
+   "quarter": "2025-Q4",
+   "date": "2026-01-27",
+   "signal_type": "forward_guidance",
+   "target_vertical": "defense",
+   "frontier_companies_mentioned": [],
+   "quote": "Other key awards in the quarter included over $900 million of classified bookings.",
+   "source_url": "https://www.fool.com/earnings/call-transcripts/2026/01/27/rtx-rtx-q4-2025-earnings-call-transcript/"
+  },
+  {
+   "incumbent": "RTX",
+   "ticker": "RTX",
+   "quarter": "2025-Q4",
+   "date": "2026-01-27",
+   "signal_type": "rd_investment",
+   "target_vertical": "ai_compute",
+   "frontier_companies_mentioned": [],
+   "quote": "We're also continuing to deploy our proprietary data analytics and AI tools across our factories to monitor daily key performance indicators, identify bottlenecks to reduce work in process, and track equipment health and performance.",
+   "source_url": "https://www.fool.com/earnings/call-transcripts/2026/01/27/rtx-rtx-q4-2025-earnings-call-transcript/"
+  },
+  {
+   "incumbent": "Palantir Technologies",
+   "ticker": "PLTR",
+   "quarter": "2025-Q4",
+   "date": "2026-02-02",
+   "signal_type": "forward_guidance",
+   "target_vertical": "ai_compute",
+   "frontier_companies_mentioned": [],
+   "quote": "AIP continues to fundamentally transform how quickly our customers realize value, collapsing the time from initial engagement to transformational impact.",
+   "source_url": "https://www.fool.com/earnings/call-transcripts/2026/02/02/palantir-pltr-q4-2025-earnings-call-transcript/"
+  },
+  {
+   "incumbent": "Rocket Lab",
+   "ticker": "RKLB",
+   "quarter": "2025-Q4",
+   "date": "2026-02-26",
+   "signal_type": "forward_guidance",
+   "target_vertical": "space",
+   "frontier_companies_mentioned": [],
+   "quote": "The priority will always be to bring a reliable rocket to market, even if it means taking a few extra months.",
+   "source_url": "https://www.fool.com/earnings/call-transcripts/2026/02/26/rocket-lab-rklb-q4-2025-earnings-call-transcript/"
+  },
+  {
+   "incumbent": "IonQ",
+   "ticker": "IONQ",
+   "quarter": "2025-Q4",
+   "date": "2026-02-25",
+   "signal_type": "partnership",
+   "target_vertical": "quantum",
+   "frontier_companies_mentioned": [],
+   "quote": "In quantum networking, among numerous deployments we partnered with the U.S. Air Force Research Lab to achieve the first qubit-to-photon frequency conversion in a field-deployable system.",
+   "source_url": "https://www.fool.com/earnings/call-transcripts/2026/02/25/ionq-ionq-q4-2025-earnings-call-transcript/"
+  },
+  {
+   "incumbent": "IonQ",
+   "ticker": "IONQ",
+   "quarter": "2025-Q4",
+   "date": "2026-02-25",
+   "signal_type": "supply_chain",
+   "target_vertical": "quantum",
+   "frontier_companies_mentioned": [
+    "SkyWater Technology"
+   ],
+   "quote": "By leveraging Skywater's unique expertise and pioneering quantum semiconductor scaling within secure, trusted environments, we will be positioned to accelerate manufacturability of IonQ, Inc.'s entire quantum platform roadmap.",
+   "source_url": "https://www.fool.com/earnings/call-transcripts/2026/02/25/ionq-ionq-q4-2025-earnings-call-transcript/"
+  },
+  {
+   "incumbent": "Kratos Defense",
+   "ticker": "KTOS",
+   "quarter": "2025-Q4",
+   "date": "2026-02-23",
+   "signal_type": "rd_investment",
+   "target_vertical": "hypersonics",
+   "frontier_companies_mentioned": [],
+   "quote": "Kratos has been selected by the Pentagon to develop highly maneuverable Mach 5+ hypersonic missiles including advancing in-flight steering and propulsion systems.",
+   "source_url": "https://www.fool.com/earnings/call-transcripts/2026/02/23/kratos-ktos-q4-2025-earnings-call-transcript/"
+  },
+  {
+   "incumbent": "Kratos Defense",
+   "ticker": "KTOS",
+   "quarter": "2025-Q4",
+   "date": "2026-02-23",
+   "signal_type": "forward_guidance",
+   "target_vertical": "autonomy",
+   "frontier_companies_mentioned": [],
+   "quote": "The Marines are expected to field the first CCA. We will not let them down.",
+   "source_url": "https://www.fool.com/earnings/call-transcripts/2026/02/23/kratos-ktos-q4-2025-earnings-call-transcript/"
+  },
+  {
+   "incumbent": "Meta Platforms",
+   "ticker": "META",
+   "quarter": "2025-Q4",
+   "date": "2026-01-28",
+   "signal_type": "capital_shift",
+   "target_vertical": "ai_compute",
+   "frontier_companies_mentioned": [],
+   "quote": "We are now seeing a major AI acceleration.",
+   "source_url": "https://www.fool.com/earnings/call-transcripts/2026/01/28/meta-meta-q4-2025-earnings-call-transcript/"
+  }
+ ]
 }

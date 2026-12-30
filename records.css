@@ -1,0 +1,79 @@
+/* Tables and cards of government records, shared by the government, regulatory and jobs pages (records.js) */
+.fedreg-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 0.75rem;
+}
+.fedreg-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 10px;
+    padding: 1rem;
+    transition: border-color 0.2s;
+}
+.fedreg-card:hover {
+    border-color: rgba(59,130,246,0.25);
+}
+.fedreg-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+.fedreg-type-badge {
+    font-size: 0.6rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 2px 6px;
+    border-radius: 3px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+.fedreg-type-rule { background: rgba(239,68,68,0.15); color: #f87171; }
+.fedreg-type-proposed { background: rgba(245,158,11,0.15); color: #fbbf24; }
+.fedreg-type-notice { background: rgba(59,130,246,0.15); color: var(--color-fusion); }
+.fedreg-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.fedreg-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.4);
+}
+.fedreg-date {
+    font-weight: 500;
+}
+.fedreg-tags { margin-top: 0.5rem; display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.fedreg-tag { font-size: 0.72rem; padding: 0.2rem 0.55rem; border-radius: 10px; color: rgba(255,255,255,0.75); background: rgba(255,255,255,0.06); }
+@media (max-width: 768px) { .fedreg-grid { grid-template-columns: 1fr; } }
+
+.leaderboard-table-wrap { border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); }
+.leaderboard-table { width: 100%; border-collapse: collapse; min-width: 720px; }
+.leaderboard-table th { padding: 0.8rem 1rem; text-align: left; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); background: rgba(255,255,255,0.02); border-bottom: 1px solid rgba(255,255,255,0.08); white-space: nowrap; }
+.leaderboard-table td { padding: 0.75rem 1rem; font-size: 0.88rem; line-height: 1.45; color: var(--text-secondary); vertical-align: top; }
+.leaderboard-table tbody tr { border-bottom: 1px solid rgba(255,255,255,0.05); }
+.leaderboard-table tbody tr:hover { background: rgba(255,107,44,0.04); }
+.gov-table td:first-child { font-weight: 600; color: var(--text-primary); }
+.gov-company { color: var(--text-primary); text-decoration: none; }
+.gov-company:hover, .gov-source:hover { text-decoration: underline; }
+.gov-source { color: var(--accent); text-decoration: none; }
+.gov-money { font-weight: 700; color: var(--text-primary); white-space: nowrap; }
+.gov-table .gov-small { font-size: 0.82rem; max-width: 380px; }
+.gov-table .gov-short { white-space: nowrap; }
+.gov-from { display: block; font-size: 0.75rem; color: rgba(255,255,255,0.55); }
+.gov-search { width: 100%; max-width: 420px; margin-bottom: 1rem; padding: 0.7rem 0.9rem; font-size: 0.9rem; color: #fff; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.14); border-radius: 8px; }
+.gov-more { margin-top: 1rem; padding: 0.6rem 1.1rem; font-size: 0.85rem; font-weight: 600; color: #fff; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 8px; cursor: pointer; }
+.gov-more:hover { border-color: var(--accent); }
+.fedreg-summary { margin: 0.5rem 0 0; font-size: 0.82rem; line-height: 1.5; color: rgba(255,255,255,0.65); }

@@ -21,30 +21,6 @@ ROOT = Path(__file__).resolve().parent.parent
 STOCKS_PATH = ROOT / "data" / "stocks_raw.json"
 OUT_PATH = ROOT / "data" / "public_multiples_auto.json"
 
-# Sector mapping mirrors fetch_stocks.py for consistency
-SECTOR_MAP = {
-    "PLTR": "ai", "RKLB": "space", "JOBY": "evtol", "ACHR": "evtol",
-    "PL": "space", "LUNR": "space", "ASTS": "space", "SATL": "space",
-    "LLAP": "space", "OKLO": "nuclear", "QS": "battery",
-    "IONQ": "quantum", "RGTI": "quantum", "QBTS": "quantum",
-    "RXRX": "biotech", "TEM": "biotech", "RIVN": "ev",
-    "ALAB": "chips", "NVDA": "chips", "AMD": "chips", "TSLA": "ev",
-    "AUR": "autonomy", "DOBT": "space", "FREY": "battery", "LNZA": "climate",
-    "NNE": "nuclear", "SMR": "nuclear", "SLDP": "battery", "EVTL": "evtol",
-    "ASTR": "space", "ASRHF": "space", "DRSHF": "defense",
-    "ONT.L": "biotech", "277810.KQ": "robotics",
-    "IDEAFORGE.NS": "defense", "9348.T": "space",
-}
-
-SECTOR_LABELS = {
-    "ai": "AI & Compute", "space": "Space & Aerospace", "evtol": "Advanced Air Mobility",
-    "nuclear": "Nuclear Energy", "battery": "Energy Storage", "quantum": "Quantum Computing",
-    "biotech": "Biotech & Health", "ev": "Electric Vehicles", "chips": "Semiconductors",
-    "autonomy": "Autonomous Driving", "climate": "Climate & Bio-Manufacturing",
-    "robotics": "Robotics", "defense": "Defense & Dual-use",
-}
-
-
 def percentile(values, q):
     """q in [0, 100]. Returns None if values is empty."""
     if not values:
@@ -82,12 +58,12 @@ def main():
     by_sector = {}
 
     for ticker, s in stocks.items():
-        sector = SECTOR_MAP.get(ticker, "other")
+        sector = s.get("sector") or "Other"
         row = {
             "ticker": ticker,
             "company": s.get("company"),
             "sector": sector,
-            "sectorLabel": SECTOR_LABELS.get(sector, sector.title()),
+            "sectorLabel": sector,
             "price": s.get("price"),
             "marketCap": s.get("marketCap"),
             "marketCapRaw": s.get("marketCapRaw"),
@@ -125,7 +101,7 @@ def main():
 
         sector_stats.append({
             "sector": sector,
-            "sectorLabel": SECTOR_LABELS.get(sector, sector.title()),
+            "sectorLabel": sector,
             "n": len(sector_rows),
             "tickers": [r["ticker"] for r in sector_rows],
             "priceToSales": {

@@ -53,7 +53,7 @@ jobs:
             python3 scripts/fetch_vc_portfolio_watcher.py --max-resolve 80
           fi
 
-      - name: Rebuild the discovery queue members see
+      - name: Rebuild the discovery queue for the weekly review
         run: python3 scripts/build_discovery_queue.py || true
 
       - name: Configure Git
@@ -66,7 +66,7 @@ jobs:
           FILES="data/vc_portfolio_snapshots.json data/vc_portfolio_watch_auto.json \
                  data/vc_portfolio_watch_auto.js data/vc_portfolio_review_queue.json \
                  data/vc_portfolio_changes.json data/vc_portfolio_investor_backfill.json \
-                 data/discovery_queue_auto.json data/discovery_queue_auto.js"
+                 data/discovery_queue_auto.json"
           for attempt in 1 2 3 4 5; do
             git stash --include-untracked 2>/dev/null || true
             git pull --rebase origin main || git rebase --abort 2>/dev/null || true

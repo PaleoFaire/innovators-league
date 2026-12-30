@@ -6,7 +6,7 @@
     <!-- ─── Open Graph / Twitter / Canonical (auto-managed) ─── -->
     <link rel="canonical" href="https://paleofaire.github.io/innovators-league/">
     <meta property="og:title" content="ROS Innovators League · Frontier-tech intelligence">
-    <meta property="og:description" content="1,400+ frontier-tech companies across defense, space, nuclear, robotics and biotech, tracked daily. Search a company, see what changed this week, or go deep on a sector.">
+    <meta property="og:description" content="1,500+ frontier-tech companies across defense, space, nuclear, robotics and biotech, tracked daily. Search a company, see what changed this week, or go deep on a sector.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://paleofaire.github.io/innovators-league/">
     <meta property="og:site_name" content="ROS Innovators League">
@@ -15,25 +15,25 @@
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="ROS Innovators League · Frontier-tech intelligence">
-    <meta name="twitter:description" content="1,400+ frontier-tech companies across defense, space, nuclear, robotics and biotech, tracked daily. Search a company, see what changed this week, or go deep on a sector.">
+    <meta name="twitter:description" content="1,500+ frontier-tech companies across defense, space, nuclear, robotics and biotech, tracked daily. Search a company, see what changed this week, or go deep on a sector.">
     <meta name="twitter:image" content="https://paleofaire.github.io/innovators-league/og-default.png">
     <meta name="twitter:site" content="@rationalopt">
-    <meta name="twitter:creator" content="@stephenmcb">
+    <meta name="twitter:creator" content="@DisruptionHedge">
     <!-- ─── /Open Graph / Twitter / Canonical ─── -->
 
     <title>ROS Innovators League · Frontier-tech intelligence</title>
-    <meta name="description" content="1,400+ frontier-tech companies across defense, space, nuclear, robotics and biotech, tracked daily. Search a company, see what changed this week, or go deep on a sector.">
+    <meta name="description" content="1,500+ frontier-tech companies across defense, space, nuclear, robotics and biotech, tracked daily. Search a company, see what changed this week, or go deep on a sector.">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="alternate" type="application/rss+xml" title="What changed · ROS Innovators League" href="data/feeds/changes.xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20260501">
+    <link rel="stylesheet" href="styles.css?v=20261230b">
     <script src="config.js?v=20261015"></script>
     <script src="analytics.js?v=20260501"></script>
     <link rel="stylesheet" href="css/_tokens.css?v=20260501" />
     <link rel="stylesheet" href="css/_components.css?v=20260501" />
-    <script src="structured-data.js?v=20260822" defer></script>
+    <script src="structured-data.js?v=20261230b" defer></script>
     <script>
     /* Homepage v2 (15 Oct 2026): the sections that used to stack on this page
        now live on companies.html (database, map) and lab.html (the research
@@ -42,13 +42,13 @@
       var map = {
         'companies': 'companies.html', 'discovery-hub': 'companies.html#discovery-hub', 'map': 'companies.html#discovery-hub',
         'innovator-scores': 'lab.html#innovator-scores', 'leaderboard': 'lab.html#leaderboard',
-        'growth-signals': 'lab.html#growth-signals', 'momentum': 'lab.html#momentum',
+        'growth-signals': 'wire.html', 'momentum': 'investor-intelligence.html#money-section',
         'thesis-collision': 'lab.html#thesis-collision', 'network-graph': 'lab.html#network-graph',
-        'competitive-battlefield': 'lab.html#competitive-battlefield', 'patent-intel': 'lab.html#patent-intel',
+        'competitive-battlefield': 'lab.html#competitive-battlefield', 'patent-intel': 'lab.html',
         'trl-rankings': 'lab.html#trl-rankings', 'portfolio-builder': 'lab.html#portfolio-builder',
-        'pro-watchlist': 'lab.html#pro-watchlist', 'historical-tracking': 'lab.html#historical-tracking',
+        'pro-watchlist': 'lab.html#pro-watchlist', 'historical-tracking': 'lab.html',
         'request-for-startups': 'lab.html#request-for-startups', 'events': 'lab.html#events',
-        'mafia-explorer': 'jobs.html#founder-dna', 'private-community': 'https://www.rationaloptimistsociety.com',
+        'mafia-explorer': 'jobs.html#mafia-explorer', 'private-community': 'https://www.rationaloptimistsociety.com',
         'weekly-movers': '#today', 'wire-strip': '#today', 'weekly-changelog-teaser': 'changes.html'
       };
       var h = (location.hash || '').slice(1);
@@ -83,15 +83,19 @@
                         <span class="nav-panel-desc">Every company on a world map, coloured by sector.</span>
                         <span class="nav-panel-count" data-count="countries" data-count-label="countries"></span>
                     </a>
+                    <a class="nav-panel-item" href="regions.html" data-nav-id="regions">
+                        <span class="nav-panel-name">Totals for any region</span>
+                        <span class="nav-panel-desc">Draw an area or pick a cluster: its companies, money raised, open roles and contracts.</span>
+                    </a>
                     <a class="nav-panel-item" href="compare.html" data-nav-id="compare">
                         <span class="nav-panel-name">Compare companies</span>
-                        <span class="nav-panel-desc">Side by side on funding, stage, signals and customers.</span>
+                        <span class="nav-panel-desc">Side by side on funding, stage, hiring and customers.</span>
                     </a>
                     <a class="nav-panel-item" href="customers.html" data-nav-id="customers">
-                        <span class="nav-panel-name">Customers</span>
-                        <span class="nav-panel-desc">Who buys from the companies we track: government and commercial.</span>
+                        <span class="nav-panel-name">Who is buying</span>
+                        <span class="nav-panel-desc">The federal agencies that buy from these companies, and how much.</span>
                     </a>
-                    <div class="nav-panel-foot"><a href="lab.html">Research lab</a> &mdash; the Frontier Index, network graph, portfolio builder and ten more quantitative tools.</div>
+                    <div class="nav-panel-foot"><a href="lab.html">Research lab</a> &mdash; the Frontier Index, network graph, portfolio builder and six more tools.</div>
                 </div>
             </div>
             <div class="nav-group" data-nav-group="new">
@@ -100,7 +104,7 @@
                     <div class="nav-panel-head">What&rsquo;s New</div>
                     <a class="nav-panel-item" href="wire.html" data-nav-id="wire">
                         <span class="nav-panel-name">The Wire</span>
-                        <span class="nav-panel-desc">Every change across the database, newest first: rounds, filings, contracts, launches.</span>
+                        <span class="nav-panel-desc">Every dated record, newest first: rounds, share sales, contracts, trials, launches.</span>
                         <span class="nav-panel-count" data-count="wire_events_week" data-count-label="this week"></span>
                     </a>
                     <a class="nav-panel-item" href="rounds.html" data-nav-id="rounds">
@@ -110,17 +114,13 @@
                     </a>
                     <a class="nav-panel-item" href="radar.html" data-nav-id="radar">
                         <span class="nav-panel-name">Radar</span>
-                        <span class="nav-panel-desc">SEC Form D filings matched to tracked companies: size and subscription progress.</span>
+                        <span class="nav-panel-desc">Share sales our companies report to the SEC, often before they announce them.</span>
                         <span class="nav-panel-count" data-count="radar_30d" data-count-label="filings, 30 days"></span>
                     </a>
                     <a class="nav-panel-item" href="changes.html" data-nav-id="changes">
                         <span class="nav-panel-name">This week&rsquo;s changes</span>
                         <span class="nav-panel-desc">The weekly changelog: companies added, status, funding and valuation moves.</span>
                         <span class="nav-panel-count" data-count="changelog_added" data-count-label="added"></span>
-                    </a>
-                    <a class="nav-panel-item" href="brief.html" data-nav-id="brief">
-                        <span class="nav-panel-name">Frontier Daily</span>
-                        <span class="nav-panel-desc">Today&rsquo;s most important news and activity in one brief.</span>
                     </a>
                 </div>
             </div>
@@ -130,7 +130,7 @@
                     <div class="nav-panel-head">Sectors &amp; Theses</div>
                     <a class="nav-panel-item" href="sectors.html" data-nav-id="sectors">
                         <span class="nav-panel-name">All sectors</span>
-                        <span class="nav-panel-desc">Every sector mapped: momentum, top companies and theses.</span>
+                        <span class="nav-panel-desc">Every sector: its companies, the money going in and the theses.</span>
                         <span class="nav-panel-count" data-count="sectors" data-count-label="sectors"></span>
                     </a>
                     <a class="nav-panel-item" href="defense.html" data-nav-id="defense">
@@ -148,6 +148,11 @@
                     <a class="nav-panel-item" href="reindustrialize.html" data-nav-id="reindustrialize">
                         <span class="nav-panel-name">Reindustrialize</span>
                         <span class="nav-panel-desc">The companies rebuilding America&rsquo;s industrial base.</span>
+                    </a>
+                    <a class="nav-panel-item" href="spacex-alumni.html" data-nav-id="spacex-alumni">
+                        <span class="nav-panel-name">SpaceX alumni</span>
+                        <span class="nav-panel-desc">Companies started by people who worked at SpaceX, and what each founder did there.</span>
+                        <span class="nav-panel-count" data-count="spacex_alumni" data-count-label="companies"></span>
                     </a>
                     <a class="nav-panel-item" href="il30.html" data-nav-id="il30">
                         <span class="nav-panel-name">Innovators League 30</span>
@@ -172,16 +177,12 @@
                         <span class="nav-panel-count" data-count="investors" data-count-label="investors"></span>
                     </a>
                     <a class="nav-panel-item" href="investor-intelligence.html" data-nav-id="investor-intelligence">
-                        <span class="nav-panel-name">Investor intelligence</span>
-                        <span class="nav-panel-desc">Pattern recognition across the VC universe: momentum, specialists, pedigree.</span>
-                    </a>
-                    <a class="nav-panel-item" href="investor-hub.html" data-nav-id="investor-hub">
-                        <span class="nav-panel-name">Investor hub</span>
-                        <span class="nav-panel-desc">Active raises, funding pulse and the co-investor network.</span>
+                        <span class="nav-panel-name">What the big funds are doing</span>
+                        <span class="nav-panel-desc">The rounds each one led, where it came back for more, and the newest names on its page.</span>
                     </a>
                     <a class="nav-panel-item" href="valuations.html" data-nav-id="valuations">
                         <span class="nav-panel-name">Valuations</span>
-                        <span class="nav-panel-desc">Valuation benchmarks, revenue multiples and IPO readiness.</span>
+                        <span class="nav-panel-desc">What each company is worth, with the date and the source, and who is going public.</span>
                     </a>
                     <a class="nav-panel-item" href="captable.html" data-nav-id="captable">
                         <span class="nav-panel-name">Cap tables</span>
@@ -196,8 +197,8 @@
                         <span class="nav-panel-desc">First SEC Form D filings by new entities, matched to founders we already track.</span>
                     </a>
                     <a class="nav-panel-item" href="govradar.html" data-nav-id="govradar">
-                        <span class="nav-panel-name">Gov contracts &amp; demand</span>
-                        <span class="nav-panel-desc">Federal spending, agency demand signals and contract opportunities.</span>
+                        <span class="nav-panel-name">Government contracts</span>
+                        <span class="nav-panel-desc">Federal contracts, grants and research awards, each linked to its record.</span>
                     </a>
                 </div>
             </div>
@@ -205,26 +206,18 @@
                 <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-panel-calendar">Calendar <svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
                 <div class="nav-panel" id="nav-panel-calendar" hidden>
                     <div class="nav-panel-head">Calendar</div>
-                    <a class="nav-panel-item" href="catalysts.html" data-nav-id="catalysts">
-                        <span class="nav-panel-name">Catalyst calendar</span>
-                        <span class="nav-panel-desc">Every dated event that could move a valuation: FDA, FAA, NRC, earnings, conferences.</span>
-                        <span class="nav-panel-count" data-count="catalysts_upcoming" data-count-label="ahead"></span>
-                    </a>
                     <a class="nav-panel-item" href="calendar.html" data-nav-id="calendar">
-                        <span class="nav-panel-name">Industry events</span>
-                        <span class="nav-panel-desc">Conferences, industry events and site visits worth the trip.</span>
-                    </a>
-                    <a class="nav-panel-item" href="launches.html" data-nav-id="launches">
-                        <span class="nav-panel-name">Space launches</span>
-                        <span class="nav-panel-desc">Upcoming launches and the frontier-tech payloads on them.</span>
+                        <span class="nav-panel-name">Coming up</span>
+                        <span class="nav-panel-desc">Launches, results days, listings, trials, rule deadlines and conferences in the next 12 months.</span>
+                        <span class="nav-panel-count" data-count="calendar_ahead" data-count-label="ahead"></span>
                     </a>
                     <a class="nav-panel-item" href="earnings-signals.html" data-nav-id="earnings-signals">
                         <span class="nav-panel-name">Earnings signals</span>
-                        <span class="nav-panel-desc">Frontier-tech quotes from public-company earnings calls, tagged by vertical.</span>
+                        <span class="nav-panel-desc">What listed companies said about these markets on their earnings calls.</span>
                     </a>
                     <a class="nav-panel-item" href="regulatory.html" data-nav-id="regulatory">
                         <span class="nav-panel-name">Regulatory</span>
-                        <span class="nav-panel-desc">FDA, NRC, FAA and DOE pathways and milestones.</span>
+                        <span class="nav-panel-desc">Reactor permits, clinical trials, FDA decisions and new federal rules.</span>
                     </a>
                 </div>
             </div>
@@ -247,7 +240,7 @@
             <button class="mobile-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
         </div>
     </nav>
-    <script src="nav.js?v=20261015" defer></script>
+    <script src="nav.js?v=20261230b" defer></script>
 
     <!-- 1 · Hero — the search is the primary action -->
     <header class="hero hero-v2" id="top">
@@ -303,10 +296,6 @@
                     <h3>What changed</h3>
                     <div id="today-wire"></div>
                 </div>
-                <div class="today-col" id="weekly-movers" style="display:none;">
-                    <h3>This week&rsquo;s movers</h3>
-                    <div id="movers-content"></div>
-                </div>
             </div>
             <div class="today-foot" id="today-foot"></div>
         </div>
@@ -332,7 +321,7 @@
             <a class="door door--sector" href="sectors.html" data-track="door" data-door="sector">
                 <span class="door-kicker">03</span>
                 <h2>Go deep on a sector</h2>
-                <p>Sixteen sectors mapped with momentum, top companies and the theses behind them. Start with defense, nuclear, space or the reindustrialisation of America.</p>
+                <p>Sixteen sectors with their companies, the money going in and the theses behind them. Start with defense, nuclear, space or the reindustrialisation of America.</p>
                 <span class="door-links"><span>Defense</span><span>Nuclear</span><span>Space</span><span>Reindustrialize</span></span>
                 <span class="door-arrow" aria-hidden="true">&rarr;</span>
             </a>
@@ -405,7 +394,7 @@
                 <a class="tool-card" href="wire.html" data-track="tool-card" data-tool="wire">
                     <span class="tool-num" data-count="wire_events_week" data-count-label="changes this week" data-count-zero>&ndash;</span>
                     <h3>The Wire</h3>
-                    <p>Every change across the database in one chronological feed: rounds, filings, contracts, launches.</p>
+                    <p>Every dated record in one feed, newest first: rounds, share sales, contracts, trials, launches.</p>
                     <span class="tool-go">Read the wire &rarr;</span>
                 </a>
                 <a class="tool-card" href="rounds.html" data-track="tool-card" data-tool="raised">
@@ -417,7 +406,7 @@
                 <a class="tool-card" href="radar.html" data-track="tool-card" data-tool="radar">
                     <span class="tool-num" data-count="radar_30d" data-count-label="Form D filings in 30 days" data-count-zero>&ndash;</span>
                     <h3>Radar</h3>
-                    <p>SEC Form D filings matched to tracked companies: offering size and subscription progress, before the announcement.</p>
+                    <p>Share sales our companies report to the SEC, often before they announce them.</p>
                     <span class="tool-go">Open the radar &rarr;</span>
                 </a>
                 <a class="tool-card" href="investors.html" data-track="tool-card" data-tool="investors">
@@ -426,10 +415,10 @@
                     <p>Who backs whom: every firm across the database, with portfolio overlap and co-investment patterns.</p>
                     <span class="tool-go">Browse investors &rarr;</span>
                 </a>
-                <a class="tool-card" href="catalysts.html" data-track="tool-card" data-tool="catalysts">
-                    <span class="tool-num" data-count="catalysts_upcoming" data-count-label="dated catalysts ahead">&ndash;</span>
-                    <h3>Catalyst calendar</h3>
-                    <p>FDA decisions, FAA and NRC milestones, earnings and conferences that could move a valuation, on one timeline.</p>
+                <a class="tool-card" href="calendar.html" data-track="tool-card" data-tool="calendar">
+                    <span class="tool-num" data-count="calendar_ahead" data-count-label="dates ahead">&ndash;</span>
+                    <h3>Calendar</h3>
+                    <p>Launches, results days, listings, trials and rule deadlines in the next 12 months.</p>
                     <span class="tool-go">See the calendar &rarr;</span>
                 </a>
                 <a class="tool-card" href="sectors.html" data-track="tool-card" data-tool="sectors">
@@ -466,7 +455,7 @@
      data-headline="The frontier-tech signals that aren&rsquo;t in any LLM."
      data-subhead="Factory visits, founder calls, and deal signals. One email every Sunday. Free."
      data-cta="Subscribe Free"
-     data-note="Join 32,000+ investors and founders. No spam &mdash; unsubscribe anytime."></div>
+     data-note="Join 50,000 members. No spam &mdash; unsubscribe anytime."></div>
             <p class="founder-line">Building frontier tech? <button type="button" onclick="openPartnerPortal('founder-apply')">Apply to be listed &rarr;</button></p>
         </div>
     </section>
@@ -493,13 +482,12 @@
               <a href="rounds.html">Raised</a>
               <a href="radar.html">Radar</a>
               <a href="changes.html">This week&rsquo;s changes</a>
-              <a href="brief.html">Frontier Daily</a>
             </div>
             <div class="footer-col">
               <h4>Capital &amp; calendar</h4>
               <a href="investors.html">Investors</a>
               <a href="valuations.html">Valuations</a>
-              <a href="catalysts.html">Catalyst calendar</a>
+              <a href="calendar.html">Calendar</a>
               <a href="govradar.html">Gov contracts</a>
               <a href="jobs.html">Jobs</a>
             </div>
@@ -610,46 +598,26 @@
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="utils.js?v=20261229"></script>
+    <script src="utils.js?v=20261230b"></script>
     <script src="auth.js?v=20260501"></script>
     <script src="votes.js?v=20260501"></script>
-    <script src="data.js?v=20260822"></script>
+    <script src="data.js?v=20261230b"></script>
     <script src="data/news_signals_auto.js?v=20260501"></script>
-    <script src="data/stocks_auto.js?v=20260501"></script>
-    <script src="data/sec_filings_auto.js?v=20260501"></script>
-    <script src="data/gov_contracts_auto.js?v=20260501"></script>
-    <script src="data/patent_intel_auto.js?v=20260501"></script>
-    <script src="data/hackernews_buzz_auto.js?v=20260501"></script>
-    <script src="data/press_releases_auto.js?v=20260501"></script>
-    <script src="data/github_releases_auto.js?v=20260501"></script>
-    <script src="data/federal_register_auto.js?v=20260501"></script>
-    <script src="data/doe_programs_auto.js?v=20260501"></script>
-    <script src="data/arpa_e_projects_auto.js?v=20260501"></script>
-    <script src="data/nih_grants_auto.js?v=20260501"></script>
-    <script src="data/sbir_awards_auto.js?v=20260501"></script>
-    <script src="data/congress_bills_auto.js?v=20260501"></script>
-    <script src="data/faa_certification_auto.js?v=20260501"></script>
-    <script src="data/nrc_licensing_auto.js?v=20260501"></script>
-    <script src="data/sbir_topics_auto.js?v=20260501"></script>
-    <script src="data/product_launches_auto.js?v=20260501"></script>
-    <script src="data/headcount_estimates_auto.js?v=20260501"></script>
-    <script src="data/trade_data_auto.js?v=20260501"></script>
-    <script src="data/field_notes_auto.js?v=20260501"></script>
-    <script src="data/budget_signals_auto.js?v=20260501"></script>
-    <script src="data/fund_intelligence_auto.js?v=20260501"></script>
-    <script src="data/ma_comps_auto.js?v=20260501"></script>
-    <script src="data/founder_mafias_auto.js?v=20260501"></script>
-    <script src="data/network_graph_auto.js?v=20260501"></script>
-    <script src="data/contractor_readiness_auto.js?v=20260501"></script>
-    <script src="data/gov_demand_summary_auto.js?v=20260501"></script>
-    <script src="data/expert_takes_auto.js?v=20260501"></script>
-    <script src="data/changelog_auto.js?v=20260501"></script>
+    <script src="data/stocks_auto.js?v=20261230b"></script>
+    <script src="data/sec_filings_auto.js?v=20261230b"></script>
+    <script src="data/gov_contracts_auto.js?v=20261230b"></script>
+    <script src="data/federal_grants_auto.js?v=20261230b"></script>
+    <script src="data/federal_register_auto.js?v=20261230b"></script>
+    <script src="data/field_notes_auto.js?v=20261230b"></script>
+    <script src="data/founder_mafias_auto.js?v=20261230b"></script>
+    <script src="data/network_graph_auto.js?v=20261230b"></script>
+    <script src="data/changelog_auto.js?v=20261230b"></script>
     <!-- Open roles per company, as the jobs board read them (used by the company pop-up) -->
     <script src="data/jobs_company_index.js?v=20261229"></script>
-    <script src="data/wire_auto.js?v=20260820"></script>
-    <script src="app.js?v=20261229"></script>
+    <script src="data/wire_auto.js?v=20261230b"></script>
+    <script src="app.js?v=20261230b"></script>
     <script src="home.js?v=20261015"></script>
     <script src="cookie-consent.js?v=20260501"></script>
-    <script src="substack-capture.js?v=20260501"></script>
+    <script src="substack-capture.js?v=20261230b"></script>
 </body>
 </html>

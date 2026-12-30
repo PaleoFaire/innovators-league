@@ -319,6 +319,7 @@
 }
 
 /* ── Displacements table ── */
+.tr-capital-rd-table { overflow-x: auto; }
 .tr-disp-wrap {
   overflow-x: auto;
   border: 1px solid var(--border);

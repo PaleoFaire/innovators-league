@@ -847,11 +847,11 @@
     "note": "No EDGAR entity"
   },
   "Blackshark.ai": {
-    "cik": "",
-    "confidence": "None",
-    "edgarName": "",
-    "hasFormD": false,
-    "note": "Austrian company; only BlackShark Capital Partners LLC (NY fund, unrelated) on EDGAR."
+    "cik": "2163157",
+    "confidence": "High",
+    "edgarName": "Blackshark.ai Inc.",
+    "hasFormD": true,
+    "note": "Learned 2026-11-02 from EDGAR daily index; Form D related persons include a recorded founder."
   },
   "Blackstar": {
     "cik": "",
@@ -1344,11 +1344,11 @@
     "note": "Parent (former name Crusoe Energy Holdings Inc.) filing the current Form Ds 2022-2024. Operating sub Crusoe Energy Systems Inc. is CIK 1770688 with earlier Form Ds 2019-2021"
   },
   "CubeFabs": {
-    "cik": "",
-    "confidence": "None",
-    "edgarName": "",
-    "hasFormD": false,
-    "note": "No EDGAR entity; only third-party mentions (Private Shares Fund) in FTS."
+    "cik": "1595210",
+    "confidence": "High",
+    "edgarName": "Nanotronics Imaging, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2022-05-13 names Matthew Putman, John Putman, whom our record lists."
   },
   "CubeSpace": {
     "cik": "",
@@ -2457,11 +2457,11 @@
     "note": "Filer address Scotts Valley CA — exact HQ match"
   },
   "Hertha Metals": {
-    "cik": "",
-    "confidence": "None",
-    "edgarName": "",
-    "hasFormD": false,
-    "note": "No EDGAR entity; company search and Form D full-text search return nothing (only unrelated SOUTHCREST FINANCIAL mentions 'Hertha')."
+    "cik": "2162096",
+    "confidence": "High",
+    "edgarName": "Hertha Metals, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-10-27 names Laureen Meroueh, Rajesh Swaminathan, whom our record lists."
   },
   "Heven AeroTech": {
     "cik": "",
@@ -3633,11 +3633,11 @@
     "note": "Noveon Magnetics fka Urban Mining Company, San Marcos TX; EDGAR entity still under former name. Do NOT match the old NOVEON INC chemicals companies."
   },
   "Nox Metals": {
-    "cik": "",
-    "confidence": "None",
-    "edgarName": "",
-    "hasFormD": false,
-    "note": "Only investor SPVs exist ('Nox Metals May 2026 a Series of CGF2021 LLC', 'AVSF - Nox Metals 2026 LLC') — company itself has no CIK"
+    "cik": "2168056",
+    "confidence": "High",
+    "edgarName": "Nox Metals Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-12-07 names Zane Hengsperger, Adrian Mag, whom our record lists."
   },
   "Nth Cycle": {
     "cik": "1831650",
@@ -4529,11 +4529,11 @@
     "note": "No EDGAR entity found despite Milpitas CA HQ"
   },
   "Rangeview": {
-    "cik": "",
-    "confidence": "None",
-    "edgarName": "",
-    "hasFormD": false,
-    "note": "No EDGAR filer. FTS 'Rangeview' Form Ds and founder Cameron Schiller: zero relevant hits."
+    "cik": "2163217",
+    "confidence": "High",
+    "edgarName": "Rangeview Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-12-14 names Cameron Schiller, Shaun Maguire, whom our record lists."
   },
   "Ranovus": {
     "cik": "1587491",
@@ -5649,11 +5649,11 @@
     "note": "No filer; 'Terran Acquisition Corp' (NY SPAC-style) is not the Bloomington IN adobe-housing robotics startup."
   },
   "Terranova": {
-    "cik": "",
-    "confidence": "None",
-    "edgarName": "",
-    "hasFormD": false,
-    "note": "Only TerraNova Capital Partners/Equities (NY broker-dealer/capital firms) on EDGAR — not the SF startup at terranova.inc. No legitimate entity found."
+    "cik": "2085895",
+    "confidence": "High",
+    "edgarName": "TERRANOVA SYSTEMS INC.",
+    "hasFormD": true,
+    "note": "Its Form D of 2025-09-19 names LAURENCE ALLEN IV, LAURENCE ALLEN III, whom our record lists."
   },
   "Terrestrial Energy": {
     "cik": "2027582",
@@ -5887,11 +5887,11 @@
     "note": "Learned 2026-08-21 from EDGAR daily index; Form D related persons include a recorded founder."
   },
   "Ulysses Robotics": {
-    "cik": "",
-    "confidence": "None",
-    "edgarName": "",
-    "hasFormD": false,
-    "note": "'ULYSSES AGGREGATOR, LP' (Palo Alto PE vehicle) is not a match; no entity for Ulysses Robotics / The Ocean Company"
+    "cik": "2003836",
+    "confidence": "High",
+    "edgarName": "Ulysses Ecosystem Engineering Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-04-20 names Akhil Voorakkara, Will O'Brien, whom our record lists."
   },
   "Umbra": {
     "cik": "1838870",
@@ -6445,5 +6445,768 @@
     "edgarName": "",
     "hasFormD": false,
     "note": "No EDGAR entity"
+  },
+  "Acumino": {
+    "cik": "1963324",
+    "confidence": "High",
+    "edgarName": "Acumino, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-06-25 names Minas Liarokapis, Konstantinos Stafylas, whom our record lists."
+  },
+  "Airbase": {
+    "cik": "2095938",
+    "confidence": "High",
+    "edgarName": "Airbase Intelligence, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-03-25 names ARIEL ROSNER, MILLEN ANAND, whom our record lists."
+  },
+  "Airhart Aeronautics": {
+    "cik": "2098734",
+    "confidence": "High",
+    "edgarName": "Airhart Aeronautics, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2025-12-03 names Nikita Ermoshkin, Brendan Quinn, whom our record lists."
+  },
+  "Airloom": {
+    "cik": "1975746",
+    "confidence": "High",
+    "edgarName": "Airloom Energy, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2025-10-10 names Neal Rickner, Phil Larochelle, whom our record lists."
+  },
+  "All Power Labs": {
+    "cik": "1646658",
+    "confidence": "High",
+    "edgarName": "All Power Labs, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-12-04 names Gregory Cambell, Nicholas Adams; checked against our record on 29 Dec 2026."
+  },
+  "American Terawatt": {
+    "cik": "2135715",
+    "confidence": "High",
+    "edgarName": "American Terawatt, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-05-27 names Arani Bhattacharyay, Anton Troynikov, whom our record lists."
+  },
+  "Ampaire": {
+    "cik": "1749997",
+    "confidence": "High",
+    "edgarName": "Ampaire, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2018-08-13 names Kevin Noertker, Ryan Bilton, whom our record lists."
+  },
+  "Ansa Biotechnologies": {
+    "cik": "1816722",
+    "confidence": "High",
+    "edgarName": "Ansa Biotechnologies, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-11-18 names Jason Gammack, Daniel Lin-Arlow; checked against our record on 29 Dec 2026."
+  },
+  "Apeel": {
+    "cik": "1595566",
+    "confidence": "High",
+    "edgarName": "Apeel Technology, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2021-08-18 names James Rogers, Jason Spievak, whom our record lists."
+  },
+  "Apogee Semiconductor": {
+    "cik": "1938088",
+    "confidence": "High",
+    "edgarName": "Apogee Semiconductor, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-12-16 names David Briggs, Lawrence Blackledge; checked against our record on 29 Dec 2026."
+  },
+  "Armadin": {
+    "cik": "2094470",
+    "confidence": "High",
+    "edgarName": "Armadin, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-10-15 names Kevin Mandia, Travis Lanham, whom our record lists."
+  },
+  "Askari Defense": {
+    "cik": "2037822",
+    "confidence": "High",
+    "edgarName": "Askari Defense, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-07-09 names Robert van Zyl, Benjamin Airdo, whom our record lists."
+  },
+  "Atalanta": {
+    "cik": "2064392",
+    "confidence": "High",
+    "edgarName": "Atalanta Technologies Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2025-09-16 names Anjana Rajan, Jonathan Ring, whom our record lists."
+  },
+  "Azora": {
+    "cik": "2144330",
+    "confidence": "High",
+    "edgarName": "Azora, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-07-24 names James Schalkwyk, Cameron Porter, whom our record lists."
+  },
+  "Beacon AI": {
+    "cik": "2033624",
+    "confidence": "High",
+    "edgarName": "Beacon AI, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2024-08-22 names Matthew Cox, Gregory Sands, whom our record lists."
+  },
+  "Beacon Photonics": {
+    "cik": "2164417",
+    "confidence": "High",
+    "edgarName": "Beacon Photonics Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-12-15 names Gordon Keeler, Peter Barrett; checked against our record on 29 Dec 2026."
+  },
+  "Bioliberty": {
+    "cik": "2151818",
+    "confidence": "High",
+    "edgarName": "Bioliberty Ltd",
+    "hasFormD": true,
+    "note": "Learned 2026-10-26 from EDGAR daily index; Form D related persons include a recorded founder."
+  },
+  "Bluecore Energy": {
+    "cik": "2125928",
+    "confidence": "High",
+    "edgarName": "BlueCore Energy, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-09-04 names Kofi Asante, Austin Clements, whom our record lists."
+  },
+  "Blumen Systems": {
+    "cik": "2031617",
+    "confidence": "High",
+    "edgarName": "Blumen Systems, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2024-07-25 names Hannes Boehning, whom our record lists."
+  },
+  "BrightAI": {
+    "cik": "2031706",
+    "confidence": "High",
+    "edgarName": "BrightAI Corp",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-11-20 names Alexander Hawkinson, Kiran Bharwani; checked against our record on 29 Dec 2026."
+  },
+  "CScale": {
+    "cik": "1975623",
+    "confidence": "High",
+    "edgarName": "CScale, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-10-01 names Martin Lund, Sanjai Kohli, whom our record lists."
+  },
+  "CarbonBuilt": {
+    "cik": "1885518",
+    "confidence": "High",
+    "edgarName": "CarbonBuilt, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2024-08-07 names Rahul Shendure, Edward Muller, whom our record lists."
+  },
+  "Charge Robotics": {
+    "cik": "2032579",
+    "confidence": "High",
+    "edgarName": "Charge Robotics Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2024-08-02 names Banks Hunter, whom our record lists."
+  },
+  "Circularity Fuels": {
+    "cik": "2147938",
+    "confidence": "High",
+    "edgarName": "Circularity Fuels, Inc.",
+    "hasFormD": true,
+    "note": "Learned 2026-10-14 from EDGAR daily index; Form D related persons include a recorded founder."
+  },
+  "CisLunar Industries": {
+    "cik": "1919156",
+    "confidence": "High",
+    "edgarName": "CisLunar Industries USA, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-12-04 names Gary Calnan, Jan Schroeder; checked against our record on 29 Dec 2026."
+  },
+  "Cognitive Space": {
+    "cik": "1894610",
+    "confidence": "High",
+    "edgarName": "Cognitive Space, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2023-12-14 names Guy de Carufel, Andrew Feinberg, whom our record lists."
+  },
+  "Cognixion": {
+    "cik": "1749036",
+    "confidence": "High",
+    "edgarName": "Cognixion Corp",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-12-02 names Andreas Forsland, Thomas Gruber; checked against our record on 29 Dec 2026."
+  },
+  "Cosmoserve Space": {
+    "cik": "2091915",
+    "confidence": "High",
+    "edgarName": "Cosmoserve Space Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-11-19 names Chiranjeevi Banala, Pawan Chandana; checked against our record on 29 Dec 2026."
+  },
+  "Cross Domain Systems": {
+    "cik": "2102514",
+    "confidence": "High",
+    "edgarName": "Cross Domain Systems, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-12-22 names Robert Wetzel, Matthew Booth; checked against our record on 29 Dec 2026."
+  },
+  "Dandelion Energy": {
+    "cik": "1707441",
+    "confidence": "High",
+    "edgarName": "Dandelion Energy, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2022-11-18 names Michael Sachse, Kathleen Hannun, whom our record lists."
+  },
+  "Deployable Energy": {
+    "cik": "2170949",
+    "confidence": "High",
+    "edgarName": "Deployable Energy Ltd",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-12-28 names Bobby Gallagher, Richard Gaut, whom our record lists."
+  },
+  "Dimensional Energy": {
+    "cik": "1864063",
+    "confidence": "High",
+    "edgarName": "Dimensional Energy, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2023-09-11 names Jason Salfi, Yong Hyun Kim, whom our record lists."
+  },
+  "EarthGrid": {
+    "cik": "1918687",
+    "confidence": "High",
+    "edgarName": "EarthGrid PBC",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-08-10 names Troy Helming, David Rees, whom our record lists."
+  },
+  "EeroQ": {
+    "cik": "1926761",
+    "confidence": "High",
+    "edgarName": "EEROQ Corp",
+    "hasFormD": true,
+    "note": "Its Form D of 2022-05-10 names Nicholas Farina, Johannes Pollanen, whom our record lists."
+  },
+  "ElectroFlow Technologies": {
+    "cik": "2088806",
+    "confidence": "High",
+    "edgarName": "Electroflow Technologies, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-12-18 names Eric McShane, Evan Gardner, whom our record lists."
+  },
+  "Equatic": {
+    "cik": "2085549",
+    "confidence": "High",
+    "edgarName": "Equatic Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2025-09-10 names Edward Sanders, Edward Muller, whom our record lists."
+  },
+  "EraDrive": {
+    "cik": "2167839",
+    "confidence": "High",
+    "edgarName": "EraDrive, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-12-02 names Simone D'Amico, Sumant Sharma, whom our record lists."
+  },
+  "Fabri": {
+    "cik": "2047432",
+    "confidence": "High",
+    "edgarName": "Fabri Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2024-12-05 names Steven Davis, Thomas Cole, whom our record lists."
+  },
+  "Federated Biologics": {
+    "cik": "2130284",
+    "confidence": "High",
+    "edgarName": "Federated Biologics Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-12-15 names Michael Lavner, George Peppou; checked against our record on 29 Dec 2026."
+  },
+  "Fenix Space": {
+    "cik": "1968212",
+    "confidence": "High",
+    "edgarName": "Fenix Space, Inc.",
+    "hasFormD": true,
+    "note": "Learned 2026-10-08 from EDGAR daily index; Form D related persons include a recorded founder."
+  },
+  "Fluxnium": {
+    "cik": "2133224",
+    "confidence": "High",
+    "edgarName": "Fluxnium, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-05-11 names Jeff Green, Kevin Kopczynski, whom our record lists."
+  },
+  "Gambit": {
+    "cik": "1969519",
+    "confidence": "High",
+    "edgarName": "Gambit Defense, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2023-03-14 names Joshua Giegel, Greg Reichow, whom our record lists."
+  },
+  "GelSight": {
+    "cik": "1613783",
+    "confidence": "High",
+    "edgarName": "GelSight, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2023-02-22 names Youssef Benmokhtar, John Ho, whom our record lists."
+  },
+  "General Intuition": {
+    "cik": "2157282",
+    "confidence": "High",
+    "edgarName": "General Intuition Holding B.V.",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-10-02 names Wilhelmus de Witte, Patrick Rietbroek, whom our record lists."
+  },
+  "Glimpse": {
+    "cik": "2021887",
+    "confidence": "High",
+    "edgarName": "Glimpse Engineering, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2025-04-04 names Eric Moch, Peter Attia, whom our record lists."
+  },
+  "Groq": {
+    "cik": "1686725",
+    "confidence": "High",
+    "edgarName": "Groq LLC",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-07-24 names Adam Winter, John Yetimoglu, whom our record lists."
+  },
+  "Hephae": {
+    "cik": "2039556",
+    "confidence": "High",
+    "edgarName": "Hephae Energy Technology Corp",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-07-17 names Steve Krase, John Clegg, whom our record lists."
+  },
+  "HyperLight": {
+    "cik": "2129401",
+    "confidence": "High",
+    "edgarName": "HyperLight Corp",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-12-23 names Mian Zhang, Marko Loncar; checked against our record on 29 Dec 2026."
+  },
+  "Inari": {
+    "cik": "1749425",
+    "confidence": "High",
+    "edgarName": "Inari Agriculture, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2021-05-13 names Ponsi Trivisvavet, Pierre-Etienne Boin, whom our record lists."
+  },
+  "Katalyst Space": {
+    "cik": "2022471",
+    "confidence": "High",
+    "edgarName": "Katalyst Space Holdings, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-02-25 names Ghonhee Lee, whom our record lists."
+  },
+  "Kayhan Space": {
+    "cik": "1898176",
+    "confidence": "High",
+    "edgarName": "Kayhan Space Corp.",
+    "hasFormD": true,
+    "note": "Its Form D of 2023-10-02 names Siamak Hesar, Araz Feyzi, whom our record lists."
+  },
+  "Kula Bio": {
+    "cik": "1753612",
+    "confidence": "High",
+    "edgarName": "Kula Bio, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2025-11-19 names Harrison Yoon, William Brady, whom our record lists."
+  },
+  "Kunin": {
+    "cik": "2160820",
+    "confidence": "High",
+    "edgarName": "Kunin Technologies Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-11-13 names Daniel Rau, whom our record lists."
+  },
+  "Laminar": {
+    "cik": "2068561",
+    "confidence": "High",
+    "edgarName": "H2Ok Innovations Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2025-05-15 names Annie Lu, David Lu, whom our record lists."
+  },
+  "Laza Medical": {
+    "cik": "2003996",
+    "confidence": "High",
+    "edgarName": "Laza Medical, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-11-19 names Amr Salahieh, Pablo Garcia Kilroy; checked against our record on 29 Dec 2026."
+  },
+  "Lightcell": {
+    "cik": "2164686",
+    "confidence": "High",
+    "edgarName": "LightCell Inc.",
+    "hasFormD": true,
+    "note": "Learned 2026-11-25 from EDGAR daily index; Form D related persons include a recorded founder."
+  },
+  "Lightship": {
+    "cik": "1873301",
+    "confidence": "High",
+    "edgarName": "Lightship Energy, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2025-12-09 names Ben Parker, Tobias Kraus, whom our record lists."
+  },
+  "Luxonis": {
+    "cik": "1869180",
+    "confidence": "High",
+    "edgarName": "Luxonis Holding Corp",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-06-26 names Shawn McLaughlin, Bradley Dillon, whom our record lists."
+  },
+  "LyGenesis": {
+    "cik": "1739872",
+    "confidence": "High",
+    "edgarName": "LyGenesis Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2024-10-11 names Michael Hufford, Justin Briggs, whom our record lists."
+  },
+  "Lydian": {
+    "cik": "1929302",
+    "confidence": "High",
+    "edgarName": "Lydian Labs, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-01-06 names Joseph Rodden, Branko Zugic, whom our record lists."
+  },
+  "Mavria": {
+    "cik": "2159979",
+    "confidence": "High",
+    "edgarName": "Mavria Inc",
+    "hasFormD": true,
+    "note": "Learned 2026-10-21 from EDGAR daily index; Form D related persons include a recorded founder."
+  },
+  "Maybell Quantum": {
+    "cik": "2015207",
+    "confidence": "High",
+    "edgarName": "Maybell Quantum Industries, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2025-11-12 names Bryan Choo, Christopher Darby, whom our record lists."
+  },
+  "Mundane": {
+    "cik": "2171043",
+    "confidence": "High",
+    "edgarName": "Mundane Systems, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-12-18 names Theodore Nash, Nick Kim; checked against our record on 29 Dec 2026."
+  },
+  "Nadhi AI": {
+    "cik": "2161778",
+    "confidence": "High",
+    "edgarName": "Nadhi AI, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-12-08 names Raghuraman Balasubramanian, Raghavan Ramadoss; checked against our record on 29 Dec 2026."
+  },
+  "Neurophos": {
+    "cik": "2119031",
+    "confidence": "High",
+    "edgarName": "Neurophos Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-03-16 names Patrick Bowen, Christopher Alliegro, whom our record lists."
+  },
+  "Nitricity": {
+    "cik": "1804951",
+    "confidence": "High",
+    "edgarName": "Nitricity Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2025-10-28 names Nicolas Pinkowski, Joshua McEnaney, whom our record lists."
+  },
+  "Nooks": {
+    "cik": "1897967",
+    "confidence": "High",
+    "edgarName": "Nooks Holdings, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2025-02-18 names Sean Blackman, David Willard, whom our record lists."
+  },
+  "Normal Computing": {
+    "cik": "1961575",
+    "confidence": "High",
+    "edgarName": "Normal Computing Corp",
+    "hasFormD": true,
+    "note": "Its Form D of 2023-01-09 names Faris Sbahi, Steve Fu, whom our record lists."
+  },
+  "Ohalo Genetics": {
+    "cik": "2009207",
+    "confidence": "High",
+    "edgarName": "Ohalo Genetics, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2024-01-25 names David Friedberg, whom our record lists."
+  },
+  "Opentrons": {
+    "cik": "1701598",
+    "confidence": "High",
+    "edgarName": "Opentrons Labworks Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2025-12-05 names James Atwood, Leslie Mitchell, whom our record lists."
+  },
+  "Orb Aerospace": {
+    "cik": "1816293",
+    "confidence": "High",
+    "edgarName": "Orb Aerospace, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2025-08-13 names Alexander Taylor, Dalton DeVos, whom our record lists."
+  },
+  "Orbital Sidekick": {
+    "cik": "1708230",
+    "confidence": "High",
+    "edgarName": "Orbital Sidekick, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2025-07-16 names Daniel Katz, Tushar Prabhakar, whom our record lists."
+  },
+  "Parallel Fluidics": {
+    "cik": "1883282",
+    "confidence": "High",
+    "edgarName": "Parallel Fluidics Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2022-12-15 names Joshua Gomes, Andrew Harris, whom our record lists."
+  },
+  "Phantom Neuro": {
+    "cik": "1919709",
+    "confidence": "High",
+    "edgarName": "Phantom Neuro Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2025-03-18 names Connor Glass, Edward Michael, whom our record lists."
+  },
+  "Pison": {
+    "cik": "1772585",
+    "confidence": "High",
+    "edgarName": "Pison Technology, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2025-01-29 names James Hunt, Dexter Ang, whom our record lists."
+  },
+  "Pivot Bio": {
+    "cik": "1623627",
+    "confidence": "High",
+    "edgarName": "Pivot Bio, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2021-08-04 names Karsten Temme, Matt Ocko, whom our record lists."
+  },
+  "Powerlattice": {
+    "cik": "2069744",
+    "confidence": "High",
+    "edgarName": "Powerlattice Technologies Inc",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-10-30 names Peng Zou, Sujith Dermal, whom our record lists."
+  },
+  "Primordial Labs": {
+    "cik": "1949856",
+    "confidence": "High",
+    "edgarName": "Primordial Labs, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-11-05 names Lee Ritholtz, Adrian Pope; checked against our record on 29 Dec 2026."
+  },
+  "Prometheus Hyperscale": {
+    "cik": "2145894",
+    "confidence": "High",
+    "edgarName": "Prometheus Hyperscale",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-09-09 names Trenton Thornock, Trevor Neilson, whom our record lists."
+  },
+  "PteroDynamics": {
+    "cik": "1958129",
+    "confidence": "High",
+    "edgarName": "PteroDynamics Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2022-12-14 names Matthew Graczyk, whom our record lists."
+  },
+  "Quintessent": {
+    "cik": "1781160",
+    "confidence": "High",
+    "edgarName": "Quintessent Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-11-10 names Alan Liu, John Bowers; checked against our record on 29 Dec 2026."
+  },
+  "Qunnect": {
+    "cik": "1841602",
+    "confidence": "High",
+    "edgarName": "Qunnect, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2025-01-31 names Mael Flament, Mark Tolbert, whom our record lists."
+  },
+  "RaySecur": {
+    "cik": "1797008",
+    "confidence": "High",
+    "edgarName": "RaySecur Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-12-07 names Eric Giroux, Alexander Sappok; checked against our record on 29 Dec 2026."
+  },
+  "Recast Systems": {
+    "cik": "2167671",
+    "confidence": "High",
+    "edgarName": "Recast Systems Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-12-04 names OLIVIA LI, LINAN OUYANG; checked against our record on 29 Dec 2026."
+  },
+  "Rendezvous Robotics": {
+    "cik": "2114701",
+    "confidence": "High",
+    "edgarName": "Rendezvous Robotics, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-04-02 names Ariel Ekblaw, Joseph Landon, whom our record lists."
+  },
+  "Safire": {
+    "cik": "2038784",
+    "confidence": "High",
+    "edgarName": "Safire Technology Group, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2025-12-22 names JOHN LEE, HRACH SIMONIAN, whom our record lists."
+  },
+  "Scalvy": {
+    "cik": "1985193",
+    "confidence": "High",
+    "edgarName": "Scalvy Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2023-07-14 names Mohamed Badawy, Matthew Nordan, whom our record lists."
+  },
+  "SkyCool Systems": {
+    "cik": "1985413",
+    "confidence": "High",
+    "edgarName": "SkyCool Systems Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-12-08 names ARJUN SAROYA, ELI GOLDSTEIN; checked against our record on 29 Dec 2026."
+  },
+  "SonoMotion": {
+    "cik": "1680126",
+    "confidence": "High",
+    "edgarName": "Sonomotion Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-12-28 names Oren Levy, Michael Bailey; checked against our record on 29 Dec 2026."
+  },
+  "Sora Fuel": {
+    "cik": "2014480",
+    "confidence": "High",
+    "edgarName": "Sora Fuel Corp",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-03-31 names Gareth Ross, Michael Kearney, whom our record lists."
+  },
+  "SpinLaunch": {
+    "cik": "1631845",
+    "confidence": "High",
+    "edgarName": "SPINLAUNCH INC.",
+    "hasFormD": true,
+    "note": "Its Form D of 2025-08-14 names Massimiliano Ladovaz, Sophia E, whom our record lists."
+  },
+  "Squint": {
+    "cik": "1981276",
+    "confidence": "High",
+    "edgarName": "Squint, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2023-07-05 names Devin Bhushan, Tim Tully, whom our record lists."
+  },
+  "Standard Thermal": {
+    "cik": "2127060",
+    "confidence": "High",
+    "edgarName": "Standard Thermal Corp",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-04-08 names Austin Vernon, Fridrik Larusson, whom our record lists."
+  },
+  "Swift Solar": {
+    "cik": "1740807",
+    "confidence": "High",
+    "edgarName": "Swift Solar Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2023-12-20 names Joel Jean, Tomas Leijtens, whom our record lists."
+  },
+  "Tendrils Compute": {
+    "cik": "2166325",
+    "confidence": "High",
+    "edgarName": "Tendrils Compute Corp",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-11-20 names Thomas Ferguson V, Nils Cremer; checked against our record on 29 Dec 2026."
+  },
+  "Tractian": {
+    "cik": "2165237",
+    "confidence": "High",
+    "edgarName": "Tractian Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-12-17 names Igor Vinicius Marinelli, Gabriel Lameirinhas; checked against our record on 29 Dec 2026."
+  },
+  "Tutor Intelligence": {
+    "cik": "1893758",
+    "confidence": "High",
+    "edgarName": "Tutor Intelligence, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-12-21 names Joshua Gruenstein, Alon Kosowsky-Sachs, whom our record lists."
+  },
+  "Ubicquia": {
+    "cik": "1903121",
+    "confidence": "High",
+    "edgarName": "Ubicquia, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2025-01-21 names Ian Aaron, Richard Goldstein, whom our record lists."
+  },
+  "Urban Sky": {
+    "cik": "1824449",
+    "confidence": "High",
+    "edgarName": "Urban Sky Theory, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2025-01-24 names Andrew Antonio, Jared Leidich, whom our record lists."
+  },
+  "Valstad": {
+    "cik": "2149540",
+    "confidence": "High",
+    "edgarName": "Valstad Shipworks Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-08-14 names Dustin Walper, Wisam Abdullah, whom our record lists."
+  },
+  "Vantage Robotics": {
+    "cik": "1651938",
+    "confidence": "High",
+    "edgarName": "Vantage Robotics, LLC",
+    "hasFormD": true,
+    "note": "Its Form D of 2022-08-30 names Tobin Fisher, Joe Van Niekerk, whom our record lists."
+  },
+  "Viam": {
+    "cik": "1870271",
+    "confidence": "High",
+    "edgarName": "Viam Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2024-03-27 names Eliot Horowitz, Jonathan Aborn, whom our record lists."
+  },
+  "Watney Robotics": {
+    "cik": "2071023",
+    "confidence": "High",
+    "edgarName": "Watney Robotics Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2025-06-02 names Ryan Gannon, Sean Cheong, whom our record lists."
+  },
+  "XDOF": {
+    "cik": "2043409",
+    "confidence": "High",
+    "edgarName": "xdof, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2024-11-04 names Yide Shentu, Ding Jin, whom our record lists."
+  },
+  "Xscape Photonics": {
+    "cik": "1947986",
+    "confidence": "High",
+    "edgarName": "Xscape Photonics Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2024-09-19 names James Scapa, Alexander Gaeta, whom our record lists."
+  },
+  "Zendar": {
+    "cik": "1770645",
+    "confidence": "High",
+    "edgarName": "Zendar Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2021-06-21 names Vinayak Nagpal, Ching Ming Wang, whom our record lists."
+  },
+  "fab2": {
+    "cik": "2151752",
+    "confidence": "High",
+    "edgarName": "Fab2, Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2026-09-08 names SAMUEL ZELOOF, JAMES KELLER, whom our record lists."
+  },
+  "xLight": {
+    "cik": "2029820",
+    "confidence": "High",
+    "edgarName": "xLight Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2025-08-11 names Nicholas Kelez, Peter Barrett, whom our record lists."
+  },
+  "zeroRISC": {
+    "cik": "1989676",
+    "confidence": "High",
+    "edgarName": "zeroRISC Inc.",
+    "hasFormD": true,
+    "note": "Its Form D of 2023-08-14 names Dominic Rizzo, Robert Mullins, whom our record lists."
   }
 }

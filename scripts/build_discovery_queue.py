@@ -27,7 +27,6 @@ Scoring:
   - Multi-source bonus:     +20 if 2+ sources agree on same company
 
 Output: data/discovery_queue_auto.json
-        data/discovery_queue_auto.js (script-tag loadable for the review UI)
 """
 
 import json
@@ -40,7 +39,6 @@ DATA_DIR = ROOT / "data"
 DATA_JS = ROOT / "data.js"
 
 OUT_JSON = DATA_DIR / "discovery_queue_auto.json"
-OUT_JS = DATA_DIR / "discovery_queue_auto.js"
 
 # Frontier-tech VC firms whose Form D filings as lead = high signal.
 # Extracted from VC_FIRMS const + augmented.
@@ -404,15 +402,7 @@ def main():
     }
 
     OUT_JSON.write_text(json.dumps(out, indent=2, default=str))
-    js_payload = (
-        f"// Auto-generated from {OUT_JSON.name}\n"
-        f"// Last updated: {out['generatedAt']}\n"
-        f"const DISCOVERY_QUEUE_AUTO = {json.dumps(out, indent=2, default=str)};\n"
-        f"if (typeof window !== 'undefined') window.DISCOVERY_QUEUE_AUTO = DISCOVERY_QUEUE_AUTO;\n"
-    )
-    OUT_JS.write_text(js_payload)
     print(f"✅ Wrote {OUT_JSON.relative_to(ROOT)} ({len(candidates)} candidates)")
-    print(f"✅ Wrote {OUT_JS.relative_to(ROOT)}")
     print()
     print("Top 15 discovery candidates (multi-source first):")
     multi = [c for c in candidates if c["multiSource"]]

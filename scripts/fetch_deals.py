@@ -1162,7 +1162,17 @@ def extract_deal_from_article(article):
         "source": article.get("source", ""),
         # A roundup item carries its own words; its title is made up for matching.
         "headline": (article.get("headline") or title)[:120],
+        "source_url": source_link(article.get("link", "")),
     }
+
+
+def source_link(url):
+    """The article's address, safe to store in data.js; "" if it isn't one.
+
+    Tracking parameters go. Quotes and braces would break load_existing_deals().
+    """
+    url = re.sub(r'[?&](?:utm_[a-z]+|guccounter|ref)=[^&#]*', '', (url or "").strip())
+    return url if re.fullmatch(r'https?://[^\s"\'{}<>\\]{4,400}', url) else ""
 
 
 def load_existing_deals():
@@ -1186,7 +1196,7 @@ def load_existing_deals():
     for obj_match in obj_pattern:
         obj_str = obj_match.group(1)
         deal = {}
-        for field in ['company', 'investor', 'amount', 'round', 'date', 'valuation', 'leadOrParticipant', 'headline']:
+        for field in ['company', 'investor', 'amount', 'round', 'date', 'valuation', 'leadOrParticipant', 'headline', 'source_url']:
             field_match = re.search(rf'{field}:\s*"([^"]*)"', obj_str)
             if field_match:
                 deal[field] = field_match.group(1)
@@ -1237,6 +1247,9 @@ def deduplicate_deals(existing, new_deals):
                 for d in same:
                     if _is_generic(d.get("round")):
                         d["round"] = deal["round"]
+            for d in same:
+                if deal.get("source_url") and not d.get("source_url"):
+                    d["source_url"] = deal["source_url"]
             existing_keys.add(key.lower())
             continue
         if key.lower() not in existing_keys:
@@ -1253,6 +1266,7 @@ def deduplicate_deals(existing, new_deals):
                         "leadOrParticipant": "lead" if i == 0 else "participant",
                         # Kept so a bad attribution can be traced to its source.
                         "headline": deal.get("headline", ""),
+                        "source_url": deal.get("source_url", ""),
                     }
                     merged.append(entry)
                     added += 1
@@ -1266,6 +1280,7 @@ def deduplicate_deals(existing, new_deals):
                     "valuation": "",
                     "leadOrParticipant": "lead",
                     "headline": deal.get("headline", ""),
+                    "source_url": deal.get("source_url", ""),
                 }
                 merged.append(entry)
                 added += 1

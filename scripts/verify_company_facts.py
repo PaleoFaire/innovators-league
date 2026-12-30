@@ -364,7 +364,7 @@ def gather_sources(company, url_cache):
                     sources.append({
                         'src': f'earnings ({s.get("incumbent","")} {s.get("quarter","")})',
                         'url': s.get('source_url'),
-                        'text': f"Quote: {s.get('quote','')}\nImplications: {s.get('implications')}"[:1200]
+                        'text': f"Quote: {s.get('quote','')}"[:1200]
                     })
                     break
         except Exception:

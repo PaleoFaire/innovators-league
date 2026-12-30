@@ -1,346 +1,450 @@
 [
   {
-    "company": "NVIDIA",
-    "revenue": "$215.9B",
-    "period": "2026 Annual",
-    "growth": "+65% YoY",
-    "source": "SEC 10-K (NVDA)",
-    "lastUpdated": "2026-12-29"
+    "company": "Aurora Innovation",
+    "revenue": "$3.0M",
+    "period": "Year to Dec 2025",
+    "growth": "",
+    "source": "10-K filed with the SEC, 11 Feb 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1828108/000182810826000016/0001828108-26-000016-index.htm"
   },
   {
-    "company": "Tesla",
-    "revenue": "$94.8B",
-    "period": "2025 Annual",
-    "growth": "-3% YoY",
-    "source": "SEC 10-K (TSLA)",
-    "lastUpdated": "2026-12-29"
+    "company": "X-Energy",
+    "revenue": "$164M",
+    "period": "9 months to Sep 2026",
+    "growth": "+126% YoY",
+    "source": "10-Q filed with the SEC, 12 Nov 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/2088896/000119312526456659/0001193125-26-456659-index.htm"
   },
   {
-    "company": "AMD",
-    "revenue": "$34.6B",
-    "period": "2025 Annual",
-    "growth": "+34% YoY",
-    "source": "SEC 10-K (AMD)",
-    "lastUpdated": "2026-12-29"
+    "company": "Oklo",
+    "revenue": "$3.1M",
+    "period": "9 months to Sep 2026",
+    "growth": "",
+    "source": "10-Q filed with the SEC, 6 Nov 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1849056/000162828026071319/0001628280-26-071319-index.htm"
+  },
+  {
+    "company": "Deep Fission",
+    "revenue": "None reported",
+    "period": "Year to Dec 2025",
+    "growth": "",
+    "source": "POS AM filed with the SEC, 21 Apr 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1918102/000110465926045965/0001104659-26-045965-index.htm"
+  },
+  {
+    "company": "Standard Nuclear",
+    "revenue": "$11.3M",
+    "period": "9 months to Sep 2026",
+    "growth": "+525% YoY",
+    "source": "10-Q filed with the SEC, 12 Nov 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/2086716/000162828026073090/0001628280-26-073090-index.htm"
   },
   {
     "company": "SpaceX",
-    "revenue": "$14B+",
-    "period": "2025 Est.",
-    "growth": "+40% YoY",
-    "source": "Starlink + launch revenue estimates"
-  },
-  {
-    "company": "Rivian",
-    "revenue": "$5.4B",
-    "period": "2025 Annual",
-    "growth": "+8% YoY",
-    "source": "SEC 10-K (RIVN)",
-    "lastUpdated": "2026-12-29"
-  },
-  {
-    "company": "Palantir",
-    "revenue": "$4.5B",
-    "period": "2025 Annual",
-    "growth": "+56% YoY",
-    "source": "SEC 10-K (PLTR)",
-    "lastUpdated": "2026-12-29"
-  },
-  {
-    "company": "Tempus AI",
-    "revenue": "$3.1B",
-    "period": "2025 Annual",
-    "growth": "+3% YoY",
-    "source": "SEC 10-K (TEM)",
-    "lastUpdated": "2026-12-29"
-  },
-  {
-    "company": "IonQ",
-    "revenue": "$2.3B",
-    "period": "2025 Annual",
-    "growth": "-33% YoY",
-    "source": "SEC 10-K (IONQ)",
-    "lastUpdated": "2026-12-29"
-  },
-  {
-    "company": "Intuitive Machines",
-    "revenue": "$1.9B",
-    "period": "2025 Annual",
-    "growth": "-11% YoY",
-    "source": "SEC 10-K (LUNR)",
-    "lastUpdated": "2026-12-29"
-  },
-  {
-    "company": "Astera Labs",
-    "revenue": "$1.8B",
-    "period": "2025 Annual",
-    "growth": "+2% YoY",
-    "source": "SEC 10-K (ALAB)",
-    "lastUpdated": "2026-12-29"
-  },
-  {
-    "company": "Anduril Industries",
-    "revenue": "$1.5B+",
-    "period": "2025 Est.",
-    "growth": "+100% YoY",
-    "source": "Reported estimates"
-  },
-  {
-    "company": "Crusoe Energy",
-    "revenue": "$1B+",
-    "period": "2025 Est.",
-    "growth": "+300% YoY",
-    "source": "Reported estimates"
-  },
-  {
-    "company": "Waymo",
-    "revenue": "$1B+",
-    "period": "2025 Est.",
-    "growth": "+300% YoY",
-    "source": "Reported estimates"
+    "revenue": "$27.1B",
+    "period": "9 months to Sep 2026",
+    "growth": "+97% YoY",
+    "source": "10-Q filed with the SEC by SPACE EXPLORATION TECHNOLOGIES CORP, 22 Oct 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066880/0001628280-26-066880-index.htm"
   },
   {
     "company": "Rocket Lab",
     "revenue": "$602M",
-    "period": "2025 Annual",
+    "period": "Year to Dec 2025",
     "growth": "+38% YoY",
-    "source": "SEC 10-K (RKLB)",
-    "lastUpdated": "2026-12-29"
-  },
-  {
-    "company": "Shield AI",
-    "revenue": "$500M+",
-    "period": "2025 Est.",
-    "growth": "+100% YoY",
-    "source": "Reported estimates"
-  },
-  {
-    "company": "Joby Aviation",
-    "revenue": "$442M",
-    "period": "2025 Annual",
-    "growth": "+29% YoY",
-    "source": "SEC 10-K (JOBY)",
-    "lastUpdated": "2026-12-29"
-  },
-  {
-    "company": "NuScale Power",
-    "revenue": "$349M",
-    "period": "2026 Annual",
-    "growth": "+23% YoY",
-    "source": "SEC 10-K (SMR)",
-    "lastUpdated": "2026-12-29"
-  },
-  {
-    "company": "Zipline",
-    "revenue": "$300M+",
-    "period": "2025 Est.",
-    "growth": "+50% YoY",
-    "source": "Reported estimates"
-  },
-  {
-    "company": "Skydio",
-    "revenue": "$300M+",
-    "period": "2025 Est.",
-    "growth": "+80% YoY",
-    "source": "Reported estimates"
-  },
-  {
-    "company": "Oxford Nanopore Technologies",
-    "revenue": "$290M",
-    "period": "FY2025 Est.",
-    "growth": "+22% YoY",
-    "source": "Public filings (LSE: ONT)"
-  },
-  {
-    "company": "C3.ai",
-    "revenue": "$250M",
-    "period": "2026 Annual",
-    "growth": "-36% YoY",
-    "source": "SEC 10-K (AI)",
-    "lastUpdated": "2026-12-29"
-  },
-  {
-    "company": "Planet Labs",
-    "revenue": "$244M",
-    "period": "FY2025",
-    "growth": "+11% YoY",
-    "source": "Public filings (NYSE: PL)"
-  },
-  {
-    "company": "Cerebras",
-    "revenue": "$200M+",
-    "period": "2025 Est.",
-    "growth": "+150% YoY",
-    "source": "Reported estimates"
-  },
-  {
-    "company": "DroneShield",
-    "revenue": "A$200M+",
-    "period": "FY2025 Est.",
-    "growth": "+300% YoY",
-    "source": "Public filings (ASX: DRO)"
+    "source": "10-K filed with the SEC, 26 Feb 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1819994/000181999426000013/0001819994-26-000013-index.htm"
   },
   {
     "company": "Firefly Aerospace",
-    "revenue": "$133M\u2013$145M",
-    "period": "FY2025 Est.",
-    "growth": "+100% YoY",
-    "source": "Public filings (NASDAQ: FLY)"
+    "revenue": "$160M",
+    "period": "Year to Dec 2025",
+    "growth": "+163% YoY",
+    "source": "10-K filed with the SEC, 20 Mar 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1860160/000119312526116309/0001193125-26-116309-index.htm"
   },
   {
-    "company": "Pano AI",
-    "revenue": "$100M+",
-    "period": "Booked Revenue",
-    "growth": "+100% YoY",
-    "source": "Company announcement"
+    "company": "Intuitive Machines",
+    "revenue": "$210M",
+    "period": "Year to Dec 2025",
+    "growth": "-8% YoY",
+    "source": "10-K filed with the SEC, 19 Mar 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1844452/000162828026019865/0001628280-26-019865-index.htm"
   },
   {
-    "company": "Hadrian",
-    "revenue": "$100M+",
-    "period": "2025 Est.",
-    "growth": "+200% YoY",
-    "source": "Reported estimates"
+    "company": "Palantir",
+    "revenue": "$4.5B",
+    "period": "Year to Dec 2025",
+    "growth": "+56% YoY",
+    "source": "10-K filed with the SEC, 17 Feb 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1321655/000132165526000011/0001321655-26-000011-index.htm"
   },
   {
-    "company": "Recursion Pharmaceuticals",
-    "revenue": "$75M",
-    "period": "2025 Annual",
-    "growth": "+27% YoY",
-    "source": "SEC 10-K (RXRX)",
-    "lastUpdated": "2026-12-29"
+    "company": "Fervo Energy",
+    "revenue": "$290K",
+    "period": "9 months to Sep 2026",
+    "growth": "+427% YoY",
+    "source": "10-Q filed with the SEC, 10 Nov 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1853868/000162828026072482/0001628280-26-072482-index.htm"
   },
   {
-    "company": "Saronic",
-    "revenue": "$50M+",
-    "period": "2025 Est.",
-    "growth": "+500% YoY",
-    "source": "Early revenue stage"
+    "company": "Joby Aviation",
+    "revenue": "$53.4M",
+    "period": "Year to Dec 2025",
+    "growth": "",
+    "source": "10-K filed with the SEC, 27 Feb 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1819848/000181984826000160/0001819848-26-000160-index.htm"
   },
   {
-    "company": "QuantumScape",
-    "revenue": "$48M",
-    "period": "2025 Annual",
-    "growth": "-58% YoY",
-    "source": "SEC 10-K (QS)",
-    "lastUpdated": "2026-12-29"
+    "company": "Cerebras",
+    "revenue": "$584M",
+    "period": "9 months to Sep 2026",
+    "growth": "+73% YoY",
+    "source": "10-Q filed with the SEC, 12 Nov 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/2021728/000162828026073494/0001628280-26-073494-index.htm"
   },
   {
-    "company": "LanzaTech",
-    "revenue": "$41M",
-    "period": "2025 TTM",
-    "growth": "-40% YoY",
-    "source": "Public filings (NASDAQ: LNZA)"
+    "company": "Kodiak AI",
+    "revenue": "$3.8M",
+    "period": "Year to Dec 2025",
+    "growth": "-75% YoY",
+    "source": "10-K filed with the SEC, 11 Mar 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1853138/000162828026016910/0001628280-26-016910-index.htm"
   },
   {
-    "company": "ispace",
-    "revenue": "$32M",
-    "period": "FY2025",
-    "growth": "+101% YoY",
-    "source": "Public filings (TYO: 9348)"
+    "company": "NuScale Power",
+    "revenue": "$31.5M",
+    "period": "Year to Dec 2025",
+    "growth": "-15% YoY",
+    "source": "10-K filed with the SEC, 26 Feb 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1822966/000182296626000018/0001822966-26-000018-index.htm"
   },
   {
-    "company": "Astroscale",
-    "revenue": "$29M",
-    "period": "2025 TTM",
-    "growth": "+50% YoY",
-    "source": "Public filings (TYO: 186A)"
+    "company": "Nano Nuclear Energy",
+    "revenue": "$1.2M",
+    "period": "Year to Sep 2026",
+    "growth": "",
+    "source": "10-K filed with the SEC, 30 Nov 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1923891/000149315226054644/0001493152-26-054644-index.htm"
   },
   {
-    "company": "D-Wave Quantum",
-    "revenue": "$25M",
-    "period": "2025 Annual",
-    "growth": "+179% YoY",
-    "source": "SEC 10-K (QBTS)",
-    "lastUpdated": "2026-12-29"
-  },
-  {
-    "company": "Solid Power",
-    "revenue": "$23M",
-    "period": "2024 Annual",
-    "growth": "+422% YoY",
-    "source": "SEC 10-K (SLDP)",
-    "lastUpdated": "2026-12-29"
-  },
-  {
-    "company": "D-Orbit",
-    "revenue": "$20M+",
-    "period": "2025 Est.",
-    "growth": "+100% YoY",
-    "source": "Company estimates"
-  },
-  {
-    "company": "Satellogic",
-    "revenue": "$18M",
-    "period": "2025 Annual",
-    "growth": "+38% YoY",
-    "source": "SEC 10-K (SATL)",
-    "lastUpdated": "2026-12-29"
-  },
-  {
-    "company": "Rigetti Computing",
-    "revenue": "$13M",
-    "period": "2022 Annual",
-    "growth": "+60% YoY",
-    "source": "SEC 10-K (RGTI)",
-    "lastUpdated": "2026-12-29"
-  },
-  {
-    "company": "ideaForge",
-    "revenue": "$13M",
-    "period": "FY2025 TTM",
-    "growth": "-50% YoY",
-    "source": "Public filings (NSE: IDEAFORGE)"
+    "company": "Planet Labs",
+    "revenue": "$308M",
+    "period": "Year to Jan 2026",
+    "growth": "+26% YoY",
+    "source": "10-K filed with the SEC, 23 Mar 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1836833/000119312526119957/0001193125-26-119957-index.htm"
   },
   {
     "company": "AST SpaceMobile",
-    "revenue": "$4M",
-    "period": "2024 Annual",
+    "revenue": "$70.9M",
+    "period": "Year to Dec 2025",
     "growth": "",
-    "source": "SEC 10-K (ASTS)",
-    "lastUpdated": "2026-12-29"
+    "source": "10-K filed with the SEC, 2 Mar 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1780312/000178031226000006/0001780312-26-000006-index.htm"
   },
   {
-    "company": "Aurora Innovation",
-    "revenue": "$3M",
-    "period": "2025 Annual",
+    "company": "Recursion Pharmaceuticals",
+    "revenue": "$74.7M",
+    "period": "Year to Dec 2025",
+    "growth": "+27% YoY",
+    "source": "10-K filed with the SEC, 25 Feb 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1601830/000160183026000039/0001601830-26-000039-index.htm"
+  },
+  {
+    "company": "Eikon Therapeutics",
+    "revenue": "None reported",
+    "period": "9 months to Sep 2026",
     "growth": "",
-    "source": "SEC 10-K (AUR)",
-    "lastUpdated": "2026-12-29"
+    "source": "10-Q filed with the SEC, 12 Nov 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1861123/000119312526456835/0001193125-26-456835-index.htm"
   },
   {
     "company": "Archer Aviation",
     "revenue": "$300K",
-    "period": "2025 Annual",
+    "period": "Year to Dec 2025",
     "growth": "",
-    "source": "SEC 10-K (ACHR)",
-    "lastUpdated": "2026-12-29"
+    "source": "10-K filed with the SEC, 2 Mar 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1824502/000182450226000019/0001824502-26-000019-index.htm"
   },
   {
-    "company": "Boom Supersonic",
-    "revenue": "Pre-Revenue",
-    "period": "2025",
-    "growth": "N/A",
-    "source": "Pre-certification"
+    "company": "Astera Labs",
+    "revenue": "$853M",
+    "period": "Year to Dec 2025",
+    "growth": "+115% YoY",
+    "source": "10-K filed with the SEC, 20 Feb 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1736297/000173629726000010/0001736297-26-000010-index.htm"
   },
   {
-    "company": "Oklo",
-    "revenue": "Pre-Revenue",
-    "period": "2025",
-    "growth": "N/A",
-    "source": "Public filings (NYSE: OKLO)"
+    "company": "IonQ",
+    "revenue": "$130M",
+    "period": "Year to Dec 2025",
+    "growth": "+202% YoY",
+    "source": "10-K filed with the SEC, 25 Feb 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1824920/000119312526071562/0001193125-26-071562-index.htm"
   },
   {
-    "company": "Nano Nuclear Energy",
-    "revenue": "Pre-Revenue",
-    "period": "2025",
-    "growth": "N/A",
-    "source": "Public filings (NASDAQ: NNE)"
+    "company": "Rigetti Computing",
+    "revenue": "$7.1M",
+    "period": "Year to Dec 2025",
+    "growth": "-34% YoY",
+    "source": "10-K filed with the SEC, 4 Mar 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1838359/000110465926023454/0001104659-26-023454-index.htm"
   },
   {
     "company": "Vertical Aerospace",
-    "revenue": "Pre-Revenue",
-    "period": "2025",
-    "growth": "N/A",
-    "source": "Public filings (NYSE: EVTL)"
+    "revenue": "None reported",
+    "period": "Year to Dec 2025",
+    "growth": "",
+    "source": "20-F filed with the SEC, 24 Mar 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1867102/000110465926033487/0001104659-26-033487-index.htm"
+  },
+  {
+    "company": "T1 Energy (formerly FREYR Battery)",
+    "revenue": "$755M",
+    "period": "Year to Dec 2025",
+    "growth": "",
+    "source": "10-K filed with the SEC by T1 Energy Inc., 31 Mar 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1992243/000199224326000007/0001992243-26-000007-index.htm"
+  },
+  {
+    "company": "Xtend",
+    "revenue": "$25.5M",
+    "period": "9 months to Sep 2026",
+    "growth": "+174% YoY",
+    "source": "10-Q filed with the SEC, 16 Nov 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/2111860/000119312526461978/0001193125-26-461978-index.htm"
+  },
+  {
+    "company": "Xanadu Quantum Technologies",
+    "revenue": "$2.8M",
+    "period": "3 months to Mar 2026",
+    "growth": "+305% YoY",
+    "source": "F-1 filed with the SEC, 22 May 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/2097163/000121390026060259/0001213900-26-060259-index.htm"
+  },
+  {
+    "company": "Terrestrial Energy",
+    "revenue": "None reported",
+    "period": "Year to Dec 2025",
+    "growth": "",
+    "source": "POS AM filed with the SEC, 5 Jun 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/2019804/000110465926071014/0001104659-26-071014-index.htm"
+  },
+  {
+    "company": "Satellogic",
+    "revenue": "$17.7M",
+    "period": "Year to Dec 2025",
+    "growth": "+38% YoY",
+    "source": "10-K filed with the SEC, 19 Mar 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1874315/000187431526000013/0001874315-26-000013-index.htm"
+  },
+  {
+    "company": "Deep Isolation",
+    "revenue": "$6.1M",
+    "period": "Year to Dec 2025",
+    "growth": "-13% YoY",
+    "source": "S-1/A filed with the SEC, 6 May 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1918080/000121390026052661/0001213900-26-052661-index.htm"
+  },
+  {
+    "company": "D-Wave Quantum",
+    "revenue": "$24.6M",
+    "period": "Year to Dec 2025",
+    "growth": "+179% YoY",
+    "source": "10-K filed with the SEC, 26 Feb 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1907982/000190798226000026/0001907982-26-000026-index.htm"
+  },
+  {
+    "company": "LanzaTech",
+    "revenue": "$55.8M",
+    "period": "Year to Dec 2025",
+    "growth": "+13% YoY",
+    "source": "10-K filed with the SEC, 31 Mar 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1843724/000162828026022505/0001628280-26-022505-index.htm"
+  },
+  {
+    "company": "QuantumScape",
+    "revenue": "None reported",
+    "period": "Year to Dec 2025",
+    "growth": "",
+    "source": "10-K filed with the SEC, 25 Feb 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1811414/000119312526071556/0001193125-26-071556-index.htm"
+  },
+  {
+    "company": "Infleqtion",
+    "revenue": "$31.1M",
+    "period": "Year to Dec 2025",
+    "growth": "+11% YoY",
+    "source": "10-Q filed with the SEC, 18 Aug 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/2007825/000162828026057508/0001628280-26-057508-index.htm"
+  },
+  {
+    "company": "Solid Power",
+    "revenue": "$21.7M",
+    "period": "Year to Dec 2025",
+    "growth": "+8% YoY",
+    "source": "10-K filed with the SEC, 25 Feb 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1844862/000110465926019435/0001104659-26-019435-index.htm"
+  },
+  {
+    "company": "Quantinuum",
+    "revenue": "$30.9M",
+    "period": "Year to Dec 2025",
+    "growth": "+35% YoY",
+    "source": "S-1 filed with the SEC, 4 Dec 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/2110105/000162828026077513/0001628280-26-077513-index.htm"
+  },
+  {
+    "company": "Ouster",
+    "revenue": "$169M",
+    "period": "Year to Dec 2025",
+    "growth": "+52% YoY",
+    "source": "10-K filed with the SEC, 2 Mar 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1816581/000162828026013313/0001628280-26-013313-index.htm"
+  },
+  {
+    "company": "Aeva Technologies",
+    "revenue": "$18.1M",
+    "period": "Year to Dec 2025",
+    "growth": "+99% YoY",
+    "source": "10-K filed with the SEC, 20 Mar 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1789029/000119312526116518/0001193125-26-116518-index.htm"
+  },
+  {
+    "company": "Evolv Technology",
+    "revenue": "$146M",
+    "period": "Year to Dec 2025",
+    "growth": "+40% YoY",
+    "source": "10-K filed with the SEC by Evolv Technologies Holdings, Inc., 10 Mar 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1805385/000180538526000012/0001805385-26-000012-index.htm"
+  },
+  {
+    "company": "Enovix",
+    "revenue": "$31.8M",
+    "period": "Year to Dec 2025",
+    "growth": "+38% YoY",
+    "source": "10-K filed with the SEC, 25 Feb 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1828318/000182831826000006/0001828318-26-000006-index.htm"
+  },
+  {
+    "company": "Alto Neuroscience",
+    "revenue": "None reported",
+    "period": "Year to Dec 2025",
+    "growth": "",
+    "source": "10-K filed with the SEC, 16 Mar 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1999480/000199948026000002/0001999480-26-000002-index.htm"
+  },
+  {
+    "company": "Freenome",
+    "revenue": "$190M",
+    "period": "9 months to Sep 2026",
+    "growth": "",
+    "source": "10-Q filed with the SEC, 12 Nov 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/2017526/000201752626000027/0002017526-26-000027-index.htm"
+  },
+  {
+    "company": "Arbe Robotics",
+    "revenue": "$1.0M",
+    "period": "Year to Dec 2025",
+    "growth": "+34% YoY",
+    "source": "20-F filed with the SEC, 27 Mar 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1861841/000121390026035653/0001213900-26-035653-index.htm"
+  },
+  {
+    "company": "Innoviz Technologies",
+    "revenue": "$55.1M",
+    "period": "Year to Dec 2025",
+    "growth": "+127% YoY",
+    "source": "20-F filed with the SEC, 4 Mar 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1835654/000117891326000724/0001178913-26-000724-index.htm"
+  },
+  {
+    "company": "Telesat Lightspeed",
+    "revenue": "C$418M",
+    "period": "Year to Dec 2025",
+    "growth": "-27% YoY",
+    "source": "20-F filed with the SEC by Telesat Corp, 17 Mar 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1845840/000121390026028638/0001213900-26-028638-index.htm"
+  },
+  {
+    "company": "AbCellera",
+    "revenue": "$75.1M",
+    "period": "Year to Dec 2025",
+    "growth": "+161% YoY",
+    "source": "10-K filed with the SEC, 24 Feb 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1703057/000170305726000012/0001703057-26-000012-index.htm"
+  },
+  {
+    "company": "Credo Semiconductor",
+    "revenue": "$1.3B",
+    "period": "Year to May 2026",
+    "growth": "+206% YoY",
+    "source": "10-K filed with the SEC by Credo Technology Group Holding Ltd, 15 Jun 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1807794/000162828026043303/0001628280-26-043303-index.htm"
+  },
+  {
+    "company": "Iambic Therapeutics",
+    "revenue": "$24.1M",
+    "period": "9 months to Sep 2026",
+    "growth": "+180% YoY",
+    "source": "10-Q filed with the SEC, 19 Nov 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1997038/000119312526468537/0001193125-26-468537-index.htm"
+  },
+  {
+    "company": "HawkEye 360",
+    "revenue": "$159M",
+    "period": "9 months to Sep 2026",
+    "growth": "+94% YoY",
+    "source": "10-Q filed with the SEC, 13 Nov 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1750704/000175070426000034/0001750704-26-000034-index.htm"
+  },
+  {
+    "company": "Voyager Technologies",
+    "revenue": "$166M",
+    "period": "Year to Dec 2025",
+    "growth": "+15% YoY",
+    "source": "10-K filed with the SEC, 10 Mar 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1788060/000162828026016543/0001628280-26-016543-index.htm"
+  },
+  {
+    "company": "Momentus",
+    "revenue": "$1.1M",
+    "period": "Year to Dec 2025",
+    "growth": "-47% YoY",
+    "source": "10-K filed with the SEC, 31 Mar 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1781162/000162828026022291/0001628280-26-022291-index.htm"
+  },
+  {
+    "company": "Velo3D",
+    "revenue": "$46.0M",
+    "period": "Year to Dec 2025",
+    "growth": "+12% YoY",
+    "source": "10-K filed with the SEC, 31 Mar 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/1825079/000119312526134997/0001193125-26-134997-index.htm"
+  },
+  {
+    "company": "Merlin",
+    "revenue": "$6.7M",
+    "period": "9 months to Sep 2026",
+    "growth": "+13% YoY",
+    "source": "10-Q filed with the SEC, 12 Nov 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/2028707/000162828026073397/0001628280-26-073397-index.htm"
+  },
+  {
+    "company": "York Space Systems",
+    "revenue": "$293M",
+    "period": "9 months to Sep 2026",
+    "growth": "+4% YoY",
+    "source": "10-Q filed with the SEC, 13 Nov 2026",
+    "url": "https://www.sec.gov/Archives/edgar/data/2086587/000162828026073533/0001628280-26-073533-index.htm"
+  },
+  {
+    "company": "Anduril Industries",
+    "revenue": "$2.2B",
+    "period": "Year to Dec 2025",
+    "growth": "+100% YoY",
+    "source": "Chief executive Brian Schimpf, 13 May 2026 (TechCrunch)",
+    "url": "https://techcrunch.com/2026/05/13/anduril-raises-5b-doubles-valuation-to-61b/"
   }
 ]

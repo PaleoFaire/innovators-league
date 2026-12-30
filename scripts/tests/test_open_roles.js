@@ -23,7 +23,7 @@ assert.ok(A > 0 && B > A, 'the open-roles helpers and their marker comments are 
 // The helpers as a page sees them, with `index` standing in for data/jobs_company_index.js.
 function helpers(index, noWindow) {
   const sandbox = noWindow ? {} : { window: { JOBS_COMPANY_INDEX: index } };
-  return vm.runInNewContext(UTILS.slice(A, B) + '\n({ getOpenRoles, formatOpenRoles, altKeySignal });', sandbox);
+  return vm.runInNewContext(UTILS.slice(A, B) + '\n({ getOpenRoles, formatOpenRoles });', sandbox);
 }
 const plain = value => JSON.parse(JSON.stringify(value));
 
@@ -81,22 +81,6 @@ test('the wording: "1 open role", "1,601 open roles"', () => {
   assert.strictEqual(formatOpenRoles(null), '');
 });
 
-test('the old formula sentence is never shown as a key signal', () => {
-  const { altKeySignal } = helpers(INDEX);
-  assert.strictEqual(altKeySignal({ keySignal: 'Hiring velocity: surging. Est. headcount: 25K+' }), '');
-  assert.strictEqual(altKeySignal({ keySignal: 'Hiring velocity: growing' }), '');
-  assert.strictEqual(altKeySignal({ keySignal: '  hiring velocity: quiet. Est. headcount: 700+' }), '');
-});
-
-test('any other key signal is shown as written', () => {
-  const { altKeySignal } = helpers(INDEX);
-  assert.strictEqual(altKeySignal({ keySignal: '8 recent articles' }), '8 recent articles');
-  assert.strictEqual(altKeySignal({ keySignal: 'Raised $50M; says hiring velocity: up' }), 'Raised $50M; says hiring velocity: up');
-  assert.strictEqual(altKeySignal({ keySignal: '' }), '');
-  assert.strictEqual(altKeySignal({}), '');
-  assert.strictEqual(altKeySignal(null), '');
-});
-
 // ── the real jobs index ──
 const realWindow = {};
 vm.runInNewContext(read('data/jobs_company_index.js'), { window: realWindow });
@@ -120,7 +104,7 @@ const PAGE_SCRIPTS = fs.readdirSync(ROOT).filter(f => f.endsWith('.js') && f !==
 const PAGES = fs.readdirSync(ROOT).filter(f => f.endsWith('.html'));
 
 test('no page or page script reads a headcount worked out from open roles, or a "velocity" label', () => {
-  // HEADCOUNT_ESTIMATES rows and ALT_DATA_SIGNALS rows no longer carry these fields.
+  // HEADCOUNT_ESTIMATES rows no longer carry these fields.
   const fields = /headcountEstimate|headcountFormatted|estimatedHeadcount|vacancyRate|hiringVelocity|\.isCurated|\.growthTrend/;
   for (const name of PAGE_SCRIPTS.concat(PAGES)) {
     const hit = read(name).split('\n').find(line => fields.test(line));

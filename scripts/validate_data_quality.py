@@ -67,9 +67,7 @@ KNOWN_UNTRACKED = {
 }
 
 ANALYTICS = [
-    "GOV_CONTRACTS", "SAM_CONTRACTS", "GROWTH_SIGNALS", "ALT_DATA_SIGNALS",
-    "PATENT_INTEL", "HEADCOUNT_ESTIMATES", "REVENUE_INTEL", "COMPANY_SIGNALS",
-    "MOSAIC_SCORES", "TRL_RANKINGS", "VALLEY_OF_DEATH", "CONTRACTOR_READINESS",
+    "GOV_CONTRACTS", "HEADCOUNT_ESTIMATES", "REVENUE_INTEL", "COMPANY_SIGNALS", "TRL_RANKINGS",
 ]
 
 
@@ -127,14 +125,15 @@ def main():
     errors, warnings = [], []
     d = DATA_JS.read_text()
 
-    # 0. never publish invented ("seeded") placeholder datasets (added 26 Nov 2026)
+    # 0. never publish typed placeholder data in a file a job is meant to fill (added 26 Nov 2026; until
+    #    29 Dec it caught only "seeded", and three files marked "live_pending" or "curated_seed" got past it)
     for f in sorted((DATA_JS.parent / "data").glob("*_auto.js*")):
         try:
             txt = f.read_text(errors="ignore")
         except OSError:
             continue
-        if re.search(r'"source_status"\s*:\s*"seeded"|^// Source status: seeded', txt, re.M):
-            errors.append(f"{f.name}: seeded placeholder data; the site never publishes invented records "
+        if re.search(r'"(?:source_status|_?source)"\s*:\s*"(?:seeded|live_pending|curated_seed)"|^// Source status: (?:seeded|live_pending)', txt, re.M):
+            errors.append(f"{f.name}: placeholder data; the site never publishes invented records "
                           f"(emit an empty 'unavailable' payload instead)")
 
     # 11. size ceiling

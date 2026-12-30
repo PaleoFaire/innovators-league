@@ -259,9 +259,46 @@ FUNDS = {
                     urls=["https://vvyks1bt.api.sanity.io/v2021-10-21/data/query/production"],
                     discover=True,
                     note="Finn Murphy's NYC early-stage fund (added 18 Dec 2026); public Sanity dataset, 44 cos then, about half vertical-AI software"),
-    # Not readable without a browser (JS-only pages), kept here so the gap is
-    # on record: General Catalyst, DCVC, Breakthrough Energy, Initialized,
-    # Interlagos, Point72 Ventures (TLS 1.0 only).
+    # Added 29 Dec 2026: the funds on the investors page that nothing was reading, plus
+    # Accel, GV and Index. All generalists or accelerators here are read for holdings and
+    # investor back-fill only; DCVC, Breakthrough and Point72 also feed discovery.
+    "GC": dict(name="General Catalyst", short="GC", investor="General Catalyst", alias=r"general catalyst",
+               kind="getro", getro=dict(collection=222, origin="https://jobs.generalcatalyst.com"),
+               urls=["https://www.generalcatalyst.com/portfolio"], discover=False,
+               note="Getro job board"),
+    "DCVC": dict(name="DCVC", short="DCVC", investor="DCVC", alias=r"\bdcvc\b|data collective",
+                 kind="getro", getro=dict(collection=514, origin="https://jobs.dcvc.com"),
+                 urls=["https://www.dcvc.com/companies/"], discover=True, note="Getro job board"),
+    "BEV": dict(name="Breakthrough Energy Ventures", short="BEV", investor="Breakthrough Energy Ventures",
+                alias=r"breakthrough energy", kind="bev",
+                urls=["https://www.breakthroughenergy.org/our-work/breakthrough-energy-ventures/"],
+                discover=True, note="The page carries the whole portfolio as JSON: name, one line, site"),
+    "Lightspeed": dict(name="Lightspeed Venture Partners", short="Lightspeed", investor="Lightspeed Venture Partners",
+                       alias=r"lightspeed", kind="consider",
+                       consider=dict(origin="https://jobs.lsvp.com", board="lightspeed"),
+                       urls=["https://lsvp.com/companies/"], discover=False, note="Consider job board"),
+    "BVP": dict(name="Bessemer Venture Partners", short="BVP", investor="Bessemer Venture Partners",
+                alias=r"bessemer", kind="consider",
+                consider=dict(origin="https://jobs.bvp.com", board="bessemer-ventures"),
+                urls=["https://www.bvp.com/portfolio"], discover=False, note="Consider job board"),
+    "KP": dict(name="Kleiner Perkins", short="KP", investor="Kleiner Perkins", alias=r"kleiner",
+               kind="consider", consider=dict(origin="https://jobs.kleinerperkins.com", board="kleiner-perkins"),
+               urls=["https://www.kleinerperkins.com/partnerships/"], discover=False, note="Consider job board"),
+    "Point72 Ventures": dict(name="Point72 Ventures", short="Point72 Ventures", investor="Point72 Ventures",
+                             alias=r"point ?72", kind="links", urls=["https://p72.vc/portfolio/"], discover=True),
+    "YC": dict(name="Y Combinator", short="YC", investor="Y Combinator", alias=r"y combinator|\byc\b",
+               kind="yc", urls=["https://yc-oss.github.io/api/companies/all.json"], discover=False,
+               note="Hard-tech companies only, from the public mirror of YC's own directory"),
+    "Accel": dict(name="Accel", short=None, investor="Accel", alias=r"\baccel\b", kind="getro",
+                  getro=dict(collection=8672, origin="https://jobs.accel.com"),
+                  urls=["https://www.accel.com/companies"], discover=False, note="Getro job board"),
+    "GV": dict(name="GV", short=None, investor="GV", alias=r"\bgv\b|google ventures", kind="links",
+               urls=["https://www.gv.com/portfolio"], discover=False),
+    "Index": dict(name="Index Ventures", short=None, investor="Index Ventures", alias=r"index ventures",
+                  kind="slugs", urls=["https://www.indexventures.com/companies/"], discover=False,
+                  note="Subpage slugs only"),
+    # No public list to read (checked 29 Dec 2026): Thrive, Coatue, Benchmark, NVentures.
+    # Their moves can only come from funding news. Initialized and Interlagos: JS-only pages.
 }
 
 # Domains that appear on every fund page and are never a portfolio company.
@@ -974,13 +1011,65 @@ def extract_portfolio_cards(fund: dict) -> list[dict]:
     return out
 
 
-EXTRACTORS = {"a16z": extract_a16z, "wp_company": extract_wp_company, "sanity": extract_sanity,
+def extract_bev(fund: dict) -> list[dict]:
+    """Breakthrough Energy Ventures: the portfolio page embeds its CMS items as
+    JSON. Each company item starts at its title and ends in "type":"company"."""
+    t = get(fund["urls"][0]).text
+    val = lambda blob, k: (re.search(r'"%s":\{"name":"[^"]*","type":"text","value":"((?:[^"\\]|\\.)*)"' % k, blob) or [None, ""])[1]
+    un = lambda x: json.loads(f'"{x}"', strict=False) if x else ""
+    out, seen = [], set()
+    for blob in re.split(r'\{"elements":(?=\{"title":\{"name":"title")', t)[1:]:
+        m = re.search(r'"type":"([a-z_]+)","workflowStep"', blob)
+        if not m or m.group(1) != "company":
+            continue
+        name = clean_text(un(val(blob, "title").replace("\\'", "'")))
+        if name and name.lower() not in seen:
+            seen.add(name.lower())
+            out.append(holding(name=name, website=un(val(blob, "url").replace("\\'", "'")).strip(),
+                               blurb=clean_text(un(val(blob, "description").replace("\\'", "'"))), source_url=fund["urls"][0]))
+    return out
+
+
+YC_HARD = re.compile(r"hard tech|robotics$|aerospace|space|satellite|defen[cs]e|drones?|semiconductor|energy|climate|"
+                     r"manufacturing|advanced materials|nuclear|hardware", re.I)
+
+
+def extract_yc(fund: dict) -> list[dict]:
+    """Y Combinator's directory lists ~6,400 companies; keep active ones whose
+    industry or tags are hard tech, with the batch as the date."""
+    out = []
+    for c in get(fund["urls"][0]).json():
+        sub = c.get("subindustry") or ""
+        if c.get("status") in ("Inactive", "Acquired") or not (sub.startswith("Industrials") or any(YC_HARD.search(x) for x in c.get("tags") or [])):
+            continue
+        out.append(holding(name=c.get("name") or "", website=c.get("website") or "", focus=sub,
+                           blurb=c.get("one_liner") or "", hq=(c.get("all_locations") or "").split(";")[0],
+                           source_url=c.get("url") or "https://www.ycombinator.com/companies"))
+    return out
+
+
+EXTRACTORS = {"a16z": extract_a16z, "bev": extract_bev, "yc": extract_yc, "wp_company": extract_wp_company, "sanity": extract_sanity,
               "sanity_nebular": extract_sanity_nebular,
               "cards_8vc": extract_cards_8vc, "cards_lux": extract_cards_lux,
               "links": extract_links, "slugs": extract_slugs, "getro": extract_getro,
               "a16z_board": extract_a16z_board, "consider": extract_consider,
               "sequoia_sitemap": extract_sequoia_sitemap, "cos_json": extract_cos_json,
               "portfolio_cards": extract_portfolio_cards}
+
+
+def unread(prev: dict, why: str, when: str) -> dict:
+    """What to keep for a fund whose page could not be read: last run's list, marked stale. Dropping the
+    list (as this did until 29 Dec 2026) made the next good read a first read, so that week's new names were lost."""
+    return {**prev, "error": why, "stale_since": prev.get("stale_since", when)}
+
+
+def saved_holdings(rows: list[dict], prev: dict, new_ids: set) -> list[dict]:
+    """The fund's list as saved. first_seen is the day a name turned up on a list we were already
+    following. A name that was there on our first read has none: we can't know when it was added."""
+    was = {h.get("id"): h.get("first_seen", "") for h in prev.get("holdings", [])}
+    return [{"id": h["id"], "name": h["name"], "domain": h["domain"], "first_funded": h["first_funded"],
+             "first_seen": today() if h["id"] in new_ids else was.get(h["id"], ""), "known_as": h["known_as"]}
+            for h in rows]
 
 
 def merge_holdings(primary: list[dict], extra: list[dict]) -> list[dict]:
@@ -1121,8 +1210,7 @@ def main() -> int:
         except Exception as e:                                 # noqa: BLE001
             why = f"{type(e).__name__}: {e}"[:200]
             print(f"   FAILED: {why}")
-            report[key] = {**{k: v for k, v in prev.items() if k != "holdings"}, "error": why,
-                           "stale_since": prev.get("stale_since", generated.isoformat())}
+            report[key] = unread(prev, why, generated.isoformat())
             broken.append(key)
             continue
         rows = [h for h in rows if h["name"] or h["domain"]]
@@ -1130,8 +1218,7 @@ def main() -> int:
         if not rows or (before >= MIN_PREV_FOR_GUARD and len(rows) < before * MIN_KEEP):
             why = f"parsed {len(rows)} holdings (last run: {before}); the page or feed has probably changed"
             print(f"   FAILED: {why}")
-            report[key] = {**{k: v for k, v in prev.items() if k != "holdings"}, "error": why,
-                           "stale_since": prev.get("stale_since", generated.isoformat())}
+            report[key] = unread(prev, why, generated.isoformat())
             broken.append(key)
             continue
 
@@ -1169,8 +1256,7 @@ def main() -> int:
             "overlap": round(overlap, 3), "new_this_run": len(new_ids), "baseline": not prev_ids,
             "new_names": [h["name"] or h["domain"] for h in rows if h["id"] in set(new_ids)][:40],
             "candidates": 0, "rejected_by_bar": {},
-            "holdings": [{"id": h["id"], "name": h["name"], "domain": h["domain"],
-                          "first_funded": h["first_funded"], "known_as": h["known_as"]} for h in rows],
+            "holdings": saved_holdings(rows, prev, set(new_ids)),
         }
         for h in unknown:
             raw_cands.append((key, fund, overlap, h, h["id"] in set(new_ids)))

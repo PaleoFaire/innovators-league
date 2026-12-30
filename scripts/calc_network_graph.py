@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Derive NETWORK_GRAPH + ECOSYSTEM_NETWORK edges from the COMPANIES array.
+Derive NETWORK_GRAPH edges from the COMPANIES array.
 
 Edges are generated from:
   * `competitors` field (undirected competes-with edges)

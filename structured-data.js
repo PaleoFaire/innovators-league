@@ -40,7 +40,7 @@
     document.head.appendChild(s);
   }
 
-  var BASE = 'https://paleofaire.github.io/innovators-league/';
+  var BASE = 'https://paleofaire.github.io/innovators-league';
 
   // ─── Organization ────────────────────────────────────────────────────────
   inject({
@@ -60,7 +60,7 @@
     'founder': {
       '@type': 'Person',
       'name': 'Stephen McBride',
-      'sameAs': 'https://twitter.com/stephenmcb'
+      'sameAs': 'https://x.com/DisruptionHedge'
     }
   });
 

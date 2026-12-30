@@ -159,8 +159,8 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // 3. Hiring comparison
-    if (typeof ALT_DATA_SIGNALS !== 'undefined') {
-      html += '<div class="compare-section"><h3>Hiring & Signals</h3><div class="compare-table-wrap"><table class="compare-table"><thead><tr><th></th>';
+    if (typeof getOpenRoles === 'function') {
+      html += '<div class="compare-section"><h3>Hiring</h3><div class="compare-table-wrap"><table class="compare-table"><thead><tr><th></th>';
       selectedCompanies.forEach(function(c) { html += '<th>' + escapeHtml(c.name) + '</th>'; });
       html += '</tr></thead><tbody>';
 
@@ -173,19 +173,6 @@ document.addEventListener('DOMContentLoaded', function() {
       });
       html += '</tr>';
 
-      var altFields = [
-        { label: 'Web Traffic', key: 'webTraffic' },
-        { label: 'Signal Strength', key: 'signalStrength' }
-      ];
-
-      altFields.forEach(function(f) {
-        html += '<tr><td class="compare-label">' + f.label + '</td>';
-        selectedCompanies.forEach(function(c) {
-          var alt = ALT_DATA_SIGNALS.find(function(a) { return a.company === c.name; });
-          html += '<td>' + escapeHtml(alt ? String(alt[f.key] || '\u2014') : '\u2014') + '</td>';
-        });
-        html += '</tr>';
-      });
       html += '</tbody></table></div></div>';
     }
 
