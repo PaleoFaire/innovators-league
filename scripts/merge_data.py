@@ -747,7 +747,7 @@ def update_vc_portfolios(data_js_content):
             continue
 
         # Build updated portfolio string
-        all_companies = list(existing_companies) + new_additions
+        all_companies = sorted(existing_companies.union(new_additions), key=str.lower)      # one order, so a night's changes can be read
         new_portfolio_str = ", ".join(f'"{c}"' for c in all_companies)
 
         # Replace in content

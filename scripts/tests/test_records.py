@@ -97,10 +97,25 @@ class Filings(unittest.TestCase):
         self.assertEqual(formd.person_key("Marko Lončar"), formd.person_key("Marko Loncar"))
         self.assertEqual(formd.person_key("Palmer Luckey"), formd.person_key("Palmer F. Luckey"))
 
-    def test_a_registration_belongs_to_a_company_only_in_its_state(self):
-        index = ipo.index_of({"Radiant": {"ticker": "", "state": "CA"}, "Quantum Space": {"ticker": "", "state": "MD"}})
-        self.assertIsNone(ipo.owner([("Radiant Holdings, Inc.", "NY")], index))
-        self.assertEqual(ipo.owner([("Quantum Space, Inc.", "DE")], index), "Quantum Space")
+    COMPANIES = {name: {"ticker": "", "state": state, "country": country} for name, state, country in [
+        ("Radiant", "CA", "United States"), ("Quantum Space", "MD", "United States"), ("SEEQC", "NY", "United States"),
+        ("AIR", "", "Israel"), ("ProLogium", "", "Taiwan"), ("The Exploration Company", "", "Germany")]}
+
+    def test_a_registration_belongs_to_a_company_only_where_it_is(self):
+        owner = lambda *filers: ipo.owner(list(filers), self.COMPANIES, ipo.index_of(self.COMPANIES))
+        self.assertIsNone(owner(("Radiant Holdings, Inc.", "NY")))
+        self.assertEqual(owner(("Radiant Industries, Inc.", "CA")), "Radiant")
+        self.assertEqual(owner(("Quantum Space, Inc.", "DE")), "Quantum Space")           # a long name that agrees in full
+        self.assertIsNone(owner(("AIR Ltd", "C0")))                                      # a tobacco firm in Dubai, not the aircraft maker
+        self.assertEqual(owner(("AIR Ltd", "L3")), "AIR")
+        self.assertIsNone(owner(("Space Exploration Technologies Corp", "TX")))
+        self.assertEqual(owner(("Translational Development Acquisition Corp.", "NY"), ("ProLogium Holding Inc.", "F5")), "ProLogium")
+
+    def test_the_newest_paper_counts_and_a_withdrawal_is_one(self):
+        paper = lambda form, day: (form, {"display_names": ["SeeQC, Inc.  (CIK 0001779977)"], "biz_states": ["NY"], "file_date": day, "form": form}, "x.htm")
+        newest = lambda *papers: ipo.newest_by_company(list(papers), self.COMPANIES)["SEEQC"][:2]
+        self.assertEqual(newest(paper("S-4", "2026-06-17"), paper("S-1", "2026-11-06"), paper("RW", "2026-08-28")), ("2026-11-06", "S-1"))
+        self.assertEqual(newest(paper("S-1", "2026-06-29"), paper("RW", "2026-08-28")), ("2026-08-28", "RW"))
 
     def test_a_ticker_that_passed_to_another_firm(self):
         self.assertFalse(sec.same_company("Intuitive Machines", "Lunar Ventures Corp"))

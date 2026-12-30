@@ -239,7 +239,7 @@ def main():
     }
     json.dump(labour, open(OUT / f"labour_{cur_month}.json", "w"), indent=1)
 
-    # ── wages (Greenhouse pay transparency) ──
+    # ── wages (the pay a board states beside the job, not pay read in its text) ──
     mids_by_class, mids_by_state, mids_by_title = defaultdict(list), defaultdict(list), defaultdict(list)
     for j in jobs_now:
         n = j.get("company"); c = companies.get(n)
@@ -269,7 +269,7 @@ def main():
                                   key=lambda x: -x["median_midpoint"])[:15],
         "most_common_paid_titles": sorted(({"title": t, "n": len(v), "median_midpoint": int(statistics.median(v))} for t, v in mids_by_title.items() if len(v) >= 4),
                                           key=lambda x: -x["n"])[:15],
-        "note": "Greenhouse postings with a published USD range (pay-transparency states over-represented: CA, CO, NY, WA). Midpoint of the range.",
+        "note": "Postings whose own board states a pay range in dollars: Greenhouse, Ashby and Lever, and from January 2027 Pinpoint, Breezy and Recruitee (pay-transparency states over-represented: CA, CO, NY, WA). Midpoint of the range.",
     }
     json.dump(wages, open(OUT / f"wages_{cur_month}.json", "w"), indent=1)
 

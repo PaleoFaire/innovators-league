@@ -251,6 +251,16 @@
   "held": "2026-12-28"
  },
  {
+  "company": "Pairwise",
+  "platform": "lever",
+  "slug": "pairwise",
+  "employer": "Pairwise",
+  "evidence": "domain-slug lever:pairwise",
+  "reason": "board only says 'Pairwise'; no link to the company's website",
+  "status": "review",
+  "held": "2026-12-30"
+ },
+ {
   "company": "Primer AI",
   "platform": "ashby",
   "slug": "primer",
@@ -260,6 +270,16 @@
   "reason": "belongs to Primer (primer.com), a school operator",
   "status": "wrong",
   "held": "2026-12-28"
+ },
+ {
+  "company": "Quint Computing",
+  "platform": "lever",
+  "slug": "quint-computing",
+  "employer": "Quint Computing Trial",
+  "evidence": "domain-slug lever:quint-computing",
+  "reason": "board only says 'Quint Computing Trial'; no link to the company's website",
+  "status": "review",
+  "held": "2026-12-30"
  },
  {
   "company": "Radiant",
@@ -273,6 +293,16 @@
   "held": "2026-12-28"
  },
  {
+  "company": "Reach Power",
+  "platform": "lever",
+  "slug": "reachpower",
+  "employer": "Reach",
+  "evidence": "domain-slug lever:reachpower",
+  "reason": "board only says 'Reach'; no link to the company's website",
+  "status": "review",
+  "held": "2026-12-30"
+ },
+ {
   "company": "Resilience",
   "platform": "greenhouse",
   "slug": "resilience",
@@ -281,6 +311,16 @@
   "reason": "belongs to Resilience, an insurer",
   "status": "wrong",
   "held": "2026-12-28"
+ },
+ {
+  "company": "restor3d",
+  "platform": "lever",
+  "slug": "restor3d",
+  "employer": "restor3d",
+  "evidence": "domain-slug lever:restor3d",
+  "reason": "board only says 'restor3d'; no link to the company's website",
+  "status": "review",
+  "held": "2026-12-30"
  },
  {
   "company": "Revel",

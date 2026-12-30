@@ -206,7 +206,7 @@ def main():
         })
 
     # Sort by total raised descending
-    tracker.sort(key=lambda x: x["totalRaisedRaw"], reverse=True)
+    tracker.sort(key=lambda x: (-x["totalRaisedRaw"], x["company"].lower()))
 
     # Save
     output_path = DATA_DIR / "funding_tracker_auto.json"

@@ -494,6 +494,21 @@ def test_smartrecruiters_and_icims_never_return_part_of_a_board():
 
 
 # ─── A board that cannot be read keeps its last whole read, for a while ───
+def test_only_companies_nobody_has_looked_at():
+    looked = {"Old": {"checked": "2026-11-02"}, "Came back": {"checked": "2026-10-07"}, "This month": {"checked": "2026-12-02"}}
+    todo = [{"name": "Old", "added": "2025-06"}, {"name": "Undated", "added": ""}, {"name": "Came back", "added": "2026-12"},
+            {"name": "This month", "added": "2026-12"}, {"name": "Brand new", "added": "2026-12"}]
+    assert [c["name"] for c in dj.never_looked_at(todo, looked)] == ["Undated", "Came back", "Brand new"]
+
+
+def test_new_companies_are_looked_up_before_the_nightly_read():
+    text = (Path(__file__).resolve().parents[2] / ".github" / "workflows" / "jobs-stocks-sync.yml").read_text()
+    assert text.index("discover_job_boards.py --new") < text.index("scripts/fetch_jobs.py")
+    kept = text[text.index("git add "):]
+    for name in ("job_boards.json", "job_boards_discovered.json", "job_boards_held.json"):
+        assert f"data/pulse/{name}" in kept, f"{name} would be written and thrown away"
+
+
 from datetime import date, timedelta  # noqa: E402
 
 

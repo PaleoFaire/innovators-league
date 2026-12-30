@@ -22,12 +22,30 @@ LEGAL_NAMES = {"SpaceX": "Space Exploration Technologies", "iQPS": "QPS Holdings
                "Lightelligence": "Shanghai Xizhi Technology"}
 
 
-FIELDS = ("sector", "subsector", "state", "ticker", "description")
+# How the SEC writes where a filer is: the two letters of a state, or its own code for a country
+# (https://www.sec.gov/submit-filings/filer-support-resources/edgar-state-country-codes). The countries we hold companies in.
+COUNTRY_CODES = {
+    "Australia": "C3", "Austria": "C4", "Belgium": "C9", "Brazil": "D5", "Bulgaria": "E0",
+    "Canada": "A0 A1 A2 A3 A4 A5 A6 A7 A8 A9 B0 Z4", "China": "F4 K3", "Croatia": "1M", "Czechia": "2N", "Denmark": "G7", "Estonia": "1H",
+    "Finland": "H9", "France": "I0", "Germany": "2M", "Greece": "J3", "India": "K7", "Ireland": "L2", "Israel": "L3", "Italy": "L6",
+    "Japan": "M0", "Latvia": "1R", "Luxembourg": "N4", "Netherlands": "P7", "New Zealand": "Q2", "Nigeria": "Q5", "Norway": "Q8", "Oman": "P4",
+    "Poland": "R9", "Portugal": "S1", "Singapore": "U0", "Slovenia": "2A", "South Africa": "T3", "South Korea": "M5", "Spain": "U3",
+    "Sweden": "V7", "Switzerland": "V8", "Taiwan": "F5", "Turkey": "W8", "Ukraine": "2H", "United Arab Emirates": "C0", "United Kingdom": "X0"}
+
+
+def at_home(company, code):
+    """Is the filer where the company is? company: a row of records(); code: the SEC's code for the filer's address."""
+    if company["country"] in ("", "United States"):
+        return bool(code) and code == company["state"]
+    return bool(code) and code in COUNTRY_CODES.get(company["country"], "").split()
+
+
+FIELDS = ("sector", "subsector", "state", "country", "ticker", "description")
 MEDICAL = re.compile(r"\b(?:patients?|surg(?:ery|ical|eons?)|clinical trials?|implants?|medical devices?|therap(?:y|ies|eutics?)|diagnostics?)\b", re.I)
 
 
 def records(text=None):
-    """{name: {"sector", "subsector", "state", "ticker", "description"}} for every company in data.js."""
+    """{name: {"sector", "subsector", "state", "country", "ticker", "description"}} for every company in data.js."""
     text = text if text is not None else (ROOT / "data.js").read_text(encoding="utf-8")
     start = text.index("const COMPANIES = [")
     found, current = {}, None

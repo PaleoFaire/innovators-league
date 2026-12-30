@@ -34,6 +34,8 @@ Usage
   python3 scripts/discover_job_boards.py --only "Valar Atomics,Antares"
   python3 scripts/discover_job_boards.py --workers 8 --no-slug-probes
   python3 scripts/discover_job_boards.py --skip-checked-today   # resume an interrupted run
+  python3 scripts/discover_job_boards.py --new           # only companies nobody has looked at yet (every night, before
+                                                         # the boards are read, so a company's jobs show the day after it is added)
 """
 import json
 import re
@@ -62,7 +64,7 @@ NAME_PROBE_PLATFORMS = ("greenhouse", "ashby", "lever", "workable", "smartrecrui
 def load_companies():
     js = ('const fs=require("fs"),vm=require("vm");const s={};vm.createContext(s);'
           'vm.runInContext(fs.readFileSync("data.js","utf8")+";globalThis.__n=COMPANIES.map(c=>({name:c.name,'
-          'website:c.website||\'\',status:c.status||\'\',ticker:c.ticker||\'\',location:c.location||\'\',country:c.country||\'\'}));",s);console.log(JSON.stringify(s.__n));')
+          'website:c.website||\'\',status:c.status||\'\',ticker:c.ticker||\'\',location:c.location||\'\',country:c.country||\'\',added:c.addedDate||\'\'}));",s);console.log(JSON.stringify(s.__n));')
     raw = subprocess.run(["node", "-e", js], capture_output=True, text=True, cwd=ROOT, check=True).stdout
     return json.loads(raw)
 
@@ -89,6 +91,13 @@ def companies_needing_boards(companies, registry, health, only=None):
         if not live:
             todo.append(c)
     return todo
+
+
+def never_looked_at(todo, looked_at):
+    """Companies not searched since they were added: no record of a search, or (one that was taken out
+    and came back) a record from before the month it was added. looked_at: {name: its last record}."""
+    return [c for c in todo if (looked_at.get(c["name"]) or {}).get("checked", "")[:7] < (c.get("added") or "0000")[:7]
+            or c["name"] not in looked_at]
 
 
 def _probe_and_verify(company, website, platform, slug, own_site, crowded, how, evidence, hq="", country=""):
@@ -266,6 +275,8 @@ def main(argv=None):
     if skip_today:
         today = jb.today_iso()
         todo = [c for c in todo if (existing.get(c["name"]) or {}).get("checked") != today]
+    if "--new" in argv:
+        todo = never_looked_at(todo, existing)
     if limit:
         todo = todo[:limit]
     live_companies = {r["company"] for r in registry if r.get("jobs_seen")}
