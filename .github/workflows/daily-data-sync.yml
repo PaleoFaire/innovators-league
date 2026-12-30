@@ -225,6 +225,11 @@ jobs:
       - name: Build the Calendar (data/calendar.json)
         run: python3 scripts/build_calendar.py || echo "::warning::calendar build failed"
 
+      # The founder benchmark (benchmark.html): the latest raise and federal award of each company, from
+      # today's records. Built weekly until 30 Dec 2026, it said "none on record" for contracts found that week.
+      - name: Build the founder benchmark (data/pulse_companies_auto.js)
+        run: python3 scripts/build_pulse_companies.py || echo "::warning::benchmark build failed"
+
       # Where founders worked before (data/founders_from.js), from the founder line of each record.
       - name: Build the founders list (data/founders_from.js)
         run: node scripts/build_founders_from.js || echo "::warning::founders list build failed"

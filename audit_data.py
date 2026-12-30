@@ -139,7 +139,7 @@ if companies:
     # Key fields to check
     key_fields = ["description", "founder", "location", "lat", "lng",
                   "fundingStage", "totalRaised", "investors", "tags",
-                  "scores", "thesisCluster", "techApproach"]
+                  "thesisCluster", "techApproach"]
 
     print(f"\n  --- Missing Key Fields ---")
     for field in key_fields:
@@ -201,36 +201,6 @@ if companies:
     signal_counts = Counter(signals)
     for signal, count in sorted(signal_counts.items()):
         print(f"  {signal}: {count}")
-
-    print(f"\n  --- Score Distribution ---")
-    all_zero = []
-    score_fields_set = set()
-    for c in companies:
-        scores = c.get("scores", {})
-        if scores:
-            score_fields_set.update(scores.keys())
-            vals = list(scores.values())
-            if all(v == 0 for v in vals):
-                all_zero.append(c.get("name", "?"))
-    print(f"  Score fields found: {score_fields_set}")
-    print(f"  Companies with all-zero scores: {len(all_zero)}")
-    if all_zero:
-        for name in all_zero:
-            print(f"    - {name}")
-
-    # Score statistics
-    for field in sorted(score_fields_set):
-        vals = [c.get("scores", {}).get(field, 0) for c in companies if c.get("scores")]
-        if vals:
-            avg = sum(vals) / len(vals)
-            print(f"  {field}: avg={avg:.1f}, min={min(vals)}, max={max(vals)}")
-
-    # Check for companies missing scores entirely
-    no_scores = [c.get("name","?") for c in companies if not c.get("scores")]
-    if no_scores:
-        print(f"\n  Companies with NO scores object: {len(no_scores)}")
-        for n in no_scores[:10]:
-            print(f"    - {n}")
 
     # Investors field
     print(f"\n  --- Investors Field ---")
@@ -307,9 +277,9 @@ print("4. OTHER DATA ARRAYS ANALYSIS")
 print("="*80)
 
 other_arrays = [
-    "INNOVATOR_SCORES", "PREV_WEEK_SCORES", "DEAL_TRACKER", "GOV_CONTRACTS",
+    "DEAL_TRACKER", "GOV_CONTRACTS",
     "SECTOR_MOMENTUM", "IPO_PIPELINE", "MARKET_PULSE", "FUNDING_TRACKER",
-    "NEWS_TICKER", "WEEKLY_DIGEST", "TRL_RANKINGS", "PRODUCT_LAUNCHES",
+    "NEWS_TICKER", "WEEKLY_DIGEST", "PRODUCT_LAUNCHES",
     "GROWTH_SIGNALS", "HEADCOUNT_ESTIMATES", "REVENUE_INTEL", "NEWS_FEED",
     "STORY_LEADS", "EXPERT_TAKES", "FIELD_NOTES", "COMMUNITY_EVENTS",
     "GOV_DEMAND_TRACKER", "NIH_GRANTS", "ARPA_E_PROJECTS", "BUDGET_SIGNALS",

@@ -5741,30 +5741,6 @@
     "reported": "2026-11-06"
   },
   {
-    "company": "Shield AI",
-    "investor": "Undisclosed",
-    "amount": "$1B",
-    "round": "Series H",
-    "date": "2026-11",
-    "valuation": "$28.8B",
-    "leadOrParticipant": "lead",
-    "headline": "Verified 30 Dec 2026: Tectonic",
-    "source_url": "https://www.tectonicdefense.com/shield-ai-raises-2-5b-to-buy-echodyne-for-5-3b/",
-    "reported": "2026-11-06"
-  },
-  {
-    "company": "Shield AI",
-    "investor": "Blackstone",
-    "amount": "$1B",
-    "round": "Structured equity",
-    "date": "2026-11",
-    "valuation": "$28.8B",
-    "leadOrParticipant": "lead",
-    "headline": "Verified 30 Dec 2026: Tectonic",
-    "source_url": "https://www.tectonicdefense.com/shield-ai-raises-2-5b-to-buy-echodyne-for-5-3b/",
-    "reported": "2026-11-06"
-  },
-  {
     "company": "CesiumAstro",
     "investor": "Janus Henderson",
     "amount": "$730M",
@@ -13009,18 +12985,6 @@
     "reported": "2026-08-24"
   },
   {
-    "company": "Xynova",
-    "investor": "Meituan",
-    "amount": "~$100M",
-    "round": "Series A extension",
-    "date": "2026-08",
-    "valuation": "$1B+",
-    "leadOrParticipant": "lead",
-    "headline": "Verified 30 Dec 2026: Infor Capital",
-    "source_url": "https://inforcapital.com/news/chinese-robot-hand-firm-xynova-raises-100-million-to-enter-unicorn-club-and-scale-production/",
-    "reported": "2026-08-24"
-  },
-  {
     "company": "Princeton Critical Minerals",
     "investor": "SOSV",
     "amount": "$11M",
@@ -16074,6 +16038,54 @@
     "reported": "2026-07-21"
   },
   {
+    "company": "Xynova",
+    "investor": "Meituan",
+    "amount": "~$70M",
+    "round": "Series A+",
+    "date": "2026-07",
+    "valuation": "$1B+",
+    "leadOrParticipant": "lead",
+    "headline": "Verified 30 Dec 2026: 36Kr",
+    "source_url": "https://eu.36kr.com/en/p/3899039079319432",
+    "reported": "2026-07-17"
+  },
+  {
+    "company": "Xynova",
+    "investor": "NIO Capital",
+    "amount": "~$70M",
+    "round": "Series A+",
+    "date": "2026-07",
+    "valuation": "$1B+",
+    "leadOrParticipant": "participant",
+    "headline": "Verified 30 Dec 2026: 36Kr",
+    "source_url": "https://eu.36kr.com/en/p/3899039079319432",
+    "reported": "2026-07-17"
+  },
+  {
+    "company": "Xynova",
+    "investor": "China Merchants Capital",
+    "amount": "~$70M",
+    "round": "Series A+",
+    "date": "2026-07",
+    "valuation": "$1B+",
+    "leadOrParticipant": "participant",
+    "headline": "Verified 30 Dec 2026: 36Kr",
+    "source_url": "https://eu.36kr.com/en/p/3899039079319432",
+    "reported": "2026-07-17"
+  },
+  {
+    "company": "Xynova",
+    "investor": "Xiaomi",
+    "amount": "~$70M",
+    "round": "Series A+",
+    "date": "2026-07",
+    "valuation": "$1B+",
+    "leadOrParticipant": "participant",
+    "headline": "Verified 30 Dec 2026: 36Kr",
+    "source_url": "https://eu.36kr.com/en/p/3899039079319432",
+    "reported": "2026-07-17"
+  },
+  {
     "company": "Beyond Reach Labs",
     "investor": "Interlagos",
     "amount": "$10M",
@@ -18628,12 +18640,48 @@
     "company": "Dawn Aerospace",
     "investor": "Balerion Space Ventures",
     "amount": "$25M",
-    "round": "Funding Round",
+    "round": "Series B",
     "date": "2026-06",
     "valuation": "$195M",
     "leadOrParticipant": "lead",
-    "headline": "Verified 30 Dec 2026: SpaceNews",
-    "source_url": "https://spacenews.com/dawn-aerospace-raises-25-million/",
+    "headline": "Verified 30 Dec 2026: Payload",
+    "source_url": "https://payloadspace.com/dawn-aerospace-raises-25m-series-b/",
+    "reported": "2026-06-17"
+  },
+  {
+    "company": "Dawn Aerospace",
+    "investor": "Mana Ventures",
+    "amount": "$25M",
+    "round": "Series B",
+    "date": "2026-06",
+    "valuation": "$195M",
+    "leadOrParticipant": "participant",
+    "headline": "Verified 30 Dec 2026: Payload",
+    "source_url": "https://payloadspace.com/dawn-aerospace-raises-25m-series-b/",
+    "reported": "2026-06-17"
+  },
+  {
+    "company": "Dawn Aerospace",
+    "investor": "ANA Future Frontier Fund",
+    "amount": "$25M",
+    "round": "Series B",
+    "date": "2026-06",
+    "valuation": "$195M",
+    "leadOrParticipant": "participant",
+    "headline": "Verified 30 Dec 2026: Payload",
+    "source_url": "https://payloadspace.com/dawn-aerospace-raises-25m-series-b/",
+    "reported": "2026-06-17"
+  },
+  {
+    "company": "Dawn Aerospace",
+    "investor": "NZVC",
+    "amount": "$25M",
+    "round": "Series B",
+    "date": "2026-06",
+    "valuation": "$195M",
+    "leadOrParticipant": "participant",
+    "headline": "Verified 30 Dec 2026: Payload",
+    "source_url": "https://payloadspace.com/dawn-aerospace-raises-25m-series-b/",
     "reported": "2026-06-17"
   },
   {
@@ -20528,8 +20576,8 @@
     "date": "2026-05",
     "valuation": "A$100M",
     "leadOrParticipant": "lead",
-    "headline": "Verified 30 Dec 2026: Tectonic",
-    "source_url": "https://www.tectonicdefense.com/aussie-sensing-startup-arkeus-raises-18m-series-a/",
+    "headline": "Verified 30 Dec 2026: Startup Daily",
+    "source_url": "https://www.startupdaily.net/topic/funding/arkeus-25m-series-a-qic-ventures-pentagon-contracts/",
     "reported": "2026-05-15"
   },
   {
@@ -20540,20 +20588,20 @@
     "date": "2026-05",
     "valuation": "A$100M",
     "leadOrParticipant": "participant",
-    "headline": "Verified 30 Dec 2026: Tectonic",
-    "source_url": "https://www.tectonicdefense.com/aussie-sensing-startup-arkeus-raises-18m-series-a/",
+    "headline": "Verified 30 Dec 2026: Startup Daily",
+    "source_url": "https://www.startupdaily.net/topic/funding/arkeus-25m-series-a-qic-ventures-pentagon-contracts/",
     "reported": "2026-05-15"
   },
   {
     "company": "Arkeus",
-    "investor": "Folkore Ventures",
+    "investor": "Folklore Ventures",
     "amount": "A$25M",
     "round": "Series A",
     "date": "2026-05",
     "valuation": "A$100M",
     "leadOrParticipant": "participant",
-    "headline": "Verified 30 Dec 2026: Tectonic",
-    "source_url": "https://www.tectonicdefense.com/aussie-sensing-startup-arkeus-raises-18m-series-a/",
+    "headline": "Verified 30 Dec 2026: Startup Daily",
+    "source_url": "https://www.startupdaily.net/topic/funding/arkeus-25m-series-a-qic-ventures-pentagon-contracts/",
     "reported": "2026-05-15"
   },
   {
@@ -20564,8 +20612,44 @@
     "date": "2026-05",
     "valuation": "A$100M",
     "leadOrParticipant": "participant",
-    "headline": "Verified 30 Dec 2026: Tectonic",
-    "source_url": "https://www.tectonicdefense.com/aussie-sensing-startup-arkeus-raises-18m-series-a/",
+    "headline": "Verified 30 Dec 2026: Startup Daily",
+    "source_url": "https://www.startupdaily.net/topic/funding/arkeus-25m-series-a-qic-ventures-pentagon-contracts/",
+    "reported": "2026-05-15"
+  },
+  {
+    "company": "Arkeus",
+    "investor": "Main Sequence Ventures",
+    "amount": "A$25M",
+    "round": "Series A",
+    "date": "2026-05",
+    "valuation": "A$100M",
+    "leadOrParticipant": "participant",
+    "headline": "Verified 30 Dec 2026: Startup Daily",
+    "source_url": "https://www.startupdaily.net/topic/funding/arkeus-25m-series-a-qic-ventures-pentagon-contracts/",
+    "reported": "2026-05-15"
+  },
+  {
+    "company": "Arkeus",
+    "investor": "Salus Ventures",
+    "amount": "A$25M",
+    "round": "Series A",
+    "date": "2026-05",
+    "valuation": "A$100M",
+    "leadOrParticipant": "participant",
+    "headline": "Verified 30 Dec 2026: Startup Daily",
+    "source_url": "https://www.startupdaily.net/topic/funding/arkeus-25m-series-a-qic-ventures-pentagon-contracts/",
+    "reported": "2026-05-15"
+  },
+  {
+    "company": "Arkeus",
+    "investor": "Beaten Zone Venture Partners",
+    "amount": "A$25M",
+    "round": "Series A",
+    "date": "2026-05",
+    "valuation": "A$100M",
+    "leadOrParticipant": "participant",
+    "headline": "Verified 30 Dec 2026: Startup Daily",
+    "source_url": "https://www.startupdaily.net/topic/funding/arkeus-25m-series-a-qic-ventures-pentagon-contracts/",
     "reported": "2026-05-15"
   },
   {
@@ -22045,6 +22129,50 @@
     "leadOrParticipant": "lead",
     "headline": "Verified 30 Dec 2026: SEC filing",
     "source_url": "https://www.sec.gov/Archives/edgar/data/2144330/000214433026000001/primary_doc.xml"
+  },
+  {
+    "company": "Xynova",
+    "investor": "Li Auto",
+    "amount": "",
+    "round": "Series A",
+    "date": "2026-05",
+    "valuation": "",
+    "leadOrParticipant": "lead",
+    "headline": "Verified 30 Dec 2026: 36Kr",
+    "source_url": "https://eu.36kr.com/en/p/3899039079319432"
+  },
+  {
+    "company": "Xynova",
+    "investor": "CICC Capital",
+    "amount": "",
+    "round": "Series A",
+    "date": "2026-05",
+    "valuation": "",
+    "leadOrParticipant": "lead",
+    "headline": "Verified 30 Dec 2026: 36Kr",
+    "source_url": "https://eu.36kr.com/en/p/3899039079319432"
+  },
+  {
+    "company": "Xynova",
+    "investor": "CICC Investment",
+    "amount": "",
+    "round": "Series A",
+    "date": "2026-05",
+    "valuation": "",
+    "leadOrParticipant": "lead",
+    "headline": "Verified 30 Dec 2026: 36Kr",
+    "source_url": "https://eu.36kr.com/en/p/3899039079319432"
+  },
+  {
+    "company": "Xynova",
+    "investor": "Zhewen Interactive",
+    "amount": "",
+    "round": "Series A",
+    "date": "2026-05",
+    "valuation": "",
+    "leadOrParticipant": "participant",
+    "headline": "Verified 30 Dec 2026: 36Kr",
+    "source_url": "https://eu.36kr.com/en/p/3899039079319432"
   },
   {
     "company": "Axoft",
@@ -26591,6 +26719,17 @@
     "leadOrParticipant": "lead",
     "headline": "Verified 30 Dec 2026: SEC filing",
     "source_url": "https://www.sec.gov/Archives/edgar/data/2128909/000212890926000001/primary_doc.xml"
+  },
+  {
+    "company": "Xynova",
+    "investor": "JD.com",
+    "amount": "",
+    "round": "Pre-Series A",
+    "date": "2026-03",
+    "valuation": "",
+    "leadOrParticipant": "lead",
+    "headline": "Verified 30 Dec 2026: 36Kr",
+    "source_url": "https://eu.36kr.com/en/p/3899039079319432"
   },
   {
     "company": "Constelli",

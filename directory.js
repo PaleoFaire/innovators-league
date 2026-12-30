@@ -723,7 +723,7 @@
 
     // The list of investors is worked out after the page is up.
     const script = document.createElement('script');
-    script.src = 'investor-graph.js?v=20261230d';
+    script.src = 'investor-graph.js?v=20261230e';
     script.onload = () => {
       if (!window.INVESTOR_LIST) return;
       const names = new Set(rows.map(row => row.name));

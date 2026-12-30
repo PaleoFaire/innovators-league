@@ -41,7 +41,7 @@ jobs:
 
       - name: Commit score snapshot
         run: |
-          git add data/weekly_brief.json data/prev_week_scores.json
+          git add data/weekly_brief.json
           # ── CONFLICT-MARKER GUARD ──
           if grep -RIlE '^<{7}|^>{7}|^={7}$' data.js data/ 2>/dev/null | head -1 | grep -q .; then
             echo "::error::Conflict markers detected in tracked files. Refusing to commit."

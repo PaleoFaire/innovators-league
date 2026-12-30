@@ -30,7 +30,6 @@ CLUSTERS = {
         ("investor-intelligence.html", "Big funds"),
         ("listed.html",                "Listed companies"),
         ("valuations.html",            "Valuations"),
-        ("captable.html",              "Cap tables"),
         ("govradar.html",              "Government contracts"),
     ],
 }
