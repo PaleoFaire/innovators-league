@@ -66,6 +66,7 @@ jobs:
             data/gov_contracts_raw.json
             data/gov_contracts_aggregated.json
             data/gov_contracts_auto.js
+            data/sbir_awards_auto.json
           retention-days: 7
 
   sync-news:
@@ -134,13 +135,10 @@ jobs:
           python-version: '3.11'
 
       - name: Install Python dependencies
-        run: pip install requests
+        run: pip install requests yfinance
 
       - name: Extract deal flow from news
         run: python scripts/fetch_deals.py
-
-      - name: Calculate sector momentum scores
-        run: python scripts/calc_sector_momentum.py
 
       - name: Detect IPO pipeline (SEC S-1 filings)
         run: python scripts/fetch_ipo_pipeline.py
@@ -148,50 +146,37 @@ jobs:
       - name: Fetch revenue intel (SEC XBRL)
         run: python scripts/fetch_revenue_intel.py
 
-      - name: Calculate growth signals
-        run: python scripts/calc_growth_signals.py
+      # Records read straight from the regulators, each row linked to its document. They read
+      # different sites, so one that fails leaves its last good file and the rest carry on;
+      # check_fresh.py at the end turns the run red when any of them stays quiet for too long.
+      - name: Officer changes and big agreements (SEC 8-K items)
+        run: python scripts/fetch_exec_moves.py
+        continue-on-error: true
+
+      - name: Insider trades (SEC Form 4)
+        run: python scripts/fetch_insider_trading.py
+        continue-on-error: true
+
+      - name: Private share sales (SEC Form D), for the Radar
+        run: python scripts/fetch_form_d_daily_index.py --days 8 --merge
+        continue-on-error: true
+
+      - name: Federal rules and comment deadlines (Federal Register)
+        run: python scripts/fetch_federal_register.py
+        continue-on-error: true
+
+      - name: Rocket launches, past and planned (The Space Devs)
+        run: python scripts/fetch_launches.py
+        continue-on-error: true
 
       - name: Calculate funding tracker summaries
         run: python scripts/calc_funding_tracker.py
 
-      - name: Calculate valuation benchmarks
-        run: python scripts/calc_valuation_benchmarks.py
-
-      - name: Calculate Innovator Scores (Frontier Index)
-        run: python scripts/calc_innovator_scores.py
-
       - name: Estimate headcount from job data
         run: python scripts/calc_headcount_estimates.py
 
-      - name: Clean stale placeholder data
-        run: python scripts/clean_stale_data.py
-        continue-on-error: true
-
-      # Round 7l proprietary metrics — run daily so panels stay fresh
-      # without waiting for the Sunday weekly sync. Each is independent
-      # and safe to re-run; failures don't block the rest of the pipeline.
       - name: Fetch Substack field notes
         run: python scripts/fetch_substack_posts.py
-        continue-on-error: true
-
-      - name: Calc Contractor Readiness
-        run: python scripts/calc_contractor_readiness.py
-        continue-on-error: true
-
-      - name: Calc Gov Demand Summary
-        run: python scripts/calc_gov_demand_summary.py
-        continue-on-error: true
-
-      - name: Calc Budget Signals
-        run: python scripts/calc_budget_signals.py
-        continue-on-error: true
-
-      - name: Calc Expert Takes
-        run: python scripts/calc_expert_takes.py
-        continue-on-error: true
-
-      - name: Calc Fund Intelligence
-        run: python scripts/calc_fund_intelligence.py
         continue-on-error: true
 
       - name: Calc Founder Mafias
@@ -200,10 +185,6 @@ jobs:
 
       - name: Calc Network Graph
         run: python scripts/calc_network_graph.py
-        continue-on-error: true
-
-      - name: Calc M&A comps
-        run: python scripts/calc_ma_comps.py
         continue-on-error: true
 
       - name: Emit Round 7l auto.js bundles
@@ -226,12 +207,20 @@ jobs:
       - name: Build the changes feed (data/feeds/changes.xml)
         run: python3 scripts/build_feeds.py || echo "::warning::feed build failed"
 
+      # Which rounds each fund led, where it led again, and the newest names on its page.
+      - name: Build the fund moves (data/fund_moves.json)
+        run: node scripts/build_fund_moves.js || echo "::warning::fund moves build failed"
+
       # The Wire + Pre-Announcement Radar (wire.html, radar.html, index strip).
       # Runs AFTER merge_data.py so the joins read today's data.js. Guarded the
       # same way — the pulse pages degrade to yesterday's file, never break
       # the sync.
       - name: Build the Wire + Radar (data/wire_auto.js)
         run: python3 scripts/build_wire.py || echo "::warning::wire build failed"
+
+      # Every dated event ahead: launches, results days, listings, trials, rule deadlines, conferences.
+      - name: Build the Calendar (data/calendar.json)
+        run: python3 scripts/build_calendar.py || echo "::warning::calendar build failed"
 
       # Live numbers for the navigation panels and the homepage tool cards
       # (data/nav_counts.json, fetched by nav.js on every page). Guarded like
@@ -254,7 +243,7 @@ jobs:
 
       - name: Commit and push changes (retry on conflict)
         run: |
-          # Same robust pattern as comprehensive-data-sync: stash local
+          # Stash local
           # edits, rebase onto remote, pop stash, stage, commit, push.
           # On push failure, soft-reset and retry. Survives parallel commits
           # from other scheduled workflows without ever getting stuck mid-rebase.
@@ -264,9 +253,9 @@ jobs:
               echo "Rebase failed on attempt $attempt; aborting"
               git rebase --abort 2>/dev/null || true
             }
-            # ── STASH-POP HEALING (ported from comprehensive-data-sync) ──
+            # ── STASH-POP HEALING ──
             # A plain `git stash pop || true` silently dropped the day's
-            # merge output whenever the pop conflicted (e.g. hourly-news-sync
+            # merge output whenever the pop conflicted (another job
             # pushed to data.js mid-run). Instead: detect the pop failure,
             # drop the stash, reset any conflicted files to rebased main,
             # and regenerate data.js from inputs via merge_data.py —
@@ -316,6 +305,10 @@ jobs:
           exit 1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # Last, and after the commit, so that one quiet feed never holds back the others.
+      - name: Turn the run red if a feed has gone quiet
+        run: python3 scripts/check_fresh.py
 
   data-health-summary:
     name: Data Health Summary

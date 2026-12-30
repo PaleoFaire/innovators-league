@@ -206,6 +206,21 @@ def test_buildlist_company_page_supplies_founders():
 
 # ── VC watcher adapters (canned responses) ───────────────────────────────
 
+def test_a_fund_whose_page_fails_keeps_its_list():
+    """Dropping the list made the next good read a first read, and that week's new names were lost."""
+    was = {"name": "Fund", "holdings": [{"id": "a", "name": "A"}], "last_success": "2026-12-21"}
+    first = w.unread(was, "HTTP 500", "2026-12-28")
+    check(first["holdings"], was["holdings"], "the last good list stays")
+    check(w.unread(first, "HTTP 500", "2027-01-04")["stale_since"], "2026-12-28", "stale since the first failure")
+
+
+def test_a_new_name_carries_the_day_it_was_seen():
+    row = lambda i: {"id": i, "name": i.upper(), "domain": "", "first_funded": "", "known_as": ""}
+    prev = {"holdings": [{"id": "a", "first_seen": ""}, {"id": "b", "first_seen": "2026-12-01"}]}
+    got = {h["id"]: h["first_seen"] for h in w.saved_holdings([row("a"), row("b"), row("c")], prev, {"c"})}
+    check(got, {"a": "", "b": "2026-12-01", "c": w.today()}, "first_seen")
+
+
 class FakeResponse:
     def __init__(self, payload=None, text=""):
         self._payload, self.text = payload, text
@@ -421,6 +436,54 @@ def test_sequoia_page_link_and_domain_only_matching():
     check(w.resolve_known(w.holding(name="Navier AI"), db), (None, ""), "collision file vetoes the stem")
     check(w.resolve_known(w.holding(name="Navier"), db), ("Navier", "exact-name"), "plain name still matches")
     check(w.possible_matches(w.holding(name="Navier AI"), db), [], "no 'maybe already tracked' hint either")
+
+
+def test_bev_adapter_reads_company_items_only():
+    page = ('<script>self.items=[{"elements":{"title":{"name":"title","type":"text","value":"Boston Metal"},'
+            '"url":{"name":"url","type":"text","value":"https://www.bostonmetal.com/"},'
+            '"description":{"name":"description","type":"text","value":"Makes steel with electricity, not coal."}},'
+            '"system":{"type":"company","workflowStep":"published"}},'
+            '{"elements":{"title":{"name":"title","type":"text","value":"Our team"}},'
+            '"system":{"type":"page_section","workflowStep":"published"}},'
+            '{"elements":{"title":{"name":"title","type":"text","value":"Pivot \\u0026 Co"},'
+            '"url":{"name":"url","type":"text","value":""},'
+            '"description":{"name":"description","type":"text","value":""}},'
+            '"system":{"type":"company","workflowStep":"published"}},'
+            '{"elements":{"title":{"name":"title","type":"text","value":"boston metal"},'
+            '"url":{"name":"url","type":"text","value":"https://www.bostonmetal.com/"}},'
+            '"system":{"type":"company","workflowStep":"published"}}]</script>')
+    rows = with_fakes(get=lambda url, session=None, **kw: FakeResponse(text=page))(
+        lambda: w.extract_bev(w.FUNDS["BEV"]))()
+    check([(r["name"], r["domain"]) for r in rows], [("Boston Metal", "bostonmetal.com"), ("Pivot & Co", "")],
+          "company items only, each once, a missing site is not a crash")
+    check(rows[0]["blurb"], "Makes steel with electricity, not coal.", "one-line description kept")
+    check(with_fakes(get=lambda url, session=None, **kw: FakeResponse(text="<html></html>"))(
+        lambda: w.extract_bev(w.FUNDS["BEV"]))(), [], "a redesigned page reads as empty, which the run reports")
+
+
+def test_yc_adapter_keeps_active_hard_tech():
+    row = lambda name, status="Active", sub="Industrials -> Aviation and Space", tags=(), **kw: {
+        "name": name, "website": f"https://{name.lower()}.com", "status": status, "subindustry": sub,
+        "tags": list(tags), "one_liner": f"{name} builds things.", "all_locations": "El Segundo, CA, USA; Remote",
+        "url": f"https://www.ycombinator.com/companies/{name.lower()}", **kw}
+    listing = [row("Rocketco"), row("Goneco", status="Inactive"), row("Soldco", status="Acquired"),
+               row("Payco", sub="Fintech -> Payments", tags=("Fintech",)),
+               row("Droneco", sub="B2B -> Infrastructure", tags=("Drones", "AI")),
+               row("Listedco", status="Public")]
+    rows = with_fakes(get=lambda url, session=None, **kw: FakeResponse(listing))(
+        lambda: w.extract_yc(w.FUNDS["YC"]))()
+    check([r["name"] for r in rows], ["Rocketco", "Droneco", "Listedco"], "closed, sold and fintech rows dropped")
+    check((rows[0]["domain"], rows[0]["hq"], rows[0]["focus"]),
+          ("rocketco.com", "El Segundo, CA, USA", "Industrials -> Aviation and Space"), "site, first location, industry")
+
+
+def test_every_fund_has_a_reader_and_a_pattern_that_finds_it():
+    for key, fund in w.FUNDS.items():
+        assert fund["kind"] in w.EXTRACTORS, f"{key}: no adapter called {fund['kind']}"
+        if fund.get("alias"):
+            assert w.re.search(fund["alias"], fund["investor"], w.re.I), f"{key}: alias never matches its own name"
+    names = [f["investor"] for f in w.FUNDS.values()]
+    check(sorted(n for n in set(names) if names.count(n) > 1), [], "no fund is read twice")
 
 
 if __name__ == "__main__":

@@ -33,7 +33,7 @@ body { font-family:'Inter',-apple-system,sans-serif; background:var(--bg); color
 .nav-cta:hover { opacity:0.9; }
 
 /* Hero */
-.hero { padding:100px 24px 48px; text-align:center; border-bottom:1px solid var(--border); position:relative; }
+.hero { padding:100px 24px 48px; text-align:center; border-bottom:1px solid var(--border); position:relative; overflow:hidden; }
 .hero::before { content:''; position:absolute; top:50%; left:50%; width:600px; height:600px; transform:translate(-50%,-50%); background:radial-gradient(ellipse,rgba(255,107,44,0.04) 0%,transparent 70%); pointer-events:none; }
 .hero h1 { font-family:'Space Grotesk',sans-serif; font-size:clamp(32px,4vw,48px); font-weight:800; margin-bottom:8px; letter-spacing:-0.03em; }
 .hero p { font-size:17px; color:var(--text-s); max-width:600px; margin:0 auto; }
@@ -70,6 +70,7 @@ body { font-family:'Inter',-apple-system,sans-serif; background:var(--bg); color
 
 /* Treemap */
 .treemap { display:grid; gap:4px; min-height:400px; }
+@media (max-width: 700px) { .treemap > div { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
 .treemap-cell { border-radius:8px; padding:16px; display:flex; flex-direction:column; justify-content:space-between; cursor:pointer; transition:opacity .15s, transform .15s; position:relative; overflow:hidden; }
 .treemap-cell:hover { opacity:0.9; transform:scale(1.01); }
 .treemap-cell .cell-icon { font-size:24px; }

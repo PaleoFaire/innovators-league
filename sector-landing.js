@@ -2,7 +2,7 @@
  * Sector Landing Page — Shared Renderer
  *
  * Used by the SEO landing pages (defense.html, space.html, nuclear.html,
- * reindustrialize.html). Each landing sets a global `window.IL_SECTOR_CONFIG`
+ * reindustrialize.html, spacex-alumni.html). Each landing sets a global `window.IL_SECTOR_CONFIG`
  * before loading this script:
  *
  *   window.IL_SECTOR_CONFIG = {
@@ -12,7 +12,12 @@
  *     sectors:  ["Defense & Security", "Drones & Autonomous"],
  *     // or, for the omnibus reindustrialize page, an inclusive whitelist of
  *     // every sector that counts as "rebuilding the industrial base":
- *     sectorWhitelist: [...]
+ *     sectorWhitelist: [...],
+ *     // or, for a founder-network page (spacex-alumni.html), a key in
+ *     // FOUNDER_MAFIAS. Each card then says what the founder did there:
+ *     network:      "SpaceX Mafia",
+ *     networkLabel: "Ex-SpaceX",
+ *     groupBy:      "sector"      // default is subsector
  *   };
  *
  * Reads from the global COMPANIES array provided by data.js.
@@ -47,13 +52,7 @@
   function getFunding(c) {
     var raw = c.totalRaised || c.totalFunding || c.funding || null;
     if (typeof raw === 'number') return raw;
-    if (typeof raw !== 'string') return null;
-    var m = raw.replace(/,/g, '').match(/\$?\s*([\d.]+)\s*([BMK])?/i);
-    if (!m) return null;
-    var n = parseFloat(m[1]);
-    if (isNaN(n)) return null;
-    var unit = (m[2] || '').toUpperCase();
-    return n * (unit === 'B' ? 1e9 : unit === 'M' ? 1e6 : unit === 'K' ? 1e3 : 1);
+    return dollarsIn(raw) || null;   // utils.js: reads euros, pounds and the rest as dollars
   }
 
   function getSectorColor(sector) {
@@ -90,7 +89,7 @@
     return '#8b949e';
   }
 
-  function renderCard(c) {
+  function renderCard(c, note, label) {
     var sectorColor = getSectorColor(c.sector);
     var stage = c.stage || c.fundingStage || '';
     var stageColor = getStageColor(stage);
@@ -110,6 +109,7 @@
       +       escapeHTML(c.sector || '—')
       +     '</span>'
       +   '</div>'
+      +   (note ? '<p class="sl-card-note"><strong>' + escapeHTML(label || 'Founder') + ':</strong> ' + escapeHTML(note) + '</p>' : '')
       +   (desc ? '<p class="sl-card-desc">' + escapeHTML(desc) + '</p>' : '')
       +   '<div class="sl-card-meta">'
       +     (location ? '<span class="sl-card-loc">📍 ' + escapeHTML(location) + '</span>' : '')
@@ -132,7 +132,20 @@
     return null;
   }
 
-  function filterCompanies(config) {
+  // Company name -> what its founder did there, for a network page. Null when the
+  // page is not a network page; empty when the list is missing, so the page shows
+  // nothing instead of the whole database.
+  function networkMembers(config) {
+    if (!config.network) return null;
+    var nets = (typeof FOUNDER_MAFIAS !== 'undefined' && FOUNDER_MAFIAS) || window.FOUNDER_MAFIAS || {};
+    var members = Object.create(null);
+    ((nets[config.network] || {}).companies || []).forEach(function (m) {
+      if (m && m.company) members[m.company] = m.founders || '';
+    });
+    return members;
+  }
+
+  function filterCompanies(config, members) {
     var all = allCompanies();
     if (!all) return [];
     var matchSet = null;
@@ -141,6 +154,7 @@
 
     var out = all.filter(function (c) {
       if (!c || !c.name) return false;
+      if (members) return c.name in members;
       if (!matchSet) return true;
       return matchSet.has(c.sector);
     });
@@ -184,12 +198,13 @@
       + '<div class="sl-stat"><div class="sl-stat-n">' + companies.length + '</div><div class="sl-stat-l">Companies tracked</div></div>'
       + '<div class="sl-stat"><div class="sl-stat-n">' + formatMoney(totalFunding) + '</div><div class="sl-stat-l">Capital raised</div></div>'
       + '<div class="sl-stat"><div class="sl-stat-n">' + (byStage['Public'] || 0) + '</div><div class="sl-stat-l">Publicly traded</div></div>'
-      + '<div class="sl-stat"><div class="sl-stat-n">' + topCities.join(' · ') + '</div><div class="sl-stat-l">Top hubs</div></div>';
+      + '<div class="sl-stat"><div class="sl-stat-n sl-stat-n--text">' + topCities.join(' · ') + '</div><div class="sl-stat-l">Top hubs</div></div>';
     container.innerHTML = html;
   }
 
-  function renderGrid(companies, container) {
+  function renderGrid(companies, container, config, members) {
     if (!container) return;
+    var card = function (c) { return renderCard(c, members && members[c.name], config.networkLabel); };
     if (!companies.length) {
       container.innerHTML = '<div class="sl-empty">No companies in this sector yet. Check back soon.</div>';
       return;
@@ -199,7 +214,7 @@
     // ("Humanoids (24)", "Launch (28)") instead of an undifferentiated wall.
     var groups = {};
     companies.forEach(function (c) {
-      var k = c.subsector || 'General';
+      var k = (config.groupBy === 'sector' ? c.sector : c.subsector) || 'General';
       (groups[k] = groups[k] || []).push(c);
     });
     var keys = Object.keys(groups).sort(function (a, b) {
@@ -208,7 +223,7 @@
       return groups[b].length - groups[a].length;
     });
     if (keys.length < 2) {
-      container.innerHTML = companies.map(renderCard).join('');
+      container.innerHTML = companies.map(card).join('');
       return;
     }
     container.innerHTML = keys.map(function (k) {
@@ -218,7 +233,7 @@
         + '<span style="font:600 11px/1 Inter,sans-serif; color:var(--text-muted);">' + groups[k].length + '</span>'
         + '<span style="flex:1; height:1px; background:var(--border);"></span>'
         + '</div>'
-        + groups[k].map(renderCard).join('');
+        + groups[k].map(card).join('');
     }).join('');
   }
 
@@ -248,10 +263,11 @@
 
   function init() {
     var config = window.IL_SECTOR_CONFIG || {};
-    var companies = filterCompanies(config);
+    var members = networkMembers(config);
+    var companies = filterCompanies(config, members);
 
     renderStats(companies, document.getElementById('sl-stats'));
-    renderGrid(companies, document.getElementById('sl-grid'));
+    renderGrid(companies, document.getElementById('sl-grid'), config, members);
 
     var countEl = document.getElementById('sl-count');
     if (countEl) countEl.textContent = String(companies.length);

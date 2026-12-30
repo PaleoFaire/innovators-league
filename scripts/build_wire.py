@@ -22,14 +22,10 @@ shows. This script closes that gap with two products:
          EDGAR when a round closes, weeks before the press release — this
          week it caught Antares, Dexterity, Pixxel and Windborne pre-press.
 
-Relationship to build_action_brief.py
-─────────────────────────────────────
-Same collectors, same joins, imported directly — one engine, two renderings.
-The difference is deliberate and must stay: the Action Brief is Stephen's
-private morning briefing and weights events by HIS relationships (portfolio,
-visited, covered) from data/private/relationships.json (gitignored). The Wire is member-facing, so
-none of that may leak here: no tiers, no "you visited them", no beats. Events
-rank on public merits only — kind, size, recency.
+Where the events come from
+──────────────────────────
+The collectors live in build_action_brief.py. Events here rank on public merits
+only: kind, size and recency.
 
 Output
 ──────
@@ -59,18 +55,20 @@ from build_action_brief import (  # noqa: E402  (one engine, two renderings)
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "wire_auto.js"
 
-# Member-facing kinds only. Podcast chatter and GitHub stars stay out — the
+# Member-facing kinds only. Podcast chatter and GitHub stars stay out: the
 # Wire's promise is "something happened", not "something was mentioned".
 KIND_META = {
-    "form_d":     {"label": "FORM D",     "weight": 45},
+    "form_d":     {"label": "SHARE SALE", "weight": 45},
     "funding":    {"label": "ROUND",      "weight": 40},
     "contract":   {"label": "CONTRACT",   "weight": 36},
-    "regulatory": {"label": "REGULATORY", "weight": 30},
+    "listing":    {"label": "GOING PUBLIC", "weight": 34},
+    "fda":        {"label": "FDA",        "weight": 30},
+    "deal":       {"label": "AGREEMENT",  "weight": 26},
     "grant":      {"label": "GRANT",      "weight": 24},
+    "trial":      {"label": "TRIAL",      "weight": 22},
     "exec":       {"label": "PEOPLE",     "weight": 20},
     "launch":     {"label": "LAUNCH",     "weight": 20},
     "announcement": {"label": "COMPANY NEWS", "weight": 14},
-    "patent":     {"label": "PATENTS",    "weight": 12},
 }
 
 
@@ -102,17 +100,16 @@ def context_for(e: dict, db_rec: dict, tracker: dict) -> str:
     if e["value"] > 0 and tr.get("amount"):
         gap = months_between(tr.get("date", ""), e["date"])
         ratio = e["value"] / tr["amount"] if tr["amount"] else 0
-        line = f"{fmt_money(tr['amount'])} {tr.get('round') or 'round'} on record"
-        if gap is not None and 0 < gap < 60:
-            line += f" {gap} mo ago"
-        if ratio > 0 and abs(ratio - 1) > 0.15:
-            line += f" — this is {ratio:.1f}× that"
-        return line
-    stage = db_rec.get("stage") or ""
+        same = not gap and abs(ratio - 1) <= 0.15          # the round on record is this very one
+        if not same:
+            line = f"{fmt_money(tr['amount'])} {tr.get('round') or 'round'} on record"
+            if gap is not None and 0 < gap < 60:
+                line += f" {gap} mo ago"
+            if ratio > 0 and abs(ratio - 1) > 0.15:
+                line += f", this is {ratio:.1f}× that"
+            return line
     raised = db_rec.get("raised") or ""
-    if stage or raised:
-        return " · ".join(x for x in (stage, f"{raised} raised to date" if raised else "") if x)
-    return ""
+    return f"{raised} raised to date" if raised and raised != "Undisclosed" else ""
 
 
 def build_wire(days: int, db: dict, tracker: dict) -> dict:
@@ -133,8 +130,8 @@ def build_wire(days: int, db: dict, tracker: dict) -> dict:
         n = norm(e["company"])
         if n not in db["by_norm"]:
             continue
-        # in-batch dedupe: the two Form D files overlap by design
-        key = (e["kind"], n, e["date"], e["headline"][:50])
+        # The same record can arrive twice. Two filings on one day are two events, so the link is part of the key.
+        key = (e["kind"], n, e["date"], e["headline"][:50], e["url"])
         if key in seen:
             continue
         seen.add(key)
@@ -152,14 +149,21 @@ def build_wire(days: int, db: dict, tracker: dict) -> dict:
             "value": e["value"],
             "source": e["source"],
             "score": wire_score(e),
+            **({"says": True} if e.get("says") else {}),              # the headline is a sentence of its own
+            **({"when": e["when"]} if e.get("when") else {}),         # only the month is known
         })
 
     events.sort(key=lambda x: (x["date"], x["score"]), reverse=True)
 
     week_ago = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%d")
     this_week = [e for e in events if e["date"] >= week_ago]
-    capital_week = sum(e["value"] for e in this_week
-                       if e["kind"] in ("form_d", "funding", "contract", "grant"))
+    # A round and its SEC filing are the same money, so each company counts its larger figure once.
+    raised, won = {}, sum(e["value"] for e in this_week if e["kind"] in ("contract", "grant"))
+    for e in this_week:
+        if e["kind"] in ("form_d", "funding"):
+            by = raised.setdefault(e["company"], {})
+            by[e["kind"]] = by.get(e["kind"], 0) + e["value"]
+    capital_week = won + sum(max(by.values()) for by in raised.values())
 
     return {
         "generated_at": datetime.now(timezone.utc).isoformat(),
@@ -173,7 +177,10 @@ def build_wire(days: int, db: dict, tracker: dict) -> dict:
         },
         # Top of the feed by score, for the landing-page strip.
         "top": sorted(events, key=lambda x: -x["score"])[:6],
-        "events": events[:200],
+        "events": events[:400],
+        # Where each company is, for the page's map.
+        "places": {e["company"]: [round(at[0], 3), round(at[1], 3), rec["location"]] for e in events[:400]
+                   for rec in [db["by_norm"][norm(e["company"])]] for at in [rec.get("at")] if at},
     }
 
 
@@ -207,7 +214,7 @@ def build_radar(db: dict, tracker: dict) -> dict:
             if gap is not None and 0 < gap < 60:
                 vs_last += f" {gap} mo ago"
             if ratio > 0 and abs(ratio - 1) > 0.15:
-                vs_last += f" — this filing is {ratio:.1f}× that"
+                vs_last += f", this filing is {ratio:.1f}× that"
 
         out.append({
             "company": rec["name"],
@@ -224,7 +231,7 @@ def build_radar(db: dict, tracker: dict) -> dict:
             "securities_type": f.get("securities_type", ""),
             "is_safe": bool(f.get("is_safe")),
             "exemption": f.get("exemption", ""),
-            "filing_url": f.get("filing_url", ""),
+            "filing_url": f.get("filing_url", "").replace("/primary_doc.xml", "/xslFormDX01/primary_doc.xml"),
             "match_method": f.get("match_method", ""),
         })
 
@@ -253,9 +260,15 @@ def main() -> int:
     db = companies_from_data_js()
     tracker = load_tracker()
     print(f"companies: {len(db['by_norm'])}   tracker rows: {len(tracker)}")
+    if not db["by_norm"]:
+        print("no companies read, so the last feed stays as it is")
+        return 1
 
     wire = build_wire(args.days, db, tracker)
     radar = build_radar(db, tracker)
+    if not wire["events"]:
+        print("no events found, so the last feed stays as it is")
+        return 1
     print(f"WIRE: {wire['stats']['events']} events "
           f"({wire['stats']['events_this_week']} this week, "
           f"{wire['stats']['capital_this_week_fmt']} moved)")
@@ -267,7 +280,6 @@ def main() -> int:
     OUT.write_text(
         "// Auto-generated by scripts/build_wire.py — member-facing pulse data\n"
         "// The Wire: chronological change feed. The Radar: Form D pre-announcement tracker.\n"
-        "// Deliberately relationship-free: see the header of build_wire.py.\n"
         f"// Last updated: {stamp} UTC\n"
         f"const WIRE = {json.dumps(wire, indent=1, ensure_ascii=False)};\n\n"
         f"const RADAR = {json.dumps(radar, indent=1, ensure_ascii=False)};\n")

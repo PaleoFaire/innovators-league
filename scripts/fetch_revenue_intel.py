@@ -1,245 +1,156 @@
 #!/usr/bin/env python3
 """
-Revenue Intelligence Fetcher for The Innovators League
-Extracts revenue data from SEC 10-K/10-Q filings for public companies.
-Uses SEC EDGAR XBRL API (free, no key required).
+Revenue for the companies in the database, each figure with a link to where it is stated.
 
-Supplements manual revenue estimates for private companies.
+Listed companies: the last full year in their own SEC filings (XBRL "company facts", free, no key).
+Private companies: data/revenue_private.json, typed by hand. A row there needs a link.
+
+Until 29 Dec 2026 this script used company numbers typed by hand, 11 of 26 of them wrong, and kept
+unsourced estimates for ever. scripts/sec_companies.py now looks the numbers up.
 """
 
 import json
 import re
-import requests
-from datetime import datetime
-from pathlib import Path
 import time
+from datetime import date, datetime
+from pathlib import Path
 
-DATA_DIR = Path(__file__).parent.parent / "data"
-DATA_JS_PATH = Path(__file__).parent.parent / "data.js"
+import requests
 
-SEC_HEADERS = {
-    "User-Agent": "InnovatorsLeague contact@innovatorsleague.com",
-    "Accept": "application/json"
-}
+from sec_companies import HEADERS, listed
 
-# Public companies with CIK numbers for revenue tracking
-# Expanded to cover all public tickers in stocks_auto.js
-PUBLIC_REVENUE_TARGETS = {
-    "PLTR": {"name": "Palantir", "cik": "0001321655"},
-    "RKLB": {"name": "Rocket Lab", "cik": "0001819994"},
-    "PL": {"name": "Planet Labs", "cik": "0001836935"},
-    "LUNR": {"name": "Intuitive Machines", "cik": "0001881487"},
-    "OKLO": {"name": "Oklo", "cik": "0001849056"},
-    "AI": {"name": "C3.ai", "cik": "0001577526"},
-    "IONQ": {"name": "IonQ", "cik": "0001820302"},
-    "RGTI": {"name": "Rigetti Computing", "cik": "0001838359"},
-    "QBTS": {"name": "D-Wave Quantum", "cik": "0001907982"},
-    "RXRX": {"name": "Recursion Pharmaceuticals", "cik": "0001601830"},
-    "ACHR": {"name": "Archer Aviation", "cik": "0001824502"},
-    "JOBY": {"name": "Joby Aviation", "cik": "0001819974"},
-    "RIVN": {"name": "Rivian", "cik": "0001874178"},
-    "ASTS": {"name": "AST SpaceMobile", "cik": "0001780312"},
-    "TEM": {"name": "Tempus AI", "cik": "0001786842"},
-    "NVDA": {"name": "NVIDIA", "cik": "0001045810"},
-    "TSLA": {"name": "Tesla", "cik": "0001318605"},
-    "AMD": {"name": "AMD", "cik": "0000002488"},
-    "ALAB": {"name": "Astera Labs", "cik": "0001810806"},
-    "AUR": {"name": "Aurora Innovation", "cik": "0001828108"},
-    "EVTL": {"name": "Vertical Aerospace", "cik": "0001884082"},
-    "NNE": {"name": "Nano Nuclear Energy", "cik": "0001999847"},
-    "QS": {"name": "QuantumScape", "cik": "0001728117"},
-    "SATL": {"name": "Satellogic", "cik": "0001874315"},
-    "SLDP": {"name": "Solid Power", "cik": "0001840292"},
-    "SMR": {"name": "NuScale Power", "cik": "0001638290"},
-}
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+OUT = DATA_DIR / "revenue_intel_auto.json"
+PRIVATE = DATA_DIR / "revenue_private.json"
+
+# In order of preference when a company reports more than one for the same year.
+CONCEPTS = [("us-gaap", "Revenues"),
+            ("us-gaap", "RevenueFromContractWithCustomerExcludingAssessedTax"),
+            ("us-gaap", "RevenueFromContractWithCustomerIncludingAssessedTax"),
+            ("us-gaap", "SalesRevenueNet"),
+            ("ifrs-full", "Revenue"),
+            ("ifrs-full", "RevenueFromContractsWithCustomers")]
+# Dates the accounts of a company with no sales. Research spending, because the blank-cheque company that
+# took a business public files results too, and has none.
+RESEARCH = [("us-gaap", "ResearchAndDevelopmentExpense"), ("ifrs-full", "ResearchAndDevelopmentExpense")]
+FORMS = {"10-K", "10-K/A", "10-KT", "20-F", "20-F/A", "40-F", "10-Q", "10-Q/A", "S-1", "S-1/A", "424B3", "424B4",
+         "POS AM", "S-4", "S-4/A", "F-1", "F-1/A", "F-4", "F-4/A"}
+YEAR, PART_YEAR = (340, 390), (80, 300)   # days
+SIGNS = {"USD": "$", "EUR": "€", "GBP": "£", "JPY": "¥", "CAD": "C$", "AUD": "A$"}
 
 
-def fetch_company_financials(cik, ticker):
-    """Fetch latest revenue from SEC EDGAR XBRL companyfacts API."""
-    cik_padded = cik.lstrip("0").zfill(10)
-    url = f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik_padded}.json"
+def day(text):
+    return datetime.strptime(text, "%Y-%m-%d").date()
 
-    try:
-        resp = requests.get(url, headers=SEC_HEADERS, timeout=30)
-        if resp.status_code != 200:
-            print(f"  ✗ {ticker}: HTTP {resp.status_code} from SEC EDGAR")
+
+def periods(facts, taxonomy, concept, days):
+    """{(currency, end): fact} for periods of that many days. A later filing corrects an earlier one."""
+    out = {}
+    for currency, rows in facts.get(taxonomy, {}).get(concept, {}).get("units", {}).items():
+        for r in rows:
+            if r.get("form") not in FORMS or not r.get("start") or r.get("val") is None:
+                continue
+            length = (day(r["end"]) - day(r["start"])).days
+            if not days[0] <= length <= days[1]:
+                continue
+            # Of a quarter and the nine months that end on the same day, keep the nine months.
+            key = (currency, r["end"])
+            if key not in out or r["start"] < out[key]["start"] or (
+                    r["start"] == out[key]["start"] and r.get("filed", "") > out[key].get("filed", "")):
+                out[key] = r
+    return out
+
+
+def newest(facts, concepts, days):
+    """(fact, currency, the same period a year before or None) for the newest period under any of the concepts."""
+    best = None
+    for rank, (taxonomy, concept) in enumerate(concepts):
+        found = periods(facts, taxonomy, concept, days)
+        for (currency, end), fact in found.items():
+            if best is None or (end, -rank) > (best[0], -best[1]):
+                length = (day(end) - day(fact["start"])).days
+                before = [f for (c, e), f in found.items() if c == currency and 350 <= (day(end) - day(e)).days <= 380
+                          and abs((day(e) - day(f["start"])).days - length) < 20]
+                best = (end, rank, fact, currency, before[0] if before else None)
+    return best and best[2:]
+
+
+def money(value, currency):
+    sign = SIGNS.get(currency, currency + " ")
+    for size, unit in ((1e9, "B"), (1e6, "M"), (1e3, "K")):
+        if value >= size:
+            n = value / size
+            return f"{sign}{n:.0f}{unit}" if n >= 100 or unit == "K" else f"{sign}{n:.1f}{unit}"
+    return f"{sign}{value:.0f}"
+
+
+def revenue_row(company, facts, today=None):
+    """One row for the site: the last full year, else the year so far, else None."""
+    found, research = newest(facts, CONCEPTS, YEAR), newest(facts, RESEARCH, YEAR)
+    if found and research and found[0]["end"] < research[0]["end"]:
+        found = None   # its newest full-year accounts carry no sales line
+    found = found or newest(facts, CONCEPTS, PART_YEAR)   # listed this year, or its first sales
+    if not found or (research and found[0]["end"] < research[0]["end"]):
+        research = research or newest(facts, RESEARCH, PART_YEAR)
+        if not research:
             return None
-
-        data = resp.json()
-        facts = data.get("facts", {})
-
-        # Try US-GAAP revenue concepts
-        us_gaap = facts.get("us-gaap", {})
-        revenue_concepts = [
-            "Revenues", "Revenue", "RevenueFromContractWithCustomerExcludingAssessedTax",
-            "SalesRevenueNet", "RevenueFromContractWithCustomerIncludingAssessedTax",
-            "TotalRevenue",
-        ]
-
-        for concept in revenue_concepts:
-            if concept in us_gaap:
-                units = us_gaap[concept].get("units", {})
-                usd_entries = units.get("USD", [])
-                if not usd_entries:
-                    continue
-
-                # Get annual (10-K) entries
-                annual = [e for e in usd_entries if e.get("form") == "10-K" and e.get("fp") == "FY"]
-                quarterly = [e for e in usd_entries if e.get("form") == "10-Q"]
-
-                # Get most recent annual revenue
-                if annual:
-                    annual.sort(key=lambda x: x.get("end", ""), reverse=True)
-                    latest = annual[0]
-                    val = latest.get("val", 0)
-                    period = latest.get("end", "")[:4]
-
-                    # Calculate YoY growth
-                    growth = ""
-                    if len(annual) >= 2:
-                        prev_val = annual[1].get("val", 0)
-                        if prev_val > 0:
-                            pct = ((val - prev_val) / prev_val) * 100
-                            growth = f"{pct:+.0f}% YoY"
-
-                    return {
-                        "revenue": format_revenue(val),
-                        "period": f"{period} Annual",
-                        "growth": growth,
-                        "source": f"SEC 10-K ({ticker})",
-                        "raw_value": val,
-                    }
-
+        found = (dict(research[0], val=0), research[1], None)
+    fact, currency, before = found
+    if ((today or date.today()) - day(fact["end"])).days > 730:
         return None
-
-    except Exception as e:
-        print(f"  Error for {ticker}: {e}")
-        return None
-
-
-def format_revenue(val):
-    """Format revenue value to human-readable string."""
-    if val >= 1e12:
-        return f"${val/1e12:.1f}T"
-    elif val >= 1e9:
-        return f"${val/1e9:.1f}B"
-    elif val >= 1e6:
-        return f"${val/1e6:.0f}M"
-    elif val >= 1e3:
-        return f"${val/1e3:.0f}K"
-    return f"${val:.0f}"
-
-
-def load_existing_revenue():
-    """Load existing REVENUE_INTEL from data.js."""
-    if not DATA_JS_PATH.exists():
-        return []
-
-    with open(DATA_JS_PATH) as f:
-        content = f.read()
-
-    match = re.search(r'const REVENUE_INTEL = \[([\s\S]*?)\];', content)
-    if not match:
-        return []
-
-    entries = []
-    for obj in re.finditer(r'\{([^}]+)\}', match.group(1)):
-        entry = {}
-        for field in ['company', 'revenue', 'period', 'growth', 'source']:
-            fm = re.search(rf'{field}:\s*"([^"]*)"', obj.group(1))
-            if fm:
-                entry[field] = fm.group(1)
-        if entry.get('company'):
-            entries.append(entry)
-
-    return entries
+    length = (day(fact["end"]) - day(fact["start"])).days
+    months = "Year" if length >= YEAR[0] else f"{round(length / 30.4)} months"
+    growth = ""
+    if before and before["val"] > 0 and fact["val"] > 0:
+        change = (fact["val"] - before["val"]) / before["val"] * 100
+        growth = f"{change:+.0f}% YoY" if change < 1000 else ""   # from next to nothing: a percentage says nothing
+    accession, legal = fact["accn"], company.get("secName", "")
+    by = "" if not legal or legal.lower().startswith(company["name"].lower()) else f" by {legal}"
+    return {
+        "company": company["name"],
+        "revenue": money(fact["val"], currency) if fact["val"] > 0 else "None reported",
+        "period": f"{months} to " + day(fact["end"]).strftime("%b %Y"),
+        "growth": growth,
+        "source": f"{fact['form']} filed with the SEC{by}, {day(fact['filed']).strftime('%-d %b %Y')}",
+        "url": f"https://www.sec.gov/Archives/edgar/data/{int(company['cik'])}/{accession.replace('-', '')}/{accession}-index.htm",
+    }
 
 
-def merge_revenue(existing, new_data):
-    """Merge new SEC data with existing manual data."""
-    # Index existing by company name
-    existing_by_company = {e["company"].lower(): e for e in existing}
+def company_facts(cik):
+    answer = requests.get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik.zfill(10)}.json", headers=HEADERS, timeout=60)
+    answer.raise_for_status()
+    return answer.json().get("facts", {})
 
-    updated_count = 0
-    for ticker, data in new_data.items():
-        info = PUBLIC_REVENUE_TARGETS[ticker]
-        company_lower = info["name"].lower()
 
-        today = datetime.now().strftime("%Y-%m-%d")
-        if company_lower in existing_by_company:
-            # Update existing entry with fresh SEC data
-            existing_by_company[company_lower].update({
-                "revenue": data["revenue"],
-                "period": data["period"],
-                "growth": data["growth"],
-                "source": data["source"],
-                "lastUpdated": today,
-            })
-            updated_count += 1
-        else:
-            # Add new entry
-            existing.append({
-                "company": info["name"],
-                "revenue": data["revenue"],
-                "period": data["period"],
-                "growth": data["growth"],
-                "source": data["source"],
-                "lastUpdated": today,
-            })
-            updated_count += 1
-
-    return existing, updated_count
+def private_rows():
+    rows = json.loads(PRIVATE.read_text(encoding="utf-8")) if PRIVATE.exists() else []
+    return [r for r in rows if re.match(r"https?://", r.get("url", ""))]
 
 
 def main():
-    print("=" * 60)
-    print("Revenue Intelligence Fetcher")
-    print("=" * 60)
-    print(f"Date: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
-    print(f"Tracking: {len(PUBLIC_REVENUE_TARGETS)} public companies")
-    print("=" * 60)
+    old = {r["company"]: r for r in json.loads(OUT.read_text())} if OUT.exists() else {}
+    rows, failed = [], []
+    companies = listed()
+    for company in companies:
+        try:
+            row = revenue_row(company, company_facts(company["cik"]))
+        except Exception as e:
+            failed.append(f"{company['name']} ({e})")
+            row = old.get(company["name"])
+            row = row if row and row.get("url") else None   # rows with no link date from the old script
+        if row:
+            rows.append(row)
+            print(f"  {row['company']:32}{row['revenue']:>14}  {row['period']:18} {row['growth']}")
+        time.sleep(0.15)
+    print(f"{len(rows)} of {len(companies)} listed companies; {len(failed)} did not answer: {', '.join(failed) or 'none'}")
 
-    # Fetch from SEC
-    new_data = {}
-    for ticker, info in PUBLIC_REVENUE_TARGETS.items():
-        print(f"Fetching: {ticker} ({info['name']})...")
-        result = fetch_company_financials(info["cik"], ticker)
-        if result:
-            new_data[ticker] = result
-            print(f"  Revenue: {result['revenue']} ({result['period']}) {result['growth']}")
-        else:
-            print(f"  No revenue data found")
-        time.sleep(0.2)  # Rate limit
-
-    print(f"\nSuccessfully fetched: {len(new_data)} companies")
-
-    # Load existing and merge
-    existing = load_existing_revenue()
-    print(f"Existing entries: {len(existing)}")
-
-    merged, updated = merge_revenue(existing, new_data)
-    print(f"Updated entries: {updated}")
-
-    # Sort by revenue descending
-    def sort_key(e):
-        rev = e.get("revenue", "$0")
-        match = re.search(r'\$(\d+(?:\.\d+)?)\s*([TBMKtbmk])', rev)
-        if match:
-            num = float(match.group(1))
-            unit = match.group(2).upper()
-            multiplier = {"T": 1e12, "B": 1e9, "M": 1e6, "K": 1e3}.get(unit, 1)
-            return num * multiplier
-        return 0
-
-    merged.sort(key=sort_key, reverse=True)
-
-    # Save
-    output_path = DATA_DIR / "revenue_intel_auto.json"
-    with open(output_path, "w") as f:
-        json.dump(merged, f, indent=2)
-
-    print(f"Saved {len(merged)} entries to {output_path}")
-    print("=" * 60)
+    have = {r["company"] for r in rows}
+    private = [r for r in private_rows() if r["company"] not in have]
+    print(f"{len(private)} private companies with a sourced figure")
+    if companies and len(failed) > len(companies) / 2:
+        print("Most of the SEC's answers failed, so the last file stays as it is")
+        return
+    OUT.write_text(json.dumps(rows + private, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

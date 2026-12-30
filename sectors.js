@@ -10,7 +10,7 @@
 // ─── State ───────────────────────────────────────────────────────────────────
 
 var SX_STATE = {
-  samContracts: null,   // JSON array from sam_contracts_aggregated.json
+  contracts: null,      // from data/gov_contracts_aggregated.json, one row a company
   sbirAwards: null,     // JSON array from sbir_awards_auto.json
   currentSector: null,  // null in index view; string name in drilldown
   companySearch: '',
@@ -34,18 +34,7 @@ function sxFormat(num) {
 }
 
 function sxParseMoney(str) {
-  if (!str) return 0;
-  if (typeof str === 'number') return str;
-  var m = String(str).match(/\$?\s*([\d,.]+)\s*([BMTKbmtk])?/);
-  if (!m) return 0;
-  var n = parseFloat(m[1].replace(/,/g, ''));
-  if (!isFinite(n)) return 0;
-  var u = (m[2] || '').toUpperCase();
-  if (u === 'T') return n * 1e12;
-  if (u === 'B') return n * 1e9;
-  if (u === 'M') return n * 1e6;
-  if (u === 'K') return n * 1e3;
-  return n;
+  return typeof str === 'number' ? str : dollarsIn(str);   // utils.js
 }
 
 function sxSlug(name) {
@@ -216,15 +205,15 @@ function initSectors() {
   }
 
   // Preload JSON resources (best-effort, non-blocking renders still work)
-  var samP = fetch('data/sam_contracts_aggregated.json', { cache: 'default' })
+  var contractsP = fetch('data/gov_contracts_aggregated.json', { cache: 'default' })
     .then(function(r) { return r.ok ? r.json() : []; })
     .catch(function() { return []; });
   var sbirP = fetch('data/sbir_awards_auto.json', { cache: 'default' })
     .then(function(r) { return r.ok ? r.json() : []; })
     .catch(function() { return []; });
 
-  Promise.all([samP, sbirP]).then(function(vals) {
-    SX_STATE.samContracts = Array.isArray(vals[0]) ? vals[0] : [];
+  Promise.all([contractsP, sbirP]).then(function(vals) {
+    SX_STATE.contracts = Array.isArray(vals[0]) ? vals[0] : [];
     SX_STATE.sbirAwards = Array.isArray(vals[1]) ? vals[1] : [];
     // Re-render drilldown gov panel if we're already on one
     if (SX_STATE.currentSector) {
@@ -469,12 +458,7 @@ function sxRenderDrilldownHero(sectorName) {
       'Climate & Energy': 'energy',
       'Energy & Climate': 'energy',
       'Space & Aerospace': 'space',
-      'Transportation': 'automotive',
-      'Biotech & Health': 'pharma',
-      'Biotech & Medical': 'pharma',
-      'Advanced Manufacturing': 'materials',
-      'Robotics & Manufacturing': 'materials',
-      'Robotics & Automation': 'materials'
+      'Transportation': 'automotive'
     };
     var slug = sectorToTransformation[sectorName];
     if (slug) {
@@ -500,8 +484,8 @@ function sxRenderSegments(sectorName) {
     var key = null;
     if (c.thesisCluster) {
       key = String(c.thesisCluster);
-    } else if (c.tags && c.tags.length) {
-      key = String(c.tags[0]);
+    } else if (topicTags(c).length) {
+      key = String(topicTags(c)[0]);
     } else {
       key = 'Other';
     }
@@ -527,7 +511,7 @@ function sxRenderSegments(sectorName) {
     var preview = g.companies.slice(0, 6).map(function(c) {
       var fi = sxGetFrontierIndex(c.name);
       var fiBadge = fi != null ? '<span class="sx-seg-fi">' + fi.toFixed(0) + '</span>' : '';
-      return '<a class="sx-seg-chip" href="company.html?slug=' + encodeURIComponent(sxSlug(c.name)) + '">' + sxEsc(c.name) + fiBadge + '</a>';
+      return '<a class="sx-seg-chip" href="company.html?slug=' + encodeURIComponent(companyToSlug(c.name)) + '">' + sxEsc(c.name) + fiBadge + '</a>';
     }).join('');
     var more = g.companies.length > 6 ? '<span class="sx-seg-more">+' + (g.companies.length - 6) + ' more</span>' : '';
     return (
@@ -574,7 +558,7 @@ function sxRenderMarketMap(sectorName) {
           var fiTxt = fi != null ? '<span class="sx-mm-fi" style="color:' + d.color + ';">FI ' + fi.toFixed(0) + '</span>' : '';
           var stg = c.fundingStage ? '<span class="sx-mm-stage">' + sxEsc(c.fundingStage) + '</span>' : '';
           return (
-            '<a class="sx-mm-row" href="company.html?slug=' + encodeURIComponent(sxSlug(c.name)) + '">' +
+            '<a class="sx-mm-row" href="company.html?slug=' + encodeURIComponent(companyToSlug(c.name)) + '">' +
               '<span class="sx-mm-name">' + sxEsc(c.name) + '</span>' +
               '<span class="sx-mm-meta">' + stg + fiTxt + '</span>' +
             '</a>'
@@ -666,7 +650,7 @@ function sxRenderCompanyCard(c) {
   var desc = c.description ? String(c.description).slice(0, 120) + (c.description.length > 120 ? '…' : '') : '';
   var loc = c.location ? sxEsc(c.location) : '';
 
-  var slug = sxSlug(c.name);
+  var slug = companyToSlug(c.name);
 
   return (
     '<a class="sx-cc" href="company.html?slug=' + encodeURIComponent(slug) + '" style="--sx-accent:' + color + ';">' +
@@ -792,63 +776,24 @@ function sxRenderGov(sectorName) {
   var contractsUl = document.getElementById('sx-gov-contracts');
   var sbirUl = document.getElementById('sx-gov-sbir');
 
-  var companyNames = sxCompaniesForSector(sectorName).map(function(c) { return c.name; });
-  var lowerNames = companyNames.map(function(n) { return n.toLowerCase(); });
+  var ours = new Set(sxCompaniesForSector(sectorName).map(function(c) { return c.name; }));
 
-  function nameMatches(input) {
-    if (!input) return false;
-    var lower = String(input).toLowerCase();
-    for (var i = 0; i < lowerNames.length; i++) {
-      var n = lowerNames[i];
-      // Match if either direction contains the other (handles "Anduril" vs "Anduril Industries")
-      if (n === lower || n.indexOf(lower) >= 0 || lower.indexOf(n) >= 0) return true;
-    }
-    return false;
+  // Largest first, each amount linked to its record on USAspending.gov.
+  function fill(list, rows, note) {
+    if (!list) return;
+    if (rows == null) { list.innerHTML = '<li class="sx-gov-loading">Loading…</li>'; return; }
+    rows = rows.filter(function(r) { return ours.has(r.company); });
+    list.innerHTML = rows.slice(0, 6).map(function(r) {
+      return '<li><a class="sx-gov-name" href="company.html?slug=' + companyToSlug(r.company) + '">' + sxEsc(r.company) + '</a>' +
+             '<span class="sx-gov-meta">' + (r.url ? '<a href="' + escapeAttr(sanitizeUrl(r.url)) + '" target="_blank" rel="noopener">' + sxEsc(r.amount) + '</a>' : sxEsc(r.amount)) + ' · ' + sxEsc(r.agency) + '</span></li>';
+    }).join('') || '<li class="sx-gov-empty">' + note + '</li>';
   }
-
-  // Contracts
-  if (contractsUl) {
-    if (Array.isArray(SX_STATE.samContracts) && SX_STATE.samContracts.length) {
-      var contracts = SX_STATE.samContracts
-        .filter(function(c) { return nameMatches(c.company); })
-        .sort(function(a, b) { return (b.opportunityCount || 0) - (a.opportunityCount || 0); })
-        .slice(0, 6);
-      if (contracts.length) {
-        contractsUl.innerHTML = contracts.map(function(c) {
-          return '<li><span class="sx-gov-name">' + sxEsc(c.company) + '</span>' +
-                 '<span class="sx-gov-meta">' + (c.opportunityCount || 0) + ' opps · ' + sxEsc((c.agencies || [])[0] || '—') + '</span></li>';
-        }).join('');
-      } else {
-        contractsUl.innerHTML = '<li class="sx-gov-empty">No federal contract activity detected yet.</li>';
-      }
-    } else if (SX_STATE.samContracts == null) {
-      contractsUl.innerHTML = '<li class="sx-gov-loading">Loading contract data…</li>';
-    } else {
-      contractsUl.innerHTML = '<li class="sx-gov-empty">No contract data available.</li>';
-    }
-  }
-
-  // SBIR
-  if (sbirUl) {
-    if (Array.isArray(SX_STATE.sbirAwards) && SX_STATE.sbirAwards.length) {
-      var sbir = SX_STATE.sbirAwards
-        .filter(function(a) { return nameMatches(a.company || a.firm); })
-        .sort(function(a, b) { return (b.year || 0) - (a.year || 0); })
-        .slice(0, 6);
-      if (sbir.length) {
-        sbirUl.innerHTML = sbir.map(function(a) {
-          return '<li><span class="sx-gov-name">' + sxEsc(a.company || a.firm || '—') + '</span>' +
-                 '<span class="sx-gov-meta">' + sxEsc(a.amount || '') + ' · ' + sxEsc(a.agency || '') + (a.year ? ' · ' + a.year : '') + '</span></li>';
-        }).join('');
-      } else {
-        sbirUl.innerHTML = '<li class="sx-gov-empty">No SBIR awards detected yet.</li>';
-      }
-    } else if (SX_STATE.sbirAwards == null) {
-      sbirUl.innerHTML = '<li class="sx-gov-loading">Loading SBIR data…</li>';
-    } else {
-      sbirUl.innerHTML = '<li class="sx-gov-empty">No SBIR data available.</li>';
-    }
-  }
+  fill(contractsUl, SX_STATE.contracts && SX_STATE.contracts.slice().sort(function(a, b) { return b.total - a.total; }).map(function(c) {
+    return { company: c.company, amount: awardTotal(c), agency: agencyName((c.agencies || [])[0] || '') };
+  }), 'No federal contracts found for these companies.');
+  fill(sbirUl, SX_STATE.sbirAwards && SX_STATE.sbirAwards.slice().sort(function(a, b) { return b.amountUsd - a.amountUsd; }).map(function(a) {
+    return { company: a.company, amount: a.amount, agency: agencyName(a.agency), url: a.url };
+  }), 'No research awards found for these companies.');
 }
 
 function sxRenderTrend(sectorName) {

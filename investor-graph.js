@@ -141,14 +141,7 @@
     return root.length >= 2 ? root : key;
   }
 
-  function moneyNum(v) {
-    const m = String(v || '').match(/\$?\s*([\d,.]+)\s*([TBMK])/i);
-    if (!m) return 0;
-    const n = parseFloat(m[1].replace(/,/g, ''));
-    if (isNaN(n)) return 0;
-    const mult = { T: 1e12, B: 1e9, M: 1e6, K: 1e3 }[m[2].toUpperCase()] || 1;
-    return n * mult;
-  }
+  function moneyNum(v) { return dollarsIn(v); }   // utils.js
 
   // ─── INDEX BUILDER ───
 

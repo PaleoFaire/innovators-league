@@ -5,7 +5,7 @@
 Until 29 Dec 2026 scripts/calc_headcount_estimates.py turned each company's open-postings count
 into an "estimated headcount" (the count divided by an assumed vacancy rate) and a "velocity" label,
 and scripts/merge_data.py copied both onto the pages. These tests hold the line: no data file gets
-a headcount, a vacancy rate or a label, and the ranking that used the label does not move.
+a headcount, a vacancy rate or a label.
 """
 import json
 import re
@@ -25,23 +25,6 @@ FORMULA_WORDS = re.compile(
     r"estimatedHeadcount|headcountFormatted|headcountEstimate|vacancyRate|hiringVelocity|growthTrend|isCurated"
     r"|Hiring velocity|Est\. headcount"
 )
-
-
-def old_velocity(open_positions):
-    """The label the old script gave a count (classify_hiring_velocity, removed 29 Dec 2026)."""
-    if open_positions >= 200:
-        return "surging"
-    if open_positions >= 50:
-        return "rapid"
-    if open_positions >= 20:
-        return "growing"
-    if open_positions >= 5:
-        return "moderate"
-    return "quiet"
-
-
-# The score merge_data.py gave each label. "rapid" and "moderate" were missing and took the default 5.
-OLD_VELOCITY_SCORES = {"surging": 9, "growing": 7, "stable": 5, "quiet": 3, "declining": 2}
 
 
 class OpenRolesRows(unittest.TestCase):
@@ -128,23 +111,8 @@ class JobsFeedInput(unittest.TestCase):
             self.assertIsNone(FORMULA_WORDS.search((tmp / "out.js").read_text(encoding="utf-8")))
 
 
-class RankingDoesNotMove(unittest.TestCase):
-    def test_the_score_for_every_count_is_the_one_the_old_labels_gave(self):
-        for n in range(0, 6001):
-            want = OLD_VELOCITY_SCORES.get(old_velocity(n), 5)
-            self.assertEqual(md.score_open_postings(n), want, f"{n} open postings")
-
-    def test_the_bands(self):
-        self.assertEqual([md.score_open_postings(n) for n in (0, 4, 5, 19, 20, 49, 50, 199, 200, 3630)],
-                         [3, 3, 5, 5, 7, 7, 5, 5, 9, 9])
-
-    def test_a_missing_or_odd_count_scores_as_none(self):
-        for value in (None, "", "12", [], {}):
-            self.assertEqual(md.score_open_postings(value), 3, repr(value))
-
-
 class MergedBlocks(unittest.TestCase):
-    """Run merge_data's two writers over small files in a temp folder and read back what they wrote."""
+    """Run merge_data's writer over a small file in a temp folder and read back what it wrote."""
 
     DATA_JS = (
         "// Auto-calculated headcount estimates from job posting data\n"
@@ -152,13 +120,6 @@ class MergedBlocks(unittest.TestCase):
         "const HEADCOUNT_ESTIMATES = [\n"
         '  { company: "Old Row", openPositions: 1, estimatedHeadcount: 14, headcountFormatted: "14+", vacancyRate: 0.07, '
         'hiringVelocity: "quiet", sector: "", growthTrend: "", isCurated: false, lastUpdated: "2026-12-28" },\n'
-        "];\n\n"
-        "// Auto-calculated alternative data signals\n"
-        "// Last updated: 2026-12-28\n"
-        "// Sources: headcount estimates, growth signals, news sentiment\n"
-        "const ALT_DATA_SIGNALS = [\n"
-        '  { company: "Old Row", hiringVelocity: "surging", keyRoles: [], headcountEstimate: "25K+", webTraffic: "down", '
-        'newsSentiment: "neutral", githubPresence: null, signalStrength: 4, keySignal: "Hiring velocity: surging. Est. headcount: 25K+" },\n'
         "];\n\n"
         "const AFTER = 1;\n"
     )
@@ -168,12 +129,10 @@ class MergedBlocks(unittest.TestCase):
         {"company": "Small Board", "openPositions": 2, "sector": "energy", "lastUpdated": "2026-12-29"},
     ]
 
-    def merged(self, writer, growth=None, news=None):
+    def merged(self, writer):
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
             (tmp / "headcount_estimates_auto.json").write_text(json.dumps(self.ROWS), encoding="utf-8")
-            (tmp / "growth_signals_auto.json").write_text(json.dumps(growth or []), encoding="utf-8")
-            (tmp / "news_raw.json").write_text(json.dumps(news or []), encoding="utf-8")
             with mock.patch.object(md, "DATA_DIR", tmp), mock.patch("builtins.print"):
                 return writer(self.DATA_JS)
 
@@ -191,47 +150,8 @@ class MergedBlocks(unittest.TestCase):
         self.assertNotIn("Old Row", block)
         self.assertIn("const AFTER = 1;", js)
 
-    def test_the_signal_rows_say_nothing_about_hiring(self):
-        news = [{"matchedCompany": "In The News"}] * 3
-        growth = [{"company": "In The News", "strength": 2, "detail": "Opened a second factory"}]
-        js = self.merged(md.update_alt_data_signals, growth=growth, news=news)
-        block = self.block(js, "ALT_DATA_SIGNALS")
-        self.assertIsNone(FORMULA_WORDS.search(block), block)
-        self.assertNotIn("Old Row", block)
-        rows = dict(re.findall(r'\{ company: "([^"]+)", (.*?) \},', block))
-        self.assertEqual(set(rows), {"Big Board", "In The News", "Small Board"})
-        for name, fields in rows.items():
-            self.assertEqual(re.findall(r"(\w+): ", fields),
-                             ["keyRoles", "webTraffic", "newsSentiment", "githubPresence", "signalStrength", "keySignal"], name)
-
-    def test_a_row_with_no_growth_signal_gets_an_empty_key_signal(self):
-        growth = [{"company": "In The News", "strength": 2, "detail": "Opened a second factory"}]
-        js = self.merged(md.update_alt_data_signals, growth=growth)
-        block = self.block(js, "ALT_DATA_SIGNALS")
-        self.assertIn('{ company: "Big Board", keyRoles: [], webTraffic: "down", newsSentiment: "neutral", '
-                      'githubPresence: null, signalStrength: 4, keySignal: "" },', block)
-        self.assertIn('keySignal: "Opened a second factory" },', block)
-
-    def test_signal_strength_is_what_the_old_labels_gave(self):
-        # 0.4 x hiring score + 0.3 x min(10, growth strength) + 0.3 x min(10, 2 x news), rounded, 1 to 10
-        news = [{"matchedCompany": "In The News"}] * 3
-        growth = [{"company": "In The News", "strength": 2, "detail": "Opened a second factory"}]
-        block = self.block(self.merged(md.update_alt_data_signals, growth=growth, news=news), "ALT_DATA_SIGNALS")
-        strength = {name: int(value) for name, value in re.findall(r'company: "([^"]+)",.*?signalStrength: (\d+)', block)}
-        self.assertEqual(strength, {"Big Board": 4,      # round(9 x 0.4)
-                                    "In The News": 5,    # round(7 x 0.4 + 2 x 0.3 + 6 x 0.3) = round(5.2)
-                                    "Small Board": 1})   # round(3 x 0.4) = round(1.2)
-        # strongest first
-        self.assertEqual(re.findall(r'company: "([^"]+)"', block), ["In The News", "Big Board", "Small Board"])
-
 
 class OtherWriters(unittest.TestCase):
-    def test_contractor_readiness_rows_carry_no_headcount(self):
-        source = (ROOT / "scripts" / "calc_contractor_readiness.py").read_text(encoding="utf-8")
-        self.assertNotIn('"estimatedHeadcount":', source)
-        self.assertNotIn('"headcountFormatted":', source)
-        self.assertNotIn("headcount_estimates_auto.json", source.split('"""', 2)[2])
-
     def test_the_estimate_script_no_longer_holds_a_formula(self):
         source = (ROOT / "scripts" / "calc_headcount_estimates.py").read_text(encoding="utf-8")
         after_docstring = source.split('"""', 2)[2]

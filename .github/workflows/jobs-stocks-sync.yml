@@ -49,6 +49,10 @@ jobs:
         run: python scripts/build_public_multiples.py
         continue-on-error: true
 
+      - name: Fetch prices for the public baskets
+        run: python scripts/fetch_basket_prices.py
+        continue-on-error: true
+
       - name: Show data freshness (debug)
         run: |
           ls -la data/jobs_auto.js data/jobs_raw.json data/jobs_stats.json \
@@ -71,7 +75,8 @@ jobs:
                   data/jobs_enriched.json data/jobs_enriched.js data/jobs_desc_signals.json \
                   data/jobs_company_index.js data/jobs_history.json data/jobs_first_seen.json data/pulse/job_boards_held.json \
                   data/stocks_auto.js data/stocks_raw.json data/stocks_stats.json \
-                  data/public_multiples_auto.json data/public_multiples_auto.js 2>/dev/null || true
+                  data/public_multiples_auto.json data/public_multiples_auto.js \
+                  data/basket_prices_auto.json 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "No changes to commit."
             exit 0

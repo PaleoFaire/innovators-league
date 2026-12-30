@@ -1,5 +1,5 @@
 /* Sector Landing Page Styles
- * Used by defense.html, space.html, nuclear.html, reindustrialize.html
+ * Used by defense.html, space.html, nuclear.html, reindustrialize.html, spacex-alumni.html
  */
 
 .sl-hero {
@@ -51,6 +51,10 @@
   color: var(--color-primary-bright, #4ade80);
   margin-bottom: 4px;
   font-family: 'Space Grotesk', system-ui, sans-serif;
+}
+.sl-stat-n--text {
+  font-size: 17px;
+  line-height: 1.35;
 }
 .sl-stat-l {
   font-size: 11px;
@@ -133,6 +137,26 @@
   color: var(--text-secondary, #8b949e);
   margin: 0 0 12px;
 }
+.sl-card-note {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-primary, #e6edf3);
+  margin: 0 0 8px;
+}
+.sl-card-note strong {
+  color: #60a5fa;
+  font-weight: 600;
+}
+.sl-method {
+  max-width: 760px;
+  margin: -14px auto 44px;
+  padding: 0 24px;
+  text-align: center;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-secondary, #8b949e);
+}
+.sl-method a { color: var(--color-primary-bright, #4ade80); }
 .sl-card-meta {
   display: flex;
   flex-wrap: wrap;

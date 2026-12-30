@@ -135,7 +135,7 @@
     (I.pulse_to_ticker_v0 || []).map(e => `<tr class="${e.sufficient ? '' : 'insufficient'}"><td>${esc(e.bucket)}</td><td class="num">${e.panel}</td><td class="num"><strong>${fmt(e.diffusion)}</strong></td><td class="num">${fmt(e.open_roles)}</td><td>${(e.listed_names_v0 || []).join(', ') || '—'}</td></tr>`).join('') + '</tbody></table>';
 })();
 
-// ── Signals, labour, wages, metros, primes (calc_pulse_signals.py) ──
+// ── Signals, labour, wages, metros (calc_pulse_signals.py) ──
 (function () {
   if (typeof PULSE_DATA === 'undefined') return;
   const D = PULSE_DATA;
@@ -178,11 +178,5 @@
       (M.top || []).slice(0, 15).map(m => `<tr><td>${esc(m.metro)}</td><td class="num">${fmt(m.postings)}</td><td class="num">${m.companies}</td><td class="num">${fmt(m.postings_12w_ago)}</td></tr>`).join('') + '</tbody></table>' +
       `<h3 style="margin-top:18px">New this quarter (constant set of ${M.constant_set_size || '—'} companies)</h3>` + ((M.new_this_quarter || []).length ? `<table class="pulse-table"><thead><tr><th>Metro</th><th>Postings</th><th>Who</th></tr></thead><tbody>` +
       M.new_this_quarter.slice(0, 10).map(m => `<tr><td>${esc(m.metro)}</td><td class="num">${m.postings}</td><td>${(m.companies || []).map(esc).join(', ')}</td></tr>`).join('') + '</tbody></table>' : '<p style="color:rgba(255,255,255,0.5)">None.</p>');
-  }
-  const P = D.primes;
-  if ($('pulse-primes-table')) {
-    $('pulse-primes-table').innerHTML = `<h3>Ecosystem Pulse — the primes' partner start-ups</h3><p style="font-size:12px;color:rgba(255,255,255,0.5);margin:4px 0 8px">Private companies with a documented relationship to a listed prime, run through the four-week diffusion. Small panels; printed with n.</p>` +
-      ((P && P.length) ? `<table class="pulse-table"><thead><tr><th>Prime</th><th>Ticker</th><th>Partners on panel</th><th>Diffusion (4w)</th><th>Roles</th><th>Partners</th></tr></thead><tbody>` +
-      P.map(p => `<tr><td>${esc(p.prime)}</td><td>${esc(p.ticker)}</td><td class="num">${p.on_panel} of ${p.partners_tracked}</td><td class="num"><strong>${p.diffusion_4w}</strong></td><td class="num">${p.roles_4w_ago} → ${p.roles_now}</td><td style="color:rgba(255,255,255,0.7)">${(p.partners || []).map(esc).join(', ')}</td></tr>`).join('') + '</tbody></table>' : '<p style="color:rgba(255,255,255,0.5)">Not enough partner companies on the panel yet.</p>');
   }
 })();

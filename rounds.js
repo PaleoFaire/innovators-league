@@ -63,7 +63,7 @@
   }
   function parseDate(s) {
     if (!s) return 0;
-    var d = new Date(s);
+    var d = dayFrom(s);   // utils.js
     return isNaN(d.getTime()) ? 0 : d.getTime();
   }
   function fmtDate(h) {

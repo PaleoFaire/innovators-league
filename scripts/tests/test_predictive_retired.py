@@ -96,8 +96,8 @@ class NothingMakesThem(unittest.TestCase):
     def test_the_retired_script_says_so(self):
         self.assertIn("RETIRED 29 Dec 2026", read("scripts/calc_predictive_scores.py"))
 
-    def test_the_health_list_does_not_wait_for_them(self):
-        self.assertNotIn("predictive_scores", read("scripts/generate_data_health.py"))
+    def test_the_freshness_check_does_not_wait_for_them(self):
+        self.assertNotIn("predictive_scores", read("scripts/check_fresh.py"))
 
 
 class NoPageAsksForThem(unittest.TestCase):

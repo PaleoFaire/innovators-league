@@ -7,79 +7,19 @@ Uses the free SEC EDGAR API - no key required.
 
 import json
 import requests
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from pathlib import Path
 import time
 
-# Public companies to track with their CIK numbers
-TRACKED_TICKERS = {
-    # Defense
-    "PLTR": {"name": "Palantir Technologies", "cik": "0001321655"},
-
-    # Space
-    "RKLB": {"name": "Rocket Lab", "cik": "0001819994"},
-    "ASTS": {"name": "AST SpaceMobile", "cik": "0001780312"},
-    "PL": {"name": "Planet Labs", "cik": "0001836935"},
-    "BKSY": {"name": "BlackSky Technology", "cik": "0001753539"},
-    "RDW": {"name": "Redwire Corporation", "cik": "0001868778"},
-    "LUNR": {"name": "Intuitive Machines", "cik": "0001881487"},
-    "MNTS": {"name": "Momentus", "cik": "0001781983"},
-    "VORB": {"name": "Virgin Orbit", "cik": "0001843388"},
-    "SPCE": {"name": "Virgin Galactic", "cik": "0001706946"},
-
-    # Nuclear & Energy
-    "SMR": {"name": "NuScale Power", "cik": "0001822966"},
-    "OKLO": {"name": "Oklo", "cik": "0001849056"},
-    "LEU": {"name": "Centrus Energy", "cik": "0001065059"},
-    "FREY": {"name": "FREYR Battery", "cik": "0001851182"},
-
-    # AI & Tech
-    "AI": {"name": "C3.ai", "cik": "0001577526"},
-    "UPST": {"name": "Upstart Holdings", "cik": "0001647639"},
-    "PATH": {"name": "UiPath", "cik": "0001734722"},
-
-    # Quantum
-    "IONQ": {"name": "IonQ", "cik": "0001820302"},
-    "RGTI": {"name": "Rigetti Computing", "cik": "0001838359"},
-    "QBTS": {"name": "D-Wave Quantum", "cik": "0001907982"},
-
-    # Biotech
-    "RXRX": {"name": "Recursion Pharmaceuticals", "cik": "0001601830"},
-    "DNA": {"name": "Ginkgo Bioworks", "cik": "0001830214"},
-
-    # eVTOL / Transportation
-    "ACHR": {"name": "Archer Aviation", "cik": "0001824502"},
-    "JOBY": {"name": "Joby Aviation", "cik": "0001819974"},
-    "LILM": {"name": "Lilium", "cik": "0001845419"},
-
-    # Robotics
-    "AGFY": {"name": "Agrify Corporation", "cik": "0001800637"},
-
-    # 3D Printing / Manufacturing
-    "DM": {"name": "Desktop Metal", "cik": "0001754820"},
-    "XONE": {"name": "ExOne", "cik": "0001561627"},
-    # New additions
-    "AUR": {"name": "Aurora Innovation", "cik": "0001828108"},
-    "DOBT": {"name": "D-Orbit", "cik": "0001819131"},
-    "LNZA": {"name": "LanzaTech", "cik": "0001826667"},
-    "NNE": {"name": "Nano Nuclear Energy", "cik": "0001955473"},
-    "SLDP": {"name": "Solid Power", "cik": "0001854795"},
-    "EVTL": {"name": "Vertical Aerospace", "cik": "0001819584"},
-    "TEM": {"name": "Tempus AI", "cik": "0001786842"},
-    "RIVN": {"name": "Rivian", "cik": "0001874178"},
-    "ALAB": {"name": "Astera Labs", "cik": "0001857853"},
-    "SATL": {"name": "Satellogic", "cik": "0001854275"},
-    "ASTR": {"name": "Firefly Aerospace", "cik": "0001819012"},
-}
+from sec_companies import HEADERS as SEC_HEADERS, listed
 
 # Filing types to track
-IMPORTANT_FORMS = ["8-K", "10-K", "10-Q", "S-1", "S-1/A", "424B4", "DEF 14A", "4", "SC 13D", "SC 13G"]
+IMPORTANT_FORMS = ["8-K", "10-K", "10-Q", "S-1", "S-1/A", "424B4", "DEF 14A", "4", "SC 13D", "SC 13G",
+                   "SCHEDULE 13D", "SCHEDULE 13G", "S-4", "S-4/A",
+                   "20-F", "40-F", "6-K", "F-1", "F-1/A", "F-4", "F-4/A"]   # the last seven: companies based abroad
 
 SEC_API_BASE = "https://data.sec.gov"
-SEC_HEADERS = {
-    "User-Agent": "InnovatorsLeague contact@innovatorsleague.com",
-    "Accept": "application/json"
-}
 
 
 def fetch_with_retry(url, headers, max_retries=3, timeout=30):
@@ -100,6 +40,11 @@ def fetch_with_retry(url, headers, max_retries=3, timeout=30):
                 time.sleep(2 ** attempt)
     print(f"  All {max_retries} attempts failed for {url}")
     return None
+
+def filing_url(cik, accession, document):
+    """The filing itself. Form 4s name a styled copy (xslF345X06/form4.xml), which is the readable one."""
+    return f"https://www.sec.gov/Archives/edgar/data/{int(cik)}/{accession.replace('-', '')}/{document}"
+
 
 def fetch_company_filings(cik, ticker_info):
     """Fetch recent filings for a company by CIK."""
@@ -124,29 +69,38 @@ def fetch_company_filings(cik, ticker_info):
     dates = recent_filings.get("filingDate", [])
     descriptions = recent_filings.get("primaryDocument", [])
     accession_numbers = recent_filings.get("accessionNumber", [])
+    items = recent_filings.get("items", [])
 
-    for i in range(min(len(forms), 50)):  # Last 50 filings
+    for i in range(min(len(forms), 100)):  # Last 100 filings
         form = forms[i]
         if form in IMPORTANT_FORMS:
             filings.append({
                 "company": ticker_info["name"],
                 "ticker": "",  # Will be filled in by caller
                 "form": form,
+                "items": items[i] if i < len(items) else "",       # what an 8-K reports: 5.02 is a change of officers
                 "date": dates[i] if i < len(dates) else "",
                 "description": descriptions[i] if i < len(descriptions) else form,
                 "accessionNumber": accession_numbers[i] if i < len(accession_numbers) else "",
-                "isIPO": form in ["S-1", "S-1/A", "424B4"]
+                "url": filing_url(cik, accession_numbers[i], descriptions[i]) if i < len(accession_numbers) else "",
+                "isIPO": False   # every company here is listed already, so an S-1 is a further sale of shares
             })
 
     return filings
 
 def fetch_all_filings():
-    """Fetch filings for all tracked companies."""
-    all_filings = []
+    """Fetch filings for all tracked companies, four at a time (the SEC allows ten requests a second)."""
+    all_filings, companies = [], listed()
 
-    for ticker, info in TRACKED_TICKERS.items():
-        print(f"Fetching filings for: {ticker} ({info['name']})")
-        filings = fetch_company_filings(info["cik"], info)
+    def ask(info):
+        time.sleep(0.5)
+        return fetch_company_filings(info["cik"], info)
+
+    with ThreadPoolExecutor(4) as pool:
+        answers = list(pool.map(ask, companies))
+    for info, filings in zip(companies, answers):
+        ticker = info["ticker"]
+        print(f"{ticker} ({info['name']})")
 
         for filing in filings:
             filing["ticker"] = ticker
@@ -156,9 +110,6 @@ def fetch_all_filings():
             print(f"  Found {len(filings)} important filings")
         else:
             print(f"  No recent important filings")
-
-        # Be nice to the SEC servers
-        time.sleep(0.2)
 
     return all_filings
 
@@ -179,18 +130,31 @@ def save_to_json(data, filename):
 
     print(f"Saved {len(data)} records to {output_path}")
 
+def for_the_site(filings, per_company=8, insider=2):
+    """Each company's newest filings, so one company's share sales do not push out everyone else's reports."""
+    kept, seen, trades = [], {}, {}
+    for f in sorted(filings, key=lambda x: x["date"], reverse=True):
+        name = f["company"]
+        if seen.get(name, 0) >= per_company or (f["form"] == "4" and trades.get(name, 0) >= insider):
+            continue
+        seen[name] = seen.get(name, 0) + 1
+        trades[name] = trades.get(name, 0) + (f["form"] == "4")
+        kept.append(f)
+    return kept
+
+
 def generate_js_snippet(filings):
     """Generate JavaScript code snippet for SEC_FILINGS_LIVE."""
-    # Sort by date descending
-    filings.sort(key=lambda x: x["date"], reverse=True)
+    filings = for_the_site(filings)
 
     js_output = "// Auto-updated SEC filings from EDGAR\n"
     js_output += f"// Last updated: {datetime.now().strftime('%Y-%m-%d %H:%M:%S UTC')}\n"
     js_output += "const SEC_FILINGS_LIVE = [\n"
 
-    for f in filings[:50]:  # Top 50 most recent
+    for f in filings:
         js_output += f'  {{ company: "{f["company"]}", form: "{f["form"]}", date: "{f["date"]}", '
-        js_output += f'description: "{f["description"]}", isIPO: {"true" if f["isIPO"] else "false"}, ticker: "{f["ticker"]}" }},\n'
+        js_output += f'description: "{f["description"]}", isIPO: {"true" if f["isIPO"] else "false"}, '
+        js_output += f'ticker: "{f["ticker"]}", url: {json.dumps(f["url"])} }},\n'
 
     js_output += "];\n"
 
@@ -206,7 +170,6 @@ def main():
     print("=" * 60)
     print("SEC EDGAR Filings Fetcher")
     print("=" * 60)
-    print(f"Tracking {len(TRACKED_TICKERS)} public companies")
     print(f"Date: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     print("=" * 60)
 

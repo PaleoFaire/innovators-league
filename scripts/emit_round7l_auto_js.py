@@ -1,20 +1,13 @@
 #!/usr/bin/env python3
 """
-Round 7l — Emit browser-ready data/<name>_auto.js files from the 9 auto.json
-outputs produced by Round 7l calc scripts. Each emitted file exposes a single
+Emit browser-ready data/<name>_auto.js files from the auto.json outputs below. Each emitted file exposes a single
 global constant (e.g. FIELD_NOTES_AUTO) so pages can <script src=...> them
 without touching the main data.js.
 
 Source → destination mapping:
   field_notes_auto.json          → FIELD_NOTES_AUTO          → data/field_notes_auto.js
-  budget_signals_auto.json       → BUDGET_SIGNALS_AUTO       → data/budget_signals_auto.js
-  fund_intelligence_auto.json    → FUND_INTELLIGENCE_AUTO    → data/fund_intelligence_auto.js
-  ma_comps_auto.json             → MA_COMPS_AUTO             → data/ma_comps_auto.js
   founder_mafias_auto.json       → FOUNDER_MAFIAS_AUTO       → data/founder_mafias_auto.js
   network_graph_auto.json        → NETWORK_GRAPH_AUTO        → data/network_graph_auto.js
-  contractor_readiness_auto.json → CONTRACTOR_READINESS_AUTO → data/contractor_readiness_auto.js
-  gov_demand_summary_auto.json   → GOV_DEMAND_SUMMARY_AUTO   → data/gov_demand_summary_auto.js
-  expert_takes_auto.json         → EXPERT_TAKES_AUTO         → data/expert_takes_auto.js
 
 Safe to re-run. No-op on any missing source files. Writes nothing if source
 is empty.
@@ -29,14 +22,8 @@ DATA_DIR = ROOT / "data"
 
 MAPPINGS = [
     ("field_notes_auto.json",          "FIELD_NOTES_AUTO"),
-    ("budget_signals_auto.json",       "BUDGET_SIGNALS_AUTO"),
-    ("fund_intelligence_auto.json",    "FUND_INTELLIGENCE_AUTO"),
-    ("ma_comps_auto.json",             "MA_COMPS_AUTO"),
     ("founder_mafias_auto.json",       "FOUNDER_MAFIAS_AUTO"),
     ("network_graph_auto.json",        "NETWORK_GRAPH_AUTO"),
-    ("contractor_readiness_auto.json", "CONTRACTOR_READINESS_AUTO"),
-    ("gov_demand_summary_auto.json",   "GOV_DEMAND_SUMMARY_AUTO"),
-    ("expert_takes_auto.json",         "EXPERT_TAKES_AUTO"),
 ]
 
 

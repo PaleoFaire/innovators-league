@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- ─── Open Graph / Twitter / Canonical (auto-managed) ─── -->
     <link rel="canonical" href="https://paleofaire.github.io/innovators-league/investor-intelligence.html">
-    <meta property="og:title" content="Investor Intelligence · ROS Innovators League">
-    <meta property="og:description" content="Momentum, specialists, and pedigree analytics on every active frontier-tech investor.">
+    <meta property="og:title" content="What the Big Funds Are Doing · ROS Innovators League">
+    <meta property="og:description" content="The rounds each fund led in the past year, where it came back for more, and the newest names on its portfolio page.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://paleofaire.github.io/innovators-league/investor-intelligence.html">
     <meta property="og:site_name" content="ROS Innovators League">
@@ -14,138 +14,32 @@
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Investor Intelligence · ROS Innovators League">
-    <meta name="twitter:description" content="Momentum, specialists, and pedigree analytics on every active frontier-tech investor.">
+    <meta name="twitter:title" content="What the Big Funds Are Doing · ROS Innovators League">
+    <meta name="twitter:description" content="The rounds each fund led in the past year, where it came back for more, and the newest names on its portfolio page.">
     <meta name="twitter:image" content="https://paleofaire.github.io/innovators-league/og-default.png">
     <meta name="twitter:site" content="@rationalopt">
-    <meta name="twitter:creator" content="@stephenmcb">
+    <meta name="twitter:creator" content="@DisruptionHedge">
     <!-- ─── /Open Graph / Twitter / Canonical ─── -->
 
-    <title>Investor Intelligence · ROS Innovators League</title>
-    <meta name="description" content="Pattern recognition across the VC universe — momentum leaderboard, cluster specialists, founder pedigree. Surfaces 'Lux just made their 4th fusion bet' before others see it.">
+    <title>What the Big Funds Are Doing · ROS Innovators League</title>
+    <meta name="description" content="The rounds each fund led in the past year, where it came back for more, and the newest names on its portfolio page.">
 
-    <link rel="stylesheet" href="styles.css?v=20261015" />
+    <link rel="stylesheet" href="styles.css?v=20261230b" />
     <link rel="stylesheet" href="css/_tokens.css?v=20260501" />
     <link rel="stylesheet" href="css/_components.css?v=20260501" />
+    <link rel="stylesheet" href="records.css?v=20261230b" />
     <style>
-      .ii-section { margin: var(--space-10) 0; }
-      .ii-section__title {
-        font-size: var(--text-lg);
-        font-weight: var(--weight-semi);
-        margin: 0 0 var(--space-2);
-      }
-      .ii-section__subtitle {
-        color: var(--text-secondary);
-        font-size: var(--text-sm);
-        margin: 0 0 var(--space-5);
-      }
-
-      /* Momentum leaderboard */
-      .momentum-row {
-        display: grid;
-        grid-template-columns: 30px 2fr 1fr 1fr 1.5fr;
-        gap: var(--space-3);
-        padding: var(--space-3) var(--space-4);
-        border-bottom: 1px solid var(--border-subtle);
-        align-items: center;
-      }
-      .momentum-row__rank {
-        font-family: var(--font-mono);
-        color: var(--text-muted);
-        text-align: right;
-      }
-      .momentum-row__vc {
-        font-weight: var(--weight-semi);
-        color: var(--text-primary);
-      }
-      .momentum-row__bar {
-        height: 4px;
-        background: var(--border-subtle);
-        border-radius: 2px;
-        overflow: hidden;
-        margin-top: var(--space-1);
-      }
-      .momentum-row__bar-fill {
-        height: 100%;
-        background: linear-gradient(90deg, var(--color-primary), var(--color-primary-bright));
-      }
-      .momentum-row__cluster {
-        font-family: var(--font-mono);
-        font-size: var(--text-xs);
-        color: var(--color-primary-bright);
-      }
-      .momentum-row__metrics {
-        font-family: var(--font-mono);
-        font-size: var(--text-sm);
-        color: var(--text-secondary);
-      }
-      .momentum-row__metrics strong { color: var(--color-accent-bright); font-weight: var(--weight-semi); }
-
-      /* Specialists matrix */
-      .specialist-card {
-        margin-bottom: var(--space-2);
-        padding: var(--space-3) var(--space-4);
-      }
-      .specialist-card__cluster {
-        font-family: var(--font-mono);
-        font-size: var(--text-sm);
-        color: var(--color-primary-bright);
-        margin: 0 0 var(--space-2);
-      }
-      .specialist-card__leaders {
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--space-2);
-      }
-      .specialist-leader {
-        display: inline-flex;
-        align-items: center;
-        gap: var(--space-1);
-        padding: var(--space-1) var(--space-2);
-        background: var(--bg-card-elevated);
-        border: 1px solid var(--border-subtle);
-        border-radius: var(--radius-sm);
-        font-size: var(--text-xs);
-      }
-      .specialist-leader strong { color: var(--text-primary); margin-right: var(--space-1); }
-      .specialist-leader__count { color: var(--text-muted); font-family: var(--font-mono); }
-      .specialist-leader__share { color: var(--color-accent-bright); font-family: var(--font-mono); }
-
-      /* Pedigree tree */
-      .pedigree-source {
-        margin-bottom: var(--space-3);
-      }
-      .pedigree-source__name {
-        font-weight: var(--weight-semi);
-        color: var(--color-primary-bright);
-        margin: 0 0 var(--space-1);
-        font-size: var(--text-md);
-      }
-      .pedigree-source__count {
-        color: var(--text-muted);
-        font-size: var(--text-xs);
-        font-family: var(--font-mono);
-      }
-      .pedigree-children {
-        display: flex; flex-wrap: wrap; gap: var(--space-2);
-        padding-left: var(--space-4);
-        border-left: 2px solid var(--border-primary);
-        margin-top: var(--space-2);
-      }
-      .pedigree-child {
-        font-size: var(--text-xs);
-        color: var(--text-secondary);
-        padding: 2px var(--space-2);
-        background: var(--bg-card);
-        border-radius: var(--radius-sm);
-      }
-      .pedigree-child strong { color: var(--text-primary); }
+      .fm-line { padding: 3px 0; }
+      .fm-line .gov-from { display: inline; }
+      .fm-rest summary { cursor: pointer; padding: 4px 0; color: var(--text-secondary); font-size: 0.8rem; }
+      #fund-moves .section { padding: 2.5rem 0; }
+      #fund-moves td { vertical-align: top; }
     </style>
 
     <script src="auth.js?v=20260501" defer></script>
     <script src="config.js?v=20261015"></script>
     <script src="analytics.js?v=20260501"></script>
-    <script src="structured-data.js?v=20260822" defer></script>
+    <script src="structured-data.js?v=20261230b" defer></script>
 </head>
 <body>
 
@@ -172,15 +66,19 @@
                         <span class="nav-panel-desc">Every company on a world map, coloured by sector.</span>
                         <span class="nav-panel-count" data-count="countries" data-count-label="countries"></span>
                     </a>
+                    <a class="nav-panel-item" href="regions.html" data-nav-id="regions">
+                        <span class="nav-panel-name">Totals for any region</span>
+                        <span class="nav-panel-desc">Draw an area or pick a cluster: its companies, money raised, open roles and contracts.</span>
+                    </a>
                     <a class="nav-panel-item" href="compare.html" data-nav-id="compare">
                         <span class="nav-panel-name">Compare companies</span>
-                        <span class="nav-panel-desc">Side by side on funding, stage, signals and customers.</span>
+                        <span class="nav-panel-desc">Side by side on funding, stage, hiring and customers.</span>
                     </a>
                     <a class="nav-panel-item" href="customers.html" data-nav-id="customers">
-                        <span class="nav-panel-name">Customers</span>
-                        <span class="nav-panel-desc">Who buys from the companies we track: government and commercial.</span>
+                        <span class="nav-panel-name">Who is buying</span>
+                        <span class="nav-panel-desc">The federal agencies that buy from these companies, and how much.</span>
                     </a>
-                    <div class="nav-panel-foot"><a href="lab.html">Research lab</a> &mdash; the Frontier Index, network graph, portfolio builder and ten more quantitative tools.</div>
+                    <div class="nav-panel-foot"><a href="lab.html">Research lab</a> &mdash; the Frontier Index, network graph, portfolio builder and six more tools.</div>
                 </div>
             </div>
             <div class="nav-group" data-nav-group="new">
@@ -189,7 +87,7 @@
                     <div class="nav-panel-head">What&rsquo;s New</div>
                     <a class="nav-panel-item" href="wire.html" data-nav-id="wire">
                         <span class="nav-panel-name">The Wire</span>
-                        <span class="nav-panel-desc">Every change across the database, newest first: rounds, filings, contracts, launches.</span>
+                        <span class="nav-panel-desc">Every dated record, newest first: rounds, share sales, contracts, trials, launches.</span>
                         <span class="nav-panel-count" data-count="wire_events_week" data-count-label="this week"></span>
                     </a>
                     <a class="nav-panel-item" href="rounds.html" data-nav-id="rounds">
@@ -199,17 +97,13 @@
                     </a>
                     <a class="nav-panel-item" href="radar.html" data-nav-id="radar">
                         <span class="nav-panel-name">Radar</span>
-                        <span class="nav-panel-desc">SEC Form D filings matched to tracked companies: size and subscription progress.</span>
+                        <span class="nav-panel-desc">Share sales our companies report to the SEC, often before they announce them.</span>
                         <span class="nav-panel-count" data-count="radar_30d" data-count-label="filings, 30 days"></span>
                     </a>
                     <a class="nav-panel-item" href="changes.html" data-nav-id="changes">
                         <span class="nav-panel-name">This week&rsquo;s changes</span>
                         <span class="nav-panel-desc">The weekly changelog: companies added, status, funding and valuation moves.</span>
                         <span class="nav-panel-count" data-count="changelog_added" data-count-label="added"></span>
-                    </a>
-                    <a class="nav-panel-item" href="brief.html" data-nav-id="brief">
-                        <span class="nav-panel-name">Frontier Daily</span>
-                        <span class="nav-panel-desc">Today&rsquo;s most important news and activity in one brief.</span>
                     </a>
                 </div>
             </div>
@@ -219,7 +113,7 @@
                     <div class="nav-panel-head">Sectors &amp; Theses</div>
                     <a class="nav-panel-item" href="sectors.html" data-nav-id="sectors">
                         <span class="nav-panel-name">All sectors</span>
-                        <span class="nav-panel-desc">Every sector mapped: momentum, top companies and theses.</span>
+                        <span class="nav-panel-desc">Every sector: its companies, the money going in and the theses.</span>
                         <span class="nav-panel-count" data-count="sectors" data-count-label="sectors"></span>
                     </a>
                     <a class="nav-panel-item" href="defense.html" data-nav-id="defense">
@@ -237,6 +131,11 @@
                     <a class="nav-panel-item" href="reindustrialize.html" data-nav-id="reindustrialize">
                         <span class="nav-panel-name">Reindustrialize</span>
                         <span class="nav-panel-desc">The companies rebuilding America&rsquo;s industrial base.</span>
+                    </a>
+                    <a class="nav-panel-item" href="spacex-alumni.html" data-nav-id="spacex-alumni">
+                        <span class="nav-panel-name">SpaceX alumni</span>
+                        <span class="nav-panel-desc">Companies started by people who worked at SpaceX, and what each founder did there.</span>
+                        <span class="nav-panel-count" data-count="spacex_alumni" data-count-label="companies"></span>
                     </a>
                     <a class="nav-panel-item" href="il30.html" data-nav-id="il30">
                         <span class="nav-panel-name">Innovators League 30</span>
@@ -261,16 +160,12 @@
                         <span class="nav-panel-count" data-count="investors" data-count-label="investors"></span>
                     </a>
                     <a class="nav-panel-item" href="investor-intelligence.html" data-nav-id="investor-intelligence" aria-current="page">
-                        <span class="nav-panel-name">Investor intelligence</span>
-                        <span class="nav-panel-desc">Pattern recognition across the VC universe: momentum, specialists, pedigree.</span>
-                    </a>
-                    <a class="nav-panel-item" href="investor-hub.html" data-nav-id="investor-hub">
-                        <span class="nav-panel-name">Investor hub</span>
-                        <span class="nav-panel-desc">Active raises, funding pulse and the co-investor network.</span>
+                        <span class="nav-panel-name">What the big funds are doing</span>
+                        <span class="nav-panel-desc">The rounds each one led, where it came back for more, and the newest names on its page.</span>
                     </a>
                     <a class="nav-panel-item" href="valuations.html" data-nav-id="valuations">
                         <span class="nav-panel-name">Valuations</span>
-                        <span class="nav-panel-desc">Valuation benchmarks, revenue multiples and IPO readiness.</span>
+                        <span class="nav-panel-desc">What each company is worth, with the date and the source, and who is going public.</span>
                     </a>
                     <a class="nav-panel-item" href="captable.html" data-nav-id="captable">
                         <span class="nav-panel-name">Cap tables</span>
@@ -285,8 +180,8 @@
                         <span class="nav-panel-desc">First SEC Form D filings by new entities, matched to founders we already track.</span>
                     </a>
                     <a class="nav-panel-item" href="govradar.html" data-nav-id="govradar">
-                        <span class="nav-panel-name">Gov contracts &amp; demand</span>
-                        <span class="nav-panel-desc">Federal spending, agency demand signals and contract opportunities.</span>
+                        <span class="nav-panel-name">Government contracts</span>
+                        <span class="nav-panel-desc">Federal contracts, grants and research awards, each linked to its record.</span>
                     </a>
                 </div>
             </div>
@@ -294,26 +189,18 @@
                 <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-panel-calendar">Calendar <svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
                 <div class="nav-panel" id="nav-panel-calendar" hidden>
                     <div class="nav-panel-head">Calendar</div>
-                    <a class="nav-panel-item" href="catalysts.html" data-nav-id="catalysts">
-                        <span class="nav-panel-name">Catalyst calendar</span>
-                        <span class="nav-panel-desc">Every dated event that could move a valuation: FDA, FAA, NRC, earnings, conferences.</span>
-                        <span class="nav-panel-count" data-count="catalysts_upcoming" data-count-label="ahead"></span>
-                    </a>
                     <a class="nav-panel-item" href="calendar.html" data-nav-id="calendar">
-                        <span class="nav-panel-name">Industry events</span>
-                        <span class="nav-panel-desc">Conferences, industry events and site visits worth the trip.</span>
-                    </a>
-                    <a class="nav-panel-item" href="launches.html" data-nav-id="launches">
-                        <span class="nav-panel-name">Space launches</span>
-                        <span class="nav-panel-desc">Upcoming launches and the frontier-tech payloads on them.</span>
+                        <span class="nav-panel-name">Coming up</span>
+                        <span class="nav-panel-desc">Launches, results days, listings, trials, rule deadlines and conferences in the next 12 months.</span>
+                        <span class="nav-panel-count" data-count="calendar_ahead" data-count-label="ahead"></span>
                     </a>
                     <a class="nav-panel-item" href="earnings-signals.html" data-nav-id="earnings-signals">
                         <span class="nav-panel-name">Earnings signals</span>
-                        <span class="nav-panel-desc">Frontier-tech quotes from public-company earnings calls, tagged by vertical.</span>
+                        <span class="nav-panel-desc">What listed companies said about these markets on their earnings calls.</span>
                     </a>
                     <a class="nav-panel-item" href="regulatory.html" data-nav-id="regulatory">
                         <span class="nav-panel-name">Regulatory</span>
-                        <span class="nav-panel-desc">FDA, NRC, FAA and DOE pathways and milestones.</span>
+                        <span class="nav-panel-desc">Reactor permits, clinical trials, FDA decisions and new federal rules.</span>
                     </a>
                 </div>
             </div>
@@ -336,134 +223,122 @@
             <button class="mobile-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
         </div>
     </nav>
-    <script src="nav.js?v=20261015" defer></script>
+    <script src="nav.js?v=20261230b" defer></script>
 
     <!-- Cluster sub-nav (auto-generated by scripts/inject_subnav.py) -->
     <div class="il-subnav">
       <div class="il-subnav__inner">
         <span class="il-subnav__label">Capital</span>
-      <a href="investors.html" class="il-subnav__link">👥 Investors</a>
-      <a href="investor-intelligence.html" class="il-subnav__link" aria-current="page">🕸 Intelligence</a>
-      <a href="investor-hub.html" class="il-subnav__link">💼 Hub</a>
-      <a href="baskets.html" class="il-subnav__link">💰 Public Baskets</a>
-      <a href="valuations.html" class="il-subnav__link">📉 Valuations</a>
-      <a href="captable.html" class="il-subnav__link">📋 Cap Tables</a>
-      <a href="govradar.html" class="il-subnav__link">🎖️ Gov Radar</a>
+      <a href="investors.html" class="il-subnav__link">Investors</a>
+      <a href="investor-intelligence.html" class="il-subnav__link" aria-current="page">Big funds</a>
+      <a href="baskets.html" class="il-subnav__link">Public baskets</a>
+      <a href="valuations.html" class="il-subnav__link">Valuations</a>
+      <a href="captable.html" class="il-subnav__link">Cap tables</a>
+      <a href="govradar.html" class="il-subnav__link">Government contracts</a>
       </div>
     </div>
 
     <!-- Hero -->
     <header class="il-hero" data-accent="defense">
       <div class="il-hero__inner">
-        <div class="il-hero__eyebrow">PATTERN RECOGNITION</div>
-        <h1 class="il-hero__title">The patterns under the capital</h1>
+        <div class="il-hero__eyebrow">FUNDS</div>
+        <h1 class="il-hero__title">What the Big Funds Are Doing</h1>
         <p class="il-hero__subtitle">
-          Analytics across our 31-firm VC universe — momentum leaderboard,
-          cluster specialists, founder pedigree.
-          <strong>DCVC just made their 22nd recent bet, mostly in
-          logistics-robotics. Lowercarbon is quietly leaning into fusion.
-          Founders Fund + a16z are both heavy in autonomous defense.</strong>
-          For the canonical VC directory + co-investment graph →
-          <a href="investors.html" style="color: var(--color-primary-bright); text-decoration: underline;">Investors</a>.
-          For active raises + exits →
-          <a href="investor-hub.html" style="color: var(--color-primary-bright); text-decoration: underline;">Investor Hub</a>.
+          Which rounds each fund led in the past year, where it led one round and then led the next, and the newest names on its
+          portfolio page. <span id="fm-read"></span> See also <a href="investors.html" style="color: var(--color-primary-bright); text-decoration: underline;">every investor</a>
+          and <a href="radar.html" style="color: var(--color-primary-bright); text-decoration: underline;">share sales filed with the SEC</a>.
         </p>
       </div>
     </header>
 
-    <main style="max-width:var(--max-content-width); margin:0 auto; padding: var(--space-6) var(--gutter) var(--space-16);">
-
-        <!-- Top KPIs -->
-        <div class="il-metric-grid" id="ii-stats">
-            <div class="il-metric"><div class="il-metric__value" id="stat-vcs">—</div><div class="il-metric__label">VCs analyzed</div></div>
-            <div class="il-metric"><div class="il-metric__value" id="stat-cos">—</div><div class="il-metric__label">Companies</div></div>
-            <div class="il-metric"><div class="il-metric__value" id="stat-clusters">—</div><div class="il-metric__label">Thesis clusters</div></div>
-            <div class="il-metric"><div class="il-metric__value" id="stat-investments">—</div><div class="il-metric__label">VC investments mapped</div></div>
+    <main id="fund-moves">
+    <section class="section" id="led-section">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">PAST 12 MONTHS</p>
+                <h2>Rounds They Led</h2>
+                <p>Each round has a lead investor who sets the price and usually takes the largest share. The money is the size of the whole round, not the fund&rsquo;s own cheque. A round whose lead was not named is left out.</p>
+            </div>
+            <input type="search" id="led-search" class="gov-search" placeholder="Find a fund or a company" aria-label="Find a fund or a company">
+            <div class="leaderboard-table-wrap">
+                <table class="leaderboard-table gov-table">
+                    <thead><tr><th>Firm</th><th>Rounds led</th><th>Size of those rounds</th><th>The rounds</th></tr></thead>
+                    <tbody id="led-body"></tbody>
+                </table>
+            </div>
+            <div id="led-more"></div>
         </div>
-
-        <!-- MOMENTUM LEADERBOARD -->
-        <section class="ii-section">
-            <h2 class="ii-section__title">🔥 Momentum Leaderboard</h2>
-            <p class="ii-section__subtitle">
-                Most active VCs in our DB by recent additions (since 2026-01).
-                Score = (recent count)<sup>0.6</sup> × log(1 + total) — rewards
-                consistent presence, not one-time bursts.
-            </p>
-            <div class="il-card" id="momentum-list" style="padding: 0;">
-                <div class="il-loading"></div>
+    </section>
+    <section class="section" id="again-section">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">CAME BACK FOR MORE</p>
+                <h2>Led One Round, Then Led the Next</h2>
+                <p>A fund that led one round has seen the company&rsquo;s real numbers. These are the cases on our records where it then chose to lead again.</p>
             </div>
-        </section>
-
-        <!-- CLUSTER SPECIALISTS -->
-        <section class="ii-section">
-            <h2 class="ii-section__title">🎯 Cluster Specialists</h2>
-            <p class="ii-section__subtitle">
-                For each thesis cluster, the VCs with the most exposure. The %
-                share is "how much of all tracked-VC investment in this cluster
-                this firm represents" — a measure of conviction concentration.
-            </p>
-            <div id="specialists-list">
-                <div class="il-card"><div class="il-skeleton il-skeleton--block"></div></div>
+            <input type="search" id="again-search" class="gov-search" placeholder="Find a fund or a company" aria-label="Find a fund or a company">
+            <div class="leaderboard-table-wrap">
+                <table class="leaderboard-table gov-table">
+                    <thead><tr><th>Firm</th><th>Company</th><th>Led before</th><th>Then led</th><th>When</th></tr></thead>
+                    <tbody id="again-body"></tbody>
+                </table>
             </div>
-        </section>
-
-        <!-- CAPITAL FLOW TEMPORAL HEATMAP -->
-        <section class="ii-section">
-            <h2 class="ii-section__title">🌊 Capital Flow — Quarter × Thesis Cluster</h2>
-            <p class="ii-section__subtitle">
-                Dated capital deployment into our 870-company universe. Cell
-                intensity = deal count that quarter. Click a cell to see the
-                companies + their (current) investors.
-            </p>
-
-            <!-- ACCURACY CAVEATS — prominent, transparent -->
-            <div class="il-card il-card--warning" style="margin-bottom: var(--space-4); font-size: var(--text-sm);">
-                <strong style="color: var(--color-warning);">⚠ Data caveats —</strong>
-                <span style="color: var(--text-secondary);">
-                only ~120 of 870 companies have dated funding events on file
-                (Form D filings cover the last 60 days; recentEvent.date covers
-                the most-recent round per curator-tagged company). Investor
-                attribution is best-effort — current investors[] is a proxy
-                for round participants, not ground truth. <strong>Not all of
-                our universe shows up here. What you see is a directional
-                signal, not a complete capital map.</strong>
-                </span>
+            <div id="again-more"></div>
+        </div>
+    </section>
+    <section class="section" id="first-section">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">NEW NAMES</p>
+                <h2>Newest Names on Their Portfolio Pages</h2>
+                <p>We read the funds&rsquo; own portfolio pages every Monday. Andreessen Horowitz publishes the day it first invested in each company. For the others this is the day the company went on the page, which can be months after the deal.</p>
             </div>
-
-            <div id="capital-flow-controls" class="il-row il-row--gap-3 il-row--wrap" style="margin-bottom: var(--space-3); font-size: var(--text-sm);">
-                <span class="il-text-uppercase il-text-xs il-text-muted">Show top</span>
-                <select id="cf-cluster-limit" class="il-filter-bar select" style="background: var(--bg-input); border: 1px solid var(--border-default); border-radius: var(--radius-sm); color: var(--text-primary); padding: 4px 8px;">
-                    <option value="10">10 clusters</option>
-                    <option value="20" selected>20 clusters</option>
-                    <option value="50">50 clusters</option>
-                    <option value="0">all clusters</option>
-                </select>
+            <input type="search" id="first-search" class="gov-search" placeholder="Find a fund or a company" aria-label="Find a fund or a company">
+            <div class="leaderboard-table-wrap">
+                <table class="leaderboard-table gov-table">
+                    <thead><tr><th>Date</th><th>Fund</th><th>Company</th><th>What the page says</th></tr></thead>
+                    <tbody id="first-body"></tbody>
+                </table>
             </div>
-
-            <div class="il-card" id="capital-flow-heatmap" style="overflow-x: auto;">
-                <div class="il-skeleton il-skeleton--block"></div>
+            <div id="first-more"></div>
+        </div>
+    </section>
+    <section class="section" id="money-section">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">PAST THREE MONTHS</p>
+                <h2>Where the Money Went</h2>
+                <p>Rounds announced since <span id="fm-money-since"></span> by companies in our database, added up by sector.</p>
             </div>
-
-            <!-- Drilldown panel -->
-            <div id="cf-drilldown" class="il-card" style="display: none; margin-top: var(--space-3);"></div>
-        </section>
-
-        <!-- PEDIGREE -->
-        <section class="ii-section">
-            <h2 class="ii-section__title">🧬 Founder Pedigree Map</h2>
-            <p class="ii-section__subtitle">
-                Where the people came from. Companies whose founders'
-                bios mention "ex-X" / "former X" / "previously at X" / similar.
-                Reveals which orgs are spawning the most frontier-tech founders.
-            </p>
-            <div class="il-card" id="pedigree-list">
-                <div class="il-skeleton il-skeleton--block"></div>
+            <div class="leaderboard-table-wrap">
+                <table class="leaderboard-table gov-table">
+                    <thead><tr><th>Sector</th><th>Raised</th><th>Rounds</th><th>The largest</th></tr></thead>
+                    <tbody id="money-body"></tbody>
+                </table>
             </div>
-        </section>
-
+            <div id="money-more"></div>
+        </div>
+    </section>
+    <section class="section" id="backers-section">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow">WHO KNOWS THE FIELD</p>
+                <h2>Who Backs the Most Companies in Each Sector</h2>
+                <p>The investors behind the most companies we track in each sector, with the number each one backs.</p>
+            </div>
+            <div class="leaderboard-table-wrap">
+                <table class="leaderboard-table gov-table">
+                    <thead><tr><th>Sector</th><th>Companies we track</th><th>Most often behind them</th></tr></thead>
+                    <tbody id="backers-body"></tbody>
+                </table>
+            </div>
+            <div id="backers-more"></div>
+        </div>
+    </section>
+    <div class="container" style="padding-bottom: 3rem;">
         <!-- Footer -->
         <div style="margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid var(--border-default); color: var(--text-muted); font-size: var(--text-xs);">
-            Data refreshed: <span id="ii-fresh">—</span> · <a href="investors.html" style="color: var(--color-primary)">→ See the canonical investor list + co-investment graph</a>
+            
             <div class="footer-legal-row" style="margin-top:10px;display:flex;gap:14px;flex-wrap:wrap;">
               <a href="privacy.html" style="color:var(--text-muted);">Privacy</a>
               <a href="terms.html" style="color:var(--text-muted);">Terms</a>
@@ -471,9 +346,12 @@
               <a href="mailto:contact@rationaloptimistsociety.com" style="color:var(--text-muted);">Contact</a>
             </div>
         </div>
+    </div>
     </main>
 
-    <script src="investor-intelligence.js?v=20260501"></script>
+    <script src="utils.js?v=20261230b"></script>
+    <script src="records.js?v=20261230b"></script>
+    <script src="fund-moves.js?v=20261230b"></script>
     <script src="cookie-consent.js?v=20260501"></script>
 </body>
 </html>

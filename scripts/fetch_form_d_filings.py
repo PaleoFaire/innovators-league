@@ -51,7 +51,7 @@ JS_OUT   = DATA_DIR / "form_d_filings_auto.js"
 SEC_SEARCH = "https://efts.sec.gov/LATEST/search-index"
 SEC_ARCHIVE_BASE = "https://www.sec.gov/Archives/edgar/data"
 HEADERS = {
-    "User-Agent": "InnovatorsLeague/1.0 contact@innovatorsleague.com",
+    "User-Agent": "research-script contact@example.com",
     "Accept": "application/json",
 }
 

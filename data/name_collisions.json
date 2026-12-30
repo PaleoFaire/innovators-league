@@ -40,8 +40,16 @@
       "note": "Parallel Web Systems (Parag Agrawal's AI web-search company) headlines as 'Parallel'; ours is the autonomous freight-rail company (moveparallel.com). A K-12 special-education company is also called Parallel."
     },
     "Electra": {
-      "not_if": "aircraft|aviation|airplanes?|\\bplanes?\\b|\\be?STOL\\b|blown-lift|hybrid-electric|electra\\.aero|\\bflights?\\b|\\bEL9\\b",
-      "note": "Electra.aero (Manassas, VA) builds the EL9 hybrid-electric STOL aircraft and headlines often call it 'Electra'; ours (electra.earth) refines iron ore with low-temperature electrochemistry."
+      "not_if": "\\bBuick\\b|aircraft|aviation|airplanes?|\\bplanes?\\b|\\be?STOL\\b|blown-lift|hybrid-electric|electra\\.aero|\\bflights?\\b|\\bEL9\\b",
+      "note": "Electra.aero (Manassas, VA) builds the EL9 hybrid-electric STOL aircraft and headlines often call it 'Electra', and Buick sells an electric car under the name; ours (electra.earth) refines iron ore with low-temperature electrochemistry."
+    },
+    "Humanoid": {
+      "only_if": "\\bHMND\\b|\\bSKL\\b|Sokolov|London|\\bUK\\b|\\bU\\.K\\.|British|thehumanoid",
+      "note": "Ours is the London robot maker called Humanoid (HMND 01, thehumanoid.ai). The word is in most robot headlines."
+    },
+    "Deterrence": {
+      "only_if": "munition|explosive|energetic|propellant|artillery|General Dynamics|Riot Ventures|Rajendra|start-?up",
+      "note": "Ours automates explosives and munitions lines (Fremont, CA). The word is in many defense headlines."
     },
     "ASI": {
       "not_if": "superintelligen|artificial super|italian space agency|agenzia spaziale",

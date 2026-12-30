@@ -26,7 +26,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-NAV_JS_VERSION = "20261015"
+NAV_JS_VERSION = "20261230b"
 
 # ─── THE INTENT MAP ───────────────────────────────────────────────────────
 # (href, nav-id, name, one-line description, count key, count label)
@@ -39,34 +39,34 @@ NAV_GROUPS = [
              "Search and filter every tracked company. Grid, market map, CSV export.", "companies", "companies"),
             ("companies.html#discovery-hub", "discovery-hub", "Innovation map",
              "Every company on a world map, coloured by sector.", "countries", "countries"),
+            ("regions.html", "regions", "Totals for any region",
+             "Draw an area or pick a cluster: its companies, money raised, open roles and contracts.", None, None),
             ("compare.html", "compare", "Compare companies",
-             "Side by side on funding, stage, signals and customers.", None, None),
-            ("customers.html", "customers", "Customers",
-             "Who buys from the companies we track: government and commercial.", None, None),
+             "Side by side on funding, stage, hiring and customers.", None, None),
+            ("customers.html", "customers", "Who is buying",
+             "The federal agencies that buy from these companies, and how much.", None, None),
         ],
         "foot": '<a href="lab.html">Research lab</a> &mdash; the Frontier Index, network graph, '
-                'portfolio builder and ten more quantitative tools.',
+                'portfolio builder and six more tools.',
     },
     {
         "id": "new", "label": "What&rsquo;s New",
         "items": [
             ("wire.html", "wire", "The Wire",
-             "Every change across the database, newest first: rounds, filings, contracts, launches.", "wire_events_week", "this week"),
+             "Every dated record, newest first: rounds, share sales, contracts, trials, launches.", "wire_events_week", "this week"),
             ("rounds.html", "rounds", "Raised",
              "Funding rounds read from company newsrooms, before the trade press.", "rounds_30d", "in 30 days"),
             ("radar.html", "radar", "Radar",
-             "SEC Form D filings matched to tracked companies: size and subscription progress.", "radar_30d", "filings, 30 days"),
+             "Share sales our companies report to the SEC, often before they announce them.", "radar_30d", "filings, 30 days"),
             ("changes.html", "changes", "This week&rsquo;s changes",
              "The weekly changelog: companies added, status, funding and valuation moves.", "changelog_added", "added"),
-            ("brief.html", "brief", "Frontier Daily",
-             "Today&rsquo;s most important news and activity in one brief.", None, None),
         ],
     },
     {
         "id": "sectors", "label": "Sectors &amp; Theses",
         "items": [
             ("sectors.html", "sectors", "All sectors",
-             "Every sector mapped: momentum, top companies and theses.", "sectors", "sectors"),
+             "Every sector: its companies, the money going in and the theses.", "sectors", "sectors"),
             ("defense.html", "defense", "Defense",
              "Autonomy, counter-drone, hypersonics, EW: rebuilding the Western industrial base.", None, None),
             ("nuclear.html", "nuclear", "Nuclear",
@@ -75,6 +75,8 @@ NAV_GROUPS = [
              "Launch, satellites, in-space manufacturing and propulsion.", None, None),
             ("reindustrialize.html", "reindustrialize", "Reindustrialize",
              "The companies rebuilding America&rsquo;s industrial base.", None, None),
+            ("spacex-alumni.html", "spacex-alumni", "SpaceX alumni",
+             "Companies started by people who worked at SpaceX, and what each founder did there.", "spacex_alumni", "companies"),
             ("il30.html", "il30", "Innovators League 30",
              "The 30 most important innovative companies of 2026, handpicked by ROS.", "il30", "companies"),
             ("imagined.html", "imagined", "Who&rsquo;s building it",
@@ -87,35 +89,29 @@ NAV_GROUPS = [
         "items": [
             ("investors.html", "investors", "Investors",
              "Directory of every firm tracked: theses, portfolios, co-investment.", "investors", "investors"),
-            ("investor-intelligence.html", "investor-intelligence", "Investor intelligence",
-             "Pattern recognition across the VC universe: momentum, specialists, pedigree.", None, None),
-            ("investor-hub.html", "investor-hub", "Investor hub",
-             "Active raises, funding pulse and the co-investor network.", None, None),
+            ("investor-intelligence.html", "investor-intelligence", "What the big funds are doing",
+             "The rounds each one led, where it came back for more, and the newest names on its page.", None, None),
             ("valuations.html", "valuations", "Valuations",
-             "Valuation benchmarks, revenue multiples and IPO readiness.", None, None),
+             "What each company is worth, with the date and the source, and who is going public.", None, None),
             ("captable.html", "captable", "Cap tables",
              "Ownership, dilution and investor stakes.", None, None),
             ("baskets.html", "baskets", "Public baskets",
              "Public-market baskets for every private thesis.", None, None),
             ("exitwatch.html", "exitwatch", "Exit Watch",
              "First SEC Form D filings by new entities, matched to founders we already track.", None, None),
-            ("govradar.html", "govradar", "Gov contracts &amp; demand",
-             "Federal spending, agency demand signals and contract opportunities.", None, None),
+            ("govradar.html", "govradar", "Government contracts",
+             "Federal contracts, grants and research awards, each linked to its record.", None, None),
         ],
     },
     {
         "id": "calendar", "label": "Calendar", "right": True,
         "items": [
-            ("catalysts.html", "catalysts", "Catalyst calendar",
-             "Every dated event that could move a valuation: FDA, FAA, NRC, earnings, conferences.", "catalysts_upcoming", "ahead"),
-            ("calendar.html", "calendar", "Industry events",
-             "Conferences, industry events and site visits worth the trip.", None, None),
-            ("launches.html", "launches", "Space launches",
-             "Upcoming launches and the frontier-tech payloads on them.", None, None),
+            ("calendar.html", "calendar", "Coming up",
+             "Launches, results days, listings, trials, rule deadlines and conferences in the next 12 months.", "calendar_ahead", "ahead"),
             ("earnings-signals.html", "earnings-signals", "Earnings signals",
-             "Frontier-tech quotes from public-company earnings calls, tagged by vertical.", None, None),
+             "What listed companies said about these markets on their earnings calls.", None, None),
             ("regulatory.html", "regulatory", "Regulatory",
-             "FDA, NRC, FAA and DOE pathways and milestones.", None, None),
+             "Reactor permits, clinical trials, FDA decisions and new federal rules.", None, None),
         ],
     },
 ]
@@ -214,7 +210,7 @@ SKIP_FILES = {
 NAV_RE = re.compile(
     r'(?:[ \t]*<!--[^\n]*nav[^\n]*-->\s*\n)?'   # optional preceding comment
     r'[ \t]*<nav class="nav(?:\s+[^"]*)?"[^>]*>[\s\S]*?</nav>'
-    r'(?:\s*<script src="nav\.js[^"]*"[^>]*></script>)?',
+    r'(?:\s*<script src="(?:\.\./)?nav\.js[^"]*"[^>]*></script>)?',
     re.IGNORECASE,
 )
 
@@ -229,8 +225,10 @@ def update_file(path, dry_run=False):
     any modifier classes (e.g. .nav-minimal on company.html)."""
     src = path.read_text(encoding="utf-8")
 
-    page_id = page_id_from_filename(path)
-    new_nav = render_nav(page_id)
+    inside = path.parent != ROOT                  # the industry pages live one folder down
+    new_nav = render_nav(path.parent.name if inside else page_id_from_filename(path))
+    if inside:
+        new_nav = re.sub(r'(href|src)="(?!https?:|#|mailto:)', r'\1="../', new_nav).replace(' aria-current="page"', "")
 
     m = NAV_RE.search(src)
     if not m:
@@ -265,7 +263,7 @@ def main():
     print("=" * 64)
 
     html_files = sorted([
-        p for p in ROOT.glob("*.html")
+        p for p in [*ROOT.glob("*.html"), *ROOT.glob("transformation/*.html")]
         if p.name not in SKIP_FILES
     ])
 

@@ -11,7 +11,7 @@
 #pulse-page .pulse-chart svg { width:100%; height:auto; display:block; }
 #pulse-page .pulse-two { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:24px; }
 #pulse-page .pulse-two h3 { font-size:14px; color:#fff; margin:0 0 6px; }
-@media (max-width: 820px) { #pulse-page .pulse-two { grid-template-columns:1fr; } }
+@media (max-width: 820px) { #pulse-page .pulse-two { grid-template-columns:1fr; } #pulse-page table.pulse-table { display:block; overflow-x:auto; } #pulse-page .section-eyebrow { white-space:normal; flex-wrap:wrap; } #pulse-page .pulse-two > * { min-width:0; } }
 #pulse-page table.pulse-table { width:100%; border-collapse:collapse; font-size:13px; margin-top:8px; }
 #pulse-page table.pulse-table th { text-align:left; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:rgba(255,255,255,0.5); padding:8px 10px; border-bottom:1px solid rgba(255,255,255,0.12); }
 #pulse-page table.pulse-table td { padding:9px 10px; border-bottom:1px solid rgba(255,255,255,0.06); color:rgba(255,255,255,0.85); }

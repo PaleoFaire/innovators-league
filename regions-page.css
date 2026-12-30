@@ -1,0 +1,336 @@
+/* Totals for any region (regions.html): page styles.
+ * Built on the shared tokens (css/_tokens.css). Every class here starts with rt- so nothing
+ * collides with other pages. --text-muted is not used for words: it is under 4.5:1 on this page. */
+
+/* Lines the breadcrumb up with the page under it. */
+.breadcrumb {
+  width: calc(100% - 2 * var(--gutter));
+  max-width: calc(var(--max-content-width) - 2 * var(--gutter));
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.rt-main {
+  max-width: var(--max-content-width);
+  margin: 0 auto;
+  padding: var(--space-5) var(--gutter) var(--space-16);
+}
+/* The rules below set a display value, which would otherwise beat the hidden attribute. */
+.rt-main [hidden] { display: none !important; }
+
+.rt-main h1,
+.rt-main h2 {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  color: var(--text-primary);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.01em;
+}
+.rt-main h1 { font-size: clamp(26px, 3vw, 36px); font-weight: var(--weight-bold); }
+.rt-main h2 { font-size: var(--text-lg); font-weight: var(--weight-semi); }
+.rt-main h3 { font-size: var(--text-base); font-weight: var(--weight-semi); color: var(--text-primary); }
+.rt-main a { color: var(--text-primary); text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
+.rt-main a:hover { text-decoration-color: currentColor; }
+
+.rt-head { margin-bottom: var(--space-5); }
+.rt-head p { margin-top: var(--space-2); font-size: var(--text-base); color: var(--text-secondary); }
+
+.rt-sub { margin: var(--space-1) 0 var(--space-3); font-size: var(--text-sm); color: var(--text-secondary); }
+
+.rt-alert {
+  margin-bottom: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  font-size: var(--text-base);
+  color: var(--text-primary);
+}
+
+.rt-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ─── buttons and pickers ─────────────────────────────────────────── */
+.rt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font: var(--weight-semi) var(--text-base)/1.2 'Inter', sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.rt-btn:hover:not(:disabled) { background: var(--bg-hover); border-color: var(--text-secondary); }
+.rt-btn:disabled { color: var(--text-secondary); border-color: var(--border-default); cursor: default; }
+.rt-btn--main { min-width: 132px; background: var(--color-accent); border-color: var(--color-accent); color: var(--text-on-accent); }
+.rt-btn--main:hover:not(:disabled) { background: var(--color-accent-bright); border-color: var(--color-accent-bright); }
+
+.rt-field { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; }
+.rt-field span { font-size: var(--text-sm); color: var(--text-secondary); }
+.rt-field select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 36px 0 var(--space-3);
+  background: var(--bg-input) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%239ca3af' stroke-width='1.5'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font: var(--weight-medium) var(--text-base)/1.2 'Inter', sans-serif;
+  text-overflow: ellipsis;
+  appearance: none;
+  -webkit-appearance: none;
+}
+.rt-field select:hover { border-color: var(--text-secondary); }
+.rt-field select.is-set { border-color: var(--color-accent); }
+.rt-field option, .rt-field optgroup { background: var(--bg-card); color: var(--text-primary); }
+.rt-field option:disabled { color: var(--text-muted); }
+
+/* ─── map, pickers and totals ─────────────────────────────────────── */
+.rt-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 440px);
+  grid-template-areas: "controls controls" "map totals" "key totals";
+  grid-template-rows: auto auto 1fr;
+  gap: var(--space-3) var(--space-5);
+}
+.rt-controls {
+  grid-area: controls;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1.25fr) 118px auto;
+  gap: var(--space-3);
+  align-items: end;
+}
+.rt-key { grid-area: key; font-size: var(--text-sm); color: var(--text-secondary); }
+.rt-brief { display: none; grid-area: brief; font-size: var(--text-base); color: var(--text-primary); }
+.rt-brief b { display: block; font-size: var(--text-lg); font-weight: var(--weight-semi); }
+
+.rt-map-box {
+  grid-area: map;
+  position: relative;
+  height: 560px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  isolation: isolate;                       /* keeps the map's own layers under the site menu */
+  scroll-margin: 68px 0 var(--space-3);     /* clears the site menu when the map is brought into view */
+  -webkit-user-select: none;
+  user-select: none;
+}
+.rt-map { position: absolute; inset: 0; font-family: 'Inter', sans-serif; }
+.rt-map .leaflet-bar { border: 1px solid var(--border-strong); }
+.rt-map .leaflet-bar a { width: 36px; height: 36px; line-height: 36px; text-decoration: none; }
+.rt-map .leaflet-control-attribution,
+.rt-map .leaflet-control-attribution a { color: var(--text-secondary) !important; }
+.rt-map .leaflet-popup-content { margin: var(--space-4) var(--space-5) var(--space-4) var(--space-4); font: var(--text-sm)/1.5 'Inter', sans-serif; }
+.rt-map .leaflet-popup-content p { margin: 2px 0 0; color: var(--text-secondary); }
+.rt-map .leaflet-popup-content .rt-pop__name { font-size: var(--text-base); font-weight: var(--weight-semi); }
+.rt-map .leaflet-popup-content a { color: var(--text-primary); }
+.rt-map a.leaflet-popup-close-button { width: 32px; height: 32px; line-height: 32px; color: var(--text-secondary); text-decoration: none; }
+.rt-map .leaflet-tooltip {
+  padding: 4px 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  font: var(--text-sm)/1.4 'Inter', sans-serif;
+  box-shadow: none;
+}
+.rt-map .leaflet-tooltip::before { display: none; }
+
+/* The see-through sheet that catches the pointer while an area is being drawn. */
+.rt-sheet { position: absolute; inset: 0; z-index: 900; cursor: crosshair; touch-action: none; }
+.is-drawing .leaflet-rt-outline-pane { opacity: 0.35; }        /* the last area, while a new one is drawn */
+.rt-sheet:focus-visible { outline-offset: -4px; border-radius: var(--radius-lg); }
+.rt-sheet svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.rt-sheet .rt-line { fill: rgba(255, 129, 71, 0.10); stroke: var(--color-accent-bright); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.rt-sheet .rt-close { stroke: var(--color-accent-bright); stroke-width: 1.5; stroke-dasharray: 4 5; }
+.rt-sheet .rt-corner { fill: var(--color-accent-bright); stroke: #0a0a0a; stroke-width: 1.5; }
+.rt-sheet .rt-cross { stroke: #fff; stroke-width: 2; }
+
+/* What to do next while drawing: over the corner of the map, or under the map on narrower screens. */
+.rt-bar {
+  grid-area: map;
+  place-self: start;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-3) 60px 0 var(--space-3);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+}
+.rt-bar p { margin-right: var(--space-1); }
+.rt-bar .rt-btn { padding: 0 var(--space-3); font-size: var(--text-sm); }
+
+.rt-hint {
+  position: absolute;
+  z-index: 1050;
+  left: 50%;
+  bottom: var(--space-8);
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  text-align: center;
+  color: var(--text-primary);
+  pointer-events: none;
+}
+
+.rt-totals {
+  grid-area: totals;
+  padding: var(--space-4) var(--space-5) var(--space-5);
+  background: var(--bg-card);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+}
+.rt-totals h2 { font-size: var(--text-xl); overflow-wrap: anywhere; }
+.rt-totals__what, .rt-totals__towns { margin-top: var(--space-1); font-size: var(--text-sm); color: var(--text-secondary); }
+
+.rt-sums { margin-top: var(--space-3); }
+.rt-sum {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 var(--space-4);
+  align-items: baseline;
+  padding: 10px 0 11px;
+  border-top: 1px solid var(--border-default);
+}
+.rt-sum:last-child { padding-bottom: 0; }
+.rt-sum dt { font-size: var(--text-base); font-weight: var(--weight-semi); color: var(--text-primary); }
+.rt-sum dd { margin: 0; }
+.rt-sum__n {
+  font: var(--weight-semi) 28px/1.1 'Space Grotesk', 'Inter', sans-serif;
+  color: var(--text-primary);
+  text-align: right;
+}
+.rt-sum__n.is-words { font-size: var(--text-base); color: var(--text-secondary); }
+.rt-sum__note { grid-column: 1 / -1; margin-top: 2px !important; font-size: var(--text-sm); line-height: 1.45; color: var(--text-secondary); }
+.rt-empty { margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--border-default); }
+.rt-empty p { margin-bottom: var(--space-4); font-size: var(--text-base); color: var(--text-primary); }
+
+/* ─── sectors and rounds ──────────────────────────────────────────── */
+.rt-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-8);
+  margin-top: var(--space-10);
+}
+.rt-mix, .rt-rounds { list-style: none; margin: 0; padding: 0; }
+.rt-mix button {
+  display: grid;
+  grid-template-columns: minmax(0, 190px) minmax(0, 1fr) 44px;
+  gap: var(--space-3);
+  align-items: center;
+  width: calc(100% + 2 * var(--space-2));
+  min-height: 38px;
+  margin: 0 calc(-1 * var(--space-2));
+  padding: 0 var(--space-2);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font: var(--text-sm)/1.3 'Inter', sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+.rt-mix button:hover { background: var(--bg-card); }
+.rt-mix button[aria-pressed="true"] { border-color: var(--color-accent); font-weight: var(--weight-semi); }
+.rt-mix__bar { height: 10px; background: rgba(255, 255, 255, 0.06); border-radius: 2px; overflow: hidden; }
+.rt-mix__bar i { display: block; height: 100%; min-width: 2px; border-radius: 2px; }
+.rt-mix__n { text-align: right; font-variant-numeric: tabular-nums; }
+
+.rt-rounds li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 var(--space-4);
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--border-default);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+.rt-rounds li:first-child { border-top: 0; padding-top: 0; }
+.rt-rounds a { font-size: var(--text-base); font-weight: var(--weight-semi); }
+.rt-rounds b { font-size: var(--text-base); font-weight: var(--weight-semi); color: var(--text-primary); text-align: right; font-variant-numeric: tabular-nums; }
+.rt-rounds span:last-child { text-align: right; white-space: nowrap; }
+.rt-more { margin-top: var(--space-4); }
+
+/* ─── companies ───────────────────────────────────────────────────── */
+.rt-list { margin-top: var(--space-10); }
+.rt-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.rt-table th {
+  padding: var(--space-2) var(--space-3) var(--space-2) 0;
+  border-bottom: 1px solid var(--border-strong);
+  font-weight: var(--weight-medium);
+  color: var(--text-secondary);
+  text-align: left;
+  white-space: nowrap;
+}
+.rt-table td { padding: 10px var(--space-3) 10px 0; border-bottom: 1px solid var(--border-default); color: var(--text-secondary); vertical-align: top; }
+.rt-table th:last-child, .rt-table td:last-child { padding-right: 0; }
+.rt-table tbody tr:hover td { background: rgba(255, 255, 255, 0.03); }
+.rt-table a { font-size: var(--text-base); font-weight: var(--weight-semi); }
+.rt-table .rt-n { text-align: right; font-variant-numeric: tabular-nums; }
+.rt-table td.rt-n b { font-size: var(--text-base); font-weight: var(--weight-semi); color: var(--text-primary); }
+.rt-table small { display: block; font-size: 12px; color: var(--text-secondary); }
+.rt-table .rt-narrow { display: none; }
+
+/* ─── notes ───────────────────────────────────────────────────────── */
+.rt-notes { margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid var(--border-strong); }
+.rt-notes__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-8); margin-top: var(--space-4); }
+.rt-notes p { margin-top: var(--space-1); max-width: 68ch; font-size: var(--text-sm); line-height: 1.6; color: var(--text-secondary); }
+.rt-notes .rt-asof { margin-top: var(--space-5); }
+
+/* ─── narrower screens: map first, then the pickers, then the totals ─ */
+@media (max-width: 1000px) {
+  .rt-top { grid-template-columns: minmax(0, 1fr); grid-template-areas: "map" "brief" "key" "controls" "totals"; grid-template-rows: none; }
+  .rt-brief { display: block; }
+  .rt-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rt-controls .rt-btn--main, .rt-field--sector { grid-column: 1 / -1; }
+  .rt-map-box { height: clamp(300px, 52vh, 520px); }
+  .rt-bar { grid-area: brief-start / 1 / key-end / 2; place-self: stretch; margin: 0; padding: 0; background: none; border: 0; }
+  .rt-bar p { flex: 1 1 100%; margin: 0; }
+  .rt-bar:not([hidden]) ~ .rt-brief, .rt-bar:not([hidden]) ~ .rt-key { visibility: hidden; }
+  #rt-cancel { display: none; }                          /* "Stop drawing" is just below */
+  .rt-two { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 700px) {
+  .breadcrumb { padding-top: var(--space-2); padding-bottom: var(--space-2); }
+  .rt-main { padding-top: var(--space-4); }
+  .rt-head { margin-bottom: var(--space-4); }
+  .rt-head p { font-size: var(--text-sm); }
+  .rt-map-box { height: clamp(280px, 42vh, 380px); }
+  .rt-key { font-size: 12px; }
+  .rt-key__spread { display: none; }                     /* the notes at the foot of the page say it too */
+  .rt-btn, .rt-field select { font-size: 16px; }        /* under 16px, iPhones zoom in on a picker */
+  .rt-bar .rt-btn { flex: 1; font-size: 16px; }
+  .rt-map .leaflet-bar a { width: 44px; height: 44px; line-height: 44px; }
+  .rt-map a.leaflet-popup-close-button { width: 44px; height: 44px; line-height: 44px; }
+  .rt-mix button { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 40px; min-height: 44px; }
+  .rt-more { width: 100%; }
+  .rt-wide { display: none; }
+  .rt-table .rt-narrow { display: block; }
+  .rt-table .rt-n { padding-right: 0; }
+  .rt-table a { display: inline-block; padding: 2px 0; }
+  .rt-notes__grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (hover: none), (max-width: 700px) {
+  .rt-key__mouse { display: none; }
+}

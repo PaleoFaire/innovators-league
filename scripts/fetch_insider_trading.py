@@ -13,40 +13,9 @@ import time
 import xml.etree.ElementTree as ET
 import re
 
-# Public companies to track with their CIK numbers
-TRACKED_TICKERS = {
-    # Defense
-    "PLTR": {"name": "Palantir Technologies", "cik": "0001321655"},
-
-    # Space
-    "RKLB": {"name": "Rocket Lab", "cik": "0001819994"},
-    "ASTS": {"name": "AST SpaceMobile", "cik": "0001780312"},
-    "PL": {"name": "Planet Labs", "cik": "0001836935"},
-    "LUNR": {"name": "Intuitive Machines", "cik": "0001881487"},
-
-    # Nuclear & Energy
-    "SMR": {"name": "NuScale Power", "cik": "0001822966"},
-    "OKLO": {"name": "Oklo", "cik": "0001849056"},
-    "LEU": {"name": "Centrus Energy", "cik": "0001065059"},
-
-    # Quantum
-    "IONQ": {"name": "IonQ", "cik": "0001820302"},
-    "RGTI": {"name": "Rigetti Computing", "cik": "0001838359"},
-
-    # eVTOL
-    "ACHR": {"name": "Archer Aviation", "cik": "0001824502"},
-    "JOBY": {"name": "Joby Aviation", "cik": "0001819974"},
-
-    # Biotech
-    "RXRX": {"name": "Recursion Pharmaceuticals", "cik": "0001601830"},
-    "DNA": {"name": "Ginkgo Bioworks", "cik": "0001830214"},
-}
+from sec_companies import HEADERS as SEC_HEADERS, listed
 
 SEC_API_BASE = "https://data.sec.gov"
-SEC_HEADERS = {
-    "User-Agent": "InnovatorsLeague contact@innovatorsleague.com",
-    "Accept": "application/json"
-}
 
 
 def fetch_with_retry(url, headers, max_retries=3, timeout=30):
@@ -217,7 +186,8 @@ def fetch_all_insider_transactions():
     """Fetch insider transactions for all tracked companies."""
     all_transactions = []
 
-    for ticker, info in TRACKED_TICKERS.items():
+    for info in listed():
+        ticker = info["ticker"]
         print(f"Fetching Form 4 filings for: {ticker} ({info['name']})")
         filings = fetch_form4_filings(info["cik"], ticker, info["name"])
 
@@ -294,7 +264,6 @@ def main():
     print("=" * 60)
     print("SEC Form 4 Insider Trading Fetcher")
     print("=" * 60)
-    print(f"Tracking {len(TRACKED_TICKERS)} public companies")
     print(f"Date: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     print("=" * 60)
 

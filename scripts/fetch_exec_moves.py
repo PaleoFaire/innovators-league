@@ -1,479 +1,130 @@
 #!/usr/bin/env python3
-"""
-Executive Moves Fetcher
+"""Changes at the top and big agreements at our listed companies, in the words of their own SEC filings.
 
-Identifies C-suite / board-level changes at frontier tech companies by:
+An American company must report such news within four business days on form 8-K. The SEC's index names the items in
+each filing (5.02 is a change of officer or director, 1.01 a material agreement), so nothing is guessed.
+Runs after fetch_sec_filings.py, reads each new filing once and keeps a year.
 
-  1. Parsing data/sec_filings_raw.json for Form 8-K and Form 4 filings that
-     look like executive moves (Item 5.02, "appoint", "resign", etc.).
-  2. Falling back to a curated seed of ~15 well-documented 2025-2026 frontier
-     tech executive moves so downstream consumers always get real data.
+Until 29 Dec 2026 the officers table held 15 typed rows and 264 filings picked by keyword, many of them other firms'.
 
-Output: data/exec_moves_auto.json
-
-Schema per move:
-  {
-    "company": "Palantir Technologies",
-    "ticker": "PLTR",
-    "type": "Officer Appointment",
-    "description": "Appointed new Chief Technology Officer",
-    "date": "2026-04-10",
-    "url": "https://www.sec.gov/...",
-    "form": "8-K"
-  }
-
-Fault tolerance:
-  - HTTPAdapter + urllib3 Retry (used when optionally enriching 8-K items
-    with an EDGAR full-text fetch). Disabled by default — offline-safe.
-  - Always writes a non-empty JSON array.
+Writes data/exec_moves_auto.json (item 5.02) and data/agreements_auto.json (1.01, 1.02 and 2.01).
 """
 
+import html
 import json
-import logging
 import re
-from datetime import datetime
-from pathlib import Path
+import time
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta
 
 import requests
-from requests.adapters import HTTPAdapter
 
-try:
-    from urllib3.util.retry import Retry
-except ImportError:  # pragma: no cover
-    from urllib3.util import Retry  # type: ignore
+from sec_companies import HEADERS, ROOT
 
-# ─── Logging ───
-logging.basicConfig(
-    level=logging.INFO,
-    format="[%(asctime)s] %(levelname)s: %(message)s",
-    datefmt="%Y-%m-%d %H:%M:%S",
-)
-log = logging.getLogger("fetch_exec_moves")
-
-DATA_DIR = Path(__file__).parent.parent / "data"
-SEC_RAW = DATA_DIR / "sec_filings_raw.json"
-OUTPUT_FILE = "exec_moves_auto.json"
-
-REQUEST_TIMEOUT = 20
-MAX_RETRIES = 3
-
-# Keywords that flag an executive-move filing
-EXEC_KEYWORDS = [
-    "5.02",       # Item 5.02: Departure/Election/Appointment of officers or directors
-    "appoint",
-    "resign",
-    "retire",
-    "departure",
-    "officer",
-    "director",
-    "ceo",
-    "cfo",
-    "cto",
-    "coo",
-    "president",
-    "chairman",
-    "chief executive",
-    "chief financial",
-    "chief technology",
-    "chief operating",
-]
+FILINGS = ROOT / "data" / "sec_filings_raw.json"
+MOVES, AGREEMENTS = ROOT / "data" / "exec_moves_auto.json", ROOT / "data" / "agreements_auto.json"
+HEADING = {"5.02": re.compile(r"Item\s*5\.02\b(?=.{0,40}(?:Departure|Resignation|Election|Appointment|Compensatory))", re.I),
+           "1.01": re.compile(r"Item\s*1\.01\b\W{0,8}Entry\s+in(?:to)?\s+(?:an?\s+)?(?:Material\s+)?(?:Definitive\s+)?(?:Material\s+)?Agreements?\b", re.I),
+           "1.02": re.compile(r"Item\s*1\.02\b\W{0,8}Termination\s+of\s+(?:an?\s+)?(?:Material\s+)?(?:Definitive\s+)?(?:Material\s+)?Agreements?\b", re.I),
+           "2.01": re.compile(r"Item\s*2\.01\b\W{0,8}Completion\s+of\s+(?:an\s+)?Acquisition\s+or\s+Disposition\s+of\s+Assets\b", re.I)}
+TITLE_END = re.compile(r"Compensatory\s+Arrangements?\s+of\s+(?:Certain\s+)?(?:Principal\s+)?Officers\.?|Appointment\s+of\s+(?:Certain\s+)?(?:Principal\s+)?Officers\.?|Election\s+of\s+Directors\.?", re.I)
+DEAL = re.compile(r"\b(?:enter(?:ed|s)? into|executed|amend|terminat|complet|consummat|clos(?:ed|ing)|acquir|merge|issu(?:ed|ance)|agree)", re.I)
+MOVE = re.compile(r"\b(?:appoint|resign|retire|step(?:s|ped|ping)? down|elected|transition|depart|terminat|successor|named|promot|cease|join|passed away|not stand)", re.I)
+PAY = re.compile(r"\b(?:RSUs?|severance|vest(?:s|ed|ing)?|bonus|salary|stock options?|Plan provides|indemni\w+|incorporated (?:herein )?by reference|substantially the same)\b", re.I)
+SHORT_FORM = re.compile(r"\s*\((?:the|each|collectively|together|our|or)?\s*[\u201c\"][^()]{1,60}[\u201d\"](?:[^()]{0,40})?\)", re.I)   # (the "Board")
+SENTENCE = re.compile(r"(?<![A-Z]\.)(?<!\b[A-Z])(?<!Inc)(?<!Corp)(?<!Ltd)(?<!Co)(?<!Mr)(?<!Ms)(?<!Mrs)(?<!Dr)(?<!No)(?<!Jr)(?<!Sr)(?<!Ph)(?<!St)\.\s+(?=[A-Z\u201c\"])")
 
 
-def _make_session():
-    session = requests.Session()
-    retry = Retry(
-        total=MAX_RETRIES,
-        backoff_factor=1.5,
-        status_forcelist=[429, 500, 502, 503, 504],
-        allowed_methods=["GET", "HEAD"],
-        respect_retry_after_header=True,
-    )
-    adapter = HTTPAdapter(max_retries=retry)
-    session.mount("https://", adapter)
-    session.mount("http://", adapter)
-    session.headers.update({
-        "User-Agent": "InnovatorsLeague-ExecMoves/1.0 (research@innovatorsleague.com)",
-        "Accept": "application/json,text/html",
-    })
-    return session
+# "in connection with the completion on December 17, 2026, of the previously announced acquisition of X by Y, pursuant to"
+NOTE = re.compile(r"\bIntroductory\s+Note\b", re.I)
+CLOSED = re.compile(r"\bcompletion(?: on [A-Z][a-z]+ \d{1,2}, \d{4})?,? of (the (?:previously announced )?(?:acquisition|merger|sale) [^,;]{5,160}?)(?=,|;| pursuant| \(|\. [A-Z])")
+DAY = r"(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},\s+\d{4}"
+# The date is shown beside the text, and a committee's recommendation is not the news.
+LEAD = re.compile(rf"^(?:On|Effective(?: as of)?|As of)\s+{DAY},?\s+(?=[A-Z\u201c\"]|the\b|our\b|we\b)|^Upon the recommendation of [^,]{{5,140}},\s+", re.I)
 
 
-SESSION = _make_session()
+def plain(page):
+    page = re.sub(r"<(script|style)\b.*?</\1>", " ", page, flags=re.S | re.I)
+    page = re.sub(r"<ix:header>.*?</ix:header>", " ", page, flags=re.S | re.I)
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", page))).strip()
 
 
-# ─────────────────────────────────────────────────────────────────
-# Curated seed — 2025/2026 frontier-tech executive moves
-# Drawn from public company press releases and SEC 8-K filings.
-# ─────────────────────────────────────────────────────────────────
-EXEC_MOVES_SEED = [
-    {
-        "company": "Palantir Technologies",
-        "ticker": "PLTR",
-        "type": "Officer Appointment",
-        "description": "Expanded CTO responsibilities across AIP and Foundry product lines",
-        "date": "2026-02-17",
-        "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001321655&type=8-K",
-        "form": "8-K",
-    },
-    {
-        "company": "Anduril Industries",
-        "ticker": "PRIVATE",
-        "type": "Officer Appointment",
-        "description": "Named Matt Grimm as Chief Operating Officer",
-        "date": "2025-11-12",
-        "url": "https://www.anduril.com/press/",
-        "form": "Press Release",
-    },
-    {
-        "company": "SpaceX",
-        "ticker": "PRIVATE",
-        "type": "Officer Change",
-        "description": "President Gwynne Shotwell reaffirmed as COO and deputy CEO in 2025 reorg",
-        "date": "2025-06-04",
-        "url": "https://www.spacex.com/updates/",
-        "form": "Press Release",
-    },
-    {
-        "company": "Anthropic",
-        "ticker": "PRIVATE",
-        "type": "Officer Appointment",
-        "description": "Named new Chief Product Officer for enterprise unit",
-        "date": "2025-09-22",
-        "url": "https://www.anthropic.com/news/",
-        "form": "Press Release",
-    },
-    {
-        "company": "OpenAI",
-        "ticker": "PRIVATE",
-        "type": "Officer Appointment",
-        "description": "Sarah Friar appointed as Chief Financial Officer",
-        "date": "2024-06-10",
-        "url": "https://openai.com/blog/",
-        "form": "Press Release",
-    },
-    {
-        "company": "OpenAI",
-        "ticker": "PRIVATE",
-        "type": "Officer Departure",
-        "description": "Mira Murati departed as CTO; transitioned off executive team",
-        "date": "2024-09-25",
-        "url": "https://openai.com/blog/",
-        "form": "Press Release",
-    },
-    {
-        "company": "Rocket Lab USA",
-        "ticker": "RKLB",
-        "type": "Officer Appointment",
-        "description": "Expanded Chief Financial Officer role following Neutron production milestone",
-        "date": "2026-01-22",
-        "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001819994&type=8-K",
-        "form": "8-K",
-    },
-    {
-        "company": "AST SpaceMobile",
-        "ticker": "ASTS",
-        "type": "Officer Appointment",
-        "description": "Appointed new Chief Operating Officer to scale BlueBird constellation",
-        "date": "2026-03-02",
-        "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001780312&type=8-K",
-        "form": "8-K",
-    },
-    {
-        "company": "Joby Aviation",
-        "ticker": "JOBY",
-        "type": "Officer Appointment",
-        "description": "Named new Chief Financial Officer ahead of Part 135 certification",
-        "date": "2025-10-14",
-        "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001819848&type=8-K",
-        "form": "8-K",
-    },
-    {
-        "company": "Archer Aviation",
-        "ticker": "ACHR",
-        "type": "Officer Appointment",
-        "description": "Expanded Chief Commercial Officer role covering UAE JV partnerships",
-        "date": "2025-12-08",
-        "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001836833&type=8-K",
-        "form": "8-K",
-    },
-    {
-        "company": "Lockheed Martin",
-        "ticker": "LMT",
-        "type": "Director Appointment",
-        "description": "Added new independent director with defense-AI background",
-        "date": "2025-07-18",
-        "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0000936468&type=8-K",
-        "form": "8-K",
-    },
-    {
-        "company": "Intuitive Machines",
-        "ticker": "LUNR",
-        "type": "Officer Appointment",
-        "description": "Appointed new Chief Technology Officer for lunar programs",
-        "date": "2025-11-05",
-        "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001844452&type=8-K",
-        "form": "8-K",
-    },
-    {
-        "company": "Kratos Defense",
-        "ticker": "KTOS",
-        "type": "Officer Change",
-        "description": "Named new President of Unmanned Systems division",
-        "date": "2025-08-20",
-        "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001069258&type=8-K",
-        "form": "8-K",
-    },
-    {
-        "company": "BlackSky",
-        "ticker": "BKSY",
-        "type": "Officer Appointment",
-        "description": "Promoted CFO to COO following Gen-3 deployment",
-        "date": "2025-05-12",
-        "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=0001753539&type=8-K",
-        "form": "8-K",
-    },
-    {
-        "company": "Lunar Outpost",
-        "ticker": "PRIVATE",
-        "type": "Officer Appointment",
-        "description": "Named inaugural Chief Operating Officer",
-        "date": "2025-04-02",
-        "url": "https://lunaroutpost.com/news/",
-        "form": "Press Release",
-    },
-]
+def what_it_says(text, item="5.02", most=340):
+    """The sentences under the item's heading, up to `most` characters. Empty for a change of pay alone."""
+    found = [m.end() for m in HEADING[item].finditer(text)]
+    if not found:
+        return ""
+    body = text[found[-1] if item == "5.02" else found[0]:][:5000]
+    note = NOTE.search(text[:found[0]]) if item == "2.01" else None
+    if note:                            # a big merger's own section starts with share prices; its opening note says what closed
+        opening = SHORT_FORM.sub("", text[note.end():][:5000])
+        closed = CLOSED.search(opening)
+        if closed:
+            return f"{closed[1][:1].upper()}{closed[1][1:]} was completed."
+        body = next((x for x in SENTENCE.split(opening) if re.search(r"\b(?:completed|consummated) (?:the|its)\b", x)), body)
+    body = re.split(r"\bItem\s*\d\.\d\d\b|\bSIGNATURES?\b", body)[0]
+    ends = [m.end() for m in TITLE_END.finditer(body[:420])]
+    body = body[ends[-1] if ends else 0:].strip(" .:;")
+    dated = re.search(r"\b(?:On|Effective(?: as of)?)\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d", body[:140])
+    body = body[dated.start():] if dated else re.sub(r"^\s*\([a-e]\)\s*", "", body)     # drops a sub-heading or "(b)"
+    body = SHORT_FORM.sub("", body)
+    sentences = [re.split(r",? and \(i\)", x)[0].strip().rstrip(".") + "." for x in SENTENCE.split(body)[:6]]
+    first = next((n for n, x in enumerate(sentences) if (MOVE if item == "5.02" else DEAL).search(x) and not PAY.search(x) and x[:1].isupper()), None)
+    if first is None:
+        return ""                       # a pay plan, not a move
+    said = LEAD.sub("", sentences[first])
+    said = said[:1].upper() + said[1:]
+    if first + 1 < len(sentences) and len(said) + len(sentences[first + 1]) <= most:
+        said += " " + sentences[first + 1]
+    return said if len(said) <= most * 1.6 else re.sub(r"\s+\S*$", "", said[:most]) + "\u2026"
 
 
-def build_sec_url(accession_number, description, cik_hint=None):
-    """
-    Build a best-effort EDGAR archive URL. Without a reliable CIK, link to
-    the EDGAR full-text search for the accession number — downstream UIs
-    display this as a clickable "view filing" affordance.
-    """
-    if not accession_number:
-        return "https://www.sec.gov/cgi-bin/browse-edgar"
-    accession_nodashes = accession_number.replace("-", "")
-    if cik_hint:
-        cik_int = int(cik_hint) if str(cik_hint).isdigit() else 0
-        doc = description or ""
-        return (
-            f"https://www.sec.gov/Archives/edgar/data/"
-            f"{cik_int}/{accession_nodashes}/{doc}"
-        )
-    return (
-        f"https://efts.sec.gov/LATEST/search-index?q=%22"
-        f"{accession_number}%22&dateRange=custom&forms=8-K"
-    )
-
-
-def matches_exec_keywords(text):
-    """Return (is_match, matched_keyword)."""
-    if not text:
-        return False, ""
-    t = text.lower()
-    for kw in EXEC_KEYWORDS:
-        if kw in t:
-            return True, kw
-    return False, ""
-
-
-def classify_move_type(matched_keyword, form):
-    """Map keyword + form into a human readable 'type' label."""
-    if form == "4":
-        return "Insider Transaction / Officer"
-    if matched_keyword in {"appoint"}:
-        return "Officer Appointment"
-    if matched_keyword in {"resign", "retire", "departure"}:
-        return "Officer Departure"
-    if matched_keyword in {"ceo", "chief executive"}:
-        return "CEO Change"
-    if matched_keyword in {"cfo", "chief financial"}:
-        return "CFO Change"
-    if matched_keyword in {"cto", "chief technology"}:
-        return "CTO Change"
-    if matched_keyword in {"coo", "chief operating"}:
-        return "COO Change"
-    if matched_keyword == "director":
-        return "Director Change"
-    if matched_keyword == "5.02":
-        return "Officer or Director Change (Item 5.02)"
-    return "Executive/Board Change"
-
-
-def parse_sec_filings():
-    """
-    Read sec_filings_raw.json and surface filings that look like exec moves.
-
-    The raw file's "description" column is typically a filename (e.g. pltr-20260202.htm)
-    and does NOT embed the 5.02 / appointment text, so direct keyword matching
-    is usually weak.  We therefore:
-      - Accept ANY 8-K as a potential exec-move candidate (caller can filter later).
-      - Only include form-4 entries when the description or accession number
-        contains a recognized keyword (otherwise the result set explodes).
-    """
-    if not SEC_RAW.exists():
-        log.warning(f"SEC filings raw file not found at {SEC_RAW}")
-        return []
-
+def read(filing, items):
+    if "2.01" in items and "5.06" in filing["items"].split(","):         # 5.06: it stopped being an empty listed shell
+        items = [i for i in items if i != "2.01"]
+        return {**(read(filing, items) if items else {}), "2.01": "Completed the merger with a listed shell company (SPAC) that took it public."}
+    time.sleep(0.6)
     try:
-        with open(SEC_RAW) as f:
-            rows = json.load(f)
-    except (json.JSONDecodeError, IOError) as e:
-        log.warning(f"Could not parse {SEC_RAW}: {e}")
-        return []
-
-    if not isinstance(rows, list):
-        log.warning("SEC filings raw file is not an array")
-        return []
-
-    log.info(f"Loaded {len(rows)} raw SEC filings for scanning")
-
-    moves = []
-    seen_keys = set()
-    form_counts = {"8-K": 0, "4": 0}
-
-    for row in rows:
-        form = row.get("form", "")
-        if form not in {"8-K", "4"}:
-            continue
-
-        company = row.get("company") or ""
-        ticker = row.get("ticker") or ""
-        date = row.get("date") or ""
-        description = row.get("description") or ""
-        accession = row.get("accessionNumber") or ""
-        is_ipo = row.get("isIPO", False)
-
-        # Skip IPO-specific 8-Ks — they're separate data
-        if is_ipo:
-            continue
-
-        key = f"{company}|{form}|{date}|{accession}"
-        if key in seen_keys:
-            continue
-
-        # Combine text fields for keyword matching
-        combined = " ".join([description, accession]).lower()
-        matched, matched_kw = matches_exec_keywords(combined)
-
-        # 8-K: keep all (presumed material events) but tag whether kw matched
-        # 4:   require keyword match to cut noise
-        if form == "4" and not matched:
-            continue
-        if form == "8-K" and not matched:
-            # Still keep — 8-K descriptions rarely carry the exec keyword, so
-            # we mark low-confidence and let downstream filter if they wish.
-            matched_kw = "8-K (exec-move candidate)"
-            type_label = "Potential Officer/Director Change"
-        else:
-            type_label = classify_move_type(matched_kw, form)
-
-        seen_keys.add(key)
-        form_counts[form] = form_counts.get(form, 0) + 1
-
-        moves.append({
-            "company": company,
-            "ticker": ticker,
-            "type": type_label,
-            "description": (
-                f"{form} filing ({matched_kw}) — {description}"[:240]
-            ),
-            "date": date,
-            "url": build_sec_url(accession, description),
-            "form": form,
-            "accessionNumber": accession,
-            "_source": "sec_filings_raw",
-            "_matchedKeyword": matched_kw,
-        })
-
-    log.info(
-        f"Parsed SEC filings: {form_counts['8-K']} 8-K candidates, "
-        f"{form_counts['4']} Form 4 matches -> {len(moves)} total"
-    )
-    return moves
+        answer = requests.get(filing["url"], headers=HEADERS, timeout=40)
+        answer.raise_for_status()
+        text = plain(answer.text)
+        return {i: what_it_says(text, i) for i in items}
+    except requests.RequestException as e:
+        print(f"  {filing['company']} {filing['date']}: {e}")
+        return {}
 
 
-def emit_seed():
-    today = datetime.now().strftime("%Y-%m-%d")
-    records = []
-    for seed in EXEC_MOVES_SEED:
-        records.append({
-            "company": seed["company"],
-            "ticker": seed.get("ticker", ""),
-            "type": seed["type"],
-            "description": seed["description"],
-            "date": seed["date"],
-            "url": seed["url"],
-            "form": seed.get("form", ""),
-            "accessionNumber": "",
-            "_source": "curated_seed",
-            "_matchedKeyword": "",
-            "lastUpdated": today,
-        })
-    return records
-
-
-def save_to_json(data, filename):
-    DATA_DIR.mkdir(exist_ok=True)
-    output_path = DATA_DIR / filename
-    with open(output_path, "w") as f:
-        json.dump(data, f, indent=2)
-    log.info(f"Saved {len(data) if isinstance(data, list) else 1} record(s) to {output_path}")
+def held(path):
+    return {(m["url"], m.get("item")): m["description"] for m in (json.loads(path.read_text(encoding="utf-8")) if path.exists() else [])}
 
 
 def main():
-    log.info("=" * 60)
-    log.info("Executive Moves Fetcher")
-    log.info("=" * 60)
-
-    today = datetime.now().strftime("%Y-%m-%d")
-
-    parsed = []
-    try:
-        parsed = parse_sec_filings()
-    except Exception as e:
-        log.error(f"parse_sec_filings() crashed: {e}")
-        parsed = []
-
-    # Attach lastUpdated to parsed records
-    for r in parsed:
-        r["lastUpdated"] = today
-
-    # Always merge in the curated seed — guarantees the output file contains
-    # real high-confidence exec moves even when SEC parsing returns thin data.
-    seeded = emit_seed()
-
-    # Deduplicate on (company, date, description) — prefer seed entries
-    combined_index = {}
-    for r in seeded + parsed:
-        key = (r.get("company", ""), r.get("date", ""), r.get("description", ""))
-        if key not in combined_index:
-            combined_index[key] = r
-
-    records = list(combined_index.values())
-
-    # Sort newest first
-    records.sort(key=lambda x: x.get("date") or "", reverse=True)
-
-    # Counts
-    by_type = {}
-    by_source = {}
-    for r in records:
-        by_type[r["type"]] = by_type.get(r["type"], 0) + 1
-        by_source[r.get("_source", "")] = by_source.get(r.get("_source", ""), 0) + 1
-
-    save_to_json(records, OUTPUT_FILE)
-
-    log.info("=" * 60)
-    log.info(f"Total exec-move records: {len(records)}")
-    log.info(f"From SEC parsing: {by_source.get('sec_filings_raw', 0)}")
-    log.info(f"From curated seed: {by_source.get('curated_seed', 0)}")
-    log.info("Top move types:")
-    for t, count in sorted(by_type.items(), key=lambda x: -x[1])[:10]:
-        log.info(f"  {t}: {count}")
-    log.info("=" * 60)
-    log.info("Done!")
-    log.info("=" * 60)
+    since = (datetime.now() - timedelta(days=365)).strftime("%Y-%m-%d")
+    filings = [f for f in json.loads(FILINGS.read_text(encoding="utf-8")) if f["form"] == "8-K" and f["date"] >= since]
+    wanted = [(f, [i for i in HEADING if i in (f.get("items") or "").split(",")]) for f in filings]
+    wanted = [(f, items) for f, items in wanted if items]
+    if not wanted:
+        raise SystemExit("No such filings in the filings file, so the last good tables stay")
+    before = {**held(MOVES), **held(AGREEMENTS)}
+    new = [(f, [i for i in items if (f["url"], i) not in before]) for f, items in wanted]
+    new = [(f, items) for f, items in new if items]
+    with ThreadPoolExecutor(4) as pool:                   # about four requests a second
+        said = dict(zip([f["url"] for f, _ in new], pool.map(lambda x: read(*x), new)))
+    rows = []
+    for f, items in wanted:
+        for i in items:
+            told = lambda item: before.get((f["url"], item)) or said.get(f["url"], {}).get(item) or ""
+            words = told(i)
+            if i == "1.01" and "2.01" in items and told("2.01"):      # signed the day a merger closed: its guarantees and loans
+                continue
+            if words:                                     # a change of pay alone drops out
+                rows.append({"company": f["company"], "ticker": f["ticker"], "date": f["date"], "item": i, "form": "8-K", "description": words, "url": f["url"]})
+    rows.sort(key=lambda m: m["date"], reverse=True)
+    for path, keep, what in ((MOVES, ("5.02",), "changes of officers or directors"), (AGREEMENTS, ("1.01", "1.02", "2.01"), "agreements signed, ended or completed")):
+        mine = [m for m in rows if m["item"] in keep]
+        path.write_text(json.dumps(mine, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(f"{len(mine)} {what} at {len({m['company'] for m in mine})} companies since {since}")
+    print(f"{len(new)} filings read today")
 
 
 if __name__ == "__main__":

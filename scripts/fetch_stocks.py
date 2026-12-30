@@ -4,7 +4,7 @@ Stock Price Fetcher for The Innovators League
 Fetches real-time stock prices for public companies in our database.
 Uses Yahoo Finance (free, no API key required).
 
-Coverage: the PUBLIC_COMPANIES list below.
+Coverage: every record in data.js with a ticker, plus the few names in ALSO.
 
 Market caps come from yfinance (Yahoo's chart endpoint no longer returns
 them, and the bare quoteSummary/v6 endpoints now refuse unauthenticated
@@ -16,9 +16,11 @@ carry marketCapLocal + marketCapCurrency.
 import json
 import requests
 import re
-from datetime import datetime
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 from pathlib import Path
-import time
+
+from sec_companies import records, same_company
 
 # yfinance handles the Yahoo Finance crumb-auth that the bare quoteSummary
 # endpoint now requires. If it isn't installed, fundamentals fetching
@@ -31,66 +33,31 @@ except ImportError:
     _YFINANCE_AVAILABLE = False
     print("⚠ yfinance not installed — fundamentals will be skipped. Install with: pip install yfinance")
 
-# Public companies from MASTER_COMPANY_LIST with tickers
-PUBLIC_COMPANIES = [
-    # Defense & Space
-    ("Palantir", "PLTR"),
-    ("Rocket Lab", "RKLB"),
-    ("Joby Aviation", "JOBY"),
-    ("Archer Aviation", "ACHR"),
-    ("Planet Labs", "PL"),
-    ("Intuitive Machines", "LUNR"),
-    ("AST SpaceMobile", "ASTS"),
-    ("Satellogic", "SATL"),
-
-    # Nuclear & Energy
-    ("Oklo", "OKLO"),
-    ("QuantumScape", "QS"),
-
-    # Quantum Computing
-    ("IonQ", "IONQ"),
-    ("Rigetti Computing", "RGTI"),
-    ("D-Wave Quantum", "QBTS"),
-
-    # Biotech
-    ("Recursion Pharmaceuticals", "RXRX"),
-    ("Tempus AI", "TEM"),
-
-    # Transportation
-    ("Rivian", "RIVN"),
-
-    # Chips & Semiconductors
-    ("Astera Labs", "ALAB"),
-
-    # Major Tech (for context/comparison)
-    ("NVIDIA", "NVDA"),
-    ("AMD", "AMD"),
-    # Public companies - New additions
-    ("Aurora Innovation", "AUR"),
-    ("T1 Energy", "TE"),  # formerly FREYR Battery (FREY)
-    ("LanzaTech", "LNZA"),
-    ("Nano Nuclear Energy", "NNE"),
-    ("NuScale Power", "SMR"),
-    ("Solid Power", "SLDP"),
-    ("Vertical Aerospace", "EVTL"),
-    ("Firefly Aerospace", "FLY"),  # ASTR was Astra Space, not Firefly
-    # International tickers (Yahoo Finance format)
-    ("Astroscale", "ASRHF"),
-    ("DroneShield", "DRSHF"),
-    ("Oxford Nanopore Technologies", "ONT.L"),
-    ("Rainbow Robotics", "277810.KQ"),
-    ("ideaForge", "IDEAFORGE.NS"),
-    ("ispace", "9348.T"),
-
-    ("Tesla", "TSLA"),
+# Firms outside the database that the comparison tables show beside ours.
+ALSO = [
+    ("NVIDIA", "NVDA", "Chips & Semiconductors"),
+    ("AMD", "AMD", "Chips & Semiconductors"),
+    ("Tesla", "TSLA", "Transportation"),
+    ("Rivian", "RIVN", "Transportation"),
+    ("Tempus AI", "TEM", "Biotech & Health"),
+    ("Rainbow Robotics", "277810.KQ", "Robotics & Manufacturing"),
 ]
+# How Yahoo writes a ticker from each exchange outside America.
+SUFFIX = {"TSE": ".T", "KOSDAQ": ".KQ", "KRX": ".KS", "ASX": ".AX", "HEL": ".HE", "Nasdaq First North Helsinki": ".HE",
+          "FRA": ".F", "WSE": ".WA", "PSE": ".PR", "TWSE": ".TW", "NSE": ".NS", "BSE": ".BO", "ADX": ".AE",
+          "TSX": ".TO", "TSXV": ".V", "HKEX": ".HK", "LSE": ".L"}
+TYPED = {symbol for _, symbol, _ in ALSO}   # chosen by hand, so Yahoo's name for them needs no check
 
-# OTC lines whose Yahoo record has no share count: take market cap from the
-# primary listing (prices still come from the USD OTC line).
-PRIMARY_LISTING = {
-    "ASRHF": "186A.T",   # Astroscale, Tokyo
-    "DRSHF": "DRO.AX",   # DroneShield, ASX
-}
+
+def yahoo_symbol(ticker):
+    """"NASDAQ:IONQ" -> "IONQ", "TSE:186A" -> "186A.T"; "ONT.L" is already Yahoo's."""
+    exchange, _, symbol = ticker.rpartition(":")
+    return (symbol.zfill(4) if exchange == "HKEX" else symbol) + SUFFIX.get(exchange, "")
+
+
+def companies(text=None):
+    """[(name, Yahoo symbol, sector)] for every listed company in data.js, then ALSO."""
+    return [(name, yahoo_symbol(c["ticker"]), c["sector"]) for name, c in records(text).items() if c["ticker"]] + ALSO
 
 
 def fetch_yahoo_fundamentals(ticker, headers):
@@ -131,6 +98,7 @@ def fetch_yahoo_fundamentals(ticker, headers):
         # LSE prices in pence (GBp) but reports their market caps in pounds.
         out["marketCap"] = num("marketCap")
         out["marketCapCurrency"] = info.get("currency")
+        out["yahooName"] = info.get("longName") or info.get("shortName")
         out["previousClose"] = num("regularMarketPreviousClose") or num("previousClose")
         out["fundamentalsSource"] = "Yahoo Finance · yfinance.info"
     except Exception as e:
@@ -172,9 +140,7 @@ def fetch_yahoo_quote(ticker):
     """Fetch stock quote from Yahoo Finance."""
     url = f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}"
 
-    headers = {
-        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36"
-    }
+    headers = {"User-Agent": "Mozilla/5.0 (compatible; research-reader/1.0)"}
 
     params = {
         "interval": "1d",
@@ -217,11 +183,9 @@ def fetch_yahoo_quote(ticker):
             sparkline = [c for c in closes if c is not None][-5:]
 
             # Market cap: chart meta stopped carrying it, so take yfinance's
-            # figure (from the primary listing for OTC lines that lack one)
-            # and convert it to US dollars.
-            cap_src = fetch_yahoo_fundamentals(PRIMARY_LISTING[ticker], headers) if ticker in PRIMARY_LISTING else fundamentals
-            local_cap = meta.get("marketCap") or cap_src.get("marketCap") or 0
-            local_cur = cap_src.get("marketCapCurrency") or meta.get("currency") or "USD"
+            # figure and convert it to US dollars.
+            local_cap = meta.get("marketCap") or fundamentals.get("marketCap") or 0
+            local_cur = fundamentals.get("marketCapCurrency") or meta.get("currency") or "USD"
             rate = usd_rate(local_cur) if local_cap else None
             market_cap = round(local_cap * rate) if (local_cap and rate) else 0
             market_cap_str = fmt_usd(market_cap)
@@ -230,6 +194,8 @@ def fetch_yahoo_quote(ticker):
                 extra = {"marketCapLocal": local_cap, "marketCapCurrency": _MAJOR_UNIT.get(local_cur, local_cur)}
 
             return {
+                "yahooName": fundamentals.get("yahooName") or meta.get("longName") or meta.get("shortName") or "",
+                "priceDate": datetime.fromtimestamp(meta.get("regularMarketTime", 0) + meta.get("gmtoffset", 0), timezone.utc).strftime("%Y-%m-%d"),
                 "price": round(current_price, 2),
                 "previousClose": round(previous_close, 2),
                 "change": round(change, 2),
@@ -274,23 +240,25 @@ def fetch_all_stocks():
     print("Fetching stock prices...")
     print(f"{'='*60}")
 
-    for company_name, ticker in PUBLIC_COMPANIES:
-        print(f"  Fetching: {ticker} ({company_name})...")
-        quote = fetch_yahoo_quote(ticker)
-
-        if quote:
-            stocks[ticker] = {
-                "company": company_name,
-                "ticker": ticker,
-                **quote,
-                "lastUpdated": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-            }
-            direction = "+" if quote["change"] >= 0 else ""
-            print(f"    ${quote['price']} ({direction}{quote['changePercent']:.2f}%) - {quote['marketCap']}")
-        else:
-            print(f"    Failed to fetch")
-
-        time.sleep(0.5)  # Rate limiting
+    listed = companies()
+    with ThreadPoolExecutor(4) as pool:
+        quotes = list(pool.map(lambda row: fetch_yahoo_quote(row[1]), listed))
+    for (company_name, ticker, sector), quote in zip(listed, quotes):
+        if not quote:
+            print(f"  {ticker} ({company_name}): no answer")
+            continue
+        yahoo_name = quote.pop("yahooName")
+        if yahoo_name and ticker not in TYPED and not same_company(company_name, yahoo_name):
+            print(f"  {ticker} ({company_name}): Yahoo has it as {yahoo_name}, so it is left out")
+            continue
+        stocks[ticker] = {
+            "company": company_name,
+            "ticker": ticker,
+            "sector": sector,
+            **quote,
+            "lastUpdated": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        }
+        print(f"  {ticker} ({company_name}): {quote['price']} {quote['currency']} ({quote['changePercent']:+.2f}%), {quote['marketCap']}")
 
     return stocks
 
@@ -299,25 +267,9 @@ def calculate_portfolio_stats(stocks):
     """Calculate aggregate portfolio statistics."""
     total_market_cap = sum(s.get("marketCapRaw", 0) for s in stocks.values())
 
-    # Sector performance (manual mapping)
-    sector_map = {
-        "PLTR": "ai", "RKLB": "space", "JOBY": "autonomous", "ACHR": "autonomous",
-        "PL": "space", "LUNR": "space", "ASTS": "space", "SATL": "space",
-        "OKLO": "nuclear", "QS": "climate",
-        "IONQ": "quantum", "RGTI": "quantum", "QBTS": "quantum",
-        "RXRX": "biotech", "TEM": "biotech",
-        "RIVN": "transportation", "ALAB": "chips",
-        "NVDA": "chips", "AMD": "chips", "TSLA": "transportation",
-        "AUR": "autonomous", "TE": "climate", "LNZA": "climate",
-        "NNE": "nuclear", "SMR": "nuclear", "SLDP": "climate", "EVTL": "autonomous",
-        "FLY": "space", "ASRHF": "space", "DRSHF": "autonomous",
-        "ONT.L": "biotech", "277810.KQ": "autonomous", "IDEAFORGE.NS": "autonomous",
-        "9348.T": "space"
-    }
-
     sector_performance = {}
     for ticker, data in stocks.items():
-        sector = sector_map.get(ticker, "other")
+        sector = data.get("sector") or "other"
         if sector not in sector_performance:
             sector_performance[sector] = {"gainers": 0, "losers": 0, "avg_change": 0, "count": 0}
         sector_performance[sector]["count"] += 1
@@ -380,7 +332,6 @@ def main():
     print("=" * 60)
     print("Stock Price Fetcher for The Innovators League")
     print("=" * 60)
-    print(f"Public companies: {len(PUBLIC_COMPANIES)}")
     print(f"Date: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     print("=" * 60)
 

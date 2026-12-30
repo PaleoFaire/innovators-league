@@ -324,7 +324,7 @@ def contract_events(companies):
             n = r.get("company")
             if n not in companies:
                 continue
-            for rc in r.get("recentContracts", []):
+            for rc in r.get("largest", []):
                 m = month_of(rc.get("date"))
                 if m:
                     ev[n].add(m)

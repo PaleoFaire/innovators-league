@@ -1,0 +1,87 @@
+name: Weekly Records
+
+# Government records that change slowly or take a while to read, each row linked to its own document:
+#   clinical trials (ClinicalTrials.gov), FDA decisions (openFDA), federal grants (USAspending)
+#   and DARPA's contracts since 2020 (USAspending): every Monday
+#   the lobbying register (lda.gov): once a month, after each quarter's reports are due. It allows
+#   15 requests a minute, so reading every American company takes about two hours.
+# A script that fails leaves its last good file in place. The daily job's last step
+# (scripts/check_fresh.py) turns that run red when any of these has been quiet for too long.
+
+on:
+  schedule:
+    - cron: '20 9 * * 1'         # Mondays 09:20 UTC
+    - cron: '20 3 22 * *'        # the 22nd of each month: reports are due on the 20th of Jan, Apr, Jul and Oct
+  workflow_dispatch:
+    inputs:
+      lobbying:
+        description: 'Read the lobbying register instead (about two hours)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-records
+  cancel-in-progress: false
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    env:
+      LOBBYING: ${{ github.event.schedule == '20 3 22 * *' || inputs.lobbying == true }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: pip install requests
+
+      - name: Clinical trials at our companies
+        if: env.LOBBYING != 'true'
+        run: python scripts/fetch_clinical_trials.py
+        continue-on-error: true
+
+      - name: FDA decisions for our companies
+        if: env.LOBBYING != 'true'
+        run: python scripts/fetch_fda_approvals.py
+        continue-on-error: true
+
+      - name: Federal grants to our companies
+        if: env.LOBBYING != 'true'
+        run: python scripts/fetch_usaspending.py --grants
+        continue-on-error: true
+
+      - name: Who DARPA pays
+        if: env.LOBBYING != 'true'
+        run: python scripts/fetch_darpa_programs.py
+        continue-on-error: true
+
+      - name: The lobbying register
+        if: env.LOBBYING == 'true'
+        run: python scripts/fetch_lobbying.py
+        continue-on-error: true
+
+      - name: Configure Git
+        run: |
+          git config user.name "TIL Data Bot"
+          git config user.email "bot@innovatorsleague.com"
+
+      - name: Commit and push (retry on conflict)
+        run: |
+          for attempt in 1 2 3 4 5; do
+            git add data/clinical_trials_active.json data/clinical_trials_auto.js data/fda_actions_raw.json data/fda_actions_auto.js \
+                    data/federal_grants_auto.json data/federal_grants_auto.js data/darpa_contractors.json data/lobbying_auto.json data/lobbying_auto.js
+            if git diff --staged --quiet; then echo "No changes."; exit 0; fi
+            git commit -m "Weekly records $(date -u +%Y-%m-%d)"
+            git pull --rebase origin main || { git rebase --abort; }
+            git push origin HEAD:main && exit 0
+            git reset --soft HEAD~1
+            sleep $((attempt * 5))
+          done
+          echo "::error::push failed after 5 attempts"; exit 1

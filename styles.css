@@ -2707,6 +2707,12 @@ body::after {
   color: var(--accent);
   font-weight: 600;
 }
+.deal-timeline-source {
+  font-size: 11px;
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 .deal-timeline-investors {
   font-size: 11px;
   color: var(--text-secondary);
@@ -3585,6 +3591,8 @@ html {
 }
 
 .vc-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
   background: var(--bg-secondary);
   border: 1px solid var(--border);
   border-radius: 16px;
@@ -3629,7 +3637,6 @@ html {
   padding: 6px 14px;
   border-radius: 8px;
   border: 1px solid rgba(255, 107, 44, 0.2);
-  white-space: nowrap;
 }
 
 .vc-card-meta {
@@ -3914,156 +3921,10 @@ html {
   gap: 4px;
 }
 
-/* ─── SECTOR CAPITAL FLOW ─── */
-.sector-capital-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.sector-capital-card {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 20px 24px;
-}
-
-.sector-capital-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
-}
-
-.sector-capital-header h4 {
-  font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--text-primary);
-  margin: 0;
-}
-
-.sector-capital-aum {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--accent);
-}
-
-.sector-capital-bar-bg {
-  height: 6px;
-  background: var(--bg-tertiary);
-  border-radius: 3px;
-  overflow: hidden;
-  margin-bottom: 12px;
-}
-
-.sector-capital-bar {
-  height: 100%;
-  background: linear-gradient(90deg, var(--accent), #ff9b6a);
-  border-radius: 3px;
-  transition: width 1s ease;
-}
-
-.sector-capital-firms {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-}
-
-.sector-capital-count {
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
-.sector-firm-tag {
-  font-size: 11px;
-  padding: 2px 8px;
-  border-radius: 4px;
-  background: var(--bg-tertiary);
-  color: var(--text-secondary);
-  border: 1px solid var(--border);
-}
-
-/* ─── NAV ACTIVE STATE ─── (moved to nav section above) */
-
-/* ═══════════════════════════════════════════════════════════════════════════════
-   INVESTOR INTELLIGENCE ENHANCEMENTS
-   ═══════════════════════════════════════════════════════════════════════════════ */
-
-/* ─── ACTIVE DEPLOYERS ─── */
-.active-deployers-section {
-  background: var(--bg);
-}
-
-.active-deployers-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 20px;
-}
-
-.active-deployer-card {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 20px;
-  transition: all 0.2s ease;
-}
-
-.active-deployer-card:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
-}
-
-.deployer-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 12px;
-}
-
-.deployer-name {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 16px;
-  color: var(--text-primary);
-}
-
-.deployer-count {
-  background: var(--accent);
-  color: #000;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 3px 8px;
-  border-radius: 12px;
-}
-
-.deployer-deals {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.deployer-deal {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 8px 12px;
-  background: var(--bg);
-  border-radius: 8px;
-  border: 1px solid var(--border);
-}
-
 .deal-company {
   font-weight: 600;
   font-size: 13px;
   color: var(--text-primary);
-}
-
-.deal-meta {
-  display: flex;
-  gap: 8px;
-  align-items: center;
 }
 
 .deal-amount {
@@ -4188,352 +4049,12 @@ html {
   stroke-opacity: 0.1;
 }
 
-/* ─── FOLLOW-ON PATTERNS ─── */
-.follow-on-section {
-  background: var(--bg-secondary);
-}
-
-.follow-on-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-  gap: 20px;
-}
-
-.follow-on-card {
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 20px;
-  transition: all 0.2s ease;
-}
-
-.follow-on-card:hover {
-  border-color: var(--accent);
-}
-
-.follow-on-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--border);
-}
-
-.follow-on-lead {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 16px;
-  color: var(--text-primary);
-}
-
-.follow-on-label {
-  font-size: 11px;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.follow-on-followers {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.follower-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.follower-info {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.follower-name {
-  font-weight: 600;
-  font-size: 14px;
-  color: var(--text-primary);
-}
-
-.follower-count {
-  font-size: 12px;
-  color: var(--accent);
-  font-weight: 600;
-}
-
-.follower-companies {
-  font-size: 11px;
-  color: var(--text-muted);
-  max-width: 200px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.follow-on-arrow {
-  color: var(--accent);
-  font-size: 14px;
-}
-
 /* Responsive adjustments *//* ═══════════════════════════════════════════════════════════════════════════════
    CONVICTION TRACKER
    ═══════════════════════════════════════════════════════════════════════════════ */
 
 .conviction-section {
   background: var(--bg);
-}
-
-.ct-tabs {
-  display: flex;
-  gap: 4px;
-  margin-bottom: 24px;
-  background: var(--bg-secondary);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 4px;
-  width: fit-content;
-}
-
-.ct-tab {
-  background: transparent;
-  border: none;
-  color: var(--text-muted);
-  font-family: var(--font-display);
-  font-size: 13px;
-  font-weight: 600;
-  padding: 8px 16px;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: var(--transition);
-}
-
-.ct-tab:hover {
-  color: var(--text-secondary);
-}
-
-.ct-tab.active {
-  background: var(--accent);
-  color: #fff;
-}
-
-.ct-panel {
-  display: none;
-}
-
-.ct-panel.active {
-  display: block;
-}
-
-/* ─── VC CONVICTION LEADERBOARD ─── */
-.ct-leaderboard-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
-  gap: 20px;
-}
-
-.ct-vc-card {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 20px;
-  transition: all 0.2s ease;
-}
-
-.ct-vc-card:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
-}
-
-.ct-vc-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--border);
-}
-
-.ct-vc-name {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 16px;
-  color: var(--text-primary);
-}
-
-.ct-vc-score-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  background: var(--accent);
-  color: #fff;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 3px 10px;
-  border-radius: 12px;
-  white-space: nowrap;
-}
-
-.ct-vc-meta {
-  font-size: 12px;
-  color: var(--text-muted);
-  margin-bottom: 10px;
-}
-
-.ct-conviction-bar-bg {
-  height: 4px;
-  background: var(--bg);
-  border-radius: 2px;
-  overflow: hidden;
-}
-
-.ct-conviction-bar {
-  height: 100%;
-  background: var(--accent);
-  border-radius: 2px;
-  transition: width 0.6s ease;
-}
-
-.ct-doubles {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 12px;
-}
-
-.ct-double-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 8px 12px;
-  background: var(--bg);
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-}
-
-.ct-double-company {
-  font-weight: 600;
-  font-size: 13px;
-  color: var(--text-primary);
-  margin-right: 8px;
-}
-
-.ct-double-detail {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  flex-shrink: 0;
-}
-
-.ct-double-round {
-  font-size: 11px;
-  color: var(--text-muted);
-  background: var(--bg-secondary);
-  padding: 2px 6px;
-  border-radius: 4px;
-  border: 1px solid var(--border);
-}
-
-.ct-double-role {
-  font-size: 10px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.ct-double-role.ct-lead {
-  color: var(--accent);
-}
-
-.ct-double-role.ct-participant {
-  color: var(--text-muted);
-}
-
-.ct-portfolio-badge {
-  font-size: 10px;
-  color: var(--color-fusion);
-  background: rgba(96,165,250,0.1);
-  padding: 2px 6px;
-  border-radius: 4px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-/* ─── COMPANY VALIDATION RADAR ─── */
-.ct-validation-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-  gap: 20px;
-}
-
-.ct-company-card {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 20px;
-  transition: all 0.2s ease;
-}
-
-.ct-company-card:hover {
-  border-color: var(--accent);
-}
-
-.ct-company-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 14px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--border);
-}
-
-.ct-company-name {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 16px;
-  color: var(--text-primary);
-}
-
-.ct-company-count {
-  background: rgba(255,107,44,0.1);
-  color: var(--accent);
-  font-size: 11px;
-  font-weight: 700;
-  padding: 3px 8px;
-  border-radius: 12px;
-  white-space: nowrap;
-}
-
-.ct-company-vcs {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.ct-company-vc-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 6px 10px;
-  background: var(--bg);
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-}
-
-.ct-company-vc-name {
-  font-weight: 600;
-  font-size: 13px;
-  color: var(--text-primary);
-}
-
-.ct-company-vc-signals {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  flex-shrink: 0;
 }
 /* ═══════════════════════════════════════════════════════════════════════════════
    INNOVATOR SCORE™ — World-Class Mosaic-Style Scoring (0-1000)
@@ -4910,143 +4431,6 @@ html {
   flex-wrap: wrap;
   gap: 4px;
   margin-top: 12px;
-}
-
-/* ─── ANOMALY ALERT CARDS ─── */
-.anomaly-section {
-  padding: 48px 0;
-  background: linear-gradient(180deg, rgba(239, 68, 68, 0.04) 0%, transparent 100%);
-  border-bottom: 1px solid var(--border);
-}
-
-.anomaly-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 16px;
-}
-
-.anomaly-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 20px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  position: relative;
-  overflow: hidden;
-}
-
-.anomaly-card:hover {
-  border-color: var(--color-danger);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(239, 68, 68, 0.15);
-}
-
-.anomaly-card.top-anomaly {
-  border-color: rgba(239, 68, 68, 0.3);
-  background: linear-gradient(135deg, rgba(239, 68, 68, 0.05) 0%, transparent 50%);
-}
-
-.anomaly-flame-badge {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  background: linear-gradient(135deg, var(--color-danger), #f97316);
-  color: white;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-family: 'Space Grotesk', sans-serif;
-}
-
-.anomaly-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 12px;
-  padding-right: 80px;
-}
-
-.anomaly-company {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.anomaly-company-name {
-  font-family: var(--font-display);
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.anomaly-sector {
-  font-size: 12px;
-}
-
-.anomaly-valuation {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--text-secondary);
-}
-
-.anomaly-signals {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 12px;
-}
-
-.anomaly-signal-badge {
-  background: rgba(239, 68, 68, 0.1);
-  color: #f87171;
-  font-size: 11px;
-  font-weight: 600;
-  padding: 4px 8px;
-  border-radius: 6px;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.anomaly-summary {
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--text-secondary);
-  margin-bottom: 12px;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.anomaly-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: 12px;
-  border-top: 1px solid var(--border);
-}
-
-.anomaly-impact {
-  font-size: 11px;
-  font-weight: 600;
-}
-
-.anomaly-impact.high {
-  color: var(--color-danger);
-}
-
-.anomaly-impact.medium {
-  color: #f97316;
-}
-
-.anomaly-action {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--accent);
 }
 /* ─── ROS INNOVATOR 50 ─── */
 .innovator50-section {
@@ -7024,97 +6408,6 @@ html {
   color: var(--accent);
 }
 
-/* ─── SECTOR MOMENTUM INDEX ─── */
-.momentum-section {
-  padding: 60px 0;
-  background: var(--bg-secondary);
-  border-bottom: 1px solid var(--border);
-}
-
-.momentum-grid {
-  display: grid;
-  gap: 8px;
-}
-
-.momentum-row {
-  display: grid;
-  grid-template-columns: 2fr 100px 1fr 0.8fr 1fr;
-  gap: 12px;
-  align-items: center;
-  padding: 16px 20px;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  transition: all 0.2s;
-}
-
-.momentum-row:hover {
-  border-color: var(--border-hover);
-  background: var(--bg-card-hover);
-}
-
-.momentum-sector-name {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 14px;
-  color: var(--text-primary);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.momentum-sector-icon {
-  font-size: 18px;
-}
-
-.momentum-score {
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 800;
-  font-size: 20px;
-}
-
-.momentum-score.high { color: var(--color-primary); }
-.momentum-score.mid { color: var(--color-gold); }
-.momentum-score.low { color: var(--text-muted); }
-
-.momentum-bar-bg {
-  height: 8px;
-  background: var(--bg-tertiary);
-  border-radius: 4px;
-  overflow: hidden;
-}
-
-.momentum-bar-fill {
-  height: 100%;
-  border-radius: 4px;
-  transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.momentum-bar-fill.high { background: linear-gradient(90deg, var(--color-primary), var(--color-primary-bright)); }
-.momentum-bar-fill.mid { background: linear-gradient(90deg, var(--color-gold), #FDE047); }
-.momentum-bar-fill.low { background: linear-gradient(90deg, #6B7280, #9CA3AF); }
-
-.momentum-trend {
-  font-size: 12px;
-  font-weight: 600;
-  padding: 3px 8px;
-  border-radius: 4px;
-  text-align: center;
-  text-transform: capitalize;
-}
-
-.momentum-trend-accelerating { background: rgba(34, 197, 94, 0.12); color: var(--color-primary); }
-.momentum-trend-rising { background: rgba(96, 165, 250, 0.12); color: var(--color-fusion); }
-.momentum-trend-steady { background: rgba(255, 215, 0, 0.12); color: var(--color-gold); }
-
-.momentum-funding {
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 600;
-  font-size: 14px;
-  color: var(--accent);
-  text-align: right;
-}
-
 /* ─── IPO & EXIT PIPELINE ─── */
 .ipo-section {
   padding: 60px 0;
@@ -8344,73 +7637,6 @@ html {
   border-bottom: 1px solid var(--border);
 }
 
-.signals-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-  gap: 12px;
-}
-
-.signal-card {
-  background: var(--bg-secondary);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 16px;
-  transition: all 0.2s;
-  animation: fadeInUp 0.4s ease both;
-}
-
-.signal-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--accent);
-}
-
-.signal-card.signal-strong {
-  border-left: 3px solid var(--accent);
-}
-
-.signal-card.signal-medium {
-  border-left: 3px solid var(--color-warning);
-}
-
-.signal-card-header {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-
-.signal-type-icon {
-  font-size: 18px;
-}
-
-.signal-type-label {
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: var(--text-muted);
-}
-
-.signal-strength {
-  margin-left: auto;
-  padding: 2px 8px;
-  border-radius: var(--radius-sm);
-  font-size: 10px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.signal-strength-strong {
-  background: rgba(255, 107, 44, 0.15);
-  color: var(--accent);
-}
-
-.signal-strength-medium {
-  background: rgba(245, 158, 11, 0.15);
-  color: var(--color-warning);
-}
-
 .signal-company {
   font-weight: 700;
   font-size: 16px;
@@ -8422,18 +7648,6 @@ html {
 
 .signal-company:hover {
   color: var(--accent);
-}
-
-.signal-detail {
-  font-size: 13px;
-  color: var(--text-secondary);
-  line-height: 1.5;
-  margin-bottom: 8px;
-}
-
-.signal-date {
-  font-size: 11px;
-  color: var(--text-muted);
 }
 
 /* ─── MARKET MAP ─── */
@@ -14493,185 +13707,6 @@ html {
    INVESTOR PORTFOLIO X-RAY
    ═══════════════════════════════════════════════════════════════ */
 .portfolio-xray-section { background: var(--bg-primary); }
-
-.xray-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
-  gap: 20px;
-}
-
-.xray-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 24px;
-  transition: all 0.2s;
-}
-.xray-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
-
-.xray-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 16px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--border);
-}
-
-.xray-vc-name {
-  font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin: 0;
-}
-
-.xray-aum {
-  font-size: 12px;
-  color: var(--accent);
-  font-weight: 600;
-}
-
-.xray-portfolio-count {
-  font-size: 12px;
-  color: var(--text-muted);
-  font-weight: 600;
-  background: var(--bg-tertiary);
-  padding: 4px 10px;
-  border-radius: 12px;
-}
-
-.xray-metrics {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  margin-bottom: 20px;
-  padding: 14px;
-  background: var(--bg-tertiary);
-  border-radius: var(--radius-sm);
-}
-
-.xray-metric { text-align: center; }
-
-.xray-metric-value {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 16px;
-  font-weight: 800;
-  color: var(--text-primary);
-}
-
-.xray-metric-label {
-  display: block;
-  font-size: 10px;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.3px;
-  margin-top: 2px;
-}
-
-.xray-section {
-  margin-bottom: 14px;
-}
-
-.xray-section-title {
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: var(--text-muted);
-  margin-bottom: 8px;
-}
-
-.xray-sector-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 6px;
-}
-
-.xray-sector-name {
-  font-size: 12px;
-  color: var(--text-secondary);
-  min-width: 100px;
-  flex-shrink: 0;
-}
-
-.xray-sector-bar-track {
-  flex: 1;
-  height: 6px;
-  background: var(--bg-tertiary);
-  border-radius: 3px;
-  overflow: hidden;
-}
-
-.xray-sector-bar {
-  height: 100%;
-  background: var(--accent);
-  border-radius: 3px;
-  transition: width 0.5s;
-}
-
-.xray-sector-pct {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--accent);
-  min-width: 36px;
-  text-align: right;
-}
-
-.xray-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.xray-followon-chip {
-  font-size: 11px;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 12px;
-  background: rgba(34, 197, 94, 0.1);
-  color: var(--color-primary);
-  border: 1px solid rgba(34, 197, 94, 0.2);
-}
-
-.xray-followon-chip em {
-  font-style: normal;
-  font-weight: 800;
-  margin-left: 4px;
-}
-
-.xray-whitespace-chip {
-  font-size: 11px;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 12px;
-  background: rgba(239, 68, 68, 0.08);
-  color: var(--color-danger);
-  border: 1px solid rgba(239, 68, 68, 0.15);
-}
-
-.xray-stage-chip {
-  font-size: 11px;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 12px;
-  background: rgba(96, 165, 250, 0.08);
-  color: var(--color-fusion);
-  border: 1px solid rgba(96, 165, 250, 0.15);
-}
-
-.xray-stage-chip em {
-  font-style: normal;
-  font-weight: 800;
-}
-
-.xray-no-data {
-  font-size: 11px;
-  color: var(--text-muted);
-  font-style: italic;
-}
 /* ═══════════════════════════════════════════════════════════════
    DEAL FLOW SIGNALS
    ═══════════════════════════════════════════════════════════════ */
@@ -15516,6 +14551,7 @@ html {
   position: absolute;
   bottom: 20px;
   left: 20px;
+  z-index: 800; /* above the map's own layers, which covered it once they loaded */
   display: flex;
   gap: 16px;
   background: rgba(0, 0, 0, 0.85);
@@ -16282,40 +15318,7 @@ html {
   font-family: 'Inter', sans-serif;
   transition: opacity 0.15s;
 }
-.gate-cta-btn:hover { opacity: 0.9; }
-
-/* ─── Investor Gate Banner ─── */
-.investor-gate-banner {
-  margin: 0 auto;
-  max-width: 1200px;
-  padding: 0 24px 32px 24px;
-}
-.investor-gate-content {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  padding: 20px 28px;
-  background: linear-gradient(135deg, rgba(255,107,44,0.08) 0%, rgba(255,107,44,0.02) 100%);
-  border: 1px solid rgba(255,107,44,0.25);
-  border-radius: 12px;
-}
-.investor-gate-icon {
-  font-size: 28px;
-  flex-shrink: 0;
-}
-.investor-gate-content strong {
-  font-size: 15px;
-  color: var(--text);
-}
-.investor-gate-content p {
-  font-size: 13px;
-  color: var(--text-muted);
-  margin: 2px 0 0 0;
-}
-.investor-gate-content .gate-cta-btn {
-  margin-left: auto;
-  flex-shrink: 0;
-}/* ─── Saved Searches Bar ─── */
+.gate-cta-btn:hover { opacity: 0.9; }/* ─── Saved Searches Bar ─── */
 .saved-searches-bar {
   display: flex;
   align-items: center;
@@ -17010,7 +16013,6 @@ html {
 
 /* ─── MOBILE GRID OVERRIDES (consolidated) ─── */
 
-
 /* ═══════════════════════════════════════════════════════
    CONSOLIDATED MOBILE OVERRIDES (max-width: 768px)
    ═══════════════════════════════════════════════════════ */
@@ -17252,52 +16254,6 @@ display: none;
     margin-left: 0;
   }
 
-  .follow-on-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .follower-companies {
-    display: none;
-  }
-
-  .ct-leaderboard-grid,
-  .ct-validation-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .ct-tabs {
-    width: 100%;
-  }
-
-  .ct-tab {
-    flex: 1;
-    text-align: center;
-  }
-
-  .ct-double-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-  }
-
-  .ct-company-vc-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-  }
-
-  .anomaly-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .anomaly-card {
-    padding: 16px;
-  }
-
-  .anomaly-company-name {
-    font-size: 16px;
-  }
-
   .tier-access-banner {
     flex-direction: column;
     gap: 12px;
@@ -17376,13 +16332,6 @@ display: none;
 
   .funding-row-header { display: none; }
 
-  .momentum-row {
-    grid-template-columns: 1fr;
-    gap: 6px;
-  }
-
-  .momentum-sector-name { margin-bottom: 4px; }
-
   .market-pulse-grid { gap: 8px; }
 
   .pulse-card { flex: 0 0 140px; padding: 12px; }
@@ -17451,12 +16400,6 @@ display: none;
     align-items: flex-start;
   }
 
-  .sector-capital-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-  }
-
   .digest-card {
     flex: 0 0 300px;
   }
@@ -17522,8 +16465,6 @@ display: none;
   .deal-header { display: none; }
 
   .deal-round-col, .deal-date-col, .deal-role-col { display: none; }
-
-  .signals-grid { grid-template-columns: 1fr; }
 
   .market-map-grid { grid-template-columns: 1fr; }
 
@@ -17689,10 +16630,6 @@ grid-template-columns: repeat(3, 1fr);
 
   .award-card-right { text-align: left; }
 
-  .xray-grid { grid-template-columns: 1fr; }
-
-  .xray-metrics { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-
   .readiness-grid {
     grid-template-columns: 1fr;
   }
@@ -17793,16 +16730,6 @@ grid-template-columns: repeat(3, 1fr);
     font-size: 12px;
   }
 
-  .investor-gate-content {
-    flex-direction: column;
-    text-align: center;
-    gap: 12px;
-  }
-
-  .investor-gate-content .gate-cta-btn {
-    margin-left: 0;
-  }
-
   .opti-panel {
     width: 360px;
   }
@@ -17830,8 +16757,6 @@ grid-template-columns: repeat(3, 1fr);
 
   .headcount-chart-row { flex-direction: column; }
   .headcount-stats-col { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 12px; }
-
-  .active-deployers-grid { grid-template-columns: 1fr; }
 
   .innovator50-preview { grid-template-columns: 1fr; }
 
@@ -18034,37 +16959,6 @@ grid-template-columns: repeat(3, 1fr);
     -webkit-text-fill-color: inherit !important;
   }
 }
-
-/* ─── SCORE DELTA BADGES ─── */
-.score-delta {
-  font-size: 11px;
-  font-weight: 600;
-  padding: 2px 6px;
-  border-radius: 4px;
-  margin-left: 6px;
-  display: inline-block;
-}
-.score-delta.delta-up {
-  color: var(--color-primary);
-  background: rgba(34, 197, 94, 0.08);
-}
-.score-delta.delta-down {
-  color: var(--color-danger);
-  background: rgba(239, 68, 68, 0.08);
-}
-
-/* ─── WEEKLY MOVERS SECTION ─── */
-.movers-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  margin-top: 16px;
-}
-.movers-column h3 {
-  font-size: 14px;
-  margin-bottom: 12px;
-  color: var(--text-secondary, rgba(240,240,250,0.68));
-}
 .mover-item {
   display: flex;
   align-items: center;
@@ -18086,9 +16980,6 @@ grid-template-columns: repeat(3, 1fr);
 .mover-score {
   font-size: 13px;
   color: var(--text-muted, rgba(240,240,250,0.45));
-}
-@media (max-width: 768px) {
-  .movers-grid { grid-template-columns: 1fr; }
 }
 
 /* ─── SEARCH MATCHED FIELD HIGHLIGHT ─── */
@@ -19096,8 +17987,6 @@ body.nav-drawer-open { overflow: hidden; }
 .today-date { font: 500 11px/1 var(--font-mono); color: var(--text-muted); }
 .today-empty { font-size: 13px; color: var(--text-muted); margin: 6px; }
 .today-empty a { color: var(--text-secondary); }
-.today #weekly-movers .movers-grid { margin-top: 0; gap: 12px; }
-.today #weekly-movers .movers-column h3 { font-size: 11.5px; margin-bottom: 6px; }
 .today #weekly-movers .mover-item { padding: 7px 8px; margin-bottom: 4px; }
 .today #weekly-movers .mover-name { font-size: 13.5px; }
 .today-foot { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 12px; font: 500 12px/1.4 var(--font-mono); color: var(--text-muted); }

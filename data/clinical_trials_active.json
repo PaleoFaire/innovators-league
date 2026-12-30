@@ -1,3128 +1,1693 @@
 [
-  {
-    "nctId": "NCT07819136",
-    "title": "REC-7735 in Participants With Solid Tumors",
-    "status": "RECRUITING",
-    "phase": "PHASE1, PHASE2",
-    "startDate": "2026-09",
-    "completionDate": "2031-01",
-    "sponsor": "Recursion Pharmaceuticals Inc.",
-    "conditions": [
-      "Solid Tumors"
-    ],
-    "interventions": [
-      "REC-7735"
-    ],
-    "lastUpdated": "2026-09-29",
-    "enrollment": 90
-  },
-  {
-    "nctId": "NCT06678659",
-    "title": "A Study of REC-1245 in Participants With Unresectable, Locally Advanced, or Metastatic Cancer",
-    "status": "RECRUITING",
-    "phase": "PHASE1, PHASE2",
-    "startDate": "2024-11-21",
-    "completionDate": "2028-10-30",
-    "sponsor": "Recursion Pharmaceuticals Inc.",
-    "conditions": [
-      "Unresectable",
-      "Locally Advanced",
-      "Metastatic Cancers"
-    ],
-    "interventions": [
-      "REC-1245"
-    ],
-    "lastUpdated": "2026-08-20",
-    "enrollment": 170
-  },
-  {
-    "nctId": "NCT06980116",
-    "title": "Dose Determining Study of EXS73565 in Participants With Relapsed or Refractory B-Cell Malignancies",
-    "status": "RECRUITING",
-    "phase": "PHASE1",
-    "startDate": "2025-03-31",
-    "completionDate": "2028-12",
-    "sponsor": "Exscientia AI Ltd., a wholly owned subsidiary of Recursion Pharmaceuticals, Inc.",
-    "conditions": [
-      "Relapsed or Refractory B-cell Malignancies",
-      "Chronic Lymphocytic Leukemia/Small Lymphocytic Lymphoma (CLL/SLL)",
-      "Follicular Lymphoma (FL)"
-    ],
-    "interventions": [
-      "EXS73565"
-    ],
-    "lastUpdated": "2026-08-13",
-    "enrollment": 85
-  },
-  {
-    "nctId": "NCT05985655",
-    "title": "Study to Assess GTAEXS617 in Participants With Advanced Solid Tumors",
-    "status": "RECRUITING",
-    "phase": "PHASE1, PHASE2",
-    "startDate": "2023-07-06",
-    "completionDate": "2028-05",
-    "sponsor": "Exscientia AI Ltd., a wholly owned subsidiary of Recursion Pharmaceuticals, Inc.",
-    "conditions": [
-      "Head and Neck Squamous Cell Carcinoma (HNSCC)",
-      "Pancreatic Adenocarcinoma",
-      "Non-small Cell Lung Cancer (NSCLC)"
-    ],
-    "interventions": [
-      "GTAEXS617",
-      "SoC"
-    ],
-    "lastUpdated": "2026-08-13",
-    "enrollment": 230
-  },
-  {
-    "nctId": "NCT07517198",
-    "title": "Dose Determining Study of EXS74539 (REC-4539) in Participants With Select Solid Tumors",
-    "status": "RECRUITING",
-    "phase": "PHASE1",
-    "startDate": "2026-04-13",
-    "completionDate": "2029-03",
-    "sponsor": "Exscientia AI Ltd., a wholly owned subsidiary of Recursion Pharmaceuticals, Inc.",
-    "conditions": [
-      "Solid Tumor",
-      "Small Cell Lung Cancer (SCLC)",
-      "High Grade Neuroendocrine Cancer"
-    ],
-    "interventions": [
-      "EXS74539"
-    ],
-    "lastUpdated": "2026-06-10",
-    "enrollment": 40
-  },
-  {
-    "nctId": "NCT05552755",
-    "title": "Evaluate REC-4881 in Participants With Familial Adenomatous Polyposis (FAP)",
-    "status": "RECRUITING",
-    "phase": "PHASE1, PHASE2",
-    "startDate": "2023-07-10",
-    "completionDate": "2027-09",
-    "sponsor": "Recursion Pharmaceuticals Inc.",
-    "conditions": [
-      "Familial Adenomatous Polyposis"
-    ],
-    "interventions": [
-      "REC-4881",
-      "Placebo"
-    ],
-    "lastUpdated": "2026-06-05",
-    "enrollment": 67
-  },
-  {
-    "nctId": "NCT04981119",
-    "title": "Solid Tumor Analysis for HLA Loss of Heterozygosity (LOH) and Apheresis for CAR T- Cell Manufacturing",
-    "status": "RECRUITING",
-    "phase": "N/A",
-    "startDate": "2021-10-29",
-    "completionDate": "2029-04",
-    "sponsor": "A2 Biotherapeutics Inc.",
-    "conditions": [
-      "Solid Tumor, Adult",
-      "Colorectal Cancer",
-      "Non Small Cell Lung Cancer"
-    ],
-    "interventions": [
-      "Apheresis",
-      "Next Generation Sequencing (NGS)",
-      "Long Range NGS HLA typing"
-    ],
-    "lastUpdated": "2026-09-25",
-    "enrollment": 500
-  },
-  {
-    "nctId": "NCT06163534",
-    "title": "A Longitudinal Multi-Omic Biomarker Profiling Study of Patients With Head & Neck Squamous Cell Carcinoma (HNSCC)",
-    "status": "RECRUITING",
-    "phase": "N/A",
-    "startDate": "2024-08-01",
-    "completionDate": "2028-03-01",
-    "sponsor": "Tempus AI",
-    "conditions": [
-      "Head and Neck Squamous Cell Carcinoma"
-    ],
-    "interventions": [],
-    "lastUpdated": "2026-09-03",
-    "enrollment": 500
-  },
-  {
-    "nctId": "NCT07211178",
-    "title": "Evaluating Minimal Residual Disease (MRD) Through Longitudinal Circulating Tumor DNA (ctDNA) Profiling in Breast Malignancies",
-    "status": "RECRUITING",
-    "phase": "N/A",
-    "startDate": "2025-10-27",
-    "completionDate": "2033-12",
-    "sponsor": "Tempus AI",
-    "conditions": [
-      "Breast Cancer",
-      "TNBC - Triple-Negative Breast Cancer",
-      "HR Positive/HER-2 Negative Breast Cancer"
-    ],
-    "interventions": [
-      "There are no interventions in this observational study."
-    ],
-    "lastUpdated": "2026-09-03",
-    "enrollment": 900
-  },
-  {
-    "nctId": "NCT06911632",
-    "title": "Multi-site Study of the Clinical Impact of an AI-assisted Approach to Referring Patients With Interstitial Lung Disease for Diagnostic Evaluation of Pulmonary Hypertension",
-    "status": "RECRUITING",
-    "phase": "NA",
-    "startDate": "2025-07-23",
-    "completionDate": "2028-07",
-    "sponsor": "Tempus AI",
-    "conditions": [
-      "Pulmonary Hypertension",
-      "Interstitial Lung Disease (ILD)"
-    ],
-    "interventions": [
-      "ECG-based AI Device - Results Returned to Investigator",
-      "Echocardiogram and Right Heart Catheterization",
-      "ECG-based AI Device - Results Not Returned to Investigator"
-    ],
-    "lastUpdated": "2026-09-02",
-    "enrollment": 900
-  },
-  {
-    "nctId": "NCT07154823",
-    "title": "A Longitudinal Multi-Center Molecular Biomarker Discovery Registry for Patients With Hematologic Malignancies",
-    "status": "RECRUITING",
-    "phase": "N/A",
-    "startDate": "2026-01-27",
-    "completionDate": "2035-11",
-    "sponsor": "Tempus AI",
-    "conditions": [
-      "Acute Myeloid Leukaemia (AML)",
-      "Follicular Lymphoma ( FL)"
-    ],
-    "interventions": [
-      "None - Observational Study"
-    ],
-    "lastUpdated": "2026-09-02",
-    "enrollment": 550
-  },
-  {
-    "nctId": "NCT06511505",
-    "title": "NOrthwestern Tempus AI-enaBLed Electrocardiography (NOTABLE) Trial",
-    "status": "RECRUITING",
-    "phase": "NA",
-    "startDate": "2024-09-16",
-    "completionDate": "2028-09",
-    "sponsor": "Northwestern University",
-    "conditions": [
-      "Atrial Fibrillation",
-      "Cardiovascular Diseases",
-      "Arrhythmia"
-    ],
-    "interventions": [
-      "Risk-Based Assessment for Cardiac Dysfunction"
-    ],
-    "lastUpdated": "2026-08-20",
-    "enrollment": 1000
-  },
-  {
-    "nctId": "NCT02152254",
-    "title": "Initiative for Molecular Profiling and Advanced Cancer Therapy (IMPACT II)",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "PHASE2",
-    "startDate": "2014-05-13",
-    "completionDate": "2030-12-31",
-    "sponsor": "M.D. Anderson Cancer Center",
-    "conditions": [
-      "Metastatic Malignant Neoplasm",
-      "Recurrent Malignant Neoplasm"
-    ],
-    "interventions": [
-      "Targeted Therapy Based on Molecular Profiling",
-      "Standard-of-Care Therapy"
-    ],
-    "lastUpdated": "2026-08-10",
-    "enrollment": 1362
-  },
-  {
-    "nctId": "NCT07756034",
-    "title": "Tempus Open Link for Individual Voices in Innovative Analytics Registry: Platform Protocol for Multimodal Real-World Evidence in Cancer",
-    "status": "RECRUITING",
-    "phase": "N/A",
-    "startDate": "2026-08",
-    "completionDate": "2031-07",
-    "sponsor": "Tempus AI",
-    "conditions": [
-      "Cancer",
-      "Solid Tumor Cancer",
-      "Pediatric Acute Myeloid Leukemia"
-    ],
-    "interventions": [],
-    "lastUpdated": "2026-08-10",
-    "enrollment": 1000
-  },
-  {
-    "nctId": "NCT07250646",
-    "title": "A Study of Rebecsinib for Patients With Relapsed/Refractory Secondary Acute Myeloid Leukemia or High Risk Myelofibrosis",
-    "status": "RECRUITING",
-    "phase": "PHASE1",
-    "startDate": "2026-05-21",
-    "completionDate": "2028-04",
-    "sponsor": "Aspera Biomedicines, Inc.",
-    "conditions": [
-      "Secondary AML",
-      "Myelofibrosis"
-    ],
-    "interventions": [
-      "rebecsinib"
-    ],
-    "lastUpdated": "2026-07-20",
-    "enrollment": 28
-  },
-  {
-    "nctId": "NCT05257551",
-    "title": "Tempus Small Cell Lung Cancer Observational Study (Sculptor)",
-    "status": "RECRUITING",
-    "phase": "N/A",
-    "startDate": "2022-07-13",
-    "completionDate": "2029-03",
-    "sponsor": "Tempus AI",
-    "conditions": [
-      "Small Cell Lung Cancer"
-    ],
-    "interventions": [
-      "Observation"
-    ],
-    "lastUpdated": "2026-06-15",
-    "enrollment": 200
-  },
-  {
-    "nctId": "NCT06051695",
-    "title": "A Study to Evaluate the Safety and Efficacy of Mesothelin-Targeting Logic-gated CAR T, in Participants With Solid Tumors That Express MSLN and Have Lost HLA-A*02 Expression",
-    "status": "RECRUITING",
-    "phase": "PHASE1, PHASE2",
-    "startDate": "2024-04-03",
-    "completionDate": "2029-06",
-    "sponsor": "A2 Biotherapeutics Inc.",
-    "conditions": [
-      "Solid Tumor, Adult",
-      "Colorectal Cancer",
-      "NSCLC"
-    ],
-    "interventions": [
-      "A2B694",
-      "A2B543",
-      "xT CDx with HLA-LOH Assay"
-    ],
-    "lastUpdated": "2026-06-12",
-    "enrollment": 474
-  },
-  {
-    "nctId": "NCT06207032",
-    "title": "TEMPUS ARIES: A Biobank Registry Platform Study in Oncology",
-    "status": "RECRUITING",
-    "phase": "N/A",
-    "startDate": "2024-06-26",
-    "completionDate": "2029-06-01",
-    "sponsor": "Tempus AI",
-    "conditions": [
-      "Cancer"
-    ],
-    "interventions": [],
-    "lastUpdated": "2026-02-24",
-    "enrollment": 500
-  },
-  {
-    "nctId": "NCT05236114",
-    "title": "GEMINI-NSCLC: NSCLC Biomarker Study",
-    "status": "RECRUITING",
-    "phase": "N/A",
-    "startDate": "2022-06-22",
-    "completionDate": "2029-06",
-    "sponsor": "Tempus AI",
-    "conditions": [
-      "Non-Small Cell Lung Cancer"
-    ],
-    "interventions": [
-      "Observation"
-    ],
-    "lastUpdated": "2026-02-05",
-    "enrollment": 1200
-  },
-  {
-    "nctId": "NCT06997458",
-    "title": "Liquid BiOpsy, Lung and Colon Cancer in AndaluciA",
-    "status": "ENROLLING_BY_INVITATION",
-    "phase": "N/A",
-    "startDate": "2024-08-01",
-    "completionDate": "2026-07-30",
-    "sponsor": "Fundaci\u00f3n P\u00fablica Andaluza para la Investigaci\u00f3n Biom\u00e9dica Andaluc\u00eda Oriental",
-    "conditions": [
-      "Non Small Cell Lung Cancer (NSCLC)",
-      "Colorectal Cancer (CRC)"
-    ],
-    "interventions": [
-      "xF Tempus assay"
-    ],
-    "lastUpdated": "2025-05-30",
-    "enrollment": 500
-  },
-  {
-    "nctId": "NCT04881019",
-    "title": "PRediction Of Glycemic RESponse Study",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "N/A",
-    "startDate": "2021-06-08",
-    "completionDate": "2025-12-31",
-    "sponsor": "Scripps Translational Science Institute",
-    "conditions": [
-      "Glycemic Response"
-    ],
-    "interventions": [
-      "Continuous glucose monitoring"
-    ],
-    "lastUpdated": "2025-05-21",
-    "enrollment": 1070
-  },
-  {
-    "nctId": "NCT05234177",
-    "title": "Tempus CRC Surveillance Study: A ctDNA Biomarker Profiling Study of Patients With CRC Using NGS Assays",
-    "status": "RECRUITING",
-    "phase": "N/A",
-    "startDate": "2022-06-21",
-    "completionDate": "2029-02",
-    "sponsor": "Tempus AI",
-    "conditions": [
-      "Colorectal Cancer"
-    ],
-    "interventions": [
-      "Observation"
-    ],
-    "lastUpdated": "2025-05-06",
-    "enrollment": 300
-  },
-  {
-    "nctId": "NCT05179824",
-    "title": "Tempus Priority Study: A Pan-tumor Observational Study",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "N/A",
-    "startDate": "2020-10-19",
-    "completionDate": "2030-10-19",
-    "sponsor": "Tempus AI",
-    "conditions": [
-      "Breast Cancer",
-      "Prostate Cancer",
-      "Bladder Cancer"
-    ],
-    "interventions": [
-      "Observation"
-    ],
-    "lastUpdated": "2025-05-06",
-    "enrollment": 1000
-  },
-  {
-    "nctId": "NCT06193252",
-    "title": "Slow-SPEED-NL: Slowing Parkinson's Early Through Exercise Dosage-Netherlands",
-    "status": "RECRUITING",
-    "phase": "NA",
-    "startDate": "2024-01-15",
-    "completionDate": "2028-12-01",
-    "sponsor": "Radboud University Medical Center",
-    "conditions": [
-      "Parkinson Disease",
-      "Prodromal Stage",
-      "Neurodegenerative Diseases"
-    ],
-    "interventions": [
-      "Increase of physical activity volume and intensity with the use of a motivational smartphone application"
-    ],
-    "lastUpdated": "2026-08-27",
-    "enrollment": 110
-  },
-  {
-    "nctId": "NCT06993142",
-    "title": "Slow-SPEED: Slowing Parkinson's Early Through Exercise Dosage",
-    "status": "RECRUITING",
-    "phase": "NA",
-    "startDate": "2025-09-01",
-    "completionDate": "2029-06-30",
-    "sponsor": "Radboud University Medical Center",
-    "conditions": [
-      "Parkinson Disease",
-      "Prodromal Stage",
-      "Neurodegenerative Diseases"
-    ],
-    "interventions": [
-      "Increase of physical activity volume and intensity with the use of a motivational smartphone application"
-    ],
-    "lastUpdated": "2026-08-27",
-    "enrollment": 600
-  },
-  {
-    "nctId": "NCT07646054",
-    "title": "Digital Lifestyle Coaching for Alzheimer's Disease Prevention in APOE4 Carriers",
-    "status": "NOT_YET_RECRUITING",
-    "phase": "NA",
-    "startDate": "2026-07-06",
-    "completionDate": "2028-12-31",
-    "sponsor": "Scripps Translational Science Institute",
-    "conditions": [
-      "Mild Cognitive Impairment (MCI)",
-      "Alzheimer Disease (AD)"
-    ],
-    "interventions": [
-      "Education"
-    ],
-    "lastUpdated": "2026-06-12",
-    "enrollment": 1200
-  },
-  {
-    "nctId": "NCT04446351",
-    "title": "Study of the Safety and Effectiveness of GSK6097608 in Participants With Advanced Solid Tumors",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "PHASE1",
-    "startDate": "2020-06-25",
-    "completionDate": "2026-12-31",
-    "sponsor": "GlaxoSmithKline",
-    "conditions": [
-      "Neoplasms"
-    ],
-    "interventions": [
-      "GSK6097608",
-      "Dostarlimab",
-      "Cobolimab"
-    ],
-    "lastUpdated": "2025-10-27",
-    "enrollment": 107
-  },
-  {
-    "nctId": "NCT05199272",
-    "title": "A Phase 1/2a Study of 23ME-00610 in Patients With Advanced Solid Malignancies",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "PHASE1, PHASE2",
-    "startDate": "2021-12-29",
-    "completionDate": "2025-03",
-    "sponsor": "23andMe, Inc.",
-    "conditions": [
-      "Solid Tumor",
-      "Clear Cell Renal Cell Carcinoma",
-      "Epithelial Ovarian Cancer"
-    ],
-    "interventions": [
-      "23ME-00610"
-    ],
-    "lastUpdated": "2024-11-15",
-    "enrollment": 141
-  },
-  {
-    "nctId": "NCT06589310",
-    "title": "Falcon Real World Evidence Registry",
-    "status": "RECRUITING",
-    "phase": "N/A",
-    "startDate": "2024-08-01",
-    "completionDate": "2031-01",
-    "sponsor": "Exact Sciences Corporation",
-    "conditions": [
-      "Cancer"
-    ],
-    "interventions": [
-      "Exact Sciences Multicancer Early Detection (MCED) Test"
-    ],
-    "lastUpdated": "2026-09-11",
-    "enrollment": 25000
-  },
-  {
-    "nctId": "NCT07544680",
-    "title": "Endometrial Cancer Vaginal Fluid Specimen Collection Study",
-    "status": "RECRUITING",
-    "phase": "N/A",
-    "startDate": "2026-03-10",
-    "completionDate": "2028-04-24",
-    "sponsor": "Exact Sciences Corporation",
-    "conditions": [
-      "Abnormal Uterine Bleeding (AUB)",
-      "Endometrial Cancer",
-      "Atypical Endometrial Hyperplasia"
-    ],
-    "interventions": [],
-    "lastUpdated": "2026-08-27",
-    "enrollment": 4200
-  },
-  {
-    "nctId": "NCT05410977",
-    "title": "Collecting Blood and Stool Samples to Detect Colorectal Cancer or Advanced Neoplasia in Lynch Syndrome Patients",
-    "status": "RECRUITING",
-    "phase": "N/A",
-    "startDate": "2022-03-30",
-    "completionDate": "2027-12-31",
-    "sponsor": "Mayo Clinic",
-    "conditions": [
-      "Colorectal Carcinoma",
-      "Lynch Syndrome"
-    ],
-    "interventions": [
-      "Biospecimen Collection",
-      "Electronic Health Record Review"
-    ],
-    "lastUpdated": "2026-08-18",
-    "enrollment": 950
-  },
-  {
-    "nctId": "NCT05634889",
-    "title": "The T-REX Trial: Tailored Regional External Beam Radiotherapy in Clinically Node-negative Breast Cancer Patients With 1-2 Sentinel Node Macrometastases.",
-    "status": "RECRUITING",
-    "phase": "NA",
-    "startDate": "2023-03-17",
-    "completionDate": "2033-12-31",
-    "sponsor": "Region Skane",
-    "conditions": [
-      "Breast Cancer"
-    ],
-    "interventions": [
-      "De-escalation"
-    ],
-    "lastUpdated": "2026-05-11",
-    "enrollment": 1350
-  },
-  {
-    "nctId": "NCT06401421",
-    "title": "EXActDNA-003 / NSABP B-64: Study of Molecular Residual Disease Detection in Breast Cancer (MRD)",
-    "status": "RECRUITING",
-    "phase": "N/A",
-    "startDate": "2024-06-07",
-    "completionDate": "2030-04",
-    "sponsor": "Exact Sciences Corporation",
-    "conditions": [
-      "Breast Cancer"
-    ],
-    "interventions": [
-      "ctDNA MRD test"
-    ],
-    "lastUpdated": "2026-01-20",
-    "enrollment": 1800
-  },
-  {
-    "nctId": "NCT05210283",
-    "title": "CORRECT Study of Minimal Residual Disease Detection in Colorectal Cancer",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "N/A",
-    "startDate": "2021-12-15",
-    "completionDate": "2027-05-15",
-    "sponsor": "Exact Sciences Corporation",
-    "conditions": [
-      "Colorectal Cancer"
-    ],
-    "interventions": [
-      "MRD"
-    ],
-    "lastUpdated": "2026-01-12",
-    "enrollment": 1017
-  },
-  {
-    "nctId": "NCT05064553",
-    "title": "ALTUS: Performance of a Multi- Target Hepatocellular Carcinoma (HCC) Test in Subjects With Increased Risk",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "N/A",
-    "startDate": "2021-07-26",
-    "completionDate": "2026-12",
-    "sponsor": "Exact Sciences Corporation",
-    "conditions": [
-      "Hepatocellular Carcinoma",
-      "Hepatocellular Cancer",
-      "Hepatitis B"
-    ],
-    "interventions": [
-      "Study CT/MRI Imaging",
-      "Standard of Care CT/MRI Imaging",
-      "Oncoguard\u2122 Liver Test"
-    ],
-    "lastUpdated": "2025-10-15",
-    "enrollment": 2990
-  },
-  {
-    "nctId": "NCT04124406",
-    "title": "Voyage: Real-World Impact of the Multi-target Stool DNA Test on CRC Screening and Mortality",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "N/A",
-    "startDate": "2019-10-18",
-    "completionDate": "2025-12",
-    "sponsor": "Exact Sciences Corporation",
-    "conditions": [
-      "Colon Cancer"
-    ],
-    "interventions": [
-      "Cologuard"
-    ],
-    "lastUpdated": "2025-10-03",
-    "enrollment": 150000
-  },
-  {
-    "nctId": "NCT06398743",
-    "title": "First CORRECT Study of Minimal Residual Disease (MRD) Detection in Colorectal Cancer",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "N/A",
-    "startDate": "2023-06-20",
-    "completionDate": "2027-12",
-    "sponsor": "Exact Sciences Corporation",
-    "conditions": [
-      "Colorectal Cancer"
-    ],
-    "interventions": [
-      "MRD"
-    ],
-    "lastUpdated": "2025-07-24",
-    "enrollment": 416
-  },
-  {
-    "nctId": "NCT06693622",
-    "title": "Patient Preferences for Barrett's Esophagus and Esophageal Cancer Screening Tests",
-    "status": "RECRUITING",
-    "phase": "N/A",
-    "startDate": "2024-11-01",
-    "completionDate": "2029-03-01",
-    "sponsor": "University of Colorado, Denver",
-    "conditions": [
-      "Gastro Esophageal Reflux Disease",
-      "Barrett Esophagus"
-    ],
-    "interventions": [
-      "Patient survey"
-    ],
-    "lastUpdated": "2024-11-18",
-    "enrollment": 556
-  },
-  {
-    "nctId": "NCT05990179",
-    "title": "Genomic Uniformed-Screening Against Rare Disease In All Newborns",
-    "status": "RECRUITING",
-    "phase": "NA",
-    "startDate": "2022-09-06",
-    "completionDate": "2029-09",
-    "sponsor": "Columbia University",
-    "conditions": [
-      "Early Onset Genetic Conditions With Near Complete Penetrance"
-    ],
-    "interventions": [
-      "Genome sequencing-based newborn screening"
-    ],
-    "lastUpdated": "2026-09-21",
-    "enrollment": 100000
-  },
-  {
-    "nctId": "NCT04535193",
-    "title": "Open-Label Study of 18F-mFBG for Imaging Myocardial Sympathetic Innervation",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "PHASE1, PHASE2",
-    "startDate": "2021-11-05",
-    "completionDate": "2026-08-30",
-    "sponsor": "Innervate Radiopharmaceuticals LLC (Formerly: Illumina Radiopharmaceuticals LLC)",
-    "conditions": [
-      "Cardiovascular Diseases"
-    ],
-    "interventions": [
-      "18F-mFBG for intravenous administration"
-    ],
-    "lastUpdated": "2026-07-02",
-    "enrollment": 10
-  },
-  {
-    "nctId": "NCT07176286",
-    "title": "18F-mFBG Cardiac Uptake With Lewy Body Dementia",
-    "status": "RECRUITING",
-    "phase": "PHASE2",
-    "startDate": "2026-04-30",
-    "completionDate": "2026-12-30",
-    "sponsor": "Innervate Radiopharmaceuticals LLC (Formerly: Illumina Radiopharmaceuticals LLC)",
-    "conditions": [
-      "Parkinson Disease (PD)",
-      "Lewy Body Dementia (LBD)"
-    ],
-    "interventions": [
-      "18F-MFBG"
-    ],
-    "lastUpdated": "2026-07-01",
-    "enrollment": 20
-  },
-  {
-    "nctId": "NCT06965621",
-    "title": "18F-mFBG Imaging for Myocardial Sympathetic Innervation",
-    "status": "RECRUITING",
-    "phase": "PHASE2",
-    "startDate": "2025-11-05",
-    "completionDate": "2026-12-30",
-    "sponsor": "Innervate Radiopharmaceuticals LLC (Formerly: Illumina Radiopharmaceuticals LLC)",
-    "conditions": [
-      "Heart Failure",
-      "Ischemic Cardiomyopathy",
-      "ICD Patients"
-    ],
-    "interventions": [
-      "18F-metaFluorobenzylguanidine",
-      "Rubidium-82"
-    ],
-    "lastUpdated": "2026-07-01",
-    "enrollment": 20
-  },
-  {
-    "nctId": "NCT03655223",
-    "title": "Early Check: Expanded Screening in Newborns",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "N/A",
-    "startDate": "2018-10-15",
-    "completionDate": "2026-12-31",
-    "sponsor": "RTI International",
-    "conditions": [
-      "Spinal Muscular Atrophy",
-      "Fragile X Syndrome",
-      "Fragile X - Premutation"
-    ],
-    "interventions": [
-      "Confirmatory Testing"
-    ],
-    "lastUpdated": "2026-07-01",
-    "enrollment": 30000
-  },
-  {
-    "nctId": "NCT06549218",
-    "title": "Genetic Newborn Screening for Rare Diseases Within the Screen4Care Project",
-    "status": "RECRUITING",
-    "phase": "NA",
-    "startDate": "2024-12-03",
-    "completionDate": "2026-12",
-    "sponsor": "University Hospital Freiburg",
-    "conditions": [
-      "Newborn Screening"
-    ],
-    "interventions": [
-      "newborn genetic screening and whole genome sequencing"
-    ],
-    "lastUpdated": "2026-05-04",
-    "enrollment": 20000
-  },
-  {
-    "nctId": "NCT07201038",
-    "title": "Ultrafast Whole Genome Sequencing for Childhood Cancer",
-    "status": "RECRUITING",
-    "phase": "N/A",
-    "startDate": "2022-10-19",
-    "completionDate": "2028-10-17",
-    "sponsor": "University of Cambridge",
-    "conditions": [
-      "Cancer Childhood"
-    ],
-    "interventions": [],
-    "lastUpdated": "2026-03-17",
-    "enrollment": 50
-  },
-  {
-    "nctId": "NCT05858268",
-    "title": "NeuralNET Cerebral Palsy Pilot Study",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "N/A",
-    "startDate": "2023-04-14",
-    "completionDate": "2026-01-31",
-    "sponsor": "University of Cambridge",
-    "conditions": [
-      "Cerebral Palsy"
-    ],
-    "interventions": [
-      "Whole-genome sequencing"
-    ],
-    "lastUpdated": "2025-03-30",
-    "enrollment": 66
-  },
-  {
-    "nctId": "NCT05046444",
-    "title": "Solving Riddles Through Sequencing",
-    "status": "RECRUITING",
-    "phase": "N/A",
-    "startDate": "2022-01-19",
-    "completionDate": "2026-10-01",
-    "sponsor": "Munich Leukemia Laboratory",
-    "conditions": [
-      "Leukemia",
-      "Hematologic Malignancy",
-      "Rare Diseases"
-    ],
-    "interventions": [
-      "Next Generation Sequencing"
-    ],
-    "lastUpdated": "2024-12-17",
-    "enrollment": 100
-  },
-  {
-    "nctId": "NCT05175651",
-    "title": "Prospective Electronic Polygenic Risk Study - Second Phase",
-    "status": "NOT_YET_RECRUITING",
-    "phase": "NA",
-    "startDate": "2023-06",
-    "completionDate": "2027-01-15",
-    "sponsor": "Scripps Translational Science Institute",
-    "conditions": [
-      "Coronary Artery Disease",
-      "Glaucoma"
-    ],
-    "interventions": [
-      "Genetic risk assessment"
-    ],
-    "lastUpdated": "2022-11-07",
-    "enrollment": 10000
-  },
-  {
-    "nctId": "NCT05611632",
-    "title": "Does Screening With the Galleri Test in the NHS Reduce the Likelihood of a Late-stage Cancer Diagnosis in an Asymptomatic Population? A Randomised Clinical Trial",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "NA",
-    "startDate": "2021-08-31",
-    "completionDate": "2031-01",
-    "sponsor": "GRAIL, Inc.",
-    "conditions": [
-      "Cancer"
-    ],
-    "interventions": [
-      "Multi-cancer early detection test (Galleri test)"
-    ],
-    "lastUpdated": "2026-07-10",
-    "enrollment": 142318
-  },
-  {
-    "nctId": "NCT05673018",
-    "title": "Galleri\u00ae in the Medicare Population.",
-    "status": "RECRUITING",
-    "phase": "NA",
-    "startDate": "2024-07-12",
-    "completionDate": "2030-09",
-    "sponsor": "GRAIL, Inc.",
-    "conditions": [
-      "Cancer"
-    ],
-    "interventions": [
-      "Multi-Cancer Early Detection Test (Galleri\u00ae)"
-    ],
-    "lastUpdated": "2026-05-22",
-    "enrollment": 50000
-  },
-  {
-    "nctId": "NCT05155605",
-    "title": "PATHFINDER 2: A Multi-Cancer Early Detection Study",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "NA",
-    "startDate": "2021-12-08",
-    "completionDate": "2028-04-30",
-    "sponsor": "GRAIL, Inc.",
-    "conditions": [
-      "Early Detection of Cancer",
-      "Cancer"
-    ],
-    "interventions": [
-      "Multi-Cancer Early Detection Test"
-    ],
-    "lastUpdated": "2026-05-14",
-    "enrollment": 35883
-  },
-  {
-    "nctId": "NCT05205967",
-    "title": "REFLECTION: A Clinical Practice Learning Program for Galleri\u00ae",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "N/A",
-    "startDate": "2021-08-23",
-    "completionDate": "2026-10-30",
-    "sponsor": "GRAIL, Inc.",
-    "conditions": [
-      "Early Detection of Cancer",
-      "Cancer"
-    ],
-    "interventions": [
-      "MCED",
-      "SOC"
-    ],
-    "lastUpdated": "2025-11-26",
-    "enrollment": 14633
-  },
-  {
-    "nctId": "NCT03934866",
-    "title": "The SUMMIT Study: A Cancer Screening Study",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "N/A",
-    "startDate": "2019-04-08",
-    "completionDate": "2030-08",
-    "sponsor": "University College, London",
-    "conditions": [
-      "Cancer",
-      "Lung Cancer"
-    ],
-    "interventions": [
-      "Low Dose CT scan"
-    ],
-    "lastUpdated": "2024-12-05",
-    "enrollment": 13035
-  },
-  {
-    "nctId": "NCT06603259",
-    "title": "The Galleri\u00ae Community Research Program",
-    "status": "ENROLLING_BY_INVITATION",
-    "phase": "N/A",
-    "startDate": "2024-08-19",
-    "completionDate": "2025-12",
-    "sponsor": "GRAIL, Inc.",
-    "conditions": [
-      "Data Collection"
-    ],
-    "interventions": [],
-    "lastUpdated": "2024-09-19",
-    "enrollment": 250
-  },
-  {
-    "nctId": "NCT05059444",
-    "title": "ORACLE: Observation of ResiduAl Cancer With Liquid Biopsy Evaluation",
-    "status": "RECRUITING",
-    "phase": "N/A",
-    "startDate": "2021-09-07",
-    "completionDate": "2030-08",
-    "sponsor": "Guardant Health, Inc.",
-    "conditions": [
-      "Bladder Carcinoma",
-      "Ureter Carcinoma",
-      "Renal Pelvis Carcinoma"
-    ],
-    "interventions": [
-      "Guardant Reveal"
-    ],
-    "lastUpdated": "2026-09-14",
-    "enrollment": 2285
-  },
-  {
-    "nctId": "NCT05935384",
-    "title": "SIBYL: obServation of Therapy Response With lIquid BiopsY evaLuation",
-    "status": "RECRUITING",
-    "phase": "N/A",
-    "startDate": "2023-10-25",
-    "completionDate": "2030-12-30",
-    "sponsor": "Guardant Health, Inc.",
-    "conditions": [
-      "Non-small Cell Lung Cancer",
-      "Colorectal Cancer",
-      "Breast Cancer"
-    ],
-    "interventions": [
-      "Guardant360"
-    ],
-    "lastUpdated": "2026-09-11",
-    "enrollment": 470
-  },
-  {
-    "nctId": "NCT04410796",
-    "title": "Osimertinib Alone or With Chemotherapy for EGFR-Mutant Lung Cancers",
-    "status": "RECRUITING",
-    "phase": "PHASE2",
-    "startDate": "2020-05-28",
-    "completionDate": "2027-05",
-    "sponsor": "Memorial Sloan Kettering Cancer Center",
-    "conditions": [
-      "Metastatic Non-small Cell Lung Cancer"
-    ],
-    "interventions": [
-      "Osimertinib",
-      "Carboplatin",
-      "Pemetrexed"
-    ],
-    "lastUpdated": "2026-09-11",
-    "enrollment": 571
-  },
-  {
-    "nctId": "NCT07802626",
-    "title": "Adding Capivasertib to Standard Treatment in HR Positive, HER2 Negative Metastatic Breast Cancer Based on ctDNA Testing",
-    "status": "NOT_YET_RECRUITING",
-    "phase": "PHASE3",
-    "startDate": "2026-10-30",
-    "completionDate": "2035-10-30",
-    "sponsor": "SWOG Cancer Research Network",
-    "conditions": [
-      "HR Positive/HER-2 Negative Breast Cancer"
-    ],
-    "interventions": [
-      "NSAI + CDK4/6i",
-      "NSAI + CDK4/6i + Capivasertib",
-      "Fulvestrant + CDK4/6i + Capivasertib"
-    ],
-    "lastUpdated": "2026-09-03",
-    "enrollment": 1084
-  },
-  {
-    "nctId": "NCT06880055",
-    "title": "Shield Post-Approval Study Protocol",
-    "status": "RECRUITING",
-    "phase": "N/A",
-    "startDate": "2025-07-14",
-    "completionDate": "2030-12-01",
-    "sponsor": "Guardant Health, Inc.",
-    "conditions": [
-      "Colo-rectal Cancer"
-    ],
-    "interventions": [
-      "Shield Blood Test for colo-rectal cancer Screening"
-    ],
-    "lastUpdated": "2026-08-07",
-    "enrollment": 3375
-  },
-  {
-    "nctId": "NCT07004413",
-    "title": "Continuous or Intermittent Cetuximab Plus FOLFIRI as First-line Treatment in RAS/BRAF Wild-type mCRC Patients",
-    "status": "NOT_YET_RECRUITING",
-    "phase": "PHASE3",
-    "startDate": "2026-10-01",
-    "completionDate": "2031-10-01",
-    "sponsor": "Charite University, Berlin, Germany",
-    "conditions": [
-      "Colorectal Cancer Metastatic"
-    ],
-    "interventions": [
-      "FOLFIRI+cetuximab",
-      "Guardant360 ctDNA assay"
-    ],
-    "lastUpdated": "2026-07-29",
-    "enrollment": 267
-  },
-  {
-    "nctId": "NCT07436637",
-    "title": "Guardant Shield Colorectal Cancer Screening",
-    "status": "RECRUITING",
-    "phase": "NA",
-    "startDate": "2026-07-22",
-    "completionDate": "2027-04-01",
-    "sponsor": "University of Miami",
-    "conditions": [
-      "Colorectal Cancer"
-    ],
-    "interventions": [
-      "Screening Reminder",
-      "Blood Sample Collection"
-    ],
-    "lastUpdated": "2026-07-27",
-    "enrollment": 500
-  },
-  {
-    "nctId": "NCT05117840",
-    "title": "Screening for High Frequency Malignant Disease",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "N/A",
-    "startDate": "2022-01-13",
-    "completionDate": "2026-12-31",
-    "sponsor": "Guardant Health, Inc.",
-    "conditions": [
-      "Lung Cancer"
-    ],
-    "interventions": [
-      "Low-dose CT scan"
-    ],
-    "lastUpdated": "2026-07-06",
-    "enrollment": 12000
-  },
-  {
-    "nctId": "NCT03774758",
-    "title": "Biomarkers for Risk Stratification in Lung Cancer",
-    "status": "RECRUITING",
-    "phase": "N/A",
-    "startDate": "2017-12-17",
-    "completionDate": "2030-12-31",
-    "sponsor": "University of California, San Francisco",
-    "conditions": [
-      "Nodule Solitary Pulmonary",
-      "Non-small Cell Lung Cancer"
-    ],
-    "interventions": [
-      "Guardant Health ct-DNA LUNAR assay"
-    ],
-    "lastUpdated": "2026-06-04",
-    "enrollment": 590
-  },
-  {
-    "nctId": "NCT07620535",
-    "title": "Decision Counseling and Follow-up for Shield+ Patients",
-    "status": "NOT_YET_RECRUITING",
-    "phase": "N/A",
-    "startDate": "2026-06",
-    "completionDate": "2028-06",
-    "sponsor": "Guardant Health, Inc.",
-    "conditions": [
-      "Colo-rectal Cancer"
-    ],
-    "interventions": [
-      "Decision Counseling Session"
-    ],
-    "lastUpdated": "2026-06-02",
-    "enrollment": 350
-  },
-  {
-    "nctId": "NCT04136002",
-    "title": "Evaluation of the ctDNA LUNAR Test in an Average Patient Screening Episode",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "N/A",
-    "startDate": "2019-10-08",
-    "completionDate": "2027-08-05",
-    "sponsor": "Guardant Health, Inc.",
-    "conditions": [
-      "Colorectal Cancer"
-    ],
-    "interventions": [],
-    "lastUpdated": "2026-05-14",
-    "enrollment": 44467
-  },
-  {
-    "nctId": "NCT04497285",
-    "title": "Real World Study Using Comprehensive Genomic Data on the Next Treatment Decision Making in Metastatic Breast Cancer",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "N/A",
-    "startDate": "2020-10-20",
-    "completionDate": "2026-11-30",
-    "sponsor": "SOLTI Breast Cancer Research Group",
-    "conditions": [
-      "Metastatic Breast Cancer"
-    ],
-    "interventions": [
-      "blood sample collection and collection of tumor tissue block"
-    ],
-    "lastUpdated": "2025-08-06",
-    "enrollment": 600
-  },
-  {
-    "nctId": "NCT05885009",
-    "title": "Feasibility and Impact of Liquid Biopsy Genomic Profiling on Treatment Patients With Metastatic Prostate Cancer in Spain (SOLTI-2102)",
-    "status": "RECRUITING",
-    "phase": "N/A",
-    "startDate": "2023-03-28",
-    "completionDate": "2028-03-28",
-    "sponsor": "SOLTI Breast Cancer Research Group",
-    "conditions": [
-      "Metastatic Prostate Cancer"
-    ],
-    "interventions": [
-      "Liquid Biopsy",
-      "Archival Tumor DNA sequencing"
-    ],
-    "lastUpdated": "2025-08-06",
-    "enrollment": 240
-  },
-  {
-    "nctId": "NCT07052305",
-    "title": "NT-I7 (Efineptakin Alfa), a Long-acting Human IL-7, Post-Axicabtagene Ciloleucel or Post-Lisocabtagene Maraleucel in Subjects With Relapsed/Refractory Large B-cell Lymphoma",
-    "status": "RECRUITING",
-    "phase": "PHASE1",
-    "startDate": "2026-03-12",
-    "completionDate": "2028-08-31",
-    "sponsor": "Washington University School of Medicine",
-    "conditions": [
-      "Large B-cell Lymphoma"
-    ],
-    "interventions": [
-      "NT-I7",
-      "CAR T-cell therapy"
-    ],
-    "lastUpdated": "2026-09-29",
-    "enrollment": 24
-  },
-  {
-    "nctId": "NCT05539729",
-    "title": "Vancomycin Study in Multiple Sclerosis (MS)",
-    "status": "RECRUITING",
-    "phase": "PHASE1",
-    "startDate": "2023-01-31",
-    "completionDate": "2028-12",
-    "sponsor": "Icahn School of Medicine at Mount Sinai",
-    "conditions": [
-      "Multiple Sclerosis"
-    ],
-    "interventions": [
-      "Vancomycin",
-      "Placebo"
-    ],
-    "lastUpdated": "2026-09-28",
-    "enrollment": 12
-  },
-  {
-    "nctId": "NCT07286955",
-    "title": "SAFEGUARD Level Up Study",
-    "status": "RECRUITING",
-    "phase": "NA",
-    "startDate": "2025-12-10",
-    "completionDate": "2027-12",
-    "sponsor": "Uniformed Services University of the Health Sciences",
-    "conditions": [
-      "Risk Reduction Behavior",
-      "Suicide Prevention",
-      "Risky Behavior"
-    ],
-    "interventions": [
-      "Level Up"
-    ],
-    "lastUpdated": "2026-09-25",
-    "enrollment": 5000
-  },
-  {
-    "nctId": "NCT00745355",
-    "title": "Quality of Life in Patients With Bladder Cancer",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "N/A",
-    "startDate": "2008-08",
-    "completionDate": "2027-08",
-    "sponsor": "Memorial Sloan Kettering Cancer Center",
-    "conditions": [
-      "Bladder Cancer"
-    ],
-    "interventions": [
-      "Quality Of Life questionnaires"
-    ],
-    "lastUpdated": "2026-09-25",
-    "enrollment": 550
-  },
-  {
-    "nctId": "NCT07483320",
-    "title": "Extracorporeal Shockwave Therapy and Platelet-Rich Plasma for Midportion Achilles Tendinopathy",
-    "status": "NOT_YET_RECRUITING",
-    "phase": "NA",
-    "startDate": "2026-10-15",
-    "completionDate": "2028-09-30",
-    "sponsor": "Spaulding Rehabilitation Hospital",
-    "conditions": [
-      "Achilles Injuries Tendon",
-      "Achilles Tendinopathy (AT)",
-      "Achilles Tendinitis, Left Leg"
-    ],
-    "interventions": [
-      "Platelet Rich Plasma",
-      "Extracorporeal Shockwave Therapy",
-      "Sham PRP"
-    ],
-    "lastUpdated": "2026-09-25",
-    "enrollment": 100
-  },
-  {
-    "nctId": "NCT05044039",
-    "title": "Duvelisib Following Chimeric Antigen Receptor T-Cell Therapy",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "PHASE1",
-    "startDate": "2022-02-28",
-    "completionDate": "2030-05-22",
-    "sponsor": "Washington University School of Medicine",
-    "conditions": [
-      "Non-Hodgkin Lymphoma",
-      "Acute Lymphocytic Leukemia"
-    ],
-    "interventions": [
-      "Duvelisib",
-      "CAR T-cells"
-    ],
-    "lastUpdated": "2026-09-24",
-    "enrollment": 42
-  },
-  {
-    "nctId": "NCT07840079",
-    "title": "Creative Art Teletherapy for Veterans With PTSD",
-    "status": "NOT_YET_RECRUITING",
-    "phase": "NA",
-    "startDate": "2026-10-01",
-    "completionDate": "2030-09-30",
-    "sponsor": "VA Office of Research and Development",
-    "conditions": [
-      "Post-Traumatic Stress Disorder F03.950.750.500 D013313"
-    ],
-    "interventions": [
-      "Art-therapy Remote Treatment for Veterans Experiencing Trauma"
-    ],
-    "lastUpdated": "2026-09-24",
-    "enrollment": 84
-  },
-  {
-    "nctId": "NCT04966481",
-    "title": "Palbociclib and Cetuximab Versus Cetuximab Monotherapy for Patients With CDKN2A-altered, HPV-unrelated Head and Neck Squamous Cell Carcinoma Who Experienced Disease Progression on a PD-1/L1 Inhibitor",
-    "status": "RECRUITING",
-    "phase": "PHASE3",
-    "startDate": "2022-04-06",
-    "completionDate": "2029-02-28",
-    "sponsor": "Washington University School of Medicine",
-    "conditions": [
-      "HPV-unrelated Head and Neck Squamous Cell Carcinoma"
-    ],
-    "interventions": [
-      "Palbociclib",
-      "Cetuximab"
-    ],
-    "lastUpdated": "2026-09-22",
-    "enrollment": 81
-  },
-  {
-    "nctId": "NCT02782546",
-    "title": "Cytokine Induced Memory-like NK Cell Adoptive Therapy After Haploidentical Donor Hematopoietic Cell Transplantation",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "PHASE2",
-    "startDate": "2017-01-30",
-    "completionDate": "2028-02-13",
-    "sponsor": "Washington University School of Medicine",
-    "conditions": [
-      "Acute Myeloid Leukemia"
-    ],
-    "interventions": [
-      "Graft cell infusion",
-      "Tacrolimus",
-      "Mycophenolate mofetil"
-    ],
-    "lastUpdated": "2026-09-21",
-    "enrollment": 60
-  },
-  {
-    "nctId": "NCT06745882",
-    "title": "Prospective Trial Assessing Real World Outcomes Response to Pembro in Black Patients w/ NSCLC",
-    "status": "RECRUITING",
-    "phase": "PHASE2",
-    "startDate": "2025-06-13",
-    "completionDate": "2030-01",
-    "sponsor": "H. Lee Moffitt Cancer Center and Research Institute",
-    "conditions": [
-      "Non-small Cell Lung Cancer"
-    ],
-    "interventions": [
-      "Cisplatin",
-      "Carboplatin",
-      "Pemetrexed"
-    ],
-    "lastUpdated": "2026-09-21",
-    "enrollment": 318
-  },
-  {
-    "nctId": "NCT07830251",
-    "title": "AI-Assisted Versus Independent Heart Sound Screening for Congenital Heart Disease in Children",
-    "status": "NOT_YET_RECRUITING",
-    "phase": "NA",
-    "startDate": "2026-09-14",
-    "completionDate": "2027-12-31",
-    "sponsor": "Kun Sun",
-    "conditions": [
-      "Congenital Heart Disease (CHD)",
-      "Artifical Intelligence",
-      "Screening"
-    ],
-    "interventions": [
-      "AI-Assisted Cardiac Auscultation"
-    ],
-    "lastUpdated": "2026-09-21",
-    "enrollment": 10000
-  },
-  {
-    "nctId": "NCT06578637",
-    "title": "Investigation of \u03b2-hydroxybutyrate Supplementation as Chemoprevention in Familial Adenomatous Polyposis",
-    "status": "ENROLLING_BY_INVITATION",
-    "phase": "NA",
-    "startDate": "2024-09-20",
-    "completionDate": "2027-10",
-    "sponsor": "Abramson Cancer Center at Penn Medicine",
-    "conditions": [
-      "FAP",
-      "Familial Adenomatous Polyposis"
-    ],
-    "interventions": [
-      "R-1,3-Butanediol (10G-A)",
-      "R-1,3-Butanediol (20G-A)",
-      "R-1,3-Butanediol (30G-A)"
-    ],
-    "lastUpdated": "2026-09-16",
-    "enrollment": 20
-  },
-  {
-    "nctId": "NCT06339190",
-    "title": "Neurofilament Light Chain And Voice Acoustic Analyses In Dementia Diagnosis",
-    "status": "RECRUITING",
-    "phase": "N/A",
-    "startDate": "2021-08-01",
-    "completionDate": "2027-12",
-    "sponsor": "Monash University",
-    "conditions": [
-      "Neurodegenerative Diseases",
-      "Dementia"
-    ],
-    "interventions": [
-      "Venepuncture"
-    ],
-    "lastUpdated": "2025-05-30",
-    "enrollment": 1000
-  },
-  {
-    "nctId": "NCT04985266",
-    "title": "A Trial of Early Detection of Molecular Relapse With Circulating Tumour DNA Tracking and Treatment With Palbociclib Plus Fulvestrant Versus Standard Endocrine Therapy in Patients With ER Positive HER2 Negative Breast Cancer",
-    "status": "RECRUITING",
-    "phase": "PHASE2",
-    "startDate": "2022-03-30",
-    "completionDate": "2030-09-01",
-    "sponsor": "Royal Marsden NHS Foundation Trust",
-    "conditions": [
-      "ER+ Breast Cancer",
-      "HER2-negative Breast Cancer"
-    ],
-    "interventions": [
-      "Palbociclib 125Mg Tab",
-      "Fulvestrant injection",
-      "Tamoxifen"
-    ],
-    "lastUpdated": "2024-12-05",
-    "enrollment": 1100
-  },
-  {
-    "nctId": "NCT05219734",
-    "title": "MRD Assay Evaluates Recurrence and Response Via a Tumor Informed Assessment",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "N/A",
-    "startDate": "2021-11-29",
-    "completionDate": "2026-12",
-    "sponsor": "Invitae Corporation",
-    "conditions": [
-      "Cancer",
-      "Solid Tumor",
-      "Non Small Cell Lung Cancer"
-    ],
-    "interventions": [
-      "Personalized Cancer Monitoring (PCM)"
-    ],
-    "lastUpdated": "2024-03-12",
-    "enrollment": 400
-  },
-  {
-    "nctId": "NCT06043921",
-    "title": "Multicenter Study of Circulating Tumor DNA in Patients With Pancreatic Cancer Using a Personalized Panel",
-    "status": "RECRUITING",
-    "phase": "N/A",
-    "startDate": "2022-11-01",
-    "completionDate": "2026-12",
-    "sponsor": "Invitae Corporation",
-    "conditions": [
-      "Pancreatic Cancer"
-    ],
-    "interventions": [
-      "No intervention"
-    ],
-    "lastUpdated": "2023-09-21",
-    "enrollment": 150
-  },
-  {
-    "nctId": "NCT04207931",
-    "title": "Treatment Results for Patients With Central Centrifugal Cicatricial Alopecia (CCCA): a Multicenter Prospective Study",
-    "status": "RECRUITING",
-    "phase": "PHASE4",
-    "startDate": "2018-04-30",
-    "completionDate": "2027-03",
-    "sponsor": "Wake Forest University Health Sciences",
-    "conditions": [
-      "Central Centrifugal Cicatricial Alopecia (CCCA)"
-    ],
-    "interventions": [
-      "Topical steroid class I-II",
-      "Triamcinolone Acetonide",
-      "Doxycyline"
-    ],
-    "lastUpdated": "2026-03-31",
-    "enrollment": 250
-  },
-  {
-    "nctId": "NCT06122077",
-    "title": "Clinical Validation of Freenome Multiomics Blood Test for Lung Cancer Screening",
-    "status": "RECRUITING",
-    "phase": "N/A",
-    "startDate": "2023-11-28",
-    "completionDate": "2027-06-15",
-    "sponsor": "Freenome Holdings Inc.",
-    "conditions": [
-      "Lung Cancer Diagnosis"
-    ],
-    "interventions": [
-      "blood draw"
-    ],
-    "lastUpdated": "2025-08-05",
-    "enrollment": 20000
-  },
-  {
-    "nctId": "NCT06252675",
-    "title": "Glofitamab With Pirtobrutinib for Relapsed or Refractory Mantle Cell Lymphoma",
-    "status": "RECRUITING",
-    "phase": "PHASE2",
-    "startDate": "2024-06-11",
-    "completionDate": "2028-07-31",
-    "sponsor": "University of California, San Francisco",
-    "conditions": [
-      "Mantle Cell Lymphoma"
-    ],
-    "interventions": [
-      "Obinutuzumab",
-      "Glofitamab",
-      "Pirtobrutinib"
-    ],
-    "lastUpdated": "2026-09-28",
-    "enrollment": 30
-  },
-  {
-    "nctId": "NCT04419519",
-    "title": "Assessing Minimal Residual Disease by Next- Generation Sequencing to Minimize Exposure in People With CLL or SLL Who Have Been Treated With Venetoclax",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "PHASE2",
-    "startDate": "2020-05-13",
-    "completionDate": "2027-05",
-    "sponsor": "Memorial Sloan Kettering Cancer Center",
-    "conditions": [
-      "Chronic Lymphocytic Leukemia (CLL)",
-      "Small Lymphocytic Lymphoma (SLL)"
-    ],
-    "interventions": [
-      "Venetoclax monotherapy",
-      "Venetoclax with anti CD20 monoclonal antibody"
-    ],
-    "lastUpdated": "2026-07-10",
-    "enrollment": 81
-  },
-  {
-    "nctId": "NCT05271630",
-    "title": "Multiple Myeloma Outcomes Based on Maintenance Therapy Post Autologous Stem Cell Transplant",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "N/A",
-    "startDate": "2022-04-20",
-    "completionDate": "2026-12",
-    "sponsor": "H. Lee Moffitt Cancer Center and Research Institute",
-    "conditions": [
-      "Multiple Myeloma"
-    ],
-    "interventions": [
-      "Autologous Stem Cell Transplant",
-      "Immunomodulatory Agent",
-      "Proteasome Inhibitor"
-    ],
-    "lastUpdated": "2026-03-02",
-    "enrollment": 69
-  },
-  {
-    "nctId": "NCT06828991",
-    "title": "A Study to Evaluate the Impact of Mosunetuzumab Consolidation for Older Patients With Diffuse Large B-cell Lymphoma (DLBCL) Who Have Detectable Amounts of ctDNA (Circulating Tumor DNA) at the End of Treatment With Pola-R-mini-CHP",
-    "status": "RECRUITING",
-    "phase": "PHASE2",
-    "startDate": "2025-09-04",
-    "completionDate": "2030-04",
-    "sponsor": "Danielle Wallace",
-    "conditions": [
-      "Diffuse Large B-Cell Lymphoma (DLBCL)"
-    ],
-    "interventions": [
-      "Mosunetuzumab",
-      "ClonoSEQ"
-    ],
-    "lastUpdated": "2025-10-20",
-    "enrollment": 40
-  },
-  {
-    "nctId": "NCT06557330",
-    "title": "MRD Guided De-intensification of Bendamustine/Rituximab for Indolent Non-Hodgkin Lymphoma",
-    "status": "NOT_YET_RECRUITING",
-    "phase": "PHASE2",
-    "startDate": "2025-06",
-    "completionDate": "2028-03-30",
-    "sponsor": "Fox Chase Cancer Center",
-    "conditions": [
-      "Lymphoma",
-      "Indolent Non-hodgkin Lymphoma"
-    ],
-    "interventions": [
-      "Bendamustine",
-      "Rituximab"
-    ],
-    "lastUpdated": "2025-01-06",
-    "enrollment": 24
-  },
-  {
-    "nctId": "NCT05255354",
-    "title": "Optimizing ctDNA-based MRD Assessment in DLBCL, MCL, and FL Patients Undergoing CAR Therapy",
-    "status": "RECRUITING",
-    "phase": "N/A",
-    "startDate": "2022-06-01",
-    "completionDate": "2026-12-31",
-    "sponsor": "Adaptive Biotechnologies",
-    "conditions": [
-      "Follicular Lymphoma",
-      "Diffuse Large B Cell Lymphoma",
-      "Mantle Cell Lymphoma"
-    ],
-    "interventions": [
-      "ClonoSEQ"
-    ],
-    "lastUpdated": "2024-08-22",
-    "enrollment": 300
-  },
-  {
-    "nctId": "NCT06934382",
-    "title": "Anti-CD7 CAR-T Cells in Relapsed/Refractory T-Cell Acute Lymphoblastic Leukemia or Lymphoma",
-    "status": "RECRUITING",
-    "phase": "PHASE1",
-    "startDate": "2025-04-29",
-    "completionDate": "2031-05-30",
-    "sponsor": "Stephan Grupp MD PhD",
-    "conditions": [
-      "T-Cell Acute Lymphoblastic Leukemia/Lymphoma"
-    ],
-    "interventions": [
-      "Allogeneic anti-CD7 CAR-T cells (BEAM-201)"
-    ],
-    "lastUpdated": "2026-07-07",
-    "enrollment": 33
-  },
-  {
-    "nctId": "NCT06389877",
-    "title": "A Study to Evaluate the Safety and Efficacy of BEAM-302 in Adult Patients With Alpha-1 Antitrypsin Deficiency (AATD)",
-    "status": "RECRUITING",
-    "phase": "PHASE1, PHASE2",
-    "startDate": "2024-06-19",
-    "completionDate": "2030-05",
-    "sponsor": "Beam Therapeutics Inc.",
-    "conditions": [
-      "Alpha 1-Antitrypsin Deficiency"
-    ],
-    "interventions": [
-      "BEAM-302"
-    ],
-    "lastUpdated": "2026-03-20",
-    "enrollment": 106
-  },
-  {
-    "nctId": "NCT07373639",
-    "title": "A Long-term Follow-up Study in Patients Who Received BEAM-101",
-    "status": "RECRUITING",
-    "phase": "N/A",
-    "startDate": "2025-12-15",
-    "completionDate": "2043-02-12",
-    "sponsor": "Beam Therapeutics Inc.",
-    "conditions": [
-      "Hemoglobinopathy",
-      "Sickle Cell Disease"
-    ],
-    "interventions": [
-      "Long-Term Follow-up Study of patients who received BEAM-101"
-    ],
-    "lastUpdated": "2026-01-28",
-    "enrollment": 50
-  },
-  {
-    "nctId": "NCT07304791",
-    "title": "This is a Phase 1, Randomized, Single-blind, Placebo-controlled Study to Assess the Safety, Pharmacokinetics (PK), and Pharmacodynamics (PD) of BEAM-103 in Healthy Subjects",
-    "status": "RECRUITING",
-    "phase": "PHASE1",
-    "startDate": "2025-10-27",
-    "completionDate": "2026-05-29",
-    "sponsor": "Beam Therapeutics Inc.",
-    "conditions": [
-      "Healthy Subjects",
-      "Healthy Participant Study"
-    ],
-    "interventions": [
-      "BEAM-103",
-      "Placebo Comparator"
-    ],
-    "lastUpdated": "2025-12-26",
-    "enrollment": 30
-  },
-  {
-    "nctId": "NCT05456880",
-    "title": "BEACON: A Study Evaluating the Safety and Efficacy of BEAM-101 in Patients With Severe Sickle Cell Disease",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "PHASE1, PHASE2",
-    "startDate": "2022-08-30",
-    "completionDate": "2028-02",
-    "sponsor": "Beam Therapeutics Inc.",
-    "conditions": [
-      "Sickle Cell Disease"
-    ],
-    "interventions": [
-      "BEAM-101"
-    ],
-    "lastUpdated": "2025-12-16",
-    "enrollment": 15
-  },
-  {
-    "nctId": "NCT06735755",
-    "title": "A Phase 1/2, Dose-Exploration Study to Evaluate the Safety and Efficacy of BEAM-301 in Patients With Glycogen Storage Disease Type Ia (GSDIa)",
-    "status": "RECRUITING",
-    "phase": "PHASE1, PHASE2",
-    "startDate": "2024-12-06",
-    "completionDate": "2027-12-30",
-    "sponsor": "Beam Therapeutics Inc.",
-    "conditions": [
-      "Glycogen Storage Disease Type Ia"
-    ],
-    "interventions": [
-      "BEAM-301: Single dose of BEAM-301 administered by IV"
-    ],
-    "lastUpdated": "2025-12-15",
-    "enrollment": 36
-  },
-  {
-    "nctId": "NCT06071377",
-    "title": "Achieving Understanding of the Natural History of Sickle Cell Trait (AUNT)",
-    "status": "RECRUITING",
-    "phase": "N/A",
-    "startDate": "2023-04-01",
-    "completionDate": "2027-02",
-    "sponsor": "National Alliance for Sickle Cell Centers",
-    "conditions": [
-      "Sickle Cell Trait"
-    ],
-    "interventions": [
-      "Biologic Specimen Collection"
-    ],
-    "lastUpdated": "2025-11-06",
-    "enrollment": 1000
-  },
-  {
-    "nctId": "NCT05885464",
-    "title": "A Study Evaluating the Safety and Efficacy of BEAM-201 in Relapsed/Refractory T-Cell Acute Lymphoblastic Leukemia (T-ALL) or T-Cell Lymphoblastic Lymphoma (T-LL)",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "PHASE1, PHASE2",
-    "startDate": "2023-05-25",
-    "completionDate": "2026-12",
-    "sponsor": "Beam Therapeutics Inc.",
-    "conditions": [
-      "Lymphoblastic Lymphoma",
-      "T-Cell Lymphoblastic Leukemia/Lymphoma",
-      "Lymphoblastic Leukemia"
-    ],
-    "interventions": [
-      "BEAM-201"
-    ],
-    "lastUpdated": "2025-01-13",
-    "enrollment": 5
-  },
-  {
-    "nctId": "NCT07748403",
-    "title": "A Study of the Safety and Efficacy of Prime Editing (PM577) in Participants With Wilson Disease (WD)",
-    "status": "RECRUITING",
-    "phase": "PHASE1, PHASE2",
-    "startDate": "2026-09",
-    "completionDate": "2028-12",
-    "sponsor": "Prime Medicine, Inc.",
-    "conditions": [
-      "Wilson Disease",
-      "Wilson's Disease",
-      "Wilsons Disease"
-    ],
-    "interventions": [
-      "PM577a"
-    ],
-    "lastUpdated": "2026-09-15",
-    "enrollment": 42
-  },
-  {
-    "nctId": "NCT07226622",
-    "title": "Prescreening Study to Identify Potential Wilson Disease Participants for Gene-Editing Clinical Trial",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "N/A",
-    "startDate": "2025-12-29",
-    "completionDate": "2027-12",
-    "sponsor": "Prime Medicine, Inc.",
-    "conditions": [
-      "Wilson Disease"
-    ],
-    "interventions": [],
-    "lastUpdated": "2026-05-12",
-    "enrollment": 30
-  },
-  {
-    "nctId": "NCT06559176",
-    "title": "A Study of the Safety and Efficacy of Prime Editing (PM359) in Participants With p47phox Autosomal Recessive Chronic Granulomatous Disease (CGD )",
-    "status": "ENROLLING_BY_INVITATION",
-    "phase": "PHASE1, PHASE2",
-    "startDate": "2024-10-17",
-    "completionDate": "2030-02",
-    "sponsor": "Prime Medicine, Inc.",
-    "conditions": [
-      "Chronic Granulomatous Disease",
-      "Granulomatous Disease, Chronic"
-    ],
-    "interventions": [
-      "PM359"
-    ],
-    "lastUpdated": "2026-04-06",
-    "enrollment": 12
-  },
-  {
-    "nctId": "NCT05120830",
-    "title": "NTLA-2002 in Adults With Hereditary Angioedema (HAE)",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "PHASE1, PHASE2",
-    "startDate": "2021-12-10",
-    "completionDate": "2027-05-31",
-    "sponsor": "Intellia Therapeutics",
-    "conditions": [
-      "Hereditary Angioedema"
-    ],
-    "interventions": [
-      "Biological NTLA-2002",
-      "Normal Saline IV Administration"
-    ],
-    "lastUpdated": "2026-09-25",
-    "enrollment": 37
-  },
-  {
-    "nctId": "NCT06379789",
-    "title": "A Study to Investigate the Safety and Effectiveness of a Coagulation Factor IX Gene Insertion Therapy (REGV131-LNP1265) in Pediatric, Adolescent and Adult Participants With Hemophilia B",
-    "status": "RECRUITING",
-    "phase": "PHASE1, PHASE2",
-    "startDate": "2024-09-11",
-    "completionDate": "2047-08-14",
-    "sponsor": "Regeneron Pharmaceuticals",
-    "conditions": [
-      "Hemophilia B"
-    ],
-    "interventions": [
-      "REGV131",
-      "LNP1265"
-    ],
-    "lastUpdated": "2026-09-11",
-    "enrollment": 130
-  },
-  {
-    "nctId": "NCT05697861",
-    "title": "Long-Term Follow-Up (LTFU) of Subjects Dosed With NTLA-2001",
-    "status": "ENROLLING_BY_INVITATION",
-    "phase": "N/A",
-    "startDate": "2023-07-10",
-    "completionDate": "2038-03",
-    "sponsor": "Intellia Therapeutics",
-    "conditions": [
-      "Transthyretin-Related (ATTR) Familial Amyloid Polyneuropathy",
-      "Transthyretin-Related (ATTR) Familial Amyloid Cardiomyopathy",
-      "Wild-Type Transthyretin Cardiac Amyloidosis"
-    ],
-    "interventions": [],
-    "lastUpdated": "2026-08-03",
-    "enrollment": 72
-  },
-  {
-    "nctId": "NCT06634420",
-    "title": "HAELO: A Phase 3 Study to Evaluate NTLA-2002 in Participants With Hereditary Angioedema (HAE)",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "PHASE3",
-    "startDate": "2025-01-15",
-    "completionDate": "2027-09",
-    "sponsor": "Intellia Therapeutics",
-    "conditions": [
-      "Hereditary Angioedema"
-    ],
-    "interventions": [
-      "NTLA-2002",
-      "Normal Saline IV Administration"
-    ],
-    "lastUpdated": "2026-07-29",
-    "enrollment": 80
-  },
-  {
-    "nctId": "NCT06672237",
-    "title": "A Phase 3 Study of NTLA-2001 in ATTRv-PN",
-    "status": "RECRUITING",
-    "phase": "PHASE3",
-    "startDate": "2024-11-22",
-    "completionDate": "2028-08",
-    "sponsor": "Intellia Therapeutics",
-    "conditions": [
-      "Neuromuscular Disease",
-      "Neuromuscular Diseases (NMD)",
-      "Neurodegenerative Disease"
-    ],
-    "interventions": [
-      "nexiguran ziclumeran",
-      "Normal Saline as Placebo"
-    ],
-    "lastUpdated": "2026-04-16",
-    "enrollment": 60
-  },
-  {
-    "nctId": "NCT06128629",
-    "title": "MAGNITUDE: A Phase 3 Study of NTLA-2001 in Participants With Transthyretin Amyloidosis With Cardiomyopathy (ATTR-CM)",
-    "status": "RECRUITING",
-    "phase": "PHASE3",
-    "startDate": "2023-12-13",
-    "completionDate": "2028-04",
-    "sponsor": "Intellia Therapeutics",
-    "conditions": [
-      "Transthyretin Amyloidosis (ATTR) With Cardiomyopathy"
-    ],
-    "interventions": [
-      "NTLA-2001",
-      "Placebo"
-    ],
-    "lastUpdated": "2026-03-27",
-    "enrollment": 1200
-  },
-  {
-    "nctId": "NCT06262399",
-    "title": "Long-Term Follow-Up (LTFU) of Subjects Treated With NTLA 2002",
-    "status": "ENROLLING_BY_INVITATION",
-    "phase": "N/A",
-    "startDate": "2024-04-12",
-    "completionDate": "2040-04",
-    "sponsor": "Intellia Therapeutics",
-    "conditions": [
-      "Hereditary Angioedema"
-    ],
-    "interventions": [],
-    "lastUpdated": "2025-11-28",
-    "enrollment": 100
-  },
-  {
-    "nctId": "NCT06363760",
-    "title": "A Long-Term Follow-Up Study of Participants With Sickle Cell Disease or Transfusion Dependent \u03b2-Thalassemia Who Received EDIT-301",
-    "status": "ENROLLING_BY_INVITATION",
-    "phase": "N/A",
-    "startDate": "2024-06-17",
-    "completionDate": "2040-08",
-    "sponsor": "Editas Medicine, Inc.",
-    "conditions": [
-      "Sickle Cell Disease",
-      "Transfusion-dependent Beta-Thalassemia",
-      "Hemoglobinopathies"
-    ],
-    "interventions": [
-      "Safety and efficacy assessments"
-    ],
-    "lastUpdated": "2025-04-02",
-    "enrollment": 54
-  },
-  {
-    "nctId": "NCT05444894",
-    "title": "EDIT-301 for Autologous Hematopoietic Stem Cell Transplant (HSCT) in Participants With Transfusion-Dependent Beta Thalassemia (TDT)",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "PHASE1, PHASE2",
-    "startDate": "2022-04-29",
-    "completionDate": "2025-12",
-    "sponsor": "Editas Medicine, Inc.",
-    "conditions": [
-      "Transfusion Dependent Beta Thalassemia",
-      "Hemoglobinopathies",
-      "Thalassemia Major"
-    ],
-    "interventions": [
-      "EDIT-301"
-    ],
-    "lastUpdated": "2025-04-02",
-    "enrollment": 9
-  },
-  {
-    "nctId": "NCT04853576",
-    "title": "A Study Evaluating the Safety and Efficacy of EDIT-301 in Participants With Severe Sickle Cell Disease (RUBY)",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "PHASE1, PHASE2",
-    "startDate": "2021-05-04",
-    "completionDate": "2025-08",
-    "sponsor": "Editas Medicine, Inc.",
-    "conditions": [
-      "Sickle Cell Disease",
-      "Hemoglobinopathies"
-    ],
-    "interventions": [
-      "EDIT-301"
-    ],
-    "lastUpdated": "2025-01-31",
-    "enrollment": 45
-  },
-  {
-    "nctId": "NCT06208878",
-    "title": "A Long-term Follow-up Study of Subjects Who Received CRISPR CAR T Cellular Therapies",
-    "status": "ENROLLING_BY_INVITATION",
-    "phase": "N/A",
-    "startDate": "2023-11-22",
-    "completionDate": "2038-08",
-    "sponsor": "CRISPR Therapeutics AG",
-    "conditions": [
-      "Hematologic Malignancy",
-      "Solid Malignancy"
-    ],
-    "interventions": [
-      "Non Interventional"
-    ],
-    "lastUpdated": "2026-09-24",
-    "enrollment": 70
-  },
-  {
-    "nctId": "NCT07549698",
-    "title": "Safety and Preliminary Efficacy of CTX112 in Adult Participants With Relapsed/Refractory Hematologic Autoimmune Disease",
-    "status": "RECRUITING",
-    "phase": "PHASE1, PHASE2",
-    "startDate": "2026-07-17",
-    "completionDate": "2033-12",
-    "sponsor": "CRISPR Therapeutics AG",
-    "conditions": [
-      "Warm Autoimmune Hemolytic Anemia (WAIHA)",
-      "ITP - Immune Thrombocytopenia",
-      "Warm Autoimmune Hemolytic Anemia"
-    ],
-    "interventions": [
-      "CTX112"
-    ],
-    "lastUpdated": "2026-09-22",
-    "enrollment": 60
-  },
-  {
-    "nctId": "NCT07491172",
-    "title": "A Safety and Tolerability Trial Evaluating CTX310 in Participants With Refractory Dyslipidemias",
-    "status": "RECRUITING",
-    "phase": "PHASE1",
-    "startDate": "2024-06-21",
-    "completionDate": "2028-06",
-    "sponsor": "CRISPR Therapeutics AG",
-    "conditions": [
-      "Cardiovascular",
-      "Metabolic Disease",
-      "Dyslipidemias"
-    ],
-    "interventions": [
-      "CTX310"
-    ],
-    "lastUpdated": "2026-09-18",
-    "enrollment": 90
-  },
-  {
-    "nctId": "NCT07804004",
-    "title": "A Safety and Efficacy Study Evaluating CTX112 in Subjects With Refractory Neurologic Autoimmune Disease",
-    "status": "NOT_YET_RECRUITING",
-    "phase": "PHASE1, PHASE2",
-    "startDate": "2026-09-15",
-    "completionDate": "2029-12-30",
-    "sponsor": "CRISPR Therapeutics",
-    "conditions": [
-      "Progressive Multiple Sclerosis (PMS)",
-      "Neuromyelitis Optica",
-      "Myelin Oligodendrocyte Glycoprotein Antibody-associated Disease"
-    ],
-    "interventions": [
-      "CTX112"
-    ],
-    "lastUpdated": "2026-09-09",
-    "enrollment": 220
-  },
-  {
-    "nctId": "NCT06925542",
-    "title": "A Safety and Efficacy Study Evaluating CTX112 in Adult Subjects With Refractory Autoimmune Disease",
-    "status": "RECRUITING",
-    "phase": "PHASE1",
-    "startDate": "2025-03-10",
-    "completionDate": "2031-12-31",
-    "sponsor": "CRISPR Therapeutics",
-    "conditions": [
-      "SLE (Systemic Lupus)",
-      "Lupus Erythematosus, Systemic",
-      "Lupus Nephritis"
-    ],
-    "interventions": [
-      "CTX112"
-    ],
-    "lastUpdated": "2026-08-28",
-    "enrollment": 80
-  },
-  {
-    "nctId": "NCT07758634",
-    "title": "A Trial Evaluating Safety, Tolerability and Efficacy of CTX340 in Participants With Hypertension",
-    "status": "RECRUITING",
-    "phase": "PHASE1, PHASE2",
-    "startDate": "2026-08-08",
-    "completionDate": "2029-07-01",
-    "sponsor": "CRISPR Therapeutics AG",
-    "conditions": [
-      "Hypertension"
-    ],
-    "interventions": [
-      "CTX340",
-      "Placebo"
-    ],
-    "lastUpdated": "2026-08-11",
-    "enrollment": 69
-  },
-  {
-    "nctId": "NCT04208529",
-    "title": "A Long-term Follow-up Study in Participants Who Received CTX001",
-    "status": "ENROLLING_BY_INVITATION",
-    "phase": "PHASE3",
-    "startDate": "2021-01-20",
-    "completionDate": "2039-09-30",
-    "sponsor": "Vertex Pharmaceuticals Incorporated",
-    "conditions": [
-      "Beta-Thalassemia",
-      "Thalassemia",
-      "Sickle Cell Disease"
-    ],
-    "interventions": [
-      "CTX001"
-    ],
-    "lastUpdated": "2026-08-11",
-    "enrollment": 160
-  },
-  {
-    "nctId": "NCT05356195",
-    "title": "Evaluation of Safety and Efficacy of CTX001 in Pediatric Participants With Transfusion-Dependent \u03b2-Thalassemia (TDT)",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "PHASE3",
-    "startDate": "2022-05-03",
-    "completionDate": "2027-11-14",
-    "sponsor": "Vertex Pharmaceuticals Incorporated",
-    "conditions": [
-      "Beta-Thalassemia",
-      "Thalassemia",
-      "Genetic Diseases, Inborn"
-    ],
-    "interventions": [
-      "CTX001"
-    ],
-    "lastUpdated": "2026-07-01",
-    "enrollment": 16
-  },
-  {
-    "nctId": "NCT05329649",
-    "title": "Evaluation of Safety and Efficacy of CTX001 in Pediatric Participants With Severe Sickle Cell Disease (SCD)",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "PHASE3",
-    "startDate": "2022-05-02",
-    "completionDate": "2027-06-06",
-    "sponsor": "Vertex Pharmaceuticals Incorporated",
-    "conditions": [
-      "Sickle Cell Disease",
-      "Hydroxyurea Failure",
-      "Hydroxyurea Intolerance"
-    ],
-    "interventions": [
-      "CTX001"
-    ],
-    "lastUpdated": "2026-07-01",
-    "enrollment": 13
-  },
-  {
-    "nctId": "NCT05643742",
-    "title": "A Safety and Efficacy Study Evaluating CTX112 in Subjects With Relapsed or Refractory B-Cell Malignancies",
-    "status": "RECRUITING",
-    "phase": "PHASE1, PHASE2",
-    "startDate": "2023-03-10",
-    "completionDate": "2030-02",
-    "sponsor": "CRISPR Therapeutics AG",
-    "conditions": [
-      "B-cell Lymphoma",
-      "Non-Hodgkin Lymphoma",
-      "B-cell Malignancy"
-    ],
-    "interventions": [
-      "CTX112"
-    ],
-    "lastUpdated": "2025-11-14",
-    "enrollment": 120
-  },
-  {
-    "nctId": "NCT07836010",
-    "title": "Suzetrigine Added to Multimodal Analgesia for Women Undergoing Minimally Invasive Hysterectomy",
-    "status": "NOT_YET_RECRUITING",
-    "phase": "PHASE4",
-    "startDate": "2026-11",
-    "completionDate": "2028-02",
-    "sponsor": "Duke University",
-    "conditions": [
-      "Postoperative Pain"
-    ],
-    "interventions": [
-      "Suzetrigine"
-    ],
-    "lastUpdated": "2026-09-23",
-    "enrollment": 123
-  },
-  {
-    "nctId": "NCT07437105",
-    "title": "Dose Escalation Study Evaluating the Safety and Pharmacokinetics of VX-272 in Healthy Participants",
-    "status": "RECRUITING",
-    "phase": "PHASE1",
-    "startDate": "2026-02-25",
-    "completionDate": "2027-06-26",
-    "sponsor": "Vertex Pharmaceuticals Incorporated",
-    "conditions": [
-      "Cystic Fibrosis"
-    ],
-    "interventions": [
-      "VX-272",
-      "Placebo",
-      "Tezacaftor"
-    ],
-    "lastUpdated": "2026-09-23",
-    "enrollment": 160
-  },
-  {
-    "nctId": "NCT07283770",
-    "title": "Dose Escalation Study Evaluating the Safety and Pharmacokinetics of VX-581 in Healthy Participants",
-    "status": "RECRUITING",
-    "phase": "PHASE1",
-    "startDate": "2025-12-09",
-    "completionDate": "2026-11-19",
-    "sponsor": "Vertex Pharmaceuticals Incorporated",
-    "conditions": [
-      "Cystic Fibrosis"
-    ],
-    "interventions": [
-      "VX-581",
-      "Placebo",
-      "D-IVA"
-    ],
-    "lastUpdated": "2026-09-21",
-    "enrollment": 136
-  },
-  {
-    "nctId": "NCT05312879",
-    "title": "Phase 2/3 Adaptive Study of VX-147 in Adult and Pediatric Participants With APOL1-Mediated Proteinuric Kidney Disease",
-    "status": "RECRUITING",
-    "phase": "PHASE2, PHASE3",
-    "startDate": "2022-03-30",
-    "completionDate": "2030-05-07",
-    "sponsor": "Vertex Pharmaceuticals Incorporated",
-    "conditions": [
-      "Proteinuric Kidney Disease"
-    ],
-    "interventions": [
-      "VX-147",
-      "Placebo"
-    ],
-    "lastUpdated": "2026-09-21",
-    "enrollment": 466
-  },
-  {
-    "nctId": "NCT07161037",
-    "title": "Phase 2a Study of VX-407 in Participants With ADPKD Who Have a Subset of PKD1 Gene Variants (AGLOW)",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "PHASE2",
-    "startDate": "2025-11-19",
-    "completionDate": "2027-12-31",
-    "sponsor": "Vertex Pharmaceuticals Incorporated",
-    "conditions": [
-      "Autosomal Dominant Polycystic Kidney Disease (ADPKD)"
-    ],
-    "interventions": [
-      "VX-407"
-    ],
-    "lastUpdated": "2026-09-21",
-    "enrollment": 26
-  },
-  {
-    "nctId": "NCT07654296",
-    "title": "Assessing Suzetrigine for Pain Reduction Following Ureteroscopic Surgery",
-    "status": "NOT_YET_RECRUITING",
-    "phase": "PHASE3",
-    "startDate": "2026-10-01",
-    "completionDate": "2027-03-31",
-    "sponsor": "Brigham and Women's Hospital",
-    "conditions": [
-      "Opioid Consumption, Postoperative",
-      "Multimodal Analgesia",
-      "Ureteroscopy"
-    ],
-    "interventions": [
-      "multimodal analgesia regimen without suzetrigine",
-      "Suzetrigine"
-    ],
-    "lastUpdated": "2026-09-18",
-    "enrollment": 100
-  },
-  {
-    "nctId": "NCT07204275",
-    "title": "Evaluation of Efficacy, Safety, and Tolerability of Povetacicept in Participants With Primary Membranous Nephropathy (pMN)",
-    "status": "RECRUITING",
-    "phase": "PHASE2, PHASE3",
-    "startDate": "2025-09-30",
-    "completionDate": "2028-12-29",
-    "sponsor": "Vertex Pharmaceuticals Incorporated",
-    "conditions": [
-      "Primary Membranous Nephropathy"
-    ],
-    "interventions": [
-      "Povetacicept",
-      "Tacrolimus"
-    ],
-    "lastUpdated": "2026-09-18",
-    "enrollment": 176
-  },
-  {
-    "nctId": "NCT07463430",
-    "title": "Suzetrigine for Non-Mastectomy Breast Surgery",
-    "status": "ENROLLING_BY_INVITATION",
-    "phase": "PHASE4",
-    "startDate": "2026-04-14",
-    "completionDate": "2027-06-30",
-    "sponsor": "University of California, San Diego",
-    "conditions": [
-      "Pain, Acute Postoperative",
-      "Breast Disease"
-    ],
-    "interventions": [
-      "suzetrigine"
-    ],
-    "lastUpdated": "2026-09-16",
-    "enrollment": 120
-  },
-  {
-    "nctId": "NCT07501702",
-    "title": "A Phase 2 Study to Evaluate Povetacicept in Adults With Generalized Myasthenia Gravis",
-    "status": "RECRUITING",
-    "phase": "PHASE2",
-    "startDate": "2026-05-13",
-    "completionDate": "2029-03-02",
-    "sponsor": "Vertex Pharmaceuticals Incorporated",
-    "conditions": [
-      "Myasthenia Gravis, Generalized"
-    ],
-    "interventions": [
-      "Povetacicept",
-      "Placebo"
-    ],
-    "lastUpdated": "2026-09-11",
-    "enrollment": 30
-  },
-  {
-    "nctId": "NCT07813039",
-    "title": "A Phase 1 Relative Bioavailability Study of a VX-581 Tablet Formulation",
-    "status": "NOT_YET_RECRUITING",
-    "phase": "PHASE1",
-    "startDate": "2026-09-07",
-    "completionDate": "2026-10-27",
-    "sponsor": "Vertex Pharmaceuticals Incorporated",
-    "conditions": [
-      "Cystic Fibrosis"
-    ],
-    "interventions": [
-      "VX-581"
-    ],
-    "lastUpdated": "2026-09-10",
-    "enrollment": 16
-  },
-  {
-    "nctId": "NCT05331183",
-    "title": "Study to Evaluate Elexacaftor/Tezacaftor/Ivacaftor (ELX/TEZ/IVA) Long-term Safety and Efficacy in Subjects Without F508del",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "PHASE3",
-    "startDate": "2022-11-23",
-    "completionDate": "2027-04-06",
-    "sponsor": "Vertex Pharmaceuticals Incorporated",
-    "conditions": [
-      "Cystic Fibrosis"
-    ],
-    "interventions": [
-      "ELX/TEZ/IVA",
-      "IVA"
-    ],
-    "lastUpdated": "2026-09-10",
-    "enrollment": 297
-  },
-  {
-    "nctId": "NCT05791201",
-    "title": "A Safety, Tolerability, and Efficacy Study of VX-264 in Participants With Type 1 Diabetes",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "PHASE1, PHASE2",
-    "startDate": "2023-05-16",
-    "completionDate": "2027-03-12",
-    "sponsor": "Vertex Pharmaceuticals Incorporated",
-    "conditions": [
-      "Type 1 Diabetes"
-    ],
-    "interventions": [
-      "VX-264"
-    ],
-    "lastUpdated": "2026-09-10",
-    "enrollment": 7
-  },
-  {
-    "nctId": "NCT05444257",
-    "title": "A Study Evaluating the Long-term Safety and Efficacy of VX-121 Combination Therapy",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "PHASE3",
-    "startDate": "2022-11-08",
-    "completionDate": "2026-10-30",
-    "sponsor": "Vertex Pharmaceuticals Incorporated",
-    "conditions": [
-      "Cystic Fibrosis"
-    ],
-    "interventions": [
-      "VX-121/TEZ/D-IVA"
-    ],
-    "lastUpdated": "2026-09-10",
-    "enrollment": 822
-  },
-  {
-    "nctId": "NCT06747572",
-    "title": "Polycystic Kidney Disease 1 (PKD1) Gene Variant Groups in Autosomal Dominant Polycystic Kidney Disease",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "N/A",
-    "startDate": "2024-12-19",
-    "completionDate": "2026-12-31",
-    "sponsor": "Vertex Pharmaceuticals Incorporated",
-    "conditions": [
-      "Autosomal Dominant Polycystic Kidney Disease (ADPKD)"
-    ],
-    "interventions": [],
-    "lastUpdated": "2026-09-09",
-    "enrollment": 401
-  },
-  {
-    "nctId": "NCT07807995",
-    "title": "A Phase 3 Open-Label Study of Long-term Treatment With Povetacicept in Adults With Immunoglobulin A Nephropathy",
-    "status": "NOT_YET_RECRUITING",
-    "phase": "PHASE3",
-    "startDate": "2026-09-18",
-    "completionDate": "2029-12-28",
-    "sponsor": "Vertex Pharmaceuticals Incorporated",
-    "conditions": [
-      "Immunoglobulin A Nephropathy"
-    ],
-    "interventions": [
-      "Povetacicept"
-    ],
-    "lastUpdated": "2026-09-08",
-    "enrollment": 605
-  },
-  {
-    "nctId": "NCT05668741",
-    "title": "A Phase 1/2 Study of VX-522 in Participants With Cystic Fibrosis (CF)",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "PHASE1, PHASE2",
-    "startDate": "2023-02-27",
-    "completionDate": "2026-09-09",
-    "sponsor": "Vertex Pharmaceuticals Incorporated",
-    "conditions": [
-      "Cystic Fibrosis"
-    ],
-    "interventions": [
-      "VX-522 mRNA therapy",
-      "IVA"
-    ],
-    "lastUpdated": "2026-09-08",
-    "enrollment": 26
-  },
-  {
-    "nctId": "NCT07700225",
-    "title": "Establishing Biomarkers and Clinical Endpoints in Myotonic Dystrophy Type 1 (END-DM1) Extension",
-    "status": "RECRUITING",
-    "phase": "N/A",
-    "startDate": "2026-09",
-    "completionDate": "2032-12",
-    "sponsor": "Virginia Commonwealth University",
-    "conditions": [
-      "DM1",
-      "Myotonic Dystrophy",
-      "Myotonic Dystrophy 1"
-    ],
-    "interventions": [],
-    "lastUpdated": "2026-09-04",
-    "enrollment": 1000
-  },
-  {
-    "nctId": "NCT06696443",
-    "title": "Evaluation of the Long-term Safety and Effectiveness of Suzetrigine (SUZ) in Participants With Painful Diabetic Peripheral Neuropathy (DPN)",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "PHASE3",
-    "startDate": "2024-12-18",
-    "completionDate": "2027-01-25",
-    "sponsor": "Vertex Pharmaceuticals Incorporated",
-    "conditions": [
-      "Diabetic Peripheral Neuropathic Pain"
-    ],
-    "interventions": [
-      "Suzetrigine"
-    ],
-    "lastUpdated": "2026-09-03",
-    "enrollment": 455
-  },
-  {
-    "nctId": "NCT07798648",
-    "title": "A Study of COVID-19 Vaccine(s) in Children and Adults",
-    "status": "RECRUITING",
-    "phase": "PHASE3",
-    "startDate": "2026-08-31",
-    "completionDate": "2027-04-21",
-    "sponsor": "BioNTech SE",
-    "conditions": [
-      "COVID-19 Vaccines"
-    ],
-    "interventions": [
-      "BNT162b2",
-      "BNT162b2",
-      "BNT162b2"
-    ],
-    "lastUpdated": "2026-09-28",
-    "enrollment": 700
-  },
-  {
-    "nctId": "NCT07843940",
-    "title": "A Study to Test Obrixtamig in Combination With Pumitamig in People With Advanced Small Cell Lung Cancer (Dareon\u00ae-Rosetta35)",
-    "status": "NOT_YET_RECRUITING",
-    "phase": "PHASE1, PHASE2",
-    "startDate": "2026-09-24",
-    "completionDate": "2030-04-21",
-    "sponsor": "Boehringer Ingelheim",
-    "conditions": [
-      "Extensive-stage Small Cell Lung Carcinoma",
-      "Advanced Small Cell Lung Cancer"
-    ],
-    "interventions": [
-      "Obrixtamig",
-      "Pumitamig",
-      "Carboplatin"
-    ],
-    "lastUpdated": "2026-09-28",
-    "enrollment": 55
-  },
-  {
-    "nctId": "NCT06018337",
-    "title": "A Study of DB-1303/BNT323 vs Investigator's Choice Chemotherapy in HER2-Low, Hormone Receptor Positive Metastatic Breast Cancer (DYNASTY-Breast02)",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "PHASE3",
-    "startDate": "2024-01-18",
-    "completionDate": "2028-08",
-    "sponsor": "DualityBio Inc.",
-    "conditions": [
-      "Metastatic Breast Cancer"
-    ],
-    "interventions": [
-      "DB-1303/BNT323",
-      "Capecitabine",
-      "Paclitaxel"
-    ],
-    "lastUpdated": "2026-09-24",
-    "enrollment": 541
-  },
-  {
-    "nctId": "NCT07293351",
-    "title": "A Study to Evaluate the Safety, Tolerability, and Efficacy of Pumitamig Alone or in Combination With Other Agents in Participants With Advanced Renal Cell Carcinoma (RCC) (ROSETTA RCC-208)",
-    "status": "RECRUITING",
-    "phase": "PHASE1, PHASE2",
-    "startDate": "2026-03-26",
-    "completionDate": "2031-11-26",
-    "sponsor": "Bristol-Myers Squibb",
-    "conditions": [
-      "Advanced Renal Cell Carcinoma (RCC)"
-    ],
-    "interventions": [
-      "Pumitamig",
-      "Ipilimumab",
-      "Cabozantinib"
-    ],
-    "lastUpdated": "2026-09-23",
-    "enrollment": 474
-  },
-  {
-    "nctId": "NCT07221357",
-    "title": "A Study to Evaluate the Safety and Efficacy of Pumitamig in Combination With Chemotherapy Versus Bevacizumab in Combination With Chemotherapy in Participants With Previously Untreated, Unresectable, or Metastatic Colorectal Cancer",
-    "status": "RECRUITING",
-    "phase": "PHASE2, PHASE3",
-    "startDate": "2025-12-31",
-    "completionDate": "2034-03-11",
-    "sponsor": "Bristol-Myers Squibb",
-    "conditions": [
-      "Untreated, Unresectable, or Metastatic Colorectal Cancer"
-    ],
-    "interventions": [
-      "Pumitamig",
-      "FOLFOX",
-      "FOLFIRI"
-    ],
-    "lastUpdated": "2026-09-23",
-    "enrollment": 990
-  },
-  {
-    "nctId": "NCT07291076",
-    "title": "A Study to Evaluate the Safety and Tolerability of Pumitamig Alone or In Combination With Ipilimumab in Participants With First-Line Advanced or Unresectable Hepatocellular Carcinoma (HCC) (ROSETTA HCC-206)",
-    "status": "RECRUITING",
-    "phase": "PHASE1, PHASE2",
-    "startDate": "2026-03-16",
-    "completionDate": "2031-10-14",
-    "sponsor": "Bristol-Myers Squibb",
-    "conditions": [
-      "Hepatocellular Carcinoma (HCC)"
-    ],
-    "interventions": [
-      "Pumitamig",
-      "Ipilimumab"
-    ],
-    "lastUpdated": "2026-09-23",
-    "enrollment": 198
-  },
-  {
-    "nctId": "NCT06712316",
-    "title": "Safety, Efficacy, and Pharmacokinetics of BNT327 in Combination With Chemotherapy and Other Investigational Agents for Lung Cancer",
-    "status": "RECRUITING",
-    "phase": "PHASE2, PHASE3",
-    "startDate": "2025-01-07",
-    "completionDate": "2031-12",
-    "sponsor": "BioNTech SE",
-    "conditions": [
-      "Non-small Cell Lung Cancer"
-    ],
-    "interventions": [
-      "Pumitamig",
-      "Pembrolizumab",
-      "Carboplatin"
-    ],
-    "lastUpdated": "2026-09-22",
-    "enrollment": 1580
-  },
-  {
-    "nctId": "NCT04534205",
-    "title": "A Clinical Trial Investigating the Safety, Tolerability, and Therapeutic Effects of BNT113 in Combination With Pembrolizumab Versus Pembrolizumab Alone for Patients With a Form of Head and Neck Cancer Positive for Human Papilloma Virus 16 and Expressing the Protein PD-L1",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "PHASE2, PHASE3",
-    "startDate": "2021-01-07",
-    "completionDate": "2028-08",
-    "sponsor": "BioNTech SE",
-    "conditions": [
-      "Unresectable Head and Neck Squamous Cell Carcinoma",
-      "Metastatic Head and Neck Cancer",
-      "Recurrent Head and Neck Cancer"
-    ],
-    "interventions": [
-      "BNT113",
-      "Pembrolizumab"
-    ],
-    "lastUpdated": "2026-09-21",
-    "enrollment": 358
-  },
-  {
-    "nctId": "NCT07365995",
-    "title": "A Phase III Trial of BNT324 Versus Docetaxel in Metastatic Castration-resistant Prostate Cancer",
-    "status": "RECRUITING",
-    "phase": "PHASE3",
-    "startDate": "2026-04-22",
-    "completionDate": "2031-02",
-    "sponsor": "BioNTech SE",
-    "conditions": [
-      "Metastatic Castration-resistant Prostate Cancer"
-    ],
-    "interventions": [
-      "BNT324",
-      "Docetaxel",
-      "Prednisone/prednisolone"
-    ],
-    "lastUpdated": "2026-09-18",
-    "enrollment": 736
-  },
-  {
-    "nctId": "NCT06827236",
-    "title": "A Clinical Study to Find the Optimal Dose of an Investigational Treatment Called BNT323 When Used in Combination With Another Investigational Treatment, BNT327, and to Test if That Combination Treatment is Safe and Beneficial for Patients With Advanced Breast Cancer",
-    "status": "RECRUITING",
-    "phase": "PHASE1, PHASE2",
-    "startDate": "2025-04-23",
-    "completionDate": "2029-08",
-    "sponsor": "BioNTech SE",
-    "conditions": [
-      "Locally Advanced Breast Cancer",
-      "Unresectable Breast Carcinoma",
-      "Metastatic Breast Cancer"
-    ],
-    "interventions": [
-      "BNT323",
-      "BNT327"
-    ],
-    "lastUpdated": "2026-09-17",
-    "enrollment": 380
-  },
-  {
-    "nctId": "NCT07173751",
-    "title": "ROSETTA Breast-01: The Effects and Safety of Pumitamig in Patients With Triple-Negative Breast Cancer",
-    "status": "RECRUITING",
-    "phase": "PHASE3",
-    "startDate": "2025-10-30",
-    "completionDate": "2030-09",
-    "sponsor": "BioNTech SE",
-    "conditions": [
-      "Breast Neoplasms"
-    ],
-    "interventions": [
-      "Pumitamig",
-      "Nab-paclitaxel/Paclitaxel",
-      "Gemcitabine"
-    ],
-    "lastUpdated": "2026-09-17",
-    "enrollment": 558
-  },
-  {
-    "nctId": "NCT06340568",
-    "title": "A Clinical Study of the Anti-cancer Effects of an Investigational Therapy or Chemotherapy in Patients With Recurring Uterine Cancer",
-    "status": "RECRUITING",
-    "phase": "PHASE3",
-    "startDate": "2025-06-10",
-    "completionDate": "2029-11",
-    "sponsor": "BioNTech SE",
-    "conditions": [
-      "Endometrial Cancer"
-    ],
-    "interventions": [
-      "BNT323/DB-1303",
-      "Doxorubicin",
-      "Paclitaxel"
-    ],
-    "lastUpdated": "2026-09-17",
-    "enrollment": 480
-  },
-  {
-    "nctId": "NCT06150183",
-    "title": "Safety and Preliminary Efficacy of BNT314 in Cancer Patients With Malignant Solid Tumors",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "PHASE1",
-    "startDate": "2023-11-30",
-    "completionDate": "2026-11",
-    "sponsor": "BioNTech SE",
-    "conditions": [
-      "Advanced Malignant Solid Tumor"
-    ],
-    "interventions": [
-      "BNT314"
-    ],
-    "lastUpdated": "2026-09-15",
-    "enrollment": 41
-  },
-  {
-    "nctId": "NCT06449209",
-    "title": "Safety, Preliminary Effectiveness of BNT327, an Investigational Therapy for Patients With Small-cell Lung Cancer in Combination With Chemotherapy",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "PHASE2",
-    "startDate": "2024-08-05",
-    "completionDate": "2028-02",
-    "sponsor": "BioNTech SE",
-    "conditions": [
-      "Extensive-stage Small-cell Lung Cancer",
-      "Small-cell Lung Cancer"
-    ],
-    "interventions": [
-      "BNT327 Dose Level 1 (DL1)",
-      "BNT327 Dose Level 2 (DL2)",
-      "Etoposide"
-    ],
-    "lastUpdated": "2026-09-14",
-    "enrollment": 110
-  },
-  {
-    "nctId": "NCT06057038",
-    "title": "A Safety Trial of GEN1042 in Japanese Subjects With Malignant Solid Tumors",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "PHASE1",
-    "startDate": "2023-11-24",
-    "completionDate": "2027-08",
-    "sponsor": "Genmab",
-    "conditions": [
-      "Malignant Solid Tumor"
-    ],
-    "interventions": [
-      "GEN1042",
-      "Pembrolizumab",
-      "Cisplatin"
-    ],
-    "lastUpdated": "2026-09-10",
-    "enrollment": 8
-  },
-  {
-    "nctId": "NCT05968326",
-    "title": "A Study of the Efficacy and Safety of Adjuvant Autogene Cevumeran Plus Atezolizumab and mFOLFIRINOX Versus mFOLFIRINOX Alone in Participants With Resected PDAC",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "PHASE2",
-    "startDate": "2023-10-18",
-    "completionDate": "2031-01-01",
-    "sponsor": "Genentech, Inc.",
-    "conditions": [
-      "Adenocarcinoma, Pancreatic Ductal"
-    ],
-    "interventions": [
-      "Autogene cevumeran",
-      "Atezolizumab",
-      "mFOLFIRINOX"
-    ],
-    "lastUpdated": "2026-09-09",
-    "enrollment": 260
-  },
-  {
-    "nctId": "NCT06750185",
-    "title": "Safety and Preliminary Effectiveness of BNT317, an Investigational Therapy for Advanced Solid Tumors",
-    "status": "RECRUITING",
-    "phase": "PHASE1, PHASE2",
-    "startDate": "2025-01-13",
-    "completionDate": "2031-04",
-    "sponsor": "BioNTech SE",
-    "conditions": [
-      "Advanced Solid Tumor"
-    ],
-    "interventions": [
-      "BNT317 DL1",
-      "BNT317 DL2",
-      "BNT317 DL3"
-    ],
-    "lastUpdated": "2026-09-09",
-    "enrollment": 248
-  },
-  {
-    "nctId": "NCT07361510",
-    "title": "A Study to Evaluate the Efficacy of Pumitamig Versus Pembrolizumab in Participants With Previously Untreated Advanced Non-Small Cell Lung Cancer and PD-L1 \u2265 50%. (ROSETTA Lung-202)",
-    "status": "RECRUITING",
-    "phase": "PHASE3",
-    "startDate": "2026-03-12",
-    "completionDate": "2031-10-14",
-    "sponsor": "Bristol-Myers Squibb",
-    "conditions": [
-      "Non-Small Cell Lung Cancer (NSCLC)"
-    ],
-    "interventions": [
-      "Pumitamig",
-      "Pembrolizumab"
-    ],
-    "lastUpdated": "2026-09-08",
-    "enrollment": 750
-  },
-  {
-    "nctId": "NCT05371613",
-    "title": "A Study to Determine the Efficacy and Safety of Tividenofusp Alfa (DNL310) vs Idursulfase in Pediatric and Young Adult Participants With Neuronopathic (nMPS II) or Non-Neuronopathic Mucopolysaccharidosis Type II (nnMPS II)",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "PHASE2, PHASE3",
-    "startDate": "2022-07-21",
-    "completionDate": "2027-12",
-    "sponsor": "Denali Therapeutics Inc.",
-    "conditions": [
-      "Mucopolysaccharidosis II"
-    ],
-    "interventions": [
-      "tividenofusp alfa",
-      "idursulfase"
-    ],
-    "lastUpdated": "2026-09-09",
-    "enrollment": 65
-  },
-  {
-    "nctId": "NCT07758595",
-    "title": "A Study to Evaluate the Safety, Pharmacokinetics, and Pharmacodynamics of DNL921 in Healthy Participants and Participants With Alzheimer's Disease",
-    "status": "RECRUITING",
-    "phase": "PHASE1",
-    "startDate": "2026-08-07",
-    "completionDate": "2030-04",
-    "sponsor": "Denali Therapeutics Inc.",
-    "conditions": [
-      "Alzheimer's Disease",
-      "Healthy Participants"
-    ],
-    "interventions": [
-      "DNL921",
-      "Placebo"
-    ],
-    "lastUpdated": "2026-08-20",
-    "enrollment": 178
-  },
-  {
-    "nctId": "NCT07354724",
-    "title": "A Study to Evaluate the Safety, Pharmacokinetics, and Pharmacodynamics of DNL952 in Adult Participants With Late-Onset Pompe Disease",
-    "status": "RECRUITING",
-    "phase": "PHASE1",
-    "startDate": "2026-05-12",
-    "completionDate": "2028-08",
-    "sponsor": "Denali Therapeutics Inc.",
-    "conditions": [
-      "Late-onset Pompe Disease"
-    ],
-    "interventions": [
-      "DNL952"
-    ],
-    "lastUpdated": "2026-08-17",
-    "enrollment": 32
-  },
-  {
-    "nctId": "NCT06181136",
-    "title": "Study of DNL126 in Pediatric Participants With Mucopolysaccharidosis Type IIIA (Sanfilippo Syndrome Type A)",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "PHASE1, PHASE2",
-    "startDate": "2023-12-07",
-    "completionDate": "2028-08",
-    "sponsor": "Denali Therapeutics Inc.",
-    "conditions": [
-      "Mucopolysaccharidosis Type IIIA"
-    ],
-    "interventions": [
-      "DNL126"
-    ],
-    "lastUpdated": "2026-07-13",
-    "enrollment": 20
-  },
-  {
-    "nctId": "NCT07328451",
-    "title": "A Study to Evaluate the Safety, Tolerability, Pharmacokinetics, and Pharmacodynamics of DNL628 in Participants With Early Alzheimer's Disease",
-    "status": "RECRUITING",
-    "phase": "PHASE1",
-    "startDate": "2026-01-30",
-    "completionDate": "2027-02",
-    "sponsor": "Denali Therapeutics Inc.",
-    "conditions": [
-      "Alzheimer Disease, Early Onset"
-    ],
-    "interventions": [
-      "DNL628",
-      "Placebo"
-    ],
-    "lastUpdated": "2026-07-01",
-    "enrollment": 68
-  },
-  {
-    "nctId": "NCT06075537",
-    "title": "An Extension Study of the Long-Term Safety, Tolerability, and Efficacy of Tividenofusp Alfa (DNL310) in Participants With Mucopolysaccharidosis Type II (MPS II) From Study DNLI-E-0002 or Study DNLI-E-0007",
-    "status": "ENROLLING_BY_INVITATION",
-    "phase": "PHASE2, PHASE3",
-    "startDate": "2023-09-20",
-    "completionDate": "2027-06",
-    "sponsor": "Denali Therapeutics Inc.",
-    "conditions": [
-      "Mucopolysaccharidosis II"
-    ],
-    "interventions": [
-      "tividenofusp alfa"
-    ],
-    "lastUpdated": "2026-06-11",
-    "enrollment": 99
-  },
-  {
-    "nctId": "NCT06602193",
-    "title": "Safety and Pharmacodynamic Effects of BIIB122 in Participants With LRRK2-Associated Parkinson's Disease (LRRK2-PD)",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "PHASE2",
-    "startDate": "2024-10-24",
-    "completionDate": "2028-02-28",
-    "sponsor": "Denali Therapeutics Inc.",
-    "conditions": [
-      "Parkinson Disease"
-    ],
-    "interventions": [
-      "BIIB122 225 mg",
-      "BIIB122-Matching Placebo"
-    ],
-    "lastUpdated": "2026-05-27",
-    "enrollment": 50
-  },
-  {
-    "nctId": "NCT05262023",
-    "title": "A Study to Evaluate the Safety, Tolerability, Pharmacokinetics, and Pharmacodynamics of DNL593 in Healthy Participants and Participants With Frontotemporal Dementia (FTD-GRN)",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "PHASE1, PHASE2",
-    "startDate": "2022-02-01",
-    "completionDate": "2028-11",
-    "sponsor": "Denali Therapeutics Inc.",
-    "conditions": [
-      "Frontotemporal Dementia"
-    ],
-    "interventions": [
-      "DNL593",
-      "Placebo"
-    ],
-    "lastUpdated": "2026-01-15",
-    "enrollment": 85
-  },
-  {
-    "nctId": "NCT04251026",
-    "title": "A Study of Tividenofusp Alfa (DNL310) in Pediatric Participants With Hunter Syndrome",
-    "status": "ACTIVE_NOT_RECRUITING",
-    "phase": "PHASE1, PHASE2",
-    "startDate": "2020-07-16",
-    "completionDate": "2031-02",
-    "sponsor": "Denali Therapeutics Inc.",
-    "conditions": [
-      "Mucopolysaccharidosis II"
-    ],
-    "interventions": [
-      "tividenofusp alfa"
-    ],
-    "lastUpdated": "2025-08-07",
-    "enrollment": 47
-  },
-  {
-    "nctId": "NCT07105709",
-    "title": "Open-label Extension Study in Participants With Early Alzheimer's Disease",
-    "status": "RECRUITING",
-    "phase": "PHASE2",
-    "startDate": "2025-08-14",
-    "completionDate": "2028-12-08",
-    "sponsor": "GlaxoSmithKline",
-    "conditions": [
-      "Alzheimer's Disease"
-    ],
-    "interventions": [
-      "GSK4527226"
-    ],
-    "lastUpdated": "2026-02-02",
-    "enrollment": 220
-  },
-  {
-    "nctId": "NCT06982521",
-    "title": "Phase 3 Study of RLY-2608 + Fulvestrant vs Capivasertib + Fulvestrant as Treatment for Locally Advanced or Metastatic PIK3CA-mutant HR+/HER2- Breast Cancer",
-    "status": "RECRUITING",
-    "phase": "PHASE3",
-    "startDate": "2025-08-26",
-    "completionDate": "2031-12-31",
-    "sponsor": "Relay Therapeutics, Inc.",
-    "conditions": [
-      "PIK3CA Mutation",
-      "HER2- Negative Breast Cancer",
-      "Hormone Receptor Positive Tumor"
-    ],
-    "interventions": [
-      "Zovegalisib",
-      "Capivasertib",
-      "Fulvestrant"
-    ],
-    "lastUpdated": "2026-09-03",
-    "enrollment": 540
-  },
-  {
-    "nctId": "NCT06789913",
-    "title": "A Phase 2 Study of Mutant-selective PI3K\u03b1 Inhibitor, RLY-2608, in Adults and Children With PIK3CA Related Overgrowth Spectrum and Malformations Driven by PIK3CA Mutation (The ReInspire Study)",
-    "status": "RECRUITING",
-    "phase": "PHASE2",
-    "startDate": "2025-06-13",
-    "completionDate": "2031-10",
-    "sponsor": "Relay Therapeutics, Inc.",
-    "conditions": [
-      "PIK3CA-Related Overgrowth Spectrum (PROS)",
-      "Lymphatic Malformations",
-      "Vascular Malformations"
-    ],
-    "interventions": [
-      "RLY-2608",
-      "Placebo"
-    ],
-    "lastUpdated": "2026-08-25",
-    "enrollment": 277
-  },
-  {
-    "nctId": "NCT07584226",
-    "title": "A First-in-human Study of RLY-8161 in Advanced NRAS-Mutant Solid Tumors",
-    "status": "RECRUITING",
-    "phase": "PHASE1",
-    "startDate": "2026-03-09",
-    "completionDate": "2029-12-31",
-    "sponsor": "Relay Therapeutics, Inc.",
-    "conditions": [
-      "Advanced NRAS-Mutant Melanoma",
-      "Advanced NRAS-Mutant Solid Tumors",
-      "NRAS Mutation"
-    ],
-    "interventions": [
-      "RLY-8161"
-    ],
-    "lastUpdated": "2026-07-02",
-    "enrollment": 35
-  },
-  {
-    "nctId": "NCT05216432",
-    "title": "First-in-Human Study of Mutant-selective PI3K\u03b1 Inhibitor, RLY-2608, as a Single Agent in Patients With Advanced Solid Tumors and in Combination With Endocrine Therapy +/- a CDK4/6 or CDK4 Inhibitor in Patients With Advanced Solid Tumors or Advanced Breast Cancer",
-    "status": "RECRUITING",
-    "phase": "PHASE1",
-    "startDate": "2021-12-08",
-    "completionDate": "2027-04-30",
-    "sponsor": "Relay Therapeutics, Inc.",
-    "conditions": [
-      "PIK3CA Mutation",
-      "Solid Tumor, Adult",
-      "HER2-negative Breast Cancer"
-    ],
-    "interventions": [
-      "RLY-2608",
-      "Fulvestrant",
-      "Palbociclib 125mg"
-    ],
-    "lastUpdated": "2025-09-22",
-    "enrollment": 930
-  }
+ {
+  "company": "Neuralink",
+  "nctId": "NCT07990801",
+  "title": "Safety and Effectiveness of the Neuralink N1 Brain-Computer Interface for Neural Control of External Devices",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2026-11",
+  "completionDate": "2028-12",
+  "firstPosted": "2026-12-14",
+  "lastUpdated": "2026-12-22",
+  "enrollment": 20,
+  "conditions": [
+   "Amyotrophic Lateral Sclerosis"
+  ],
+  "sponsor": "Neuralink Corp",
+  "url": "https://clinicaltrials.gov/study/NCT07990801"
+ },
+ {
+  "company": "Tessera Therapeutics",
+  "nctId": "NCT07227207",
+  "title": "A Study of TSRA-196 in Adults With PiZZ Alpha-1 Antitrypsin Deficiency (AATD)",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "PHASE1, PHASE2",
+  "startDate": "2026-04-21",
+  "completionDate": "2029-03",
+  "firstPosted": "2025-11-12",
+  "lastUpdated": "2026-12-18",
+  "enrollment": 72,
+  "conditions": [
+   "Alpha-1 Antitrypsin Deficiency (AATD)"
+  ],
+  "sponsor": "Tessera Therapeutics, Inc.",
+  "url": "https://clinicaltrials.gov/study/NCT07227207"
+ },
+ {
+  "company": "Octant",
+  "nctId": "NCT07408232",
+  "title": "A Phase 1/2 Study in Healthy Volunteers and Participants With Autosomal Dominant Retinitis Pigmentosa (RHO-adRP)",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "PHASE1, PHASE2",
+  "startDate": "2026-03-10",
+  "completionDate": "2028-11-01",
+  "firstPosted": "2026-02-13",
+  "lastUpdated": "2026-12-17",
+  "enrollment": 18,
+  "conditions": [
+   "Retinitis Pigmentosa"
+  ],
+  "sponsor": "Octant, Inc.",
+  "url": "https://clinicaltrials.gov/study/NCT07408232"
+ },
+ {
+  "company": "Ossium Health",
+  "nctId": "NCT05589896",
+  "title": "A First-in-Human Study of HLA-Partially to Fully Matched Allogenic Cryopreserved Deceased Donor Bone Marrow Transplantation for Patients With Hematologic Malignancies",
+  "status": "ACTIVE_NOT_RECRUITING",
+  "whyStopped": "",
+  "phase": "PHASE1, PHASE2",
+  "startDate": "2024-08-16",
+  "completionDate": "2026-07-14",
+  "firstPosted": "2022-10-21",
+  "lastUpdated": "2026-12-17",
+  "enrollment": 12,
+  "conditions": [
+   "Acute Leukemia",
+   "Acute Lymphoblastic Leukemia",
+   "Acute Myeloid Leukemia",
+   "Acute Biphenotypic Leukemia"
+  ],
+  "sponsor": "Ossium Health, Inc.",
+  "url": "https://clinicaltrials.gov/study/NCT05589896"
+ },
+ {
+  "company": "Recursion Pharmaceuticals",
+  "nctId": "NCT07819136",
+  "title": "REC-7735 in Participants With Solid Tumors",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "PHASE1, PHASE2",
+  "startDate": "2026-12",
+  "completionDate": "2031-01",
+  "firstPosted": "2026-09-14",
+  "lastUpdated": "2026-12-15",
+  "enrollment": 90,
+  "conditions": [
+   "Solid Tumors"
+  ],
+  "sponsor": "Recursion Pharmaceuticals Inc.",
+  "url": "https://clinicaltrials.gov/study/NCT07819136"
+ },
+ {
+  "company": "Biolinq",
+  "nctId": "NCT07995858",
+  "title": "A Real-World Study of GLP-1 RA Treatment Persistence in Patients Using Semagultide Tablets for Weight Management With Biolinq Shine™",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2026-12-01",
+  "completionDate": "2027-08",
+  "firstPosted": "2026-12-15",
+  "lastUpdated": "2026-12-15",
+  "enrollment": 300,
+  "conditions": [
+   "Obesity"
+  ],
+  "sponsor": "Biolinq Inc.",
+  "url": "https://clinicaltrials.gov/study/NCT07995858"
+ },
+ {
+  "company": "Biolinq",
+  "nctId": "NCT07995845",
+  "title": "A Real-World Study of GLP-1 RA Treatment Persistence in Patients With Non-insulin Treated T2Ds Using Biolinq Shine™",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2026-10-02",
+  "completionDate": "2027-08",
+  "firstPosted": "2026-12-15",
+  "lastUpdated": "2026-12-15",
+  "enrollment": 300,
+  "conditions": [
+   "Non Insulin Using Type 2 Diabetes"
+  ],
+  "sponsor": "Biolinq Inc.",
+  "url": "https://clinicaltrials.gov/study/NCT07995845"
+ },
+ {
+  "company": "Recursion Pharmaceuticals",
+  "nctId": "NCT05130866",
+  "title": "Efficacy and Safety of REC-2282 in Patients With Progressive Neurofibromatosis Type 2 (NF2) Mutated Meningiomas",
+  "status": "TERMINATED",
+  "whyStopped": "Study was terminated due to sponsor decision. This decision was not related to safety concerns with REC-2282.",
+  "phase": "PHASE2, PHASE3",
+  "startDate": "2022-06-20",
+  "completionDate": "2025-08-18",
+  "firstPosted": "2021-11-23",
+  "lastUpdated": "2026-12-14",
+  "enrollment": 25,
+  "conditions": [
+   "Neurofibromatosis Type 2"
+  ],
+  "sponsor": "Recursion Pharmaceuticals Inc.",
+  "url": "https://clinicaltrials.gov/study/NCT05130866"
+ },
+ {
+  "company": "Eikon Therapeutics",
+  "nctId": "NCT04819373",
+  "title": "BDB001-201: A Clinical Study of BDB001 in Patients With PD-(L)1 Refractory Solid Tumors",
+  "status": "TERMINATED",
+  "whyStopped": "Study Termination by Sponsor decision",
+  "phase": "PHASE2",
+  "startDate": "2021-08-30",
+  "completionDate": "2023-04-01",
+  "firstPosted": "2021-03-29",
+  "lastUpdated": "2026-12-11",
+  "enrollment": 1,
+  "conditions": [
+   "Tumor, Solid"
+  ],
+  "sponsor": "Eikon Therapeutics",
+  "url": "https://clinicaltrials.gov/study/NCT04819373"
+ },
+ {
+  "company": "HistoSonics",
+  "nctId": "NCT05820087",
+  "title": "The HistoSonics Edison™ System for Treatment of Primary Solid Renal Tumors Using Histotripsy (#HOPE4KIDNEY)",
+  "status": "ACTIVE_NOT_RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2024-01-04",
+  "completionDate": "2025-09-04",
+  "firstPosted": "2023-04-19",
+  "lastUpdated": "2026-12-11",
+  "enrollment": 67,
+  "conditions": [
+   "Renal Cancer",
+   "Tumor, Solid",
+   "Kidney Cancer",
+   "Tumor"
+  ],
+  "sponsor": "HistoSonics, Inc.",
+  "url": "https://clinicaltrials.gov/study/NCT05820087"
+ },
+ {
+  "company": "Eikon Therapeutics",
+  "nctId": "NCT07365319",
+  "title": "A Safety and Efficacy Study of EIK1001 in Combination With Pembrolizumab and Chemotherapy in Participants With Stage 4 Non-Small Cell Lung Cancer.",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "PHASE2, PHASE3",
+  "startDate": "2026-06-15",
+  "completionDate": "2035-12-31",
+  "firstPosted": "2026-01-26",
+  "lastUpdated": "2026-12-10",
+  "enrollment": 750,
+  "conditions": [
+   "Non Small Cell Lung Cancer (Squamous or Non Squamous)",
+   "Stage 4 NSCLC"
+  ],
+  "sponsor": "Eikon Therapeutics",
+  "url": "https://clinicaltrials.gov/study/NCT07365319"
+ },
+ {
+  "company": "HistoSonics",
+  "nctId": "NCT07214675",
+  "title": "The Edison System for Treatment of Benign Prostatic Hyperplasia (BPH) Using Histotripsy",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2026-03-20",
+  "completionDate": "2027-05",
+  "firstPosted": "2025-10-09",
+  "lastUpdated": "2026-12-10",
+  "enrollment": 80,
+  "conditions": [
+   "Benign Prostatic Hyperplasia"
+  ],
+  "sponsor": "HistoSonics, Inc.",
+  "url": "https://clinicaltrials.gov/study/NCT07214675"
+ },
+ {
+  "company": "Kanvas Biosciences",
+  "nctId": "NCT07910942",
+  "title": "A Phase 1 Trial of KAN-001 With Pembrolizumab, With or Without Chemotherapy, in Participants With PD-L1-Positive Non-Small Cell Lung Cancer",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "PHASE1",
+  "startDate": "2026-12",
+  "completionDate": "2029-12",
+  "firstPosted": "2026-11-02",
+  "lastUpdated": "2026-12-08",
+  "enrollment": 40,
+  "conditions": [
+   "Non-Small Cell Lung Cancer"
+  ],
+  "sponsor": "Kanvas Biosciences",
+  "url": "https://clinicaltrials.gov/study/NCT07910942"
+ },
+ {
+  "company": "Science Corporation",
+  "nctId": "NCT04676854",
+  "title": "Restoration of Central Vision With the PRIMA System in Patients With Atrophic AMD",
+  "status": "ACTIVE_NOT_RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2020-11-24",
+  "completionDate": "2024-02-01",
+  "firstPosted": "2020-12-21",
+  "lastUpdated": "2026-12-04",
+  "enrollment": 38,
+  "conditions": [
+   "Geographic Atrophy"
+  ],
+  "sponsor": "Science Corporation",
+  "url": "https://clinicaltrials.gov/study/NCT04676854"
+ },
+ {
+  "company": "Recursion Pharmaceuticals",
+  "nctId": "NCT05552755",
+  "title": "Evaluate REC-4881 in Participants With Familial Adenomatous Polyposis (FAP)",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "PHASE1, PHASE2",
+  "startDate": "2023-07-10",
+  "completionDate": "2027-06",
+  "firstPosted": "2022-09-23",
+  "lastUpdated": "2026-12-04",
+  "enrollment": 67,
+  "conditions": [
+   "Familial Adenomatous Polyposis"
+  ],
+  "sponsor": "Recursion Pharmaceuticals Inc.",
+  "url": "https://clinicaltrials.gov/study/NCT05552755"
+ },
+ {
+  "company": "Iambic Therapeutics",
+  "nctId": "NCT07972458",
+  "title": "A Phase 1/2 Study of IAM217 in Advanced/Metastatic Cancers",
+  "status": "NOT_YET_RECRUITING",
+  "whyStopped": "",
+  "phase": "PHASE1, PHASE2",
+  "startDate": "2026-12",
+  "completionDate": "2029-12",
+  "firstPosted": "2026-12-03",
+  "lastUpdated": "2026-12-03",
+  "enrollment": 206,
+  "conditions": [
+   "Advanced and/or Metastatic Solid Cancers",
+   "Triple Negative Breast Cancer (TNBC)",
+   "Uterine Carcinosarcoma",
+   "HPV-negative Head and Neck Squamous Cell Carcinoma"
+  ],
+  "sponsor": "Iambic Therapeutics, Inc",
+  "url": "https://clinicaltrials.gov/study/NCT07972458"
+ },
+ {
+  "company": "SonoMotion",
+  "nctId": "NCT03811171",
+  "title": "Break Wave(TM) Extracorporeal Lithotripter First-in-Human Study",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2019-08-20",
+  "completionDate": "2028-01-30",
+  "firstPosted": "2019-01-22",
+  "lastUpdated": "2026-12-03",
+  "enrollment": 70,
+  "conditions": [
+   "Renal Calculi",
+   "Urinary Calculi"
+  ],
+  "sponsor": "SonoMotion",
+  "url": "https://clinicaltrials.gov/study/NCT03811171"
+ },
+ {
+  "company": "HistoSonics",
+  "nctId": "NCT06486454",
+  "title": "Real-world Evaluation of the HistoSonics Edison System for Treatment of Liver Tumors Across Multidisciplinary Users (BOOMBOX: Master Study)",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2024-10-14",
+  "completionDate": "2034-11",
+  "firstPosted": "2024-07-03",
+  "lastUpdated": "2026-12-01",
+  "enrollment": 5000,
+  "conditions": [
+   "Liver Neoplasms",
+   "Primary Liver Cancer",
+   "Secondary Liver Cancer",
+   "Tumor Liver"
+  ],
+  "sponsor": "HistoSonics, Inc.",
+  "url": "https://clinicaltrials.gov/study/NCT06486454"
+ },
+ {
+  "company": "Axoft",
+  "nctId": "NCT07953036",
+  "title": "Feasibility Trial Using a Novel Depth Electrode Subchronic System in Subjects With DoC",
+  "status": "NOT_YET_RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2027-02",
+  "completionDate": "2027-10",
+  "firstPosted": "2026-11-23",
+  "lastUpdated": "2026-11-27",
+  "enrollment": 10,
+  "conditions": [
+   "Disorders of Consciousness"
+  ],
+  "sponsor": "Axoft, Inc.",
+  "url": "https://clinicaltrials.gov/study/NCT07953036"
+ },
+ {
+  "company": "HistoSonics",
+  "nctId": "NCT06282809",
+  "title": "The HistoSonics Edison™ System for Treatment of Pancreatic Adenocarcinoma Using Histotripsy",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2024-12-10",
+  "completionDate": "2028-03",
+  "firstPosted": "2024-02-28",
+  "lastUpdated": "2026-11-27",
+  "enrollment": 80,
+  "conditions": [
+   "Pancreas Cancer",
+   "Adenocarcinoma of the Pancreas",
+   "Pancreatic Cancer",
+   "Tumor of Pancreas"
+  ],
+  "sponsor": "HistoSonics, Inc.",
+  "url": "https://clinicaltrials.gov/study/NCT06282809"
+ },
+ {
+  "company": "HistoSonics",
+  "nctId": "NCT04572633",
+  "title": "The HistoSonics System for Treatment of Primary and Metastatic Liver Tumors Using Histotripsy",
+  "status": "ACTIVE_NOT_RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2021-01-27",
+  "completionDate": "2023-01-09",
+  "firstPosted": "2020-10-01",
+  "lastUpdated": "2026-11-25",
+  "enrollment": 47,
+  "conditions": [
+   "Liver Neoplasms",
+   "Hepatocellular Carcinoma",
+   "Liver Metastases"
+  ],
+  "sponsor": "HistoSonics, Inc.",
+  "url": "https://clinicaltrials.gov/study/NCT04572633"
+ },
+ {
+  "company": "HistoSonics",
+  "nctId": "NCT04573881",
+  "title": "The HistoSonics System for Treatment of Primary and Metastatic Liver Tumors Using Histotripsy (#HOPE4LIVER EU/UK)",
+  "status": "ACTIVE_NOT_RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2021-06-04",
+  "completionDate": "2022-09-29",
+  "firstPosted": "2020-10-05",
+  "lastUpdated": "2026-11-25",
+  "enrollment": 24,
+  "conditions": [
+   "Liver Neoplasms",
+   "Hepatocellular Carcinoma",
+   "Liver Metastases"
+  ],
+  "sponsor": "HistoSonics, Inc.",
+  "url": "https://clinicaltrials.gov/study/NCT04573881"
+ },
+ {
+  "company": "Neuralink",
+  "nctId": "NCT06429735",
+  "title": "Precise Robotically IMplanted Brain-Computer InterfacE",
+  "status": "ACTIVE_NOT_RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2024-01-09",
+  "completionDate": "2027-09",
+  "firstPosted": "2024-05-28",
+  "lastUpdated": "2026-11-24",
+  "enrollment": 15,
+  "conditions": [
+   "Tetraplegia/Tetraparesis",
+   "Quadriplegia",
+   "Cervical Spinal Cord Injury",
+   "Amyotrophic Lateral Sclerosis"
+  ],
+  "sponsor": "Neuralink Corp",
+  "url": "https://clinicaltrials.gov/study/NCT06429735"
+ },
+ {
+  "company": "Ossium Health",
+  "nctId": "NCT07145411",
+  "title": "HPC Offered for PRESERVE Expansion",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2024-06-27",
+  "completionDate": "2027-08",
+  "firstPosted": "2025-08-28",
+  "lastUpdated": "2026-11-23",
+  "enrollment": 10,
+  "conditions": [
+   "Bone Marrow Transplant (BMT)"
+  ],
+  "sponsor": "Ossium Health, Inc.",
+  "url": "https://clinicaltrials.gov/study/NCT07145411"
+ },
+ {
+  "company": "Recursion Pharmaceuticals",
+  "nctId": "NCT06678659",
+  "title": "A Study of REC-1245 in Participants With Unresectable, Locally Advanced, or Metastatic Cancer",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "PHASE1, PHASE2",
+  "startDate": "2024-11-21",
+  "completionDate": "2029-07",
+  "firstPosted": "2024-11-07",
+  "lastUpdated": "2026-11-19",
+  "enrollment": 310,
+  "conditions": [
+   "Unresectable",
+   "Locally Advanced",
+   "Metastatic Cancers",
+   "Relapsed/Refractory Lymphomas"
+  ],
+  "sponsor": "Recursion Pharmaceuticals Inc.",
+  "url": "https://clinicaltrials.gov/study/NCT06678659"
+ },
+ {
+  "company": "Strand Therapeutics",
+  "nctId": "NCT06249048",
+  "title": "Phase 1/2 Study of Intratumoral Injection of STX-001 in Advanced Solid Tumors as Monotherapy or in Combination With Pembrolizumab",
+  "status": "COMPLETED",
+  "whyStopped": "",
+  "phase": "PHASE1, PHASE2",
+  "startDate": "2024-05-03",
+  "completionDate": "2026-06-17",
+  "firstPosted": "2024-02-08",
+  "lastUpdated": "2026-11-19",
+  "enrollment": 39,
+  "conditions": [
+   "Advanced Solid Tumor"
+  ],
+  "sponsor": "Strand Therapeutics Inc.",
+  "url": "https://clinicaltrials.gov/study/NCT06249048"
+ },
+ {
+  "company": "Iambic Therapeutics",
+  "nctId": "NCT06253871",
+  "title": "A Phase 1/2 Study of IAM1363 in HER2 Cancers",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "PHASE1, PHASE2",
+  "startDate": "2024-03-25",
+  "completionDate": "2028-10",
+  "firstPosted": "2024-02-12",
+  "lastUpdated": "2026-11-17",
+  "enrollment": 463,
+  "conditions": [
+   "HER2 Mutation-Related Tumors",
+   "HER2",
+   "HER2-positive Breast Cancer",
+   "HER2 + Breast Cancer"
+  ],
+  "sponsor": "Iambic Therapeutics, Inc",
+  "url": "https://clinicaltrials.gov/study/NCT06253871"
+ },
+ {
+  "company": "Neuralink",
+  "nctId": "NCT06710626",
+  "title": "Control of Assistive Devices Via Brain-Computer Interface Technology",
+  "status": "ENROLLING_BY_INVITATION",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2024-11-25",
+  "completionDate": "2031-05-25",
+  "firstPosted": "2024-11-29",
+  "lastUpdated": "2026-11-13",
+  "enrollment": 3,
+  "conditions": [
+   "Tetraplegia/Tetraparesis",
+   "Amyotrophic Lateral Sclerosis (ALS)",
+   "Quadriplegia",
+   "Spinal Cord Injury (SCI)"
+  ],
+  "sponsor": "Neuralink Corp",
+  "url": "https://clinicaltrials.gov/study/NCT06710626"
+ },
+ {
+  "company": "Neuralink",
+  "nctId": "NCT07929792",
+  "title": "An Early Feasibility Study of a Robotically Implanted Brain-Computer Interface for Neural Control of External Devices in Spinal Cord Injury, Amyotrophic Lateral Sclerosis, and Chronic Ischemic Stroke",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2026-11",
+  "completionDate": "2027-11",
+  "firstPosted": "2026-11-10",
+  "lastUpdated": "2026-11-12",
+  "enrollment": 10,
+  "conditions": [
+   "Spinal Cord Injury",
+   "Amyotrophic Lateral Sclerosis",
+   "Chronic Ischemic Stroke",
+   "Tetraplegia/Tetraparesis"
+  ],
+  "sponsor": "Neuralink Corp",
+  "url": "https://clinicaltrials.gov/study/NCT07929792"
+ },
+ {
+  "company": "Neuralink",
+  "nctId": "NCT07224256",
+  "title": "VOICE: An Early Feasibility Study of a Precise Robotically Implanted Brain-Computer Interface for Communication Restoration",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2025-10-03",
+  "completionDate": "2028-10",
+  "firstPosted": "2025-11-04",
+  "lastUpdated": "2026-11-10",
+  "enrollment": 6,
+  "conditions": [
+   "Tetraplegia/Tetraparesis",
+   "Quadriplegia",
+   "Cervical Spinal Cord Injury",
+   "Amyotrophic Lateral Sclerosis"
+  ],
+  "sponsor": "Neuralink Corp",
+  "url": "https://clinicaltrials.gov/study/NCT07224256"
+ },
+ {
+  "company": "TISSIUM",
+  "nctId": "NCT06042205",
+  "title": "TISSIUM™ Atraumatic Hernia Repair System (TAHRS) Pilot Study",
+  "status": "COMPLETED",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2023-07-04",
+  "completionDate": "2026-07-04",
+  "firstPosted": "2023-09-18",
+  "lastUpdated": "2026-11-10",
+  "enrollment": 78,
+  "conditions": [
+   "Hernia"
+  ],
+  "sponsor": "Tissium",
+  "url": "https://clinicaltrials.gov/study/NCT06042205"
+ },
+ {
+  "company": "Synchron",
+  "nctId": "NCT07533903",
+  "title": "Functional Outcomes and Control Using Synchron BCI - Australia",
+  "status": "ACTIVE_NOT_RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2026-05-22",
+  "completionDate": "2026-09-22",
+  "firstPosted": "2026-04-16",
+  "lastUpdated": "2026-11-06",
+  "enrollment": 10,
+  "conditions": [
+   "Neurologic Disorder",
+   "Neurologic Diseases",
+   "MND (Motor Neurone DIsease)",
+   "Motor Neuron Disease"
+  ],
+  "sponsor": "Synchron, Inc.",
+  "url": "https://clinicaltrials.gov/study/NCT07533903"
+ },
+ {
+  "company": "Synchron",
+  "nctId": "NCT07446114",
+  "title": "Functional Outcomes and Control Using Synchron BCI - Canada",
+  "status": "TERMINATED",
+  "whyStopped": "Insufficient recruitment",
+  "phase": "",
+  "startDate": "2026-03-18",
+  "completionDate": "2026-09-25",
+  "firstPosted": "2026-03-03",
+  "lastUpdated": "2026-11-06",
+  "enrollment": 1,
+  "conditions": [
+   "Neurologic Disorder",
+   "ALS",
+   "Motor Neuron Disease"
+  ],
+  "sponsor": "Synchron, Inc.",
+  "url": "https://clinicaltrials.gov/study/NCT07446114"
+ },
+ {
+  "company": "Synchron",
+  "nctId": "NCT07543367",
+  "title": "INdependence Through Endovascular Neuroprosthetic Technology (INTENT): an Early Feasibility Study",
+  "status": "ACTIVE_NOT_RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2026-05-07",
+  "completionDate": "2027-01",
+  "firstPosted": "2026-04-21",
+  "lastUpdated": "2026-11-05",
+  "enrollment": 10,
+  "conditions": [
+   "Neurological Disorder",
+   "ALS (Amyotrophic Lateral Sclerosis)",
+   "Motor Neuron Disease",
+   "ALS - Amyotrophic Lateral Sclerosis"
+  ],
+  "sponsor": "Synchron, Inc.",
+  "url": "https://clinicaltrials.gov/study/NCT07543367"
+ },
+ {
+  "company": "Eikon Therapeutics",
+  "nctId": "NCT07262619",
+  "title": "EIK1005-002: A Clinical Research Study Evaluating EIK1005, a Werner Helicase Inhibitor, as Monotherapy and in Combination With Pembrolizumab in Participants With Advanced Solid Tumors Including Microsatellite Instability High (MSI-H) Tumors",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "PHASE1, PHASE2",
+  "startDate": "2026-01-20",
+  "completionDate": "2029-03",
+  "firstPosted": "2025-12-03",
+  "lastUpdated": "2026-10-30",
+  "enrollment": 160,
+  "conditions": [
+   "Advanced Solid Tumors",
+   "MSI-H or dMMR Advanced Solid Tumors",
+   "MSI-H/dMMR Gastric Cancer",
+   "MSI-H/dMMR Colorectal Cancer"
+  ],
+  "sponsor": "Eikon Therapeutics",
+  "url": "https://clinicaltrials.gov/study/NCT07262619"
+ },
+ {
+  "company": "Strand Therapeutics",
+  "nctId": "NCT07751042",
+  "title": "Phase 1/2 Study of Intravenous Injection of STX-003 in Advanced Solid Tumors as Monotherapy or in Combination With Pembrolizumab",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "PHASE1, PHASE2",
+  "startDate": "2026-06-30",
+  "completionDate": "2030-07-17",
+  "firstPosted": "2026-08-06",
+  "lastUpdated": "2026-10-27",
+  "enrollment": 220,
+  "conditions": [
+   "Advanced Solid Tumor"
+  ],
+  "sponsor": "Strand Therapeutics Inc.",
+  "url": "https://clinicaltrials.gov/study/NCT07751042"
+ },
+ {
+  "company": "Alto Neuroscience",
+  "nctId": "NCT05922878",
+  "title": "Study of ALTO-300 in MDD",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "PHASE2",
+  "startDate": "2023-06-08",
+  "completionDate": "2026-12",
+  "firstPosted": "2023-06-28",
+  "lastUpdated": "2026-10-26",
+  "enrollment": 325,
+  "conditions": [
+   "Major Depressive Disorder"
+  ],
+  "sponsor": "Alto Neuroscience",
+  "url": "https://clinicaltrials.gov/study/NCT05922878"
+ },
+ {
+  "company": "Alto Neuroscience",
+  "nctId": "NCT07553637",
+  "title": "ALTO-207 in Adults With Treatment-resistant Depression (TRD)",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "PHASE2",
+  "startDate": "2026-05-20",
+  "completionDate": "2027-11",
+  "firstPosted": "2026-04-28",
+  "lastUpdated": "2026-10-26",
+  "enrollment": 178,
+  "conditions": [
+   "Treatment-resistant Depression (TRD)"
+  ],
+  "sponsor": "Alto Neuroscience",
+  "url": "https://clinicaltrials.gov/study/NCT07553637"
+ },
+ {
+  "company": "Recursion Pharmaceuticals",
+  "nctId": "NCT05085561",
+  "title": "The Symptomatic Cerebral Cavernous Malformation Trial of REC-994",
+  "status": "COMPLETED",
+  "whyStopped": "",
+  "phase": "PHASE2",
+  "startDate": "2022-03-17",
+  "completionDate": "2025-06-30",
+  "firstPosted": "2021-10-20",
+  "lastUpdated": "2026-10-22",
+  "enrollment": 62,
+  "conditions": [
+   "Cerebral Cavernous Malformation"
+  ],
+  "sponsor": "Recursion Pharmaceuticals Inc.",
+  "url": "https://clinicaltrials.gov/study/NCT05085561"
+ },
+ {
+  "company": "Cala Health",
+  "nctId": "NCT05662059",
+  "title": "Respiratory-gated Auricular Vagal Afferent Nerve Stimulation (RAVANS) Study in Ulcerative Colitis",
+  "status": "COMPLETED",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2023-01-12",
+  "completionDate": "2026-04-15",
+  "firstPosted": "2022-12-22",
+  "lastUpdated": "2026-10-22",
+  "enrollment": 30,
+  "conditions": [
+   "Ulcerative Colitis"
+  ],
+  "sponsor": "Cala Health, Inc.",
+  "url": "https://clinicaltrials.gov/study/NCT05662059"
+ },
+ {
+  "company": "Cala Health",
+  "nctId": "NCT05540626",
+  "title": "RWE Study Utilizing the Cala Trio Device in Patients With Essential Tremor",
+  "status": "COMPLETED",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2021-04-08",
+  "completionDate": "2024-03-01",
+  "firstPosted": "2022-09-14",
+  "lastUpdated": "2026-10-21",
+  "enrollment": 276,
+  "conditions": [
+   "Essential Tremor"
+  ],
+  "sponsor": "Cala Health, Inc.",
+  "url": "https://clinicaltrials.gov/study/NCT05540626"
+ },
+ {
+  "company": "Cala Health",
+  "nctId": "NCT05653583",
+  "title": "Peripheral Nerve Stimulation Therapy for Atrial Fibrillation",
+  "status": "TERMINATED",
+  "whyStopped": "The Sponsor and Principal Investigator have mutually agreed to initiate study closure due to prolonged recruitment challenges that have prevented the trial from meeting its enrollment milestones within the projected study timeline.",
+  "phase": "",
+  "startDate": "2023-03-08",
+  "completionDate": "2025-09-24",
+  "firstPosted": "2022-12-16",
+  "lastUpdated": "2026-10-21",
+  "enrollment": 15,
+  "conditions": [
+   "Atrial Fibrillation"
+  ],
+  "sponsor": "Cala Health, Inc.",
+  "url": "https://clinicaltrials.gov/study/NCT05653583"
+ },
+ {
+  "company": "Cognixion",
+  "nctId": "NCT07871071",
+  "title": "Brain-Computer Interface Communication Device for People With ALS",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2026-11-15",
+  "completionDate": "2028-04",
+  "firstPosted": "2026-10-13",
+  "lastUpdated": "2026-10-16",
+  "enrollment": 30,
+  "conditions": [
+   "Amyotrophic Lateral Sclerosis"
+  ],
+  "sponsor": "Cognixion",
+  "url": "https://clinicaltrials.gov/study/NCT07871071"
+ },
+ {
+  "company": "CMR Surgical",
+  "nctId": "NCT07761299",
+  "title": "Versius Robotic Surgery in the NHS: A Multi-Specialty Retrospective Study",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2026-09-22",
+  "completionDate": "2027-12",
+  "firstPosted": "2026-08-12",
+  "lastUpdated": "2026-10-16",
+  "enrollment": 1200,
+  "conditions": [
+   "Robotic-assisted Soft-tissue Surgery"
+  ],
+  "sponsor": "CMR Surgical Ltd",
+  "url": "https://clinicaltrials.gov/study/NCT07761299"
+ },
+ {
+  "company": "Alto Neuroscience",
+  "nctId": "NCT06656416",
+  "title": "ALTO-100 in Bipolar Disorder With Depression (BD-D)",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "PHASE2",
+  "startDate": "2024-10-02",
+  "completionDate": "2027-09",
+  "firstPosted": "2024-10-24",
+  "lastUpdated": "2026-10-13",
+  "enrollment": 200,
+  "conditions": [
+   "Bipolar Disorder I or II With a Major Depressive Episode"
+  ],
+  "sponsor": "Alto Neuroscience",
+  "url": "https://clinicaltrials.gov/study/NCT06656416"
+ },
+ {
+  "company": "TISSIUM",
+  "nctId": "NCT07277946",
+  "title": "AtraUmatic Laparoscopic HerNia Repair Clinical Investigation to Evaluate the Safety and Performance of The ECLIPSIUM System for Mesh Fixation IDE",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2026-05-14",
+  "completionDate": "2026-12",
+  "firstPosted": "2025-12-11",
+  "lastUpdated": "2026-10-09",
+  "enrollment": 240,
+  "conditions": [
+   "Hernia"
+  ],
+  "sponsor": "Tissium",
+  "url": "https://clinicaltrials.gov/study/NCT07277946"
+ },
+ {
+  "company": "Eikon Therapeutics",
+  "nctId": "NCT06697301",
+  "title": "Safety and Efficacy of EIK1001 in Combo With Pembro Versus Placebo and Pembro as First-Line Therapy in Patients With Advanced Melanoma.",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "PHASE2, PHASE3",
+  "startDate": "2025-05-22",
+  "completionDate": "2035-12",
+  "firstPosted": "2024-11-20",
+  "lastUpdated": "2026-10-06",
+  "enrollment": 740,
+  "conditions": [
+   "Advanced Melanoma"
+  ],
+  "sponsor": "Eikon Therapeutics",
+  "url": "https://clinicaltrials.gov/study/NCT06697301"
+ },
+ {
+  "company": "TISSIUM",
+  "nctId": "NCT07756489",
+  "title": "SECURE Post-Market Study",
+  "status": "NOT_YET_RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2026-10",
+  "completionDate": "2028-04",
+  "firstPosted": "2026-08-10",
+  "lastUpdated": "2026-10-01",
+  "enrollment": 65,
+  "conditions": [
+   "Digital Nerve Injury"
+  ],
+  "sponsor": "Tissium",
+  "url": "https://clinicaltrials.gov/study/NCT07756489"
+ },
+ {
+  "company": "CMR Surgical",
+  "nctId": "NCT07316517",
+  "title": "Versius Clinical Study in Robot Assisted Inguinal Hernia Repair Surgery",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2026-07-22",
+  "completionDate": "2026-11",
+  "firstPosted": "2026-01-05",
+  "lastUpdated": "2026-09-28",
+  "enrollment": 30,
+  "conditions": [
+   "Robotic Assisted Inguinal Hernia Repair"
+  ],
+  "sponsor": "CMR Surgical Ltd",
+  "url": "https://clinicaltrials.gov/study/NCT07316517"
+ },
+ {
+  "company": "Nucleus Genomics",
+  "nctId": "NCT07841769",
+  "title": "Polygenic Embryo Selection",
+  "status": "NOT_YET_RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2026-10-01",
+  "completionDate": "2029-09-30",
+  "firstPosted": "2026-09-25",
+  "lastUpdated": "2026-09-25",
+  "enrollment": 2000,
+  "conditions": [
+   "Polygenic Score"
+  ],
+  "sponsor": "Nucleus Genomics Inc.",
+  "url": "https://clinicaltrials.gov/study/NCT07841769"
+ },
+ {
+  "company": "eGenesis",
+  "nctId": "NCT07429838",
+  "title": "RENEW: Study of Porcine Liver Support in Participants With Acute-on-Chronic Liver Failure",
+  "status": "NOT_YET_RECRUITING",
+  "whyStopped": "",
+  "phase": "PHASE1, PHASE2",
+  "startDate": "2026-10",
+  "completionDate": "2027-12",
+  "firstPosted": "2026-02-24",
+  "lastUpdated": "2026-09-21",
+  "enrollment": 20,
+  "conditions": [
+   "Acute on Chronic Liver Failure (ACLF)",
+   "Hepatic Encephalopathy (HE)"
+  ],
+  "sponsor": "eGenesis, INC",
+  "url": "https://clinicaltrials.gov/study/NCT07429838"
+ },
+ {
+  "company": "CMR Surgical",
+  "nctId": "NCT07096856",
+  "title": "Post Market Clinical Study to Evaluate the Performance of the Versius Surgical System",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2026-03-23",
+  "completionDate": "2027-03-30",
+  "firstPosted": "2025-07-31",
+  "lastUpdated": "2026-09-11",
+  "enrollment": 100,
+  "conditions": [
+   "Cholecystectomy, Robotic"
+  ],
+  "sponsor": "CMR Surgical Ltd",
+  "url": "https://clinicaltrials.gov/study/NCT07096856"
+ },
+ {
+  "company": "HistoSonics",
+  "nctId": "NCT05432232",
+  "title": "The HistoSonics Investigational System for Treatment of Primary Solid Renal Tumors Using Histotripsy",
+  "status": "COMPLETED",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2023-03-23",
+  "completionDate": "2024-12-28",
+  "firstPosted": "2022-06-27",
+  "lastUpdated": "2026-09-11",
+  "enrollment": 20,
+  "conditions": [
+   "Renal Cancer",
+   "Tumor, Solid",
+   "Kidney Cancer",
+   "Tumor"
+  ],
+  "sponsor": "HistoSonics, Inc.",
+  "url": "https://clinicaltrials.gov/study/NCT05432232"
+ },
+ {
+  "company": "CMR Surgical",
+  "nctId": "NCT06539442",
+  "title": "Versius Paediatrics Study",
+  "status": "ACTIVE_NOT_RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2024-07-08",
+  "completionDate": "2027-01-01",
+  "firstPosted": "2024-08-06",
+  "lastUpdated": "2026-09-10",
+  "enrollment": 150,
+  "conditions": [
+   "Robotic Surgical Procedures in Pediatric Urology"
+  ],
+  "sponsor": "CMR Surgical Ltd",
+  "url": "https://clinicaltrials.gov/study/NCT06539442"
+ },
+ {
+  "company": "Ossium Health",
+  "nctId": "NCT07710781",
+  "title": "Study to Characterize Mismatched to Fully HLA-Matched Ossium HPC, Marrow and Living Donor Transplantation in Patients With Hematologic Malignancies",
+  "status": "NOT_YET_RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2026-12-01",
+  "completionDate": "2029-03-31",
+  "firstPosted": "2026-07-17",
+  "lastUpdated": "2026-09-10",
+  "enrollment": 300,
+  "conditions": [
+   "Hematologic Malignancy",
+   "Acute Leukemia",
+   "Acute Lymphoblastic Leukemia",
+   "Acute Myeloid Leukemia"
+  ],
+  "sponsor": "Ossium Health, Inc.",
+  "url": "https://clinicaltrials.gov/study/NCT07710781"
+ },
+ {
+  "company": "CMR Surgical",
+  "nctId": "NCT07289295",
+  "title": "Versius Gynecology Study",
+  "status": "COMPLETED",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2025-07-25",
+  "completionDate": "2026-04-14",
+  "firstPosted": "2025-12-17",
+  "lastUpdated": "2026-09-09",
+  "enrollment": 46,
+  "conditions": [
+   "Robotic Assisted Hysterectomy and/or Salpingo-oophorectomy"
+  ],
+  "sponsor": "CMR Surgical Ltd",
+  "url": "https://clinicaltrials.gov/study/NCT07289295"
+ },
+ {
+  "company": "Science Corporation",
+  "nctId": "NCT03392324",
+  "title": "PRIMA US-Feasibility Study in Atrophic Dry AMD",
+  "status": "COMPLETED",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2018-04-26",
+  "completionDate": "2026-05-20",
+  "firstPosted": "2018-01-05",
+  "lastUpdated": "2026-08-17",
+  "enrollment": 5,
+  "conditions": [
+   "Dry Age-related Macular Degeneration"
+  ],
+  "sponsor": "Science Corporation",
+  "url": "https://clinicaltrials.gov/study/NCT03392324"
+ },
+ {
+  "company": "Science Corporation",
+  "nctId": "NCT07266584",
+  "title": "Restoration of Central Vision With PRIMA in Patients With Photoreceptor Degeneration",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2026-04-22",
+  "completionDate": "2029-03-01",
+  "firstPosted": "2025-12-05",
+  "lastUpdated": "2026-08-17",
+  "enrollment": 5,
+  "conditions": [
+   "Stargardt Disease",
+   "Retinitis Pigmentosa (RP)",
+   "Inherited Retinal Degeneration"
+  ],
+  "sponsor": "Science Corporation",
+  "url": "https://clinicaltrials.gov/study/NCT07266584"
+ },
+ {
+  "company": "Visby Medical",
+  "nctId": "NCT07659808",
+  "title": "Clinical Evaluation of Visby Medical Men's Sexual Health Test",
+  "status": "COMPLETED",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2026-02-05",
+  "completionDate": "2026-07-21",
+  "firstPosted": "2026-06-22",
+  "lastUpdated": "2026-08-14",
+  "enrollment": 507,
+  "conditions": [
+   "Sexually Transmitted Diseases"
+  ],
+  "sponsor": "Visby Medical",
+  "url": "https://clinicaltrials.gov/study/NCT07659808"
+ },
+ {
+  "company": "Andromeda Surgical",
+  "nctId": "NCT07741656",
+  "title": "A Study of the Beacon Platform for Holmium Laser Enucleation of the Prostate (HoLEP)",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2025-09-26",
+  "completionDate": "2026-12-31",
+  "firstPosted": "2026-08-03",
+  "lastUpdated": "2026-08-03",
+  "enrollment": 50,
+  "conditions": [
+   "BPH (Benign Prostatic Hyperplasia)",
+   "HoLEP (Holmium Laser Enucleation of Prostate)"
+  ],
+  "sponsor": "Andromeda Surgical",
+  "url": "https://clinicaltrials.gov/study/NCT07741656"
+ },
+ {
+  "company": "ForSight Robotics",
+  "nctId": "NCT07468409",
+  "title": "JASPER™ Robotic Surgical System (Formerly Known as the ORYOM™ Robotic Surgical System) in Cataract Surgery",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2026-02-20",
+  "completionDate": "2027-02",
+  "firstPosted": "2026-03-12",
+  "lastUpdated": "2026-07-24",
+  "enrollment": 40,
+  "conditions": [
+   "Cataract"
+  ],
+  "sponsor": "ForSight Robotics Ltd",
+  "url": "https://clinicaltrials.gov/study/NCT07468409"
+ },
+ {
+  "company": "Phantom Neuro",
+  "nctId": "NCT07325708",
+  "title": "Evaluation of the Phantom X Implantable EMG Sensor System for Myoelectric Prosthesis Control",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2026-04-17",
+  "completionDate": "2026-12",
+  "firstPosted": "2026-01-08",
+  "lastUpdated": "2026-06-24",
+  "enrollment": 10,
+  "conditions": [
+   "Upper Limb Amputation Below Elbow (Injury)",
+   "Wrist Disarticulation",
+   "Transradial Amputation"
+  ],
+  "sponsor": "Phantom Neuro Inc.",
+  "url": "https://clinicaltrials.gov/study/NCT07325708"
+ },
+ {
+  "company": "Eikon Therapeutics",
+  "nctId": "NCT06253130",
+  "title": "A First-in-human Study of PARP1 Selective Inhibitor, IMP1734, in Participants With Advanced Solid Tumors",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "PHASE1, PHASE2",
+  "startDate": "2023-12-11",
+  "completionDate": "2027-06-01",
+  "firstPosted": "2024-02-12",
+  "lastUpdated": "2026-06-15",
+  "enrollment": 156,
+  "conditions": [
+   "Advanced Solid Tumor"
+  ],
+  "sponsor": "Eikon Therapeutics",
+  "url": "https://clinicaltrials.gov/study/NCT06253130"
+ },
+ {
+  "company": "Eikon Therapeutics",
+  "nctId": "NCT06246110",
+  "title": "A Phase 2 Study of EIK1001 in Combo With Pembrolizumab and Chemotherapy in Patients With Stage 4 NSCLC",
+  "status": "ACTIVE_NOT_RECRUITING",
+  "whyStopped": "",
+  "phase": "PHASE2",
+  "startDate": "2024-02-06",
+  "completionDate": "2026-12",
+  "firstPosted": "2024-02-07",
+  "lastUpdated": "2026-05-28",
+  "enrollment": 70,
+  "conditions": [
+   "NSCLC"
+  ],
+  "sponsor": "Eikon Therapeutics",
+  "url": "https://clinicaltrials.gov/study/NCT06246110"
+ },
+ {
+  "company": "SonoMotion",
+  "nctId": "NCT05701098",
+  "title": "SOUND Pivotal Trial - (Sonomotion stOne comminUtion resoNance ultrasounD)",
+  "status": "COMPLETED",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2023-10-09",
+  "completionDate": "2025-06-18",
+  "firstPosted": "2023-01-27",
+  "lastUpdated": "2026-05-04",
+  "enrollment": 64,
+  "conditions": [
+   "Kidney Stone",
+   "Urolithiasis",
+   "Nephrolithiasis",
+   "Renal Calculi"
+  ],
+  "sponsor": "SonoMotion",
+  "url": "https://clinicaltrials.gov/study/NCT05701098"
+ },
+ {
+  "company": "Alto Neuroscience",
+  "nctId": "NCT06391593",
+  "title": "PD, PK, and Safety of ALTO-203 in Patients With MDD",
+  "status": "COMPLETED",
+  "whyStopped": "",
+  "phase": "PHASE2",
+  "startDate": "2024-03-25",
+  "completionDate": "2025-04-14",
+  "firstPosted": "2024-04-30",
+  "lastUpdated": "2026-04-17",
+  "enrollment": 69,
+  "conditions": [
+   "Major Depressive Disorder",
+   "Anhedonia"
+  ],
+  "sponsor": "Alto Neuroscience",
+  "url": "https://clinicaltrials.gov/study/NCT06391593"
+ },
+ {
+  "company": "Paradromics",
+  "nctId": "NCT07357428",
+  "title": "Connect-One: Early Feasibility Study of Connexus® Brain-Computer Interface (BCI)",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2026-03-31",
+  "completionDate": "2027-05",
+  "firstPosted": "2026-01-22",
+  "lastUpdated": "2026-04-14",
+  "enrollment": 2,
+  "conditions": [
+   "Amyotrophic Lateral Sclerosis",
+   "Neuromuscular Disease",
+   "Stroke",
+   "Tetraplegia/Tetraparesis"
+  ],
+  "sponsor": "Paradromics",
+  "url": "https://clinicaltrials.gov/study/NCT07357428"
+ },
+ {
+  "company": "Nervonik",
+  "nctId": "NCT06772142",
+  "title": "Early Feasibility of the Nervonik Peripheral Nerve Stimulation Device",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "EARLY_PHASE1",
+  "startDate": "2024-11-27",
+  "completionDate": "2028-12-31",
+  "firstPosted": "2025-01-13",
+  "lastUpdated": "2026-04-13",
+  "enrollment": 30,
+  "conditions": [
+   "Peripheral Nerve Disorder"
+  ],
+  "sponsor": "Nervonik",
+  "url": "https://clinicaltrials.gov/study/NCT06772142"
+ },
+ {
+  "company": "Science Corporation",
+  "nctId": "NCT03333954",
+  "title": "Feasibility Study of Compensation for Blindness With the PRIMA System in Patients With Dry Age Related Macular Degeneration",
+  "status": "COMPLETED",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2017-11-06",
+  "completionDate": "2024-12-12",
+  "firstPosted": "2017-11-07",
+  "lastUpdated": "2026-04-02",
+  "enrollment": 5,
+  "conditions": [
+   "Dry Age-related Macular Degeneration"
+  ],
+  "sponsor": "Science Corporation",
+  "url": "https://clinicaltrials.gov/study/NCT03333954"
+ },
+ {
+  "company": "Andromeda Surgical",
+  "nctId": "NCT06668142",
+  "title": "A Prospective, Multicenter, Open-label Study of the Beacon Platform for Holmium Laser Enucleation of the Prostate (HoLEP)",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2024-12-12",
+  "completionDate": "2026-12-30",
+  "firstPosted": "2024-10-31",
+  "lastUpdated": "2026-03-23",
+  "enrollment": 54,
+  "conditions": [
+   "Benign Prostatic Hyperplasia"
+  ],
+  "sponsor": "Andromeda Surgical",
+  "url": "https://clinicaltrials.gov/study/NCT06668142"
+ },
+ {
+  "company": "Activ Surgical",
+  "nctId": "NCT07453797",
+  "title": "A Prospective Study Assessing ActivSight Imaging for Intraoperative Perfusion Evaluation in Left-Sided Colectomy",
+  "status": "NOT_YET_RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2026-03",
+  "completionDate": "2027-02",
+  "firstPosted": "2026-03-06",
+  "lastUpdated": "2026-03-06",
+  "enrollment": 150,
+  "conditions": [
+   "Colorectal Cancer"
+  ],
+  "sponsor": "Activ Surgical",
+  "url": "https://clinicaltrials.gov/study/NCT07453797"
+ },
+ {
+  "company": "Ossium Health",
+  "nctId": "NCT05170828",
+  "title": "Cryopreserved MMUD BM With PTCy for Hematologic Malignancies",
+  "status": "WITHDRAWN",
+  "whyStopped": "Change in Study Design",
+  "phase": "PHASE1",
+  "startDate": "2022-09",
+  "completionDate": "2024-03",
+  "firstPosted": "2021-12-28",
+  "lastUpdated": "2026-02-24",
+  "enrollment": 0,
+  "conditions": [
+   "Acute Leukemia",
+   "Myelodysplastic Syndromes",
+   "T-lymphoblastic Lymphoma",
+   "Acute Lymphocytic Leukemia"
+  ],
+  "sponsor": "Ossium Health, Inc.",
+  "url": "https://clinicaltrials.gov/study/NCT05170828"
+ },
+ {
+  "company": "Recursion Pharmaceuticals",
+  "nctId": "NCT06005974",
+  "title": "A Study of REC-4881 in Participants With Cancers Which Have an AXIN1 or APC Mutation",
+  "status": "TERMINATED",
+  "whyStopped": "Study was terminated due to sponsor decision. This decision was not related to safety concerns.",
+  "phase": "PHASE2",
+  "startDate": "2024-01-15",
+  "completionDate": "2025-02-24",
+  "firstPosted": "2023-08-23",
+  "lastUpdated": "2026-02-23",
+  "enrollment": 18,
+  "conditions": [
+   "AXIN1 Gene Mutation",
+   "APC Gene Mutation",
+   "Solid Tumor"
+  ],
+  "sponsor": "Recursion Pharmaceuticals Inc.",
+  "url": "https://clinicaltrials.gov/study/NCT06005974"
+ },
+ {
+  "company": "Phantom Neuro",
+  "nctId": "NCT07071584",
+  "title": "Evaluation of a Multi-electrode Prosthesis Control System for Real-world Tasks Performance in Individuals With Upper Limb Transradial Amputation",
+  "status": "WITHDRAWN",
+  "whyStopped": "The study was stopped because of recruitment challenges and sponsor's decision to pivot to a new study outside the US",
+  "phase": "",
+  "startDate": "2025-08-15",
+  "completionDate": "2026-04",
+  "firstPosted": "2025-07-17",
+  "lastUpdated": "2026-02-13",
+  "enrollment": 0,
+  "conditions": [
+   "Upper Limb Amputation Below Elbow"
+  ],
+  "sponsor": "Phantom Neuro Inc.",
+  "url": "https://clinicaltrials.gov/study/NCT07071584"
+ },
+ {
+  "company": "Biolinq",
+  "nctId": "NCT06560177",
+  "title": "Biolinq External Interferent Protocol",
+  "status": "COMPLETED",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2024-09-10",
+  "completionDate": "2024-09-27",
+  "firstPosted": "2024-08-19",
+  "lastUpdated": "2026-02-13",
+  "enrollment": 31,
+  "conditions": [
+   "Diabetes",
+   "Diabetes Mellitus"
+  ],
+  "sponsor": "Biolinq Inc.",
+  "url": "https://clinicaltrials.gov/study/NCT06560177"
+ },
+ {
+  "company": "Biolinq",
+  "nctId": "NCT06229743",
+  "title": "Biolinq Safety and Effectiveness Trial",
+  "status": "COMPLETED",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2024-02-29",
+  "completionDate": "2024-06-10",
+  "firstPosted": "2024-01-29",
+  "lastUpdated": "2026-01-30",
+  "enrollment": 247,
+  "conditions": [
+   "Diabetes",
+   "Diabetes Mellitus"
+  ],
+  "sponsor": "Biolinq Inc.",
+  "url": "https://clinicaltrials.gov/study/NCT06229743"
+ },
+ {
+  "company": "Mendaera",
+  "nctId": "NCT07358351",
+  "title": "Feasibility of Robotic Instrument Guidance System to Perform Safe Ultrasound-Guided Percutaneous Procedures During Routine Medical Procedures.",
+  "status": "ACTIVE_NOT_RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2025-12-03",
+  "completionDate": "2025-12-12",
+  "firstPosted": "2026-01-22",
+  "lastUpdated": "2026-01-22",
+  "enrollment": 46,
+  "conditions": [
+   "Percutaneous Access"
+  ],
+  "sponsor": "Mendaera, Inc",
+  "url": "https://clinicaltrials.gov/study/NCT07358351"
+ },
+ {
+  "company": "Alto Neuroscience",
+  "nctId": "NCT06502964",
+  "title": "Study of ALTO-101 in Patients With Schizophrenia",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "PHASE2",
+  "startDate": "2024-06-11",
+  "completionDate": "2026-02",
+  "firstPosted": "2024-07-16",
+  "lastUpdated": "2025-12-26",
+  "enrollment": 82,
+  "conditions": [
+   "Schizophrenia",
+   "Cognitive Impairment"
+  ],
+  "sponsor": "Alto Neuroscience",
+  "url": "https://clinicaltrials.gov/study/NCT06502964"
+ },
+ {
+  "company": "Cognixion",
+  "nctId": "NCT07209943",
+  "title": "Augmented Reality BCI Longitudinal Study for Persons With ALS, Stroke, TBI and SCI Utilizing Cognixion + Apple Vision Pro",
+  "status": "NOT_YET_RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2025-10-16",
+  "completionDate": "2026-04-30",
+  "firstPosted": "2025-10-07",
+  "lastUpdated": "2025-10-07",
+  "enrollment": 10,
+  "conditions": [
+   "ALS (Amyotrophic Lateral Sclerosis)",
+   "TBI Traumatic Brain Injury",
+   "SCI - Spinal Cord Injury",
+   "Stroke"
+  ],
+  "sponsor": "Cognixion",
+  "url": "https://clinicaltrials.gov/study/NCT07209943"
+ },
+ {
+  "company": "ABL Bio",
+  "nctId": "NCT06126666",
+  "title": "A Study With ABL103 in Subjects With Advanced or Metastatic Solid Tumors",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "PHASE1",
+  "startDate": "2023-11-07",
+  "completionDate": "2025-12-30",
+  "firstPosted": "2023-11-13",
+  "lastUpdated": "2025-10-01",
+  "enrollment": 96,
+  "conditions": [
+   "Advanced Solid Tumor"
+  ],
+  "sponsor": "ABL Bio, Inc.",
+  "url": "https://clinicaltrials.gov/study/NCT06126666"
+ },
+ {
+  "company": "ABL Bio",
+  "nctId": "NCT07158918",
+  "title": "ABL103 in Combination With Pembrolizumab, With or Without Taxane in Advanced or Metastatic Solid Tumors",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "PHASE1, PHASE2",
+  "startDate": "2025-08-06",
+  "completionDate": "2027-12-02",
+  "firstPosted": "2025-09-08",
+  "lastUpdated": "2025-09-08",
+  "enrollment": 65,
+  "conditions": [
+   "Solid Tumors"
+  ],
+  "sponsor": "ABL Bio, Inc.",
+  "url": "https://clinicaltrials.gov/study/NCT07158918"
+ },
+ {
+  "company": "Eikon Therapeutics",
+  "nctId": "NCT06907043",
+  "title": "A Study of PARP1 Selective Inhibitor, EIK1004 (IMP1707) in Participants With Advanced Solid Tumors.",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "PHASE1, PHASE2",
+  "startDate": "2025-04-30",
+  "completionDate": "2028-12",
+  "firstPosted": "2025-04-02",
+  "lastUpdated": "2025-08-19",
+  "enrollment": 130,
+  "conditions": [
+   "Advanced Solid Tumors"
+  ],
+  "sponsor": "Eikon Therapeutics",
+  "url": "https://clinicaltrials.gov/study/NCT06907043"
+ },
+ {
+  "company": "Neuralink",
+  "nctId": "NCT07127172",
+  "title": "GB-PRIME: An Early Feasibility Study of a Precise Robotically Implanted Brain-Computer Interface for the Control of External Devices",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2025-07-31",
+  "completionDate": "2028-01",
+  "firstPosted": "2025-08-17",
+  "lastUpdated": "2025-08-17",
+  "enrollment": 7,
+  "conditions": [
+   "Tetraplegia/Tetraparesis",
+   "Quadriplegia",
+   "Quadriplegia/Tetraplegia",
+   "Cervical Spinal Cord Injury"
+  ],
+  "sponsor": "Neuralink Corp",
+  "url": "https://clinicaltrials.gov/study/NCT07127172"
+ },
+ {
+  "company": "LyGenesis",
+  "nctId": "NCT04496479",
+  "title": "Allogenic Hepatocyte Transplantation Into Periduodenal Lymph Nodes",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "PHASE2",
+  "startDate": "2022-03-11",
+  "completionDate": "2027-08-20",
+  "firstPosted": "2020-08-03",
+  "lastUpdated": "2025-08-08",
+  "enrollment": 12,
+  "conditions": [
+   "End Stage Liver Disease"
+  ],
+  "sponsor": "LyGenesis, Inc.",
+  "url": "https://clinicaltrials.gov/study/NCT04496479"
+ },
+ {
+  "company": "Freenome",
+  "nctId": "NCT06122077",
+  "title": "Clinical Validation of Freenome Multiomics Blood Test for Lung Cancer Screening",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2023-11-28",
+  "completionDate": "2026-06-15",
+  "firstPosted": "2023-11-08",
+  "lastUpdated": "2025-08-05",
+  "enrollment": 20000,
+  "conditions": [
+   "Lung Cancer Diagnosis"
+  ],
+  "sponsor": "Freenome Holdings Inc.",
+  "url": "https://clinicaltrials.gov/study/NCT06122077"
+ },
+ {
+  "company": "Neuralink",
+  "nctId": "NCT06992596",
+  "title": "UAE-PRIME: A Feasibility Study of a Precise Robotically Implanted Brain-Computer Interface for the Control of External Devices",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2025-05-09",
+  "completionDate": "2026-11",
+  "firstPosted": "2025-05-28",
+  "lastUpdated": "2025-06-05",
+  "enrollment": 10,
+  "conditions": [
+   "Tetraplegia/Tetraparesis",
+   "Quadriplegia",
+   "Quadriplegia/Tetraplegia",
+   "Cervical Spinal Cord Injury"
+  ],
+  "sponsor": "Neuralink Corp",
+  "url": "https://clinicaltrials.gov/study/NCT06992596"
+ },
+ {
+  "company": "Neuralink",
+  "nctId": "NCT06700304",
+  "title": "CAN-PRIME: Precise Robotically Implanted Brain-Computer Interface for the Control of External Devices",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2024-11-20",
+  "completionDate": "2027-11-30",
+  "firstPosted": "2024-11-21",
+  "lastUpdated": "2025-05-31",
+  "enrollment": 6,
+  "conditions": [
+   "Tetraplegia/Tetraparesis",
+   "Quadriplegia",
+   "Quadriplegia/Tetraplegia",
+   "Cervical Spinal Cord Injury"
+  ],
+  "sponsor": "Neuralink Corp",
+  "url": "https://clinicaltrials.gov/study/NCT06700304"
+ },
+ {
+  "company": "ABL Bio",
+  "nctId": "NCT04762641",
+  "title": "This is a Study to Evaluate the Safety and Tolerability of ABL503, and to Determine the Maximum Tolerated Dose (MTD) and Recommended Phase 2 Dose (RP2D) of ABL503 in Subjects with Any Progressive Locally Advanced or Metastatic Solid Tumors",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "PHASE1",
+  "startDate": "2021-04-01",
+  "completionDate": "2025-11-30",
+  "firstPosted": "2021-02-21",
+  "lastUpdated": "2025-02-06",
+  "enrollment": 100,
+  "conditions": [
+   "Advanced Solid Tumor"
+  ],
+  "sponsor": "ABL Bio, Inc.",
+  "url": "https://clinicaltrials.gov/study/NCT04762641"
+ },
+ {
+  "company": "Cognixion",
+  "nctId": "NCT06810219",
+  "title": "Augmented Reality BCI Longitudinal Study for Persons With Late Stage ALS",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2025-01-20",
+  "completionDate": "2025-08-30",
+  "firstPosted": "2025-02-05",
+  "lastUpdated": "2025-02-05",
+  "enrollment": 10,
+  "conditions": [
+   "ALS (Amyotrophic Lateral Sclerosis)"
+  ],
+  "sponsor": "Cognixion",
+  "url": "https://clinicaltrials.gov/study/NCT06810219"
+ }
 ]

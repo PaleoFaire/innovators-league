@@ -18,7 +18,7 @@
     <meta name="twitter:description" content="Charts, graphs, and maps showing frontier-tech trends — hiring, capital flow, network graphs, sector dynamics.">
     <meta name="twitter:image" content="https://paleofaire.github.io/innovators-league/og-default.png">
     <meta name="twitter:site" content="@rationalopt">
-    <meta name="twitter:creator" content="@stephenmcb">
+    <meta name="twitter:creator" content="@DisruptionHedge">
     <!-- ─── /Open Graph / Twitter / Canonical ─── -->
 
     <title>Insights & Data Viz · ROS Innovators League</title>
@@ -29,12 +29,12 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
-    <link rel="stylesheet" href="visualizations-page.css?v=20260501">
+    <link rel="stylesheet" href="visualizations-page.css?v=20261230b">
     <script src="config.js?v=20261015"></script>
     <script src="analytics.js?v=20260501"></script>
     <link rel="stylesheet" href="css/_tokens.css?v=20260501" />
     <link rel="stylesheet" href="css/_components.css?v=20260501" />
-    <script src="structured-data.js?v=20260822" defer></script>
+    <script src="structured-data.js?v=20261230b" defer></script>
 </head>
 <body>
 
@@ -61,15 +61,19 @@
                         <span class="nav-panel-desc">Every company on a world map, coloured by sector.</span>
                         <span class="nav-panel-count" data-count="countries" data-count-label="countries"></span>
                     </a>
+                    <a class="nav-panel-item" href="regions.html" data-nav-id="regions">
+                        <span class="nav-panel-name">Totals for any region</span>
+                        <span class="nav-panel-desc">Draw an area or pick a cluster: its companies, money raised, open roles and contracts.</span>
+                    </a>
                     <a class="nav-panel-item" href="compare.html" data-nav-id="compare">
                         <span class="nav-panel-name">Compare companies</span>
-                        <span class="nav-panel-desc">Side by side on funding, stage, signals and customers.</span>
+                        <span class="nav-panel-desc">Side by side on funding, stage, hiring and customers.</span>
                     </a>
                     <a class="nav-panel-item" href="customers.html" data-nav-id="customers">
-                        <span class="nav-panel-name">Customers</span>
-                        <span class="nav-panel-desc">Who buys from the companies we track: government and commercial.</span>
+                        <span class="nav-panel-name">Who is buying</span>
+                        <span class="nav-panel-desc">The federal agencies that buy from these companies, and how much.</span>
                     </a>
-                    <div class="nav-panel-foot"><a href="lab.html">Research lab</a> &mdash; the Frontier Index, network graph, portfolio builder and ten more quantitative tools.</div>
+                    <div class="nav-panel-foot"><a href="lab.html">Research lab</a> &mdash; the Frontier Index, network graph, portfolio builder and six more tools.</div>
                 </div>
             </div>
             <div class="nav-group" data-nav-group="new">
@@ -78,7 +82,7 @@
                     <div class="nav-panel-head">What&rsquo;s New</div>
                     <a class="nav-panel-item" href="wire.html" data-nav-id="wire">
                         <span class="nav-panel-name">The Wire</span>
-                        <span class="nav-panel-desc">Every change across the database, newest first: rounds, filings, contracts, launches.</span>
+                        <span class="nav-panel-desc">Every dated record, newest first: rounds, share sales, contracts, trials, launches.</span>
                         <span class="nav-panel-count" data-count="wire_events_week" data-count-label="this week"></span>
                     </a>
                     <a class="nav-panel-item" href="rounds.html" data-nav-id="rounds">
@@ -88,17 +92,13 @@
                     </a>
                     <a class="nav-panel-item" href="radar.html" data-nav-id="radar">
                         <span class="nav-panel-name">Radar</span>
-                        <span class="nav-panel-desc">SEC Form D filings matched to tracked companies: size and subscription progress.</span>
+                        <span class="nav-panel-desc">Share sales our companies report to the SEC, often before they announce them.</span>
                         <span class="nav-panel-count" data-count="radar_30d" data-count-label="filings, 30 days"></span>
                     </a>
                     <a class="nav-panel-item" href="changes.html" data-nav-id="changes">
                         <span class="nav-panel-name">This week&rsquo;s changes</span>
                         <span class="nav-panel-desc">The weekly changelog: companies added, status, funding and valuation moves.</span>
                         <span class="nav-panel-count" data-count="changelog_added" data-count-label="added"></span>
-                    </a>
-                    <a class="nav-panel-item" href="brief.html" data-nav-id="brief">
-                        <span class="nav-panel-name">Frontier Daily</span>
-                        <span class="nav-panel-desc">Today&rsquo;s most important news and activity in one brief.</span>
                     </a>
                 </div>
             </div>
@@ -108,7 +108,7 @@
                     <div class="nav-panel-head">Sectors &amp; Theses</div>
                     <a class="nav-panel-item" href="sectors.html" data-nav-id="sectors">
                         <span class="nav-panel-name">All sectors</span>
-                        <span class="nav-panel-desc">Every sector mapped: momentum, top companies and theses.</span>
+                        <span class="nav-panel-desc">Every sector: its companies, the money going in and the theses.</span>
                         <span class="nav-panel-count" data-count="sectors" data-count-label="sectors"></span>
                     </a>
                     <a class="nav-panel-item" href="defense.html" data-nav-id="defense">
@@ -126,6 +126,11 @@
                     <a class="nav-panel-item" href="reindustrialize.html" data-nav-id="reindustrialize">
                         <span class="nav-panel-name">Reindustrialize</span>
                         <span class="nav-panel-desc">The companies rebuilding America&rsquo;s industrial base.</span>
+                    </a>
+                    <a class="nav-panel-item" href="spacex-alumni.html" data-nav-id="spacex-alumni">
+                        <span class="nav-panel-name">SpaceX alumni</span>
+                        <span class="nav-panel-desc">Companies started by people who worked at SpaceX, and what each founder did there.</span>
+                        <span class="nav-panel-count" data-count="spacex_alumni" data-count-label="companies"></span>
                     </a>
                     <a class="nav-panel-item" href="il30.html" data-nav-id="il30">
                         <span class="nav-panel-name">Innovators League 30</span>
@@ -150,16 +155,12 @@
                         <span class="nav-panel-count" data-count="investors" data-count-label="investors"></span>
                     </a>
                     <a class="nav-panel-item" href="investor-intelligence.html" data-nav-id="investor-intelligence">
-                        <span class="nav-panel-name">Investor intelligence</span>
-                        <span class="nav-panel-desc">Pattern recognition across the VC universe: momentum, specialists, pedigree.</span>
-                    </a>
-                    <a class="nav-panel-item" href="investor-hub.html" data-nav-id="investor-hub">
-                        <span class="nav-panel-name">Investor hub</span>
-                        <span class="nav-panel-desc">Active raises, funding pulse and the co-investor network.</span>
+                        <span class="nav-panel-name">What the big funds are doing</span>
+                        <span class="nav-panel-desc">The rounds each one led, where it came back for more, and the newest names on its page.</span>
                     </a>
                     <a class="nav-panel-item" href="valuations.html" data-nav-id="valuations">
                         <span class="nav-panel-name">Valuations</span>
-                        <span class="nav-panel-desc">Valuation benchmarks, revenue multiples and IPO readiness.</span>
+                        <span class="nav-panel-desc">What each company is worth, with the date and the source, and who is going public.</span>
                     </a>
                     <a class="nav-panel-item" href="captable.html" data-nav-id="captable">
                         <span class="nav-panel-name">Cap tables</span>
@@ -174,8 +175,8 @@
                         <span class="nav-panel-desc">First SEC Form D filings by new entities, matched to founders we already track.</span>
                     </a>
                     <a class="nav-panel-item" href="govradar.html" data-nav-id="govradar">
-                        <span class="nav-panel-name">Gov contracts &amp; demand</span>
-                        <span class="nav-panel-desc">Federal spending, agency demand signals and contract opportunities.</span>
+                        <span class="nav-panel-name">Government contracts</span>
+                        <span class="nav-panel-desc">Federal contracts, grants and research awards, each linked to its record.</span>
                     </a>
                 </div>
             </div>
@@ -183,26 +184,18 @@
                 <button type="button" class="nav-group-btn" aria-expanded="false" aria-controls="nav-panel-calendar">Calendar <svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
                 <div class="nav-panel" id="nav-panel-calendar" hidden>
                     <div class="nav-panel-head">Calendar</div>
-                    <a class="nav-panel-item" href="catalysts.html" data-nav-id="catalysts">
-                        <span class="nav-panel-name">Catalyst calendar</span>
-                        <span class="nav-panel-desc">Every dated event that could move a valuation: FDA, FAA, NRC, earnings, conferences.</span>
-                        <span class="nav-panel-count" data-count="catalysts_upcoming" data-count-label="ahead"></span>
-                    </a>
                     <a class="nav-panel-item" href="calendar.html" data-nav-id="calendar">
-                        <span class="nav-panel-name">Industry events</span>
-                        <span class="nav-panel-desc">Conferences, industry events and site visits worth the trip.</span>
-                    </a>
-                    <a class="nav-panel-item" href="launches.html" data-nav-id="launches">
-                        <span class="nav-panel-name">Space launches</span>
-                        <span class="nav-panel-desc">Upcoming launches and the frontier-tech payloads on them.</span>
+                        <span class="nav-panel-name">Coming up</span>
+                        <span class="nav-panel-desc">Launches, results days, listings, trials, rule deadlines and conferences in the next 12 months.</span>
+                        <span class="nav-panel-count" data-count="calendar_ahead" data-count-label="ahead"></span>
                     </a>
                     <a class="nav-panel-item" href="earnings-signals.html" data-nav-id="earnings-signals">
                         <span class="nav-panel-name">Earnings signals</span>
-                        <span class="nav-panel-desc">Frontier-tech quotes from public-company earnings calls, tagged by vertical.</span>
+                        <span class="nav-panel-desc">What listed companies said about these markets on their earnings calls.</span>
                     </a>
                     <a class="nav-panel-item" href="regulatory.html" data-nav-id="regulatory">
                         <span class="nav-panel-name">Regulatory</span>
-                        <span class="nav-panel-desc">FDA, NRC, FAA and DOE pathways and milestones.</span>
+                        <span class="nav-panel-desc">Reactor permits, clinical trials, FDA decisions and new federal rules.</span>
                     </a>
                 </div>
             </div>
@@ -225,7 +218,7 @@
             <button class="mobile-menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
         </div>
     </nav>
-    <script src="nav.js?v=20261015" defer></script>
+    <script src="nav.js?v=20261230b" defer></script>
     <!-- Breadcrumb Navigation -->
     <div class="breadcrumb" aria-label="Breadcrumb">
         <a href="index.html">Home</a>
@@ -370,7 +363,7 @@
           <h4>Intelligence</h4>
           <a href="index.html">Company Database</a>
           <a href="visualizations.html">Insights &amp; Analytics</a>
-          <a href="brief.html">The Frontier Daily</a>
+          <a href="wire.html">The Wire</a>
           <a href="compare.html">Compare Companies</a>
         </div>
         <div class="footer-col">
@@ -401,35 +394,21 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="utils.js?v=20260501"></script>
+<script src="utils.js?v=20261230b"></script>
 <script src="auth.js?v=20260501"></script>
-<script src="data.js?v=20260822"></script>
-<script src="data/stocks_auto.js?v=20260501"></script>
-<script src="data/sec_filings_auto.js?v=20260501"></script>
-<script src="data/gov_contracts_auto.js?v=20260501"></script>
-<script src="data/patent_intel_auto.js?v=20260501"></script>
-<script src="data/hackernews_buzz_auto.js?v=20260501"></script>
+<script src="data.js?v=20261230b"></script>
+<script src="data/stocks_auto.js?v=20261230b"></script>
+<script src="data/sec_filings_auto.js?v=20261230b"></script>
+<script src="data/gov_contracts_auto.js?v=20261230b"></script>
 <script src="data/news_signals_auto.js?v=20260501"></script>
 <script src="data/jobs_auto.js?v=20260501"></script>
 <script src="data/moat_profiles.js?v=20260501"></script>
-<script src="data/founder_dna.js?v=20260501"></script>
-<script src="data/clinical_trials_auto.js?v=20260501"></script>
-<script src="data/arxiv_papers_auto.js?v=20260501"></script>
-<script src="data/federal_register_auto.js?v=20260501"></script>
-<script src="data/sam_contracts_auto.js?v=20260501"></script>
-<script src="data/sbir_awards_auto.js?v=20260501"></script>
-<script src="data/github_releases_auto.js?v=20260501"></script>
-<script src="data/headcount_estimates_auto.js?v=20260501"></script>
+<script src="data/clinical_trials_auto.js?v=20261230b"></script>
+<script src="data/federal_register_auto.js?v=20261230b"></script>
 <!-- Round 7l proprietary metrics -->
-<script src="data/network_graph_auto.js?v=20260501"></script>
-<script src="data/founder_mafias_auto.js?v=20260501"></script>
-<script src="data/fund_intelligence_auto.js?v=20260501"></script>
-<script src="data/contractor_readiness_auto.js?v=20260501"></script>
-<script src="data/budget_signals_auto.js?v=20260501"></script>
-<script src="data/gov_demand_summary_auto.js?v=20260501"></script>
-<script src="data/ma_comps_auto.js?v=20260501"></script>
-<script src="data/expert_takes_auto.js?v=20260501"></script>
-<script src="data/field_notes_auto.js?v=20260501"></script>
+<script src="data/network_graph_auto.js?v=20261230b"></script>
+<script src="data/founder_mafias_auto.js?v=20261230b"></script>
+<script src="data/field_notes_auto.js?v=20261230b"></script>
 <script>
 // ─── MOBILE MENU ───
 (function() {
@@ -442,26 +421,6 @@
     });
   }
 })();
-
-// ─── COUNTRY HELPER (matches app.js logic) ───
-const INTL_CODES_VIZ = {
-  'UK':'United Kingdom','GB':'United Kingdom','FR':'France','SE':'Sweden','FI':'Finland',
-  'CH':'Switzerland','DK':'Denmark','NO':'Norway','NL':'Netherlands','ES':'Spain',
-  'IT':'Italy','EE':'Estonia','PL':'Poland','JP':'Japan','KR':'South Korea',
-  'AU':'Australia','SG':'Singapore','NZ':'New Zealand','ZA':'South Africa','BR':'Brazil',
-  'IE':'Ireland','CA-CAN':'Canada','PT':'Portugal','CZ':'Czech Republic'
-};
-const LOC_COUNTRIES = {'Germany':'Germany','Israel':'Israel','India':'India','Argentina':'Argentina','Ireland':'Ireland'};
-
-function getCountryViz(stateCode, location) {
-  if (INTL_CODES_VIZ[stateCode]) return INTL_CODES_VIZ[stateCode];
-  if (location) {
-    for (const [kw, country] of Object.entries(LOC_COUNTRIES)) {
-      if (location.includes(kw)) return country;
-    }
-  }
-  return 'United States';
-}
 
 // ─── HELPERS ───
 function parseVal(str) {
@@ -482,7 +441,7 @@ Object.entries(SECTORS).forEach(([name, info]) => { sectorColors[name] = info.co
 (function() {
   const total = COMPANIES.length;
   const sectorCount = Object.keys(SECTORS).length;
-  const countries = new Set(COMPANIES.map(c => getCountryViz(c.state, c.location)));
+  const countries = new Set(COMPANIES.map(c => getCountry(c.state, c.location)));
   const countryCount = countries.size;
   const cities = new Set(COMPANIES.map(c => c.location)).size;
   const caCount = COMPANIES.filter(c => c.state === 'CA').length;
@@ -583,7 +542,7 @@ Object.entries(SECTORS).forEach(([name, info]) => { sectorColors[name] = info.co
         <div class="cell-count">${count} companies</div>
         <div class="cell-pct">${pct}%</div>
       `;
-      cell.addEventListener('click', () => { window.location.href = `index.html?sector=${encodeURIComponent(sector)}#companies`; });
+      cell.addEventListener('click', () => { window.location.href = `companies.html?sector=${encodeURIComponent(sector)}#companies`; });
       rowDiv.appendChild(cell);
     });
 
@@ -612,7 +571,7 @@ Object.entries(SECTORS).forEach(([name, info]) => { sectorColors[name] = info.co
   // Countries instead of states
   const countryCounts = {};
   COMPANIES.forEach(c => {
-    const country = getCountryViz(c.state, c.location);
+    const country = getCountry(c.state, c.location);
     countryCounts[country] = (countryCounts[country]||0)+1;
   });
   const topCountries = Object.entries(countryCounts).sort((a,b) => b[1]-a[1]);
@@ -656,36 +615,9 @@ Object.entries(SECTORS).forEach(([name, info]) => { sectorColors[name] = info.co
 
   const stateCounts = {};
   COMPANIES.forEach(c => {
-    const code = c.state;
-    // If it's a US state, use full state name
-    if (STATE_NAMES_VIZ[code]) {
-      const name = STATE_NAMES_VIZ[code];
-      stateCounts[name] = (stateCounts[name]||0) + 1;
-    } else if (INTL_CODES_VIZ[code]) {
-      // Known international code
-      const label = '🌍 ' + INTL_CODES_VIZ[code];
-      stateCounts[label] = (stateCounts[label]||0) + 1;
-    } else if (c.location) {
-      // Try to resolve from location string
-      let resolved = false;
-      for (const [kw, country] of Object.entries(LOC_COUNTRIES)) {
-        if (c.location.includes(kw)) {
-          stateCounts['🌍 ' + country] = (stateCounts['🌍 ' + country]||0) + 1;
-          resolved = true;
-          break;
-        }
-      }
-      if (!resolved) {
-        // Extract country from "City, Country" pattern
-        const parts = c.location.split(',');
-        if (parts.length >= 2) {
-          const region = parts[parts.length - 1].trim();
-          if (region.length > 2 && !STATE_NAMES_VIZ[region]) {
-            stateCounts['🌍 ' + region] = (stateCounts['🌍 ' + region]||0) + 1;
-          }
-        }
-      }
-    }
+    const country = getCountry(c.state, c.location);
+    const label = country === 'United States' ? STATE_NAMES_VIZ[c.state] : '🌍 ' + country;
+    if (label) stateCounts[label] = (stateCounts[label]||0) + 1;
   });
 
   const topStates = Object.entries(stateCounts).sort((a,b) => b[1]-a[1]).slice(0, 25);
@@ -842,159 +774,6 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
     if(t) t.scrollIntoView({ behavior:'smooth', block:'start' });
   });
 });
-
-// ─── DATA HEALTH DASHBOARD ───
-// Fetches data/data_health.json (generated by scripts/generate_data_health.py)
-// and renders a grid showing freshness status for every pipeline source.
-// Falls back to the legacy window.* probe if the health file isn't available.
-var DATA_HEALTH_ICONS = {
-  sec_filings: '📄', gov_contracts: '🏛️', sam_contracts: '🏗️',
-  sbir_awards: '🎯', sbir_topics: '🎯', stocks: '📈', jobs: '💼',
-  hackernews: '🔶', patents: '📜', news: '📰', funding_tracker: '💰',
-  deals: '💸', demand_signals: '📡', moat_profiles: '🛡️', founder_dna: '🧬',
-  clinical_trials: '💊', arxiv: '📚', federal_register: '📋',
-  github_releases: '🐙', github_signals: '🐙', insider_trading: '📊',
-  ipo_pipeline: '🚪', nasa: '🚀', nih_grants: '🧪', nrc: '☢️',
-  nsf: '🔬', doe: '⚡', arpa_e: '⚡', faa: '✈️', fda: '💊',
-  trade_data: '🚢', product_launches: '📦', press_releases: '📰',
-  headcount_estimates: '👥', innovator_scores: '🏆',
-  predictive_scores: '🔮', growth_signals: '📈', sector_momentum: '📊',
-  valuation_benchmarks: '💎', revenue_intel: '💵',
-  vc_portfolios: '💼', twitter: '🐦', podcasts: '🎙️',
-  conferences: '🎤', secondary_market: '💱',
-  linkedin_headcount: '👥', reddit: '💬'
-};
-
-function formatHealthAge(iso) {
-  if (!iso) return '—';
-  try {
-    var d = new Date(iso);
-    var mins = Math.floor((Date.now() - d.getTime()) / 60000);
-    if (mins < 60) return mins + 'm ago';
-    if (mins < 60 * 24) return Math.floor(mins / 60) + 'h ago';
-    return Math.floor(mins / (60 * 24)) + 'd ago';
-  } catch (e) { return '—'; }
-}
-
-function renderHealthFromFeed(health) {
-  var grid = document.getElementById('data-health-grid');
-  if (!grid) return;
-
-  var sources = (health && health.sources) || [];
-  var fresh = 0, stale = 0, broken = 0;
-  var html = '';
-
-  sources.forEach(function(src) {
-    var statusLabel, statusClass, statusIcon;
-    if (src.status === 'fresh') {
-      statusLabel = 'Fresh'; statusClass = 'health-active'; statusIcon = '🟢'; fresh++;
-    } else if (src.status === 'stale') {
-      statusLabel = 'Stale'; statusClass = 'health-empty'; statusIcon = '🟡'; stale++;
-    } else {
-      statusLabel = 'Broken'; statusClass = 'health-missing'; statusIcon = '🔴'; broken++;
-    }
-    var icon = DATA_HEALTH_ICONS[src.id] || '📦';
-    var count = (src.record_count || 0) + ' records';
-    var age = formatHealthAge(src.last_updated);
-    var errText = src.error
-      ? '<div class="health-count" style="color:#ef4444">' + escapeHtml(src.error) + '</div>'
-      : '';
-    html += '<div class="health-card ' + statusClass + '" title="' +
-      escapeHtml(src.file || '') + '">' +
-      '<div class="health-icon">' + icon + '</div>' +
-      '<div class="health-info">' +
-        '<div class="health-name">' + escapeHtml(src.label || src.id) + '</div>' +
-        '<div class="health-count">' + count + ' · ' + age + '</div>' +
-        errText +
-      '</div>' +
-      '<div class="health-status">' + statusIcon + ' ' + statusLabel + '</div>' +
-    '</div>';
-  });
-
-  var generated = health && health.generated_at
-    ? formatHealthAge(health.generated_at) : '—';
-  var summaryHtml = '<div class="health-summary">' +
-    '<span class="health-summary-item health-active">🟢 ' + fresh + ' Fresh</span>' +
-    '<span class="health-summary-item health-empty">🟡 ' + stale + ' Stale</span>' +
-    '<span class="health-summary-item health-missing">🔴 ' + broken + ' Broken</span>' +
-    '<span class="health-summary-item" style="color:var(--text-muted);margin-left:auto">updated ' + generated + '</span>' +
-  '</div>';
-
-  grid.innerHTML = summaryHtml + html;
-}
-
-function renderHealthFromGlobals() {
-  var grid = document.getElementById('data-health-grid');
-  if (!grid) return;
-  var sources = [
-    { name: 'Companies', global: 'COMPANIES', icon: '🏢' },
-    { name: 'Innovator Scores', global: 'INNOVATOR_SCORES', icon: '📊' },
-    { name: 'SEC Filings', global: 'SEC_FILINGS_LIVE', icon: '📄' },
-    { name: 'Gov Contracts', global: 'GOV_CONTRACTS', icon: '🏛️' },
-    { name: 'Stock Prices', global: 'STOCK_PRICES', icon: '📈' },
-    { name: 'Job Postings', global: 'JOBS_DATA', icon: '💼' },
-    { name: 'Patent Intel', global: 'PATENT_INTEL_AUTO', icon: '📜' },
-    { name: 'News Feed', global: 'NEWS_FEED', icon: '📰' },
-    { name: 'Funding Tracker', global: 'FUNDING_TRACKER', icon: '💰' },
-    { name: 'Moat Profiles', global: 'MOAT_PROFILES', icon: '🛡️' },
-    { name: 'Founder DNA', global: 'FOUNDER_DNA', icon: '🧬' },
-    { name: 'Clinical Trials', global: 'CLINICAL_TRIALS', icon: '💊' },
-    { name: 'arXiv Papers', global: 'ARXIV_PAPERS', icon: '📚' },
-    { name: 'HN Buzz', global: 'HN_BUZZ', icon: '🔶' },
-    { name: 'Federal Register', global: 'FEDERAL_REGISTER', icon: '📋' },
-    { name: 'SAM Contracts', global: 'SAM_CONTRACTS_AUTO', icon: '🏗️' },
-    { name: 'SBIR Awards', global: 'SBIR_AWARDS_AUTO', icon: '🎯' },
-    { name: 'GitHub Releases', global: 'GITHUB_RELEASES', icon: '🐙' }
-  ];
-  var html = '';
-  var loaded = 0, empty = 0, missing = 0;
-  sources.forEach(function(src) {
-    var data = typeof window[src.global] !== 'undefined' ? window[src.global] : null;
-    var status, statusClass, count;
-    if (!data) {
-      status = 'Not Loaded'; statusClass = 'health-missing'; count = '—'; missing++;
-    } else if (Array.isArray(data) && data.length === 0) {
-      status = 'Empty'; statusClass = 'health-empty'; count = '0 records'; empty++;
-    } else if (typeof data === 'object' && !Array.isArray(data) && Object.keys(data).length === 0) {
-      status = 'Empty'; statusClass = 'health-empty'; count = '0 records'; empty++;
-    } else {
-      status = 'Active'; statusClass = 'health-active';
-      count = Array.isArray(data) ? data.length + ' records' : Object.keys(data).length + ' entries';
-      loaded++;
-    }
-    html += '<div class="health-card ' + statusClass + '">' +
-      '<div class="health-icon">' + src.icon + '</div>' +
-      '<div class="health-info">' +
-        '<div class="health-name">' + escapeHtml(src.name) + '</div>' +
-        '<div class="health-count">' + count + '</div>' +
-      '</div>' +
-      '<div class="health-status">' + status + '</div>' +
-    '</div>';
-  });
-  grid.innerHTML = '<div class="health-summary">' +
-    '<span class="health-summary-item health-active">' + loaded + ' Active</span>' +
-    '<span class="health-summary-item health-empty">' + empty + ' Empty</span>' +
-    '<span class="health-summary-item health-missing">' + missing + ' Missing</span>' +
-    '</div>' + html;
-}
-
-function initDataHealth() {
-  var grid = document.getElementById('data-health-grid');
-  if (!grid) return;
-  grid.innerHTML = '<div style="color:var(--text-muted);padding:16px">Loading pipeline health…</div>';
-  fetch('data/data_health.json?v=' + Date.now())
-    .then(function(r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
-    })
-    .then(renderHealthFromFeed)
-    .catch(function(err) {
-      console.warn('[DataHealth] feed unavailable, falling back to globals:', err);
-      renderHealthFromGlobals();
-    });
-}
-
-safeInit('DataHealth', initDataHealth);
 
 // ═══════════════════════════════════════════════════════════════════
 // INVESTOR NETWORK — the most active frontier tech investors

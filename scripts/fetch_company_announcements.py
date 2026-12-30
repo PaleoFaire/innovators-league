@@ -16,8 +16,6 @@ Every existing channel missed it:
   • Form D detection is blind — Neros has no EDGAR CIK, and only ~38% of
     tracked companies do.
   • The X/Twitter watcher does not include Neros.
-  • fetch_website_changes.py uses Wayback snapshots, which lag by days and
-    report only that "something changed", not what.
 
 The structural gap: every source watched the PRESS, not the COMPANIES.
 Frontier-tech companies increasingly announce on their own site first and
@@ -78,7 +76,7 @@ JSON_OUT = DATA_DIR / "company_announcements_auto.json"
 JS_OUT = DATA_DIR / "company_announcements_auto.js"
 QUEUE_OUT = DATA_DIR / "funding_review_queue.json"
 
-USER_AGENT = "InnovatorsLeague-Bot/1.0 (+https://innovatorsleague.com; research)"
+USER_AGENT = "InnovatorsLeague-Bot/1.0 (+https://paleofaire.github.io/innovators-league/; research)"
 TIMEOUT = 12
 POLITE_DELAY = 0.4
 
@@ -124,7 +122,7 @@ STAGE_ORDER = [
 NEW_ROUND_TITLE_RE = re.compile(
     r"\b(rais(?:e|es|ed|ing)|clos(?:e|es|ed|ing)|secur(?:e|es|ed|ing)|"
     r"announc(?:e|es|ed|ing)|land(?:s|ed|ing)?|net(?:s|ted)?|"
-    r"surpass(?:es|ed)?|complet(?:e|es|ed|ing)|bring(?:s|ing)?)\b", re.I
+    r"surpass(?:es|ed)?|complet(?:e|es|ed|ing)|bring(?:s|ing)?|doubles?|extends?|expands?)\b", re.I
 )
 # The object of that verb: a round label, or simply a sum of money. A headline
 # with a funding verb AND a dollar figure is a raise announcement; one with

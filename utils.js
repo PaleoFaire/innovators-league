@@ -62,9 +62,17 @@ function formatValuation(num) {
   return '$' + num.toFixed(0);
 }
 
+// "2026-05" and "2026-05-13" are days on a calendar, not moments. new Date("2026-05-13") means midnight
+// in London, which is still the 12th in America, so until 29 Dec 2026 readers there saw every event a
+// day early and every month-only date a month early: a round from May 2026 said "Apr 2026".
+function dayFrom(text) {
+  var m = /^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(String(text || '').trim());
+  return m ? new Date(+m[1], m[2] - 1, +(m[3] || 1)) : new Date(text);
+}
+
 function formatDateRelative(dateStr) {
   if (!dateStr) return '';
-  var date = new Date(dateStr);
+  var date = dayFrom(dateStr);
   if (isNaN(date.getTime())) return dateStr;
   var now = new Date();
   var diffDays = Math.floor((now - date) / (1000 * 60 * 60 * 24));
@@ -78,8 +86,10 @@ function formatDateRelative(dateStr) {
 function formatDateAbsolute(dateStr) {
   if (!dateStr) return 'N/A';
   try {
-    var d = new Date(/^\d{4}-\d{2}-\d{2}$/.test(dateStr) ? dateStr + 'T00:00:00' : dateStr);
+    var d = dayFrom(dateStr);
     if (isNaN(d.getTime())) return dateStr;
+    // A date that names only the month is shown as a month: "2026-09" is Sep 2026, not Sep 1.
+    if (/^\d{4}-\d{2}$/.test(String(dateStr).trim())) return d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
     return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
   } catch (e) {
     return dateStr;
@@ -131,6 +141,27 @@ function animateCounter(idOrEl, target, opts) {
 }
 
 // ─── SLUG HELPERS ───
+
+// "Department of the Navy" reads as "Navy".
+function agencyName(text) {
+  return String(text || '').replace(/^Department of (the )?/, '').replace('National Aeronautics and Space Administration', 'NASA')
+    .replace('National Oceanic and Atmospheric Administration', 'NOAA');
+}
+
+// Which legal names a company's federal contracts are signed under. `names` comes from
+// data/gov_contracts_aggregated.json, most money first; an empty one is the company's own name.
+function signedAsWords(names) {
+  const others = (names || []).filter(Boolean);
+  if (!others.length) return '';
+  const list = others.length === 1 ? others[0] : others.slice(0, -1).join(', ') + ' and ' + others[others.length - 1];
+  return (others.length === names.length ? 'Signed as ' : 'Includes ') + list;
+}
+
+// A company's tags without our own bookkeeping: how a record got here and which lists it was on.
+const OUR_LABELS = /^(\d{4}-refresh|\dx-cross-list-signal|.*-(portfolio|alumni|mafia|add|restored|build|2026)|batch-\d|multi-vc|triple-vc-signal|founder-led-vc|(european-)?frontier(-tech)?|il30|black-flag-100)$/i;
+function topicTags(company) {
+  return (company.tags || []).filter(tag => tag && !OUR_LABELS.test(tag));
+}
 
 function companyToSlug(name) {
   if (!name) return '';
@@ -287,15 +318,186 @@ function formatOpenRoles(open) {
   if (!open) return '';
   return open.roles.toLocaleString('en-US') + (open.roles === 1 ? ' open role' : ' open roles');
 }
-
-// The key signal of an ALT_DATA_SIGNALS row. Until 29 Dec 2026 a row with nothing else to say was
-// given the sentence "Hiring velocity: surging. Est. headcount: 25K+". Both halves came from a
-// formula (open roles divided by an assumed vacancy rate), so that sentence is never shown.
-function altKeySignal(alt) {
-  var text = (alt && alt.keySignal) ? String(alt.keySignal) : '';
-  return /^\s*Hiring velocity:/i.test(text) ? '' : text;
-}
 // ─── end OPEN ROLES ───
+
+// ─── WHOSE RECORD IS IT? ───
+// Government awards, SEC filings, insider trades and share prices arrive under the name the filer
+// gave. It has to be the company's own name, give or take a legal ending ("Inc.", "LLC", "USA").
+// Until 29 Dec 2026 pages asked only whether one name contained the other. That put AST SpaceMobile's
+// filings on Astranis, Raytheon's grant on HEO ("rayt-heo-n"), and one grant with a blank name on
+// every company, because every name contains a blank.
+var LEGAL_ENDING_RE = /\s+(incorporated|inc|llc|llp|lp|corporation|corp|company|co|limited|ltd|plc|gmbh|ag|sas|usa|us)$/;
+function plainCompanyName(name) {
+  var plain = String(name || '').toLowerCase().split(',')[0].replace(/\([^)]*\)/g, ' ').replace(/\./g, '').replace(/\s+/g, ' ').trim();
+  while (LEGAL_ENDING_RE.test(plain)) plain = plain.replace(LEGAL_ENDING_RE, '');
+  return plain;
+}
+
+var _recordOwners = null;
+// The name in COMPANIES a record's name stands for, or null.
+function companyOfRecord(recordName) {
+  if (typeof COMPANIES === 'undefined') return null;
+  if (!_recordOwners) {
+    _recordOwners = { plain: {}, seen: {} };
+    COMPANIES.forEach(function(c) {
+      var p = plainCompanyName(c.name);
+      _recordOwners.plain[p] = Object.prototype.hasOwnProperty.call(_recordOwners.plain, p) ? null : c.name;
+    });
+  }
+  var key = String(recordName || '').trim();
+  if (Object.prototype.hasOwnProperty.call(_recordOwners.seen, key)) return _recordOwners.seen[key];
+  var plain = plainCompanyName(key), owner = null;
+  if (plain) {
+    var known = typeof resolveCompanyName === 'function' ? resolveCompanyName : function() { return null; };
+    owner = known(key) || (Object.prototype.hasOwnProperty.call(_recordOwners.plain, plain) ? _recordOwners.plain[plain] : null) || known(plain);
+  }
+  return (_recordOwners.seen[key] = owner || null);
+}
+function recordIsFor(recordName, company) {
+  return !!company && companyOfRecord(recordName) === company.name;
+}
+
+// The share price of a listed company (STOCK_PRICES, data/stocks_auto.js, read four times a day), or null.
+function stockOf(company) {
+  if (!company || !company.ticker || typeof STOCK_PRICES === 'undefined') return null;
+  return Object.values(STOCK_PRICES).find(function(s) { return recordIsFor(s.company, company); }) || null;
+}
+var PRICE_SIGNS = { USD: '$', EUR: '\u20AC', GBP: '\u00A3', JPY: '\u00A5', KRW: '\u20A9', INR: '\u20B9', AUD: 'A$', CAD: 'C$', HKD: 'HK$', TWD: 'NT$' };
+// A price in the money it trades in: "$29.57", "\u00A51,000", "224.60p".
+function priceText(stock, value) {
+  if (typeof value !== 'number' || !isFinite(value)) return '--';
+  var whole = stock.currency === 'JPY' || stock.currency === 'KRW';
+  var text = value.toLocaleString('en-US', { minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: whole ? 0 : 2 });
+  if (stock.currency === 'GBp') return text + 'p';
+  return PRICE_SIGNS[stock.currency] ? PRICE_SIGNS[stock.currency] + text : text + ' ' + (stock.currency || '');
+}
+// The same for a list of names in one string: "Flock Safety, ideaForge, Asylon Robotics".
+function listNames(names, company) {
+  return String(names || '').split(',').some(function(n) { return recordIsFor(n.trim(), company); });
+}
+// ─── end WHOSE RECORD ───
+
+// ─── MONEY IN ANY CURRENCY ───
+// Totals, rounds and valuations are kept as text, in the currency they were announced in: "$45M",
+// "~€95M ($103M)", "₹87 crore+". readMoney() gives the dollars, so a page can rank and add them.
+// Until 29 Dec 2026 every page had its own reader, which took the first number it met and dropped
+// the currency: "KRW 33.5B (~$25M)" counted as $33.5 billion.
+//
+// What one euro buys. To bring it up to date, copy the date and the numbers from
+// https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml
+// Keep it plain JSON: scripts/calc_funding_tracker.py reads this table from here.
+var EURO_BUYS = {
+  "date": "2026-12-28",
+  "EUR": 1, "USD": 1.0677, "GBP": 0.83538, "CHF": 0.9237, "SEK": 11.2335, "NOK": 10.6288,
+  "DKK": 7.4747, "PLN": 4.4430, "CZK": 24.518, "CAD": 1.5321, "AUD": 1.6424, "NZD": 1.9853,
+  "INR": 99.8255, "JPY": 173.58, "KRW": 1430.08, "CNY": 7.1355, "SGD": 1.3892, "ILS": 3.5500
+};
+var MONEY_SIGNS = {
+  '$': 'USD', 'US$': 'USD', 'C$': 'CAD', 'CA$': 'CAD', 'A$': 'AUD', 'AU$': 'AUD', 'NZ$': 'NZD', 'S$': 'SGD',
+  '€': 'EUR', '£': 'GBP', '₹': 'INR', '¥': 'JPY', '₩': 'KRW', '₪': 'ILS'
+};
+var MONEY_UNITS = {
+  k: 1e3, thousand: 1e3, lakh: 1e5, m: 1e6, mn: 1e6, million: 1e6, cr: 1e7, crore: 1e7, crores: 1e7,
+  b: 1e9, bn: 1e9, billion: 1e9, t: 1e12, tn: 1e12, trillion: 1e12
+};
+var MONEY_RE = (function() {
+  var number = '\\d[\\d,]*(?:\\.\\d+)?';
+  var unit = '(?:thousand|million|billion|trillion|crores?|lakh|mn|bn|tn|cr|[kmbt])(?![a-z])';
+  var sign = '(?:US|CA|AU|NZ|C|A|S)?\\$|[€£₹¥₩₪]';
+  var code = '(?:EUR|USD|GBP|CHF|SEK|NOK|DKK|PLN|CZK|CAD|AUD|NZD|INR|JPY|KRW|CNY|SGD|ILS)';
+  return {
+    // 1 "~", 2 sign, 3 code, 4 number, 5 "+", 6 unit, 7 top of a range, 8 its unit, 9 "+", 10 code after, 11 the rest
+    sum: new RegExp('^([~≈])?\\s*(?:(' + sign + ')|(' + code + '))\\s*(' + number + ')\\s*(\\+)?\\s*(' + unit + ')?' +
+      '(?:\\s*[-–]\\s*(?:' + sign + ')?(' + number + ')\\s*(' + unit + ')?)?\\s*(\\+)?\\s*(' + code + ')?((?:[\\s,;:].*)?)$', 'i'),
+    dollarNote: new RegExp('^[~≈]?\\s*(?:US)?\\$' + number + '\\s*' + unit + '\\+?$', 'i'),
+    // Words that say a sum is not money raised from investors.
+    notRaised: /\b(?:grants?|STRATFI|SBIR|STTR|CHIPS|EU|state|government|offtake|partnerships?|licen[cs]ing|contracts?|order ?book|backlog|revenue|M&A|IPO)\b/i,
+    // A note that says the sum before it has not been raised yet, or came from a listing.
+    notYet: /^(?:(?:still|currently|reportedly)\s+)?raising$|^IPO\b/i
+  };
+})();
+
+function _readSum(text) {
+  var m = MONEY_RE.sum.exec(text.trim());
+  if (!m) return null;
+  var unit = m[6] || m[8];
+  var amount = parseFloat(m[4].replace(/,/g, '')) * (unit ? MONEY_UNITS[unit.toLowerCase()] : 1);
+  if (!isFinite(amount) || (!unit && amount > 0 && amount < 1000)) return null;   // "$45" of what?
+  var currency = (m[10] || m[3] || '').toUpperCase() || MONEY_SIGNS[m[2].toUpperCase()];
+  return {
+    usd: Math.round(currency === 'USD' ? amount : amount / EURO_BUYS[currency] * EURO_BUYS.USD),
+    currency: currency, about: !!m[1], atLeast: !!(m[5] || m[9] || m[7]), rest: m[11].trim()
+  };
+}
+
+// Returns null when no sum raised is stated ("Undisclosed", "Targeting €75M", "IPO"). Otherwise:
+//   usd        whole dollars
+//   currency   the currency it was written in
+//   converted  true when we did the conversion, false when the text is in dollars or gives its own
+//              dollar figure in brackets
+//   atLeast    "+" or the low end of a range;  about  "~"
+// A range counts at its low end. Sums joined by "+" are added, leaving out the ones the text calls a
+// grant, a contract, state aid and so on.
+function readMoney(text) {
+  if (text === null || text === undefined) return null;
+  var written = String(text).replace(/\u00a0/g, ' ').trim(), notes = [];
+  var body = written.replace(/\(([^()]*)\)/g, function(all, note) { notes.push(note.trim()); return ' '; });
+  if (notes.some(function(note) { return MONEY_RE.notYet.test(note); })) return null;
+  var parts = body.split(/\s\+\s|\splus\s/i).map(_readSum).filter(function(part) {
+    return part && !MONEY_RE.notRaised.test(part.rest);
+  });
+  if (!parts.length) return null;
+  var inDollars = notes.filter(function(note) { return MONEY_RE.dollarNote.test(note); })[0];
+  var own = parts.length === 1 && parts[0].currency !== 'USD' && inDollars ? _readSum(inDollars) : null;
+  return {
+    text: written,
+    usd: own ? own.usd : parts.reduce(function(sum, part) { return sum + part.usd; }, 0),
+    currency: parts[0].currency,
+    converted: !own && parts.some(function(part) { return part.currency !== 'USD'; }),
+    atLeast: parts.some(function(part) { return part.atLeast; }),
+    about: parts.some(function(part) { return part.about; })
+  };
+}
+// Where a round's facts were checked: { url, words, checked }. Rounds checked by hand carry a note such as
+// "Verified 15 Dec 2026: company release 14 Dec 2026 (Paradigm led)" in place of a link.
+function roundSource(deal) {
+  var url = /^https?:\/\//.test(deal.source_url || '') ? deal.source_url : '';
+  var note = String(deal.headline || '').match(/(?:^|\|\s*)Verified (\d{1,2} \w{3} \d{4})(?: \([^)]*\))?:\s*(.+)$/);
+  if (!note) return { url: url, words: '', checked: '' };
+  var page = note[2].match(/\b(?:[a-z0-9-]+\.)+[a-z]{2,}\/[^\s;,)]{4,}/i);
+  var words = note[2].replace(/\s*\([^()]*\)?/g, '').split(/;\s*/).filter(function(part) { return part && !/^(co-led|the same round)|co-led?$/i.test(part); }).join('; ').replace(/[;,.\s]+$/, '');
+  if (!/^\S+\.\w+|^a16z/.test(words)) words = words.charAt(0).toUpperCase() + words.slice(1);
+  return { url: url || (page ? 'https://' + page[0] : ''), words: words, checked: note[1] };
+}
+
+// The dollars alone, 0 when no sum is stated.
+function dollarsIn(text) {
+  var money = readMoney(text);
+  return money ? money.usd : 0;
+}
+// What to print for an award total: awards with no dollars recorded arrive as "$0K".
+function awardTotal(award) {
+  if (award && typeof award === 'object') return award.total ? formatCurrency(award.total) : awardTotal(award.totalGovValue);
+  return dollarsIn(award) ? award : 'Amount not given';
+}
+
+// What an SEC form is, in words.
+const FILING_NAMES = {
+  '10-K': 'Annual report', '20-F': 'Annual report', '40-F': 'Annual report', '10-Q': 'Quarterly report',
+  '8-K': 'News the company has to report', '6-K': 'News from a company based abroad', '4': 'Share trade by an insider',
+  'S-1': 'Plan to sell shares', 'F-1': 'Plan to sell shares', '424B4': 'Final terms of a share sale',
+  'S-4': 'Merger documents', 'F-4': 'Merger documents', 'DEF 14A': 'Shareholder vote papers',
+  'SC 13D': 'Large shareholder report', 'SC 13G': 'Large shareholder report'
+};
+function filingName(form) {
+  return FILING_NAMES[String(form).replace('SCHEDULE', 'SC').replace(/\/A$/, '')] || 'SEC filing';
+}
+
+// A company's federal grants, from data/federal_grants_auto.js: { company, count, total, agencies }, or null.
+function federalGrants(company) {
+  return (typeof FEDERAL_GRANTS !== 'undefined' && FEDERAL_GRANTS.find(g => g.company === company.name)) || null;
+}
+// ─── end MONEY ───
 
 // ─── LOCAL STORAGE ───
 
@@ -490,3 +692,112 @@ function paginateList(container, items, renderItem, opts) {
   setTimeout(reveal, 800);
   setTimeout(reveal, 2500);
 })();
+
+// ─── WHICH COUNTRY A COMPANY IS IN ───
+// Unambiguous international codes (no US state conflict).
+// Expanded in Round 7n to cover every non-US code actually used in COMPANIES.
+const INTL_CODES = {
+  // Canada — all province variants are suffixed -CAN so they never
+  // collide with US state codes. Plain "CA" stays ambiguous (California
+  // vs Canada) and is resolved from the location string below.
+  'CA-CAN': 'Canada', 'ON-CAN': 'Canada', 'QC-CAN': 'Canada',
+  'BC-CAN': 'Canada', 'NB-CAN': 'Canada', 'AB-CAN': 'Canada',
+  'MB-CAN': 'Canada', 'SK-CAN': 'Canada', 'NS-CAN': 'Canada',
+  'NL-CAN': 'Canada', 'PE-CAN': 'Canada',
+  // Europe
+  'UK': 'United Kingdom', 'GB': 'United Kingdom',
+  'FR': 'France', 'CH': 'Switzerland', 'NL': 'Netherlands',
+  'SE': 'Sweden', 'FI': 'Finland', 'NO': 'Norway', 'DK': 'Denmark',
+  'ES': 'Spain', 'IT': 'Italy', 'PL': 'Poland', 'EE': 'Estonia',
+  'PT': 'Portugal', 'CZ': 'Czech Republic', 'AT': 'Austria',
+  'BE': 'Belgium', 'GR': 'Greece', 'BG': 'Bulgaria',
+  'LT': 'Lithuania', 'LV': 'Latvia', 'RO': 'Romania', 'HU': 'Hungary',
+  'HR': 'Croatia', 'SI': 'Slovenia', 'SK': 'Slovakia',
+  'IE': 'Ireland', 'IS': 'Iceland', 'LU': 'Luxembourg',
+  // Asia / Pacific
+  'JP': 'Japan', 'KR': 'South Korea', 'TW': 'Taiwan',
+  'SG': 'Singapore', 'AU': 'Australia', 'NZ': 'New Zealand',
+  'HK': 'Hong Kong', 'CN': 'China', 'MY': 'Malaysia', 'TH': 'Thailand',
+  'PH': 'Philippines', 'VN': 'Vietnam',
+  // NOTE: 'ID' (Indonesia) deliberately omitted — conflicts with Idaho US
+  // state code. Falls through to location-string lookup which has "Indonesia".
+  // Middle East / Africa
+  'AE': 'UAE', 'SA': 'Saudi Arabia', 'TR': 'Turkey',
+  'QA': 'Qatar', 'KW': 'Kuwait', 'BH': 'Bahrain', 'OM': 'Oman',
+  'JO': 'Jordan', 'LB': 'Lebanon', 'EG': 'Egypt',
+  'ZA': 'South Africa', 'NG': 'Nigeria', 'KE': 'Kenya',
+  // NOTE: 'MA' (Morocco) deliberately omitted — conflicts with Massachusetts.
+  // Americas (non-US)
+  'BR': 'Brazil', 'MX': 'Mexico', 'CL': 'Chile',
+  // NOTE: 'CO' (Colombia) deliberately omitted — conflicts with Colorado.
+  // Former Soviet
+  'UA': 'Ukraine',
+};
+
+// Location-string keywords — resolve ambiguous US state codes (CA=California
+// vs Canada, DE=Delaware vs Germany, IN=Indiana vs India, AR=Arkansas vs
+// Argentina) AND catch companies whose state field is "INT"/"International"/"".
+// Ordering matters only for the substring fallback; exact-tail matches win
+// first and are unambiguous.
+const LOCATION_COUNTRIES = {
+  // Canada / UK variants
+  'Canada': 'Canada',
+  'United Kingdom': 'United Kingdom', 'UK': 'United Kingdom',
+  'Scotland': 'United Kingdom', 'England': 'United Kingdom',
+  'Wales': 'United Kingdom', 'Northern Ireland': 'United Kingdom',
+  // Europe
+  'Germany': 'Germany', 'France': 'France', 'Switzerland': 'Switzerland',
+  'Netherlands': 'Netherlands', 'Sweden': 'Sweden', 'Finland': 'Finland',
+  'Norway': 'Norway', 'Denmark': 'Denmark', 'Spain': 'Spain', 'Italy': 'Italy',
+  'Poland': 'Poland', 'Estonia': 'Estonia', 'Portugal': 'Portugal',
+  'Czech Republic': 'Czech Republic', 'Czechia': 'Czech Republic',
+  'Austria': 'Austria', 'Belgium': 'Belgium', 'Greece': 'Greece',
+  'Bulgaria': 'Bulgaria', 'Lithuania': 'Lithuania', 'Latvia': 'Latvia',
+  'Romania': 'Romania', 'Hungary': 'Hungary', 'Croatia': 'Croatia',
+  'Slovenia': 'Slovenia', 'Slovakia': 'Slovakia',
+  'Ireland': 'Ireland', 'Iceland': 'Iceland', 'Luxembourg': 'Luxembourg',
+  // Americas
+  'Argentina': 'Argentina', 'Brazil': 'Brazil', 'Mexico': 'Mexico',
+  'Chile': 'Chile', 'Colombia': 'Colombia',
+  // Asia / Pacific
+  'India': 'India', 'Japan': 'Japan',
+  'South Korea': 'South Korea', 'Korea': 'South Korea',
+  'Taiwan': 'Taiwan', 'Singapore': 'Singapore',
+  'Australia': 'Australia', 'New Zealand': 'New Zealand',
+  'Hong Kong': 'Hong Kong', 'China': 'China', 'Malaysia': 'Malaysia', 'Thailand': 'Thailand',
+  'Philippines': 'Philippines', 'Vietnam': 'Vietnam', 'Indonesia': 'Indonesia',
+  // Middle East / Africa
+  'Israel': 'Israel', 'UAE': 'UAE', 'Abu Dhabi': 'UAE', 'Dubai': 'UAE',
+  'Saudi Arabia': 'Saudi Arabia', 'Turkey': 'Turkey',
+  'Qatar': 'Qatar', 'Kuwait': 'Kuwait', 'Bahrain': 'Bahrain', 'Oman': 'Oman',
+  'Jordan': 'Jordan', 'Lebanon': 'Lebanon', 'Egypt': 'Egypt',
+  'South Africa': 'South Africa', 'Nigeria': 'Nigeria', 'Kenya': 'Kenya',
+  'Morocco': 'Morocco',
+  // Former Soviet
+  'Ukraine': 'Ukraine',
+};
+
+function getCountry(stateCode, location) {
+  var loc = (location || '').trim();
+
+  // Step 1: location-string exact-segment match wins. We split on commas
+  // and check each trimmed segment against LOCATION_COUNTRIES, so
+  // "Tokyo, Japan" → "Japan" ✓ and "South Jordan, UT" → no match (neither
+  // "South Jordan" nor "UT" is a country). Single-word locations like
+  // "Singapore" are treated as a single segment. No substring matching —
+  // that was causing false positives like "Jordan" in "South Jordan".
+  if (loc) {
+    var parts = loc.split(',');
+    for (var p = 0; p < parts.length; p++) {
+      var seg = parts[p].trim();
+      if (seg && LOCATION_COUNTRIES[seg]) return LOCATION_COUNTRIES[seg];
+    }
+  }
+
+  // Step 2: unambiguous state/country code
+  if (INTL_CODES[stateCode]) return INTL_CODES[stateCode];
+
+  // Step 3: default US (every US state code + any ambiguous code that
+  // didn't match a country keyword above)
+  return 'United States';
+}

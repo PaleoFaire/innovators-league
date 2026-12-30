@@ -70,7 +70,7 @@ Output
 
 Merging into the live payload is done by --merge, which folds these rows into
 data/form_d_filings_auto.json + .js, deduped by accession number, so signals.js
-and terminal.js render them with no front-end change.
+and investor-hub.js render them with no front-end change.
 
 Usage
 ─────
@@ -88,6 +88,7 @@ import re
 import subprocess
 import sys
 import time
+import unicodedata
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -151,8 +152,10 @@ def stem(s: str) -> str:
 
 
 def person_key(name: str) -> str:
-    """First+last only, so 'Palmer Luckey' == 'Palmer F. Luckey'."""
-    parts = [p for p in re.split(r"[^A-Za-z]+", name or "") if len(p) > 1]
+    """First+last only and no accents, so 'Palmer Luckey' == 'Palmer F. Luckey'
+    and 'Marko Lončar' == 'Marko Loncar'."""
+    plain = unicodedata.normalize("NFKD", name or "").encode("ascii", "ignore").decode()
+    parts = [p for p in re.split(r"[^A-Za-z]+", plain) if len(p) > 1]
     if len(parts) < 2:
         return ""
     return (parts[0] + parts[-1]).lower()
@@ -187,6 +190,7 @@ def build_indexes(companies: list[dict]):
             flat = " , ".join(str(x) for x in f)
         else:
             flat = str(f or "")
+        flat = re.sub(r"\([^)]*\)", " ", flat)      # "Oren Levy (co-founder, CEO)" is one person
         keys = {person_key(p) for p in re.split(r"[,&;]| and ", flat)}
         founders[nm] = {k for k in keys if k}
 
@@ -229,9 +233,13 @@ def form_d_filings(start: datetime, end: datetime) -> list[dict]:
     for a quiet week."""
     rows, seen, offset = [], set(), 0
     while offset < EFTS_CAP:
-        r = requests.get(EFTS, headers=HEADERS, timeout=30, params={
-            "q": "", "forms": "D", "dateRange": "custom",
-            "startdt": f"{start:%Y-%m-%d}", "enddt": f"{end:%Y-%m-%d}", "from": offset})
+        for wait in (3, 10, 30, 0):              # the search answers 500 now and then
+            r = requests.get(EFTS, headers=HEADERS, timeout=30, params={
+                "q": "", "forms": "D", "dateRange": "custom",
+                "startdt": f"{start:%Y-%m-%d}", "enddt": f"{end:%Y-%m-%d}", "from": offset})
+            if r.status_code < 500 or not wait:
+                break
+            time.sleep(wait)
         r.raise_for_status()
         hits = r.json().get("hits") or {}
         page = hits.get("hits") or []
@@ -331,7 +339,11 @@ def main() -> int:
     end = day(args.until) if args.until else datetime.now(timezone.utc)
     start = day(args.since) if args.since else end - timedelta(days=args.days - 1)
     try:
-        filings = form_d_filings(start, end)
+        filings, first = [], start
+        while first <= end:                  # a week at a time: the search stops at 10,000 hits
+            last = min(first + timedelta(days=6), end)
+            filings += form_d_filings(first, last)
+            first = last + timedelta(days=1)
     except (requests.RequestException, ValueError) as e:
         # Nothing is written, so yesterday's files stand.
         print(f"::warning::EDGAR full-text search failed: {type(e).__name__}: {e}")
@@ -440,7 +452,7 @@ def main() -> int:
         }
         learned += 1
     if learned:
-        CIK_MAP.write_text(json.dumps(cik_map, indent=2, sort_keys=True))
+        CIK_MAP.write_text(json.dumps(cik_map, indent=2, ensure_ascii=False))
         print(f"learned {learned} new CIKs into {CIK_MAP.name}")
 
     # ── merge into the payload the site already renders ──────────────────

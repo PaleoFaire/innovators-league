@@ -4,121 +4,47 @@ USAspending.gov Government Contracts Fetcher
 Fetches federal contract data for companies tracked in The Innovators League.
 Free API - no key required.
 
-Scope (2026-08-19)
-──────────────────
-This used to query a hand-written list of 48 names. That list was written when
-the database held a few hundred companies and was never grown with it, so as of
-today it covered 40 distinct companies out of 1,181 — and a company only
-appeared if someone had remembered to type it in. Every company added since
-(the buildlist and Black Flag imports especially) was invisible to the single
-best evidence of real revenue we can get for free.
+Which companies
+───────────────
+Every US company in data.js. (Until 29 Dec 2026 the daily run read only some sectors, and a hand-typed list kept
+Palantir in.)
 
-The list is now derived from data.js. Two scopes:
-
-  --scope hot   (default, safe for a daily run) US companies in the sectors
-                that actually win federal awards, plus every company already
-                known to hold one. Roughly 300 queries.
-  --scope all   every US company in the database. Roughly 900 queries, ~8
-                minutes at the polite rate. Intended for the weekly job.
-
-Why the recipient name is verified
+Why the supplier's name is checked
 ──────────────────────────────────
-The API filter is `recipient_search_text`, which is a FUZZY match. With 48
-curated names that was tolerable. Across 1,181 it is not: "Apex", "Radiant",
-"Primer", "Base", "Forterra" and dozens like them would hoover up awards
-belonging to unrelated federal vendors and post them on our company profiles as
-revenue. A fabricated $40M defence contract on a company profile is a far worse
-failure than a missing one — the same rule that governs the website resolver and
-the Form D matcher.
+The register's search is loose: ask for Radiant and it answers with Radiant Logistics, a stranger's money on our
+page. So an award counts only when the supplier's name is the company's name (recipient_matches) and the supplier
+is registered in the company's state.
 
-So every returned award now has to clear `recipient_matches()`: the awardee's
-name, with legal suffixes stripped, must equal or contain our company's name as
-a whole token. Anything else is counted and reported as rejected, not silently
-dropped, so the reject count is visible if the filter is ever too strict.
+Both rules also hide real contracts. Castelion files as Pallas Industries, and Blue Origin's NASA work is registered
+in Alabama and Florida: until 29 Dec 2026 our site showed neither. scripts/filed_as.json holds those other names and
+states, each read by eye. To look for new ones: --elsewhere prints every supplier with a company's exact name in a
+state we do not list.
 """
 
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import re
 import subprocess
 import requests
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from pathlib import Path
 import time
-
-# Hand-curated priority names, kept because they carry the alias spellings that
-# USASpending actually files awards under (e.g. "Space Exploration Technologies").
-TRACKED_COMPANIES = [
-    # Defense & Security
-    "Anduril", "Anduril Industries",
-    "Shield AI",
-    "Palantir", "Palantir Technologies",
-    "SpaceX", "Space Exploration Technologies",
-    "Epirus",
-    "Saronic",
-    "Skydio",
-    "Neros",
-    "Chaos Industries",
-    "Castelion",
-    "Forterra",
-    "Vannevar Labs",
-    "Rebellion Defense",
-    "Primer",
-    "Second Front Systems",
-    "Hadrian",
-
-    # Space & Aerospace
-    "Rocket Lab", "Rocket Lab USA",
-    "Relativity Space",
-    "Axiom Space",
-    "Sierra Space",
-    "Varda Space Industries",
-    "Impulse Space",
-    "Planet Labs",
-    "Muon Space",
-    "Albedo",
-    "BlackSky", "BlackSky Technology",
-    "Capella Space",
-
-    # Nuclear & Energy
-    "Oklo",
-    "Kairos Power",
-    "TerraPower",
-    "X-energy",
-    "NuScale", "NuScale Power",
-    "Radiant",
-    "Fervo Energy",
-
-    # AI & Robotics
-    "Scale AI",
-    "OpenAI",
-    "Anthropic",
-    "Figure AI",
-    "Boston Dynamics",
-    "Agility Robotics",
-
-    # Biotech
-    "Moderna",
-    "Ginkgo Bioworks",
-]
 
 USASPENDING_API = "https://api.usaspending.gov/api/v2"
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_JS = ROOT / "data.js"
-
-# Sectors that plausibly hold federal prime contracts. A vertical-farming or
-# consumer-fintech company can hold one, but the hit rate is low enough that
-# querying them daily is a waste; --scope all still covers them weekly.
-GOV_SECTORS = re.compile(
-    r"defen[cs]e|space|aerospace|nuclear|energy|robotic|semiconductor|"
-    r"quantum|biotech|materials|manufactur|autonom|security|sensor|"
-    r"communications|drone|maritime|hypersonic", re.I)
+# {our name: {"names": [legal names it signs under], "bought": [firms it owns that sign under their own name],
+#             "states": [states these are registered in besides our record's], "why": where that comes from}}
+# `--elsewhere` finds the next ones.
+FILED_AS = json.loads((ROOT / "scripts" / "filed_as.json").read_text(encoding="utf-8"))
 
 _SUFFIX = re.compile(
-    r"\b(inc|incorporated|llc|l\.?l\.?c|corp|corporation|co|company|ltd|limited|"
+    r"\b(inc|incorporated|llc|l\.?l\.?c|corp|corporation|co|company|ltd|limited|pbc|"
     r"lp|llp|plc|holdings?|group|the)\b\.?", re.I)
 
 # Words a startup routinely appends to its own trading name. Stripped from the
@@ -136,97 +62,74 @@ _DESC_TIGHT = (r"industries|technologies|aerospace|space|robotics|dynamics|"
                r"systems|labs?|defense|defence")
 _DESC_BROAD = (_DESC_TIGHT + r"|technology|automation|aviation|energy|power|"
                r"works|laboratories|sciences|solutions|manufacturing|"
-               r"international|usa|us")
+               r"international|usa|us|federal|government")
 _DESCRIPTOR_TIGHT = re.compile(rf"\b({_DESC_TIGHT})\b", re.I)
 _DESCRIPTOR_BROAD = re.compile(rf"\b({_DESC_BROAD})\b", re.I)
 
-# Our own company names that are ordinary English words, so a same-named
-# federal vendor is likely. Derived from the 816 US companies in data.js
-# intersected with /usr/share/dict/words; baked in as a constant because CI
-# runners have no system dictionary. Regenerate with:
-#   comm -12 <(names) <(dict)
+# Our own company names that are ordinary English words, so a same-named federal
+# vendor is likely. Written out because the machine that runs this has no dictionary.
 GENERIC_NAMES = {
-    "albacore", "albedo", "ample", "antares", "armada", "athanor", "atmo",
-    "augury", "axion", "becoming", "bountiful", "brimstone", "burro",
-    "cambium", "cape", "cognition", "cover", "deterrence", "dexterity",
-    "diode", "dispatcher", "divergent", "drafter", "electra", "enigma",
-    "formic", "foxglove", "gambit", "glimpse", "halo", "harbinger", "helion",
-    "icon", "icarus", "integrate", "kestrel", "lambda", "laminar", "loyal",
-    "lydian", "material", "mara", "matter", "mazama", "meter", "nominal",
-    "nudge", "octavia", "orchid", "ouster", "outrider", "pilgrim", "pivotal",
-    "poolside", "privateer", "profluent", "quilter", "radiant", "remora",
-    "resilience", "revel", "revere", "saronic", "seneca", "singularity",
-    "sorcerer", "span", "specter", "spiritus", "squint", "substrate", "swan",
-    "tempo", "theseus", "twelve", "twenty", "umbra", "union", "unspun",
-    "until", "vast", "verse", "zoo",
+    "adyton", "albacore", "albedo", "also", "ample", "andean", "anode",
+    "antares", "armada", "athanor", "atlas", "atmo", "augury", "axion",
+    "becoming", "beewise", "biosphere", "bountiful", "brimstone", "burro",
+    "cambium", "cape", "cognition", "coherence", "covenant", "cover",
+    "deterrence", "dexterity", "diode", "dispatcher", "divergent", "drafter",
+    "electra", "enigma", "formic", "foxglove", "gambit", "glacier", "glimpse",
+    "halo", "harbinger", "helicon", "helion", "icarus", "icon", "integrate",
+    "kestrel", "lambda", "laminar", "lightship", "loyal", "lydian", "mantel",
+    "mara", "material", "matter", "mazama", "merlin", "meter", "mundane",
+    "nidus", "nominal", "nudge", "octant", "octavia", "orchid", "ouster",
+    "outrider", "parallax", "pascal", "pilgrim", "pivotal", "poolside",
+    "privateer", "profluent", "queue", "quilt", "quilter", "radiant",
+    "remora", "resilience", "revel", "revere", "sancho", "saronic", "seneca",
+    "singularity", "sorcerer", "span", "specter", "spiritus", "squint",
+    "substrate", "swan", "tempo", "thatch", "theseus", "tulip", "twelve",
+    "twenty", "umbra", "union", "unspun", "until", "uplift", "vast", "verse",
+    "zoo",
 }
 
 
 def _norm_vendor(s: str, descriptors: re.Pattern | None = None) -> str:
-    s = (s or "").lower()
-    s = re.sub(r"[^a-z0-9\s]", " ", s)
-    for _ in range(3):
-        t = re.sub(r"\s+", " ", _SUFFIX.sub(" ", s)).strip()
-        if t == s:
-            break
-        s = t
-    if descriptors is not None:
-        for _ in range(3):
-            t = re.sub(r"\s+", " ", descriptors.sub(" ", s)).strip()
+    s = re.sub(r"[^a-z0-9\s]", " ", (s or "").lower())
+    for pattern in (_SUFFIX, descriptors):
+        for _ in range(3 if pattern else 0):
+            t = re.sub(r"\s+", " ", pattern.sub(" ", s)).strip()
             if t == s or not t:
                 break
             s = t
     return re.sub(r"\s+", "", s)
 
 
-def recipient_matches(queried: str, awardee: str) -> bool:
-    """Is this award really our company's?
+def recipient_matches(queried: str, awardee: str, exact: bool = False) -> bool:
+    """Is this supplier our company? Its name has to be the company's name once "Inc" and "LLC" go, or once the
+    words after it go one by one: SARONIC TECHNOLOGIES is Saronic, KATALYST SPACE TECHNOLOGIES is Katalyst Space.
 
-    `recipient_search_text` is FUZZY, so USASpending returns "APEX SYSTEMS LLC"
-    (a Virginia IT staffing firm) when asked about our Apex, and "RADIANT
-    LOGISTICS INC" when asked about Radiant Industries. Both would post a
-    stranger's federal revenue on our company profile.
-
-    Containment is not a usable rule here, because it cannot separate
-    "apex" ⊂ "apex systems" (wrong) from "anduril" ⊂ "anduril industries"
-    (right). So we require EQUALITY after stripping legal suffixes from both
-    sides and trading descriptors from the awardee — with the descriptor list
-    narrowed for the 83 company names that are ordinary English words.
-
-    Worked examples, all real:
-      Anduril    vs ANDURIL INDUSTRIES, INC.    accept (coined name, broad tier)
-      Saronic    vs SARONIC TECHNOLOGIES, INC   accept (generic name, but
-                                                "technologies" is in the tight
-                                                tier — a frontier-tech word)
-      Apex       vs APEX MANUFACTURING COMPANY  reject (generic name, and
-                                                "manufacturing" is broad-tier
-                                                only)
-      Apex       vs APEX TECHNOLOGY, INC.       reject (singular "technology"
-                                                is broad-tier only)
-      Radiant    vs RADIANT LOGISTICS INC       reject (no descriptor match)
-
-    The caller also constrains each query by the company's home state, so a
-    same-named vendor in another state never reaches this function at all.
+    A name that is an ordinary word may drop only the words a young hard-tech firm uses, so APEX MANUFACTURING
+    COMPANY and RADIANT LOGISTICS stay out. `exact` is for legal names from filed_as.json, which must match whole.
     """
-    if not queried or not awardee:
-        return False
     q = _norm_vendor(queried)
     if not q:
         return False
     if q == _norm_vendor(awardee):
         return True
-    tier = (_DESCRIPTOR_TIGHT if queried.strip().lower() in GENERIC_NAMES
-            else _DESCRIPTOR_BROAD)
-    return q == _norm_vendor(awardee, descriptors=tier)
+    if exact:
+        return False
+    tier = _DESCRIPTOR_TIGHT if queried.strip().lower() in GENERIC_NAMES else _DESCRIPTOR_BROAD
+    words = re.sub(r"[^a-z0-9\s]", " ", (awardee or "").lower()).split()
+    while len(words) > 1 and (tier.fullmatch(words[-1]) or _SUFFIX.fullmatch(words[-1])):
+        words.pop()
+        if q == _norm_vendor(" ".join(words)):
+            return True
+    return False
 
 
-def companies_from_data_js(scope: str) -> list[dict]:
-    """US companies worth querying, each with the state used to disambiguate."""
+def companies_from_data_js() -> list[dict]:
+    """Every US company, each with the states used to tell it from its namesakes."""
     js = (
         'const fs=require("fs"),vm=require("vm");const s={};vm.createContext(s);'
         'vm.runInContext(fs.readFileSync(process.argv[1],"utf8")'
         '+";globalThis.__n=COMPANIES.map(c=>({name:c.name,country:c.country||\'\','
-        'state:c.state||\'\',sector:c.sector||\'\',status:c.status||\'\','
+        'state:c.state||\'\',status:c.status||\'\','
         'former:c.formerNames||[]}));",s);'
         "console.log(JSON.stringify(s.__n));"
     )
@@ -236,16 +139,20 @@ def companies_from_data_js(scope: str) -> list[dict]:
     # Dead companies cannot win new awards; their history is already recorded.
     rows = [r for r in rows
             if r["country"] == "United States" and r["status"] not in ("dead",)]
-    if scope != "all":
-        rows = [r for r in rows if GOV_SECTORS.search(r["sector"] or "")]
     out = []
     for r in rows:
-        out.append({"name": r["name"], "state": r["state"]})
-        # A renamed company's awards stay filed under its old name for a while,
-        # so query each former name too and credit what it finds to the current one.
-        for f in r.get("former") or []:
-            if isinstance(f, str) and f.strip():
-                out.append({"name": f, "state": r["state"], "canonical": r["name"]})
+        filed = FILED_AS.get(r["name"], {})
+        where = {"state": r["state"], "states": [s for s in [r["state"], *filed.get("states", [])] if s] if r["state"] else []}
+        out.append({"name": r["name"], **where})
+        # A renamed company's awards stay under its old name for a while, and some companies never use the
+        # name we know them by. What these searches find counts for the company.
+        for old in r.get("former") or []:
+            if isinstance(old, str) and old.strip():
+                out.append({"name": old, "canonical": r["name"], **where})
+        for legal in filed.get("names", []):
+            out.append({"name": legal, "canonical": r["name"], "exact": True, **where})
+        for firm in filed.get("bought", []):
+            out.append({"name": firm, "canonical": r["name"], "exact": True, "bought": True, **where})
     return out
 
 
@@ -271,14 +178,15 @@ def fetch_with_retry(url, headers=None, json_payload=None, method="get", max_ret
     print(f"  All {max_retries} attempts failed for {url}")
     return None
 
-def fetch_contracts_for_company(company_name, start_date=None, state=None):
-    """Fetch federal contracts for a specific company.
+CONTRACTS = ["A", "B", "C", "D"]
+GRANTS = ["02", "03", "04", "05"]      # grants and cooperative agreements
 
-    `state` is the company's home state from data.js. Passing it narrows the
-    query to recipients registered there, which is what separates our Apex
-    (California) from APEX SYSTEMS LLC (Virginia) — a distinction the name
-    alone cannot make. Omitted when we do not hold a state, in which case the
-    name rule stands on its own.
+
+def fetch_contracts_for_company(company_name, start_date=None, states=(), kinds=CONTRACTS):
+    """One company's federal contracts (or grants, with kinds=GRANTS), largest first.
+
+    `states` are where it is registered: that is what separates our Apex (California) from APEX SYSTEMS LLC
+    (Virginia). Without any, the name alone has to do.
     """
     if start_date is None:
         start_date = (datetime.now() - timedelta(days=365)).strftime("%Y-%m-%d")
@@ -294,7 +202,7 @@ def fetch_contracts_for_company(company_name, start_date=None, state=None):
                     "end_date": end_date
                 }
             ],
-            "award_type_codes": ["A", "B", "C", "D"]  # Contracts only
+            "award_type_codes": kinds
         },
         "fields": [
             "Award ID",
@@ -305,101 +213,120 @@ def fetch_contracts_for_company(company_name, start_date=None, state=None):
             "Award Type",
             "Start Date",
             "End Date",
-            "Description"
+            "Description",
+            "Recipient Location"
         ],
         "page": 1,
         "limit": 100,
         "sort": "Award Amount",
         "order": "desc"
     }
-    if state:
-        payload["filters"]["recipient_locations"] = [
-            {"country": "USA", "state": state}
-        ]
+    if states:
+        payload["filters"]["recipient_locations"] = [{"country": "USA", "state": s} for s in states]
 
-    response = fetch_with_retry(
-        f"{USASPENDING_API}/search/spending_by_award/",
-        headers={"Content-Type": "application/json"},
-        json_payload=payload,
-        method="post"
-    )
-    if response is None:
-        print(f"Error fetching contracts for {company_name}: all retries failed")
-        return None
-    return response.json()
+    rows = []
+    for page in range(1, 11):            # a hundred at a time; Palantir and SpaceX have more
+        payload["page"] = page
+        response = fetch_with_retry(
+            f"{USASPENDING_API}/search/spending_by_award/",
+            headers={"Content-Type": "application/json", "User-Agent": "research-script/1.0"},
+            json_payload=payload,
+            method="post"
+        )
+        if response is None:
+            print(f"Error fetching contracts for {company_name}: all retries failed")
+            return None
+        answer = response.json()
+        rows += answer.get("results", [])
+        if page == 1 and not any(recipient_matches(company_name, a.get("Recipient Name", "")) for a in rows):
+            break                        # a hundred strangers: the rest are strangers too
+        if not (answer.get("page_metadata") or {}).get("hasNext"):
+            break
+        time.sleep(0.35)
+    return {"results": rows}
 
-def fetch_all_contracts(targets=None):
-    """Fetch contracts for every target, keeping only verified awardees."""
-    all_contracts = []
-    if targets is None:
-        targets = [{"name": n, "state": ""} for n in TRACKED_COMPANIES]
-    kept = rejected = 0
+def fetch_all_contracts(targets, kinds=CONTRACTS, start_date=None, anywhere=False):
+    """Every target's awards, keeping only suppliers that are the company. `anywhere` ignores the state."""
 
-    for i, t in enumerate(targets, 1):
-        company, state = t["name"], t.get("state") or ""
-        result = fetch_contracts_for_company(company, state=state)
-        if not (result and "results" in result):
-            continue
+    def ask(t):
+        result = fetch_contracts_for_company(t["name"], start_date, () if anywhere else t["states"], kinds)
+        time.sleep(0.35)               # polite; USAspending throttles hard at ~10 req/s
+        return result
 
-        hits = 0
-        for award in result["results"]:
-            awardee = award.get("Recipient Name", "")
-            if not recipient_matches(company, awardee):
-                rejected += 1
+    all_contracts, kept, rejected, failed = [], 0, 0, 0
+    with ThreadPoolExecutor(4) as pool:             # about three requests a second in all
+        for i, (t, result) in enumerate(zip(targets, pool.map(ask, targets)), 1):
+            if not (result and "results" in result):
+                failed += 1
                 continue
-            all_contracts.append({
-                "company": t.get("canonical") or company,
-                "awardId": award.get("Award ID", ""),
-                "recipientName": awardee,
-                "amount": award.get("Award Amount", 0),
-                "agency": award.get("Awarding Agency", ""),
-                "subAgency": award.get("Awarding Sub Agency", ""),
-                "awardType": award.get("Award Type", ""),
-                "startDate": award.get("Start Date", ""),
-                "endDate": award.get("End Date", ""),
-                "description": award.get("Description", "")[:200] if award.get("Description") else ""
-            })
-            hits += 1
-            kept += 1
+            company, hits = t["name"], 0
+            for award in result["results"]:
+                awardee = award.get("Recipient Name", "")
+                if not recipient_matches(company, awardee, t.get("exact", False)):
+                    rejected += 1
+                    continue
+                all_contracts.append({
+                    "company": t.get("canonical") or company,
+                    "awardId": award.get("Award ID", ""),
+                    "recipientName": awardee,
+                    "signedAs": company if t.get("exact") else "",
+                    "state": (award.get("Recipient Location") or {}).get("state_code") or "",
+                    "amount": award.get("Award Amount", 0),
+                    "agency": award.get("Awarding Agency", ""),
+                    "subAgency": award.get("Awarding Sub Agency", ""),
+                    "awardType": award.get("Award Type", ""),
+                    "startDate": award.get("Start Date", ""),
+                    "endDate": award.get("End Date", ""),
+                    "description": (award.get("Description") or "")[:200 if kinds is CONTRACTS else 900],
+                    "url": f"https://www.usaspending.gov/award/{award['generated_internal_id']}" if award.get("generated_internal_id") else ""
+                })
+                hits += 1
+            kept += hits
+            if hits:
+                dropped = len(result["results"]) - hits
+                note = f", {dropped} rejected as a different vendor" if dropped else ""
+                print(f"  [{i}/{len(targets)}] {company}: {hits} verified{note}", flush=True)
 
-        if hits:
-            dropped = len(result["results"]) - hits
-            note = f", {dropped} rejected as a different vendor" if dropped else ""
-            print(f"  [{i}/{len(targets)}] {company}: {hits} verified{note}")
-        time.sleep(0.35)   # polite; USASpending throttles hard at ~10 req/s
-
-    print(f"\nverified awards: {kept}   rejected as a different vendor: {rejected}")
+    print(f"\nverified awards: {kept}   rejected as a different vendor: {rejected}   no answer: {failed}")
+    if failed > len(targets) / 10:
+        raise SystemExit("USAspending did not answer for more than one company in ten, so the last good files stay")
     return all_contracts
 
-# Canonical-name map for vendors whose contracts appear under multiple aliases
-# in USASpending. We query both forms (higher hit rate) then merge at aggregation.
-CANONICAL_NAME = {
-    "Anduril Industries": "Anduril",
-    "Palantir Technologies": "Palantir",
-    "Space Exploration Technologies": "SpaceX",
-    "Rocket Lab USA": "Rocket Lab",
-    "NuScale Power": "NuScale",
-    "BlackSky Technology": "BlackSky",
-}
+
+def elsewhere(targets):
+    """Suppliers with a company's exact name in a state we do not list: ours registered elsewhere, or a namesake?"""
+    listed, found = {(t.get("canonical") or t["name"]): t["states"] for t in targets}, {}
+    for c in fetch_all_contracts(targets, anywhere=True):
+        if listed[c["company"]] and c["state"] not in listed[c["company"]]:
+            row = found.setdefault((c["company"], c["recipientName"], c["state"]), [0, 0, c["description"][:70]])
+            row[0] += 1
+            row[1] += c["amount"] or 0
+    for (company, supplier, state), (count, total, about) in sorted(found.items(), key=lambda r: -r[1][1]):
+        print(f"{company} | {supplier} | {state or 'abroad'} | {count} for {short_money(total)} | {about}")
+
 
 def aggregate_by_company(contracts):
-    """Aggregate contracts by company for the GOV_CONTRACTS format.
-
-    Merges aliases (e.g. 'Anduril Industries' -> 'Anduril') via CANONICAL_NAME
-    so the customer-intelligence page doesn't show the same vendor twice.
-    """
+    """One row per company: how much, how many, which agencies, and the five largest."""
     company_data = {}
+    counted = set()
 
     for contract in contracts:
-        # Normalize to canonical name before aggregating
-        company = CANONICAL_NAME.get(contract["company"], contract["company"])
+        company = contract["company"]
+        # A company we search under two spellings returns the same awards twice: count each once.
+        # Until 29 Dec 2026 this doubled Anduril ($4.3B for $2.2B) and Palantir ($1.8B for $0.9B).
+        award = (company, contract.get("awardId"), contract.get("amount"), contract.get("startDate"), contract.get("agency"))
+        if contract.get("awardId") and award in counted:
+            continue
+        counted.add(award)
         if company not in company_data:
             company_data[company] = {
                 "company": company,
                 "totalGovValue": 0,
                 "contractCount": 0,
-                "agencies": set(),
-                "recentContracts": []
+                "agencies": {},
+                "buyers": {},
+                "names": {},
+                "largest": []
             }
 
         amount = contract.get("amount", 0) or 0
@@ -407,41 +334,199 @@ def aggregate_by_company(contracts):
         company_data[company]["contractCount"] += 1
 
         if contract.get("agency"):
-            company_data[company]["agencies"].add(contract["agency"])
+            spent = company_data[company]["agencies"]
+            spent[contract["agency"]] = spent.get(contract["agency"], 0) + amount
 
-        # Keep top 5 recent contracts
-        if len(company_data[company]["recentContracts"]) < 5:
-            company_data[company]["recentContracts"].append({
-                "amount": amount,
-                "agency": contract.get("agency", ""),
-                "description": contract.get("description", ""),
-                "date": contract.get("startDate", "")
-            })
+        # The Navy and the Air Force, not "Department of Defense" for both.
+        buyer = company_data[company]["buyers"].setdefault(contract.get("subAgency") or contract.get("agency") or "Not stated",
+                                                           {"department": contract.get("agency", ""), "total": 0, "count": 0})
+        buyer["total"] += amount
+        buyer["count"] += 1
+
+        names = company_data[company]["names"]
+        names[contract.get("signedAs", "")] = names.get(contract.get("signedAs", ""), 0) + amount
+
+        company_data[company]["largest"].append({
+            "amount": amount,
+            "signedAs": contract.get("signedAs", ""),
+            "agency": contract.get("subAgency") or contract.get("agency", ""),
+            "description": contract.get("description", ""),
+            "date": contract.get("startDate", ""),
+            "url": contract.get("url", "")
+        })
 
     # Convert to list format
     result = []
     for company, data in company_data.items():
         if data["contractCount"] > 0:
             total = data["totalGovValue"]
+            # Rounded down, because the "+" says "at least".
             if total >= 1_000_000_000:
-                total_str = f"${total/1_000_000_000:.1f}B+"
+                total_str = f"${total // 100_000_000 / 10:.1f}B+"
             elif total >= 1_000_000:
-                total_str = f"${total/1_000_000:.0f}M+"
-            else:
+                total_str = f"${total // 1_000_000:.0f}M+"
+            elif total >= 1_000:
                 total_str = f"${total/1_000:.0f}K"
+            else:                                   # a place on an umbrella contract is worth $500 until work is ordered
+                total_str = f"${total:.0f}"
 
             result.append({
                 "company": company,
                 "totalGovValue": total_str,
                 "contractCount": data["contractCount"],
-                "agencies": list(data["agencies"])[:5],
-                "recentContracts": data["recentContracts"],
+                "agencies": sorted(data["agencies"], key=lambda a: -data["agencies"][a])[:5],   # biggest buyer first
+                "total": round(total),
+                "buyers": [{"agency": name, **b, "total": round(b["total"])} for name, b in sorted(data["buyers"].items(), key=lambda kv: -kv[1]["total"])],
+                # Legal names other than its own, most money first; "" stands for its own name.
+                "signedAs": sorted(data["names"], key=lambda n: -data["names"][n]),
+                "largest": sorted(data["largest"], key=lambda c: -c["amount"])[:5],
                 "lastUpdated": datetime.now().strftime("%Y-%m-%d")
             })
 
     # Sort by total value
     result.sort(key=lambda x: x["contractCount"], reverse=True)
     return result
+
+RESEARCH = re.compile(r"\b(?:SBIR|STTR|small business innovat\w+ research|small business technology transfer)", re.I)
+PHASE = re.compile(r"\b(?:ph(?:ase)?\.?|SBIR|STTR|D2P)\s*(III|II|I|3|2|1)\b", re.I)
+
+
+def research_awards(contracts):
+    """The small-business research awards (SBIR and STTR) among the contracts, largest first.
+
+    Phase III is the one to watch: the research is done and the agency is buying. Until 29 Dec 2026 a
+    separate script searched all of USAspending, matched names loosely, guessed years from the award number
+    (some came out as 2088) and topped the list up with 27 typed rows.
+    """
+    out, seen = [], set()
+    for c in contracts:
+        what = c.get("description") or ""
+        company = c["company"]
+        if not RESEARCH.search(what) or (company, c.get("awardId")) in seen:
+            continue
+        seen.add((company, c.get("awardId")))
+        phase = PHASE.search(what)
+        number = {"1": "I", "2": "II", "3": "III"}.get(phase.group(1), phase.group(1).upper()) if phase else ""
+        amount = c.get("amount") or 0
+        out.append({"company": company, "phase": f"Phase {number}" if number else "", "agency": c.get("subAgency") or c.get("agency", ""),
+                    "topic": what, "amount": short_money(amount), "amountUsd": round(amount),
+                    "date": c.get("startDate") or "", "year": int((c.get("startDate") or "0")[:4]), "url": c.get("url", ""),
+                    "lastUpdated": datetime.now().strftime("%Y-%m-%d")})
+    return sorted(out, key=lambda r: -r["amountUsd"])
+
+
+def short_money(amount):
+    return f"${amount / 1e9:.1f}B" if amount >= 999.5e6 else f"${amount / 1e6:.1f}M" if amount >= 999.5e3 else f"${amount / 1e3:.0f}K"
+
+
+# Lines about the call for proposals, which some agencies paste where the project's title belongs.
+NOT_A_TITLE = re.compile(r"energy\.gov\. to|to apply to this foa|mod 0001|purpose of amendment|awards issued prior to january|funding opportunity announcement|copy of the (?:funding|notice)", re.I)
+ACRONYMS = {w.lower(): w for w in ("AI ML UAS UAV UAVs DoD DOE NASA NSF NIH NIST DARPA ARPA-E ARPA-H US USA DNA RNA mRNA CRISPR CO2 H2 LIDAR MW MWh GW GWh kW kWh kV DC AC EV EVs SMR SMRs HALEU "
+    "TRISO ISM VTOL eVTOL SBIR STTR USDA FAA EPA ALS HIV COVID-19 HVDC SiC GaN II III IV PV LCOE EGS GNSS CYGNSS MSW VA NdFeB PNT PGM 5G 3D PGMs GEOS FOA "
+    "AFRL AFWERX APFIT ASV BPA C-UAS CBP CLPS CsUAS CSO CUAS D2P2 DHS DIU EW FAA FEMA FFP FMTV FPV FSR FY25 FY26 FY27 GBAD GEO GHz GMLRS GPS I-CsUAS IDIQ IRS ISR ISS IT "
+    "JIATF JLTV JPL KA-band kg KU-band LEO LNC LSTO MDA MR-UAS MUSV NAVAIR NAVSEA NOAA NORAD NORTHCOM NRL NRO NSSL O&S OMAO ONR OTA PLEO PWS R&D RF S2P2 SATCOM SBA SDA SIP "
+    "SOCOM SOCPAC SOW STRATFI sUAS TACFI TITAN TO TSA UxS USAF USMC USN USSF USV USVs VADR WHCA X2E "
+    "Altius Anduril Anvil Army AVITI Dragon Falcon Foundry Gotham Lattice Marines Maven Navy Neros Onebrief Palantir Pulsar Roadrunner Skydio SpaceX Starlink Starshield Starship").split() if w != "TO"}
+
+
+PLACES = re.compile(r"\b(?:puerto rico|great lakes|gulf of (?:mexico|america)|pacific|atlantic|arctic|guam|hawaii|alaska|california|texas|florida|colorado|virginia|maryland|"
+                    r"new mexico|new york|north carolina|south carolina|ohio|idaho|utah|nevada|arizona|alabama|mississippi|massachusetts|washington|"
+                    r"ukraine|israel|taiwan|japan|korea|poland|jordan|kuwait|philippines|australia|germany|norway|africa|europe|indo-pacific)\b")
+
+
+# Letters with no vowel, or a few letters and a number, are an acronym or a code: "hhs", "to137".
+CODE = re.compile(r"(?!(?:ft|lb|lbs|km|cm|mm|kg|ms|st|nd|rd|th|jr|sr|lt|dr|mr|mrs|vs|hr|hrs|qty|llc|ltd|mfg|pkg|bldg|blvd|by|my|why|dry|fly|sky|try|spy|tb|wt|pt|sq)$)(?:[b-df-hj-np-tv-z]{2,6}|[a-z]{2,4}\d{1,4})")
+
+
+def calm(text):
+    """Capital letters as a sentence. Text that is already in mixed case stays as it is."""
+    text = re.sub(r"\bIGF::\w+::IGF\b", " ", html.unescape(text or ""))        # a contracting code, not a word
+    text = re.sub(r"\s+", " ", text).strip()
+    letters = [c for c in text if c.isalpha()]
+    if letters and sum(c.isupper() for c in letters) > 0.7 * len(letters):
+        spelled = {m.lower(): m for m in re.findall(r"\(([A-Z][A-Z0-9&/-]{1,7})\)", text)}      # "(ICM)" stays capital, here and later
+        text = re.sub(r"[A-Za-z0-9&/-]+", lambda m: spelled.get(m.group(0).lower()) or "/".join(ACRONYMS.get(x.lower()) or (x.upper() if CODE.fullmatch(x) else x) for x in m.group(0).split("/")), text.lower())
+        text = PLACES.sub(lambda m: m.group(0).title(), text)
+        text = re.sub(r"(?:^\W*|(?<=[.!?]\s))[a-z]", lambda m: m.group(0).upper(), text)
+    return text
+
+
+def grant_title(text, company):
+    """The project's own title out of the record's description, or "" when the record holds only paperwork."""
+    text = re.sub(r"\s+", " ", html.unescape(text or "")).strip()
+    if NOT_A_TITLE.search(text[:220]):
+        return ""
+    text = re.sub(r"\bU\.\s?S\.", "US", text, flags=re.I)
+    named = (re.search(r"(?:project(?:'s)? title|\btitle|\btitled|\bentitled)\W{1,4}(?!III\b)(.+)", text, re.I) or [None, None])[1]
+    if named:
+        text = re.split(r"''|\"\"|”", named)[0] if re.search(r"(?:title\w*|entitled)\W*(?:''|“|\")", text, re.I) else named
+    text = re.sub(r"^(?:SBIR|STTR)[ /A-Z-]*(?:PHASE\s+\w+|FAST-TRACK)\s*:\s*", "", text, flags=re.I)
+    text = re.sub(r"^(?:BIPARTISAN INFRASTRUCTURE (?:LAW|LEGISLATION)|INFLATION REDUCTION ACT)\s*(?:\(\w+\))?\s*[-–:]*\s*(?:PROJECT TITLED:?\s*)?(?:BIL\s*[-–:]\s*)?", "", text, flags=re.I)
+    text = re.split(r"\s*-?\s*(?:this |the )?(?:broader[/ ]|overarching objective|objective (?:of|is)|objectives? overview|goal of|purpose of (?:the|this)|main objective)|\s+-\s*(?=the |evaluation |project summary)", text, flags=re.I)[0]
+    text = re.sub(r"^(?:NEW AWARD|NEW)\b[^:]{0,60}:\s*", "", text, flags=re.I)
+    text = re.sub(r"^\W*(?:(?:PURPOSE|DESCRIPTION|BIL|DE-FE\d+|\d{2}-[A-Z0-9]+-\d{4}|(?:CONTROL (?:NUMBER|NO\.?)?\W*)?\d{4}-\d{4})\b[\s:,-]*)+", "", text, flags=re.I)
+    # The next sentence often follows without a full stop: it starts with the company's name or with "this project".
+    for again in (r"\s+(?:the|our|this) (?:project|proposal|award|competitive|cooperative|interdisciplinary)\b", r"[\s.,]+" + re.escape(company.split()[0]) + r"\b", r"\s+in the scope of\b"):
+        cut = re.search(again, text[20:], re.I)
+        if cut:
+            text = text[:20 + cut.start()]
+    text = text.strip(" -–.;:,'\"“”[*")
+    if len(text) > 190:                      # the first sentence, or as much of it as fits
+        first = re.split(r"(?<=[a-z0-9)])\. ", text, flags=re.I)[0]
+        text = first if len(first) <= 190 else first[:190].rsplit(" ", 1)[0] + "…"
+    text = re.sub(re.escape(company), company, calm(text), flags=re.I)
+    return text if len(text) > 18 else ""
+
+
+def grant_rows(awards):
+    """Federal grants and cooperative agreements to our companies, newest first, each with its award page."""
+    out, seen = [], set()
+    for a in awards:
+        company = a["company"]
+        if (company, a["awardId"]) in seen or not a.get("amount"):
+            continue
+        seen.add((company, a["awardId"]))
+        out.append({"company": company, "agency": a.get("subAgency") or a.get("agency", ""), "department": a.get("agency", ""),
+                    "title": grant_title(a["description"], company),
+                    "amount": short_money(a["amount"]), "amountUsd": round(a["amount"]), "date": a.get("startDate") or "", "url": a["url"],
+                    **({"signedAs": a["signedAs"]} if a.get("signedAs") else {})})
+    return sorted(out, key=lambda r: r["date"], reverse=True)
+
+
+def save_grants(rows):
+    save_to_json(rows, "federal_grants_auto.json")
+    by = {}
+    for r in rows:                       # the small file the company cards load
+        c = by.setdefault(r["company"], {"company": r["company"], "count": 0, "total": 0, "agencies": []})
+        c["count"] += 1
+        c["total"] += r["amountUsd"]
+        if r["agency"] not in c["agencies"]:
+            c["agencies"].append(r["agency"])
+    text = f"// Federal grants by company, from USAspending.gov, read {datetime.now():%Y-%m-%d}. Written by scripts/fetch_usaspending.py --grants\n"
+    text += "const FEDERAL_GRANTS = " + json.dumps(sorted(by.values(), key=lambda c: -c["total"]), ensure_ascii=False, indent=1) + ";\n"
+    (ROOT / "data" / "federal_grants_auto.js").write_text(text, encoding="utf-8")
+
+
+def tidy(contracts):
+    """Each award once, under our record's own name, with the day it first appeared in our file. The Pentagon
+    publishes about 90 days after signing, so an award is news on the day it shows up here. An award under a
+    legal name or in a state we have only just started to read has no such day: it is old news to the register."""
+    path, today = ROOT / "data" / "gov_contracts_raw.json", f"{datetime.now():%Y-%m-%d}"
+    try:
+        last = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        last = []
+    before = {a.get("url"): a.get("firstSeen", "") for a in last if a.get("url")}
+    read = {(a["company"], a.get("signedAs", ""), a.get("state", "")) for a in last}
+    out = {}
+    for a in contracts:
+        company = a["company"]
+        filed = FILED_AS.get(company, {})
+        old = not last or (a.get("signedAs") or a.get("state") in filed.get("states", [])) and (company, a.get("signedAs", ""), a.get("state", "")) not in read
+        out[company, a["url"] or a["awardId"]] = {**a, "company": company, "description": re.sub(rf"\b{re.escape(company)}\b", company, calm(a["description"]), flags=re.I),
+                                                  "firstSeen": before.get(a["url"], "" if old else today)}
+    return list(out.values())
+
 
 def save_to_json(data, filename):
     """Save data to JSON file."""
@@ -463,6 +548,7 @@ def generate_js_snippet(aggregated_data):
         js_output += f"  {{\n"
         js_output += f'    company: "{item["company"]}",\n'
         js_output += f'    totalGovValue: "{item["totalGovValue"]}",\n'
+        js_output += f'    total: {item["total"]},\n'
         js_output += f'    contractCount: {item["contractCount"]},\n'
         js_output += f'    agencies: {json.dumps(item["agencies"])},\n'
         js_output += f'    lastUpdated: "{item["lastUpdated"]}"\n'
@@ -480,37 +566,34 @@ def generate_js_snippet(aggregated_data):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--scope", choices=["hot", "all", "legacy"], default="hot",
-                    help="hot = US companies in contract-winning sectors "
-                         "(daily); all = every US company (weekly); "
-                         "legacy = the old 48-name list")
+    ap.add_argument("--elsewhere", action="store_true",
+                    help="only print suppliers with a company's exact name in a state we do not list")
+    ap.add_argument("--grants", action="store_true",
+                    help="read grants instead of contracts, for every US company, two years back (weekly)")
     args = ap.parse_args()
 
     print("=" * 60)
     print("USAspending.gov Government Contracts Fetcher")
     print("=" * 60)
 
-    if args.scope == "legacy":
-        targets = [{"name": n, "state": ""} for n in TRACKED_COMPANIES]
-    else:
-        # Curated aliases first — they carry the spellings USASpending files
-        # awards under, and are queried without a state filter because an alias
-        # like "Space Exploration Technologies" may be registered elsewhere —
-        # then everything else in scope, deduped.
-        derived = companies_from_data_js(args.scope)
-        seen, targets = set(), []
-        for t in ([{"name": n, "state": ""} for n in TRACKED_COMPANIES] + derived):
-            if t["name"].lower() not in seen:
-                seen.add(t["name"].lower())
-                targets.append(t)
-
-    print(f"Scope: {args.scope} — querying {len(targets)} companies "
-          f"(was 48 hardcoded)")
+    targets = companies_from_data_js()
+    print(f"{len(targets)} names")
     print(f"Date: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
     print("=" * 60)
 
+    if args.elsewhere:
+        elsewhere(targets)
+        return
+
+    if args.grants:
+        since = (datetime.now() - timedelta(days=730)).strftime("%Y-%m-%d")
+        rows = grant_rows(fetch_all_contracts(targets, GRANTS, since))
+        save_grants(rows)
+        print(f"{len(rows)} grants to {len({r['company'] for r in rows})} companies")
+        return
+
     # Fetch all contracts
-    contracts = fetch_all_contracts(targets)
+    contracts = tidy(fetch_all_contracts(targets))
     print(f"\nTotal contracts found: {len(contracts)}")
 
     # Aggregate by company
@@ -520,6 +603,7 @@ def main():
     # Save raw data
     save_to_json(contracts, "gov_contracts_raw.json")
     save_to_json(aggregated, "gov_contracts_aggregated.json")
+    save_to_json(research_awards(contracts), "sbir_awards_auto.json")
 
     # Generate JS snippet
     generate_js_snippet(aggregated)

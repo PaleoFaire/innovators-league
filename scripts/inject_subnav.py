@@ -2,9 +2,8 @@
 """
 Inject cluster sub-nav into pages that belong to a cluster.
 
-Two clusters defined:
-  CAPITAL_CLUSTER   = the 7 Capital-tab pages
-  CALENDAR_CLUSTER  = the 5 Calendar-tab pages
+One cluster defined:
+  capital = the pages under Capital in the menu
 
 Each page gets a horizontal sub-nav strip just below its main <header
 class="il-hero"> (or just below </nav> if no hero). The current page is
@@ -27,20 +26,12 @@ ROOT = Path(__file__).resolve().parent.parent
 # Cluster definitions: filename → display label
 CLUSTERS = {
     "capital": [
-        ("investors.html",             "👥 Investors"),
-        ("investor-intelligence.html", "🕸 Intelligence"),
-        ("investor-hub.html",          "💼 Hub"),
-        ("baskets.html",               "💰 Public Baskets"),
-        ("valuations.html",            "📉 Valuations"),
-        ("captable.html",              "📋 Cap Tables"),
-        ("govradar.html",              "🎖️ Gov Radar"),
-    ],
-    "calendar": [
-        ("catalysts.html",         "🎯 Catalysts"),
-        ("calendar.html",          "📅 Industry Events"),
-        ("launches.html",          "🛰️ Launches"),
-        ("earnings-signals.html",  "📈 Earnings"),
-        ("regulatory.html",        "📋 Regulatory"),
+        ("investors.html",             "Investors"),
+        ("investor-intelligence.html", "Big funds"),
+        ("baskets.html",               "Public baskets"),
+        ("valuations.html",            "Valuations"),
+        ("captable.html",              "Cap tables"),
+        ("govradar.html",              "Government contracts"),
     ],
 }
 
@@ -91,7 +82,7 @@ def inject(path, dry_run=False):
     # sub-nav styles work.
     needs_components_import = "css/_components.css" not in src
 
-    label_prefix = "Capital" if cluster == "capital" else "Calendar"
+    label_prefix = "Capital"
     new_subnav = render_subnav(cluster, fname, label_prefix)
 
     # Replace existing if present (idempotent) — match the new pattern with
