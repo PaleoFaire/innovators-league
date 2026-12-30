@@ -7,6 +7,41 @@
     "common_word_names: one-word company names or name aliases that are also ordinary words or common acronyms. The deal matcher accepts one only where a name stands: not right after another capitalised word ('European Union'), never with a corporate suffix it does not own ('Union AI'), and, as a headline's first word or in a Title Case headline, only directly before the funding verb ('Built for war, Foo raises' is about Foo). scripts/sync_master_list.py prints new candidates."
   ],
   "context_guards": {
+    "Autonomous Solutions": {
+      "only_if": "\\bASI\\b|SoftBank|Mobius|Mendon|Utah|Torrie|heavy equipment|haul truck|construction|mining",
+      "note": "Ours makes self-driving kits for heavy equipment in Mendon, Utah (asirobots.com); the words are also an ordinary phrase."
+    },
+    "Advanced Space": {
+      "only_if": "CAPSTONE|Cheetham|Westminster|Colorado|cislunar|lunar|NASA|Oracle",
+      "note": "Ours runs spacecraft missions from Westminster, Colorado (advancedspace.com); the words are also an ordinary phrase."
+    },
+    "Torus": {
+      "not_if": "tokamak|plasma|fusion",
+      "only_if": "flywheel|energy|storage|batter|Utah|data cent|Walkingshaw|grid",
+      "note": "Ours makes flywheel and battery storage in Utah (torus.co)."
+    },
+    "Monolith": {
+      "not_if": "Monolith AI|monolithic",
+      "only_if": "carbon black|hydrogen|Nebraska|pyrolysis|Hallam|Lincoln|tire",
+      "note": "Ours makes carbon black and hydrogen in Nebraska (monolith-corp.com)."
+    },
+    "Pairwise": {
+      "only_if": "gene|crop|CRISPR|plant|seed|Bayer|Corteva|agricultur",
+      "note": "Ours licenses gene editing for crops (pairwise.com)."
+    },
+    "Hellbender": {
+      "not_if": "salamander",
+      "only_if": "camera|robot|edge AI|drone|Pittsburgh|percept|sensor",
+      "note": "Ours makes AI cameras in Pittsburgh (hellbender.com); a hellbender is also a salamander."
+    },
+    "Viridi": {
+      "only_if": "batter|energy storage|Buffalo|lithium",
+      "note": "Ours makes fail-safe battery systems in Buffalo (viridiparente.com)."
+    },
+    "Claros Technologies": {
+      "only_if": "PFAS|water|forever chemical|Minnes",
+      "note": "Ours destroys PFAS in water in Minneapolis (clarostechnologies.com)."
+    },
     "Fourier": {
       "not_if": "humanoid|\\bGR-?\\d|Fourier Intelligence|shanghai|rehab|exoskeleton",
       "only_if": "hydrogen|electroly[sz]|energy|storage|\\bpower\\b|fourier\\.earth",
@@ -368,6 +403,6 @@
     "Runway", "Sancho", "Seabound", "Sift", "Singularity", "Skeleton", "Skyways", "Slingshot", "Span", "Specter", "Steady",
     "Stoke", "Sublime", "Substrate", "Surge", "Swan", "Synthesis", "Tempo", "Terrestrial", "Twelve", "Twenty", "Union",
     "Until", "Uplift", "Vast", "Verse", "Vertical", "Watershed", "Yard Stick", "Zoo", "Agon", "Ceres", "Tulip", "Tumbleweed",
-    "Circ", "Embo", "Fourier", "Mundane"
+    "Circ", "Embo", "Fourier", "Mundane", "Hellbender", "Monolith", "Pairwise", "Torus", "Viridi"
   ]
 }
