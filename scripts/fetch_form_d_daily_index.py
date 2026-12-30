@@ -215,6 +215,14 @@ def load_cik_map() -> dict:
         return {}
 
 
+def known_numbers(cik_map: dict) -> dict:
+    """SEC number -> company. "also" holds a company's second one: Crusoe Energy Systems sold shares until 2021,
+    Crusoe Inc. does now."""
+    return {str(n).lstrip("0"): k for k, v in cik_map.items()
+            if isinstance(v, dict) and str(v.get("cik", "")).strip() and v.get("confidence") in ("High", "Medium")
+            for n in [v["cik"], *v.get("also", [])]}
+
+
 EFTS = "https://efts.sec.gov/LATEST/search-index"
 EFTS_PAGE = 100            # hits per page, fixed by the service
 EFTS_CAP = 10000           # the service returns no hit past this offset
@@ -321,12 +329,7 @@ def main() -> int:
     companies = load_companies()
     by_stem, founders, collisions = build_indexes(companies)
     cik_map = load_cik_map()
-    cik_to_company = {
-        str(v.get("cik", "")).lstrip("0"): k
-        for k, v in cik_map.items()
-        if isinstance(v, dict) and str(v.get("cik", "")).strip()
-        and v.get("confidence") in ("High", "Medium")
-    }
+    cik_to_company = known_numbers(cik_map)
     print(f"companies: {len(companies)}   "
           f"safe name stems: {len(by_stem)}   "
           f"known CIKs: {len(cik_to_company)}")
@@ -429,6 +432,16 @@ def main() -> int:
     AUTO_OUT.write_text(json.dumps(
         {"generated_at": stamp, "lookback_days": (end - start).days + 1,
          "scanned": len(filings), "total": len(live), "filings": live}, indent=2))
+    # A name-only match waits here for a person for 90 days. Until 30 Dec 2026 each day's run wiped the last one's, so
+    # Twenty's $131M sale of September dropped out of sight after a week.
+    try:
+        waiting = json.loads(REVIEW_OUT.read_text()).get("candidates", [])
+    except (OSError, ValueError):
+        waiting = []
+    settled = {r["accession"] for r in live + review}
+    old = (datetime.now(timezone.utc) - timedelta(days=90)).strftime("%Y-%m-%d")
+    review += [r for r in waiting if r.get("accession") not in settled and r.get("filed_date", "") >= old
+               and str(r.get("cik", "")).lstrip("0") not in cik_to_company]
     REVIEW_OUT.write_text(json.dumps(
         {"generated_at": stamp,
          "note": "name-only matches. NOT shown to members. Confirm, then add the "

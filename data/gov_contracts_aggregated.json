@@ -1365,6 +1365,162 @@
     "lastUpdated": "2026-12-30"
   },
   {
+    "company": "Redwire",
+    "totalGovValue": "$71M+",
+    "contractCount": 20,
+    "agencies": [
+      "Department of Defense",
+      "National Aeronautics and Space Administration"
+    ],
+    "total": 71338096,
+    "buyers": [
+      {
+        "agency": "National Aeronautics and Space Administration",
+        "department": "National Aeronautics and Space Administration",
+        "total": 32767657,
+        "count": 10
+      },
+      {
+        "agency": "Department of the Army",
+        "department": "Department of Defense",
+        "total": 17637320,
+        "count": 4
+      },
+      {
+        "agency": "Department of the Air Force",
+        "department": "Department of Defense",
+        "total": 13946749,
+        "count": 3
+      },
+      {
+        "agency": "Department of the Navy",
+        "department": "Department of Defense",
+        "total": 6985870,
+        "count": 2
+      },
+      {
+        "agency": "Missile Defense Agency",
+        "department": "Department of Defense",
+        "total": 500,
+        "count": 1
+      }
+    ],
+    "signedAs": [
+      "Redwire Space Enterprises",
+      "Redwire Defense Tech Operations",
+      "LoadPath",
+      "Redwire Space Technologies",
+      "Redwire Defense Tech SLO",
+      "Redwire Space Missions"
+    ],
+    "largest": [
+      {
+        "amount": 20000000.0,
+        "signedAs": "Redwire Space Enterprises",
+        "agency": "National Aeronautics and Space Administration",
+        "description": "The purpose of this solicitation is to acquire prototype demonstrations and special topic efforts that address critical architecture gaps identified for the lunar moon base.",
+        "date": "2026-11-20",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_80MSFC27F0007_8000_80MSFC27D0001_8000"
+      },
+      {
+        "amount": 15857020.0,
+        "signedAs": "Redwire Defense Tech Operations",
+        "agency": "Department of the Army",
+        "description": "Tactical uncrewed aircraft systems (TUAS) long range reconnaissance (LRR) program",
+        "date": "2026-06-03",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_W58RGZ26F0333_9700_W58RGZ26G0006_9700"
+      },
+      {
+        "amount": 13836749.03,
+        "signedAs": "LoadPath",
+        "agency": "Department of the Air Force",
+        "description": "Star - advanced laboratories, algorithms, collaborative research and development innovations, and technology (ALACRITY)",
+        "date": "2024-09-24",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA945324CX039_9700_-NONE-_-NONE-"
+      },
+      {
+        "amount": 7938607.6,
+        "signedAs": "Redwire Space Technologies",
+        "agency": "National Aeronautics and Space Administration",
+        "description": "Advanced plant habitat (APH) mission integration and operations and sustaining engineering services for space biology task order",
+        "date": "2018-03-14",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_80JSC018F0115_8000_80JSC017D0014_8000"
+      },
+      {
+        "amount": 5505460.0,
+        "signedAs": "Redwire Defense Tech SLO",
+        "agency": "Department of the Navy",
+        "description": "The purpose of this effort is to procure VXE30 stalker unmanned aircraft systems (UAS) and associated hardware and services in support of latvia FMS case lg-p-lav.",
+        "date": "2026-09-01",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_N0001926P1009_9700_-NONE-_-NONE-"
+      }
+    ],
+    "lastUpdated": "2026-12-30"
+  },
+  {
+    "company": "restor3d",
+    "totalGovValue": "$569K",
+    "contractCount": 19,
+    "agencies": [
+      "Department of Veterans Affairs"
+    ],
+    "total": 569477,
+    "buyers": [
+      {
+        "agency": "Department of Veterans Affairs",
+        "department": "Department of Veterans Affairs",
+        "total": 569477,
+        "count": 19
+      }
+    ],
+    "signedAs": [
+      ""
+    ],
+    "largest": [
+      {
+        "amount": 46137.24,
+        "signedAs": "",
+        "agency": "Department of Veterans Affairs",
+        "description": "NSC surgical implant left total ankle replacement",
+        "date": "2026-01-06",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_36C26326P0184_3600_-NONE-_-NONE-"
+      },
+      {
+        "amount": 40234.66,
+        "signedAs": "",
+        "agency": "Department of Veterans Affairs",
+        "description": "Surgical implants-procured under 38 u.s.c. 8123",
+        "date": "2026-08-27",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_36C24826P1247_3600_-NONE-_-NONE-"
+      },
+      {
+        "amount": 39018.43,
+        "signedAs": "",
+        "agency": "Department of Veterans Affairs",
+        "description": "Post op surgical implants",
+        "date": "2026-12-04",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_36C24827P0159_3600_-NONE-_-NONE-"
+      },
+      {
+        "amount": 37860.83,
+        "signedAs": "",
+        "agency": "Department of Veterans Affairs",
+        "description": "Prosthetic order - implant items",
+        "date": "2026-07-30",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_36C24226P0856_3600_-NONE-_-NONE-"
+      },
+      {
+        "amount": 32199.01,
+        "signedAs": "",
+        "agency": "Department of Veterans Affairs",
+        "description": "Surgical implants",
+        "date": "2026-03-05",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_36C24226P0452_3600_-NONE-_-NONE-"
+      }
+    ],
+    "lastUpdated": "2026-12-30"
+  },
+  {
     "company": "Forterra",
     "totalGovValue": "$78M+",
     "contractCount": 18,
@@ -1532,6 +1688,87 @@
         "description": "Phase 3 lane 1 launch service task order (LSTO) for nto-4",
         "date": "2026-05-28",
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA881126FB016_9700_FA881124DB002_9700"
+      }
+    ],
+    "lastUpdated": "2026-12-30"
+  },
+  {
+    "company": "VRC Metal Systems",
+    "totalGovValue": "$40M+",
+    "contractCount": 17,
+    "agencies": [
+      "Department of Defense"
+    ],
+    "total": 40423260,
+    "buyers": [
+      {
+        "agency": "Department of the Army",
+        "department": "Department of Defense",
+        "total": 40298010,
+        "count": 11
+      },
+      {
+        "agency": "Department of the Navy",
+        "department": "Department of Defense",
+        "total": 95491,
+        "count": 4
+      },
+      {
+        "agency": "Department of the Air Force",
+        "department": "Department of Defense",
+        "total": 18500,
+        "count": 1
+      },
+      {
+        "agency": "Defense Logistics Agency",
+        "department": "Department of Defense",
+        "total": 11260,
+        "count": 1
+      }
+    ],
+    "signedAs": [
+      ""
+    ],
+    "largest": [
+      {
+        "amount": 22850000.0,
+        "signedAs": "",
+        "agency": "Department of the Army",
+        "description": "The contractor shall perform research and development services in support of small business technology transfer (STTR) phase III contract in accordance with the attached task order ten (10) performanc",
+        "date": "2026-04-24",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_W911QX26FA044_9700_W911QX23D0006_9700"
+      },
+      {
+        "amount": 5200659.4,
+        "signedAs": "",
+        "agency": "Department of the Army",
+        "description": "1 each - modular-capable cold spray (CS) system",
+        "date": "2023-09-26",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_W911PT23P0184_9700_-NONE-_-NONE-"
+      },
+      {
+        "amount": 3200830.33,
+        "signedAs": "",
+        "agency": "Department of the Army",
+        "description": "Small business technology transfer (STTR) phase III task order vii",
+        "date": "2025-06-06",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_W911QX25F0055_9700_W911QX23D0006_9700"
+      },
+      {
+        "amount": 2193999.12,
+        "signedAs": "",
+        "agency": "Department of the Army",
+        "description": "VRC small business technology transfer (STTR) phase III task order viii",
+        "date": "2025-07-09",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_W911QX25FA016_9700_W911QX23D0006_9700"
+      },
+      {
+        "amount": 2073073.72,
+        "signedAs": "",
+        "agency": "Department of the Army",
+        "description": "The contractor shall perform research and development services in support of small business technology transfer (STTR) phase III contract in accordance with the attached task order nine (9) performanc",
+        "date": "2025-09-12",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_W911QX25FA059_9700_W911QX23D0006_9700"
       }
     ],
     "lastUpdated": "2026-12-30"
@@ -2063,6 +2300,76 @@
     "lastUpdated": "2026-12-30"
   },
   {
+    "company": "Advanced Space",
+    "totalGovValue": "$89M+",
+    "contractCount": 13,
+    "agencies": [
+      "National Aeronautics and Space Administration",
+      "Department of Defense"
+    ],
+    "total": 89558660,
+    "buyers": [
+      {
+        "agency": "National Aeronautics and Space Administration",
+        "department": "National Aeronautics and Space Administration",
+        "total": 85747626,
+        "count": 10
+      },
+      {
+        "agency": "Department of the Air Force",
+        "department": "Department of Defense",
+        "total": 3811034,
+        "count": 3
+      }
+    ],
+    "signedAs": [
+      ""
+    ],
+    "largest": [
+      {
+        "amount": 76985659.0,
+        "signedAs": "",
+        "agency": "National Aeronautics and Space Administration",
+        "description": "Phase III - capstone extended mission",
+        "date": "2024-09-12",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC24CA188_8000_-NONE-_-NONE-"
+      },
+      {
+        "amount": 3738676.0,
+        "signedAs": "",
+        "agency": "National Aeronautics and Space Administration",
+        "description": "SBIR phase III mission design analysis for exploration systems",
+        "date": "2024-04-23",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC24CA053_8000_-NONE-_-NONE-"
+      },
+      {
+        "amount": 1899792.0,
+        "signedAs": "",
+        "agency": "Department of the Air Force",
+        "description": "Multi-object behavior modeling of space systems - to create a software tool to anticipate and mitigate threats to satellites on a constellation scale to defend capabilities in the event of hostile act",
+        "date": "2025-05-22",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA875025CB049_9700_-NONE-_-NONE-"
+      },
+      {
+        "amount": 1661293.0,
+        "signedAs": "",
+        "agency": "Department of the Air Force",
+        "description": "Conceptual spaces for space event characterization",
+        "date": "2024-08-13",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA875024CB094_9700_-NONE-_-NONE-"
+      },
+      {
+        "amount": 1274066.0,
+        "signedAs": "",
+        "agency": "National Aeronautics and Space Administration",
+        "description": "SBIR phase II lunar sentinel",
+        "date": "2026-09-08",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC26C0089_8000_-NONE-_-NONE-"
+      }
+    ],
+    "lastUpdated": "2026-12-30"
+  },
+  {
     "company": "Defense Unicorns",
     "totalGovValue": "$126M+",
     "contractCount": 12,
@@ -2299,6 +2606,69 @@
         "description": "Emergent IV baa0001-22 award to Sierra Space for rocket cargo experimentation and space logistics integration - medical kits",
         "date": "2026-08-10",
         "url": "https://www.usaspending.gov/award/CONT_AWD_SP470126C0096_9700_-NONE-_-NONE-"
+      }
+    ],
+    "lastUpdated": "2026-12-30"
+  },
+  {
+    "company": "Paragon Space Development",
+    "totalGovValue": "$19M+",
+    "contractCount": 11,
+    "agencies": [
+      "National Aeronautics and Space Administration"
+    ],
+    "total": 19906694,
+    "buyers": [
+      {
+        "agency": "National Aeronautics and Space Administration",
+        "department": "National Aeronautics and Space Administration",
+        "total": 19906694,
+        "count": 11
+      }
+    ],
+    "signedAs": [
+      ""
+    ],
+    "largest": [
+      {
+        "amount": 13888745.31,
+        "signedAs": "",
+        "agency": "National Aeronautics and Space Administration",
+        "description": "Recovery of potable water from wastewater is essential to the success of long-duration human spaceflight. For human missions to mars, the technology maturation (ta 207) objective is to",
+        "date": "2016-06-27",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_NNH16CL01C_8000_-NONE-_-NONE-"
+      },
+      {
+        "amount": 1834655.4,
+        "signedAs": "",
+        "agency": "National Aeronautics and Space Administration",
+        "description": "The build, test, and delivery of 60 BPA bladders.",
+        "date": "2025-05-22",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_80JSC025F7050_8000_80JSC021D0007_8000"
+      },
+      {
+        "amount": 1274833.0,
+        "signedAs": "",
+        "agency": "National Aeronautics and Space Administration",
+        "description": "SBIR phase II multistage umbilical disconnect (MUD) system",
+        "date": "2026-09-21",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC26C0145_8000_-NONE-_-NONE-"
+      },
+      {
+        "amount": 849999.0,
+        "signedAs": "",
+        "agency": "National Aeronautics and Space Administration",
+        "description": "STTR phase II - spacesuit cover against the abrasive lunar environment (SCALE) & exploration textile for high oxygen environments",
+        "date": "2024-02-01",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC24CA023_8000_-NONE-_-NONE-"
+      },
+      {
+        "amount": 849795.0,
+        "signedAs": "",
+        "agency": "National Aeronautics and Space Administration",
+        "description": "FY24 SBIR phase II - softgoods webbing integrated strain sensor for inflatable",
+        "date": "2024-06-10",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC24CA061_8000_-NONE-_-NONE-"
       }
     ],
     "lastUpdated": "2026-12-30"
@@ -3663,6 +4033,76 @@
         "description": "Ou68-fy26-360-new\\nforensic toolmark analysis (GelSight)",
         "date": "2026-07-13",
         "url": "https://www.usaspending.gov/award/CONT_AWD_1333ND26PNB680219_1341_-NONE-_-NONE-"
+      }
+    ],
+    "lastUpdated": "2026-12-30"
+  },
+  {
+    "company": "Benchmark Space Systems",
+    "totalGovValue": "$19M+",
+    "contractCount": 7,
+    "agencies": [
+      "Department of Defense",
+      "National Aeronautics and Space Administration"
+    ],
+    "total": 19915858,
+    "buyers": [
+      {
+        "agency": "Department of the Air Force",
+        "department": "Department of Defense",
+        "total": 17696276,
+        "count": 3
+      },
+      {
+        "agency": "National Aeronautics and Space Administration",
+        "department": "National Aeronautics and Space Administration",
+        "total": 2219582,
+        "count": 4
+      }
+    ],
+    "signedAs": [
+      ""
+    ],
+    "largest": [
+      {
+        "amount": 12797450.0,
+        "signedAs": "",
+        "agency": "Department of the Air Force",
+        "description": "A restartable ascent-based upper stage engine using thermal ignition",
+        "date": "2021-05-21",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA930021C6017_9700_-NONE-_-NONE-"
+      },
+      {
+        "amount": 2999435.37,
+        "signedAs": "",
+        "agency": "Department of the Air Force",
+        "description": "F2d-14649 Benchmark Space Systems, inc. - the work to be accomplished includes conducting a thorough concept of operations and systems requirement review, refining design reference missions (DRMS), pe",
+        "date": "2025-06-26",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA254125CB057_9700_-NONE-_-NONE-"
+      },
+      {
+        "amount": 1899391.0,
+        "signedAs": "",
+        "agency": "Department of the Air Force",
+        "description": "Rapid ascent propellant loading equipment",
+        "date": "2025-08-29",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA930025C6020_9700_-NONE-_-NONE-"
+      },
+      {
+        "amount": 1063529.0,
+        "signedAs": "",
+        "agency": "National Aeronautics and Space Administration",
+        "description": "SBIR phase II",
+        "date": "2026-09-30",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC26C0100_8000_-NONE-_-NONE-"
+      },
+      {
+        "amount": 847366.0,
+        "signedAs": "",
+        "agency": "National Aeronautics and Space Administration",
+        "description": "Phase II SBIR, 80nssc25c0108, aquila - chemical-electric hybrid transfer stage",
+        "date": "2025-08-12",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC25C0108_8000_-NONE-_-NONE-"
       }
     ],
     "lastUpdated": "2026-12-30"
@@ -5654,6 +6094,158 @@
         "description": "Anra siop system surveillance and upgrades",
         "date": "2025-06-01",
         "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC25PA997_8000_-NONE-_-NONE-"
+      }
+    ],
+    "lastUpdated": "2026-12-30"
+  },
+  {
+    "company": "Impossible Objects",
+    "totalGovValue": "$12M+",
+    "contractCount": 5,
+    "agencies": [
+      "Department of Defense"
+    ],
+    "total": 12396734,
+    "buyers": [
+      {
+        "agency": "Department of the Air Force",
+        "department": "Department of Defense",
+        "total": 12147028,
+        "count": 4
+      },
+      {
+        "agency": "Department of the Army",
+        "department": "Department of Defense",
+        "total": 249706,
+        "count": 1
+      }
+    ],
+    "signedAs": [
+      ""
+    ],
+    "largest": [
+      {
+        "amount": 4597100.2,
+        "signedAs": "",
+        "agency": "Department of the Air Force",
+        "description": "Optimization of high-speed post-processing equipment tactical funding increase",
+        "date": "2026-05-01",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA239424CB042_9700_-NONE-_-NONE-"
+      },
+      {
+        "amount": 4499972.09,
+        "signedAs": "",
+        "agency": "Department of the Air Force",
+        "description": "Rapidly manufactured skins for acps (CII) SBIR III",
+        "date": "2026-09-03",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA239426CB018_9700_-NONE-_-NONE-"
+      },
+      {
+        "amount": 1799971.0,
+        "signedAs": "",
+        "agency": "Department of the Air Force",
+        "description": "Composite based additive manufacturing",
+        "date": "2023-06-05",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA239423CB009_9700_-NONE-_-NONE-"
+      },
+      {
+        "amount": 1249985.0,
+        "signedAs": "",
+        "agency": "Department of the Air Force",
+        "description": "High-volume low-cost long-range fixed wing UAS with near-conflict distributed manufacturability",
+        "date": "2025-08-22",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA864925P0438_9700_-NONE-_-NONE-"
+      },
+      {
+        "amount": 249705.63,
+        "signedAs": "",
+        "agency": "Department of the Army",
+        "description": "Phase i topic a244-070, advanced manufacturing of engine cooling fans for wheeled vehicles",
+        "date": "2025-08-06",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_W5170125PA010_9700_-NONE-_-NONE-"
+      }
+    ],
+    "lastUpdated": "2026-12-30"
+  },
+  {
+    "company": "Kymeta",
+    "totalGovValue": "$2M+",
+    "contractCount": 5,
+    "agencies": [
+      "Department of Defense",
+      "Department of Health and Human Services"
+    ],
+    "total": 2999231,
+    "buyers": [
+      {
+        "agency": "Department of the Navy",
+        "department": "Department of Defense",
+        "total": 1472857,
+        "count": 2
+      },
+      {
+        "agency": "Centers for Disease Control and Prevention",
+        "department": "Department of Health and Human Services",
+        "total": 1381529,
+        "count": 1
+      },
+      {
+        "agency": "U.S. Special Operations Command",
+        "department": "Department of Defense",
+        "total": 144345,
+        "count": 1
+      },
+      {
+        "agency": "Missile Defense Agency",
+        "department": "Department of Defense",
+        "total": 500,
+        "count": 1
+      }
+    ],
+    "signedAs": [
+      "Lepton Global Solutions",
+      ""
+    ],
+    "largest": [
+      {
+        "amount": 1447992.56,
+        "signedAs": "Lepton Global Solutions",
+        "agency": "Department of the Navy",
+        "description": "Kymeta proposes a 36 month base period of performance to develop a proof-of-concept prototype of a ku/ka band multi-band single aperture.",
+        "date": "2025-09-26",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_N0001425C1138_9700_-NONE-_-NONE-"
+      },
+      {
+        "amount": 1381529.04,
+        "signedAs": "Lepton Global Solutions",
+        "agency": "Centers for Disease Control and Prevention",
+        "description": "Global activities satellite connectivity",
+        "date": "2020-05-01",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_75D30120F07954_7523_GS35F233GA_4732"
+      },
+      {
+        "amount": 144345.0,
+        "signedAs": "",
+        "agency": "U.S. Special Operations Command",
+        "description": "Osprey u8 antenna",
+        "date": "2026-09-25",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_H9227626PE053_9700_-NONE-_-NONE-"
+      },
+      {
+        "amount": 24864.64,
+        "signedAs": "Lepton Global Solutions",
+        "agency": "Department of the Navy",
+        "description": "Networking on-the-move (NOTM) ultra-light tactical vehicle (ULTV) receiver validation and remediation",
+        "date": "2025-08-25",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_M6785425P0162_9700_-NONE-_-NONE-"
+      },
+      {
+        "amount": 500.0,
+        "signedAs": "Lepton Global Solutions",
+        "agency": "Missile Defense Agency",
+        "description": "Scalable homeland innovative enterprise layered defense (SHIELD) initial order.",
+        "date": "2025-12-29",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FF741_9700_HQ085926DF956_9700"
       }
     ],
     "lastUpdated": "2026-12-30"
@@ -8197,6 +8789,65 @@
     "lastUpdated": "2026-12-30"
   },
   {
+    "company": "Near Earth Autonomy",
+    "totalGovValue": "$12M+",
+    "contractCount": 3,
+    "agencies": [
+      "Department of Defense"
+    ],
+    "total": 12054249,
+    "buyers": [
+      {
+        "agency": "Department of the Army",
+        "department": "Department of Defense",
+        "total": 10500000,
+        "count": 1
+      },
+      {
+        "agency": "Department of the Navy",
+        "department": "Department of Defense",
+        "total": 1199369,
+        "count": 1
+      },
+      {
+        "agency": "Department of the Air Force",
+        "department": "Department of Defense",
+        "total": 354880,
+        "count": 1
+      }
+    ],
+    "signedAs": [
+      ""
+    ],
+    "largest": [
+      {
+        "amount": 10500000.0,
+        "signedAs": "",
+        "agency": "Department of the Army",
+        "description": "Statement of work - enhancement task order: w51701-25-f-a003 issued to Near Earth Autonomy, inc. Under IDIQ w51701-25-d-a002.",
+        "date": "2025-09-02",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_W5170125FA003_9700_W5170125DA002_9700"
+      },
+      {
+        "amount": 1199369.0,
+        "signedAs": "",
+        "agency": "Department of the Navy",
+        "description": "Research and development",
+        "date": "2025-05-28",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_N6833525C0396_9700_-NONE-_-NONE-"
+      },
+      {
+        "amount": 354880.34,
+        "signedAs": "",
+        "agency": "Department of the Air Force",
+        "description": "Emerging tech autonomous aircraft inspection demonstration (SBIR phase III).",
+        "date": "2024-09-23",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA812524P0092_9700_-NONE-_-NONE-"
+      }
+    ],
+    "lastUpdated": "2026-12-30"
+  },
+  {
     "company": "Noble Gas Systems",
     "totalGovValue": "$2M+",
     "contractCount": 2,
@@ -10605,6 +11256,174 @@
     "lastUpdated": "2026-12-30"
   },
   {
+    "company": "BETA Technologies",
+    "totalGovValue": "$59K",
+    "contractCount": 2,
+    "agencies": [
+      "Department of Defense"
+    ],
+    "total": 59345,
+    "buyers": [
+      {
+        "agency": "Department of the Navy",
+        "department": "Department of Defense",
+        "total": 44245,
+        "count": 1
+      },
+      {
+        "agency": "Department of the Air Force",
+        "department": "Department of Defense",
+        "total": 15100,
+        "count": 1
+      }
+    ],
+    "signedAs": [
+      ""
+    ],
+    "largest": [
+      {
+        "amount": 44245.0,
+        "signedAs": "",
+        "agency": "Department of the Navy",
+        "description": "Flight demonstration hours in the beta alia CX300 to support the qe exercise and pilot experience.",
+        "date": "2026-08-27",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_N0042126P1268_9700_-NONE-_-NONE-"
+      },
+      {
+        "amount": 15100.0,
+        "signedAs": "",
+        "agency": "Department of the Air Force",
+        "description": "Aerospace craft and structural components",
+        "date": "2026-09-01",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA930126FG040_9700_FA930426A5002_9700"
+      }
+    ],
+    "lastUpdated": "2026-12-30"
+  },
+  {
+    "company": "IperionX",
+    "totalGovValue": "$12M+",
+    "contractCount": 2,
+    "agencies": [
+      "Department of Defense"
+    ],
+    "total": 12845827,
+    "buyers": [
+      {
+        "agency": "Department of the Army",
+        "department": "Department of Defense",
+        "total": 12845827,
+        "count": 2
+      }
+    ],
+    "signedAs": [
+      "IperionX Technology"
+    ],
+    "largest": [
+      {
+        "amount": 11545826.77,
+        "signedAs": "IperionX Technology",
+        "agency": "Department of the Army",
+        "description": "Small business innovative research (SBIR) phase III indefinite delivery, indefinite quantity (IDIQ) titled low-cost domestic titanium for defense applications",
+        "date": "2026-08-28",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_W911QX26FA097_9700_W911QX25DA003_9700"
+      },
+      {
+        "amount": 1300000.0,
+        "signedAs": "IperionX Technology",
+        "agency": "Department of the Army",
+        "description": "Small business innovative research (SBIR), phase III indefinite delivery indefinite quantity (IDIQ), task order for lightweighting Army ground forces with low-cost titanium parts",
+        "date": "2025-06-11",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_W911QX25FA008_9700_W911QX25DA003_9700"
+      }
+    ],
+    "lastUpdated": "2026-12-30"
+  },
+  {
+    "company": "Ozark Integrated Circuits",
+    "totalGovValue": "$4M+",
+    "contractCount": 2,
+    "agencies": [
+      "Department of Defense"
+    ],
+    "total": 4855540,
+    "buyers": [
+      {
+        "agency": "Department of the Air Force",
+        "department": "Department of Defense",
+        "total": 3361160,
+        "count": 1
+      },
+      {
+        "agency": "Missile Defense Agency",
+        "department": "Department of Defense",
+        "total": 1494380,
+        "count": 1
+      }
+    ],
+    "signedAs": [
+      ""
+    ],
+    "largest": [
+      {
+        "amount": 3361160.46,
+        "signedAs": "",
+        "agency": "Department of the Air Force",
+        "description": "System integration of non-volatile ferroelectric memory for high temperature applications",
+        "date": "2024-04-03",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA239424CB022_9700_-NONE-_-NONE-"
+      },
+      {
+        "amount": 1494380.0,
+        "signedAs": "",
+        "agency": "Missile Defense Agency",
+        "description": "SBIR/STTR phase II R&D",
+        "date": "2023-10-03",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_HQ086024C7111_9700_-NONE-_-NONE-"
+      }
+    ],
+    "lastUpdated": "2026-12-30"
+  },
+  {
+    "company": "Hydrosat",
+    "totalGovValue": "$1M+",
+    "contractCount": 2,
+    "agencies": [
+      "National Aeronautics and Space Administration"
+    ],
+    "total": 1999700,
+    "buyers": [
+      {
+        "agency": "National Aeronautics and Space Administration",
+        "department": "National Aeronautics and Space Administration",
+        "total": 1999700,
+        "count": 2
+      }
+    ],
+    "signedAs": [
+      ""
+    ],
+    "largest": [
+      {
+        "amount": 1999200.0,
+        "signedAs": "",
+        "agency": "National Aeronautics and Space Administration",
+        "description": "Csda program - evaluation task order",
+        "date": "2026-09-30",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_80HQTR26F0021_8000_80HQTR26D0003_8000"
+      },
+      {
+        "amount": 500.0,
+        "signedAs": "",
+        "agency": "National Aeronautics and Space Administration",
+        "description": "Delivery of metadata for archive, in accordance with the instructions specified RFP no. 80hqtr25r7003 section 111.10 offer volume.",
+        "date": "2026-07-21",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_80HQTR26F0004_8000_80HQTR26D0003_8000"
+      }
+    ],
+    "lastUpdated": "2026-12-30"
+  },
+  {
     "company": "Ursa Space Systems",
     "totalGovValue": "$500",
     "contractCount": 1,
@@ -11220,37 +12039,6 @@
         "description": "Assessment of autonomous c208 performance and utility.",
         "date": "2026-09-29",
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA228026F0020_9700_FA228024D0001_9700"
-      }
-    ],
-    "lastUpdated": "2026-12-30"
-  },
-  {
-    "company": "Rainmaker",
-    "totalGovValue": "$1M+",
-    "contractCount": 1,
-    "agencies": [
-      "Department of Defense"
-    ],
-    "total": 1899998,
-    "buyers": [
-      {
-        "agency": "Department of the Air Force",
-        "department": "Department of Defense",
-        "total": 1899998,
-        "count": 1
-      }
-    ],
-    "signedAs": [
-      ""
-    ],
-    "largest": [
-      {
-        "amount": 1899998.24,
-        "signedAs": "",
-        "agency": "Department of the Air Force",
-        "description": "TACFI Rainmaker solutions inc PY24",
-        "date": "2024-06-26",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_FA561324C0003_9700_-NONE-_-NONE-"
       }
     ],
     "lastUpdated": "2026-12-30"
@@ -13860,37 +14648,6 @@
     "lastUpdated": "2026-12-30"
   },
   {
-    "company": "Ceres",
-    "totalGovValue": "$899K",
-    "contractCount": 1,
-    "agencies": [
-      "National Aeronautics and Space Administration"
-    ],
-    "total": 898751,
-    "buyers": [
-      {
-        "agency": "National Aeronautics and Space Administration",
-        "department": "National Aeronautics and Space Administration",
-        "total": 898751,
-        "count": 1
-      }
-    ],
-    "signedAs": [
-      ""
-    ],
-    "largest": [
-      {
-        "amount": 898751.0,
-        "signedAs": "",
-        "agency": "National Aeronautics and Space Administration",
-        "description": "C-tower: a scalable, deployable/retractable, and mobile truss mast to commission relocatable 50-kw class vertical solar arrays on the lunar surface",
-        "date": "2024-07-19",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC24CA081_8000_-NONE-_-NONE-"
-      }
-    ],
-    "lastUpdated": "2026-12-30"
-  },
-  {
     "company": "Lucidean",
     "totalGovValue": "$1M+",
     "contractCount": 1,
@@ -14010,6 +14767,316 @@
         "description": "Estcp project ew24-7969. Title - passive radiative cooling to reduce energy consumption, prevent the heat island effect and improve thermal comfort. Objective - incorporate passive radiative cooling f",
         "date": "2024-10-23",
         "url": "https://www.usaspending.gov/award/CONT_AWD_W912HQ25C0004_9700_-NONE-_-NONE-"
+      }
+    ],
+    "lastUpdated": "2026-12-30"
+  },
+  {
+    "company": "Exyn Technologies",
+    "totalGovValue": "$53K",
+    "contractCount": 1,
+    "agencies": [
+      "National Aeronautics and Space Administration"
+    ],
+    "total": 52695,
+    "buyers": [
+      {
+        "agency": "National Aeronautics and Space Administration",
+        "department": "National Aeronautics and Space Administration",
+        "total": 52695,
+        "count": 1
+      }
+    ],
+    "signedAs": [
+      ""
+    ],
+    "largest": [
+      {
+        "amount": 52695.0,
+        "signedAs": "",
+        "agency": "National Aeronautics and Space Administration",
+        "description": "LIDAR exyn nexys purchase",
+        "date": "2026-07-28",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC26P1119_8000_-NONE-_-NONE-"
+      }
+    ],
+    "lastUpdated": "2026-12-30"
+  },
+  {
+    "company": "Agni Semiconductor",
+    "totalGovValue": "$1M+",
+    "contractCount": 1,
+    "agencies": [
+      "Department of Defense"
+    ],
+    "total": 1249998,
+    "buyers": [
+      {
+        "agency": "Department of the Air Force",
+        "department": "Department of Defense",
+        "total": 1249998,
+        "count": 1
+      }
+    ],
+    "signedAs": [
+      ""
+    ],
+    "largest": [
+      {
+        "amount": 1249997.83,
+        "signedAs": "",
+        "agency": "Department of the Air Force",
+        "description": "Scale-up and path to commercialization of > 500 degrees celsius capable, kilo-byte scale, non-volatile memory SBIR PH II",
+        "date": "2026-04-01",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA239426CB009_9700_-NONE-_-NONE-"
+      }
+    ],
+    "lastUpdated": "2026-12-30"
+  },
+  {
+    "company": "Unusual Machines",
+    "totalGovValue": "$0",
+    "contractCount": 1,
+    "agencies": [
+      "Department of Defense"
+    ],
+    "total": 0,
+    "buyers": [
+      {
+        "agency": "Department of the Air Force",
+        "department": "Department of Defense",
+        "total": 0,
+        "count": 1
+      }
+    ],
+    "signedAs": [
+      ""
+    ],
+    "largest": [
+      {
+        "amount": 0,
+        "signedAs": "",
+        "agency": "Department of the Air Force",
+        "description": "SUAS build components supporting training. Includes FPV goggles, video/radio receivers, radios, flight controllers, video transmitters, cameras, propulsion motors, and more.",
+        "date": "2026-08-27",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA910126PB065_9700_-NONE-_-NONE-"
+      }
+    ],
+    "lastUpdated": "2026-12-30"
+  },
+  {
+    "company": "Space Tango",
+    "totalGovValue": "$849K",
+    "contractCount": 1,
+    "agencies": [
+      "National Aeronautics and Space Administration"
+    ],
+    "total": 848914,
+    "buyers": [
+      {
+        "agency": "National Aeronautics and Space Administration",
+        "department": "National Aeronautics and Space Administration",
+        "total": 848914,
+        "count": 1
+      }
+    ],
+    "signedAs": [
+      ""
+    ],
+    "largest": [
+      {
+        "amount": 848914.0,
+        "signedAs": "",
+        "agency": "National Aeronautics and Space Administration",
+        "description": "SBIR phase ii-ignite - tangobox: demonstration of next generation infrastructure for in-space research and production",
+        "date": "2024-11-05",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC25CA004_8000_-NONE-_-NONE-"
+      }
+    ],
+    "lastUpdated": "2026-12-30"
+  },
+  {
+    "company": "Xerion Advanced Battery",
+    "totalGovValue": "$1M+",
+    "contractCount": 1,
+    "agencies": [
+      "Department of Defense"
+    ],
+    "total": 1796747,
+    "buyers": [
+      {
+        "agency": "Defense Logistics Agency",
+        "department": "Department of Defense",
+        "total": 1796747,
+        "count": 1
+      }
+    ],
+    "signedAs": [
+      ""
+    ],
+    "largest": [
+      {
+        "amount": 1796747.0,
+        "signedAs": "",
+        "agency": "Defense Logistics Agency",
+        "description": "Xerion proposal l2s-0013 entitled \"advanced battery manufacturing techniques for safe, high-performance, low-cost li-ion batteries",
+        "date": "2021-12-28",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_SP470122C0022_9700_-NONE-_-NONE-"
+      }
+    ],
+    "lastUpdated": "2026-12-30"
+  },
+  {
+    "company": "Niron Magnetics",
+    "totalGovValue": "$10M+",
+    "contractCount": 1,
+    "agencies": [
+      "Department of Defense"
+    ],
+    "total": 10800000,
+    "buyers": [
+      {
+        "agency": "Defense Logistics Agency",
+        "department": "Department of Defense",
+        "total": 10800000,
+        "count": 1
+      }
+    ],
+    "signedAs": [
+      ""
+    ],
+    "largest": [
+      {
+        "amount": 10800000.0,
+        "signedAs": "",
+        "agency": "Defense Logistics Agency",
+        "description": "Iron nitride permanent magnets IV - strategic materials",
+        "date": "2026-09-14",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_SP470126C0101_9700_-NONE-_-NONE-"
+      }
+    ],
+    "lastUpdated": "2026-12-30"
+  },
+  {
+    "company": "Agile Space Industries",
+    "totalGovValue": "$2M+",
+    "contractCount": 1,
+    "agencies": [
+      "Department of Defense"
+    ],
+    "total": 2000000,
+    "buyers": [
+      {
+        "agency": "Department of the Air Force",
+        "department": "Department of Defense",
+        "total": 2000000,
+        "count": 1
+      }
+    ],
+    "signedAs": [
+      ""
+    ],
+    "largest": [
+      {
+        "amount": 2000000.0,
+        "signedAs": "",
+        "agency": "Department of the Air Force",
+        "description": "SBIR phase II sequential TACFI - agile thruster production",
+        "date": "2025-08-27",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA945325CX046_9700_-NONE-_-NONE-"
+      }
+    ],
+    "lastUpdated": "2026-12-30"
+  },
+  {
+    "company": "Sceye",
+    "totalGovValue": "$500",
+    "contractCount": 1,
+    "agencies": [
+      "Department of Defense"
+    ],
+    "total": 500,
+    "buyers": [
+      {
+        "agency": "Missile Defense Agency",
+        "department": "Department of Defense",
+        "total": 500,
+        "count": 1
+      }
+    ],
+    "signedAs": [
+      ""
+    ],
+    "largest": [
+      {
+        "amount": 500.0,
+        "signedAs": "",
+        "agency": "Missile Defense Agency",
+        "description": "Scalable homeland innovative enterprise layered defense (SHIELD) initial order.",
+        "date": "2025-12-29",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FG275_9700_HQ085926DG452_9700"
+      }
+    ],
+    "lastUpdated": "2026-12-30"
+  },
+  {
+    "company": "SEEQC",
+    "totalGovValue": "$4M+",
+    "contractCount": 1,
+    "agencies": [
+      "Department of Defense"
+    ],
+    "total": 4618641,
+    "buyers": [
+      {
+        "agency": "Department of the Army",
+        "department": "Department of Defense",
+        "total": 4618641,
+        "count": 1
+      }
+    ],
+    "signedAs": [
+      ""
+    ],
+    "largest": [
+      {
+        "amount": 4618641.0,
+        "signedAs": "",
+        "agency": "Department of the Army",
+        "description": "FFP contract - clearflux: guiding flux with on-chip network. Proposed research is to remove trapped flux entirely from superconductor integrated circuit areas in digital superconducting circuits.",
+        "date": "2024-09-30",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_W911NF24C0093_9700_-NONE-_-NONE-"
+      }
+    ],
+    "lastUpdated": "2026-12-30"
+  },
+  {
+    "company": "Ecovative",
+    "totalGovValue": "$250K",
+    "contractCount": 1,
+    "agencies": [
+      "Department of Defense"
+    ],
+    "total": 249930,
+    "buyers": [
+      {
+        "agency": "Department of the Army",
+        "department": "Department of Defense",
+        "total": 249930,
+        "count": 1
+      }
+    ],
+    "signedAs": [
+      ""
+    ],
+    "largest": [
+      {
+        "amount": 249929.91,
+        "signedAs": "",
+        "agency": "Department of the Army",
+        "description": "Small business innovation research phase i, topic a254-p039: xtech search 9 SBIR finalist open topic competition. Proposal a254-p039-2108: mycelium yielded advanced infield ration point-of-need (myair",
+        "date": "2026-03-30",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_W5170126CA070_9700_-NONE-_-NONE-"
       }
     ],
     "lastUpdated": "2026-12-30"

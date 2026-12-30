@@ -35,6 +35,7 @@ FEEDS = {
     "data/founders_from.js": (30, DAILY),
     "data/fund_moves.json": (4, DAILY, "date", 62),
     "data/funding_tracker_auto.json": (14, DAILY),
+    "data/pulse_companies_auto.js": (4, DAILY),
     "data/rounds_auto.js": (14, DAILY, "date", 62),
     "data/gov_contracts_aggregated.json": (4, DAILY, "date", 60),
     "data/gov_contracts_auto.js": (4, DAILY),
@@ -63,7 +64,6 @@ FEEDS = {
     "data/darpa_contractors.json": (10, WEEKLY, "latest", 150),
     "data/lobbying_auto.js": (40, WEEKLY),
     "data/pulse_auto.js": (10, "pulse-weekly.yml"),
-    "data/pulse_companies_auto.js": (10, "pulse-weekly.yml"),
     "data/pulse/pulse_buckets.csv": (10, "pulse-weekly.yml"),
     "data/pulse/pulse_history.csv": (10, "pulse-weekly.yml"),
 }
@@ -72,7 +72,7 @@ BY_HAND = {
     "data/reactor_permits.json": (45, "read each permit again at the regulator's own notice"),
     "data/events.json": (90, "read each date again on the organiser's own page"),
     "data/going_public.json": (45, "read each deal again in its own filing"),
-    "data/earnings_signals_auto.json": (120, "add the quotes from this quarter's earnings calls"),
+    "data/earnings_signals_auto.json": (120, "add the quotes from this quarter's earnings calls", "date", 120),
     "data/imagined/themes.json": (365, "look at the ideas and who is working on them"),
     "data/geo/us_places.json": (365, "add the towns the jobs map cannot place"),
 }
@@ -111,7 +111,7 @@ def judge(path, rule, today, changed, text):
 
 
 def main():
-    today, stale, lines = date.today(), [], ["| Data | Last change | Status |", "|---|---|---|"]
+    today, stale, by_hand, lines = date.today(), [], [], ["| Data | Last change | Status |", "|---|---|---|"]
     for table, red in ((FEEDS, True), (BY_HAND, False)):
         for path, rule in table.items():
             file = ROOT / path
@@ -120,13 +120,14 @@ def main():
             wrong = judge(path, rule, today, changed, text)
             lines.append(f"| {path} | {changed or 'never'} | {wrong or 'fresh'} |")
             if wrong:
-                stale.append(path) if red else None
+                (stale if red else by_hand).append(path)
                 print(f"::{'error' if red else 'warning'}::{path}: {wrong}")
     print("\n".join(lines))
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
             f.write("## Are the feeds fresh?\n\n" + "\n".join(lines) + "\n")
-    print(f"\n{len(FEEDS) - len(stale)} of {len(FEEDS)} feeds are fresh")
+    print(f"\n{len(FEEDS) - len(stale)} of {len(FEEDS)} feeds are fresh; "
+          + (f"kept by hand and out of date: {', '.join(by_hand)}" if by_hand else "every list kept by hand is up to date"))
     return 1 if stale else 0
 
 

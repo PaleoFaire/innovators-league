@@ -39,7 +39,8 @@ USASPENDING_API = "https://api.usaspending.gov/api/v2"
 ROOT = Path(__file__).resolve().parent.parent
 DATA_JS = ROOT / "data.js"
 # {our name: {"names": [legal names it signs under], "bought": [firms it owns that sign under their own name],
-#             "states": [states these are registered in besides our record's], "why": where that comes from}}
+#             "states": [states these are registered in besides our record's],
+#             "not": [firms in the same state that only share the name], "why": where that comes from}}
 # `--elsewhere` finds the next ones.
 FILED_AS = json.loads((ROOT / "scripts" / "filed_as.json").read_text(encoding="utf-8"))
 
@@ -121,6 +122,14 @@ def recipient_matches(queried: str, awardee: str, exact: bool = False) -> bool:
         if q == _norm_vendor(" ".join(words)):
             return True
     return False
+
+
+def is_ours(target: dict, awardee: str) -> bool:
+    """The supplier has the company's name, and isn't a firm we know only shares it. Until 30 Dec 2026 our Rainmaker,
+    which seeds clouds, was credited with $1.9M paid to Rainmaker Solutions, a hydration company in the same town."""
+    strangers = FILED_AS.get(target.get("canonical") or target["name"], {}).get("not", [])
+    return (recipient_matches(target["name"], awardee, target.get("exact", False))
+            and not any(recipient_matches(name, awardee, exact=True) for name in strangers))
 
 
 def companies_from_data_js() -> list[dict]:
@@ -262,7 +271,7 @@ def fetch_all_contracts(targets, kinds=CONTRACTS, start_date=None, anywhere=Fals
             company, hits = t["name"], 0
             for award in result["results"]:
                 awardee = award.get("Recipient Name", "")
-                if not recipient_matches(company, awardee, t.get("exact", False)):
+                if not is_ours(t, awardee):
                     rejected += 1
                     continue
                 all_contracts.append({

@@ -85,6 +85,21 @@ class PayText(unittest.TestCase):
         # written with cents it can only be an hourly rate
         self.assertEqual(pay("Pay Range: Level 1: $20.00 - $24.50 Level 2: $23.50 - $29.00"), (41600, 60320, "USD"))
 
+    def test_levels_listed_one_under_another_are_one_list(self):
+        # SpaceX, Vast, True Anomaly and Chaos write it this way; until 30 Dec 2026 only one level was kept
+        self.assertEqual(pay("Pay Ranges:\nEngineer/ Level I: $86,100.00 - $122,220.00\nEngineer/ Level II: $112,340.00 - $159,468.00\n"
+                             "Senior Engineer/ Level III: $137,760.00 - $195,552.00\nWe calibrate level"), (86100, 195552, "USD"))
+        self.assertEqual(pay("based on experience and interview performance:\nSenior Engineer: $154,000 – $193,000\nStaff Engineer: "
+                             "$184,000 – $254,000\nThe stated compensation range"), (154000, 254000, "USD"))
+        self.assertEqual(pay("Pay Range:\nLevel 1: $130,000.00 - $160,000.00\nLevel 2: $150,000.00 - $195,000.00\nThose with an active "
+                             "clearance will receive a 10% differential, up to an additional $20,000 annually"), (130000, 195000, "USD"))
+
+    def test_on_target_earnings_beside_base_pay_stay_out(self):
+        self.assertEqual(pay("Base salary: $83,000-105,000; OTE: $186,000-210,000, uncapped"), (83000, 105000, "USD"))
+        self.assertEqual(pay("The US base salary range:\n$91,000 — $125,000 USD\nThe OTE range for this position:\n$182,000 — $250,000 USD"),
+                         (91000, 125000, "USD"))
+        self.assertEqual(pay("The OTE range for this position is $182,000 — $250,000"), (182000, 250000, "USD"))   # nothing else given
+
     def test_bare_dollars_under_100_are_hourly_and_marked(self):
         for text, want in (("Compensation will be paid in the range of $20 - $34 + Bonus.", (41600, 70720)),
                            ("Compensation will be paid in the range of up to $23 -$31 + Bonus.", (47840, 64480)),
