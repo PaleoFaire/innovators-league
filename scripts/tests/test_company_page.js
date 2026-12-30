@@ -147,4 +147,29 @@ test('our own bookkeeping is never shown as a tag', () => {
   }
 });
 
+// ── The leadership box: who is named, and as what ──
+vm.runInContext(SRC.slice(SRC.indexOf('  function leadersOf('), SRC.indexOf('  // ─── end leadersOf')), site);
+const leaders = text => vm.runInContext('leadersOf(' + JSON.stringify(text) + ').map(w => w.name + " | " + w.role)', site).join('; ');
+
+test('each person with the role the record gives', () => {
+  assert.strictEqual(leaders('Kam Ghaffarian (founder, chairman); CEO Clay Sell'), 'Kam Ghaffarian | Founder, chairman; Clay Sell | CEO');
+  assert.strictEqual(leaders('Kenzo Nonami (founder); Co-CEOs Kensuke Hayakawa, Shoji Terayama'), 'Kenzo Nonami | Founder; Kensuke Hayakawa | Co-CEO; Shoji Terayama | Co-CEO');
+  assert.strictEqual(leaders('Matt Angle (CEO); co-founders Edmund Huber, Andreas Schaefer'), 'Matt Angle | CEO; Edmund Huber | Co-founder; Andreas Schaefer | Co-founder');
+  assert.strictEqual(leaders('Pål Johan From (founder, CGO), Sacha de La Noë (CEO)'), 'Pål Johan From | Founder, CGO; Sacha de La Noë | CEO');
+});
+
+test('a remark after the people names nobody', () => {
+  assert.strictEqual(leaders("Peng Zou (co-founder and CEO), Gang Ren (co-founder); the founders' experience spans Qualcomm, NUVIA and Intel"), 'Peng Zou | Co-founder and CEO; Gang Ren | Co-founder');
+  assert.strictEqual(leaders("Jonathan Jacobi (CEO), Gal Niv (CTO) — both ex-Unit 8200; Jacobi was Check Point's youngest-ever employee"), 'Jonathan Jacobi | CEO; Gal Niv | CTO');
+  assert.strictEqual(leaders('Founders not named publicly; led by Steve Krase (CEO) and John Clegg (CTO), both officers'), 'Steve Krase | CEO; John Clegg | CTO');
+  assert.strictEqual(leaders('Undisclosed'), '');
+});
+
+test('no company, school or sentence is printed as a founder', () => {
+  const people = vm.runInContext('COMPANIES.filter(c => c.founder).flatMap(c => leadersOf(c.founder).map(w => c.name + ": " + w.name))', site);
+  assert.ok(people.length > 3000, 'only ' + people.length + ' people');
+  const wrong = people.filter(p => /: (Intel|NUVIA|CNES|CSP|Undisclosed|.*\b(spinout|owned|Merger|Founders)\b.*)$/.test(p));
+  assert.strictEqual(wrong.join('; '), '');
+});
+
 if (!process.exitCode) console.log('ok: ' + passed + ' passed');
