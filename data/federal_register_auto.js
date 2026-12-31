@@ -1,5 +1,49 @@
-// Federal Register, read 2026-12-30: 34 of 1949 entries since 2026-11-15. Written by scripts/fetch_federal_register.py
+// Federal Register, read 2026-12-31: 38 of 2027 entries since 2026-11-16. Written by scripts/fetch_federal_register.py
 const FEDERAL_REGISTER = [
+ {
+  "docNum": "2026-26597",
+  "title": "Vistra Operations Company, LLC; Comanche Peak Nuclear Power Plant and Perry Nuclear Power Plant; Independent Spent Fuel Storage Installations; Exemption",
+  "type": "Notice",
+  "date": "2026-12-31",
+  "agencies": "Nuclear Regulatory Commission",
+  "sectors": "Nuclear",
+  "url": "https://www.federalregister.gov/documents/2026/12/31/2026-26597/vistra-operations-company-llc-comanche-peak-nuclear-power-plant-and-perry-nuclear-power-plant",
+  "commentsClose": "",
+  "summary": "The U.S. Nuclear Regulatory Commission (NRC) issued an exemption to Vistra Operations Company LLC (Vistra), for the Comanche Peak Nuclear Power Plant (CPNPP) and Perry Nuclear Power Plant (PNPP) independent spent fuel storage installations (ISFSIs). The exemption allows Vistra to deviate from a material composition req"
+ },
+ {
+  "docNum": "2026-26592",
+  "title": "Duke Energy Carolinas, LLC; Belews Creek, North Carolina Site; Notice of Availability of the Environmental Impact Statement for the Early Site Permit",
+  "type": "Notice",
+  "date": "2026-12-31",
+  "agencies": "Nuclear Regulatory Commission",
+  "sectors": "Nuclear",
+  "url": "https://www.federalregister.gov/documents/2026/12/31/2026-26592/duke-energy-carolinas-llc-belews-creek-north-carolina-site-notice-of-availability-of-the",
+  "commentsClose": "2027-02-22",
+  "summary": "The U.S. Nuclear Regulatory Commission (NRC), in cooperation with the U.S. Army Corps of Engineers, Wilmington District, is issuing for public comment the draft environmental impact statement (EIS), \"Environmental Impact Statement for an Early Site Permit (ESP) at the Belews Creek Site.\" The draft EIS was prepared in r"
+ },
+ {
+  "docNum": "2026-26591",
+  "title": "Constellation Energy Generation LLC.; Clinton Site Early Site Permit; Early Site Permit Renewal Application",
+  "type": "Notice",
+  "date": "2026-12-31",
+  "agencies": "Nuclear Regulatory Commission",
+  "sectors": "Nuclear",
+  "url": "https://www.federalregister.gov/documents/2026/12/31/2026-26591/constellation-energy-generation-llc-clinton-site-early-site-permit-early-site-permit-renewal",
+  "commentsClose": "",
+  "summary": "On November 4, 2026, Constellation Energy Generation, LLC. (Constellation), filed an application with the U.S. Nuclear Regulatory Commission (NRC), to renew the early site permit (ESP) ESP-001 for the Clinton ESP Site for an additional 20 years beyond the period specified in the current license. The application also in"
+ },
+ {
+  "docNum": "2026-26608",
+  "title": "Certain Semiconductor Devices, Products Containing Same, and Components Thereof II; Notice of Institution of Investigation",
+  "type": "Notice",
+  "date": "2026-12-31",
+  "agencies": "International Trade Commission",
+  "sectors": "Chips and AI",
+  "url": "https://www.federalregister.gov/documents/2026/12/31/2026-26608/certain-semiconductor-devices-products-containing-same-and-components-thereof-ii-notice-of",
+  "commentsClose": "",
+  "summary": "Notice is hereby given that a complaint was filed with the U.S. International Trade Commission on November 24, 2026, under section 337 of the Tariff Act of 1930, as amended, on behalf of Tower Semiconductor Ltd. of Migdal Haemek, Israel; Tower U.S. Holdings, Inc. of Newport Beach, California; Newport Fab, LLC d/b/a Tow"
+ },
  {
   "docNum": "2026-26454",
   "title": "Notice of Request for Public Comments on Section 232 National Security Investigation of Imports of Batteries and Their Derivatives, Extension of Comment Period",

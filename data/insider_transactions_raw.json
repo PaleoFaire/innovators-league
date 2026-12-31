@@ -77,17 +77,6 @@
     "value": 269879.04
   },
   {
-    "ticker": "AUR",
-    "company": "Aurora Innovation",
-    "date": "2026-10-01",
-    "insider": "Wehner David M.",
-    "title": "",
-    "transaction_type": "Grant",
-    "shares": 2414,
-    "price": 0.0,
-    "value": 0.0
-  },
-  {
     "ticker": "XE",
     "company": "X-Energy",
     "date": "2026-12-28",
@@ -460,6 +449,17 @@
     "shares": 95590,
     "price": 12.17,
     "value": 1163330.3
+  },
+  {
+    "ticker": "SPCX",
+    "company": "SpaceX",
+    "date": "2026-12-30",
+    "insider": "Musk Elon",
+    "title": "CEO, CTO & Chairman",
+    "transaction_type": "Gift",
+    "shares": 4112128,
+    "price": 0.0,
+    "value": 0.0
   },
   {
     "ticker": "SPCX",
@@ -1190,6 +1190,61 @@
   {
     "ticker": "FRVO",
     "company": "Fervo Energy",
+    "date": "2026-12-30",
+    "insider": "Gradl Christian",
+    "title": "SVP, GeoBlock Factory",
+    "transaction_type": "Exercise",
+    "shares": 16000,
+    "price": 0.24,
+    "value": 3840.0
+  },
+  {
+    "ticker": "FRVO",
+    "company": "Fervo Energy",
+    "date": "2026-12-30",
+    "insider": "Gradl Christian",
+    "title": "SVP, GeoBlock Factory",
+    "transaction_type": "Exercise",
+    "shares": 27766,
+    "price": 1.37,
+    "value": 38039.420000000006
+  },
+  {
+    "ticker": "FRVO",
+    "company": "Fervo Energy",
+    "date": "2026-12-30",
+    "insider": "Gradl Christian",
+    "title": "SVP, GeoBlock Factory",
+    "transaction_type": "Sale",
+    "shares": 27766,
+    "price": 16.8,
+    "value": 466468.80000000005
+  },
+  {
+    "ticker": "FRVO",
+    "company": "Fervo Energy",
+    "date": "2026-12-30",
+    "insider": "Gradl Christian",
+    "title": "SVP, GeoBlock Factory",
+    "transaction_type": "Exercise",
+    "shares": 16000,
+    "price": 0.0,
+    "value": 0.0
+  },
+  {
+    "ticker": "FRVO",
+    "company": "Fervo Energy",
+    "date": "2026-12-30",
+    "insider": "Gradl Christian",
+    "title": "SVP, GeoBlock Factory",
+    "transaction_type": "Exercise",
+    "shares": 27766,
+    "price": 0.0,
+    "value": 0.0
+  },
+  {
+    "ticker": "FRVO",
+    "company": "Fervo Energy",
     "date": "2026-12-28",
     "insider": "Gradl Christian",
     "title": "SVP, GeoBlock Factory",
@@ -1360,28 +1415,6 @@
     "title": "CHIEF EXECUTIVE OFFICER",
     "transaction_type": "C",
     "shares": 314897,
-    "price": 0.0,
-    "value": 0.0
-  },
-  {
-    "ticker": "FRVO",
-    "company": "Fervo Energy",
-    "date": "2026-11-04",
-    "insider": "Latimer Timothy Michael",
-    "title": "Chief Executive Officer",
-    "transaction_type": "Disposition",
-    "shares": 10000,
-    "price": 0.0,
-    "value": 0.0
-  },
-  {
-    "ticker": "FRVO",
-    "company": "Fervo Energy",
-    "date": "2026-11-04",
-    "insider": "Latimer Timothy Michael",
-    "title": "Chief Executive Officer",
-    "transaction_type": "Grant",
-    "shares": 10000,
     "price": 0.0,
     "value": 0.0
   },
@@ -2770,17 +2803,6 @@
     "shares": 3935,
     "price": 40.66,
     "value": 159997.09999999998
-  },
-  {
-    "ticker": "ASTS",
-    "company": "AST SpaceMobile",
-    "date": "2026-10-01",
-    "insider": "Thorsen Wayne",
-    "title": "EVP & Chief Commercial Officer",
-    "transaction_type": "Grant",
-    "shares": 200000,
-    "price": 0.0,
-    "value": 0.0
   },
   {
     "ticker": "RXRX",
@@ -4281,6 +4303,17 @@
   {
     "ticker": "SATL",
     "company": "Satellogic",
+    "date": "2026-12-30",
+    "insider": "Kennedy Kelly J.",
+    "title": "",
+    "transaction_type": "Sale",
+    "shares": 40000,
+    "price": 2.62,
+    "value": 104800.0
+  },
+  {
+    "ticker": "SATL",
+    "company": "Satellogic",
     "date": "2026-12-22",
     "insider": "Whitworth Frank Dixon III",
     "title": "President",
@@ -4475,17 +4508,6 @@
     "shares": 5271,
     "price": 0.0,
     "value": 0.0
-  },
-  {
-    "ticker": "SATL",
-    "company": "Satellogic",
-    "date": "2026-12-21",
-    "insider": "Greer Dustin Yoshio",
-    "title": "CFO",
-    "transaction_type": "Purchase",
-    "shares": 20000,
-    "price": 2.1798,
-    "value": 43596.0
   },
   {
     "ticker": "DBHL",
@@ -5003,28 +5025,6 @@
     "shares": 4572,
     "price": 1.373,
     "value": 6277.356
-  },
-  {
-    "ticker": "SLDP",
-    "company": "Solid Power",
-    "date": "2026-10-01",
-    "insider": "Van Scoter John C.",
-    "title": "President & CEO",
-    "transaction_type": "Tax Withholding",
-    "shares": 154512,
-    "price": 2.27,
-    "value": 350742.24
-  },
-  {
-    "ticker": "SLDP",
-    "company": "Solid Power",
-    "date": "2026-10-01",
-    "insider": "Heller Linda C.",
-    "title": "CFO, Treasurer, & Secretary",
-    "transaction_type": "Tax Withholding",
-    "shares": 72310,
-    "price": 2.27,
-    "value": 164143.7
   },
   {
     "ticker": "QNT",
@@ -5918,103 +5918,15 @@
     "value": 0.0
   },
   {
-    "ticker": "ANRO",
-    "company": "Alto Neuroscience",
-    "date": "2026-10-01",
-    "insider": "Smith Nicholas Conrad",
-    "title": "PRESIDENT AND CFO",
-    "transaction_type": "Exercise",
-    "shares": 56455,
-    "price": 2.35,
-    "value": 132669.25
-  },
-  {
-    "ticker": "ANRO",
-    "company": "Alto Neuroscience",
-    "date": "2026-10-01",
-    "insider": "Smith Nicholas Conrad",
-    "title": "PRESIDENT AND CFO",
-    "transaction_type": "Exercise",
-    "shares": 54375,
-    "price": 2.35,
-    "value": 127781.25
-  },
-  {
-    "ticker": "ANRO",
-    "company": "Alto Neuroscience",
-    "date": "2026-10-01",
-    "insider": "Smith Nicholas Conrad",
-    "title": "PRESIDENT AND CFO",
+    "ticker": "FRNM",
+    "company": "Freenome",
+    "date": "2026-12-30",
+    "insider": "Elliott Aaron Matthew",
+    "title": "Chief Executive Officer",
     "transaction_type": "Sale",
-    "shares": 110830,
-    "price": 26.5826,
-    "value": 2946149.5579999997
-  },
-  {
-    "ticker": "ANRO",
-    "company": "Alto Neuroscience",
-    "date": "2026-10-01",
-    "insider": "Smith Nicholas Conrad",
-    "title": "PRESIDENT AND CFO",
-    "transaction_type": "Exercise",
-    "shares": 24056,
-    "price": 2.35,
-    "value": 56531.6
-  },
-  {
-    "ticker": "ANRO",
-    "company": "Alto Neuroscience",
-    "date": "2026-10-01",
-    "insider": "Smith Nicholas Conrad",
-    "title": "PRESIDENT AND CFO",
-    "transaction_type": "Sale",
-    "shares": 23170,
-    "price": 25.7786,
-    "value": 597290.162
-  },
-  {
-    "ticker": "ANRO",
-    "company": "Alto Neuroscience",
-    "date": "2026-10-01",
-    "insider": "Smith Nicholas Conrad",
-    "title": "PRESIDENT AND CFO",
-    "transaction_type": "Sale",
-    "shares": 886,
-    "price": 26.87,
-    "value": 23806.82
-  },
-  {
-    "ticker": "ANRO",
-    "company": "Alto Neuroscience",
-    "date": "2026-10-01",
-    "insider": "Smith Nicholas Conrad",
-    "title": "PRESIDENT AND CFO",
-    "transaction_type": "Exercise",
-    "shares": 56455,
-    "price": 0.0,
-    "value": 0.0
-  },
-  {
-    "ticker": "ANRO",
-    "company": "Alto Neuroscience",
-    "date": "2026-10-01",
-    "insider": "Smith Nicholas Conrad",
-    "title": "PRESIDENT AND CFO",
-    "transaction_type": "Exercise",
-    "shares": 54375,
-    "price": 0.0,
-    "value": 0.0
-  },
-  {
-    "ticker": "ANRO",
-    "company": "Alto Neuroscience",
-    "date": "2026-10-01",
-    "insider": "Smith Nicholas Conrad",
-    "title": "PRESIDENT AND CFO",
-    "transaction_type": "Exercise",
-    "shares": 24056,
-    "price": 0.0,
-    "value": 0.0
+    "shares": 13318,
+    "price": 10.2993,
+    "value": 137166.0774
   },
   {
     "ticker": "FRNM",
@@ -6083,17 +5995,6 @@
     "value": 0.0
   },
   {
-    "ticker": "FRNM",
-    "company": "Freenome",
-    "date": "2026-12-18",
-    "insider": "Scott Randal W.",
-    "title": "",
-    "transaction_type": "Grant",
-    "shares": 3242,
-    "price": 0.0,
-    "value": 0.0
-  },
-  {
     "ticker": "ARBE",
     "company": "Arbe Robotics",
     "date": "2026-12-17",
@@ -6103,17 +6004,6 @@
     "shares": 75000,
     "price": 0.3097,
     "value": 23227.499999999996
-  },
-  {
-    "ticker": "ARBE",
-    "company": "Arbe Robotics",
-    "date": "2026-10-01",
-    "insider": "CRIST EUGENE SCOTT",
-    "title": "",
-    "transaction_type": "Purchase",
-    "shares": 50,
-    "price": 0.605,
-    "value": 30.25
   },
   {
     "ticker": "INVZ",

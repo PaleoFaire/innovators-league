@@ -77,28 +77,6 @@
     "isIPO": false
   },
   {
-    "company": "Aurora Innovation",
-    "ticker": "AUR",
-    "form": "4",
-    "items": "",
-    "date": "2026-10-01",
-    "description": "xslF345X06/wk-form4_1790889196.xml",
-    "accessionNumber": "0001828108-26-000086",
-    "url": "https://www.sec.gov/Archives/edgar/data/1828108/000182810826000086/xslF345X06/wk-form4_1790889196.xml",
-    "isIPO": false
-  },
-  {
-    "company": "Aurora Innovation",
-    "ticker": "AUR",
-    "form": "4",
-    "items": "",
-    "date": "2026-10-01",
-    "description": "xslF345X06/wk-form4_1790889031.xml",
-    "accessionNumber": "0001828108-26-000085",
-    "url": "https://www.sec.gov/Archives/edgar/data/1828108/000182810826000085/xslF345X06/wk-form4_1790889031.xml",
-    "isIPO": false
-  },
-  {
     "company": "Quantum Space",
     "ticker": "QSPC",
     "form": "S-1",
@@ -1170,6 +1148,17 @@
     "ticker": "SPCX",
     "form": "4",
     "items": "",
+    "date": "2026-12-30",
+    "description": "xslF345X06/tm2632913-1_4seq1.xml",
+    "accessionNumber": "0001104659-26-141783",
+    "url": "https://www.sec.gov/Archives/edgar/data/1181412/000110465926141783/xslF345X06/tm2632913-1_4seq1.xml",
+    "isIPO": false
+  },
+  {
+    "company": "SpaceX",
+    "ticker": "SPCX",
+    "form": "4",
+    "items": "",
     "date": "2026-12-23",
     "description": "xslF345X06/tm2632362-2_4seq1.xml",
     "accessionNumber": "0001104659-26-140710",
@@ -1969,36 +1958,14 @@
     "isIPO": false
   },
   {
-    "company": "Palantir",
-    "ticker": "PLTR",
+    "company": "Fervo Energy",
+    "ticker": "FRVO",
     "form": "4",
     "items": "",
-    "date": "2026-10-01",
-    "description": "xslF345X06/wk-form4_1790899324.xml",
-    "accessionNumber": "0001823940-26-000010",
-    "url": "https://www.sec.gov/Archives/edgar/data/1321655/000182394026000010/xslF345X06/wk-form4_1790899324.xml",
-    "isIPO": false
-  },
-  {
-    "company": "Palantir",
-    "ticker": "PLTR",
-    "form": "4",
-    "items": "",
-    "date": "2026-10-01",
-    "description": "xslF345X06/wk-form4_1790899275.xml",
-    "accessionNumber": "0001823923-26-000011",
-    "url": "https://www.sec.gov/Archives/edgar/data/1321655/000182392326000011/xslF345X06/wk-form4_1790899275.xml",
-    "isIPO": false
-  },
-  {
-    "company": "Palantir",
-    "ticker": "PLTR",
-    "form": "4",
-    "items": "",
-    "date": "2026-10-01",
-    "description": "xslF345X06/wk-form4_1790899206.xml",
-    "accessionNumber": "0001705189-26-000017",
-    "url": "https://www.sec.gov/Archives/edgar/data/1321655/000170518926000017/xslF345X06/wk-form4_1790899206.xml",
+    "date": "2026-12-30",
+    "description": "xslF345X06/wk-form4_1798664890.xml",
+    "accessionNumber": "0001628280-26-081496",
+    "url": "https://www.sec.gov/Archives/edgar/data/1853868/000162828026081496/xslF345X06/wk-form4_1798664890.xml",
     "isIPO": false
   },
   {
@@ -2131,17 +2098,6 @@
     "description": "xslF345X06/ownership.xml",
     "accessionNumber": "0001493152-26-048153",
     "url": "https://www.sec.gov/Archives/edgar/data/1853868/000149315226048153/xslF345X06/ownership.xml",
-    "isIPO": false
-  },
-  {
-    "company": "Fervo Energy",
-    "ticker": "FRVO",
-    "form": "8-K",
-    "items": "7.01,9.01",
-    "date": "2026-10-01",
-    "description": "frvo-20261001.htm",
-    "accessionNumber": "0001628280-26-064103",
-    "url": "https://www.sec.gov/Archives/edgar/data/1853868/000162828026064103/frvo-20261001.htm",
     "isIPO": false
   },
   {
@@ -3674,17 +3630,6 @@
     "isIPO": false
   },
   {
-    "company": "AST SpaceMobile",
-    "ticker": "ASTS",
-    "form": "4",
-    "items": "",
-    "date": "2026-10-01",
-    "description": "xslF345X06/ownership.xml",
-    "accessionNumber": "0001493152-26-045389",
-    "url": "https://www.sec.gov/Archives/edgar/data/1780312/000149315226045389/xslF345X06/ownership.xml",
-    "isIPO": false
-  },
-  {
     "company": "Recursion Pharmaceuticals",
     "ticker": "RXRX",
     "form": "4",
@@ -4886,6 +4831,17 @@
   {
     "company": "Pasqal",
     "ticker": "PSQL",
+    "form": "SCHEDULE 13D",
+    "items": "",
+    "date": "2026-12-30",
+    "description": "xslSCHEDULE_13D_X02/primary_doc.xml",
+    "accessionNumber": "0001193125-26-515404",
+    "url": "https://www.sec.gov/Archives/edgar/data/2119292/000119312526515404/xslSCHEDULE_13D_X02/primary_doc.xml",
+    "isIPO": false
+  },
+  {
+    "company": "Pasqal",
+    "ticker": "PSQL",
     "form": "6-K",
     "items": "",
     "date": "2026-12-21",
@@ -5016,17 +4972,6 @@
     "isIPO": false
   },
   {
-    "company": "Einride",
-    "ticker": "ENRD",
-    "form": "6-K",
-    "items": "",
-    "date": "2026-10-01",
-    "description": "form6-k.htm",
-    "accessionNumber": "0001493152-26-045378",
-    "url": "https://www.sec.gov/Archives/edgar/data/2095096/000149315226045378/form6-k.htm",
-    "isIPO": false
-  },
-  {
     "company": "IQM Quantum Computers",
     "ticker": "IQMX",
     "form": "6-K",
@@ -5145,6 +5090,17 @@
     "description": "d104807d6k.htm",
     "accessionNumber": "0001193125-26-411337",
     "url": "https://www.sec.gov/Archives/edgar/data/2113060/000119312526411337/d104807d6k.htm",
+    "isIPO": false
+  },
+  {
+    "company": "T1 Energy (formerly FREYR Battery)",
+    "ticker": "TE",
+    "form": "8-K",
+    "items": "5.02",
+    "date": "2026-12-31",
+    "description": "ea0316935-8k_t1energy.htm",
+    "accessionNumber": "0001213900-26-134216",
+    "url": "https://www.sec.gov/Archives/edgar/data/1992243/000121390026134216/ea0316935-8k_t1energy.htm",
     "isIPO": false
   },
   {
@@ -5673,6 +5629,17 @@
     "description": "xslF345X06/ownership.xml",
     "accessionNumber": "0001193125-26-420002",
     "url": "https://www.sec.gov/Archives/edgar/data/2019804/000119312526420002/xslF345X06/ownership.xml",
+    "isIPO": false
+  },
+  {
+    "company": "Satellogic",
+    "ticker": "SATL",
+    "form": "4",
+    "items": "",
+    "date": "2026-12-30",
+    "description": "xslF345X06/wk-form4_1798664810.xml",
+    "accessionNumber": "0001545591-26-000012",
+    "url": "https://www.sec.gov/Archives/edgar/data/1874315/000154559126000012/xslF345X06/wk-form4_1798664810.xml",
     "isIPO": false
   },
   {
@@ -6369,17 +6336,6 @@
     "isIPO": false
   },
   {
-    "company": "D-Wave Quantum",
-    "ticker": "QBTS",
-    "form": "8-K",
-    "items": "7.01,9.01",
-    "date": "2026-10-01",
-    "description": "qbts-20261001.htm",
-    "accessionNumber": "0001907982-26-000159",
-    "url": "https://www.sec.gov/Archives/edgar/data/1907982/000190798226000159/qbts-20261001.htm",
-    "isIPO": false
-  },
-  {
     "company": "LanzaTech",
     "ticker": "LNZA",
     "form": "8-K",
@@ -6905,39 +6861,6 @@
     "description": "tm2628929d2_8k.htm",
     "accessionNumber": "0001104659-26-122107",
     "url": "https://www.sec.gov/Archives/edgar/data/1844862/000110465926122107/tm2628929d2_8k.htm",
-    "isIPO": false
-  },
-  {
-    "company": "Solid Power",
-    "ticker": "SLDP",
-    "form": "4",
-    "items": "",
-    "date": "2026-10-01",
-    "description": "xslF345X06/primary_doc.xml",
-    "accessionNumber": "0001844862-26-000026",
-    "url": "https://www.sec.gov/Archives/edgar/data/1844862/000184486226000026/xslF345X06/primary_doc.xml",
-    "isIPO": false
-  },
-  {
-    "company": "Solid Power",
-    "ticker": "SLDP",
-    "form": "4",
-    "items": "",
-    "date": "2026-10-01",
-    "description": "xslF345X06/primary_doc.xml",
-    "accessionNumber": "0001844862-26-000025",
-    "url": "https://www.sec.gov/Archives/edgar/data/1844862/000184486226000025/xslF345X06/primary_doc.xml",
-    "isIPO": false
-  },
-  {
-    "company": "Solid Power",
-    "ticker": "SLDP",
-    "form": "4",
-    "items": "",
-    "date": "2026-10-01",
-    "description": "xslF345X06/primary_doc.xml",
-    "accessionNumber": "0001844862-26-000024",
-    "url": "https://www.sec.gov/Archives/edgar/data/1844862/000184486226000024/xslF345X06/primary_doc.xml",
     "isIPO": false
   },
   {
@@ -7986,14 +7909,14 @@
     "isIPO": false
   },
   {
-    "company": "Alto Neuroscience",
-    "ticker": "ANRO",
+    "company": "Freenome",
+    "ticker": "FRNM",
     "form": "4",
     "items": "",
-    "date": "2026-10-01",
-    "description": "xslF345X06/wk-form4_1790904813.xml",
-    "accessionNumber": "0002009130-26-000004",
-    "url": "https://www.sec.gov/Archives/edgar/data/1999480/000200913026000004/xslF345X06/wk-form4_1790904813.xml",
+    "date": "2026-12-30",
+    "description": "xslF345X06/wk-form4_1798679485.xml",
+    "accessionNumber": "0002144747-26-000004",
+    "url": "https://www.sec.gov/Archives/edgar/data/2017526/000214474726000004/xslF345X06/wk-form4_1798679485.xml",
     "isIPO": false
   },
   {
@@ -8148,17 +8071,6 @@
     "description": "ea0308480-6k_arbe.htm",
     "accessionNumber": "0001213900-26-109039",
     "url": "https://www.sec.gov/Archives/edgar/data/1861841/000121390026109039/ea0308480-6k_arbe.htm",
-    "isIPO": false
-  },
-  {
-    "company": "Arbe Robotics",
-    "ticker": "ARBE",
-    "form": "4",
-    "items": "",
-    "date": "2026-10-01",
-    "description": "xslF345X06/ownership.xml",
-    "accessionNumber": "0001213900-26-106000",
-    "url": "https://www.sec.gov/Archives/edgar/data/1861841/000121390026106000/xslF345X06/ownership.xml",
     "isIPO": false
   },
   {
@@ -8665,17 +8577,6 @@
     "description": "xslF345X06/wk-form4_1790974671.xml",
     "accessionNumber": "0001628280-26-064627",
     "url": "https://www.sec.gov/Archives/edgar/data/1807794/000162828026064627/xslF345X06/wk-form4_1790974671.xml",
-    "isIPO": false
-  },
-  {
-    "company": "Credo Semiconductor",
-    "ticker": "CRDO",
-    "form": "4",
-    "items": "",
-    "date": "2026-10-01",
-    "description": "xslF345X06/wk-form4_1790887761.xml",
-    "accessionNumber": "0001628280-26-064300",
-    "url": "https://www.sec.gov/Archives/edgar/data/1807794/000162828026064300/xslF345X06/wk-form4_1790887761.xml",
     "isIPO": false
   },
   {
@@ -10043,17 +9944,6 @@
     "isIPO": false
   },
   {
-    "company": "BETA Technologies",
-    "ticker": "BETA",
-    "form": "4",
-    "items": "",
-    "date": "2026-10-09",
-    "description": "xslF345X06/ownership.xml",
-    "accessionNumber": "0001193125-26-419283",
-    "url": "https://www.sec.gov/Archives/edgar/data/1784570/000119312526419283/xslF345X06/ownership.xml",
-    "isIPO": false
-  },
-  {
     "company": "Quantum-Si",
     "ticker": "QSI",
     "form": "4",
@@ -10458,50 +10348,6 @@
     "description": "xslF345X06/wk-form4_1792706045.xml",
     "accessionNumber": "0001400954-26-000013",
     "url": "https://www.sec.gov/Archives/edgar/data/1753539/000140095426000013/xslF345X06/wk-form4_1792706045.xml",
-    "isIPO": false
-  },
-  {
-    "company": "BlackSky",
-    "ticker": "BKSY",
-    "form": "4",
-    "items": "",
-    "date": "2026-10-01",
-    "description": "xslF345X06/wk-form4_1790886898.xml",
-    "accessionNumber": "0001809523-26-000014",
-    "url": "https://www.sec.gov/Archives/edgar/data/1753539/000180952326000014/xslF345X06/wk-form4_1790886898.xml",
-    "isIPO": false
-  },
-  {
-    "company": "BlackSky",
-    "ticker": "BKSY",
-    "form": "4",
-    "items": "",
-    "date": "2026-10-01",
-    "description": "xslF345X06/wk-form4_1790886831.xml",
-    "accessionNumber": "0001217124-26-000011",
-    "url": "https://www.sec.gov/Archives/edgar/data/1753539/000121712426000011/xslF345X06/wk-form4_1790886831.xml",
-    "isIPO": false
-  },
-  {
-    "company": "BlackSky",
-    "ticker": "BKSY",
-    "form": "4",
-    "items": "",
-    "date": "2026-10-01",
-    "description": "xslF345X06/wk-form4_1790886763.xml",
-    "accessionNumber": "0001865965-26-000010",
-    "url": "https://www.sec.gov/Archives/edgar/data/1753539/000186596526000010/xslF345X06/wk-form4_1790886763.xml",
-    "isIPO": false
-  },
-  {
-    "company": "BlackSky",
-    "ticker": "BKSY",
-    "form": "4",
-    "items": "",
-    "date": "2026-10-01",
-    "description": "xslF345X06/wk-form4_1790886694.xml",
-    "accessionNumber": "0001400956-26-000013",
-    "url": "https://www.sec.gov/Archives/edgar/data/1753539/000140095626000013/xslF345X06/wk-form4_1790886694.xml",
     "isIPO": false
   },
   {
@@ -11297,17 +11143,6 @@
     "isIPO": false
   },
   {
-    "company": "Powerus",
-    "ticker": "PUSA",
-    "form": "8-K",
-    "items": "2.01,3.03,4.01,5.01,5.02,5.03,5.05,7.01,9.01",
-    "date": "2026-10-01",
-    "description": "form8-k.htm",
-    "accessionNumber": "0001493152-26-045385",
-    "url": "https://www.sec.gov/Archives/edgar/data/2009312/000149315226045385/form8-k.htm",
-    "isIPO": false
-  },
-  {
     "company": "Palladyne AI",
     "ticker": "PDYN",
     "form": "4",
@@ -11635,17 +11470,6 @@
     "description": "xslF345X06/ownership.xml",
     "accessionNumber": "0001493152-26-046336",
     "url": "https://www.sec.gov/Archives/edgar/data/1576873/000149315226046336/xslF345X06/ownership.xml",
-    "isIPO": false
-  },
-  {
-    "company": "American Battery Technology Company",
-    "ticker": "ABAT",
-    "form": "8-K",
-    "items": "8.01,9.01",
-    "date": "2026-10-01",
-    "description": "form8-k.htm",
-    "accessionNumber": "0001493152-26-045363",
-    "url": "https://www.sec.gov/Archives/edgar/data/1576873/000149315226045363/form8-k.htm",
     "isIPO": false
   },
   {

@@ -1,16 +1,5 @@
 [
  {
-  "date": "2026-10-31",
-  "when": "",
-  "outcome": "Launch Successful",
-  "vehicle": "Falcon 9 Block 5",
-  "payload": "Starlink Group 15-18",
-  "pad": "Space Launch Complex 4E, Vandenberg SFB, CA, USA",
-  "provider": "SpaceX",
-  "trackedCompany": "SpaceX",
-  "owner": "SpaceX"
- },
- {
   "date": "2026-11-02",
   "when": "",
   "outcome": "Launch Successful",
@@ -627,11 +616,33 @@
   "owner": ""
  },
  {
-  "date": "2027-01-04",
+  "date": "2027-01-07",
+  "when": "",
+  "outcome": "",
+  "vehicle": "Falcon 9 Block 5",
+  "payload": "Amazon Leo (LF-05)",
+  "pad": "Space Launch Complex 40, Cape Canaveral SFS, FL, USA",
+  "provider": "SpaceX",
+  "trackedCompany": "SpaceX",
+  "owner": ""
+ },
+ {
+  "date": "2027-01-08",
   "when": "",
   "outcome": "",
   "vehicle": "Falcon 9 Block 5",
   "payload": "USSF-494",
+  "pad": "Space Launch Complex 4E, Vandenberg SFB, CA, USA",
+  "provider": "SpaceX",
+  "trackedCompany": "SpaceX",
+  "owner": ""
+ },
+ {
+  "date": "2027-01-10",
+  "when": "",
+  "outcome": "",
+  "vehicle": "Falcon 9 Block 5",
+  "payload": "USSF-xxx (\"R-10\")",
   "pad": "Space Launch Complex 4E, Vandenberg SFB, CA, USA",
   "provider": "SpaceX",
   "trackedCompany": "SpaceX",
@@ -712,17 +723,6 @@
   "pad": "Ariane Launch Area 4, Guiana Space Centre, French Guiana",
   "provider": "Arianespace",
   "trackedCompany": "",
-  "owner": ""
- },
- {
-  "date": "2027-01-31",
-  "when": "January 2027, day not given",
-  "outcome": "",
-  "vehicle": "Falcon 9 Block 5",
-  "payload": "Amazon Leo (LF-05)",
-  "pad": "Space Launch Complex 40, Cape Canaveral SFS, FL, USA",
-  "provider": "SpaceX",
-  "trackedCompany": "SpaceX",
   "owner": ""
  },
  {
@@ -1714,16 +1714,5 @@
   "provider": "SpaceX",
   "trackedCompany": "SpaceX",
   "owner": ""
- },
- {
-  "date": "2027-12-31",
-  "when": "Second half of 2027",
-  "outcome": "",
-  "vehicle": "Falcon 9 Block 5",
-  "payload": "Nova-C IM-4 & 2 Lunar Data Relay Satellites",
-  "pad": "Cape Canaveral SFS, FL, USA",
-  "provider": "SpaceX",
-  "trackedCompany": "SpaceX",
-  "owner": "Intuitive Machines"
  }
 ]

@@ -1,27 +1,5 @@
 [
  {
-  "kind": "listing",
-  "label": "Listing",
-  "company": "Sagar Defence Engineering",
-  "sector": "Defense & Security",
-  "date": "2026-12-30",
-  "headline": "is due to start trading in India",
-  "detail": "The sale closed on 24 December with orders for 1.8 times the shares on offer.",
-  "source": "HDFC Sky",
-  "url": "https://hdfcsky.com/news/sagar-defence-engineering-ipo-subscription-status-day-3"
- },
- {
-  "kind": "trial",
-  "label": "Trial",
-  "company": "Andromeda Surgical",
-  "sector": "Biotech & Health",
-  "date": "2026-12-30",
-  "headline": "is due to finish a trial",
-  "detail": "A Prospective, Multicenter, Open-label Study of the Beacon Platform for Holmium Laser Enucleation of the Prostate (HoLEP). Recruiting, 54 patients.",
-  "source": "ClinicalTrials.gov",
-  "url": "https://clinicaltrials.gov/study/NCT06668142"
- },
- {
   "kind": "trial",
   "label": "Trial",
   "company": "Andromeda Surgical",
@@ -92,16 +70,6 @@
   "url": "https://clinicaltrials.gov/study/NCT06539442"
  },
  {
-  "kind": "launch",
-  "label": "Launch",
-  "company": "SpaceX",
-  "sector": "Space & Aerospace",
-  "date": "2027-01-04",
-  "headline": "plans to launch USSF-494 on Falcon 9 Block 5",
-  "detail": "Space Launch Complex 4E, Vandenberg SFB, CA, USA",
-  "source": "The Space Devs"
- },
- {
   "kind": "rule",
   "label": "Federal rule",
   "sector": "Climate & Energy",
@@ -110,6 +78,16 @@
   "detail": "On November 3, 2026, the Secretary of Commerce initiated an investigation to determine the effects on the national security of imports of batteries and their derivatives. For purposes of this investigation, the scope includes batteries and their parts and components, as well as battery energy storage systems, including",
   "source": "Bureau of Industry and Security, Federal Register",
   "url": "https://www.federalregister.gov/documents/2026/12/16/2026-25552/notice-of-request-for-public-comments-on-section-232-national-security-investigation-of-imports-of"
+ },
+ {
+  "kind": "launch",
+  "label": "Launch",
+  "company": "SpaceX",
+  "sector": "Space & Aerospace",
+  "date": "2027-01-07",
+  "headline": "plans to launch Amazon Leo (LF-05) on Falcon 9 Block 5",
+  "detail": "Space Launch Complex 40, Cape Canaveral SFS, FL, USA",
+  "source": "The Space Devs"
  },
  {
   "kind": "listing",
@@ -131,6 +109,26 @@
   "detail": "FAA proposes to amend its commercial space launch and reentry licensing regulations to streamline the licensing process and reduce regulatory burden for license applicants. Specifically, FAA proposes adding an exception to FAA ground safety requirements for license applicants conducting licensed activities from certain",
   "source": "Federal Aviation Administration, Federal Register",
   "url": "https://www.federalregister.gov/documents/2026/12/08/2026-24883/ground-safety-requirements-exception-for-commercial-sites-located-on-federal-launch-or-reentry-sites"
+ },
+ {
+  "kind": "launch",
+  "label": "Launch",
+  "company": "SpaceX",
+  "sector": "Space & Aerospace",
+  "date": "2027-01-08",
+  "headline": "plans to launch USSF-494 on Falcon 9 Block 5",
+  "detail": "Space Launch Complex 4E, Vandenberg SFB, CA, USA",
+  "source": "The Space Devs"
+ },
+ {
+  "kind": "launch",
+  "label": "Launch",
+  "company": "SpaceX",
+  "sector": "Space & Aerospace",
+  "date": "2027-01-10",
+  "headline": "plans to launch USSF-xxx (\"R-10\") on Falcon 9 Block 5",
+  "detail": "Space Launch Complex 4E, Vandenberg SFB, CA, USA",
+  "source": "The Space Devs"
  },
  {
   "kind": "event",
@@ -266,17 +264,6 @@
   "headline": "plans to launch Aspera on Electron",
   "detail": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
   "source": "The Space Devs"
- },
- {
-  "kind": "launch",
-  "label": "Launch",
-  "company": "SpaceX",
-  "sector": "Space & Aerospace",
-  "date": "2027-01-31",
-  "headline": "plans to launch Amazon Leo (LF-05) on Falcon 9 Block 5",
-  "detail": "Space Launch Complex 40, Cape Canaveral SFS, FL, USA",
-  "source": "The Space Devs",
-  "when": "January 2027, day not given"
  },
  {
   "kind": "launch",
@@ -494,6 +481,16 @@
   "headline": "is expected to report results",
   "source": "Yahoo Finance",
   "url": "https://finance.yahoo.com/quote/QSPC"
+ },
+ {
+  "kind": "rule",
+  "label": "Federal rule",
+  "sector": "Nuclear Energy",
+  "date": "2027-02-22",
+  "headline": "Last day to comment: Duke Energy Carolinas, LLC; Belews Creek, North Carolina Site; Notice of Availability of the Environmental Impact Statement for the Early Site Permit",
+  "detail": "The U.S. Nuclear Regulatory Commission (NRC), in cooperation with the U.S. Army Corps of Engineers, Wilmington District, is issuing for public comment the draft environmental impact statement (EIS), \"Environmental Impact Statement for an Early Site Permit (ESP) at the Belews Creek Site.\" The draft EIS was prepared in r",
+  "source": "Nuclear Regulatory Commission, Federal Register",
+  "url": "https://www.federalregister.gov/documents/2026/12/31/2026-26592/duke-energy-carolinas-llc-belews-creek-north-carolina-site-notice-of-availability-of-the"
  },
  {
   "kind": "results",
@@ -2100,18 +2097,6 @@
   "detail": "Cape Canaveral SFS, FL, USA",
   "source": "The Space Devs",
   "when": "Fourth quarter of 2027"
- },
- {
-  "kind": "launch",
-  "label": "Launch",
-  "company": "Intuitive Machines",
-  "sector": "Space & Aerospace",
-  "date": "2027-12-31",
-  "headline": "is due to launch Nova-C IM-4 & 2 Lunar Data Relay Satellites on SpaceX’s Falcon 9 Block 5",
-  "detail": "Cape Canaveral SFS, FL, USA",
-  "source": "The Space Devs",
-  "when": "Second half of 2027",
-  "also": "SpaceX"
  },
  {
   "kind": "launch",

@@ -1,96 +1,96 @@
 // Auto-generated news signals
-// Last updated: 2026-12-30T13:52:54.241Z
+// Last updated: 2026-12-31T14:05:42.891Z
 const COMPANY_SIGNALS_AUTO = [
   {
-    "id": 1798638774241,
+    "id": 1798725942891,
+    "type": "hire",
+    "company": "SpaceX",
+    "headline": "SpaceX Making a Starship Every 6 Days &#8211; Paced for 60 in 2027",
+    "source": "Next Big Future",
+    "time": "11h ago",
+    "impact": "low",
+    "unread": true,
+    "link": "https://www.nextbigfuture.com/2026/12/spacex-making-a-starship-every-6-days-paced-for-60-in-2027.html"
+  },
+  {
+    "id": 1798725942892,
+    "type": "ipo",
+    "company": "SpaceX",
+    "headline": "SpaceX Starmind AI Satellites Will have 300-400 Kilowatts of Power Each",
+    "source": "Next Big Future",
+    "time": "13h ago",
+    "impact": "low",
+    "unread": true,
+    "link": "https://www.nextbigfuture.com/2026/12/spacex-starmind-ai-satellites-will-have-300-400-kilowatts-of-power-each.html"
+  },
+  {
+    "id": 1798725942893,
+    "type": "ipo",
+    "company": "SpaceX",
+    "headline": "Tesla lost access to Claude  after SpaceX used it to train Grok: report",
+    "source": "Electrek",
+    "time": "21h ago",
+    "impact": "low",
+    "unread": true,
+    "link": "https://electrek.co/2026/12/30/tesla-claude-access-spacex-grok-training/"
+  },
+  {
+    "id": 1798725942894,
     "type": "ipo",
     "company": "SpaceX",
     "headline": "SpaceX Lunarlink 605 Satellite for Cislunar Comms and Positioning",
     "source": "Next Big Future",
-    "time": "12h ago",
+    "time": "1d ago",
     "impact": "low",
     "unread": true,
     "link": "https://www.nextbigfuture.com/2026/12/spacex-lunarlink-605-satellite-for-cislunar-comms-and-positioning.html"
   },
   {
-    "id": 1798638774242,
+    "id": 1798725942895,
     "type": "ipo",
     "company": "SpaceX",
     "headline": "SpaceX made Future Ventures&#8217; investors a lot of money. Now they want more.",
     "source": "TechCrunch",
-    "time": "18h ago",
+    "time": "1d ago",
     "impact": "low",
     "unread": true,
     "link": "https://techcrunch.com/2026/12/29/spacex-made-future-ventures-investors-a-lot-of-money-now-they-want-more/"
   },
   {
-    "id": 1798638774243,
+    "id": 1798725942896,
     "type": "news",
     "company": "OpenAI",
     "headline": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
     "source": "TechCrunch",
-    "time": "1d ago",
+    "time": "2d ago",
     "impact": "low",
-    "unread": true,
+    "unread": false,
     "link": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/"
   },
   {
-    "id": 1798638774244,
+    "id": 1798725942897,
     "type": "ipo",
     "company": "SpaceX",
     "headline": "SpaceX Is Building Data Centers Faster Than Anyone — Are They Helping Or Hurting The Climate?",
     "source": "CleanTechnica",
-    "time": "3d ago",
+    "time": "4d ago",
     "impact": "low",
-    "unread": true,
+    "unread": false,
     "link": "https://cleantechnica.com/2026/12/26/spacex-is-building-data-centers-faster-than-anyone-are-they-helping-or-hurting-the-climate/"
   },
   {
-    "id": 1798638774245,
-    "type": "ipo",
-    "company": "SpaceX",
-    "headline": "Everyone is Agreeing that 2027 Added AI Build Will Be 50 GW and SpaceX Will Build 10+ GW",
-    "source": "Next Big Future",
-    "time": "3d ago",
-    "impact": "low",
-    "unread": true,
-    "link": "https://www.nextbigfuture.com/2026/12/everyone-is-agreeing-that-2027-added-ai-build-will-be-50-gw-and-spacex-will-build-10-gw.html"
-  },
-  {
-    "id": 1798638774246,
-    "type": "hire",
-    "company": "SpaceX",
-    "headline": "SpaceX Statement On Ukraine Fails To Save CEO Elon Musk From Congress",
-    "source": "CleanTechnica",
-    "time": "6d ago",
-    "impact": "low",
-    "unread": false,
-    "link": "https://cleantechnica.com/2026/12/23/ukraine-spacex-statement-elon-musk-congress-investigation/"
-  },
-  {
-    "id": 1798638774247,
-    "type": "contract",
-    "company": "SpaceX",
-    "headline": "SpaceX acknowledges slowing Ukrainian satellite services, citing contract violations",
-    "source": "Breaking Defense",
-    "time": "6d ago",
-    "impact": "low",
-    "unread": false,
-    "link": "https://breakingdefense.com/2026/12/spacex-admits-to-slowing-ukrainian-starshield-speeds-citing-contract-violations/"
-  },
-  {
-    "id": 1798638774248,
+    "id": 1798725942898,
     "type": "news",
     "company": "X-Energy",
     "headline": "Vistra, Amazon eye 960-MW X-energy SMR deployment in Pennsylvania",
     "source": "Utility Dive",
-    "time": "6d ago",
+    "time": "12/23/2026",
     "impact": "low",
     "unread": false,
     "link": "https://www.utilitydive.com/news/vistra-amazon-eye-960-mw-x-energy-smr-deployment-in-pennsylvania/886568/"
   },
   {
-    "id": 1798638774249,
+    "id": 1798725942899,
     "type": "contract",
     "company": "SpaceX",
     "headline": "Can the US leash Elon Musk before SpaceX eats the Pentagon?",
@@ -101,7 +101,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://www.defenseone.com/policy/2026/12/elon-musk-spacex-pentagon/417954/"
   },
   {
-    "id": 1798638774250,
+    "id": 1798725942900,
     "type": "news",
     "company": "Oxa",
     "headline": "Oxa NexSys physical AI becomes first to receive TÜV SÜD safety certification",
@@ -112,7 +112,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://electrek.co/2026/12/19/oxa-nexsys-physical-ai-becomes-first-to-receive-tuv-sud-safety-certification/"
   },
   {
-    "id": 1798638774251,
+    "id": 1798725942901,
     "type": "funding",
     "company": "Databricks",
     "headline": "The Week’s 10 Biggest Funding Rounds: Databricks, Ramp Lead A Robust Pre-Holiday Lineup",
@@ -123,7 +123,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://news.crunchbase.com/venture/biggest-funding-rounds-databricks-ramp-physical-intelligence/"
   },
   {
-    "id": 1798638774252,
+    "id": 1798725942902,
     "type": "news",
     "company": "Waymo",
     "headline": "Tesla claims zero Robotaxi injuries, but Waymo&#8217;s rules would count two",
@@ -134,7 +134,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://electrek.co/2026/12/17/tesla-robotaxi-zero-injuries-waymo-safety-data/"
   },
   {
-    "id": 1798638774253,
+    "id": 1798725942903,
     "type": "funding",
     "company": "Candela",
     "headline": "Candela raises another €25 million to scale its flying electric ferries around the world",
@@ -145,7 +145,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://electrek.co/2026/12/17/candela-raises-another-e25-million-to-scale-its-flying-electric-ferries-around-the-world/"
   },
   {
-    "id": 1798638774254,
+    "id": 1798725942904,
     "type": "hire",
     "company": "Agility Robotics",
     "headline": "Agility Robotics expects $183M in expenses in 2026, with &#8220;negligible&#8221; revenue",
@@ -156,7 +156,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://www.therobotreport.com/agility-robotics-expects-183m-in-expenses-in-2026-with-negligible-revenue/"
   },
   {
-    "id": 1798638774255,
+    "id": 1798725942905,
     "type": "hire",
     "company": "TerraPower",
     "headline": "TerraPower&#039;s novel reactor is a big test for the nuclear revival",
@@ -165,16 +165,5 @@ const COMPANY_SIGNALS_AUTO = [
     "impact": "low",
     "unread": false,
     "link": "https://www.canarymedia.com/articles/nuclear/terrapower-novel-reactor-nuclear-revival"
-  },
-  {
-    "id": 1798638774256,
-    "type": "ipo",
-    "company": "Anthropic",
-    "headline": "Anthropic’s Claude Still Falls for Old Jailbreak Exploits",
-    "source": "IEEE Spectrum",
-    "time": "12/4/2026",
-    "impact": "low",
-    "unread": false,
-    "link": "https://spectrum.ieee.org/anthropic-ipo-security"
   }
 ];

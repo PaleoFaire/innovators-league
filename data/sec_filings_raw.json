@@ -1782,28 +1782,6 @@
     "isIPO": false
   },
   {
-    "company": "Oklo",
-    "ticker": "OKLO",
-    "form": "4",
-    "items": "",
-    "date": "2026-09-10",
-    "description": "xslF345X06/wk-form4_1789072444.xml",
-    "accessionNumber": "0002146790-26-000012",
-    "url": "https://www.sec.gov/Archives/edgar/data/1849056/000214679026000012/xslF345X06/wk-form4_1789072444.xml",
-    "isIPO": false
-  },
-  {
-    "company": "Oklo",
-    "ticker": "OKLO",
-    "form": "4",
-    "items": "",
-    "date": "2026-09-09",
-    "description": "xslF345X06/wk-form4_1788985699.xml",
-    "accessionNumber": "0002146790-26-000010",
-    "url": "https://www.sec.gov/Archives/edgar/data/1849056/000214679026000010/xslF345X06/wk-form4_1788985699.xml",
-    "isIPO": false
-  },
-  {
     "company": "Deep Fission",
     "ticker": "FISN",
     "form": "8-K",
@@ -2978,6 +2956,17 @@
     "description": "ea027607109ex-fee.htm",
     "accessionNumber": "0001213900-26-070215",
     "url": "https://www.sec.gov/Archives/edgar/data/2086716/000121390026070215/ea027607109ex-fee.htm",
+    "isIPO": false
+  },
+  {
+    "company": "SpaceX",
+    "ticker": "SPCX",
+    "form": "4",
+    "items": "",
+    "date": "2026-12-30",
+    "description": "xslF345X06/tm2632913-1_4seq1.xml",
+    "accessionNumber": "0001104659-26-141783",
+    "url": "https://www.sec.gov/Archives/edgar/data/1181412/000110465926141783/xslF345X06/tm2632913-1_4seq1.xml",
     "isIPO": false
   },
   {
@@ -5984,14 +5973,14 @@
     "isIPO": false
   },
   {
-    "company": "Palantir",
-    "ticker": "PLTR",
+    "company": "Fervo Energy",
+    "ticker": "FRVO",
     "form": "4",
     "items": "",
-    "date": "2026-04-17",
-    "description": "xslF345X06/wk-form4_1776470782.xml",
-    "accessionNumber": "0001823952-26-000010",
-    "url": "https://www.sec.gov/Archives/edgar/data/1321655/000182395226000010/xslF345X06/wk-form4_1776470782.xml",
+    "date": "2026-12-30",
+    "description": "xslF345X06/wk-form4_1798664890.xml",
+    "accessionNumber": "0001628280-26-081496",
+    "url": "https://www.sec.gov/Archives/edgar/data/1853868/000162828026081496/xslF345X06/wk-form4_1798664890.xml",
     "isIPO": false
   },
   {
@@ -16062,6 +16051,17 @@
   {
     "company": "Pasqal",
     "ticker": "PSQL",
+    "form": "SCHEDULE 13D",
+    "items": "",
+    "date": "2026-12-30",
+    "description": "xslSCHEDULE_13D_X02/primary_doc.xml",
+    "accessionNumber": "0001193125-26-515404",
+    "url": "https://www.sec.gov/Archives/edgar/data/2119292/000119312526515404/xslSCHEDULE_13D_X02/primary_doc.xml",
+    "isIPO": false
+  },
+  {
+    "company": "Pasqal",
+    "ticker": "PSQL",
     "form": "6-K",
     "items": "",
     "date": "2026-12-21",
@@ -16800,6 +16800,17 @@
     "company": "T1 Energy (formerly FREYR Battery)",
     "ticker": "TE",
     "form": "8-K",
+    "items": "5.02",
+    "date": "2026-12-31",
+    "description": "ea0316935-8k_t1energy.htm",
+    "accessionNumber": "0001213900-26-134216",
+    "url": "https://www.sec.gov/Archives/edgar/data/1992243/000121390026134216/ea0316935-8k_t1energy.htm",
+    "isIPO": false
+  },
+  {
+    "company": "T1 Energy (formerly FREYR Battery)",
+    "ticker": "TE",
+    "form": "8-K",
     "items": "1.01,8.01,9.01",
     "date": "2026-12-18",
     "description": "ea0316012-8k_t1energy.htm",
@@ -17487,17 +17498,6 @@
     "description": "xslF345X05/form4.xml",
     "accessionNumber": "0000912282-26-000113",
     "url": "https://www.sec.gov/Archives/edgar/data/1992243/000091228226000113/xslF345X05/form4.xml",
-    "isIPO": false
-  },
-  {
-    "company": "T1 Energy (formerly FREYR Battery)",
-    "ticker": "TE",
-    "form": "8-K",
-    "items": "8.01,9.01",
-    "date": "2026-01-21",
-    "description": "ea0273074-8k_t1energy.htm",
-    "accessionNumber": "0001213900-26-006322",
-    "url": "https://www.sec.gov/Archives/edgar/data/1992243/000121390026006322/ea0273074-8k_t1energy.htm",
     "isIPO": false
   },
   {
@@ -18647,6 +18647,17 @@
   {
     "company": "Satellogic",
     "ticker": "SATL",
+    "form": "4",
+    "items": "",
+    "date": "2026-12-30",
+    "description": "xslF345X06/wk-form4_1798664810.xml",
+    "accessionNumber": "0001545591-26-000012",
+    "url": "https://www.sec.gov/Archives/edgar/data/1874315/000154559126000012/xslF345X06/wk-form4_1798664810.xml",
+    "isIPO": false
+  },
+  {
+    "company": "Satellogic",
+    "ticker": "SATL",
     "form": "8-K",
     "items": "5.02,7.01,9.01",
     "date": "2026-12-23",
@@ -19313,17 +19324,6 @@
     "description": "satl20251209_8k.htm",
     "accessionNumber": "0001437749-25-037408",
     "url": "https://www.sec.gov/Archives/edgar/data/1874315/000143774925037408/satl20251209_8k.htm",
-    "isIPO": false
-  },
-  {
-    "company": "Satellogic",
-    "ticker": "SATL",
-    "form": "10-Q",
-    "items": "",
-    "date": "2025-11-10",
-    "description": "satl-20250930.htm",
-    "accessionNumber": "0001874315-25-000019",
-    "url": "https://www.sec.gov/Archives/edgar/data/1874315/000187431525000019/satl-20250930.htm",
     "isIPO": false
   },
   {
@@ -29077,6 +29077,17 @@
     "ticker": "FRNM",
     "form": "4",
     "items": "",
+    "date": "2026-12-30",
+    "description": "xslF345X06/wk-form4_1798679485.xml",
+    "accessionNumber": "0002144747-26-000004",
+    "url": "https://www.sec.gov/Archives/edgar/data/2017526/000214474726000004/xslF345X06/wk-form4_1798679485.xml",
+    "isIPO": false
+  },
+  {
+    "company": "Freenome",
+    "ticker": "FRNM",
+    "form": "4",
+    "items": "",
     "date": "2026-12-18",
     "description": "xslF345X06/form4.xml",
     "accessionNumber": "0001140361-26-048850",
@@ -29543,17 +29554,6 @@
     "description": "xslSCHEDULE_13G_X01/primary_doc.xml",
     "accessionNumber": "0002053305-26-000002",
     "url": "https://www.sec.gov/Archives/edgar/data/2017526/000205330526000002/xslSCHEDULE_13G_X01/primary_doc.xml",
-    "isIPO": false
-  },
-  {
-    "company": "Freenome",
-    "ticker": "FRNM",
-    "form": "SCHEDULE 13G",
-    "items": "",
-    "date": "2026-01-13",
-    "description": "xslSCHEDULE_13G_X01/primary_doc.xml",
-    "accessionNumber": "0000935836-26-000036",
-    "url": "https://www.sec.gov/Archives/edgar/data/2017526/000093583626000036/xslSCHEDULE_13G_X01/primary_doc.xml",
     "isIPO": false
   },
   {
@@ -37749,17 +37749,6 @@
     "description": "xslF345X06/ownership.xml",
     "accessionNumber": "0001193125-26-422053",
     "url": "https://www.sec.gov/Archives/edgar/data/1784570/000119312526422053/xslF345X06/ownership.xml",
-    "isIPO": false
-  },
-  {
-    "company": "BETA Technologies",
-    "ticker": "BETA",
-    "form": "4",
-    "items": "",
-    "date": "2026-10-09",
-    "description": "xslF345X06/ownership.xml",
-    "accessionNumber": "0001193125-26-419283",
-    "url": "https://www.sec.gov/Archives/edgar/data/1784570/000119312526419283/xslF345X06/ownership.xml",
     "isIPO": false
   },
   {

@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-30T14:19:11.445793+00:00",
+  "generated_at": "2026-12-31T14:26:31.280745+00:00",
   "lookback_days": 8,
-  "scanned": 1000,
-  "total": 4,
+  "scanned": 1033,
+  "total": 3,
   "filings": [
     {
       "match_method": "cik",
@@ -74,30 +74,6 @@
         "Abel Ang"
       ],
       "is_safe": true,
-      "source": "edgar-full-text-search"
-    },
-    {
-      "match_method": "cik",
-      "match_evidence": "filer CIK 2129401 == our recorded CIK",
-      "company": "HyperLight",
-      "issuer_name": "HyperLight Corp",
-      "form": "D",
-      "filed_date": "2026-12-23",
-      "cik": "2129401",
-      "accession": "0002129401-26-000001",
-      "filing_url": "https://www.sec.gov/Archives/edgar/data/2129401/000212940126000001/primary_doc.xml",
-      "offering_amount": "69999964",
-      "amount_sold": "54999982",
-      "amount_remaining": "14999982",
-      "securities_type": "Equity",
-      "related_persons": [
-        "Mian Zhang",
-        "Marko Loncar",
-        "Reed Sturtevant",
-        "Peter Chung",
-        "Linda Sun"
-      ],
-      "is_safe": false,
       "source": "edgar-full-text-search"
     }
   ]

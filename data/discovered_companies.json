@@ -36,6 +36,18 @@
   "discoveredAt": "2026-12-30"
  },
  {
+  "name": "PBT",
+  "amount": "$250M",
+  "round": "Funding Round",
+  "investors": [],
+  "source": "Pulse 2.0",
+  "date": "2026-12",
+  "headline": "PBT Land And Minerals Announces $250 Million Share Repurchase Program",
+  "link": "https://pulse2.com/pbt-land-and-minerals-announces-250-million-share-repurchase-program/",
+  "hardTech": true,
+  "discoveredAt": "2026-12-31"
+ },
+ {
   "name": "Extant Aerospace",
   "amount": "$240M",
   "round": "Funding Round",
@@ -46,6 +58,18 @@
   "link": "https://pulse2.com/extant-aerospace-closes-240-million-purchase-of-woodward-hydraulic-actuation-lines/",
   "hardTech": true,
   "discoveredAt": "2026-12-30"
+ },
+ {
+  "name": "Terray",
+  "amount": "$157M",
+  "round": "Series C",
+  "investors": [],
+  "source": "AI Insider",
+  "date": "2026-12",
+  "headline": "Terray Announces $157M Oversubscribed Series C Financing to Advance Agentic AI-Empowered Small Molecule Drug Discovery",
+  "link": "https://theaiinsider.tech/2026/12/31/terray-announces-157m-oversubscribed-series-c-financing-to-advance-agentic-ai-empowered-small-molecule-drug-discovery/",
+  "hardTech": true,
+  "discoveredAt": "2026-12-31"
  },
  {
   "name": "Pudu Robotics",
@@ -69,6 +93,18 @@
   "headline": "Robotics startup Mecka raises $126M at $1.4B valuation just 2 months after last round",
   "discoveredAt": "2026-12-09",
   "hardTech": true
+ },
+ {
+  "name": "DALPHA",
+  "amount": "$35M",
+  "round": "Series A",
+  "investors": [],
+  "source": "AI Insider",
+  "date": "2026-12",
+  "headline": "DALPHA Raises $35M in Series A Funding to Develop AI That Predicts Human Behavior",
+  "link": "https://theaiinsider.tech/2026/12/31/dalpha-raises-35m-in-series-a-funding-to-develop-ai-that-predicts-human-behavior/",
+  "hardTech": true,
+  "discoveredAt": "2026-12-31"
  },
  {
   "name": "AI Clearing",
@@ -498,6 +534,20 @@
   "hardTech": false
  },
  {
+  "name": "Sterling",
+  "amount": "$30M",
+  "round": "Funding Round",
+  "investors": [
+   "Lightspeed Venture Partners"
+  ],
+  "source": "AI Insider",
+  "date": "2026-12",
+  "headline": "Sterling Closes $30M in Funding to Build AI Agents That Run Investment Portfolios",
+  "link": "https://theaiinsider.tech/2026/12/31/sterling-closes-30m-in-funding-to-build-ai-agents-that-run-investment-portfolios/",
+  "hardTech": false,
+  "discoveredAt": "2026-12-31"
+ },
+ {
   "name": "Corridor",
   "amount": "$25M",
   "round": "Funding Round",
@@ -507,6 +557,20 @@
   "headline": "Corridor raises $25M seed to build a health benefits brokerage for SMBs",
   "discoveredAt": "2026-09-22",
   "hardTech": false
+ },
+ {
+  "name": "Earendil",
+  "amount": "$25M",
+  "round": "Seed",
+  "investors": [
+   "Accel"
+  ],
+  "source": "AI Insider",
+  "date": "2026-12",
+  "headline": "Earendil Secures $25M to Build a Business Around Open Source AI Harness Pi",
+  "link": "https://theaiinsider.tech/2026/12/31/earendil-secures-25m-to-build-a-business-around-open-source-ai-harness-pi/",
+  "hardTech": false,
+  "discoveredAt": "2026-12-31"
  },
  {
   "name": "Urban Harvest",

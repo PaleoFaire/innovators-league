@@ -1,6 +1,12 @@
 // Auto-updated SEC filings from EDGAR
-// Last updated: 2026-12-30 13:52:56 UTC
+// Last updated: 2026-12-31 14:05:49 UTC
 const SEC_FILINGS_LIVE = [
+  { company: "T1 Energy (formerly FREYR Battery)", form: "8-K", date: "2026-12-31", description: "ea0316935-8k_t1energy.htm", isIPO: false, ticker: "TE", url: "https://www.sec.gov/Archives/edgar/data/1992243/000121390026134216/ea0316935-8k_t1energy.htm" },
+  { company: "SpaceX", form: "4", date: "2026-12-30", description: "xslF345X06/tm2632913-1_4seq1.xml", isIPO: false, ticker: "SPCX", url: "https://www.sec.gov/Archives/edgar/data/1181412/000110465926141783/xslF345X06/tm2632913-1_4seq1.xml" },
+  { company: "Fervo Energy", form: "4", date: "2026-12-30", description: "xslF345X06/wk-form4_1798664890.xml", isIPO: false, ticker: "FRVO", url: "https://www.sec.gov/Archives/edgar/data/1853868/000162828026081496/xslF345X06/wk-form4_1798664890.xml" },
+  { company: "Pasqal", form: "SCHEDULE 13D", date: "2026-12-30", description: "xslSCHEDULE_13D_X02/primary_doc.xml", isIPO: false, ticker: "PSQL", url: "https://www.sec.gov/Archives/edgar/data/2119292/000119312526515404/xslSCHEDULE_13D_X02/primary_doc.xml" },
+  { company: "Satellogic", form: "4", date: "2026-12-30", description: "xslF345X06/wk-form4_1798664810.xml", isIPO: false, ticker: "SATL", url: "https://www.sec.gov/Archives/edgar/data/1874315/000154559126000012/xslF345X06/wk-form4_1798664810.xml" },
+  { company: "Freenome", form: "4", date: "2026-12-30", description: "xslF345X06/wk-form4_1798679485.xml", isIPO: false, ticker: "FRNM", url: "https://www.sec.gov/Archives/edgar/data/2017526/000214474726000004/xslF345X06/wk-form4_1798679485.xml" },
   { company: "Cerebras", form: "4", date: "2026-12-29", description: "xslF345X06/wk-form4_1798583333.xml", isIPO: false, ticker: "CBRS", url: "https://www.sec.gov/Archives/edgar/data/2021728/000162828026081434/xslF345X06/wk-form4_1798583333.xml" },
   { company: "Rigetti Computing", form: "8-K", date: "2026-12-29", description: "tm2632842d1_8k.htm", isIPO: false, ticker: "RGTI", url: "https://www.sec.gov/Archives/edgar/data/1838359/000110465926141165/tm2632842d1_8k.htm" },
   { company: "LanzaTech", form: "8-K", date: "2026-12-29", description: "amci-20261221.htm", isIPO: false, ticker: "LNZA", url: "https://www.sec.gov/Archives/edgar/data/1843724/000162828026081419/amci-20261221.htm" },
@@ -44,7 +50,6 @@ const SEC_FILINGS_LIVE = [
   { company: "Einride", form: "6-K", date: "2026-12-22", description: "form6-k.htm", isIPO: false, ticker: "ENRD", url: "https://www.sec.gov/Archives/edgar/data/2095096/000149315226057805/form6-k.htm" },
   { company: "Xanadu Quantum Technologies", form: "SCHEDULE 13G", date: "2026-12-22", description: "xslSCHEDULE_13G_X02/primary_doc.xml", isIPO: false, ticker: "XNDU", url: "https://www.sec.gov/Archives/edgar/data/2097163/000110465926140198/xslSCHEDULE_13G_X02/primary_doc.xml" },
   { company: "Satellogic", form: "4", date: "2026-12-22", description: "xslF345X06/wk-form4_1797974029.xml", isIPO: false, ticker: "SATL", url: "https://www.sec.gov/Archives/edgar/data/1874315/000162828026080885/xslF345X06/wk-form4_1797974029.xml" },
-  { company: "Satellogic", form: "4", date: "2026-12-22", description: "xslF345X06/wk-form4_1797974006.xml", isIPO: false, ticker: "SATL", url: "https://www.sec.gov/Archives/edgar/data/1874315/000162828026080883/xslF345X06/wk-form4_1797974006.xml" },
   { company: "Infleqtion", form: "8-K", date: "2026-12-22", description: "infq-20261222.htm", isIPO: false, ticker: "INFQ", url: "https://www.sec.gov/Archives/edgar/data/2007825/000162828026080778/infq-20261222.htm" },
   { company: "Solid Power", form: "4", date: "2026-12-22", description: "xslF345X06/primary_doc.xml", isIPO: false, ticker: "SLDP", url: "https://www.sec.gov/Archives/edgar/data/1844862/000184486226000031/xslF345X06/primary_doc.xml" },
   { company: "Quantinuum", form: "4", date: "2026-12-22", description: "xslF345X06/wk-form4_1797977388.xml", isIPO: false, ticker: "QNT", url: "https://www.sec.gov/Archives/edgar/data/2110105/000162828026080954/xslF345X06/wk-form4_1797977388.xml" },
@@ -57,7 +62,6 @@ const SEC_FILINGS_LIVE = [
   { company: "Powerus", form: "4", date: "2026-12-22", description: "xslF345X06/form4-12222026_111230.xml", isIPO: false, ticker: "PUSA", url: "https://www.sec.gov/Archives/edgar/data/2009312/000191778326000009/xslF345X06/form4-12222026_111230.xml" },
   { company: "Quantum Space", form: "S-1", date: "2026-12-21", description: "ea0315672-01.htm", isIPO: false, ticker: "QSPC", url: "https://www.sec.gov/Archives/edgar/data/2145371/000121390026131070/ea0315672-01.htm" },
   { company: "Oklo", form: "4", date: "2026-12-21", description: "xslF345X06/wk-form4_1797887452.xml", isIPO: false, ticker: "OKLO", url: "https://www.sec.gov/Archives/edgar/data/1849056/000214679026000041/xslF345X06/wk-form4_1797887452.xml" },
-  { company: "SpaceX", form: "4", date: "2026-12-21", description: "xslF345X06/tm2632362-1_4seq1.xml", isIPO: false, ticker: "SPCX", url: "https://www.sec.gov/Archives/edgar/data/1181412/000110465926139807/xslF345X06/tm2632362-1_4seq1.xml" },
   { company: "Palantir", form: "4", date: "2026-12-21", description: "xslF345X06/wk-form4_1797901421.xml", isIPO: false, ticker: "PLTR", url: "https://www.sec.gov/Archives/edgar/data/1321655/000182394026000016/xslF345X06/wk-form4_1797901421.xml" },
   { company: "Newcleo", form: "6-K", date: "2026-12-21", description: "dp258918_6k.htm", isIPO: false, ticker: "NWCL", url: "https://www.sec.gov/Archives/edgar/data/2131813/000095010326019587/dp258918_6k.htm" },
   { company: "Pasqal", form: "6-K", date: "2026-12-21", description: "ea0316106-6k_pasqal.htm", isIPO: false, ticker: "PSQL", url: "https://www.sec.gov/Archives/edgar/data/2119292/000121390026131119/ea0316106-6k_pasqal.htm" },
@@ -73,7 +77,6 @@ const SEC_FILINGS_LIVE = [
   { company: "Newcleo", form: "6-K", date: "2026-12-18", description: "dp258633_6k.htm", isIPO: false, ticker: "NWCL", url: "https://www.sec.gov/Archives/edgar/data/2131813/000095010326019485/dp258633_6k.htm" },
   { company: "T1 Energy (formerly FREYR Battery)", form: "8-K", date: "2026-12-18", description: "ea0316012-8k_t1energy.htm", isIPO: false, ticker: "TE", url: "https://www.sec.gov/Archives/edgar/data/1992243/000121390026130989/ea0316012-8k_t1energy.htm" },
   { company: "Freenome", form: "4", date: "2026-12-18", description: "xslF345X06/form4.xml", isIPO: false, ticker: "FRNM", url: "https://www.sec.gov/Archives/edgar/data/2017526/000114036126048850/xslF345X06/form4.xml" },
-  { company: "Freenome", form: "4", date: "2026-12-18", description: "xslF345X06/form4.xml", isIPO: false, ticker: "FRNM", url: "https://www.sec.gov/Archives/edgar/data/2017526/000114036126048849/xslF345X06/form4.xml" },
   { company: "Innoviz Technologies", form: "4", date: "2026-12-18", description: "xslF345X06/ownership.xml", isIPO: false, ticker: "INVZ", url: "https://www.sec.gov/Archives/edgar/data/1835654/000117891326005781/xslF345X06/ownership.xml" },
   { company: "Powerus", form: "8-K", date: "2026-12-18", description: "form8-k.htm", isIPO: false, ticker: "PUSA", url: "https://www.sec.gov/Archives/edgar/data/2009312/000149315226057403/form8-k.htm" },
   { company: "Rocket Lab", form: "8-K", date: "2026-12-17", description: "g086077_8k.htm", isIPO: false, ticker: "RKLB", url: "https://www.sec.gov/Archives/edgar/data/1819994/000175392626002444/g086077_8k.htm" },
@@ -87,7 +90,6 @@ const SEC_FILINGS_LIVE = [
   { company: "IperionX", form: "6-K", date: "2026-12-17", description: "ef20087657_6k.htm", isIPO: false, ticker: "IPX", url: "https://www.sec.gov/Archives/edgar/data/1898601/000114036126048396/ef20087657_6k.htm" },
   { company: "IperionX", form: "6-K", date: "2026-12-17", description: "ef20087794_6k.htm", isIPO: false, ticker: "IPX", url: "https://www.sec.gov/Archives/edgar/data/1898601/000114036126048393/ef20087794_6k.htm" },
   { company: "Quantum Space", form: "SCHEDULE 13G", date: "2026-12-16", description: "xslSCHEDULE_13G_X02/primary_doc.xml", isIPO: false, ticker: "QSPC", url: "https://www.sec.gov/Archives/edgar/data/2145371/000090883426000619/xslSCHEDULE_13G_X02/primary_doc.xml" },
-  { company: "Fervo Energy", form: "4", date: "2026-12-16", description: "xslF345X06/wk-form4_1797455206.xml", isIPO: false, ticker: "FRVO", url: "https://www.sec.gov/Archives/edgar/data/1853868/000162828026079719/xslF345X06/wk-form4_1797455206.xml" },
   { company: "Fervo Energy", form: "8-K", date: "2026-12-16", description: "frvo-20261216.htm", isIPO: false, ticker: "FRVO", url: "https://www.sec.gov/Archives/edgar/data/1853868/000162828026079475/frvo-20261216.htm" },
   { company: "Cerebras", form: "4", date: "2026-12-16", description: "xslF345X06/ownership.xml", isIPO: false, ticker: "CBRS", url: "https://www.sec.gov/Archives/edgar/data/2021728/000119312526499480/xslF345X06/ownership.xml" },
   { company: "Agility Robotics", form: "8-K", date: "2026-12-16", description: "agil20261216_8k.htm", isIPO: false, ticker: "AGLT", url: "https://www.sec.gov/Archives/edgar/data/2074973/000143774926040038/agil20261216_8k.htm" },
@@ -327,7 +329,6 @@ const SEC_FILINGS_LIVE = [
   { company: "Rigetti Computing", form: "10-Q", date: "2026-11-10", description: "rgti-20260930x10q.htm", isIPO: false, ticker: "RGTI", url: "https://www.sec.gov/Archives/edgar/data/1838359/000110465926125161/rgti-20260930x10q.htm" },
   { company: "Rigetti Computing", form: "8-K", date: "2026-11-10", description: "rgti-20261110x8k.htm", isIPO: false, ticker: "RGTI", url: "https://www.sec.gov/Archives/edgar/data/1838359/000110465926125152/rgti-20261110x8k.htm" },
   { company: "Pasqal", form: "SCHEDULE 13G", date: "2026-11-10", description: "xslSCHEDULE_13G_X02/primary_doc.xml", isIPO: false, ticker: "PSQL", url: "https://www.sec.gov/Archives/edgar/data/2119292/000119312526455541/xslSCHEDULE_13G_X02/primary_doc.xml" },
-  { company: "T1 Energy (formerly FREYR Battery)", form: "SCHEDULE 13G", date: "2026-11-10", description: "xslSCHEDULE_13G_X02/primary_doc.xml", isIPO: false, ticker: "TE", url: "https://www.sec.gov/Archives/edgar/data/1992243/000009375126000729/xslSCHEDULE_13G_X02/primary_doc.xml" },
   { company: "Terrestrial Energy", form: "10-Q", date: "2026-11-10", description: "tmb-20260930x10q.htm", isIPO: false, ticker: "IMSR", url: "https://www.sec.gov/Archives/edgar/data/2019804/000110465926125193/tmb-20260930x10q.htm" },
   { company: "Terrestrial Energy", form: "8-K", date: "2026-11-10", description: "tmb-20261110x8k.htm", isIPO: false, ticker: "IMSR", url: "https://www.sec.gov/Archives/edgar/data/2019804/000201980426000033/tmb-20261110x8k.htm" },
   { company: "Satellogic", form: "10-Q", date: "2026-11-10", description: "satl-20260930.htm", isIPO: false, ticker: "SATL", url: "https://www.sec.gov/Archives/edgar/data/1874315/000187431526000058/satl-20260930.htm" },
@@ -481,8 +482,4 @@ const SEC_FILINGS_LIVE = [
   { company: "Nano Nuclear Energy", form: "8-K", date: "2026-10-02", description: "form8-k.htm", isIPO: false, ticker: "NNE", url: "https://www.sec.gov/Archives/edgar/data/1923891/000149315226045534/form8-k.htm" },
   { company: "Deep Isolation", form: "8-K", date: "2026-10-02", description: "ea0307514-8k_deep.htm", isIPO: false, ticker: "DBHL", url: "https://www.sec.gov/Archives/edgar/data/1918080/000121390026106187/ea0307514-8k_deep.htm" },
   { company: "Velo3D", form: "8-K", date: "2026-10-02", description: "velo-20260928.htm", isIPO: false, ticker: "VELO", url: "https://www.sec.gov/Archives/edgar/data/1825079/000119312526412304/velo-20260928.htm" },
-  { company: "Fervo Energy", form: "8-K", date: "2026-10-01", description: "frvo-20261001.htm", isIPO: false, ticker: "FRVO", url: "https://www.sec.gov/Archives/edgar/data/1853868/000162828026064103/frvo-20261001.htm" },
-  { company: "Einride", form: "6-K", date: "2026-10-01", description: "form6-k.htm", isIPO: false, ticker: "ENRD", url: "https://www.sec.gov/Archives/edgar/data/2095096/000149315226045378/form6-k.htm" },
-  { company: "Arbe Robotics", form: "4", date: "2026-10-01", description: "xslF345X06/ownership.xml", isIPO: false, ticker: "ARBE", url: "https://www.sec.gov/Archives/edgar/data/1861841/000121390026106000/xslF345X06/ownership.xml" },
-  { company: "American Battery Technology Company", form: "8-K", date: "2026-10-01", description: "form8-k.htm", isIPO: false, ticker: "ABAT", url: "https://www.sec.gov/Archives/edgar/data/1576873/000149315226045363/form8-k.htm" },
 ];

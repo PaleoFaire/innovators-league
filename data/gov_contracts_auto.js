@@ -1,5 +1,5 @@
 // Auto-generated government contracts data
-// Last updated: 2026-12-31 09:42:53 UTC
+// Last updated: 2026-12-31 14:21:00 UTC
 const GOV_CONTRACTS_AUTO = [
   {
     company: "Formlabs",
