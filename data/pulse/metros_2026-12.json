@@ -1,6 +1,6 @@
 {
  "month": "2026-12",
- "constant_set_size": 257,
+ "constant_set_size": 254,
  "top": [
   {
    "metro": "Costa Mesa, CA",
@@ -9,45 +9,45 @@
    "postings_12w_ago": 0
   },
   {
-   "metro": "Los Angeles, CA",
-   "postings": 1055,
-   "companies": 32,
-   "postings_12w_ago": 475
-  },
-  {
    "metro": "Austin, TX",
-   "postings": 987,
-   "companies": 43,
-   "postings_12w_ago": 314
+   "postings": 1079,
+   "companies": 44,
+   "postings_12w_ago": 367
   },
   {
-   "metro": "El Segundo, CA",
-   "postings": 643,
-   "companies": 20,
-   "postings_12w_ago": 456
+   "metro": "Los Angeles, CA",
+   "postings": 1064,
+   "companies": 33,
+   "postings_12w_ago": 474
   },
   {
    "metro": "San Francisco, CA",
-   "postings": 637,
-   "companies": 59,
-   "postings_12w_ago": 677
+   "postings": 665,
+   "companies": 63,
+   "postings_12w_ago": 678
   },
   {
    "metro": "Torrance, CA",
-   "postings": 637,
+   "postings": 642,
    "companies": 8,
    "postings_12w_ago": 393
   },
   {
+   "metro": "El Segundo, CA",
+   "postings": 640,
+   "companies": 20,
+   "postings_12w_ago": 456
+  },
+  {
    "metro": "Long Beach, CA",
-   "postings": 576,
-   "companies": 11,
+   "postings": 583,
+   "companies": 12,
    "postings_12w_ago": 259
   },
   {
    "metro": "Mountain View, CA",
-   "postings": 519,
-   "companies": 18,
+   "postings": 525,
+   "companies": 19,
    "postings_12w_ago": 203
   },
   {
@@ -58,45 +58,51 @@
   },
   {
    "metro": "Denver, CO",
-   "postings": 485,
+   "postings": 484,
    "companies": 20,
    "postings_12w_ago": 122
   },
   {
    "metro": "Seattle, WA",
-   "postings": 445,
-   "companies": 22,
+   "postings": 452,
+   "companies": 24,
    "postings_12w_ago": 82
   },
   {
    "metro": "San Jose, CA",
-   "postings": 396,
-   "companies": 12,
+   "postings": 410,
+   "companies": 13,
    "postings_12w_ago": 189
   },
   {
    "metro": "Houston, TX",
-   "postings": 317,
-   "companies": 18,
+   "postings": 328,
+   "companies": 19,
    "postings_12w_ago": 85
   },
   {
    "metro": "Boston, MA",
-   "postings": 264,
-   "companies": 23,
-   "postings_12w_ago": 85
+   "postings": 282,
+   "companies": 24,
+   "postings_12w_ago": 89
   },
   {
    "metro": "Santa Clara, CA",
-   "postings": 264,
+   "postings": 255,
    "companies": 15,
    "postings_12w_ago": 66
   },
   {
    "metro": "Huntsville, AL",
-   "postings": 254,
+   "postings": 252,
    "companies": 9,
    "postings_12w_ago": 20
+  },
+  {
+   "metro": "Washington, DC",
+   "postings": 218,
+   "companies": 39,
+   "postings_12w_ago": 87
   },
   {
    "metro": "Huntington Beach, CA",
@@ -106,39 +112,51 @@
   },
   {
    "metro": "Dallas, TX",
-   "postings": 189,
+   "postings": 191,
    "companies": 11,
    "postings_12w_ago": 16
   },
   {
    "metro": "South San Francisco, CA",
-   "postings": 185,
-   "companies": 6,
-   "postings_12w_ago": 284
+   "postings": 186,
+   "companies": 7,
+   "postings_12w_ago": 286
   },
   {
    "metro": "San Mateo, CA",
-   "postings": 185,
+   "postings": 183,
    "companies": 3,
    "postings_12w_ago": 0
   },
   {
-   "metro": "Alameda, CA",
-   "postings": 181,
-   "companies": 8,
-   "postings_12w_ago": 49
+   "metro": "Westminster, CO",
+   "postings": 182,
+   "companies": 2,
+   "postings_12w_ago": 0
   },
   {
-   "metro": "Westminster, CO",
-   "postings": 180,
-   "companies": 1,
-   "postings_12w_ago": 0
+   "metro": "Alameda, CA",
+   "postings": 182,
+   "companies": 8,
+   "postings_12w_ago": 49
   },
   {
    "metro": "Somerville, MA",
    "postings": 174,
    "companies": 5,
    "postings_12w_ago": 5
+  },
+  {
+   "metro": "Ashville, OH",
+   "postings": 170,
+   "companies": 1,
+   "postings_12w_ago": 0
+  },
+  {
+   "metro": "Arlington, VA",
+   "postings": 169,
+   "companies": 9,
+   "postings_12w_ago": 18
   },
   {
    "metro": "Irvine, CA",
@@ -153,49 +171,24 @@
    "postings_12w_ago": 38
   },
   {
-   "metro": "Arlington, VA",
-   "postings": 157,
-   "companies": 9,
-   "postings_12w_ago": 18
-  },
-  {
-   "metro": "Washington, WA",
-   "postings": 156,
-   "companies": 22,
-   "postings_12w_ago": 42
-  },
-  {
    "metro": "San Diego, CA",
-   "postings": 149,
+   "postings": 150,
    "companies": 10,
    "postings_12w_ago": 13
   },
   {
-   "metro": "Ashville, OH",
+   "metro": "Palo Alto, CA",
    "postings": 148,
-   "companies": 1,
-   "postings_12w_ago": 0
-  },
-  {
-   "metro": "Sunnyvale, CA",
-   "postings": 148,
-   "companies": 8,
-   "postings_12w_ago": 29
+   "companies": 10,
+   "postings_12w_ago": 92
   }
  ],
  "new_this_quarter": [
   {
    "metro": "Pittsburgh, PA",
-   "postings": 14,
+   "postings": 13,
    "companies": [
     "Atoms"
-   ]
-  },
-  {
-   "metro": "Columbia, DC",
-   "postings": 12,
-   "companies": [
-    "The Nuclear Company"
    ]
   },
   {
@@ -204,20 +197,6 @@
    "companies": [
     "Formic",
     "Outrider"
-   ]
-  },
-  {
-   "metro": "Tulsa, OK",
-   "postings": 8,
-   "companies": [
-    "Quantum Space"
-   ]
-  },
-  {
-   "metro": "Long Beach, AL",
-   "postings": 6,
-   "companies": [
-    "Long Wall"
    ]
   },
   {

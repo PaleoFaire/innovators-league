@@ -1,13 +1,14 @@
 /* ═══════════════════════════════════════════════════════════════════════════
    ROS INNOVATORS LEAGUE — homepage v2 (15 Oct 2026)
 
-   The homepage is six sections: hero (search first), Today strip, three doors,
-   the Innovators League 30, the tools grid, podcast + newsletter. app.js still
+   The homepage is seven sections: hero (search first), four answers, Today strip,
+   three doors, the Innovators League 30, the tools grid, podcast. app.js still
    runs here for the global search, the hero counter, the IL30 showcase, the
    signals ticker (#news-ticker), this week's movers (#weekly-movers) and the
-   podcast list. This file only fills what is new: the Today strip's "what
-   changed" rows and its "updated X hours ago" line, plus the live stats that
-   come from data files app.js does not read.
+   podcast list. This file only fills what is new: the four answers and the next
+   dates (data/front_page.js), the Today strip's "what changed" rows and its
+   "updated X hours ago" line, plus the live stats that come from data files
+   app.js does not read.
    ═══════════════════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
@@ -35,6 +36,31 @@
     var d = new Date(String(iso || '').slice(0, 10) + 'T00:00:00Z');
     if (isNaN(d)) return '';
     return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+  }
+
+  /* ───────── four answers, each with a chart to take away ───────── */
+  function renderAnswers() {
+    var page = typeof FRONT_PAGE !== 'undefined' && FRONT_PAGE, section = document.getElementById('answers'), grid = document.getElementById('answers-grid');
+    if (!page || !section || !page.answers.length) return;
+    grid.innerHTML = page.answers.map(function (a) {
+      return '<article class="answer"><p class="answer-q">' + esc(a.question) + '</p><h3>' + esc(a.answer) + '.</h3><p class="answer-line">' + esc(a.line) + '</p>' +
+        '<div class="answer-chart"></div><ul class="answer-facts">' + a.facts.map(function (f) {
+          var out = /^https?:/.test(f.href);
+          return '<li><a href="' + esc(f.href) + '"' + (out ? ' target="_blank" rel="noopener"' : '') + '><b>' + esc(f.n) + '</b><span>' + esc(f.text) + '</span></a></li>';
+        }).join('') + '</ul><a class="answer-more" href="' + esc(a.more.href) + '">' + esc(a.more.text) + ' &rarr;</a></article>';
+    }).join('');
+    section.hidden = false;
+    document.getElementById('answers-read').textContent = 'Read ' + ROSChart.day(page.read);
+    [].forEach.call(grid.querySelectorAll('.answer-chart'), function (el, i) { ROSChart.mount(el, Object.assign({ bare: true, height: 200 }, page.answers[i].chart)); });
+  }
+  function renderAhead() {
+    var page = typeof FRONT_PAGE !== 'undefined' && FRONT_PAGE, box = document.getElementById('today-ahead'), today = new Date().toISOString().slice(0, 10);
+    var next = ((page && page.ahead) || []).filter(function (e) { return e.date >= today; });
+    if (!box || !next.length) return;
+    document.getElementById('today-dates').innerHTML = next.map(function (e) {
+      return '<a class="today-row" href="calendar.html"><span class="today-tag">' + esc(e.label) + '</span><span class="today-text"><b>' + esc(e.company) + '</b> <span>' + esc(e.headline) + '</span></span><span class="today-date">' + esc(shortDate(e.date)) + '</span></a>';
+    }).join('');
+    box.hidden = false;
   }
 
   /* ───────── Today strip ───────── */
@@ -104,6 +130,8 @@
   }
 
   function init() {
+    try { renderAnswers(); } catch (e) { console.error('[TIL home] answers failed', e); }
+    try { renderAhead(); } catch (e) { console.error('[TIL home] dates failed', e); }
     try { renderToday(); } catch (e) { console.error('[TIL home] today strip failed', e); }
     try { renderHeroStats(); } catch (e) { /* decoration */ }
     try { initSlashShortcut(); } catch (e) { /* decoration */ }

@@ -23,6 +23,14 @@ document.addEventListener('DOMContentLoaded', () => {
   sectors.addEventListener('change', () => { BUYERS.sector = sectors.value; drawBuyers(); });
   document.getElementById('sort-filter').addEventListener('change', e => { BUYERS.sort = e.target.value; drawBuyers(); });
 
+  ROSChart.offer(document.getElementById('customers-share'), () => {
+    const { by, kind, sector } = BUYERS, top = buyerCards(chosenBuyers(), by).sort((a, b) => b.total - a.total).slice(0, 10), of = sector === 'all' ? 'frontier companies' : sector + ' companies';
+    return { id: 'buyers-by-' + by, kind: 'bars', show: 'usd', source: 'USAspending.gov, matched by ROS', asOf: BUYERS.read,
+      title: by === 'agency' ? ROSChart.theTen(top) + (kind === 'all' ? 'federal' : kind) + ' agencies buying most from ' + of : ROSChart.theTen(top) + of + ' with the most ' + (kind === 'all' ? 'federal' : kind) + ' contracts',
+      sub: 'Money committed on contracts active in the past 12 months', rows: top.map(c => ({ label: by === 'agency' && c.name.includes(', ') ? c.name.split(', ').pop() : c.name, long: c.name, value: c.total, note: c.count + (c.count === 1 ? ' contract' : ' contracts') })),
+      head: [by === 'agency' ? 'Agency' : 'Company', 'Committed, US dollars', 'Contracts'], table: top.map(c => [c.name, Math.round(c.total), c.count]) };
+  });
+
   const sectorOf = new Map(COMPANIES.map(c => [c.name, c.sector]));
   fetch('data/gov_contracts_aggregated.json', { cache: 'no-cache' })
     .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -47,8 +55,10 @@ function buyerCards(rows, side) {
   return [...cards.values()].sort(order).map(c => ({ ...c, lines: c.lines.sort((a, b) => b.total - a.total) }));
 }
 
+const chosenBuyers = () => BUYERS.rows.filter(r => (BUYERS.kind === 'all' || r.defense === (BUYERS.kind === 'defense')) && (BUYERS.sector === 'all' || r.sector === BUYERS.sector));
+
 function drawBuyers() {
-  const { by, kind, sector } = BUYERS, box = document.getElementById('customers-content');
+  const { by, sector } = BUYERS, box = document.getElementById('customers-content');
   document.querySelectorAll('.customers-filter').forEach(b => {
     const on = BUYERS[b.dataset.filter] === b.dataset.value;
     b.classList.toggle('active', on); b.setAttribute('aria-pressed', on);
@@ -58,7 +68,8 @@ function drawBuyers() {
   if (sector !== 'all') address.set('sector', sector);
   history.replaceState(null, '', location.pathname + (address.toString() ? '?' + address : ''));
 
-  const rows = BUYERS.rows.filter(r => (kind === 'all' || r.defense === (kind === 'defense')) && (sector === 'all' || r.sector === sector));
+  const rows = chosenBuyers();
+  document.getElementById('customers-share').hidden = !rows.length;
   if (!rows.length) { box.innerHTML = '<p class="empty-state">No federal contracts match. Try another sector.</p>'; return; }
   const sum = key => rows.reduce((n, r) => n + r[key], 0), many = key => new Set(rows.map(r => r[key])).size;
   const stat = (value, label) => `<li><b>${value}</b> ${label}</li>`;

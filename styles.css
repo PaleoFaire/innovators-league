@@ -17155,6 +17155,25 @@ body.nav-drawer-open { overflow: hidden; }
 .today-foot b { color: var(--text-primary); font-weight: 700; }
 .today-foot a { color: inherit; text-decoration: none; border-bottom: 1px dotted var(--border-hover); }
 
+/* Four answers, each with a chart to take away (home.js, data/front_page.js) */
+.answers { padding: 44px 0 40px; border-top: 1px solid var(--border); }
+.answers-head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 18px; }
+.answers-head h2 { margin: 0; font: 600 24px/1.25 'Space Grotesk', sans-serif; letter-spacing: -.01em; color: var(--text-primary); }
+.answers-head span { font: 400 14px/1.4 'Inter', sans-serif; color: var(--text-secondary); }
+.answers-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.answer { display: flex; flex-direction: column; min-width: 0; padding: 22px 24px 18px; border: 1px solid var(--border); border-radius: 16px; background: var(--bg-card); }
+.answer-q { margin: 0; font: 500 15px/1.4 'Inter', sans-serif; color: var(--text-secondary); }
+.answer h3 { margin: 2px 0 6px; font: 600 26px/1.2 'Space Grotesk', sans-serif; letter-spacing: -.01em; color: var(--text-primary); }
+.answer-line { margin: 0 0 18px; font: 400 15px/1.5 'Inter', sans-serif; color: var(--text-secondary); }
+.answer-facts { margin: 16px 0 0; padding: 0; list-style: none; }
+.answer-facts li { border-top: 1px solid var(--border); }
+.answer-facts a { display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 14px; align-items: baseline; padding: 10px 0; color: var(--text-secondary); font: 400 14px/1.5 'Inter', sans-serif; text-decoration: none; }
+.answer-facts b { color: var(--text-primary); font: 600 17px/1.3 'Space Grotesk', sans-serif; font-variant-numeric: tabular-nums; }
+.answer-facts a:hover span { color: var(--text-primary); }
+.answer-more { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); color: var(--text-primary); font: 500 14px/1.4 'Inter', sans-serif; text-decoration: none; }
+.answer-more:hover { color: var(--color-accent); }
+#today-ahead .today-tag { color: var(--text-secondary); border-color: var(--border-strong); }
+
 /* Three doors */
 .doors { padding: 56px 0 8px; }
 .doors-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
@@ -17226,6 +17245,7 @@ body.nav-drawer-open { overflow: hidden; }
 @media (max-width: 1024px) {
   .tools-grid { grid-template-columns: repeat(2, 1fr); }
   .doors-grid { grid-template-columns: 1fr; }
+  .answer { padding: 20px 18px 16px; }
 }
 @media (max-width: 768px) {
   .hero-v2 { padding: 90px 16px 44px; }
@@ -17236,6 +17256,10 @@ body.nav-drawer-open { overflow: hidden; }
   .hero-v2 .hero-stats { gap: 18px; }
   .today-inner { padding: 16px 16px 18px; }
   .today-grid { grid-template-columns: 1fr; }
+  .answers { padding: 32px 0 28px; }
+  .answers-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .answer h3 { font-size: 23px; }
+  .answer-facts a { grid-template-columns: 96px minmax(0, 1fr); gap: 12px; }
   .doors { padding-top: 40px; }
   .door { padding: 22px 20px 20px; }
   .tools { padding-top: 56px; }
@@ -17393,3 +17417,12 @@ body[data-il30-compact] .il30-showcase-grid > :nth-child(n+10) { display: none; 
 .data-table .on-phone { display: none; }
 .data-table .said { max-width: 190px; margin-left: auto; white-space: normal; }
 @media (max-width: 760px) { .month-bars { height: 132px; gap: 3px; } .month-bars b { font-size: 10px; } .month-bars span { font-size: 11px; } .data-table .on-phone { display: block; } .rounds-table tr > :first-child { width: 46%; } .rounds-table tr > :last-child { padding-right: 0; } }
+
+/* A heading or a line of words with the Share button at its right (charts.js) */
+.chart-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 10px; }
+.chart-line p, .chart-line h2 { margin: 0; min-width: 0; }
+.chart-line p { color: var(--text-secondary); font-size: 14px; line-height: 1.5; }
+.chart-line .rc-share { margin-left: 0; }
+.controls .rc-share, .dir-line .rc-share, .customers-filters .rc-share { margin-left: 0; }
+@media (max-width: 760px) { .controls .rc-share { justify-content: center; } }
+.rc-share[hidden], .action-btn[hidden] { display: none; }

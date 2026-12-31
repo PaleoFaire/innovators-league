@@ -69,6 +69,12 @@ jobs:
         run: python scripts/build_public_multiples.py
         continue-on-error: true
 
+      # Open roles are counted on every page's menu and answered on the front page.
+      - name: Count the open roles again (menu and front page)
+        run: |
+          node scripts/build_nav_counts.js || echo "::warning::nav counts build failed"
+          node scripts/build_front_page.js || echo "::warning::front page build failed"
+
       - name: Show data freshness (debug)
         run: |
           ls -la data/jobs_auto.js data/jobs_raw.json data/jobs_stats.json \
@@ -92,7 +98,8 @@ jobs:
                   data/jobs_company_index.js data/jobs_history.json data/jobs_first_seen.json \
                   data/pulse/job_boards.json data/pulse/job_boards_discovered.json data/pulse/job_boards_held.json \
                   data/stocks_auto.js data/stocks_raw.json data/stocks_stats.json \
-                  data/public_multiples_auto.json data/public_multiples_auto.js 2>/dev/null || true
+                  data/public_multiples_auto.json data/public_multiples_auto.js \
+                  data/nav_counts.json data/front_page.js 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "No changes to commit."
             exit 0
@@ -113,7 +120,9 @@ jobs:
               exit 0
             fi
             echo "Push rejected on attempt $attempt; rebasing..."
-            git pull --rebase origin main || true
+            # The daily job writes two of these files as well (nav_counts.json, front_page.js).
+            # If both ran at once, this run's version stands.
+            git pull --rebase -X theirs origin main || git rebase --abort || true
             sleep $((attempt * 3))
           done
           echo "::error::Failed to push jobs/stocks after 5 attempts"
@@ -165,9 +174,10 @@ jobs:
 
       - name: Commit health file
         run: |
-          git pull --rebase origin main || true
+          # Commit first: a pull refuses to start over a changed file, so nothing was saved from April to December 2026.
           git add data/data_health_jobs_stocks.json
           git diff --staged --quiet || git commit -m "🩺 Jobs/stocks sync health $(date +%Y-%m-%d\ %H:%M)"
-          git push || true
+          git pull --rebase -X theirs origin main || git rebase --abort || true
+          git push || echo "::warning::the health file was not saved"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

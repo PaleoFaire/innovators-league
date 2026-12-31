@@ -38,6 +38,24 @@
    "last_contract": "2026-11"
   },
   {
+   "company": "Captura",
+   "bucket": "Power & Grid",
+   "score": 63.8,
+   "roles": 2,
+   "in_hiring_panel": true,
+   "last_capital": "2026-12",
+   "last_contract": null
+  },
+  {
+   "company": "Kairos Power",
+   "bucket": "Nuclear",
+   "score": 60.4,
+   "roles": 32,
+   "in_hiring_panel": true,
+   "last_capital": "2026-10",
+   "last_contract": null
+  },
+  {
    "company": "Divergent",
    "bucket": "Manufacturing & Materials",
    "score": 57.1,
@@ -84,7 +102,7 @@
   },
   {
    "company": "Senra Systems",
-   "bucket": "Autonomy & Robotics",
+   "bucket": "Manufacturing & Materials",
    "score": 46.2,
    "roles": 28,
    "in_hiring_panel": true,
@@ -101,12 +119,39 @@
    "last_contract": "2026-09"
   },
   {
+   "company": "Antares",
+   "bucket": "Nuclear",
+   "score": 45.0,
+   "roles": 86,
+   "in_hiring_panel": false,
+   "last_capital": "2026-12",
+   "last_contract": "2026-09"
+  },
+  {
    "company": "Gravitics",
    "bucket": "Space & Aerospace",
    "score": 45.0,
    "roles": 20,
    "in_hiring_panel": false,
    "last_capital": "2026-09",
+   "last_contract": "2026-09"
+  },
+  {
+   "company": "Reveal Technology",
+   "bucket": "Defence",
+   "score": 45.0,
+   "roles": 4,
+   "in_hiring_panel": false,
+   "last_capital": "2026-07",
+   "last_contract": "2026-09"
+  },
+  {
+   "company": "Castelion",
+   "bucket": "Defence",
+   "score": 45.0,
+   "roles": 0,
+   "in_hiring_panel": false,
+   "last_capital": "2026-08",
    "last_contract": "2026-09"
   },
   {
@@ -146,8 +191,62 @@
    "last_contract": "2026-09"
   },
   {
+   "company": "Mara",
+   "bucket": "Defence",
+   "score": 45.0,
+   "roles": 0,
+   "in_hiring_panel": false,
+   "last_capital": "2026-08",
+   "last_contract": "2026-07"
+  },
+  {
    "company": "Fortem Technologies",
    "bucket": "Defence",
+   "score": 45.0,
+   "roles": 0,
+   "in_hiring_panel": false,
+   "last_capital": "2026-09",
+   "last_contract": "2026-09"
+  },
+  {
+   "company": "Starcloud",
+   "bucket": "Space & Aerospace",
+   "score": 45.0,
+   "roles": 0,
+   "in_hiring_panel": false,
+   "last_capital": "2026-08",
+   "last_contract": "2026-09"
+  },
+  {
+   "company": "Windborne",
+   "bucket": "Power & Grid",
+   "score": 45.0,
+   "roles": 0,
+   "in_hiring_panel": false,
+   "last_capital": "2026-08",
+   "last_contract": "2026-09"
+  },
+  {
+   "company": "Heaviside",
+   "bucket": "Defence",
+   "score": 45.0,
+   "roles": 0,
+   "in_hiring_panel": false,
+   "last_capital": "2026-08",
+   "last_contract": "2026-09"
+  },
+  {
+   "company": "Interlune",
+   "bucket": "Space & Aerospace",
+   "score": 45.0,
+   "roles": 0,
+   "in_hiring_panel": false,
+   "last_capital": "2026-11",
+   "last_contract": "2026-07"
+  },
+  {
+   "company": "Impossible Objects",
+   "bucket": "Manufacturing & Materials",
    "score": 45.0,
    "roles": 0,
    "in_hiring_panel": false,
@@ -178,7 +277,7 @@
    "score": 40.4,
    "roles": 10,
    "in_hiring_panel": true,
-   "last_capital": "2026-08",
+   "last_capital": "2026-09",
    "last_contract": null
   },
   {
@@ -187,16 +286,7 @@
    "score": 39.6,
    "roles": 18,
    "in_hiring_panel": true,
-   "last_capital": "2025-10",
-   "last_contract": null
-  },
-  {
-   "company": "Captura",
-   "bucket": "Power & Grid",
-   "score": 38.8,
-   "roles": 2,
-   "in_hiring_panel": true,
-   "last_capital": null,
+   "last_capital": "2026-02",
    "last_contract": null
   },
   {
@@ -227,13 +317,103 @@
    "last_contract": "2026-06"
   },
   {
-   "company": "Kairos Power",
-   "bucket": "Nuclear",
-   "score": 35.4,
-   "roles": 32,
-   "in_hiring_panel": true,
-   "last_capital": "2026-10",
-   "last_contract": null
+   "company": "Mesa Quantum",
+   "bucket": "Chips & Quantum",
+   "score": 37.0,
+   "roles": 0,
+   "in_hiring_panel": false,
+   "last_capital": "2026-09",
+   "last_contract": "2026-04"
+  },
+  {
+   "company": "Wild West Systems",
+   "bucket": "Defence",
+   "score": 37.0,
+   "roles": 0,
+   "in_hiring_panel": false,
+   "last_capital": "2026-09",
+   "last_contract": "2026-04"
+  },
+  {
+   "company": "Vulcan Elements",
+   "bucket": "Manufacturing & Materials",
+   "score": 35.0,
+   "roles": 55,
+   "in_hiring_panel": false,
+   "last_capital": "2026-04",
+   "last_contract": "2026-08"
+  },
+  {
+   "company": "Katalyst Space",
+   "bucket": "Space & Aerospace",
+   "score": 35.0,
+   "roles": 41,
+   "in_hiring_panel": false,
+   "last_capital": "2026-06",
+   "last_contract": "2026-09"
+  },
+  {
+   "company": "Havoc AI",
+   "bucket": "Autonomy & Robotics",
+   "score": 35.0,
+   "roles": 25,
+   "in_hiring_panel": false,
+   "last_capital": "2026-05",
+   "last_contract": "2026-08"
+  },
+  {
+   "company": "Tomorrow.io",
+   "bucket": "Space & Aerospace",
+   "score": 35.0,
+   "roles": 21,
+   "in_hiring_panel": false,
+   "last_capital": "2026-05",
+   "last_contract": "2026-08"
+  },
+  {
+   "company": "Star Catcher",
+   "bucket": "Space & Aerospace",
+   "score": 35.0,
+   "roles": 20,
+   "in_hiring_panel": false,
+   "last_capital": "2026-06",
+   "last_contract": "2026-09"
+  },
+  {
+   "company": "Starfish Space",
+   "bucket": "Space & Aerospace",
+   "score": 35.0,
+   "roles": 13,
+   "in_hiring_panel": false,
+   "last_capital": "2026-04",
+   "last_contract": "2026-11"
+  },
+  {
+   "company": "Anello Photonics",
+   "bucket": "Defence",
+   "score": 35.0,
+   "roles": 7,
+   "in_hiring_panel": false,
+   "last_capital": "2026-05",
+   "last_contract": "2026-09"
+  },
+  {
+   "company": "Shield AI",
+   "bucket": "Defence",
+   "score": 35.0,
+   "roles": 0,
+   "in_hiring_panel": false,
+   "last_capital": "2026-05",
+   "last_contract": "2026-09"
+  },
+  {
+   "company": "Saronic",
+   "bucket": "Defence",
+   "score": 35.0,
+   "roles": 0,
+   "in_hiring_panel": false,
+   "last_capital": "2026-04",
+   "last_contract": "2026-07"
   },
   {
    "company": "Skydio",
@@ -241,8 +421,17 @@
    "score": 35.0,
    "roles": 0,
    "in_hiring_panel": false,
-   "last_capital": "2026-04",
+   "last_capital": "2026-11",
    "last_contract": "2026-12"
+  },
+  {
+   "company": "Darkhive",
+   "bucket": "Defence",
+   "score": 35.0,
+   "roles": 0,
+   "in_hiring_panel": false,
+   "last_capital": "2026-05",
+   "last_contract": "2026-07"
   },
   {
    "company": "Lunar Outpost",
@@ -254,202 +443,13 @@
    "last_contract": "2026-09"
   },
   {
-   "company": "General Matter",
-   "bucket": "Nuclear",
-   "score": 34.4,
-   "roles": 123,
-   "in_hiring_panel": true,
-   "last_capital": "2025-11",
-   "last_contract": "2026-03"
-  },
-  {
-   "company": "Vannevar Labs",
-   "bucket": "Defence",
-   "score": 33.8,
-   "roles": 29,
-   "in_hiring_panel": true,
-   "last_capital": null,
-   "last_contract": "2025-01"
-  },
-  {
-   "company": "Arbor Energy",
-   "bucket": "Power & Grid",
-   "score": 32.9,
-   "roles": 18,
-   "in_hiring_panel": true,
-   "last_capital": "2024-04",
-   "last_contract": null
-  },
-  {
-   "company": "Zipline",
-   "bucket": "Autonomy & Robotics",
-   "score": 31.2,
-   "roles": 352,
-   "in_hiring_panel": true,
-   "last_capital": "2026-11",
-   "last_contract": "2023-09"
-  },
-  {
-   "company": "Extropic",
-   "bucket": "Chips & Quantum",
-   "score": 31.2,
-   "roles": 10,
-   "in_hiring_panel": true,
-   "last_capital": null,
-   "last_contract": null
-  },
-  {
-   "company": "Hadrian",
-   "bucket": "Manufacturing & Materials",
-   "score": 29.0,
+   "company": "Reliable Robotics",
+   "bucket": "Space & Aerospace",
+   "score": 35.0,
    "roles": 0,
    "in_hiring_panel": false,
-   "last_capital": "2026-08",
-   "last_contract": "2026-03"
-  },
-  {
-   "company": "Windborne",
-   "bucket": "Power & Grid",
-   "score": 29.0,
-   "roles": 0,
-   "in_hiring_panel": false,
-   "last_capital": "2026-08",
-   "last_contract": "2026-03"
-  },
-  {
-   "company": "Formic",
-   "bucket": "Autonomy & Robotics",
-   "score": 28.8,
-   "roles": 41,
-   "in_hiring_panel": true,
    "last_capital": "2026-10",
-   "last_contract": null
-  },
-  {
-   "company": "Standard Bots",
-   "bucket": "Autonomy & Robotics",
-   "score": 27.0,
-   "roles": 38,
-   "in_hiring_panel": false,
-   "last_capital": "2026-06",
-   "last_contract": "2026-06"
-  },
-  {
-   "company": "Firestorm Labs",
-   "bucket": "Defence",
-   "score": 27.0,
-   "roles": 0,
-   "in_hiring_panel": false,
-   "last_capital": "2026-04",
-   "last_contract": "2026-04"
-  },
-  {
-   "company": "Epirus",
-   "bucket": "Defence",
-   "score": 26.1,
-   "roles": 40,
-   "in_hiring_panel": true,
-   "last_capital": "2025-03",
-   "last_contract": "2025-12"
-  },
-  {
-   "company": "Northwood Space",
-   "bucket": "Space & Aerospace",
-   "score": 25.0,
-   "roles": 77,
-   "in_hiring_panel": false,
-   "last_capital": "2026-11",
    "last_contract": "2026-07"
-  },
-  {
-   "company": "Mariana Minerals",
-   "bucket": "Manufacturing & Materials",
-   "score": 25.0,
-   "roles": 77,
-   "in_hiring_panel": false,
-   "last_capital": "2026-08",
-   "last_contract": null
-  },
-  {
-   "company": "fab2",
-   "bucket": "Chips & Quantum",
-   "score": 25.0,
-   "roles": 60,
-   "in_hiring_panel": false,
-   "last_capital": "2026-09",
-   "last_contract": null
-  },
-  {
-   "company": "Specter",
-   "bucket": "Manufacturing & Materials",
-   "score": 25.0,
-   "roles": 37,
-   "in_hiring_panel": false,
-   "last_capital": "2026-07",
-   "last_contract": null
-  },
-  {
-   "company": "Velaura AI",
-   "bucket": "Chips & Quantum",
-   "score": 25.0,
-   "roles": 36,
-   "in_hiring_panel": false,
-   "last_capital": "2026-08",
-   "last_contract": null
-  },
-  {
-   "company": "Twenty",
-   "bucket": "Defence",
-   "score": 25.0,
-   "roles": 35,
-   "in_hiring_panel": false,
-   "last_capital": "2026-07",
-   "last_contract": null
-  },
-  {
-   "company": "Rainmaker",
-   "bucket": "Autonomy & Robotics",
-   "score": 25.0,
-   "roles": 28,
-   "in_hiring_panel": false,
-   "last_capital": "2026-09",
-   "last_contract": "2024-06"
-  },
-  {
-   "company": "Persona AI",
-   "bucket": "Autonomy & Robotics",
-   "score": 25.0,
-   "roles": 25,
-   "in_hiring_panel": false,
-   "last_capital": "2026-09",
-   "last_contract": null
-  },
-  {
-   "company": "Generalist AI",
-   "bucket": "Autonomy & Robotics",
-   "score": 25.0,
-   "roles": 23,
-   "in_hiring_panel": false,
-   "last_capital": "2026-08",
-   "last_contract": null
-  },
-  {
-   "company": "Uplift",
-   "bucket": "Manufacturing & Materials",
-   "score": 25.0,
-   "roles": 22,
-   "in_hiring_panel": false,
-   "last_capital": "2026-08",
-   "last_contract": null
-  },
-  {
-   "company": "Poseidon Aerospace",
-   "bucket": "Space & Aerospace",
-   "score": 25.0,
-   "roles": 21,
-   "in_hiring_panel": false,
-   "last_capital": "2026-09",
-   "last_contract": null
   }
  ]
 }

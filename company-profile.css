@@ -953,19 +953,25 @@
 
   
 
+  /* One row that slides sideways. Wrapped, the bar stayed over a third of a phone's screen. */
+  .profile-actions { bottom: 0; margin: 32px calc(-1 * var(--gutter, 16px)); }
   .actions-container {
-    flex-wrap: wrap;
-    justify-content: center;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 10px 16px;
+    overflow-x: auto;
+    border-radius: 0;
+    border-width: 1px 0;
+    scrollbar-width: none;
   }
+  .actions-container::-webkit-scrollbar { display: none; }
 
   .action-btn {
+    flex: 0 0 auto;
     padding: 10px 14px;
     font-size: 13px;
+    white-space: nowrap;
   }
-
-  
-
-  
 }
 
 /* ═══════════════════════════════════════════════════════

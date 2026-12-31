@@ -29,8 +29,12 @@
     }));
   }
 
+  const READ = { source: 'company job boards, collected by ROS', asOf: typeof LAST_UPDATED !== 'undefined' ? LAST_UPDATED : '' };
+
   function drawEmployers(jobs) {
     const list = jobs.employers.filter(e => e.roles).sort((a, b) => b.roles - a.roles), most = list[0].roles;
+    ROSChart.offer($('hiring-share'), () => ({ id: 'hiring-most', kind: 'bars', show: 'count', title: 'The ten frontier companies hiring most', sub: 'Open roles, each counted once', ...READ,
+      rows: list.slice(0, 10).map(e => ({ label: e.name, value: e.roles, note: e.sector + (e.recent14 ? ', ' + count(e.recent14) + ' posted in 14 days' : '') })), head: ['Company', 'Open roles', 'Note'] }));
     fillTable($('hiring-body'), $('hiring-more'), list, e => '<tr><td class="gov-company">' + (e.inDb ? '<a href="' + page(e.canonical) + '">' + html(e.name) + '</a>' : html(e.name)) + '</td><td>' + html(e.sector) +
       '</td><td class="bar-cell"><a href="' + jobsAt(e.name) + '">' + count(e.roles) + '</a>' + bar(e.roles, most) + '</td><td class="num">' + (e.recent14 ? count(e.recent14) : '') + '</td></tr>', 15, 'companies');
   }
@@ -39,6 +43,8 @@
     const sectors = new Map();
     jobs.employers.forEach(e => { const s = sectors.get(e.sector) || { roles: 0, companies: 0 }; s.roles += e.roles; s.companies += 1; sectors.set(e.sector, s); });
     const list = Array.from(sectors).sort((a, b) => b[1].roles - a[1].roles), most = list[0][1].roles;
+    ROSChart.offer($('sector-share'), () => ({ id: 'hiring-sectors', kind: 'bars', show: 'count', point: 'first', title: list[0][0] + ' has the most open jobs', sub: 'Open roles by sector, each counted once', ...READ,
+      rows: list.slice(0, 12).map(([name, s]) => ({ label: name, value: s.roles, note: count(s.companies) + ' companies hiring' })), head: ['Sector', 'Open roles', 'Companies hiring'], table: list.map(([name, s]) => [name, s.roles, s.companies]) }));
     $('sector-body').innerHTML = list.map(([name, s]) => '<tr><td class="gov-company"><a href="companies.html?sector=' + encodeURIComponent(name) + '&only=hiring">' + html(name) + '</a></td><td class="bar-cell">' + count(s.roles) + bar(s.roles, most) + '</td><td class="num">' + count(s.companies) + '</td></tr>').join('');
     labelCells($('sector-body'));
   }
@@ -47,6 +53,8 @@
   function drawFounders() {
     if (typeof FOUNDERS_FROM === 'undefined') return;
     const raised = new Map(COMPANIES.map(c => [c.name, dollarsIn(c.totalRaised) || 0])), most = FOUNDERS_FROM[0].companies.length;
+    ROSChart.offer($('founders-share'), () => ({ id: 'founders-from', kind: 'bars', show: 'count', point: 'first', title: 'People from ' + FOUNDERS_FROM[0].name + ' started ' + most + ' of these companies', sub: 'Companies in the database started by former staff', source: 'ROS database', asOf: READ.asOf,
+      rows: FOUNDERS_FROM.slice(0, 12).map(place => ({ label: place.name, value: place.companies.length, note: 'Such as ' + place.companies.slice().sort((a, b) => (raised.get(b[0]) || 0) - (raised.get(a[0]) || 0)).slice(0, 3).map(c => c[0]).join(', ') })), head: ['Where they worked', 'Companies', 'Such as'] }));
     $('founders-body').innerHTML = FOUNDERS_FROM.map(place => {
       const list = place.companies.slice().sort((a, b) => (raised.get(b[0]) || 0) - (raised.get(a[0]) || 0)), all = place.key === 'spacex' ? 'spacex-alumni.html' : 'companies.html?from=' + place.key;
       return '<tr><td class="gov-company"><a href="' + all + '">' + html(place.name) + '</a></td><td class="bar-cell">' + count(list.length) + bar(list.length, most) + '</td><td>' +

@@ -55,8 +55,15 @@
     return (!state.sector || r.sector === state.sector) && (skip === 'stage' || !state.stage || r.stage === state.stage) && (skip === 'month' || !state.month || r.date === state.month) && (!q || words.get(r).includes(q));
   };
 
+  // The rounds chosen, in words: "Nuclear Energy Series A rounds matching “Lux”".
+  const chosen = () => [state.sector, state.stage && (state.stage === 'Later' ? 'Series E and later' : state.stage === 'Other' ? 'unstaged' : state.stage), 'rounds', state.q.trim() && 'matching \u201c' + state.q.trim() + '\u201d'].filter(Boolean).join(' ');
+  const inMonths = () => { const list = rounds.filter(r => inYear(r) && matches(r, 'month')); return { list: list, by: months.map(m => list.filter(r => r.date === m)) }; };
+  const monthsTitle = list => (state.stage || state.q.trim() ? chosen().replace(/^./, c => c.toUpperCase()) + ' brought in ' : (state.sector ? state.sector : 'Private frontier') + ' companies raised ') + usd(sum(list)) + ' in 12 months';
+
   function drawMonths() {
-    const list = rounds.filter(r => inYear(r) && matches(r, 'month')), by = months.map(m => list.filter(r => r.date === m)), top = Math.max(...by.map(sum), 1);
+    const { list, by } = inMonths(), top = Math.max(...by.map(sum), 1);
+    $('months-title').textContent = sum(list) ? monthsTitle(list) : '';
+    $('months-share').hidden = !sum(list);
     $('rounds-months').innerHTML = months.map((m, i) => '<button type="button" data-month="' + m + '" aria-pressed="' + (state.month === m) + '" aria-label="' + escapeAttr(monthName(m) + ': ' + by[i].length + (by[i].length === 1 ? ' round, ' : ' rounds, ') + usd(sum(by[i]))) + '" title="' +
       escapeAttr(by[i].length + (by[i].length === 1 ? ' round' : ' rounds')) + '"><b>' + (sum(by[i]) ? label(sum(by[i])) : '') + '</b><i style="height:' + (100 * sum(by[i]) / top).toFixed(1) + '%"></i><span>' + monthName(m, true).slice(0, 3) + '</span></button>').join('');
   }
@@ -77,6 +84,7 @@
     const list = rounds.filter(r => matches(r)).sort(ORDER[state.sort]), shown = all ? list : list.slice(0, FIRST);
     $('rounds-body').innerHTML = shown.map(line).join('') || '<tr><td colspan="6">No round matches. Try another spelling, or a wider choice.</td></tr>';
     $('rounds-count').textContent = count(list.length) + (list.length === 1 ? ' round' : ' rounds') + (sum(list) ? ', ' + usd(sum(list)) : '');
+    $('rounds-share').hidden = !sum(list);
     $('rounds-more').hidden = list.length <= shown.length;
     $('rounds-more').textContent = 'Show all ' + count(list.length);
     document.querySelectorAll('#rounds [data-sort]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sort === state.sort)));
@@ -91,6 +99,20 @@
     history.replaceState(null, '', location.pathname + (String(next) ? '?' + next : ''));
   }
   const go = change => { Object.assign(state, change); all = false; draw(); };
+
+  // What a reader can take away (charts.js): the months above, and the largest rounds of the list as filtered.
+  const SOURCE = { source: 'ROS database, from company releases and SEC filings', asOf: ROUNDS.asOf };
+  ROSChart.offer($('months-share'), () => {
+    const { list, by } = inMonths();
+    return { id: 'raised-by-month', kind: 'columns', show: 'usd', title: monthsTitle(list), sub: 'Money raised each month', head: ['Month', 'Raised, US dollars', 'Rounds'], ...SOURCE,
+      rows: months.map((m, i) => ({ label: monthName(m, true).slice(0, 3), year: m.slice(0, 4), long: monthName(m), value: sum(by[i]), note: by[i].length + (by[i].length === 1 ? ' round' : ' rounds'), part: ROSChart.running(m, ROUNDS.asOf) })) };
+  });
+  ROSChart.offer($('rounds-share'), () => {
+    const list = rounds.filter(r => matches(r) && r.usd).sort(ORDER.size).slice(0, 10), twice = r => list.filter(o => o.company === r.company).length > 1;
+    return { id: 'largest-rounds', kind: 'bars', show: 'usd', title: ROSChart.theTen(list) + 'largest ' + chosen() + (state.month ? ' of ' + monthName(state.month) : ' since ' + monthName(rounds[rounds.length - 1].date)), sub: 'Money announced in one round', ...SOURCE,
+      rows: list.map(r => ({ label: r.company + (twice(r) ? ', ' + told(r).replace(/,? \d{4}$/, '') : ''), long: r.company + ', ' + r.round, value: r.usd, note: told(r) + (r.leads.length ? ', led by ' + r.leads.map(i => i[0]).join(', ') : '') })),
+      head: ['Company', 'Sector', 'Round', 'Announced', 'US dollars', 'Led by', 'Source'], table: list.map(r => [r.company, r.sector, r.round, r.day || r.date, r.usd, r.leads.map(i => i[0]).join('; '), r.url || '']) };
+  });
 
   const year = rounds.filter(inYear), big = year.slice().sort((a, b) => b.usd - a.usd)[0];
   $('rounds-stats').innerHTML = '<li><b>' + count(year.length) + '</b> rounds in 12 months</li><li><b>' + usd(sum(year)) + '</b> announced</li><li><b>' + count(new Set(year.map(r => r.company)).size) + '</b> companies</li><li><b>' + usd(big.usd) + '</b> the largest, ' + html(big.company) + '</li>';

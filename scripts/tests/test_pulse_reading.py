@@ -79,6 +79,39 @@ class ReadingChangesFile(unittest.TestCase):
         self.assertFalse(cp.reading_changed(changes, "Anduril Industries", "2026-11-30", "2026-12-31"))
 
 
+class Places(unittest.TestCase):
+    """A posting can name several towns. Until 31 Dec 2026 the second town lent its state to the first,
+    and "Austin, Texas; San Jose, California" counted as Austin, California."""
+    lines = {
+        "Austin, Texas; San Jose, California": ("TX", "Austin, TX"),
+        "Austin, TX": ("TX", "Austin, TX"),
+        "El Segundo, California, United States": ("CA", "El Segundo, CA"),
+        "Washington, District of Columbia; Columbia, Maryland": ("DC", "Washington, DC"),
+        "Washington, D.C.": ("DC", "Washington, DC"),
+        "Seattle, Washington": ("WA", "Seattle, WA"),
+        "Remote; Denver, CO": ("CO", "Denver, CO"),
+        "New York City, New York | Boston, MA": ("NY", "New York, NY"),
+        "Kansas City, Missouri": ("MO", "Kansas City, MO"),
+        "Remote - US": ("REMOTE", None),
+        "London, United Kingdom": (None, "London"),
+        "": (None, None),
+    }
+
+    def test_a_place_keeps_its_own_state(self):
+        import calc_pulse_signals as signals
+        for line, (state, town) in self.lines.items():
+            self.assertEqual((cp.parse_state(line), signals.city_of(line)), (state, town), line)
+
+
+class FundsLeftOut(unittest.TestCase):
+    def test_the_three_funds_taken_off_the_investors_page_stay_off_the_pulse(self):
+        import calc_pulse_intel as intel
+        page = (ROOT / "investor-graph.js").read_text(encoding="utf-8")
+        for name in ("Engine Ventures", "AlleyCorp", "Reservoir"):
+            self.assertIn(name, intel.NOT_LISTED)
+            self.assertIn(name, page)
+
+
 class EveryScriptUsesTheGuard(unittest.TestCase):
     """The guard lives inside three long main() functions. These checks fail if a comparison is
     added or rewritten without it."""

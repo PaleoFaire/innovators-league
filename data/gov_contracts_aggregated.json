@@ -2,7 +2,7 @@
   {
     "company": "Formlabs",
     "totalGovValue": "$1M+",
-    "contractCount": 749,
+    "contractCount": 748,
     "agencies": [
       "Department of Defense",
       "General Services Administration",
@@ -10,13 +10,13 @@
       "Department of Justice",
       "Department of Health and Human Services"
     ],
-    "total": 1426760,
+    "total": 1426638,
     "buyers": [
       {
         "agency": "Defense Logistics Agency",
         "department": "Department of Defense",
-        "total": 860899,
-        "count": 728
+        "total": 860777,
+        "count": 727
       },
       {
         "agency": "Federal Acquisition Service",
@@ -112,7 +112,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_15F06726F0000142_1549_47QSMA19D08NN_4732"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Anduril Industries",
@@ -240,12 +240,12 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_H9240226FE027_9700_H9240222D0001_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Palantir",
     "totalGovValue": "$3.4B+",
-    "contractCount": 122,
+    "contractCount": 121,
     "agencies": [
       "Department of Defense",
       "Department of Homeland Security",
@@ -253,13 +253,13 @@
       "Department of State",
       "Department of the Treasury"
     ],
-    "total": 3448712117,
+    "total": 3447410641,
     "buyers": [
       {
         "agency": "Department of the Army",
         "department": "Department of Defense",
-        "total": 1924807014,
-        "count": 49
+        "total": 1923505537,
+        "count": 48
       },
       {
         "agency": "U.S. Immigration and Customs Enforcement",
@@ -464,12 +464,12 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA880625FB009_9700_FA880623D0015_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "SpaceX",
     "totalGovValue": "$14.4B+",
-    "contractCount": 98,
+    "contractCount": 99,
     "agencies": [
       "National Aeronautics and Space Administration",
       "Department of Defense",
@@ -477,7 +477,7 @@
       "Department of Homeland Security",
       "Department of Justice"
     ],
-    "total": 14433904762,
+    "total": 14433942682,
     "buyers": [
       {
         "agency": "National Aeronautics and Space Administration",
@@ -534,6 +534,12 @@
         "count": 1
       },
       {
+        "agency": "Department of the Army",
+        "department": "Department of Defense",
+        "total": 37920,
+        "count": 1
+      },
+      {
         "agency": "U.S. Coast Guard",
         "department": "Department of Homeland Security",
         "total": 22968,
@@ -553,7 +559,8 @@
       }
     ],
     "signedAs": [
-      "Space Exploration Technologies"
+      "Space Exploration Technologies",
+      "Pioneer Aerospace"
     ],
     "largest": [
       {
@@ -597,7 +604,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_80JSC024CA002_8000_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Skydio",
@@ -718,7 +725,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_140D0426F0169_1406_140D0424A0008_1406"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Voyager Technologies",
@@ -812,7 +819,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_80JSC027F0007_8000_80JSC027D0001_8000"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Archer Aviation",
@@ -901,18 +908,18 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_N0001925F0933_9700_N0001921G0007_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Firefly Aerospace",
-    "totalGovValue": "$652M+",
-    "contractCount": 39,
+    "totalGovValue": "$648M+",
+    "contractCount": 38,
     "agencies": [
       "National Aeronautics and Space Administration",
       "Department of Defense",
       "Department of the Interior"
     ],
-    "total": 652283598,
+    "total": 648282607,
     "buyers": [
       {
         "agency": "National Aeronautics and Space Administration",
@@ -941,8 +948,8 @@
       {
         "agency": "Department of the Army",
         "department": "Department of Defense",
-        "total": 6930264,
-        "count": 7
+        "total": 2929273,
+        "count": 6
       },
       {
         "agency": "Departmental Offices",
@@ -997,7 +1004,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085222C7001_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Intuitive Machines",
@@ -1076,7 +1083,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA881419F0001_9700_FA881414D0003_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Neros",
@@ -1164,7 +1171,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_H9223926FE071_9700_H9223926AE010_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Rocket Lab",
@@ -1256,18 +1263,18 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_80KSC023FA107_8000_80KSC022DA107_8000"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "IonQ",
-    "totalGovValue": "$159M+",
-    "contractCount": 27,
+    "totalGovValue": "$161M+",
+    "contractCount": 28,
     "agencies": [
       "Department of Defense",
       "Department of Commerce",
       "National Aeronautics and Space Administration"
     ],
-    "total": 159383218,
+    "total": 161383217,
     "buyers": [
       {
         "agency": "Department of the Air Force",
@@ -1294,6 +1301,12 @@
         "count": 1
       },
       {
+        "agency": "Missile Defense Agency",
+        "department": "Department of Defense",
+        "total": 2002499,
+        "count": 6
+      },
+      {
         "agency": "National Institute of Standards and Technology",
         "department": "Department of Commerce",
         "total": 1250998,
@@ -1304,12 +1317,6 @@
         "department": "National Aeronautics and Space Administration",
         "total": 1122660,
         "count": 2
-      },
-      {
-        "agency": "Missile Defense Agency",
-        "department": "Department of Defense",
-        "total": 2500,
-        "count": 5
       }
     ],
     "signedAs": [
@@ -1362,7 +1369,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_W911QX24C0030_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Redwire",
@@ -1455,7 +1462,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_N0001926P1009_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "restor3d",
@@ -1518,7 +1525,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_36C24226P0452_3600_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Forterra",
@@ -1614,7 +1621,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_70B03C26F00000998_7014_70B06C23D00000014_7014"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Blue Origin",
@@ -1690,7 +1697,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA881126FB016_9700_FA881124DB002_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "VRC Metal Systems",
@@ -1771,16 +1778,16 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_W911QX25FA059_9700_W911QX23D0006_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Onebrief",
-    "totalGovValue": "$38M+",
-    "contractCount": 15,
+    "totalGovValue": "$42M+",
+    "contractCount": 16,
     "agencies": [
       "Department of Defense"
     ],
-    "total": 38442346,
+    "total": 42275679,
     "buyers": [
       {
         "agency": "Department of the Army",
@@ -1791,8 +1798,8 @@
       {
         "agency": "Department of the Air Force",
         "department": "Department of Defense",
-        "total": 14500000,
-        "count": 4
+        "total": 18333333,
+        "count": 5
       },
       {
         "agency": "Department of the Navy",
@@ -1848,23 +1855,23 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA481425P0040_9700_-NONE-_-NONE-"
       },
       {
+        "amount": 3833333.0,
+        "signedAs": "",
+        "agency": "Department of the Air Force",
+        "description": "FY27 Onebrief license",
+        "date": "2026-10-01",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA440727F0004_9700_FA440723D0003_9700"
+      },
+      {
         "amount": 3399994.0,
         "signedAs": "",
         "agency": "Department of the Army",
         "description": "Enhanced collaboration licenses.",
         "date": "2026-03-16",
         "url": "https://www.usaspending.gov/award/CONT_AWD_W56ZLW26P0006_9700_-NONE-_-NONE-"
-      },
-      {
-        "amount": 3000000.0,
-        "signedAs": "",
-        "agency": "Department of the Air Force",
-        "description": "Onebrief software license for acc",
-        "date": "2025-12-23",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_FA440726P0006_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Shield AI",
@@ -1947,7 +1954,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_70Z02325F93130002_7008_70Z02324D93130001_7008"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Firestorm Labs",
@@ -2016,7 +2023,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA228026F0007_9700_FA873025DB001_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "York Space Systems",
@@ -2113,7 +2120,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_1332KP22FNEEO0018_1330_1332KP22DNEEO0001_1330"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Picogrid",
@@ -2188,7 +2195,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA864924P0565_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Planet Labs",
@@ -2297,7 +2304,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_80HQTR26FA076_8000_80HQTR24DA015_8000"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Advanced Space",
@@ -2367,7 +2374,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC26C0089_8000_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Defense Unicorns",
@@ -2449,7 +2456,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_47QFCA23F0056_4732_47QFCA22D0503_4732"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Saildrone",
@@ -2526,7 +2533,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_1305M225F0437_1330_1305M223DNMAN0072_1330"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Sierra Space",
@@ -2608,7 +2615,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_SP470126C0096_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Paragon Space Development",
@@ -2671,7 +2678,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC24CA061_8000_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Parry Labs",
@@ -2746,7 +2753,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_H9240825FE007_9700_H9240823D0002_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Vector Defense",
@@ -2815,7 +2822,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_H9224026FE398_9700_H9224026DE016_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Castelion",
@@ -2896,7 +2903,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_N6833526F1138_9700_N6833526G0006_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "nTop",
@@ -2972,7 +2979,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_N0017326P5525_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Impulse Space",
@@ -3042,7 +3049,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA881126FB019_9700_FA881126DB001_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Axiom Space",
@@ -3112,7 +3119,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_80JSC026F0048_8000_80JSC026G0003_8000"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Muon Space",
@@ -3195,7 +3202,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA254126CB036_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Slingshot Aerospace",
@@ -3277,7 +3284,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA254124CB009_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Tomorrow.io",
@@ -3360,7 +3367,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_80HQTR26FA038_8000_80HQTR24DA018_8000"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Viken Detection",
@@ -3444,7 +3451,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA706026P0024_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Element Biosciences",
@@ -3527,7 +3534,84 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_75D30124P19758_7523_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
+  },
+  {
+    "company": "Applied Intuition",
+    "totalGovValue": "$25M+",
+    "contractCount": 7,
+    "agencies": [
+      "Department of Defense",
+      "Department of the Interior"
+    ],
+    "total": 25732112,
+    "buyers": [
+      {
+        "agency": "Department of the Air Force",
+        "department": "Department of Defense",
+        "total": 23931612,
+        "count": 5
+      },
+      {
+        "agency": "Departmental Offices",
+        "department": "Department of the Interior",
+        "total": 1800000,
+        "count": 1
+      },
+      {
+        "agency": "Missile Defense Agency",
+        "department": "Department of Defense",
+        "total": 500,
+        "count": 1
+      }
+    ],
+    "signedAs": [
+      "EpiSys Science",
+      ""
+    ],
+    "largest": [
+      {
+        "amount": 12434000.0,
+        "signedAs": "EpiSys Science",
+        "agency": "Department of the Air Force",
+        "description": "Continued iterative development and improvement of modular autonomy kit small business innovation research phase II strategic funding increase",
+        "date": "2024-12-13",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA228025C0002_9700_-NONE-_-NONE-"
+      },
+      {
+        "amount": 4725000.0,
+        "signedAs": "EpiSys Science",
+        "agency": "Department of the Air Force",
+        "description": "Episys unmanned aerial vehicle kits small business innovation research phase III",
+        "date": "2025-09-30",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA228025C0010_9700_-NONE-_-NONE-"
+      },
+      {
+        "amount": 3450000.0,
+        "signedAs": "EpiSys Science",
+        "agency": "Department of the Air Force",
+        "description": "Control systems for coordinated operations.",
+        "date": "2023-11-06",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA228024P0001_9700_-NONE-_-NONE-"
+      },
+      {
+        "amount": 3060800.0,
+        "signedAs": "",
+        "agency": "Department of the Air Force",
+        "description": "SBIR phase 2 sensor optimization toolkit",
+        "date": "2023-01-31",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA873023PB004_9700_-NONE-_-NONE-"
+      },
+      {
+        "amount": 1800000.0,
+        "signedAs": "EpiSys Science",
+        "agency": "Departmental Offices",
+        "description": "Alphapup: trusted combat autonomy with tactical AI",
+        "date": "2023-08-24",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_140D0423C0114_1406_-NONE-_-NONE-"
+      }
+    ],
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "ThinkOrbital",
@@ -3597,7 +3681,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC26C0023_8000_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "HawkEye 360",
@@ -3673,7 +3757,77 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_N6600126F8848_9700_N6600125D0065_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
+  },
+  {
+    "company": "Perennial Autonomy",
+    "totalGovValue": "$272M+",
+    "contractCount": 7,
+    "agencies": [
+      "Department of Defense"
+    ],
+    "total": 272647208,
+    "buyers": [
+      {
+        "agency": "Department of the Army",
+        "department": "Department of Defense",
+        "total": 270607458,
+        "count": 5
+      },
+      {
+        "agency": "U.S. Special Operations Command",
+        "department": "Department of Defense",
+        "total": 2039750,
+        "count": 2
+      }
+    ],
+    "signedAs": [
+      "Napatree Technology",
+      ""
+    ],
+    "largest": [
+      {
+        "amount": 265382200.0,
+        "signedAs": "Napatree Technology",
+        "agency": "Department of the Army",
+        "description": "Procurement of supplies and services for AS3 surveyor drones, bumblebee v1, bumblebee v2, and hornets.",
+        "date": "2026-03-10",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_W912CH26CA009_9700_-NONE-_-NONE-"
+      },
+      {
+        "amount": 2195708.0,
+        "signedAs": "Napatree Technology",
+        "agency": "Department of the Army",
+        "description": "Procurement of bumblebees, merops, and hornets from Perennial Autonomy",
+        "date": "2026-08-10",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_W912CH26CA072_9700_-NONE-_-NONE-"
+      },
+      {
+        "amount": 1999750.0,
+        "signedAs": "",
+        "agency": "U.S. Special Operations Command",
+        "description": "Perennial Autonomy bumblebee v2 and hornet v1",
+        "date": "2026-09-25",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_H9227826PE014_9700_-NONE-_-NONE-"
+      },
+      {
+        "amount": 1671550.0,
+        "signedAs": "Napatree Technology",
+        "agency": "Department of the Army",
+        "description": "Procurement of merops, bumblebee, and hornets and associated training",
+        "date": "2026-08-10",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_W912CH26CA048_9700_-NONE-_-NONE-"
+      },
+      {
+        "amount": 1058000.0,
+        "signedAs": "",
+        "agency": "Department of the Army",
+        "description": "PM CCS purchasing of components for suads in support of hornet systems",
+        "date": "2026-09-30",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_W912CH26FA364_9700_W912CH26DA070_9700"
+      }
+    ],
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Vantage Robotics",
@@ -3736,7 +3890,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_W911S226FA242_9700_W911S225AA086_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Cislune",
@@ -3799,7 +3953,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC26C0221_8000_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Nooks",
@@ -3876,7 +4030,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_47QFCA25F0042_4732_47QFCA25D0006_4732"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Momentus",
@@ -3952,7 +4106,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_80AFRC26FA089_8000_80AFRC24DA008_8000"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "GelSight",
@@ -4035,7 +4189,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_1333ND26PNB680219_1341_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Benchmark Space Systems",
@@ -4105,7 +4259,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC25C0108_8000_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Katalyst Space",
@@ -4181,7 +4335,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC26C0423_8000_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Umbra",
@@ -4263,7 +4417,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA230426C0007_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Array Labs",
@@ -4338,78 +4492,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_N0001425C1130_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
-  },
-  {
-    "company": "Applied Intuition",
-    "totalGovValue": "$25M+",
-    "contractCount": 6,
-    "agencies": [
-      "Department of Defense",
-      "Department of the Interior"
-    ],
-    "total": 25731612,
-    "buyers": [
-      {
-        "agency": "Department of the Air Force",
-        "department": "Department of Defense",
-        "total": 23931612,
-        "count": 5
-      },
-      {
-        "agency": "Departmental Offices",
-        "department": "Department of the Interior",
-        "total": 1800000,
-        "count": 1
-      }
-    ],
-    "signedAs": [
-      "EpiSys Science",
-      ""
-    ],
-    "largest": [
-      {
-        "amount": 12434000.0,
-        "signedAs": "EpiSys Science",
-        "agency": "Department of the Air Force",
-        "description": "Continued iterative development and improvement of modular autonomy kit small business innovation research phase II strategic funding increase",
-        "date": "2024-12-13",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_FA228025C0002_9700_-NONE-_-NONE-"
-      },
-      {
-        "amount": 4725000.0,
-        "signedAs": "EpiSys Science",
-        "agency": "Department of the Air Force",
-        "description": "Episys unmanned aerial vehicle kits small business innovation research phase III",
-        "date": "2025-09-30",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_FA228025C0010_9700_-NONE-_-NONE-"
-      },
-      {
-        "amount": 3450000.0,
-        "signedAs": "EpiSys Science",
-        "agency": "Department of the Air Force",
-        "description": "Control systems for coordinated operations.",
-        "date": "2023-11-06",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_FA228024P0001_9700_-NONE-_-NONE-"
-      },
-      {
-        "amount": 3060800.0,
-        "signedAs": "",
-        "agency": "Department of the Air Force",
-        "description": "SBIR phase 2 sensor optimization toolkit",
-        "date": "2023-01-31",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_FA873023PB004_9700_-NONE-_-NONE-"
-      },
-      {
-        "amount": 1800000.0,
-        "signedAs": "EpiSys Science",
-        "agency": "Departmental Offices",
-        "description": "Alphapup: trusted combat autonomy with tactical AI",
-        "date": "2023-08-24",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_140D0423C0114_1406_-NONE-_-NONE-"
-      }
-    ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Ursa Major Technologies",
@@ -4484,7 +4567,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA930025C6007_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Infleqtion",
@@ -4579,7 +4662,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_1333ND26PNB680629_1341_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Starfish Space",
@@ -4649,7 +4732,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC26C0422_8000_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Sofar Ocean",
@@ -4712,7 +4795,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_N0018926PL358_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Interlune",
@@ -4782,7 +4865,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA864926P0290_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Urban Sky",
@@ -4857,7 +4940,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_H9227626PE042_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Titan Dynamics",
@@ -4932,7 +5015,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_W911S226FA066_9700_W911S226AA007_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Rhea Space Activity",
@@ -5007,7 +5090,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_W5170126CA069_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Beacon Photonics",
@@ -5088,7 +5171,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HR001126CE088_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Quantum Space",
@@ -5157,7 +5240,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FF319_9700_HQ085926DE852_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Antares",
@@ -5227,7 +5310,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC26C0096_8000_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Varda Space Industries",
@@ -5296,7 +5379,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FF090_9700_HQ085926DE832_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Darkhive",
@@ -5365,7 +5448,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA228025F0034_9700_FA873023DB003_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Deepnight",
@@ -5434,7 +5517,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_W5170126CA136_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Aalyria",
@@ -5510,7 +5593,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FE504_9700_HQ085926DE848_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Inversion Space",
@@ -5592,7 +5675,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FF265_9700_HQ085926DE840_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "LeoLabs",
@@ -5668,7 +5751,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FF259_9700_HQ085926DF337_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Epsilon3",
@@ -5731,7 +5814,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC26P0412_8000_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "CesiumAstro",
@@ -5807,7 +5890,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FF501_9700_HQ085926DF069_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "X-Bow Systems",
@@ -5876,7 +5959,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FE470_9700_HQ085926DE717_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Specter Aerospace",
@@ -5951,7 +6034,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_N0017326P5274_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Purple Rhombus",
@@ -6026,7 +6109,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FE797_9700_HQ085926DF829_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "RaySecur",
@@ -6115,7 +6198,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_15BPCC26F00000147_1540_47QSWA20D00A9_4732"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "ANRA Technologies",
@@ -6185,7 +6268,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC25PA997_8000_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Impossible Objects",
@@ -6254,7 +6337,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_W5170125PA010_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Kymeta",
@@ -6337,69 +6420,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FF741_9700_HQ085926DF956_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
-  },
-  {
-    "company": "Resilience",
-    "totalGovValue": "$116M+",
-    "contractCount": 4,
-    "agencies": [
-      "Department of Defense",
-      "Department of Health and Human Services"
-    ],
-    "total": 116830020,
-    "buyers": [
-      {
-        "agency": "Department of the Army",
-        "department": "Department of Defense",
-        "total": 101767165,
-        "count": 3
-      },
-      {
-        "agency": "National Institutes of Health",
-        "department": "Department of Health and Human Services",
-        "total": 15062855,
-        "count": 1
-      }
-    ],
-    "signedAs": [
-      "Resilience Government Services"
-    ],
-    "largest": [
-      {
-        "amount": 93029233.21,
-        "signedAs": "Resilience Government Services",
-        "agency": "Department of the Army",
-        "description": "Clinical development phase 2 study",
-        "date": "2022-01-04",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_W911SR22F0014_9700_W911SR22D0009_9700"
-      },
-      {
-        "amount": 15062855.02,
-        "signedAs": "Resilience Government Services",
-        "agency": "National Institutes of Health",
-        "description": "To make an award under hhs-nih-niaid-baa2018",
-        "date": "2019-09-09",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_75N93019C00057_7529_-NONE-_-NONE-"
-      },
-      {
-        "amount": 4459366.48,
-        "signedAs": "Resilience Government Services",
-        "agency": "Department of the Army",
-        "description": "DS process characterization",
-        "date": "2022-06-16",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_W911SR22F0073_9700_W911SR22D0009_9700"
-      },
-      {
-        "amount": 4278565.1,
-        "signedAs": "Resilience Government Services",
-        "agency": "Department of the Army",
-        "description": "Drug substance (DS) process validation, drug product (DP) process validation, clinical development phase 3, and storage/stability for the program with ultimate goal of u.s. F.d.a. Licensure of bont ma",
-        "date": "2023-03-07",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_W911SR23F0057_9700_W911SR22D0009_9700"
-      }
-    ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Astranis",
@@ -6461,7 +6482,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA881926FB009_9700_FA881926DB013_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Viridian Space",
@@ -6529,7 +6550,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC26C0366_8000_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Divergent",
@@ -6590,7 +6611,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FG406_9700_HQ085926DG404_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Turion Space",
@@ -6651,7 +6672,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FE939_9700_HQ085926DF611_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Overland AI",
@@ -6712,7 +6733,69 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_W5170126CA020_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
+  },
+  {
+    "company": "Second Front Systems",
+    "totalGovValue": "$4M+",
+    "contractCount": 4,
+    "agencies": [
+      "General Services Administration",
+      "Department of Defense"
+    ],
+    "total": 4107000,
+    "buyers": [
+      {
+        "agency": "Federal Acquisition Service",
+        "department": "General Services Administration",
+        "total": 2658000,
+        "count": 3
+      },
+      {
+        "agency": "Department of the Air Force",
+        "department": "Department of Defense",
+        "total": 1449000,
+        "count": 1
+      }
+    ],
+    "signedAs": [
+      ""
+    ],
+    "largest": [
+      {
+        "amount": 1875000.0,
+        "signedAs": "",
+        "agency": "Federal Acquisition Service",
+        "description": "Atlas fulcrum task order 3",
+        "date": "2022-08-22",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_47QFCA22F0042_4732_47QFCA19D0007_4732"
+      },
+      {
+        "amount": 1449000.0,
+        "signedAs": "",
+        "agency": "Department of the Air Force",
+        "description": "Mortal mint task order",
+        "date": "2025-07-31",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA228025F0028_9700_FA873023DB001_9700"
+      },
+      {
+        "amount": 435000.0,
+        "signedAs": "",
+        "agency": "Federal Acquisition Service",
+        "description": "Atlas fulcrum TO4. This SBIR phase III award is derived from work completed under a competitively awarded SBIR phase i contract fa3002-19-p-a022.",
+        "date": "2023-07-21",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_47QFCA23F0037_4732_47QFCA19D0007_4732"
+      },
+      {
+        "amount": 348000.0,
+        "signedAs": "",
+        "agency": "Federal Acquisition Service",
+        "description": "Atlas fulcrum to 5. This SBIR phase III award is derived from work completed under a competitively awarded SBIR phase i contract fa3002-19-p-a022.",
+        "date": "2023-09-15",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_47QFCA23F0043_4732_47QFCA19D0007_4732"
+      }
+    ],
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Rhoman Aerospace",
@@ -6767,7 +6850,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA864925P0229_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Evolv Technology",
@@ -6829,7 +6912,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_33312726P00533548_3300_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Gravitics",
@@ -6897,7 +6980,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FG255_9700_HQ085926DG450_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Lunar Outpost",
@@ -6965,7 +7048,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FG269_9700_HQ085926DG451_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Red 6",
@@ -7033,7 +7116,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_N6833524C0227_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Windborne",
@@ -7094,7 +7177,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_N6833526C0221_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Vulcan Elements",
@@ -7155,7 +7238,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_W51AA126FA253_9700_W51AA126DA038_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Loft Orbital",
@@ -7217,7 +7300,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FG203_9700_HQ085926DG230_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Gallatin AI",
@@ -7278,7 +7361,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_W56ZLW26P0014_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Shift5",
@@ -7345,7 +7428,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FF065_9700_HQ085926DF845_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Odys Aviation",
@@ -7419,7 +7502,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC26C0285_8000_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Space Kinetic",
@@ -7486,7 +7569,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FE454_9700_HQ085926DF855_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Primordial Labs",
@@ -7547,7 +7630,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_W912CG26PA010_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Sandtable",
@@ -7594,7 +7677,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_W911QX26FA096_9700_W911QX26DA009_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Reditus Space",
@@ -7654,7 +7737,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FF141_9700_HQ085926DE060_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Saronic",
@@ -7713,7 +7796,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FE712_9700_HQ085926DF529_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Mach Industries",
@@ -7766,7 +7849,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FG017_9700_HQ085926DF991_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Apex Space",
@@ -7813,7 +7896,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA864924P0371_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Relativity Space",
@@ -7867,7 +7950,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_80KSC026C0002_8000_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "K2 Space",
@@ -7920,7 +8003,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FE535_9700_HQ085926DE857_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Hermeus",
@@ -7973,7 +8056,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FE328_9700_HQ085926DF266_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Auterion",
@@ -8033,7 +8116,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_W58RGZ26FA040_9700_W58RGZ26G0023_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Firehawk Defense",
@@ -8086,7 +8169,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FF948_9700_HQ085926DG093_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Reveal Technology",
@@ -8140,54 +8223,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_W911NF26CA044_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
-  },
-  {
-    "company": "Second Front Systems",
-    "totalGovValue": "$2M+",
-    "contractCount": 3,
-    "agencies": [
-      "General Services Administration"
-    ],
-    "total": 2658000,
-    "buyers": [
-      {
-        "agency": "Federal Acquisition Service",
-        "department": "General Services Administration",
-        "total": 2658000,
-        "count": 3
-      }
-    ],
-    "signedAs": [
-      ""
-    ],
-    "largest": [
-      {
-        "amount": 1875000.0,
-        "signedAs": "",
-        "agency": "Federal Acquisition Service",
-        "description": "Atlas fulcrum task order 3",
-        "date": "2022-08-22",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_47QFCA22F0042_4732_47QFCA19D0007_4732"
-      },
-      {
-        "amount": 435000.0,
-        "signedAs": "",
-        "agency": "Federal Acquisition Service",
-        "description": "Atlas fulcrum TO4. This SBIR phase III award is derived from work completed under a competitively awarded SBIR phase i contract fa3002-19-p-a022.",
-        "date": "2023-07-21",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_47QFCA23F0037_4732_47QFCA19D0007_4732"
-      },
-      {
-        "amount": 348000.0,
-        "signedAs": "",
-        "agency": "Federal Acquisition Service",
-        "description": "Atlas fulcrum to 5. This SBIR phase III award is derived from work completed under a competitively awarded SBIR phase i contract fa3002-19-p-a022.",
-        "date": "2023-09-15",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_47QFCA23F0043_4732_47QFCA19D0007_4732"
-      }
-    ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Long Wall",
@@ -8240,7 +8276,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FE929_9700_HQ085926DF788_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Orbital Composites",
@@ -8300,7 +8336,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_W912HZ26PA095_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Fortem Technologies",
@@ -8354,7 +8390,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_M0026426P0020_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Tenna Systems",
@@ -8407,7 +8443,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FG155_9700_HQ085926DG056_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Ouster",
@@ -8461,7 +8497,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_W912HZ26PA026_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Scout Space",
@@ -8514,7 +8550,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FE654_9700_HQ085926DF524_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Havoc AI",
@@ -8561,7 +8597,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_W5170126CA035_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Star Catcher",
@@ -8608,7 +8644,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA864926P0219_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Quindar",
@@ -8661,7 +8697,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FF546_9700_HQ085926DF436_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Danti",
@@ -8708,7 +8744,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA864926P0282_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Gambit",
@@ -8755,7 +8791,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA864926P0257_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "EraDrive",
@@ -8809,7 +8845,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA230426C0034_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Hylio",
@@ -8870,7 +8906,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_1232SA26P0287_12H2_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Near Earth Autonomy",
@@ -8929,7 +8965,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA812524P0092_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Noble Gas Systems",
@@ -8968,7 +9004,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_W912CH24C0040_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Elve",
@@ -9014,7 +9050,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_140D0426C0019_1406_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Orb Aerospace",
@@ -9059,7 +9095,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_N6833526C0045_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Auriga Space",
@@ -9104,7 +9140,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FF983_9700_HQ085926DF987_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Teradar",
@@ -9143,7 +9179,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_W5170126CA077_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Lux Aeterna",
@@ -9182,7 +9218,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA700026P0058_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Allen Control Systems",
@@ -9221,7 +9257,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_W912CH26FA363_9700_W912CH26DA086_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "General Matter",
@@ -9260,7 +9296,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_89243225FNE400179_8900_89243225DNE000027_8900"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "AstroForge",
@@ -9299,7 +9335,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC26C0416_8000_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Vast",
@@ -9338,7 +9374,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_80JSC026F0017_8000_80JSC026G0004_8000"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Machina Labs",
@@ -9377,7 +9413,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA857125P0060_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "SkySafe",
@@ -9423,7 +9459,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_692M1526P00111_6920_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Distributed Spectrum",
@@ -9462,7 +9498,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA238526PB010_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "AnySignal",
@@ -9501,7 +9537,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA881926CB001_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Astrolab",
@@ -9540,7 +9576,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_80MSFC27F0017_8000_80MSFC27D0006_8000"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "True Anomaly",
@@ -9585,7 +9621,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FF710_9700_HQ085926DF647_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Flock Safety",
@@ -9631,7 +9667,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_36C25025P1681_3600_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Nano Nuclear Energy",
@@ -9670,7 +9706,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA864926P0118_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Gecko Robotics",
@@ -9716,7 +9752,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_70Z08026CPBPL0033_7008_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Whisper Aero",
@@ -9762,7 +9798,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC25C0026_8000_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Fortastra",
@@ -9807,7 +9843,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FE120_9700_HQ085926DE129_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "GrayMatter Robotics",
@@ -9846,7 +9882,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA864925P0465_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Starcloud",
@@ -9885,7 +9921,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA230426C0025_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Hidden Level",
@@ -9930,7 +9966,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FG022_9700_HQ085926DG022_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Chariot Defense",
@@ -9969,7 +10005,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA864926P0102_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Pyka",
@@ -10008,7 +10044,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA487726F0289_9700_FA487726D0013_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Zeno Power",
@@ -10053,7 +10089,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FG380_9700_HQ085926DG472_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Sabanto",
@@ -10092,7 +10128,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA252124P0031_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Strider Technologies",
@@ -10137,7 +10173,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_W9128Z26CA009_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Biobot Analytics",
@@ -10183,7 +10219,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_11316026P0001OND_1100_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Reliable Robotics",
@@ -10222,7 +10258,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC25C0467_8000_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Scout AI",
@@ -10261,7 +10297,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_W5170126CA024_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Portal Space Systems",
@@ -10306,7 +10342,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FG012_9700_HQ085926DG020_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Performance Drone Works",
@@ -10345,7 +10381,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_W911S225FA246_9700_W911S225AA095_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Lyten",
@@ -10390,7 +10426,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_N0001424C1319_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Electra.aero",
@@ -10429,7 +10465,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC23CA094_8000_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "TurbineOne",
@@ -10474,7 +10510,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA864924P0610_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Integrate",
@@ -10519,52 +10555,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FF230_9700_HQ085926DE855_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
-  },
-  {
-    "company": "Perennial Autonomy",
-    "totalGovValue": "$3M+",
-    "contractCount": 2,
-    "agencies": [
-      "Department of Defense"
-    ],
-    "total": 3057750,
-    "buyers": [
-      {
-        "agency": "U.S. Special Operations Command",
-        "department": "Department of Defense",
-        "total": 1999750,
-        "count": 1
-      },
-      {
-        "agency": "Department of the Army",
-        "department": "Department of Defense",
-        "total": 1058000,
-        "count": 1
-      }
-    ],
-    "signedAs": [
-      ""
-    ],
-    "largest": [
-      {
-        "amount": 1999750.0,
-        "signedAs": "",
-        "agency": "U.S. Special Operations Command",
-        "description": "Perennial Autonomy bumblebee v2 and hornet v1",
-        "date": "2026-09-25",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_H9227826PE014_9700_-NONE-_-NONE-"
-      },
-      {
-        "amount": 1058000.0,
-        "signedAs": "",
-        "agency": "Department of the Army",
-        "description": "PM CCS purchasing of components for suads in support of hornet systems",
-        "date": "2026-09-30",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_W912CH26FA364_9700_W912CH26DA070_9700"
-      }
-    ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Anello Photonics",
@@ -10609,7 +10600,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_N6833525C0523_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Orbital Sidekick",
@@ -10648,7 +10639,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_80HQTR26F0003_8000_80HQTR26D0002_8000"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Bonsai Robotics",
@@ -10687,7 +10678,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_1232SA26P0273_12H2_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Argo Space",
@@ -10732,7 +10723,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FE346_9700_HQ085926DE991_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "TRL11",
@@ -10778,7 +10769,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA864925P0459_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Matter Intelligence",
@@ -10817,7 +10808,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA864926P0310_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Qunnect",
@@ -10863,7 +10854,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_1333ND26PNB770606_1341_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Sophia Space",
@@ -10909,7 +10900,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC26C0446_8000_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "SoloPulse",
@@ -10954,7 +10945,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_N0001426C1111_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Overwatch Imaging",
@@ -11000,7 +10991,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_70Z02326P71110002_7008_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Airloom",
@@ -11039,7 +11030,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA864926P0330_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "LambdaVision",
@@ -11078,7 +11069,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC24CA119_8000_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Merlin",
@@ -11123,7 +11114,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FE898_9700_HQ085926DE789_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "AscendArc",
@@ -11162,7 +11153,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA864924P1100_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Mesa Quantum",
@@ -11207,7 +11198,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA254124CB011_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "memQ",
@@ -11246,7 +11237,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC25C0252_8000_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Reach Power",
@@ -11291,7 +11282,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA864926P0364_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Adyton",
@@ -11336,7 +11327,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_SP470126P0024_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "BETA Technologies",
@@ -11381,7 +11372,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA930126FG040_9700_FA930426A5002_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "IperionX",
@@ -11420,7 +11411,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_W911QX25FA008_9700_W911QX25DA003_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Ozark Integrated Circuits",
@@ -11465,7 +11456,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ086024C7111_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Hydrosat",
@@ -11504,7 +11495,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_80HQTR26F0004_8000_80HQTR26D0003_8000"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Ursa Space Systems",
@@ -11535,7 +11526,38 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FF749_9700_HQ085926DF906_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
+  },
+  {
+    "company": "Resilience",
+    "totalGovValue": "$15M+",
+    "contractCount": 1,
+    "agencies": [
+      "Department of Health and Human Services"
+    ],
+    "total": 15062855,
+    "buyers": [
+      {
+        "agency": "National Institutes of Health",
+        "department": "Department of Health and Human Services",
+        "total": 15062855,
+        "count": 1
+      }
+    ],
+    "signedAs": [
+      "Resilience Government Services"
+    ],
+    "largest": [
+      {
+        "amount": 15062855.02,
+        "signedAs": "Resilience Government Services",
+        "agency": "National Institutes of Health",
+        "description": "To make an award under hhs-nih-niaid-baa2018",
+        "date": "2019-09-09",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_75N93019C00057_7529_-NONE-_-NONE-"
+      }
+    ],
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Critical Loop",
@@ -11566,7 +11588,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA864926P0132_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Farcast",
@@ -11597,7 +11619,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA864924P0975_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Enhanced Radar",
@@ -11628,7 +11650,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA864926P0117_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Sphinx Defense",
@@ -11659,7 +11681,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FF701_9700_HQ085926DE812_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Maybell Quantum",
@@ -11690,7 +11712,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA875122C0007_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Radical AI",
@@ -11721,7 +11743,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA864925P0232_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Monarch Quantum",
@@ -11752,7 +11774,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA875125P0021_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "EdgeRunner AI",
@@ -11783,7 +11805,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA701426P0009_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Phoenix Tailings",
@@ -11814,7 +11836,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA864926P0068_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Epirus",
@@ -11845,7 +11867,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FF407_9700_HQ085926DF198_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Andrenam",
@@ -11876,7 +11898,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_N6600126P6254_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Vannevar Labs",
@@ -11907,7 +11929,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA860425CB008_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Reflect Orbital",
@@ -11938,7 +11960,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA864925P0312_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Northwood Space",
@@ -11969,7 +11991,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA254126CB029_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Astro Mechanica",
@@ -12000,7 +12022,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA864925P0285_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Hadrian",
@@ -12031,7 +12053,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_W911RQ26CA011_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Rangeview",
@@ -12062,7 +12084,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA864925P0511_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Zipline",
@@ -12093,7 +12115,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_36C10X23P0086_3600_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Joby Aviation",
@@ -12124,7 +12146,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA228026F0020_9700_FA228024D0001_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Cerebras",
@@ -12155,7 +12177,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_89243325PFE000889_8900_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Galvanick",
@@ -12186,7 +12208,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FG018_9700_HQ085926DG000_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Aurelius Systems",
@@ -12217,7 +12239,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FF615_9700_HQ085926DE997_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Zeromark",
@@ -12248,7 +12270,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_W5170126CA046_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Albedo",
@@ -12279,7 +12301,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FG123_9700_HQ085926DG332_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Armada",
@@ -12310,7 +12332,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FF856_9700_HQ085926DG087_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Solugen",
@@ -12341,7 +12363,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_SP800026C0013_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Primer AI",
@@ -12372,7 +12394,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_15F06726F0001880_1549_15F06726D0000652_1549"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Theseus",
@@ -12403,7 +12425,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA480326P0029_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Mara",
@@ -12434,7 +12456,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA864926P0295_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Stoke Space",
@@ -12465,7 +12487,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FF780_9700_HQ085926DE799_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Longshot Space",
@@ -12496,7 +12518,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA930024C6008_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Proteus Space",
@@ -12527,7 +12549,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FE583_9700_HQ085926DF420_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Twelve",
@@ -12558,7 +12580,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA864926P0360_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "PsiQuantum",
@@ -12589,7 +12611,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA875025CB030_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Rigetti Computing",
@@ -12620,7 +12642,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA875025CB058_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "GITAI",
@@ -12651,7 +12673,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FF989_9700_HQ085926DG002_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Satellogic",
@@ -12682,7 +12704,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_80HQTR26FA080_8000_80HQTR24DA016_8000"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Pano AI",
@@ -12713,7 +12735,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA700026P0040_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Modern Intelligence",
@@ -12744,7 +12766,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA864922P0867_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Cresilon",
@@ -12775,7 +12797,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA864926P0035_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "FlyBy Robotics",
@@ -12806,7 +12828,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA864925P0302_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Hubble Network",
@@ -12837,7 +12859,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA882126CB002_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Elroy Air",
@@ -12868,7 +12890,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_W911QX26CA016_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Voyant Photonics",
@@ -12899,7 +12921,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_W5170126CA104_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Standard Bots",
@@ -12930,7 +12952,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_1333ND26PNB030180_1341_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Gallox Semiconductors",
@@ -12961,7 +12983,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA237726PB002_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Slip Robotics",
@@ -12992,7 +13014,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA822226CB001_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "BurnBot",
@@ -13023,7 +13045,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_12363N23C4024_12C2_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Roam Robotics",
@@ -13054,7 +13076,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA238525CB003_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Orbit Fab",
@@ -13085,7 +13107,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC26P0079_8000_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "MightyFly",
@@ -13116,7 +13138,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA864926P0298_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Strand Therapeutics",
@@ -13147,7 +13169,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA864925P0501_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "BRINC Drones",
@@ -13178,7 +13200,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_1333ND26PNB670141_1341_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Cambium",
@@ -13209,7 +13231,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_N0001426C1302_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "AIM Intelligent Machines",
@@ -13240,7 +13262,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA805125C0001_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "JetZero",
@@ -13271,7 +13293,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_80GRC025CA006_8000_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Compound Eye",
@@ -13302,7 +13324,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA864924P0413_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Noveon Magnetics",
@@ -13333,7 +13355,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_SP800026F0026_9700_SP800026D0010_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Code Metal",
@@ -13364,7 +13386,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA239125CB041_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Heaviside",
@@ -13395,7 +13417,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_W56KGY26FA026_9700_W56KGY26DA003_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Citra Space Corporation",
@@ -13426,7 +13448,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA230426C0026_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Voya Energy",
@@ -13457,7 +13479,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA864926P0254_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Orbital Operations",
@@ -13488,7 +13510,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA230426C0039_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "NODA AI",
@@ -13519,7 +13541,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FF753_9700_HQ085926DG099_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "DEFCON AI",
@@ -13550,7 +13572,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA460026C0008_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Ethos Space",
@@ -13581,7 +13603,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC25C0200_8000_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Shine Technologies",
@@ -13612,7 +13634,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HT940826PE040_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "SandboxAQ",
@@ -13643,7 +13665,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA873023PB005_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "TrustPoint",
@@ -13674,7 +13696,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA254125CB062_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "MATERIAL",
@@ -13705,7 +13727,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA864925P0466_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Ampaire",
@@ -13736,7 +13758,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC23CA184_8000_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Privateer",
@@ -13767,7 +13789,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA254125CB095_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Anthro Energy",
@@ -13798,7 +13820,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_W56KGU26CA022_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Swift Solar",
@@ -13829,7 +13851,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_W911NF25CA004_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Lucid Bots",
@@ -13860,7 +13882,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_19GT5026P0853_1900_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Beacon AI",
@@ -13891,7 +13913,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA864925P0260_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Swarmbotics AI",
@@ -13922,7 +13944,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_W5170126CA026_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Glimpse",
@@ -13953,7 +13975,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC26P0221_8000_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Kayhan Space",
@@ -13984,7 +14006,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_1332KP24P0048_1330_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Cognitive Space",
@@ -14015,7 +14037,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FF092_9700_HQ085926DF107_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Irradiant Technologies",
@@ -14046,7 +14068,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HR001126CE086_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Atalanta",
@@ -14077,7 +14099,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_31310026C0020_3100_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Fabri",
@@ -14108,7 +14130,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_SP470126P0041_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Kestrel",
@@ -14139,7 +14161,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_W913E526CA002_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Fenix Space",
@@ -14170,7 +14192,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FE683_9700_HQ085926DF191_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "PteroDynamics",
@@ -14201,7 +14223,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA864923P1143_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Easy Aerial",
@@ -14232,7 +14254,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_140D0427F1102_1406_140D0426A0013_1406"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "mPower Technology",
@@ -14263,7 +14285,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC25PB315_8000_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Eridan",
@@ -14294,7 +14316,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_1333ND26PNB770591_1341_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Remedy Scientific",
@@ -14325,7 +14347,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_W912HQ25C0081_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Oso Semiconductor",
@@ -14356,7 +14378,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA864926P0199_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Velo3D",
@@ -14387,7 +14409,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_80MSFC23CA012_8000_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "CisLunar Industries",
@@ -14418,7 +14440,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA254125CB053_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Opentrons",
@@ -14449,7 +14471,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_1333MF26P0136_1330_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Visby Medical",
@@ -14480,7 +14502,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_75A50121C00019_7505_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Ossium Health",
@@ -14511,7 +14533,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_75A50124C00032_7505_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Watchtower Labs",
@@ -14542,7 +14564,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA864926P0022_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Tagup",
@@ -14573,7 +14595,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_N6833525C0439_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Valkryn",
@@ -14604,7 +14626,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_W912CH26CA025_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "FORT Robotics",
@@ -14635,7 +14657,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_N6893625P5225_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Grid Aero",
@@ -14666,7 +14688,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA864926P0042_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Optivolt",
@@ -14697,7 +14719,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA864924P1047_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Lucidean",
@@ -14728,7 +14750,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_W56KGU25C0013_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Coreshell",
@@ -14759,7 +14781,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_W5170126CA088_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Wild West Systems",
@@ -14790,7 +14812,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_W912PF26PA022_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "SkyCool Systems",
@@ -14821,7 +14843,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_W912HQ25C0004_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Exyn Technologies",
@@ -14852,7 +14874,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC26P1119_8000_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Agni Semiconductor",
@@ -14883,7 +14905,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA239426CB009_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Unusual Machines",
@@ -14914,7 +14936,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA910126PB065_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Space Tango",
@@ -14945,7 +14967,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC25CA004_8000_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Xerion Advanced Battery",
@@ -14976,7 +14998,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_SP470122C0022_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Niron Magnetics",
@@ -15007,7 +15029,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_SP470126C0101_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Agile Space Industries",
@@ -15038,7 +15060,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_FA945325CX046_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Sceye",
@@ -15069,7 +15091,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FG275_9700_HQ085926DG452_9700"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "SEEQC",
@@ -15100,7 +15122,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_W911NF24C0093_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   },
   {
     "company": "Ecovative",
@@ -15131,6 +15153,6 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_W5170126CA070_9700_-NONE-_-NONE-"
       }
     ],
-    "lastUpdated": "2026-12-30"
+    "lastUpdated": "2026-12-31"
   }
 ]

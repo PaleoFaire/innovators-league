@@ -57,11 +57,23 @@ function initAllValuations() {
     sector.add(new Option(name, name));
   });
 
-  function render() {
+  function chosen() {
     var q = search.value.trim().toLowerCase();
-    var rows = all.filter(function(r) {
+    return all.filter(function(r) {
       return (!q || r.company.name.toLowerCase().indexOf(q) !== -1) && (kind.value === 'all' || r.kind === kind.value) && (sector.value === 'all' || r.company.sector === sector.value);
     });
+  }
+  // The ten most valuable of the list as filtered, as a chart to take away (charts.js). Listed companies only when asked for.
+  ROSChart.offer(document.getElementById('val-all-share'), function() {
+    var listed = kind.value === 'listed', top = chosen().filter(function(r) { return listed || r.kind !== 'listed'; }).slice(0, 10);
+    return { id: 'most-valuable', kind: 'bars', show: 'usd', source: listed ? 'share prices from Yahoo Finance' : 'ROS database, from company releases and the press', asOf: LAST_UPDATED,
+      title: ROSChart.theTen(top) + 'most valuable ' + (listed ? 'listed ' : 'private ') + (sector.value === 'all' ? 'frontier' : sector.value) + ' companies', sub: listed ? 'Market value' : 'Value at the latest price we know of',
+      rows: top.map(function(r) { return { label: r.company.name, value: r.worth, note: [VALUE_KINDS[r.kind], r.from].filter(Boolean).join(', ') }; }), head: ['Company', 'Value, US dollars', 'Where the price comes from'] };
+  });
+
+  function render() {
+    var rows = chosen();
+    document.getElementById('val-all-share').hidden = !rows.some(function(r) { return kind.value === 'listed' || r.kind !== 'listed'; });
     count.textContent = rows.length === all.length ? all.length + ' companies' : rows.length + ' of ' + all.length + ' companies';
     body.innerHTML = rows.slice(0, shown).map(function(r) {
       var c = r.company, from = escapeHtml(r.from || VALUE_KINDS[r.kind] || '');

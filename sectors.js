@@ -18,7 +18,7 @@
     document.title = name + ' companies · ROS Innovators League';
     $('sx-title').textContent = name;
     $('sx-line').textContent = SECTORS[name].description;
-    $('sx-all').hidden = true;
+    $('sx-all').hidden = $('sx-line-share').hidden = true;
     $('sx-one').hidden = false;
     Directory.start({ title: name + ' companies', view: 'market', sectors: [name], keep: 'sector=' + slugOf(name) });
   }
@@ -53,7 +53,19 @@
             (show(sector[key]) || '<span class="sx-none">none</span>') + '<u style="width:' + Math.round(100 * sector[key] / most[key]) + '%"></u></td>').join('') +
           '<td class="sx-big">' + sector.big.map(row => '<a href="company.html?slug=' + encodeURIComponent(row.slug) + '">' + html(row.name) + '</a>').join(', ') + '</td></tr>').join('') + '</tbody></table>';
     }
-    $('sx-all').addEventListener('click', e => { const button = e.target.closest('[data-by]'); if (button) { by = button.dataset.by; draw(); } });
+    // The column the table is sorted by, as a chart to take away (charts.js).
+    const SAID = { companies: ['has the most companies', 'Companies in the database'], raised: ['has raised the most money', 'Money raised by private companies, all years'],
+      year: ['raised the most in the last 12 months', 'Money raised by private companies in 12 months'], roles: ['has the most open jobs', 'Open roles on the companies\u2019 own job boards'],
+      contracts: ['has the most federal contracts', 'Money committed on contracts active in the past 12 months'] };
+    const shown = () => (SAID[by] ? by : 'companies'), ranked = key => list.slice().sort((a, b) => b[key] - a[key]).filter(sector => sector[key]), leader = key => ranked(key)[0].name + ' ' + SAID[key][0];
+    ROSChart.offer($('sx-share'), () => {
+      const key = shown(), order = ranked(key);
+      return { id: 'sectors-' + key, kind: 'bars', show: key === 'companies' || key === 'roles' ? 'count' : 'usd', point: 'first', title: leader(key), sub: SAID[key][1], source: 'ROS database', asOf: LAST_UPDATED,
+        rows: order.slice(0, 12).map(sector => ({ label: sector.name, value: sector[key] })),
+        head: ['Sector', 'Companies', 'Raised privately, US dollars', 'Raised in 12 months, US dollars', 'Open roles', 'Federal contracts, US dollars'], table: order.map(s => [s.name, s.companies, Math.round(s.raised), Math.round(s.year), s.roles, Math.round(s.contracts)]) };
+    });
+    $('sx-all').addEventListener('click', e => { const button = e.target.closest('[data-by]'); if (button) { by = button.dataset.by; draw(); $('sx-first').textContent = leader(shown()); } });
     draw();
+    $('sx-first').textContent = leader(shown());
   }
 })();

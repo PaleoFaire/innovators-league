@@ -162,7 +162,8 @@ thead .dir-c-raised { width: 6.5%; } thead .dir-c-value { width: 8%; } thead .di
   .dir-chip { font-size: 14px; }
   .dir-line { flex-wrap: wrap; gap: var(--space-3); }
   .dir-totals { flex-basis: 100%; }
-  .dir-sort { flex: 1; }
+  .dir-sort { flex: 1 1 100%; }
+  .dir-line .rc-share { margin-left: auto; }
   .dir-sort select { width: 100%; }
   .dir-cards { grid-template-columns: 1fr; }
 

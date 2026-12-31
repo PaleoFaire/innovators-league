@@ -230,7 +230,9 @@
 
     const total = readMoney(company.totalRaised);
     const listed = rounds.reduce((sum, round) => sum + dollarsIn(round.amount), 0);
+    const sized = rounds.filter(round => dollarsIn(round.amount) && round.date).reverse(), drawn = sized.length > 2 && typeof ROSChart !== 'undefined';
     container.innerHTML = `
+      ${drawn ? '<div class="funding-chart"></div>' : ''}
       <div class="funding-timeline">
         ${rounds.map(round => `
           <div class="funding-round">
@@ -252,6 +254,15 @@
       </div>
       ${total ? `<p style="margin:12px 0 0; font-size:13px; color:var(--text-muted);">Total raised: <strong style="color:var(--text);">${escapeHtml(company.totalRaised)}</strong>${listed < total.usd * 0.95 ? ', including earlier rounds not listed here' : ''}</p>` : ''}
     `;
+    if (drawn) drawRounds(company, sized);
+  }
+
+  // Its rounds, oldest first, as a chart with a Share button (charts.js).
+  function drawRounds(company, sized) {
+    const money = sized.map(round => dollarsIn(round.amount)), sum = money.reduce((a, b) => a + b, 0), most = Math.max(...money), month = round => dayFrom(round.date).toLocaleDateString('en-US', { month: 'short' });
+    ROSChart.mount(document.querySelector('#funding-history .funding-chart'), { id: 'funding', kind: 'columns', show: 'usd', height: 190, bare: true, point: row => row.value === most, title: company.name + ' raised ' + ROSChart.usd(sum) + ' in ' + sized.length + ' rounds', sub: 'Money raised in each round we list',
+      source: 'company releases and SEC filings, in the ROS database', asOf: LAST_UPDATED, rows: sized.map((round, i) => ({ label: month(round), year: round.date.slice(0, 4), long: round.name + ', ' + formatDate(round.date), value: money[i], note: round.valuation ? 'Valued at ' + round.valuation : '' })),
+      head: ['Round', 'US dollars', 'Note'], table: sized.map((round, i) => [round.name + ', ' + round.date, money[i], round.valuation ? 'Valued at ' + round.valuation : '']) });
   }
 
   // The rounds we list for a company, newest first. Until 29 Dec 2026 the card above read fields the
@@ -1216,7 +1227,7 @@
           toggleBookmark(company.name);
           const nowSaved = isBookmarked(company.name);
           saveBtn.classList.toggle('saved', nowSaved);
-          saveBtn.innerHTML = nowSaved ? '<span class="btn-icon">★</span> Saved' : '<span class="btn-icon">☆</span> Save to Watchlist';
+          saveBtn.innerHTML = nowSaved ? '<span class="btn-icon">★</span> Saved' : '<span class="btn-icon">☆</span> Save';
         }
       });
     }
@@ -1230,21 +1241,21 @@
           navigator.clipboard.writeText(url).then(() => {
             shareBtn.innerHTML = '<span class="btn-icon">✓</span> Copied!';
             setTimeout(() => {
-              shareBtn.innerHTML = '<span class="btn-icon">↗</span> Share Profile';
+              shareBtn.innerHTML = '<span class="btn-icon">↗</span> Copy link';
             }, 2000);
           });
         }
       });
     }
 
-    // Upvote button — community ranking signal. Hidden until votes.js and
-    // the Supabase migration are live.
+    // Upvote button: hidden until the vote counts have been read once, so it never shows while the service is off.
     const upvoteBtn = document.getElementById('btn-upvote');
     if (upvoteBtn) {
       if (typeof TILVotes === 'undefined') {
         upvoteBtn.style.display = 'none';
       } else {
         function refreshUpvote() {
+          upvoteBtn.hidden = !TILVotes.isReady();
           const count = TILVotes.getCount(company.name);
           const voted = TILVotes.hasVoted(company.name);
           const countEl = document.getElementById('btn-upvote-count');
@@ -1270,7 +1281,7 @@
     // Share on X button
     const shareXBtn = document.getElementById('btn-share-x');
     if (shareXBtn) {
-      var shareText = 'Check out ' + company.name + ' on The ROS Innovators League — the Bloomberg Terminal for frontier tech.';
+      var shareText = company.name + ' in the ROS database: who founded it, who backs it and who buys from it.';
       var shareUrl = window.location.href;
       var twitterUrl = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(shareText) + '&url=' + encodeURIComponent(shareUrl);
       shareXBtn.href = twitterUrl;

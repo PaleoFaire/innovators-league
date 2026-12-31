@@ -46,11 +46,12 @@
       '<td class="wide">' + (r.results ? formatDateAbsolute(r.results) : '') + '</td></tr>';
   }
 
+  const chosen = () => { const q = state.q.trim().toLowerCase(); return rows.filter(r => (!state.sector || r.sector === state.sector) && (!q || (r.name + ' ' + r.ticker).toLowerCase().includes(q))); };
   function draw() {
-    const q = state.q.trim().toLowerCase();
-    const list = rows.filter(r => (!state.sector || r.sector === state.sector) && (!q || (r.name + ' ' + r.ticker).toLowerCase().includes(q))).sort(ORDER[state.sort]), shown = all ? list : list.slice(0, FIRST);
+    const list = chosen().sort(ORDER[state.sort]), shown = all ? list : list.slice(0, FIRST);
     $('listed-body').innerHTML = shown.map(line).join('') || '<tr><td colspan="8">No listed company matches.</td></tr>';
     $('listed-count').textContent = count(list.length) + (list.length === 1 ? ' company' : ' companies');
+    $('listed-share').hidden = !list.length;
     $('listed-more').hidden = list.length <= shown.length;
     $('listed-more').textContent = 'Show all ' + count(list.length);
     document.querySelectorAll('#listed [data-sort]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.sort === state.sort)));
@@ -64,18 +65,31 @@
   const go = change => { Object.assign(state, change); all = false; draw(); };
 
   // Each sector as a group: the middle company says more than an average one giant can move.
+  const market = (typeof STOCK_STATS !== 'undefined' && STOCK_STATS.sp500 || {}).thisYear;
+  const groups = () => sectors.map(name => {
+    const group = rows.filter(r => r.sector === name), full = group.filter(r => number(r.year)).sort((a, b) => b.year - a.year);
+    return { name: name, n: group.length, full: full, mid: middle(full.map(r => r.year)), value: group.reduce((sum, r) => sum + r.value, 0) };
+  }).filter(g => g.full.length > 2).sort((a, b) => b.mid - a.mid);
   function drawSectors() {
-    const market = (typeof STOCK_STATS !== 'undefined' && STOCK_STATS.sp500 || {}).thisYear;
-    $('sector-body').innerHTML = sectors.map(name => {
-      const group = rows.filter(r => r.sector === name), full = group.filter(r => number(r.year)).sort((a, b) => b.year - a.year);
-      return { name: name, n: group.length, full: full, mid: middle(full.map(r => r.year)), value: group.reduce((sum, r) => sum + r.value, 0) };
-    }).filter(g => g.full.length > 2).sort((a, b) => b.mid - a.mid).map(g =>
+    $('sector-body').innerHTML = groups().map(g =>
       '<tr><th scope="row"><button type="button" class="plain" data-sector="' + html(g.name) + '">' + html(g.name) + '</button></th><td class="num">' + g.n + '</td><td class="num">' + usd(g.value) + '</td><td class="num' + tone(g.mid) + '">' + percent(g.mid) + '</td>' +
       '<td class="num">' + g.full.filter(r => r.year > 0).length + ' of ' + g.full.length + '</td><td class="wide">' + html(g.full[0].name) + ' <span>' + percent(g.full[0].year) + '</span></td><td class="wide">' + html(g.full[g.full.length - 1].name) + ' <span>' + percent(g.full[g.full.length - 1].year) + '</span></td></tr>').join('') +
       (number(market) ? '<tr class="is-market"><th scope="row">S&amp;P 500</th><td></td><td></td><td class="num' + tone(market) + '">' + percent(market) + '</td><td></td><td class="wide"></td><td class="wide"></td></tr>' : '');
   }
 
   const year = rows.filter(r => number(r.year)), closes = rows.map(r => r.s.priceDate).sort();
+  // The table as sorted and filtered, and the sectors, as charts to take away (charts.js).
+  const PRICES = { source: 'Yahoo Finance, last close', asOf: closes[closes.length >> 1] };
+  ROSChart.offer($('listed-share'), () => {
+    const key = state.sort === 'year' || state.sort === 'day' ? state.sort : 'value', of = r => (key === 'year' ? move(r) : key === 'day' ? r.day : r.value), top = chosen().filter(r => number(of(r)) && of(r)).sort(ORDER[key]).slice(0, 10), who = 'listed ' + (state.sector ? state.sector : 'frontier') + ' companies';
+    return { id: 'listed-' + key, kind: 'bars', show: key === 'value' ? 'usd' : percent, ...PRICES, title: ROSChart.theTen(top) + (key === 'value' ? 'most valuable ' + who : who + ' that rose most ' + (key === 'year' ? 'this year' : 'in a day')), sub: key === 'value' ? 'Market value' : key === 'year' ? 'Change in share price since 1 January, or since listing' : 'Change in share price at the last close',
+      rows: top.map(r => ({ label: r.name, value: of(r), note: r.ticker + ', ' + r.sector })), head: ['Company', key === 'value' ? 'Market value, US dollars' : 'Change, percent', 'Ticker and sector'] };
+  });
+  ROSChart.offer($('sector-share'), () => {
+    const list = groups(), ahead = list.filter(g => g.mid > (market || 0)).length, rows = list.map(g => ({ label: g.name, value: Math.round(g.mid * 10) / 10, note: g.full.length + ' companies. Best: ' + g.full[0].name + ', ' + percent(g.full[0].year), point: false }));
+    if (number(market)) rows.push({ label: 'S&P 500', value: Math.round(market * 10) / 10, note: '', point: true });
+    return { id: 'listed-sectors', kind: 'bars', show: percent, ...PRICES, title: (ahead ? ahead + ' of ' + list.length + ' frontier sectors' : 'No frontier sector') + ' beat the S&P 500 this year', sub: 'Share price change this year of the middle company in each sector', rows: rows.sort((a, b) => b.value - a.value), head: ['Sector', 'Change of the middle company, percent', 'Note'] };
+  });
   $('listed-date').textContent = 'Prices are the last close, ' + formatDateAbsolute(closes[closes.length >> 1]) + ', from Yahoo Finance.';
   $('listed-stats').innerHTML = '<li><b>' + count(rows.length) + '</b> listed companies</li><li><b>' + usd(rows.reduce((sum, r) => sum + r.value, 0)) + '</b> in all</li><li><b>' + percent(middle(year.map(r => r.year))) + '</b> the middle company this year</li><li><b>' + rows.filter(r => number(r.since) && !number(r.year)).length + '</b> began trading this year</li>';
   $('listed-sector').innerHTML = '<option value="">Any sector</option>' + sectors.map(name => '<option>' + html(name) + '</option>').join('');

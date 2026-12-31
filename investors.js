@@ -50,6 +50,7 @@
     const list = chosen(), shown = all ? list : list.slice(0, FIRST);
     $('inv-body').innerHTML = shown.map(line).join('') || '<tr><td colspan="6">No investor matches. <button type="button" class="link-btn" data-clear>Clear the search</button></td></tr>';
     $('inv-count').textContent = count(list.length) + (list.length === 1 ? ' investor' : ' investors');
+    $('inv-share').hidden = !list.length;
     $('inv-more').hidden = list.length <= shown.length;
     $('inv-more').textContent = 'Show all ' + count(list.length);
     $('inv-n').textContent = state.sector ? 'In ' + state.sector : 'Companies here';
@@ -100,6 +101,13 @@
       if (sort) go({ sort: sort.dataset.sort });
       else if (only) go({ only: state.only.includes(only.dataset.only) ? state.only.filter(key => key !== only.dataset.only) : state.only.concat(only.dataset.only) });
       else if (event.target.closest('[data-clear]')) go({ q: '', sector: '', only: [] });
+    });
+    // The first ten of the table as filtered, as a chart to take away (charts.js).
+    ROSChart.offer($('inv-share'), () => {
+      const byRounds = state.sort === 'led', top = chosen().sort(ORDER[byRounds ? 'led' : 'companies']).slice(0, 10), of = f => (byRounds ? roundsOf(f).length : inSector(f));
+      return { id: byRounds ? 'investors-led' : 'investors', kind: 'bars', show: 'count', source: 'ROS database, from company releases', asOf: LAST_UPDATED,
+        title: ROSChart.theTen(top) + 'investors ' + (byRounds ? 'that led the most rounds in 12 months' : 'backing the most ' + (state.sector || 'frontier') + ' companies'), sub: byRounds ? 'Rounds led, companies in the database' : 'Companies in the database they have backed',
+        rows: top.filter(of).map(f => ({ label: f.name, value: of(f), note: f.known.length ? 'Such as ' + f.known.join(', ') : '' })), head: ['Investor', byRounds ? 'Rounds led' : 'Companies', 'Such as'] };
     });
     draw();
     drawTogether();
