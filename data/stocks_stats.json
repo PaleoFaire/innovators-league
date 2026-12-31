@@ -1,191 +1,191 @@
 {
-  "totalMarketCap": "$8.58T",
+  "totalMarketCap": "$8.46T",
   "companiesTracked": 110,
   "sectorPerformance": {
     "Drones & Autonomous": {
-      "gainers": 3,
-      "losers": 7,
-      "avg_change": -0.73,
+      "gainers": 2,
+      "losers": 8,
+      "avg_change": -4.15,
       "count": 10
     },
     "Space & Aerospace": {
-      "gainers": 11,
-      "losers": 14,
-      "avg_change": 1.03,
+      "gainers": 7,
+      "losers": 18,
+      "avg_change": -0.93,
       "count": 25
     },
     "Nuclear Energy": {
-      "gainers": 5,
-      "losers": 5,
-      "avg_change": 0.87,
+      "gainers": 3,
+      "losers": 7,
+      "avg_change": -1.25,
       "count": 10
     },
     "AI & Software": {
       "gainers": 1,
       "losers": 0,
-      "avg_change": 0.83,
+      "avg_change": 2.11,
       "count": 1
     },
     "Climate & Energy": {
-      "gainers": 7,
-      "losers": 6,
-      "avg_change": -0.85,
+      "gainers": 4,
+      "losers": 9,
+      "avg_change": -1.71,
       "count": 13
     },
     "Chips & Semiconductors": {
-      "gainers": 1,
-      "losers": 7,
-      "avg_change": -2.85,
+      "gainers": 0,
+      "losers": 8,
+      "avg_change": -2.09,
       "count": 8
     },
     "Robotics & Manufacturing": {
-      "gainers": 3,
-      "losers": 2,
-      "avg_change": 1.07,
+      "gainers": 4,
+      "losers": 1,
+      "avg_change": -0.24,
       "count": 5
     },
     "Biotech & Health": {
-      "gainers": 4,
-      "losers": 7,
-      "avg_change": -1.41,
+      "gainers": 2,
+      "losers": 9,
+      "avg_change": -2.44,
       "count": 11
     },
     "Quantum Computing": {
       "gainers": 4,
       "losers": 6,
-      "avg_change": -0.37,
+      "avg_change": -0.28,
       "count": 10
     },
     "Transportation": {
       "gainers": 2,
       "losers": 2,
-      "avg_change": 21.96,
+      "avg_change": 1.84,
       "count": 4
     },
     "Defense & Security": {
-      "gainers": 5,
-      "losers": 7,
-      "avg_change": -1.34,
+      "gainers": 3,
+      "losers": 9,
+      "avg_change": -2.12,
       "count": 12
     },
     "Housing & Construction": {
-      "gainers": 1,
-      "losers": 0,
-      "avg_change": 46.73,
+      "gainers": 0,
+      "losers": 1,
+      "avg_change": -13.49,
       "count": 1
     }
   },
   "topGainers": [
     [
+      "NWCL",
+      "Newcleo",
+      18.21
+    ],
+    [
+      "H2O.F",
+      "Enapter",
+      9.01
+    ],
+    [
+      "6232.T",
+      "ACSL",
+      7.86
+    ],
+    [
       "ENRD",
       "Einride",
-      90.48
+      7.6
     ],
     [
-      "BXBL",
-      "Boxabl",
-      46.73
-    ],
-    [
-      "QSPC",
-      "Quantum Space",
-      20.36
-    ],
-    [
-      "VELO",
-      "Velo3D",
-      11.09
-    ],
-    [
-      "TE",
-      "T1 Energy (formerly FREYR Battery)",
-      10.75
+      "FRNM",
+      "Freenome",
+      6.05
     ]
   ],
   "topLosers": [
     [
+      "ARBE",
+      "Arbe Robotics",
+      -9.58
+    ],
+    [
       "AGLT",
       "Agility Robotics",
-      -7.25
+      -9.59
     ],
     [
-      "ABAT",
-      "American Battery Technology Company",
-      -7.38
+      "IAM",
+      "Iambic Therapeutics",
+      -12.32
     ],
     [
-      "ENVX",
-      "Enovix",
-      -10.53
-    ],
-    [
-      "NTH",
-      "Nth Cycle",
-      -12.54
+      "BXBL",
+      "Boxabl",
+      -13.49
     ],
     [
       "XTND",
       "Xtend",
-      -14.19
+      -14.62
     ]
   ],
-  "lastUpdated": "2026-12-30 08:17:38",
+  "lastUpdated": "2026-12-31 02:29:58",
   "sp500": {
-    "priceDate": "2026-12-29",
-    "thisYear": 8.0,
-    "oneYear": 7.2,
+    "priceDate": "2026-12-30",
+    "thisYear": 7.1,
+    "oneYear": 7.1,
     "weeks": [
-      6896.0,
+      6846.0,
       6921.0,
-      6927.0,
-      6913.0,
-      6969.0,
-      6798.0,
-      6833.0,
-      6910.0,
-      6879.0,
-      6740.0,
-      6632.0,
-      6506.0,
-      6369.0,
-      6612.0,
-      6886.0,
-      7109.0,
-      7174.0,
-      7201.0,
-      7413.0,
-      7403.0,
-      7519.0,
-      7610.0,
-      7387.0,
-      7511.0,
-      7358.0,
+      6944.0,
+      6916.0,
+      6939.0,
+      6932.0,
+      6836.0,
+      6838.0,
+      6882.0,
+      6796.0,
+      6699.0,
+      6581.0,
+      6344.0,
+      6617.0,
+      6967.0,
+      7064.0,
+      7139.0,
+      7259.0,
+      7401.0,
+      7354.0,
+      7520.0,
+      7554.0,
+      7267.0,
+      7420.0,
+      7357.0,
       7483.0,
-      7544.0,
-      7534.0,
-      7408.0,
-      7438.0,
-      7710.0,
-      7799.0,
-      7641.0,
-      7731.0,
-      7748.0,
-      7657.0,
-      7650.0,
-      7743.0,
-      7723.0,
-      7812.0,
-      7659.0,
-      7624.0,
-      7580.0,
-      7377.0,
-      7562.0,
-      6910.0,
-      7345.0,
-      7223.0,
-      6985.0,
-      7349.0,
-      7393.0
+      7575.0,
+      7458.0,
+      7412.0,
+      7490.0,
+      7758.0,
+      7786.0,
+      7674.0,
+      7712.0,
+      7719.0,
+      7620.0,
+      7765.0,
+      7684.0,
+      7774.0,
+      7807.0,
+      7691.0,
+      7677.0,
+      7541.0,
+      7550.0,
+      7417.0,
+      7237.0,
+      7404.0,
+      7257.0,
+      6893.0,
+      7318.0,
+      7331.0
     ]
   }
 }

@@ -9840,6 +9840,20 @@
   ]
  },
  {
+  "company": "DNA Script",
+  "checked": "2026-12-31",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.dnascript.com/careers/"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
+  "candidates": []
+ },
+ {
   "company": "Daimon Robotics",
   "checked": "2026-12-30",
   "site": {
@@ -18052,6 +18066,48 @@
   "candidates": []
  },
  {
+  "company": "Joby Aviation",
+  "checked": "2026-12-31",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://www.jobyaviation.com/careers",
+    "https://ir.jobyaviation.com/",
+    "https://shop.jobyaviation.com/",
+    "https://www.jobyaviation.com/electric-skies"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 5
+  },
+  "candidates": [
+   {
+    "platform": "icims",
+    "slug": "careers-jobyaviation",
+    "confidence": "rejected",
+    "how": "link",
+    "evidence": "https://www.jobyaviation.com/careers",
+    "jobs_seen": 0,
+    "org": "",
+    "reason": "board not found"
+   },
+   {
+    "platform": "workable",
+    "slug": "joby",
+    "confidence": "rejected",
+    "how": "name-slug",
+    "evidence": "workable:joby",
+    "jobs_seen": 0,
+    "org": "joby",
+    "reason": "empty board, no own-site evidence; HELD: board only says 'joby'; no link to the company's website",
+    "employer": "joby",
+    "employer_site": "",
+    "held": "board only says 'joby'; no link to the company's website",
+    "suspect": false
+   }
+  ]
+ },
+ {
   "company": "K2 Space",
   "checked": "2026-12-03",
   "site": {
@@ -25489,6 +25545,20 @@
  {
   "company": "OBSIDIA Semiconductor",
   "checked": "2026-09-25",
+  "candidates": []
+ },
+ {
+  "company": "OBSIDIA Semiconductors",
+  "checked": "2026-12-31",
+  "site": {
+   "reachable": true,
+   "careers_pages": [
+    "https://obsidiasemi.com/careers"
+   ],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 2
+  },
   "candidates": []
  },
  {
@@ -36586,7 +36656,14 @@
  },
  {
   "company": "Tobe Energy",
-  "checked": "2026-09-25",
+  "checked": "2026-12-31",
+  "site": {
+   "reachable": true,
+   "careers_pages": [],
+   "jsonld": false,
+   "unsupported": [],
+   "pages_scanned": 1
+  },
   "candidates": []
  },
  {
