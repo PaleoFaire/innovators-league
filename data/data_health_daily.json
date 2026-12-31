@@ -1,16 +1,16 @@
 {
   "workflow": "daily-data-sync",
-  "generated_at": "2026-09-29T12:38:06.681738+00:00",
+  "generated_at": "2026-12-31T14:29:42.838182+00:00",
   "steps": {
     "sec_filings": "success",
     "gov_contracts": "success",
     "news": "success",
-    "merge_commit": "failure"
+    "merge_commit": "success"
   },
   "summary": {
     "total": 4,
-    "succeeded": 3,
-    "failed": 1,
+    "succeeded": 4,
+    "failed": 0,
     "skipped": 0
   }
 }
