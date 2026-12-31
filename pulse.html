@@ -28,8 +28,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20261230d">
-    <link rel="stylesheet" href="pulse-page.css?v=20261230b">
+    <link rel="stylesheet" href="styles.css?v=20261231a">
+    <link rel="stylesheet" href="charts.css?v=20261231a">
+    <link rel="stylesheet" href="pulse-page.css?v=20261231a">
     <script src="config.js?v=20261015"></script>
     <script src="analytics.js?v=20261230d"></script>
     <link rel="stylesheet" href="css/_tokens.css?v=20260501" />
@@ -218,95 +219,101 @@
     <script src="nav.js?v=20261230e" defer></script>
     <nav class="page-tabs" aria-label="Research lab"><div><a href="lab.html">Research lab</a><a href="giants.html">Giants and newcomers</a><a href="pulse.html" aria-current="page">Build-Out Pulse</a><a href="research.html">Ask for research</a></div></nav>
 
-    <main class="container" id="pulse-page">
-        <section class="section" id="pulse-hero">
-            <div class="container">
-                <div class="section-header">
-                    <p class="section-eyebrow">THE BUILD-OUT PULSE · <span id="pulse-month">—</span> · <span class="pulse-badge">SHADOW / BETA</span></p>
-                    <h2 id="pulse-headline">—</h2>
-                    <p id="pulse-sub">A monthly diffusion index of the private US hard-tech cohort. 50 is neutral; above 50 more companies are expanding than contracting.</p>
+    <main class="page" id="pulse-page">
+        <header class="page-top">
+            <h1>Build-Out Pulse</h1>
+            <p>Are America’s private hard-tech companies still growing? Each month we compare the jobs on their own job boards with the month before.</p>
+            <ul class="page-stats" id="pulse-stats"></ul>
+            <p class="page-note" id="pulse-note"></p>
+        </header>
+
+        <section class="pulse-charts" aria-label="Charts">
+            <div id="pulse-growth"></div>
+            <div id="pulse-breadth"></div>
+            <div id="pulse-net"></div>
+            <div id="pulse-mix"></div>
+        </section>
+
+        <section class="block" id="by-sector">
+            <h2>By sector</h2>
+            <p>How many companies in each sector are adding jobs, how many are cutting, and what they want people for.</p>
+            <div id="pulse-sectors"></div>
+        </section>
+
+        <section class="block pulse-pair" id="movers">
+            <div>
+                <h2>Growing fastest this month</h2>
+                <p>Companies that had at least five open jobs last month.</p>
+                <div id="pulse-up"></div>
+            </div>
+            <div>
+                <h2>Hiring a factory boss</h2>
+                <p>These companies posted a senior job this month running a factory, a plant or its buildings. It can mean a new factory is coming.</p>
+                <div id="pulse-bosses"></div>
+            </div>
+        </section>
+
+        <section class="block" id="signals">
+            <h2>What changed this week</h2>
+            <p>Read from public job boards, each change shown once. Check with the company before you act on it.</p>
+            <div id="pulse-week"></div>
+        </section>
+
+        <section class="block" id="labor">
+            <h2>What they can’t hire, and what it pays</h2>
+            <p>Days open and pay are for the middle job of each kind. Days open come from boards that show when a job was first posted. Pay is the middle of the range on postings that print one, most of them in California, Colorado, New York and Washington.</p>
+            <div class="pulse-pair">
+                <div id="pulse-kinds"></div>
+                <div id="pulse-pay-states"></div>
+                <div id="pulse-hard"></div>
+                <div id="pulse-paid"></div>
+            </div>
+        </section>
+
+        <section class="block" id="places">
+            <h2>Where the jobs are</h2>
+            <p>New places are counted only at companies we already followed twelve weeks ago, so a company we have just added never looks like growth.</p>
+            <div class="pulse-pair">
+                <div id="pulse-states"></div>
+                <div id="pulse-towns"></div>
+                <div id="pulse-new-towns"></div>
+            </div>
+        </section>
+
+        <section class="block" id="scores">
+            <h2>Top 25 by momentum</h2>
+            <p>Out of 100: 40 points for how fast its openings are growing against the others, 25 for a recent round, 20 for a recent federal award and 15 for a milestone we confirmed this month.</p>
+            <div id="pulse-scores"></div>
+        </section>
+
+        <section class="block" id="next">
+            <h2>What may come next</h2>
+            <p>Read from job boards and funding records. Each list is a hint, not a forecast.</p>
+            <div class="pulse-pair">
+                <div>
+                    <h3>Looks ready to build</h3>
+                    <p>Senior factory jobs open, and more openings than last month.</p>
+                    <div id="pulse-build"></div>
                 </div>
-                <div id="pulse-tiles" class="pulse-tiles"></div>
-            </div>
-        </section>
-
-        <section class="section" id="pulse-history">
-            <div class="container">
-                <div class="section-header"><p class="section-eyebrow">THE SERIES</p><h2>Hiring diffusion, month by month</h2><p>Constant panel: only companies with a job-board count in both the current and the prior month. Up = +10% or +3 open roles; down = the reverse.</p></div>
-                <div id="pulse-chart-diffusion" class="pulse-chart"></div>
-                <div class="pulse-two">
-                    <div><h3>Open roles on the panel</h3><div id="pulse-chart-roles" class="pulse-chart small"></div></div>
-                    <div><h3>Atoms vs bits — what the cohort is hiring</h3><div id="pulse-chart-ab" class="pulse-chart small"></div></div>
+                <div>
+                    <h3>Growing with no new round in a year</h3>
+                    <p>Openings up 30% or more in three months.</p>
+                    <div id="pulse-raise"></div>
+                    <p class="data-note" id="pulse-stress"></p>
                 </div>
             </div>
+            <p class="data-note" id="pulse-study"></p>
         </section>
 
-        <section class="section" id="pulse-buckets">
-            <div class="container">
-                <div class="section-header"><p class="section-eyebrow">BY BUCKET</p><h2>Where the expansion is</h2><p>A bucket is marked <em>insufficient</em> until its panel reaches 20 companies. Coverage is being expanded; the number is printed, not hidden.</p></div>
-                <div id="pulse-bucket-table"></div>
-            </div>
+        <section class="block" id="funds">
+            <h2>How the funds’ companies are hiring</h2>
+            <p>Funds with at least five companies we can compare.</p>
+            <div id="pulse-funds"></div>
         </section>
 
-        <section class="section" id="pulse-movers">
-            <div class="container">
-                <div class="section-header"><p class="section-eyebrow">THE MOVERS</p><h2>Ten companies expanding fastest this month</h2><p>Companies with at least five open roles last month, ranked by the change. Followed by the "factory coming" flags: a senior manufacturing, plant or facilities role posted this month.</p></div>
-                <div class="pulse-two"><div id="pulse-movers-up"></div><div id="pulse-flags"></div></div>
-            </div>
-        </section>
-
-        <section class="section" id="pulse-states">
-            <div class="container">
-                <div class="section-header"><p class="section-eyebrow">WHERE THE JOBS ARE</p><h2>Open roles by state</h2></div>
-                <div id="pulse-state-table"></div>
-            </div>
-        </section>
-
-        <section class="section" id="pulse-scores">
-            <div class="container">
-                <div class="section-header"><p class="section-eyebrow">COMPANY PULSE SCORES</p><h2>Top 25 by momentum</h2><p>0–100: hiring momentum percentile (40), capital recency (25), federal-award recency (20), a confirmed Ladder milestone this month (15).</p></div>
-                <div id="pulse-score-table"></div>
-            </div>
-        </section>
-
-
-
-        <section class="section" id="pulse-signals">
-            <div class="container">
-                <div class="section-header"><p class="section-eyebrow">THIS WEEK'S SIGNALS · <span id="sig-week">—</span></p><h2>What changed, company by company</h2><p>Events derived from public job boards, fired once each: production turns (the mix of postings shifting to the factory floor), first manufacturing hires, new locations, senior manufacturing hires, surges and pullbacks. Verify before acting.</p></div>
-                <div id="pulse-signals-table"></div>
-            </div>
-        </section>
-
-        <section class="section" id="pulse-labour">
-            <div class="container">
-                <div class="section-header"><p class="section-eyebrow">THE LABOUR BOTTLENECK</p><h2>What the build-out can't hire — and what it pays</h2><p>Posting age from the platforms that expose original posting dates; pay ranges from postings that publish them. The roles that stay open longest are the constraint.</p></div>
-                <div class="pulse-two"><div id="pulse-labour-table"></div><div id="pulse-wages-table"></div></div>
-            </div>
-        </section>
-
-        <section class="section" id="pulse-metros">
-            <div class="container">
-                <div class="section-header"><p class="section-eyebrow">WHERE THE BUILD-OUT IS HIRING</p><h2>Postings by metro</h2><p>City-level: the physical economy has an address. "New this quarter" is judged on companies we were already tracking twelve weeks ago, so coverage growth never counts as expansion.</p></div>
-                <div class="pulse-two"><div id="pulse-metro-table"></div></div>
-            </div>
-        </section>
-
-        <section class="section" id="pulse-intel">
-            <div class="container">
-                <div class="section-header"><p class="section-eyebrow">THE PAID LAYER · PREVIEW</p><h2>What the signals say is about to happen</h2><p>Names in this section are for paying tiers; during the shadow period they are shown here for review. Every list is a signal, not a verdict — confirm before you act on it.</p></div>
-                <div class="pulse-two"><div id="pulse-about-build"></div><div id="pulse-about-raise"></div></div>
-                <div style="margin-top:28px" id="pulse-portfolio"></div>
-                <div class="pulse-two" style="margin-top:28px"><div id="pulse-study"></div><div id="pulse-exposure"></div></div>
-            </div>
-        </section>
-
-        <section class="section" id="pulse-method">
-            <div class="container">
-                <div class="section-header"><p class="section-eyebrow">METHOD</p><h2>How the number is made</h2></div>
-                <div id="pulse-method-box" class="pulse-method"></div>
-                <p style="margin-top:16px;font-size:12px;color:rgba(255,255,255,0.5);">Download: <a href="data/pulse/pulse_history.csv" style="color:var(--accent);">pulse_history.csv</a> · <a href="data/pulse/pulse_buckets.csv" style="color:var(--accent);">pulse_buckets.csv</a> · <a href="data/pulse/README-METHOD.md" style="color:var(--accent);">method</a>. Free to cite with attribution. Commercial reuse needs a licence.</p>
-            </div>
+        <section class="block" id="method">
+            <h2>How we count</h2>
+            <div class="data-note pulse-method" id="pulse-method"></div>
         </section>
     </main>
 
@@ -330,8 +337,9 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="utils.js?v=20261230d"></script>
     <script src="auth.js?v=20260501"></script>
-    <script src="data/pulse_auto.js?v=20260926"></script>
-    <script src="pulse.js?v=20261230b"></script>
+    <script src="data/pulse_auto.js?v=20261231a"></script>
+    <script src="charts.js?v=20261231a"></script>
+    <script src="pulse.js?v=20261231a"></script>
     <script src="cookie-consent.js?v=20261230d"></script>
 </body>
 </html>

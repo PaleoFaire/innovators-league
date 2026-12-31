@@ -21,7 +21,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20261230d">
+    <link rel="stylesheet" href="styles.css?v=20261231a">
+    <link rel="stylesheet" href="charts.css?v=20261231a">
     <link rel="stylesheet" href="css/_tokens.css?v=20260501">
 </head>
 <body>
@@ -213,6 +214,7 @@
             <ul class="page-stats" id="rounds-stats"></ul>
         </header>
 
+        <div class="chart-line"><p id="months-title"></p><button type="button" class="rc-share" id="months-share">Share chart</button></div>
         <section class="month-bars" id="rounds-months" role="group" aria-label="Money announced each month. Press a month to see its rounds."></section>
 
         <section id="rounds" aria-label="Every round">
@@ -222,6 +224,7 @@
                 <select id="rounds-stage" aria-label="Stage"></select>
                 <button type="button" id="rounds-clear" hidden>Clear</button>
                 <span id="rounds-count" role="status"></span>
+                <button type="button" class="rc-share" id="rounds-share">Share top 10</button>
             </div>
             <div class="data-wrap"><table class="data-table rounds-table">
                 <thead><tr>
@@ -265,9 +268,10 @@
     </div></footer>
 
     <script src="utils.js?v=20261230d"></script>
-    <script src="data/rounds_auto.js?v=20261230d"></script>
+    <script src="data/rounds_auto.js?v=20261231a"></script>
     <script src="regions-core.js?v=20261230d"></script>
-    <script src="rounds.js?v=20261230d"></script>
+    <script src="charts.js?v=20261231a"></script>
+    <script src="rounds.js?v=20261231a"></script>
     <script src="cookie-consent.js?v=20261230d"></script>
 </body>
 </html>

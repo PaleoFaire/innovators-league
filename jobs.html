@@ -27,7 +27,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20261230d">
+    <link rel="stylesheet" href="styles.css?v=20261231a">
+    <link rel="stylesheet" href="charts.css?v=20261231a">
     <link rel="stylesheet" href="place-map.css?v=20261230d">
     <link rel="stylesheet" href="jobs-page.css?v=20261230d">
     <link rel="stylesheet" href="records.css?v=20261230b">
@@ -372,7 +373,7 @@
         <section class="section" id="hiring-most">
             <div class="container">
                 <div class="section-header">
-                    <h2>Who is hiring most</h2>
+                    <div class="chart-line"><h2>Who is hiring most</h2><button type="button" class="rc-share" id="hiring-share">Share top 10</button></div>
                     <p>Each role is counted once, however many times it is posted.</p>
                 </div>
                 <div class="leaderboard-table-wrap">
@@ -388,7 +389,7 @@
         <section class="section" id="sector-hiring">
             <div class="container">
                 <div class="section-header">
-                    <h2>Open roles by sector</h2>
+                    <div class="chart-line"><h2>Open roles by sector</h2><button type="button" class="rc-share" id="sector-share">Share chart</button></div>
                     <p>Press a sector to see the companies in it that are hiring.</p>
                 </div>
                 <div class="leaderboard-table-wrap">
@@ -404,7 +405,7 @@
         <section class="section" id="founders">
             <div class="container">
                 <div class="section-header">
-                    <h2>Where founders worked before</h2>
+                    <div class="chart-line"><h2>Where founders worked before</h2><button type="button" class="rc-share" id="founders-share">Share chart</button></div>
                     <p>Counted from the founder line of each company’s record, so a founder whose past we don’t have on record is missed.</p>
                 </div>
                 <div class="leaderboard-table-wrap">
@@ -455,13 +456,14 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="utils.js?v=20261230d"></script>
     <script src="auth.js?v=20260501"></script>
-    <script src="data.js?v=20261230e"></script>
+    <script src="data.js?v=20261231a"></script>
     <script src="data/jobs_enriched.js?v=20261230d"></script>
     <script src="jobs.js?v=20261230d"></script>
     <script src="records.js?v=20261230d"></script>
     <script src="data/founders_from.js?v=20261230d"></script>
     <script src="place-map.js?v=20261230d"></script>
-    <script src="talent.js?v=20261230d"></script>
+    <script src="charts.js?v=20261231a"></script>
+    <script src="talent.js?v=20261231a"></script>
     <script src="cookie-consent.js?v=20261230d"></script>
 </body>
 </html>

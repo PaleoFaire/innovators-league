@@ -66,6 +66,7 @@ jobs:
             data/gov_contracts_raw.json
             data/gov_contracts_aggregated.json
             data/gov_contracts_auto.js
+            data/gov_quarters.json
             data/sbir_awards_auto.json
           retention-days: 7
 
@@ -169,6 +170,11 @@ jobs:
         run: python scripts/fetch_launches.py
         continue-on-error: true
 
+      # Factory building (Census), new drugs (FDA) and US launches, for the front page's last answer.
+      - name: National figures (data/national_figures.json)
+        run: python scripts/fetch_national_figures.py
+        continue-on-error: true
+
       - name: Calculate funding tracker summaries
         run: python scripts/calc_funding_tracker.py
 
@@ -239,6 +245,11 @@ jobs:
       # the wire: a failure leaves yesterday's counts in place.
       - name: Build nav counts (data/nav_counts.json)
         run: node scripts/build_nav_counts.js || echo "::warning::nav counts build failed"
+
+      # The four answers and "Coming up" on the front page (index.html). Reads what the steps above wrote.
+      # An answer whose file is missing is left out; fewer than two and yesterday's page stays.
+      - name: Build the front page (data/front_page.js)
+        run: node scripts/build_front_page.js || echo "::warning::front page build failed"
 
       # Who's Building It (imagined.html): ideas from science fiction and the
       # companies working on them. Re-matches companies against today's data.js
@@ -370,9 +381,10 @@ jobs:
 
       - name: Commit health file
         run: |
-          git pull --rebase origin main || true
+          # Commit first: a pull refuses to start over a changed file.
           git add data/data_health_daily.json
           git diff --staged --quiet || git commit -m "🩺 Daily sync health summary $(date +%Y-%m-%d)"
-          git push || true
+          git pull --rebase -X theirs origin main || git rebase --abort || true
+          git push || echo "::warning::the health file was not saved"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

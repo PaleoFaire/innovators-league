@@ -59,6 +59,10 @@ def load_snapshots():
     return snaps
 
 
+# Firms the site does not list (the same three as INVESTORS_NOT_LISTED in investor-graph.js).
+NOT_LISTED = {"Engine Ventures", "AlleyCorp", "Reservoir"}
+
+
 def diffusion(pairs):
     """pairs: list of (prev, now) role counts → (diffusion, up, down, n)"""
     up = down = 0
@@ -103,6 +107,8 @@ def main():
     p = DATA / "vc_portfolio_snapshots.json"
     if p.exists():
         for key, fund in json.load(open(p)).get("funds", {}).items():
+            if fund.get("name", key) in NOT_LISTED:
+                continue
             matched = set()
             for h in fund.get("holdings") or []:
                 if not isinstance(h, dict):

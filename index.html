@@ -28,7 +28,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20261230d">
+    <link rel="stylesheet" href="styles.css?v=20261231a">
+    <link rel="stylesheet" href="charts.css?v=20261231a">
     <script src="config.js?v=20261015"></script>
     <script src="analytics.js?v=20261230d"></script>
     <link rel="stylesheet" href="css/_tokens.css?v=20260501" />
@@ -277,7 +278,15 @@
         </div>
     </header>
 
-    <!-- 2 · Today — the signals ticker, what changed, this week's movers -->
+    <!-- 2 · Four answers (home.js draws them from data/front_page.js) -->
+    <section class="answers" id="answers" aria-labelledby="answers-title" hidden>
+        <div class="container">
+            <div class="answers-head"><h2 id="answers-title">Four questions, answered every day</h2><span id="answers-read"></span></div>
+            <div class="answers-grid" id="answers-grid"></div>
+        </div>
+    </section>
+
+    <!-- 3 · Today — the signals ticker, what changed, and what is coming up -->
     <section class="today" id="today" aria-label="Today">
         <div class="news-ticker-bar" id="news-ticker">
             <div class="ticker-label">SIGNALS</div>
@@ -294,12 +303,16 @@
                     <h3>What changed</h3>
                     <div id="today-wire"></div>
                 </div>
+                <div class="today-col" id="today-ahead" hidden>
+                    <h3>Coming up</h3>
+                    <div id="today-dates"></div>
+                </div>
             </div>
             <div class="today-foot" id="today-foot"></div>
         </div>
     </section>
 
-    <!-- 3 · Three doors -->
+    <!-- 4 · Three doors -->
     <section class="doors" id="doors" aria-label="Where to start">
         <div class="container doors-grid">
             <a class="door door--company" href="companies.html" data-track="door" data-door="find-company">
@@ -326,7 +339,7 @@
         </div>
     </section>
 
-    <!-- 4 · The Innovators League 30 — the signature (markup unchanged; app.js renders it) -->
+    <!-- 5 · The Innovators League 30 — the signature (markup unchanged; app.js renders it) -->
 <section class="innovator50-section" id="innovator50">
         <div class="container">
             <div class="innovator50-hero">
@@ -555,11 +568,11 @@
     <script src="utils.js?v=20261230d"></script>
     <script src="auth.js?v=20260501"></script>
     <script src="votes.js?v=20260501"></script>
-    <script src="data.js?v=20261230e"></script>
+    <script src="data.js?v=20261231a"></script>
     <script src="data/news_signals_auto.js?v=20260501"></script>
     <script src="data/stocks_auto.js?v=20261230d"></script>
     <script src="data/sec_filings_auto.js?v=20261230b"></script>
-    <script src="data/gov_contracts_auto.js?v=20261230b"></script>
+    <script src="data/gov_contracts_auto.js?v=20261231a"></script>
     <script src="data/federal_grants_auto.js?v=20261230b"></script>
     <script src="data/federal_register_auto.js?v=20261230b"></script>
     <script src="data/field_notes_auto.js?v=20261230b"></script>
@@ -568,9 +581,11 @@
     <script src="data/changelog_auto.js?v=20261230b"></script>
     <!-- Open roles per company, as the jobs board read them (used by the company pop-up) -->
     <script src="data/jobs_company_index.js?v=20261230d"></script>
-    <script src="data/wire_auto.js?v=20261230d"></script>
+    <script src="data/wire_auto.js?v=20261231a"></script>
     <script src="app.js?v=20261230f"></script>
-    <script src="home.js?v=20261015"></script>
+    <script src="data/front_page.js?v=20261231a"></script>
+    <script src="charts.js?v=20261231a"></script>
+    <script src="home.js?v=20261231a"></script>
     <script src="cookie-consent.js?v=20261230d"></script>
 </body>
 </html>

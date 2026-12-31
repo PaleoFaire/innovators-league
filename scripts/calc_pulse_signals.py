@@ -41,7 +41,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from calc_pulse import (DATA, OUT, load_companies, in_universe, capital_events, parse_jobs_js,  # noqa: E402
-                        clean_jobs, parse_state, US_STATES, sh, reading_changes, reading_changed)
+                        clean_jobs, parse_state, places_named, state_in, US_STATES, sh, reading_changes, reading_changed)
 from pulse_taxonomy import classify, is_senior_manufacturing  # noqa: E402
 
 SIG = OUT / "signals"; SIG.mkdir(exist_ok=True)
@@ -82,22 +82,20 @@ KNOWN_CITY_STATE = {
 }
 
 
+NO_TOWN = re.compile(r"^(remote|hybrid|on-?site|multiple|various|anywhere|united states|usa?$|us\b)", re.I)
+
+
 def city_of(location):
-    if not location:
-        return None
-    loc = location.split("|")[0].strip()
-    parts = [p.strip() for p in loc.split(",")]
-    if not parts or not parts[0]:
-        return None
-    city = re.sub(r"\s+", " ", parts[0]).strip()
-    if city.lower() in ("remote", "united states", "usa", "us", "united states of america"):
-        return None
-    st = parse_state(loc)
-    if not st or st == "REMOTE":
-        st = KNOWN_CITY_STATE.get(city.lower())
-    if city.lower() == "new york city":
-        city = "New York"
-    return f"{city}, {st}" if st else city
+    """The first town a posting names, with its own state."""
+    for place in places_named(location):
+        city = re.sub(r"\s+", " ", place.split(",")[0]).strip()
+        if not city or NO_TOWN.match(city):
+            continue
+        st = state_in(place) or KNOWN_CITY_STATE.get(city.lower())
+        if city.lower() == "new york city":
+            city = "New York"
+        return f"{city}, {st}" if st else city
+    return None
 
 
 def per_company(jobs, companies):

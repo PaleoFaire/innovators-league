@@ -5,9 +5,9 @@
    "company": "Rangeview",
    "bucket": "Manufacturing & Materials",
    "roles_prev": 7,
-   "roles_now": 20,
-   "change": 13,
-   "change_pct": 185.7
+   "roles_now": 21,
+   "change": 14,
+   "change_pct": 200.0
   },
   {
    "company": "Overview Energy",
@@ -53,9 +53,9 @@
    "company": "LeoLabs",
    "bucket": "Space & Aerospace",
    "roles_prev": 22,
-   "roles_now": 42,
-   "change": 20,
-   "change_pct": 90.9
+   "roles_now": 41,
+   "change": 19,
+   "change_pct": 86.4
   },
   {
    "company": "Critical Energy",
@@ -77,9 +77,9 @@
    "company": "Outrider",
    "bucket": "Autonomy & Robotics",
    "roles_prev": 9,
-   "roles_now": 16,
-   "change": 7,
-   "change_pct": 77.8
+   "roles_now": 15,
+   "change": 6,
+   "change_pct": 66.7
   }
  ],
  "down": [
@@ -116,12 +116,12 @@
    "change_pct": -83.3
   },
   {
-   "company": "Riven Systems",
-   "bucket": "Manufacturing & Materials",
-   "roles_prev": 8,
-   "roles_now": 2,
-   "change": -6,
-   "change_pct": -75.0
+   "company": "Atomic Machines",
+   "bucket": "Chips & Quantum",
+   "roles_prev": 36,
+   "roles_now": 8,
+   "change": -28,
+   "change_pct": -77.8
   }
  ],
  "factory_flags": [

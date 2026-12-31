@@ -1,25 +1,42 @@
 {
  "month": "2026-12",
- "generated": "2026-12-29",
+ "generated": "2026-12-31",
  "portfolio_pulse": [
   {
    "fund": "Pax Ventures",
    "key": "Pax Ventures",
    "tracked_in_lane": 15,
    "on_hiring_panel": 10,
-   "diffusion": 70.0,
+   "diffusion": 75.0,
    "up": 6,
-   "down": 2,
-   "roles_now": 403,
+   "down": 1,
+   "roles_now": 410,
    "roles_prev": 386,
-   "atoms_bits": 4.41,
+   "atoms_bits": 4.5,
    "raised_last_3m": 2,
    "factory_flags": []
   },
   {
+   "fund": "Prime Movers Lab",
+   "key": "Prime Movers Lab",
+   "tracked_in_lane": 13,
+   "on_hiring_panel": 9,
+   "diffusion": 72.2,
+   "up": 5,
+   "down": 1,
+   "roles_now": 569,
+   "roles_prev": 523,
+   "atoms_bits": 4.75,
+   "raised_last_3m": 1,
+   "factory_flags": [
+    "Boom Supersonic",
+    "Figure AI"
+   ]
+  },
+  {
    "fund": "Seraphim Space",
    "key": "Seraphim Space",
-   "tracked_in_lane": 13,
+   "tracked_in_lane": 12,
    "on_hiring_panel": 5,
    "diffusion": 70.0,
    "up": 2,
@@ -27,20 +44,36 @@
    "roles_now": 69,
    "roles_prev": 60,
    "atoms_bits": 8.8,
-   "raised_last_3m": 1,
+   "raised_last_3m": 2,
    "factory_flags": []
+  },
+  {
+   "fund": "Lowercarbon Capital",
+   "key": "Lowercarbon",
+   "tracked_in_lane": 38,
+   "on_hiring_panel": 22,
+   "diffusion": 65.9,
+   "up": 10,
+   "down": 3,
+   "roles_now": 781,
+   "roles_prev": 735,
+   "atoms_bits": 6.47,
+   "raised_last_3m": 2,
+   "factory_flags": [
+    "Antora Energy"
+   ]
   },
   {
    "fund": "8VC",
    "key": "8VC",
    "tracked_in_lane": 27,
    "on_hiring_panel": 18,
-   "diffusion": 66.7,
-   "up": 9,
+   "diffusion": 63.9,
+   "up": 8,
    "down": 3,
-   "roles_now": 3853,
+   "roles_now": 3848,
    "roles_prev": 3740,
-   "atoms_bits": 3.11,
+   "atoms_bits": 3.13,
    "raised_last_3m": 5,
    "factory_flags": [
     "Anduril Industries",
@@ -50,55 +83,36 @@
    ]
   },
   {
-   "fund": "Prime Movers Lab",
-   "key": "Prime Movers Lab",
-   "tracked_in_lane": 14,
-   "on_hiring_panel": 10,
-   "diffusion": 65.0,
-   "up": 5,
-   "down": 2,
-   "roles_now": 620,
-   "roles_prev": 579,
-   "atoms_bits": 4.8,
-   "raised_last_3m": 1,
-   "factory_flags": [
-    "Boom Supersonic",
-    "Figure AI"
-   ]
-  },
-  {
-   "fund": "Lowercarbon Capital",
-   "key": "Lowercarbon",
-   "tracked_in_lane": 38,
-   "on_hiring_panel": 22,
-   "diffusion": 63.6,
-   "up": 9,
-   "down": 3,
-   "roles_now": 781,
-   "roles_prev": 735,
-   "atoms_bits": 6.43,
-   "raised_last_3m": 1,
-   "factory_flags": [
-    "Antora Energy"
-   ]
-  },
-  {
    "fund": "Andreessen Horowitz",
    "key": "a16z",
    "tracked_in_lane": 53,
-   "on_hiring_panel": 34,
-   "diffusion": 57.4,
-   "up": 16,
-   "down": 11,
-   "roles_now": 5060,
-   "roles_prev": 5099,
-   "atoms_bits": 2.67,
-   "raised_last_3m": 11,
+   "on_hiring_panel": 33,
+   "diffusion": 57.6,
+   "up": 15,
+   "down": 10,
+   "roles_now": 5054,
+   "roles_prev": 5097,
+   "atoms_bits": 2.68,
+   "raised_last_3m": 12,
    "factory_flags": [
     "Anduril Industries",
     "Hadrian",
     "Skydio"
    ]
+  },
+  {
+   "fund": "Gigascale Capital",
+   "key": "Gigascale",
+   "tracked_in_lane": 12,
+   "on_hiring_panel": 7,
+   "diffusion": 57.1,
+   "up": 3,
+   "down": 2,
+   "roles_now": 520,
+   "roles_prev": 558,
+   "atoms_bits": 12.83,
+   "raised_last_3m": 3,
+   "factory_flags": []
   },
   {
    "fund": "Riot Ventures",
@@ -108,44 +122,26 @@
    "diffusion": 55.0,
    "up": 3,
    "down": 2,
-   "roles_now": 340,
+   "roles_now": 336,
    "roles_prev": 290,
-   "atoms_bits": 6.34,
+   "atoms_bits": 6.29,
    "raised_last_3m": 3,
    "factory_flags": [
     "Valar Atomics"
    ]
   },
   {
-   "fund": "Lux Capital",
-   "key": "Lux",
-   "tracked_in_lane": 24,
-   "on_hiring_panel": 19,
-   "diffusion": 50.0,
-   "up": 5,
-   "down": 5,
-   "roles_now": 3948,
-   "roles_prev": 4001,
-   "atoms_bits": 3.86,
-   "raised_last_3m": 2,
-   "factory_flags": [
-    "Anduril Industries",
-    "Hadrian",
-    "Relativity Space"
-   ]
-  },
-  {
    "fund": "8090 Industries",
    "key": "8090 Industries",
-   "tracked_in_lane": 22,
+   "tracked_in_lane": 23,
    "on_hiring_panel": 18,
    "diffusion": 50.0,
    "up": 6,
    "down": 6,
-   "roles_now": 484,
+   "roles_now": 491,
    "roles_prev": 492,
-   "atoms_bits": 4.97,
-   "raised_last_3m": 5,
+   "atoms_bits": 4.87,
+   "raised_last_3m": 7,
    "factory_flags": []
   },
   {
@@ -156,10 +152,10 @@
    "diffusion": 50.0,
    "up": 5,
    "down": 5,
-   "roles_now": 577,
+   "roles_now": 575,
    "roles_prev": 589,
-   "atoms_bits": 4.17,
-   "raised_last_3m": 2,
+   "atoms_bits": 4.23,
+   "raised_last_3m": 3,
    "factory_flags": []
   },
   {
@@ -170,28 +166,14 @@
    "diffusion": 50.0,
    "up": 3,
    "down": 3,
-   "roles_now": 3396,
+   "roles_now": 3398,
    "roles_prev": 3379,
-   "atoms_bits": 3.67,
+   "atoms_bits": 3.68,
    "raised_last_3m": 0,
    "factory_flags": [
     "Anduril Industries",
     "Hadrian"
    ]
-  },
-  {
-   "fund": "Gigascale Capital",
-   "key": "Gigascale",
-   "tracked_in_lane": 12,
-   "on_hiring_panel": 7,
-   "diffusion": 50.0,
-   "up": 2,
-   "down": 2,
-   "roles_now": 520,
-   "roles_prev": 558,
-   "atoms_bits": 12.87,
-   "raised_last_3m": 1,
-   "factory_flags": []
   },
   {
    "fund": "Decisive Point",
@@ -201,10 +183,10 @@
    "diffusion": 50.0,
    "up": 3,
    "down": 3,
-   "roles_now": 118,
+   "roles_now": 117,
    "roles_prev": 120,
-   "atoms_bits": 3.0,
-   "raised_last_3m": 0,
+   "atoms_bits": 3.14,
+   "raised_last_3m": 3,
    "factory_flags": []
   },
   {
@@ -215,27 +197,28 @@
    "diffusion": 50.0,
    "up": 2,
    "down": 2,
-   "roles_now": 337,
+   "roles_now": 335,
    "roles_prev": 314,
-   "atoms_bits": 2.94,
-   "raised_last_3m": 0,
+   "atoms_bits": 3.0,
+   "raised_last_3m": 2,
    "factory_flags": []
   },
   {
-   "fund": "AlleyCorp",
-   "key": "AlleyCorp",
-   "tracked_in_lane": 8,
-   "on_hiring_panel": 5,
-   "diffusion": 50.0,
-   "up": 2,
-   "down": 2,
-   "roles_now": 206,
-   "roles_prev": 183,
-   "atoms_bits": 6.17,
-   "raised_last_3m": 0,
+   "fund": "Lux Capital",
+   "key": "Lux",
+   "tracked_in_lane": 25,
+   "on_hiring_panel": 19,
+   "diffusion": 47.4,
+   "up": 4,
+   "down": 5,
+   "roles_now": 3946,
+   "roles_prev": 4001,
+   "atoms_bits": 3.86,
+   "raised_last_3m": 4,
    "factory_flags": [
-    "Portal Space Systems",
-    "Valar Atomics"
+    "Anduril Industries",
+    "Hadrian",
+    "Relativity Space"
    ]
   },
   {
@@ -246,10 +229,10 @@
    "diffusion": 44.2,
    "up": 8,
    "down": 11,
-   "roles_now": 4112,
+   "roles_now": 4103,
    "roles_prev": 4040,
-   "atoms_bits": 3.3,
-   "raised_last_3m": 6,
+   "atoms_bits": 3.32,
+   "raised_last_3m": 10,
    "factory_flags": [
     "Anduril Industries",
     "Hadrian"
@@ -263,10 +246,10 @@
    "diffusion": 42.9,
    "up": 2,
    "down": 3,
-   "roles_now": 704,
+   "roles_now": 701,
    "roles_prev": 771,
-   "atoms_bits": 3.11,
-   "raised_last_3m": 0,
+   "atoms_bits": 3.05,
+   "raised_last_3m": 3,
    "factory_flags": [
     "Relativity Space",
     "Skydio"
@@ -280,10 +263,10 @@
    "diffusion": 41.7,
    "up": 2,
    "down": 3,
-   "roles_now": 3191,
+   "roles_now": 3182,
    "roles_prev": 3211,
-   "atoms_bits": 3.29,
-   "raised_last_3m": 1,
+   "atoms_bits": 3.3,
+   "raised_last_3m": 2,
    "factory_flags": [
     "Anduril Industries"
    ]
@@ -298,22 +281,22 @@
    "down": 4,
    "roles_now": 319,
    "roles_prev": 341,
-   "atoms_bits": 4.81,
-   "raised_last_3m": 2,
+   "atoms_bits": 4.95,
+   "raised_last_3m": 6,
    "factory_flags": []
   },
   {
    "fund": "Khosla Ventures",
    "key": "KV",
-   "tracked_in_lane": 44,
+   "tracked_in_lane": 50,
    "on_hiring_panel": 21,
-   "diffusion": 35.7,
+   "diffusion": 38.1,
    "up": 5,
-   "down": 11,
-   "roles_now": 1087,
+   "down": 10,
+   "roles_now": 1089,
    "roles_prev": 1119,
-   "atoms_bits": 3.37,
-   "raised_last_3m": 5,
+   "atoms_bits": 3.43,
+   "raised_last_3m": 12,
    "factory_flags": []
   },
   {
@@ -324,24 +307,24 @@
    "diffusion": 35.7,
    "up": 1,
    "down": 3,
-   "roles_now": 495,
+   "roles_now": 492,
    "roles_prev": 551,
-   "atoms_bits": 3.15,
-   "raised_last_3m": 1,
+   "atoms_bits": 3.11,
+   "raised_last_3m": 2,
    "factory_flags": []
   },
   {
    "fund": "Eclipse Ventures",
    "key": "Eclipse",
-   "tracked_in_lane": 31,
+   "tracked_in_lane": 32,
    "on_hiring_panel": 21,
    "diffusion": 31.0,
    "up": 4,
    "down": 12,
-   "roles_now": 1056,
+   "roles_now": 1045,
    "roles_prev": 1158,
-   "atoms_bits": 2.61,
-   "raised_last_3m": 8,
+   "atoms_bits": 2.53,
+   "raised_last_3m": 10,
    "factory_flags": [
     "Ursa Major Technologies"
    ]
@@ -349,38 +332,11 @@
  ],
  "about_to_raise": [
   {
-   "company": "Odin Dynamics",
-   "bucket": "Autonomy & Robotics",
-   "roles_3m_ago": 5,
-   "roles_now": 21,
-   "growth_pct": 320.0,
-   "last_capital_event": null,
-   "senior_mfg_hire": false
-  },
-  {
    "company": "Union",
    "bucket": "Defence",
    "roles_3m_ago": 9,
    "roles_now": 22,
    "growth_pct": 144.4,
-   "last_capital_event": null,
-   "senior_mfg_hire": false
-  },
-  {
-   "company": "Star Catcher",
-   "bucket": "Space & Aerospace",
-   "roles_3m_ago": 20,
-   "roles_now": 46,
-   "growth_pct": 130.0,
-   "last_capital_event": null,
-   "senior_mfg_hire": true
-  },
-  {
-   "company": "Critical Energy",
-   "bucket": "Power & Grid",
-   "roles_3m_ago": 5,
-   "roles_now": 11,
-   "growth_pct": 120.0,
    "last_capital_event": null,
    "senior_mfg_hire": false
   },
@@ -403,24 +359,6 @@
    "senior_mfg_hire": true
   },
   {
-   "company": "Whisper Aero",
-   "bucket": "Space & Aerospace",
-   "roles_3m_ago": 7,
-   "roles_now": 14,
-   "growth_pct": 100.0,
-   "last_capital_event": null,
-   "senior_mfg_hire": false
-  },
-  {
-   "company": "Integrate",
-   "bucket": "Defence",
-   "roles_3m_ago": 5,
-   "roles_now": 10,
-   "growth_pct": 100.0,
-   "last_capital_event": null,
-   "senior_mfg_hire": false
-  },
-  {
    "company": "Lumotive",
    "bucket": "Chips & Quantum",
    "roles_3m_ago": 7,
@@ -439,13 +377,13 @@
    "senior_mfg_hire": false
   },
   {
-   "company": "Xcimer Energy",
-   "bucket": "Nuclear",
-   "roles_3m_ago": 48,
-   "roles_now": 85,
-   "growth_pct": 77.1,
-   "last_capital_event": "2025-03",
-   "senior_mfg_hire": false
+   "company": "AnySignal",
+   "bucket": "Space & Aerospace",
+   "roles_3m_ago": 22,
+   "roles_now": 38,
+   "growth_pct": 72.7,
+   "last_capital_event": "2025-12",
+   "senior_mfg_hire": true
   },
   {
    "company": "American Housing Corporation",
@@ -453,15 +391,6 @@
    "roles_3m_ago": 11,
    "roles_now": 19,
    "growth_pct": 72.7,
-   "last_capital_event": null,
-   "senior_mfg_hire": false
-  },
-  {
-   "company": "Valinor Enterprises",
-   "bucket": "Defence",
-   "roles_3m_ago": 7,
-   "roles_now": 12,
-   "growth_pct": 71.4,
    "last_capital_event": null,
    "senior_mfg_hire": false
   },
@@ -484,6 +413,15 @@
    "senior_mfg_hire": false
   },
   {
+   "company": "First Resonance",
+   "bucket": "Manufacturing & Materials",
+   "roles_3m_ago": 12,
+   "roles_now": 20,
+   "growth_pct": 66.7,
+   "last_capital_event": null,
+   "senior_mfg_hire": false
+  },
+  {
    "company": "Laminar",
    "bucket": "Autonomy & Robotics",
    "roles_3m_ago": 16,
@@ -491,15 +429,6 @@
    "growth_pct": 62.5,
    "last_capital_event": null,
    "senior_mfg_hire": false
-  },
-  {
-   "company": "Outrider",
-   "bucket": "Autonomy & Robotics",
-   "roles_3m_ago": 10,
-   "roles_now": 16,
-   "growth_pct": 60.0,
-   "last_capital_event": null,
-   "senior_mfg_hire": true
   },
   {
    "company": "Spinor Energy",
@@ -511,56 +440,11 @@
    "senior_mfg_hire": false
   },
   {
-   "company": "AnySignal",
-   "bucket": "Space & Aerospace",
-   "roles_3m_ago": 22,
-   "roles_now": 35,
-   "growth_pct": 59.1,
-   "last_capital_event": null,
-   "senior_mfg_hire": true
-  },
-  {
    "company": "Lumafield",
    "bucket": "Autonomy & Robotics",
    "roles_3m_ago": 17,
    "roles_now": 27,
    "growth_pct": 58.8,
-   "last_capital_event": null,
-   "senior_mfg_hire": false
-  },
-  {
-   "company": "First Resonance",
-   "bucket": "Manufacturing & Materials",
-   "roles_3m_ago": 12,
-   "roles_now": 19,
-   "growth_pct": 58.3,
-   "last_capital_event": null,
-   "senior_mfg_hire": false
-  },
-  {
-   "company": "Aurelius Systems",
-   "bucket": "Defence",
-   "roles_3m_ago": 11,
-   "roles_now": 17,
-   "growth_pct": 54.5,
-   "last_capital_event": null,
-   "senior_mfg_hire": false
-  },
-  {
-   "company": "Onebrief",
-   "bucket": "Defence",
-   "roles_3m_ago": 34,
-   "roles_now": 52,
-   "growth_pct": 52.9,
-   "last_capital_event": null,
-   "senior_mfg_hire": false
-  },
-  {
-   "company": "Icarus",
-   "bucket": "Defence",
-   "roles_3m_ago": 21,
-   "roles_now": 32,
-   "growth_pct": 52.4,
    "last_capital_event": null,
    "senior_mfg_hire": false
   },
@@ -572,6 +456,78 @@
    "growth_pct": 50.0,
    "last_capital_event": null,
    "senior_mfg_hire": false
+  },
+  {
+   "company": "Pacific Fusion",
+   "bucket": "Nuclear",
+   "roles_3m_ago": 29,
+   "roles_now": 43,
+   "growth_pct": 48.3,
+   "last_capital_event": "2025-03",
+   "senior_mfg_hire": false
+  },
+  {
+   "company": "Chaos Industries",
+   "bucket": "Defence",
+   "roles_3m_ago": 122,
+   "roles_now": 180,
+   "growth_pct": 47.5,
+   "last_capital_event": null,
+   "senior_mfg_hire": true
+  },
+  {
+   "company": "Arbor Energy",
+   "bucket": "Power & Grid",
+   "roles_3m_ago": 18,
+   "roles_now": 26,
+   "growth_pct": 44.4,
+   "last_capital_event": "2024-04",
+   "senior_mfg_hire": false
+  },
+  {
+   "company": "Maybell Quantum",
+   "bucket": "Chips & Quantum",
+   "roles_3m_ago": 23,
+   "roles_now": 33,
+   "growth_pct": 43.5,
+   "last_capital_event": null,
+   "senior_mfg_hire": false
+  },
+  {
+   "company": "Squint",
+   "bucket": "Manufacturing & Materials",
+   "roles_3m_ago": 5,
+   "roles_now": 7,
+   "growth_pct": 40.0,
+   "last_capital_event": null,
+   "senior_mfg_hire": false
+  },
+  {
+   "company": "The Lumber Manufactory",
+   "bucket": "Manufacturing & Materials",
+   "roles_3m_ago": 8,
+   "roles_now": 11,
+   "growth_pct": 37.5,
+   "last_capital_event": null,
+   "senior_mfg_hire": false
+  },
+  {
+   "company": "Distributed Spectrum",
+   "bucket": "Defence",
+   "roles_3m_ago": 11,
+   "roles_now": 15,
+   "growth_pct": 36.4,
+   "last_capital_event": null,
+   "senior_mfg_hire": false
+  },
+  {
+   "company": "Astro Mechanica",
+   "bucket": "Space & Aerospace",
+   "roles_3m_ago": 36,
+   "roles_now": 48,
+   "growth_pct": 33.3,
+   "last_capital_event": "2025-03",
+   "senior_mfg_hire": false
   }
  ],
  "about_to_build": [
@@ -580,7 +536,7 @@
    "bucket": "Defence",
    "state": "CA",
    "roles_prev": 2598,
-   "roles_now": 2642,
+   "roles_now": 2639,
    "senior_roles_open": 45,
    "last_capital_event": "2026-05"
   },
@@ -607,18 +563,18 @@
    "bucket": "Autonomy & Robotics",
    "state": "CO",
    "roles_prev": 9,
-   "roles_now": 16,
+   "roles_now": 15,
    "senior_roles_open": 4,
-   "last_capital_event": null
+   "last_capital_event": "2026-04"
   },
   {
    "company": "Skydio",
    "bucket": "Defence",
    "state": "CA",
    "roles_prev": 183,
-   "roles_now": 190,
+   "roles_now": 191,
    "senior_roles_open": 3,
-   "last_capital_event": "2026-04"
+   "last_capital_event": "2026-11"
   },
   {
    "company": "Kairos Power",
@@ -634,9 +590,9 @@
    "bucket": "Autonomy & Robotics",
    "state": "OH",
    "roles_prev": 64,
-   "roles_now": 87,
+   "roles_now": 90,
    "senior_roles_open": 3,
-   "last_capital_event": null
+   "last_capital_event": "2026-11"
   },
   {
    "company": "Overland AI",
@@ -654,14 +610,14 @@
    "roles_prev": 29,
    "roles_now": 37,
    "senior_roles_open": 2,
-   "last_capital_event": null
+   "last_capital_event": "2025-12"
   },
   {
    "company": "CesiumAstro",
    "bucket": "Space & Aerospace",
    "state": "TX",
    "roles_prev": 376,
-   "roles_now": 502,
+   "roles_now": 496,
    "senior_roles_open": 1,
    "last_capital_event": "2026-11"
   },
@@ -672,14 +628,14 @@
    "roles_prev": 308,
    "roles_now": 343,
    "senior_roles_open": 1,
-   "last_capital_event": "2026-03"
+   "last_capital_event": "2026-04"
   },
   {
    "company": "Valar Atomics",
    "bucket": "Nuclear",
    "state": "CA",
    "roles_prev": 122,
-   "roles_now": 150,
+   "roles_now": 151,
    "senior_roles_open": 1,
    "last_capital_event": "2026-08"
   },
@@ -708,7 +664,7 @@
    "roles_prev": 33,
    "roles_now": 47,
    "senior_roles_open": 1,
-   "last_capital_event": null
+   "last_capital_event": "2026-03"
   },
   {
    "company": "Epirus",
@@ -720,49 +676,31 @@
    "last_capital_event": "2025-03"
   },
   {
-   "company": "Antora Energy",
-   "bucket": "Power & Grid",
-   "state": "CA",
-   "roles_prev": 43,
-   "roles_now": 43,
-   "senior_roles_open": 1,
-   "last_capital_event": "2020-08"
-  },
-  {
    "company": "AnySignal",
    "bucket": "Space & Aerospace",
    "state": "CA",
    "roles_prev": 26,
-   "roles_now": 35,
+   "roles_now": 38,
    "senior_roles_open": 1,
-   "last_capital_event": null
-  },
-  {
-   "company": "Persona AI",
-   "bucket": "Autonomy & Robotics",
-   "state": "TX",
-   "roles_prev": 23,
-   "roles_now": 29,
-   "senior_roles_open": 1,
-   "last_capital_event": "2026-09"
+   "last_capital_event": "2025-12"
   },
   {
    "company": "Standard Bots",
    "bucket": "Autonomy & Robotics",
    "state": "NY",
    "roles_prev": 25,
-   "roles_now": 27,
+   "roles_now": 28,
    "senior_roles_open": 1,
    "last_capital_event": "2026-06"
   },
   {
-   "company": "Endurance Energy",
-   "bucket": "Power & Grid",
-   "state": "WA",
-   "roles_prev": 25,
-   "roles_now": 27,
+   "company": "Persona AI",
+   "bucket": "Autonomy & Robotics",
+   "state": "TX",
+   "roles_prev": 23,
+   "roles_now": 28,
    "senior_roles_open": 1,
-   "last_capital_event": "2026-06"
+   "last_capital_event": "2026-09"
   },
   {
    "company": "Portal Space Systems",
@@ -771,16 +709,16 @@
    "roles_prev": 25,
    "roles_now": 25,
    "senior_roles_open": 1,
-   "last_capital_event": null
+   "last_capital_event": "2026-04"
   },
   {
    "company": "Heven AeroTech",
    "bucket": "Defence",
    "state": "VA",
    "roles_prev": 16,
-   "roles_now": 18,
+   "roles_now": 20,
    "senior_roles_open": 1,
-   "last_capital_event": null
+   "last_capital_event": "2025-12"
   },
   {
    "company": "Coco Robotics",
@@ -799,26 +737,135 @@
    "roles_now": 15,
    "senior_roles_open": 1,
    "last_capital_event": "2025-03"
+  },
+  {
+   "company": "Beyond Reach Labs",
+   "bucket": "Space & Aerospace",
+   "state": "NY",
+   "roles_prev": 9,
+   "roles_now": 11,
+   "senior_roles_open": 1,
+   "last_capital_event": "2026-07"
+  },
+  {
+   "company": "American Terawatt",
+   "bucket": "Power & Grid",
+   "state": "CA",
+   "roles_prev": 7,
+   "roles_now": 9,
+   "senior_roles_open": 1,
+   "last_capital_event": "2026-05"
   }
  ],
- "runway_stress_count": 36,
+ "runway_stress_count": 20,
  "board_checks_3m": [],
  "verification": "Lists are signals derived from postings and event feeds. 'None on record' means our feeds hold no dated round, not that there was none. Verify each name before external use.",
  "study_hiring_before_raise": {
   "raisers": {
-   "n": 29,
-   "median_growth_pct": 34.2,
-   "share_up_30pct": 58.6,
-   "share_down": 10.3
+   "n": 41,
+   "median_growth_pct": 30.0,
+   "share_up_30pct": 51.2,
+   "share_down": 22.0
   },
   "others": {
-   "n": 451,
+   "n": 437,
    "median_growth_pct": 8.6,
-   "share_up_30pct": 33.7,
-   "share_down": 37.9
+   "share_up_30pct": 33.4,
+   "share_down": 36.8
   },
   "window": "2026-02..2026-12",
   "definition": "Role growth over the three months to M for companies on the panel with \u22655 roles at M-3; raisers = a capital event in M or M+1."
  },
- "pulse_to_ticker_v0": []
+ "pulse_to_ticker_v0": [
+  {
+   "bucket": "Nuclear",
+   "panel": 22,
+   "diffusion": "63.6",
+   "open_roles": 1164,
+   "listed_names_v0": [
+    "BWXT",
+    "CW",
+    "CCJ",
+    "MIR"
+   ],
+   "sufficient": true
+  },
+  {
+   "bucket": "Space & Aerospace",
+   "panel": 75,
+   "diffusion": "56.0",
+   "open_roles": 3428,
+   "listed_names_v0": [],
+   "sufficient": true
+  },
+  {
+   "bucket": "Power & Grid",
+   "panel": 55,
+   "diffusion": "53.6",
+   "open_roles": 1185,
+   "listed_names_v0": [
+    "CEG",
+    "VST",
+    "TLN",
+    "GEV",
+    "CAT",
+    "CMI",
+    "BE",
+    "ETN",
+    "HUBB",
+    "POWL",
+    "VRT",
+    "NVT"
+   ],
+   "sufficient": true
+  },
+  {
+   "bucket": "Defence",
+   "panel": 69,
+   "diffusion": "50.7",
+   "open_roles": 5053,
+   "listed_names_v0": [
+    "KTOS",
+    "AVAV",
+    "RKLB",
+    "IRDM"
+   ],
+   "sufficient": true
+  },
+  {
+   "bucket": "Autonomy & Robotics",
+   "panel": 62,
+   "diffusion": "47.6",
+   "open_roles": 2125,
+   "listed_names_v0": [],
+   "sufficient": true
+  },
+  {
+   "bucket": "Chips & Quantum",
+   "panel": 35,
+   "diffusion": "47.1",
+   "open_roles": 1456,
+   "listed_names_v0": [],
+   "sufficient": true
+  },
+  {
+   "bucket": "Manufacturing & Materials",
+   "panel": 62,
+   "diffusion": "46.0",
+   "open_roles": 1467,
+   "listed_names_v0": [
+    "PWR",
+    "EME",
+    "FIX",
+    "AGX",
+    "TTEK",
+    "HWM",
+    "ATI",
+    "CRS",
+    "MP",
+    "LECO"
+   ],
+   "sufficient": true
+  }
+ ]
 }

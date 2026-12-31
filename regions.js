@@ -703,6 +703,13 @@
     });
   });
 
+  // What the companies here do, as a chart to take away (charts.js).
+  ROSChart.offer($('rt-share'), () => {
+    const inPlace = core.choose(rows, { place: view.place, sector: null }), sums = core.totals(inPlace), here = view.place.kind === 'world' ? 'the database' : view.place.kind === 'area' ? 'this area' : $('rt-name').textContent.split(/, | · /)[0];
+    return { id: 'region-sectors', kind: 'bars', show: 'count', point: 'first', title: count(inPlace.length) + (inPlace.length === 1 ? ' frontier company' : ' frontier companies') + ' in ' + here + (sums.raised.known ? ', ' + core.formatDollars(sums.raised.usd) + ' raised' : ''), sub: 'Companies by sector',
+      source: 'ROS database', asOf: LAST_UPDATED, rows: sums.sectors.slice(0, 12).map(entry => ({ label: entry.name, value: entry.count })), head: ['Sector', 'Companies'], table: sums.sectors.map(entry => [entry.name, entry.count]) };
+  });
+
   $('rt-copy').addEventListener('click', () => {
     const button = $('rt-copy');
     const done = worked => {

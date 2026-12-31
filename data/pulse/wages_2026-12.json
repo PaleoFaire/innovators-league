@@ -1,28 +1,29 @@
 {
  "month": "2026-12",
- "n_postings_with_ranges": 8270,
+ "n_postings_with_ranges": 8613,
  "median_midpoint_by_class": {
-  "hardware": 171500,
-  "manufacturing": 148500,
   "software": 195000,
-  "other": 175357,
-  "commercial": 166000
+  "manufacturing": 145125,
+  "commercial": 165000,
+  "other": 175000,
+  "hardware": 171500
  },
  "median_midpoint_by_state": {
-  "CA": 172500,
+  "CA": 171500,
   "MA": 162500,
-  "WA": 197500,
   "CO": 151500,
-  "TX": 175000,
-  "VA": 194000,
-  "OH": 147750,
-  "NY": 178750,
-  "GA": 137000,
-  "FL": 145500,
-  "AL": 166000,
-  "MS": 148500,
-  "AZ": 156250,
-  "DC": 170000,
+  "WA": 200000,
+  "TX": 178600,
+  "VA": 193250,
+  "DC": 171500,
+  "OH": 148500,
+  "NY": 177500,
+  "GA": 142500,
+  "FL": 140750,
+  "MS": 147500,
+  "AL": 160000,
+  "MI": 155000,
+  "AZ": 155000,
   "RI": 152750,
   "IL": 135000
  },
@@ -31,16 +32,6 @@
    "title": "enterprise sales director",
    "n": 5,
    "median_midpoint": 312500
-  },
-  {
-   "title": "general counsel",
-   "n": 4,
-   "median_midpoint": 297500
-  },
-  {
-   "title": "ai engineer",
-   "n": 5,
-   "median_midpoint": 256000
   },
   {
    "title": "chief engineer",
@@ -53,14 +44,14 @@
    "median_midpoint": 238000
   },
   {
-   "title": "head of people",
+   "title": "commercial counsel",
    "n": 5,
    "median_midpoint": 230000
   },
   {
-   "title": "commercial counsel",
-   "n": 5,
-   "median_midpoint": 230000
+   "title": "ai engineer",
+   "n": 6,
+   "median_midpoint": 228000
   },
   {
    "title": "hardware engineer",
@@ -76,6 +67,11 @@
    "title": "corporate counsel",
    "n": 4,
    "median_midpoint": 223009
+  },
+  {
+   "title": "head of people",
+   "n": 6,
+   "median_midpoint": 222500
   },
   {
    "title": "software security engineer",
@@ -101,28 +97,38 @@
    "title": "software engineer, c++",
    "n": 5,
    "median_midpoint": 221000
+  },
+  {
+   "title": ". systems engineer",
+   "n": 4,
+   "median_midpoint": 219000
   }
  ],
  "most_common_paid_titles": [
   {
    "title": "mechanical engineer",
-   "n": 84,
-   "median_midpoint": 158847
+   "n": 85,
+   "median_midpoint": 157695
   },
   {
    "title": "electrical engineer",
    "n": 62,
-   "median_midpoint": 175000
+   "median_midpoint": 172500
   },
   {
    "title": "technical recruiter",
-   "n": 37,
-   "median_midpoint": 140000
+   "n": 39,
+   "median_midpoint": 142000
   },
   {
    "title": "manufacturing engineer",
    "n": 34,
    "median_midpoint": 153500
+  },
+  {
+   "title": "systems engineer",
+   "n": 31,
+   "median_midpoint": 155000
   },
   {
    "title": "software engineer",
@@ -135,39 +141,29 @@
    "median_midpoint": 170000
   },
   {
-   "title": "systems engineer",
-   "n": 27,
-   "median_midpoint": 155000
-  },
-  {
-   "title": "technical program manager",
-   "n": 25,
+   "title": "flight software engineer",
+   "n": 26,
    "median_midpoint": 192000
   },
   {
-   "title": "flight software engineer",
+   "title": "technical program manager",
    "n": 24,
-   "median_midpoint": 190750
+   "median_midpoint": 191764
   },
   {
    "title": "power electronics engineer",
+   "n": 22,
+   "median_midpoint": 168500
+  },
+  {
+   "title": "thermal engineer",
    "n": 21,
-   "median_midpoint": 169500
+   "median_midpoint": 162500
   },
   {
    "title": "test engineer",
    "n": 21,
-   "median_midpoint": 147500
-  },
-  {
-   "title": "thermal engineer",
-   "n": 19,
-   "median_midpoint": 165000
-  },
-  {
-   "title": "forward deployed engineer",
-   "n": 19,
-   "median_midpoint": 194218
+   "median_midpoint": 147375
   },
   {
    "title": "reliability engineer",
@@ -175,10 +171,15 @@
    "median_midpoint": 168750
   },
   {
-   "title": "buyer",
+   "title": "fpga engineer",
+   "n": 17,
+   "median_midpoint": 154000
+  },
+  {
+   "title": "executive assistant",
    "n": 16,
-   "median_midpoint": 108478
+   "median_midpoint": 119825
   }
  ],
- "note": "Greenhouse postings with a published USD range (pay-transparency states over-represented: CA, CO, NY, WA). Midpoint of the range."
+ "note": "Postings whose own board states a pay range in dollars: Greenhouse, Ashby and Lever, and from January 2027 Pinpoint, Breezy and Recruitee (pay-transparency states over-represented: CA, CO, NY, WA). Midpoint of the range."
 }

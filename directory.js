@@ -281,6 +281,7 @@
       '<p class="dir-totals" id="dir-totals" role="status" aria-live="polite"></p>' +
       '<label class="dir-sort">Sort by <select id="dir-sort"></select></label>' +
       '<button type="button" class="dir-link" id="dir-export">Download list</button>' +
+      '<button type="button" class="rc-share" id="dir-share">Share top 10</button>' +
     '</div>' +
     '<div id="dir-list"></div><div class="dir-cards" id="dir-cards" hidden></div><div id="dir-map" hidden></div><div id="dir-market" hidden></div>' +
     '<div class="dir-more" id="dir-more" hidden></div>' +
@@ -465,6 +466,7 @@
     }
 
     function drawTotals() {
+      $('dir-share').hidden = !chosen.some(row => row.raised);
       const sums = core.totals(chosen), parts = [];
       // A page about one part of the database has these sums at its top, so they are only repeated once something is filtered.
       if (!whole && chosen.length === rows.length) sums.raised.usd = sums.roles.open = sums.contracts.usd = 0;
@@ -651,6 +653,16 @@
     $('dir-place').addEventListener('change', e => { const i = e.target.value.indexOf(':'); go({ place: i < 0 ? null : { kind: e.target.value.slice(0, i), value: e.target.value.slice(i + 1) } }); });
     $('dir-sort').addEventListener('change', e => go({ sort: e.target.value === (state.q ? 'best' : 'raised') ? '' : e.target.value }));
     $('dir-filters-open').addEventListener('click', e => { const open = $('dir-filters').classList.toggle('is-open'); e.target.setAttribute('aria-expanded', String(open)); });
+    // The first ten of the list as filtered and sorted, as a chart to take away (charts.js).
+    const BARS = { raised: ['that raised the most money', 'Money raised privately, all years', row => row.raised && !row.isPublic && row.raised.usd, 'usd'], value: ['worth the most', 'Latest known value', row => row.value && row.value.usd, 'usd'],
+      roles: ['with the most open jobs', 'Open roles on the companies\u2019 own job boards', row => row.roles, 'count'], contracts: ['with the most federal contracts', 'Money committed on contracts active in the past 12 months', row => row.contracts, 'usd'] };
+    ROSChart.offer($('dir-share'), () => {
+      const key = BARS[sortOf(state)] ? sortOf(state) : 'raised', [words, sub, of, show] = BARS[key], top = chosen.filter(of).sort((a, b) => of(b) - of(a)).slice(0, 10);
+      const group = state.sub ? partName(state.sub) + ' companies' : state.sector ? state.sector + ' companies' : base.title && !/^(all|every|company database)/i.test(base.title) ? base.title.replace(/^(Space|Nuclear|Defense|Companies)(?= [a-z])/, w => w.toLowerCase()) : 'frontier companies';
+      const more = [state.q && '\u201c' + state.q + '\u201d', state.stage && label(STAGES, state.stage), state.raised && label(RAISED, state.raised) + ' raised', state.backed && 'backed by ' + ((window.INVESTOR_INDEX.get(state.backed) || {}).name || state.backed), state.from && 'founder was at ' + known.fromNames[state.from]].concat(state.only.map(mark => label(ONLY, mark))).filter(Boolean);
+      return { id: 'top-' + key, kind: 'bars', show: show, source: key === 'contracts' ? 'USAspending.gov, matched by ROS' : 'ROS database', asOf: LAST_UPDATED, title: ROSChart.theTen(top) + (key === 'raised' ? 'private ' : '') + group + (state.place ? ' in ' + placeName(state.place) : '') + ' ' + words, sub: [sub].concat(more).join('. '),
+        rows: top.map(row => ({ label: row.name, value: of(row), note: [row.sub || row.sector, row.location].filter(Boolean).join(', ') })), head: ['Company', key === 'roles' ? 'Open roles' : 'US dollars', 'What and where'] };
+    });
     $('dir-export').addEventListener('click', () => exportToCSV(chosen.map(row => ({
       Name: row.name, Sector: row.sector, 'Part of sector': row.sub, 'Based in': row.location, Country: row.country, Founded: row.founded || '', Stage: stage(row),
       'Total raised': row.company.totalRaised || '', Valuation: row.company.valuation || '', Founder: row.company.founder || '', Website: row.company.website || ''

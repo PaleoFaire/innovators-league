@@ -151,20 +151,34 @@ def parse_jobs_js(txt):
     return json.JSONDecoder().raw_decode(txt[i + len("const JOBS_DATA = "):])[0]
 
 
-def parse_state(location):
-    if not location:
-        return None
-    loc = location.strip()
-    m = re.search(r",\s*([A-Z]{2})\b", loc)
+def places_named(location):
+    """The places a posting names, in its own order: "Austin, TX; Remote" is two."""
+    return [p.strip() for p in re.split(r"\s*(?:;|\|+|\s/\s|\sor\s)\s*", location or "") if p.strip()]
+
+
+def state_in(place):
+    """The US state of one place. Its own part of the address decides ("Austin, Texas, United States"),
+    so a second town in the same line never lends its state to the first."""
+    m = re.search(r",\s*([A-Z]{2})\b", place)
     if m and m.group(1) in US_STATES:
         return m.group(1)
-    low = loc.lower()
-    for name, abbr in STATE_BY_NAME.items():
-        if re.search(r"\b" + re.escape(name) + r"\b", low):
-            return abbr
-    if "remote" in low:
-        return "REMOTE"
-    return None
+    low = place.lower()
+    if re.search(r"\bdistrict of columbia\b|\bd\.\s?c\b", low):
+        return "DC"
+    for part in low.split(",")[1:]:
+        if part.strip() in STATE_BY_NAME:
+            return STATE_BY_NAME[part.strip()]
+    found = [(m.start(), abbr) for name, abbr in STATE_BY_NAME.items() for m in [re.search(r"\b" + re.escape(name) + r"\b", low)] if m]
+    return min(found)[1] if found else None
+
+
+def parse_state(location):
+    """The state of the first US place a posting names."""
+    for place in places_named(location):
+        st = state_in(place)
+        if st:
+            return st
+    return "REMOTE" if "remote" in (location or "").lower() else None
 
 
 def clean_jobs(jobs, asof):

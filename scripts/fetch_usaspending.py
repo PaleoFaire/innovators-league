@@ -191,11 +191,12 @@ CONTRACTS = ["A", "B", "C", "D"]
 GRANTS = ["02", "03", "04", "05"]      # grants and cooperative agreements
 
 
-def fetch_contracts_for_company(company_name, start_date=None, states=(), kinds=CONTRACTS):
+def fetch_contracts_for_company(company_name, start_date=None, states=(), kinds=CONTRACTS, numbers=()):
     """One company's federal contracts (or grants, with kinds=GRANTS), largest first.
 
     `states` are where it is registered: that is what separates our Apex (California) from APEX SYSTEMS LLC
-    (Virginia). Without any, the name alone has to do.
+    (Virginia). Without any, the name alone has to do. With `numbers`, its official supplier numbers (UEI), the
+    search is by those and not by name.
     """
     if start_date is None:
         start_date = (datetime.now() - timedelta(days=365)).strftime("%Y-%m-%d")
@@ -204,7 +205,7 @@ def fetch_contracts_for_company(company_name, start_date=None, states=(), kinds=
 
     payload = {
         "filters": {
-            "recipient_search_text": [company_name],
+            "recipient_search_text": list(numbers) or [company_name],
             "time_period": [
                 {
                     "start_date": start_date,
@@ -223,7 +224,8 @@ def fetch_contracts_for_company(company_name, start_date=None, states=(), kinds=
             "Start Date",
             "End Date",
             "Description",
-            "Recipient Location"
+            "Recipient Location",
+            "Recipient UEI"
         ],
         "page": 1,
         "limit": 100,
@@ -247,12 +249,69 @@ def fetch_contracts_for_company(company_name, start_date=None, states=(), kinds=
             return None
         answer = response.json()
         rows += answer.get("results", [])
-        if page == 1 and not any(recipient_matches(company_name, a.get("Recipient Name", "")) for a in rows):
+        if page == 1 and not numbers and not any(recipient_matches(company_name, a.get("Recipient Name", "")) for a in rows):
             break                        # a hundred strangers: the rest are strangers too
         if not (answer.get("page_metadata") or {}).get("hasNext"):
             break
         time.sleep(0.35)
     return {"results": rows}
+
+
+def as_row(award, company, signed_as, kinds=CONTRACTS):
+    return {
+        "company": company,
+        "awardId": award.get("Award ID", ""),
+        "recipientName": award.get("Recipient Name", ""),
+        "signedAs": signed_as,
+        "state": (award.get("Recipient Location") or {}).get("state_code") or "",
+        "uei": award.get("Recipient UEI") or "",
+        "amount": award.get("Award Amount", 0),
+        "agency": award.get("Awarding Agency", ""),
+        "subAgency": award.get("Awarding Sub Agency", ""),
+        "awardType": award.get("Award Type", ""),
+        "startDate": award.get("Start Date", ""),
+        "endDate": award.get("End Date", ""),
+        "description": (award.get("Description") or "")[:200 if kinds is CONTRACTS else 900],
+        "url": f"https://www.usaspending.gov/award/{award['generated_internal_id']}" if award.get("generated_internal_id") else ""
+    }
+
+
+def under_other_names(contracts):
+    """Awards to the same suppliers under a name we did not search for.
+
+    Suppliers change their names and keep their official number (UEI). On 10 March 2026 the Army signed for
+    $265 million of drones with "Napatree Technology LLC", which is Perennial Autonomy: a search by name showed $3
+    million. So once a name search has proven a supplier number, every award under that number, or under a company
+    that belongs to it, is asked for as well. An award already listed, here or for another company, is left alone."""
+    numbers, listed = {}, {c["url"] for c in contracts if c["url"]}
+    for c in contracts:
+        if c.get("uei"):
+            numbers.setdefault(c["company"], set()).add(c["uei"])
+
+    def ask(company):
+        result = fetch_contracts_for_company(company, numbers=sorted(numbers[company]))
+        time.sleep(0.2)
+        return result
+
+    more = []
+    with ThreadPoolExecutor(3) as pool:
+        for company, result in zip(numbers, pool.map(ask, numbers)):
+            for award in (result or {}).get("results", []):
+                row = as_row(award, company, "")
+                if not row["url"] or row["url"] in listed:
+                    continue
+                listed.add(row["url"])
+                if not recipient_matches(company, row["recipientName"]):
+                    row["signedAs"] = supplier_name(row["recipientName"])
+                more.append(row)
+    return more
+
+
+def supplier_name(name):
+    """NAPATREE TECHNOLOGY LLC as Napatree Technology."""
+    name = re.sub(r"[\s,]+(?:llc|l\.l\.c\.|inc|corp|corporation|co|ltd|lp|llp|pbc)\.?$", "", (name or "").strip(), flags=re.I).strip(" ,")
+    return " ".join(w if any(ch.isdigit() for ch in w) or (len(w) < 4 and w.isupper()) else w.capitalize() for w in name.split()) if name.isupper() else name
+
 
 def fetch_all_contracts(targets, kinds=CONTRACTS, start_date=None, anywhere=False):
     """Every target's awards, keeping only suppliers that are the company. `anywhere` ignores the state."""
@@ -274,21 +333,7 @@ def fetch_all_contracts(targets, kinds=CONTRACTS, start_date=None, anywhere=Fals
                 if not is_ours(t, awardee):
                     rejected += 1
                     continue
-                all_contracts.append({
-                    "company": t.get("canonical") or company,
-                    "awardId": award.get("Award ID", ""),
-                    "recipientName": awardee,
-                    "signedAs": company if t.get("exact") else "",
-                    "state": (award.get("Recipient Location") or {}).get("state_code") or "",
-                    "amount": award.get("Award Amount", 0),
-                    "agency": award.get("Awarding Agency", ""),
-                    "subAgency": award.get("Awarding Sub Agency", ""),
-                    "awardType": award.get("Award Type", ""),
-                    "startDate": award.get("Start Date", ""),
-                    "endDate": award.get("End Date", ""),
-                    "description": (award.get("Description") or "")[:200 if kinds is CONTRACTS else 900],
-                    "url": f"https://www.usaspending.gov/award/{award['generated_internal_id']}" if award.get("generated_internal_id") else ""
-                })
+                all_contracts.append(as_row(award, t.get("canonical") or company, company if t.get("exact") else "", kinds))
                 hits += 1
             kept += hits
             if hits:
@@ -502,6 +547,50 @@ def grant_rows(awards):
     return sorted(out, key=lambda r: r["date"], reverse=True)
 
 
+def money_by_quarter(contracts, since=2023):
+    """What Washington committed to these suppliers in each fiscal quarter, for the front page.
+
+    An award's own total covers its whole life, so it cannot say whether this year beats last year. The register can:
+    asked for a supplier by its official number (UEI), it adds up every signing and every change by the day it was
+    made. The Pentagon publishes 90 days late, so a quarter counts as `complete` only 92 days after it ends: before
+    that it would look like a collapse every time."""
+    numbers, total = {}, {}
+    for c in contracts:
+        if c.get("uei"):
+            numbers.setdefault(c["company"], set()).add(c["uei"])
+    # A number also finds the companies that supplier owns, so all of a company's numbers go in one question: asked
+    # apart, Palantir and its subsidiary were each counted twice.
+    companies = sorted(numbers)
+
+    def ask(names):
+        answer = fetch_with_retry(f"{USASPENDING_API}/search/spending_over_time/", headers={"Content-Type": "application/json", "User-Agent": "research-script/1.0"}, method="post",
+                                  json_payload={"group": "quarter", "subawards": False, "filters": {
+                                      "recipient_search_text": sorted(set().union(*(numbers[n] for n in names))), "award_type_codes": list(CONTRACTS),
+                                      "time_period": [{"start_date": f"{since}-10-01", "end_date": f"{datetime.now():%Y-%m-%d}"}]}})
+        if answer is not None:
+            return answer.json()["results"]
+        if len(names) == 1:
+            raise RuntimeError(f"no answer for {names[0]}, so the last good file stays")
+        return ask(names[::2]) + ask(names[1::2])                # too much in one question: ask in two halves
+
+    with ThreadPoolExecutor(2) as pool:                         # twenty suppliers in a question work, forty get a 503
+        for part in pool.map(ask, [companies[i:i + 12] for i in range(0, len(companies), 12)]):
+            for row in part:
+                when = row["time_period"]
+                key = f"{when['fiscal_year']}Q{when['quarter']}"
+                total[key] = total.get(key, 0) + (row.get("aggregated_amount") or 0)
+
+    def ended(key):                       # the first fiscal quarter runs October to December of the year before
+        year, quarter = int(key[:4]), int(key[-1])
+        return datetime(year, 1, 1) if quarter == 1 else datetime(year, 3 * quarter - 2, 1)
+
+    done = [k for k in sorted(total) if ended(k) + timedelta(days=91) <= datetime.now()]
+    if len(done) < 8:
+        raise RuntimeError(f"only {len(done)} complete quarters from {len(companies)} companies")
+    return {"read": f"{datetime.now():%Y-%m-%d}", "companies": len(companies),
+            "complete": done[-1], "quarters": [[k, round(total[k])] for k in sorted(total)]}
+
+
 def save_grants(rows):
     save_to_json(rows, "federal_grants_auto.json")
     by = {}
@@ -602,7 +691,10 @@ def main():
         return
 
     # Fetch all contracts
-    contracts = tidy(fetch_all_contracts(targets))
+    contracts = fetch_all_contracts(targets)
+    more = under_other_names(contracts)
+    print(f"{len(more)} more under the same supplier numbers, signed in another name or by a company they own")
+    contracts = tidy(contracts + more)
     print(f"\nTotal contracts found: {len(contracts)}")
 
     # Aggregate by company
@@ -613,6 +705,10 @@ def main():
     save_to_json(contracts, "gov_contracts_raw.json")
     save_to_json(aggregated, "gov_contracts_aggregated.json")
     save_to_json(research_awards(contracts), "sbir_awards_auto.json")
+    try:
+        save_to_json(money_by_quarter(contracts), "gov_quarters.json")
+    except Exception as problem:          # the lists above are the point; the quarterly sum can wait a day
+        print(f"::warning::quarterly totals kept from the last run: {problem}")
 
     # Generate JS snippet
     generate_js_snippet(aggregated)

@@ -26,13 +26,24 @@
       '<td class="wide">' + html(f.vs_last_round) + '</td></tr>';
   }
 
-  function draw() {
+  function chosen() {
     const q = state.q.trim().toLowerCase();
-    const list = filings.filter(f => (!q || f.company.toLowerCase().includes(q)) && (!state.sector || f.sector === state.sector) && (!state.sold || f.fully_subscribed))
-      .sort((a, b) => state.sort === 'size' ? size(b) - size(a) : b.filed_date.localeCompare(a.filed_date) || size(b) - size(a));
+    return filings.filter(f => (!q || f.company.toLowerCase().includes(q)) && (!state.sector || f.sector === state.sector) && (!state.sold || f.fully_subscribed));
+  }
+  // The largest filings of the list as filtered, as a chart to take away (charts.js).
+  ROSChart.offer($('radar-share'), () => {
+    const list = chosen().filter(size).sort((a, b) => size(b) - size(a)).slice(0, 10), twice = f => list.filter(o => o.company === f.company).length > 1, first = filings.reduce((least, f) => (f.filed_date < least ? f.filed_date : least), filings[0].filed_date);
+    return { id: 'largest-filings', kind: 'bars', show: 'usd', title: ROSChart.theTen(list) + 'largest ' + (state.sector ? state.sector + ' ' : '') + 'share sales ' + (state.sold ? 'sold in full' : 'filed with the SEC'), sub: 'Size of the sale on each company\u2019s Form D, filed since ' + formatDateAbsolute(first),
+      source: 'SEC filings, matched by ROS', asOf: RADAR.stats.as_of || (typeof WIRE !== 'undefined' && WIRE.generated_at) || filings[0].filed_date, rows: list.map((f, i) => ({ label: f.company + (twice(f) ? ', ' + formatDateAbsolute(f.filed_date).replace(/, \d{4}$/, '') + (list.slice(0, i).some(o => o.company === f.company && o.filed_date === f.filed_date) ? ' (2)' : '') : ''), long: f.company, value: size(f), note: 'Filed ' + formatDateAbsolute(f.filed_date) + (f.sold_fmt ? ', ' + f.sold_fmt + ' sold' : '') })),
+      head: ['Company', 'Sector', 'Filed', 'On offer, US dollars', 'Sold, US dollars', 'Filing'], table: list.map(f => [f.company, f.sector, f.filed_date, f.offering || '', f.sold || '', f.filing_url]) };
+  });
+
+  function draw() {
+    const list = chosen().sort((a, b) => state.sort === 'size' ? size(b) - size(a) : b.filed_date.localeCompare(a.filed_date) || size(b) - size(a));
     const shown = all ? list : list.slice(0, FIRST);
     $('radar-body').innerHTML = shown.map(line).join('') || '<tr><td colspan="5">No filing matches.</td></tr>';
     $('radar-count').textContent = list.length + (list.length === 1 ? ' filing' : ' filings');
+    $('radar-share').hidden = !list.some(size);
     $('radar-more').hidden = list.length <= shown.length;
     $('radar-more').textContent = 'Show all ' + list.length;
     $('radar-sold').setAttribute('aria-pressed', String(state.sold));

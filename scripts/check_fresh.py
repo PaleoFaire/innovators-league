@@ -6,7 +6,7 @@ a file has gone longer without a change than the table below allows, or when the
 is too old. In autumn 2026 a dozen feeds went quiet because their job was switched off, and the pages
 showed the old numbers for three months with nothing to say so.
 
-A page that starts loading a new data file needs a row here: scripts/tests/test_fresh.py checks that.
+A page that starts loading a new data file needs a row here: scripts/tests/test_site.py checks that.
 
     python3 scripts/check_fresh.py            # print the table, exit 1 if anything is stale
 """
@@ -33,15 +33,18 @@ FEEDS = {
     "data/field_notes_auto.js": (4, DAILY),
     "data/founder_mafias_auto.js": (4, DAILY),
     "data/founders_from.js": (30, DAILY),
+    "data/front_page.js": (3, DAILY, "read", 3),
     "data/fund_moves.json": (4, DAILY, "date", 62),
     "data/funding_tracker_auto.json": (14, DAILY),
     "data/pulse_companies_auto.js": (4, DAILY),
     "data/rounds_auto.js": (14, DAILY, "date", 62),
     "data/gov_contracts_aggregated.json": (4, DAILY, "date", 60),
     "data/gov_contracts_auto.js": (4, DAILY),
+    "data/gov_quarters.json": (4, DAILY, "read", 4),
     "data/headcount_estimates_auto.js": (4, DAILY),
     "data/imagined_auto.js": (14, DAILY),
     "data/insider_transactions_auto.js": (4, DAILY, "date", 21),
+    "data/national_figures.json": (4, DAILY, "read", 4),
     "data/nav_counts.json": (4, DAILY),
     "data/network_graph_auto.js": (4, DAILY),
     "data/news_signals_auto.js": (4, DAILY),
