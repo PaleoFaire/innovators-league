@@ -31,6 +31,15 @@ test('normPlace gives the pipeline keys', () => {
 test('stateCode', () => {
   CASES.stateCode.forEach(([raw, want]) => assert.strictEqual(L.stateCode(raw), want, raw));
 });
+test('a state in the search box', () => {
+  const look = (q) => { const r = L.stateInQuery(q); return r && [r.code, r.rest, r.strict]; };
+  [['Texas', 'TX', '', false], ['welder  New Mexico', 'NM', 'welder', false], ['West Virginia', 'WV', '', false], ['virginia buyer', 'VA', 'buyer', false],
+    ['Washington', 'WA', '', false], ['Washington state', 'WA', '', true],
+    ['District of Columbia', 'DC', '', false], ['new york', 'NY', '', false]].forEach(([q, code, rest, strict]) => assert.deepStrictEqual(look(q), [code, rest, strict], q));
+  ['Kansas City', 'oklahoma city welder', 'washington, d.c.', 'Washington DC engineer', 'welder', '', null, 'texan', 'mainspring'].forEach((q) => assert.strictEqual(L.stateInQuery(q), null, String(q)));
+  assert.ok(L.saysState('remote, virginia', 'virginia') && !L.saysState('weirton, west virginia', 'virginia') && !L.saysState('little rock, arkansas', 'kansas'));
+  assert.ok(L.saysState('houston, texas', 'texas') && !L.saysState('texan foods', 'texas'));
+});
 test('haversineMiles', () => {
   CASES.distanceMiles.forEach((c) => assert.ok(close(L.haversineMiles(c.from[0], c.from[1], c.to[0], c.to[1]), c.miles, 0.001), c.why));
 });

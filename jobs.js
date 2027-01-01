@@ -79,6 +79,36 @@
     return STATE_NAMES[t.toLowerCase().replace(/\s+/g, ' ')] || '';
   }
 
+  /**
+   * A state named in the search box: 'welder texas' -> { code: 'TX', name: 'texas', strict: false, rest: 'welder' }; none -> null.
+   * Adverts mostly write "Albuquerque, NM", so the words alone would miss them. "Washington state" is only the
+   * state (strict); "Washington DC", "Kansas City" and "Oklahoma City" are towns, and the words find those.
+   */
+  var STATES_BY_LENGTH = Object.keys(STATE_NAMES).sort(function (a, b) { return b.length - a.length; });
+  function stateInQuery(q) {
+    var s = ' ' + String(q == null ? '' : q).toLowerCase().replace(/[.,]/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+    if (/ washington d ?c /.test(s)) return null;         // the area label on each job already finds the city and its suburbs
+    for (var i = 0; i < STATES_BY_LENGTH.length; i++) {
+      var name = STATES_BY_LENGTH[i], at = s.indexOf(' ' + name + ' ');
+      if (at < 0) continue;
+      var after = s.slice(at + name.length + 2), strict = after.indexOf('state ') === 0;
+      if (after.indexOf('city ') === 0) return null;
+      return { code: STATE_NAMES[name], name: name, strict: strict, rest: (s.slice(0, at) + ' ' + (strict ? after.slice(6) : after)).replace(/\s+/g, ' ').trim() };
+    }
+    return null;
+  }
+
+  /** Does a job's own text (lower case) name that state? "West Virginia" is not Virginia, nor "Arkansas" Kansas. */
+  function saysState(text, name) {
+    if (name === 'virginia') text = text.replace(/west virginia/g, ' ');
+    var i = text.indexOf(name);
+    while (i >= 0) {
+      if (!/[a-z]/.test(text.charAt(i - 1)) && !/[a-z]/.test(text.charAt(i + name.length))) return true;
+      i = text.indexOf(name, i + 1);
+    }
+    return false;
+  }
+
   /** Great-circle distance in miles. */
   function haversineMiles(lat1, lng1, lat2, lng2) {
     var rad = Math.PI / 180;
@@ -422,7 +452,7 @@
 
   var lib = {
     WITHIN_CHOICES: WITHIN_CHOICES, WITHIN_DEFAULT: WITHIN_DEFAULT, SHOW_OLDER: SHOW_OLDER,
-    normPlace: normPlace, stateCode: stateCode, haversineMiles: haversineMiles, unpackZip: unpackZip,
+    normPlace: normPlace, stateCode: stateCode, stateInQuery: stateInQuery, saysState: saysState, haversineMiles: haversineMiles, unpackZip: unpackZip,
     geoIndex: geoIndex, setHiring: setHiring, splitTown: splitTown, resolveNear: resolveNear, suggestPlaces: suggestPlaces, areaName: areaName,
     defaultState: defaultState, parseQuery: parseQuery, buildQuery: buildQuery,
     typeMasks: typeMasks, typeMatches: typeMatches, milesText: milesText, plainDate: plainDate,
@@ -663,6 +693,7 @@
     r.locations = uniq(ms.map(function (m) { return m.location; }));
     r.allMetros = uniq([].concat.apply([], ms.map(function (m) { return m.metros; })));
     r.allPlaces = uniq([].concat.apply([], ms.map(function (m) { return m.places.map(function (p) { return 'p' + p; }); }))).map(function (k) { return +k.slice(1); });
+    r.states = uniq(r.allPlaces.map(function (k) { return PLACES[k] ? PLACES[k][1] : ''; }));
     r.firstDays = -1;
     r.first = r;                                         // the oldest posting of the role: what the role is dated from
     ms.forEach(function (m) { if (m.days > r.firstDays) { r.firstDays = m.days; r.first = m; } });
@@ -865,7 +896,10 @@
     q = (q || '').trim().toLowerCase();
     if (!q) return [];
     if (SYN[q]) return [SYN[q]];
-    return q.split(/\s+/).map(function (w) { return SYN[w] || [w]; });
+    var st = HAS.places ? L.stateInQuery(q) : null, first = st ? [st] : [];   // a state is looked up by where the job is, not by how the advert spells it
+    if (st) q = st.rest;
+    if (!q) return first;
+    return first.concat(SYN[q] ? [SYN[q]] : q.split(/\s+/).map(function (w) { return SYN[w] || [w]; }));
   }
 
   function isCompany(c, name) { return c.name === name || c.canonical === name; }
@@ -933,6 +967,7 @@
     if (terms.length) {
       for (var t = 0; t < terms.length; t++) {
         var alts = terms[t], ok = false;
+        if (alts.code) { if (j.states.indexOf(alts.code) < 0 && (alts.strict || !L.saysState(j.hay, alts.name))) return false; continue; }
         for (var a = 0; a < alts.length; a++) { if (j.hay.indexOf(alts[a]) >= 0) { ok = true; break; } }
         if (!ok) return false;
       }

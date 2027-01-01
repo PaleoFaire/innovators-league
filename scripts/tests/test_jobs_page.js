@@ -212,6 +212,15 @@ test('older data with no record of first sight draws as before', () => {
   assert.ok(cards.every(c => !/First seen|Up since|Taken down/.test(c.html)));
 });
 
+test('real data: a state search finds adverts that only write its two letters', () => {
+  const ctx = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'data', 'jobs_enriched.js'), 'utf8'), ctx);
+  const found = (q) => +board(ctx.window.JOBS_V2, '?q=' + encodeURIComponent(q)).count.replace(/<[^>]+>/g, ' ').match(/[\d,]+/)[0].replace(/,/g, '');
+  assert.ok(found('California') > 8000, 'California ' + found('California'));
+  assert.ok(found('New Mexico') > 60, 'New Mexico ' + found('New Mexico'));
+  assert.ok(found('Washington state') < found('Washington'));
+});
+
 test('real data: no company has more than 3 of the first 50 cards', () => {
   const ctx = { window: {} };
   vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'data', 'jobs_enriched.js'), 'utf8'), ctx);
