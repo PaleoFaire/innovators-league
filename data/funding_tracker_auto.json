@@ -287,6 +287,17 @@
     "roundCount": 2
   },
   {
+    "company": "Redwood Materials",
+    "totalRaised": "$2.3B",
+    "totalRaisedRaw": 2300.0,
+    "lastRound": "Series E extension",
+    "lastRoundAmount": "$75M",
+    "lastRoundDate": "2026-01",
+    "valuation": "$6B+",
+    "leadInvestors": [],
+    "roundCount": 1
+  },
+  {
     "company": "Agile Robots",
     "totalRaised": "~$2B",
     "totalRaisedRaw": 2000.0,
@@ -439,6 +450,17 @@
       "Sequoia Capital"
     ],
     "roundCount": 2
+  },
+  {
+    "company": "Flock Safety",
+    "totalRaised": "$1.4B+",
+    "totalRaisedRaw": 1400.0,
+    "lastRound": "Funding Round",
+    "lastRoundAmount": "$500M",
+    "lastRoundDate": "2026-08",
+    "valuation": "$8.3B",
+    "leadInvestors": [],
+    "roundCount": 1
   },
   {
     "company": "Neura Robotics",
@@ -597,6 +619,22 @@
     "valuation": "",
     "leadInvestors": [],
     "roundCount": 1
+  },
+  {
+    "company": "Quantum-Systems",
+    "totalRaised": "$1.2B",
+    "totalRaisedRaw": 1200.0,
+    "lastRound": "Series D extension",
+    "lastRoundAmount": "",
+    "lastRoundDate": "2026-12",
+    "valuation": "$11B",
+    "leadInvestors": [
+      "Blackstone",
+      "Noteus",
+      "Airbus",
+      "Advent"
+    ],
+    "roundCount": 2
   },
   {
     "company": "Tekever",
@@ -1360,6 +1398,17 @@
     "lastRoundAmount": "$312M",
     "lastRoundDate": "2026-08",
     "valuation": "$3.3B",
+    "leadInvestors": [],
+    "roundCount": 1
+  },
+  {
+    "company": "HistoSonics",
+    "totalRaised": "~$560M",
+    "totalRaisedRaw": 560.0,
+    "lastRound": "Funding Round",
+    "lastRoundAmount": "",
+    "lastRoundDate": "2026-06",
+    "valuation": "$3.75B",
     "leadInvestors": [],
     "roundCount": 1
   },
@@ -2262,6 +2311,20 @@
     "roundCount": 1
   },
   {
+    "company": "Gradiant",
+    "totalRaised": "$330M+",
+    "totalRaisedRaw": 330.0,
+    "lastRound": "Series E",
+    "lastRoundAmount": "",
+    "lastRoundDate": "2026-05",
+    "valuation": "$2B",
+    "leadInvestors": [
+      "Safar Partners",
+      "Hostplus"
+    ],
+    "roundCount": 1
+  },
+  {
     "company": "1AU Technologies",
     "totalRaised": "$325M",
     "totalRaisedRaw": 325.0,
@@ -2516,6 +2579,19 @@
     "valuation": "$1B",
     "leadInvestors": [
       "RoboStrategy"
+    ],
+    "roundCount": 1
+  },
+  {
+    "company": "Dream Security",
+    "totalRaised": "$100M+",
+    "totalRaisedRaw": 260.0,
+    "lastRound": "Series C",
+    "lastRoundAmount": "$260M",
+    "lastRoundDate": "2026-06",
+    "valuation": "$3B",
+    "leadInvestors": [
+      "Group 11"
     ],
     "roundCount": 1
   },
@@ -2934,6 +3010,20 @@
     "valuation": "",
     "leadInvestors": [
       "Cobalt Capital"
+    ],
+    "roundCount": 1
+  },
+  {
+    "company": "Kela",
+    "totalRaised": "$100M",
+    "totalRaisedRaw": 200.0,
+    "lastRound": "Funding Round",
+    "lastRoundAmount": "$200M",
+    "lastRoundDate": "2026-05",
+    "valuation": "$1.2B",
+    "leadInvestors": [
+      "Stripes",
+      "D1 Ventures"
     ],
     "roundCount": 1
   },
