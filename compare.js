@@ -37,7 +37,7 @@
     if (s && s.marketCapRaw) return { main: RegionsCore.formatDollars(s.marketCapRaw), more: 'On the stock market, ' + formatDateAbsolute(s.priceDate), n: s.marketCapRaw };
     return blank(c.valuation) ? null : { main: c.valuation, more: c.valuationAsOf || '', n: dollarsIn(c.valuation) };
   }
-  const year = s => s && (typeof s.thisYear === 'number' ? { n: s.thisYear, more: 'this year' } : typeof s.sinceListing === 'number' ? { n: s.sinceListing, more: 'since it listed on ' + formatDateAbsolute(s.firstTraded) } : null);
+  const year = s => s && (typeof s.oneYear === 'number' ? { n: s.oneYear, more: 'in 12 months' } : typeof s.sinceListing === 'number' ? { n: s.sinceListing, more: 'since it listed on ' + formatDateAbsolute(s.firstTraded) } : null);
   const percent = n => (n > 0 ? '+' : '') + (Math.abs(n) >= 100 ? Math.round(n) : n.toFixed(1)) + '%';
   const ROWS = [
     ['What it does', c => ({ main: truncate(String(c.description || '').split(/(?<=[a-z0-9)%]\.)\s+(?=[A-Z])/)[0], 230) })],

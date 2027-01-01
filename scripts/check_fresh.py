@@ -25,6 +25,7 @@ DAILY, JOBS, WEEKLY = "daily-data-sync.yml", "jobs-stocks-sync.yml", "weekly-rec
 # file: (days it may go without a change, the job that writes it, field with each record's date, days since the newest one)
 FEEDS = {
     "data/calendar.json": (4, DAILY),
+    "data/agreements_auto.json": (30, DAILY, "date", 30),
     "data/changelog_auto.js": (4, DAILY),
     "data/deals_auto.json": (14, DAILY, "date", 62),
     "data/exec_moves_auto.json": (30, DAILY, "date", 45),

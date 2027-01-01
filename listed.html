@@ -227,8 +227,8 @@
                     <th scope="col" class="num"><button type="button" data-sort="value" aria-pressed="true">Market value</button></th>
                     <th scope="col" class="num wide">Price</th>
                     <th scope="col" class="num"><button type="button" data-sort="day" aria-pressed="false">Day</button></th>
-                    <th scope="col" class="num"><button type="button" data-sort="year" aria-pressed="false">This year</button></th>
-                    <th scope="col" class="wide">Past 12 months</th>
+                    <th scope="col" class="num"><button type="button" data-sort="year" aria-pressed="false">12 months</button></th>
+                    <th scope="col" class="wide">Price over the year</th>
                     <th scope="col" class="wide">Low to high</th>
                     <th scope="col" class="wide"><button type="button" data-sort="results" aria-pressed="false">Next results</button></th>
                 </tr></thead>
@@ -238,12 +238,23 @@
         </section>
 
         <section class="block">
-            <div class="chart-line"><h2>How each sector has done this year</h2><button type="button" class="rc-share" id="sector-share">Share chart</button></div>
-            <p>The middle company in each sector, so one giant can’t carry the rest. Companies that listed this year are left out. Press a sector to see its companies.</p>
+            <div class="chart-line"><h2>How each sector has done in 12 months</h2><button type="button" class="rc-share" id="sector-share">Share chart</button></div>
+            <p>The middle company in each sector, so one giant can’t carry the rest. Companies that listed in the past year are left out. Press a sector to see its companies.</p>
             <div class="data-wrap"><table class="data-table">
-                <thead><tr><th scope="col">Sector</th><th scope="col" class="num">Listed</th><th scope="col" class="num">Market value</th><th scope="col" class="num">Middle company</th><th scope="col" class="num">Up this year</th><th scope="col" class="wide">Best</th><th scope="col" class="wide">Worst</th></tr></thead>
+                <thead><tr><th scope="col">Sector</th><th scope="col" class="num">Listed</th><th scope="col" class="num">Market value</th><th scope="col" class="num">Middle company</th><th scope="col" class="num">Up</th><th scope="col" class="wide">Best</th><th scope="col" class="wide">Worst</th></tr></thead>
                 <tbody id="sector-body"></tbody>
             </table></div>
+        </section>
+
+        <section class="block" id="signed" aria-labelledby="signed-title" hidden>
+            <h2 id="signed-title">Deals and share sales</h2>
+            <p id="signed-line"></p>
+            <div class="controls"><select id="signed-kind" aria-label="Kind"></select><span id="signed-count" role="status"></span></div>
+            <div class="data-wrap"><table class="data-table">
+                <thead><tr><th scope="col">Company</th><th scope="col" class="wide">Date</th><th scope="col">What the company told the SEC</th></tr></thead>
+                <tbody id="signed-body"></tbody>
+            </table></div>
+            <button type="button" class="more-btn" id="signed-more" hidden></button>
         </section>
     </main>
 
@@ -270,7 +281,7 @@
     <script src="data/jobs_company_index.js?v=20261230d"></script>
     <script src="regions-core.js?v=20261230d"></script>
     <script src="charts.js?v=20261231a"></script>
-    <script src="listed.js?v=20261231a"></script>
+    <script src="listed.js?v=20270101a"></script>
     <script src="cookie-consent.js?v=20261230d"></script>
 </body>
 </html>
