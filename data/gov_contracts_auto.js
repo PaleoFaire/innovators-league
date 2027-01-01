@@ -1,5 +1,5 @@
 // Auto-generated government contracts data
-// Last updated: 2027-01-01 13:30:11 UTC
+// Last updated: 2027-01-01 14:59:04 UTC
 const GOV_CONTRACTS_AUTO = [
   {
     company: "Formlabs",
@@ -20,7 +20,7 @@ const GOV_CONTRACTS_AUTO = [
   {
     company: "Palantir",
     totalGovValue: "$3.4B+",
-    total: 3447410641,
+    total: 3444522153,
     contractCount: 121,
     agencies: ["Department of Defense", "Department of Homeland Security", "Department of Agriculture", "Department of State", "Department of the Treasury"],
     lastUpdated: "2027-01-01"
@@ -28,8 +28,8 @@ const GOV_CONTRACTS_AUTO = [
   {
     company: "SpaceX",
     totalGovValue: "$14.4B+",
-    total: 14433942682,
-    contractCount: 99,
+    total: 14432189908,
+    contractCount: 98,
     agencies: ["National Aeronautics and Space Administration", "Department of Defense", "Department of State", "Department of Homeland Security", "Department of Justice"],
     lastUpdated: "2027-01-01"
   },
@@ -98,19 +98,19 @@ const GOV_CONTRACTS_AUTO = [
     lastUpdated: "2027-01-01"
   },
   {
+    company: "restor3d",
+    totalGovValue: "$591K",
+    total: 591472,
+    contractCount: 20,
+    agencies: ["Department of Veterans Affairs"],
+    lastUpdated: "2027-01-01"
+  },
+  {
     company: "Redwire",
     totalGovValue: "$71M+",
     total: 71338096,
     contractCount: 20,
     agencies: ["Department of Defense", "National Aeronautics and Space Administration"],
-    lastUpdated: "2027-01-01"
-  },
-  {
-    company: "restor3d",
-    totalGovValue: "$569K",
-    total: 569477,
-    contractCount: 19,
-    agencies: ["Department of Veterans Affairs"],
     lastUpdated: "2027-01-01"
   },
   {
@@ -187,8 +187,8 @@ const GOV_CONTRACTS_AUTO = [
   },
   {
     company: "Advanced Space",
-    totalGovValue: "$89M+",
-    total: 89558660,
+    totalGovValue: "$90M+",
+    total: 90451408,
     contractCount: 13,
     agencies: ["National Aeronautics and Space Administration", "Department of Defense"],
     lastUpdated: "2027-01-01"
@@ -626,6 +626,22 @@ const GOV_CONTRACTS_AUTO = [
     lastUpdated: "2027-01-01"
   },
   {
+    company: "Seasats",
+    totalGovValue: "$21M+",
+    total: 21397867,
+    contractCount: 4,
+    agencies: ["Department of Defense"],
+    lastUpdated: "2027-01-01"
+  },
+  {
+    company: "Chaos Industries",
+    totalGovValue: "$21M+",
+    total: 21235081,
+    contractCount: 4,
+    agencies: ["Department of Defense"],
+    lastUpdated: "2027-01-01"
+  },
+  {
     company: "Astranis",
     totalGovValue: "$15M+",
     total: 15064665,
@@ -738,6 +754,14 @@ const GOV_CONTRACTS_AUTO = [
     lastUpdated: "2027-01-01"
   },
   {
+    company: "Cape",
+    totalGovValue: "$14M+",
+    total: 14697475,
+    contractCount: 4,
+    agencies: ["Department of Defense", "Department of the Interior"],
+    lastUpdated: "2027-01-01"
+  },
+  {
     company: "Gallatin AI",
     totalGovValue: "$3M+",
     total: 3620878,
@@ -773,30 +797,6 @@ const GOV_CONTRACTS_AUTO = [
     company: "Primordial Labs",
     totalGovValue: "$3M+",
     total: 3686099,
-    contractCount: 4,
-    agencies: ["Department of Defense"],
-    lastUpdated: "2027-01-01"
-  },
-  {
-    company: "Chaos Industries",
-    totalGovValue: "$21M+",
-    total: 21235081,
-    contractCount: 4,
-    agencies: ["Department of Defense"],
-    lastUpdated: "2027-01-01"
-  },
-  {
-    company: "Cape",
-    totalGovValue: "$14M+",
-    total: 14697475,
-    contractCount: 4,
-    agencies: ["Department of Defense", "Department of the Interior"],
-    lastUpdated: "2027-01-01"
-  },
-  {
-    company: "Seasats",
-    totalGovValue: "$21M+",
-    total: 21397867,
     contractCount: 4,
     agencies: ["Department of Defense"],
     lastUpdated: "2027-01-01"
@@ -1842,6 +1842,14 @@ const GOV_CONTRACTS_AUTO = [
     lastUpdated: "2027-01-01"
   },
   {
+    company: "RISE Robotics",
+    totalGovValue: "$4M+",
+    total: 4749910,
+    contractCount: 1,
+    agencies: ["Department of Defense"],
+    lastUpdated: "2027-01-01"
+  },
+  {
     company: "Voyant Photonics",
     totalGovValue: "$1M+",
     total: 1945835,
@@ -2018,6 +2026,14 @@ const GOV_CONTRACTS_AUTO = [
     lastUpdated: "2027-01-01"
   },
   {
+    company: "Vermeer",
+    totalGovValue: "$699K",
+    total: 699112,
+    contractCount: 1,
+    agencies: ["Department of Defense"],
+    lastUpdated: "2027-01-01"
+  },
+  {
     company: "Ethos Space",
     totalGovValue: "$148K",
     total: 147773,
@@ -2186,6 +2202,14 @@ const GOV_CONTRACTS_AUTO = [
     lastUpdated: "2027-01-01"
   },
   {
+    company: "Coco Robotics",
+    totalGovValue: "$55K",
+    total: 54756,
+    contractCount: 1,
+    agencies: ["Department of Veterans Affairs"],
+    lastUpdated: "2027-01-01"
+  },
+  {
     company: "Easy Aerial",
     totalGovValue: "$161K",
     total: 161200,
@@ -2314,11 +2338,27 @@ const GOV_CONTRACTS_AUTO = [
     lastUpdated: "2027-01-01"
   },
   {
+    company: "NLM Photonics",
+    totalGovValue: "$1M+",
+    total: 1800000,
+    contractCount: 1,
+    agencies: ["Department of Defense"],
+    lastUpdated: "2027-01-01"
+  },
+  {
     company: "Lucidean",
     totalGovValue: "$1M+",
     total: 1149793,
     contractCount: 1,
     agencies: ["Department of Defense"],
+    lastUpdated: "2027-01-01"
+  },
+  {
+    company: "Solarcore",
+    totalGovValue: "$48K",
+    total: 47500,
+    contractCount: 1,
+    agencies: ["National Aeronautics and Space Administration"],
     lastUpdated: "2027-01-01"
   },
   {
@@ -2423,46 +2463,6 @@ const GOV_CONTRACTS_AUTO = [
     total: 249930,
     contractCount: 1,
     agencies: ["Department of Defense"],
-    lastUpdated: "2027-01-01"
-  },
-  {
-    company: "RISE Robotics",
-    totalGovValue: "$4M+",
-    total: 4749910,
-    contractCount: 1,
-    agencies: ["Department of Defense"],
-    lastUpdated: "2027-01-01"
-  },
-  {
-    company: "Vermeer",
-    totalGovValue: "$699K",
-    total: 699112,
-    contractCount: 1,
-    agencies: ["Department of Defense"],
-    lastUpdated: "2027-01-01"
-  },
-  {
-    company: "Coco Robotics",
-    totalGovValue: "$55K",
-    total: 54756,
-    contractCount: 1,
-    agencies: ["Department of Veterans Affairs"],
-    lastUpdated: "2027-01-01"
-  },
-  {
-    company: "NLM Photonics",
-    totalGovValue: "$1M+",
-    total: 1800000,
-    contractCount: 1,
-    agencies: ["Department of Defense"],
-    lastUpdated: "2027-01-01"
-  },
-  {
-    company: "Solarcore",
-    totalGovValue: "$48K",
-    total: 47500,
-    contractCount: 1,
-    agencies: ["National Aeronautics and Space Administration"],
     lastUpdated: "2027-01-01"
   },
 ];

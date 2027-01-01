@@ -253,12 +253,12 @@
       "Department of State",
       "Department of the Treasury"
     ],
-    "total": 3447410641,
+    "total": 3444522153,
     "buyers": [
       {
         "agency": "Department of the Army",
         "department": "Department of Defense",
-        "total": 1923505537,
+        "total": 1920617050,
         "count": 48
       },
       {
@@ -469,7 +469,7 @@
   {
     "company": "SpaceX",
     "totalGovValue": "$14.4B+",
-    "contractCount": 99,
+    "contractCount": 98,
     "agencies": [
       "National Aeronautics and Space Administration",
       "Department of Defense",
@@ -477,7 +477,7 @@
       "Department of Homeland Security",
       "Department of Justice"
     ],
-    "total": 14433942682,
+    "total": 14432189908,
     "buyers": [
       {
         "agency": "National Aeronautics and Space Administration",
@@ -488,8 +488,8 @@
       {
         "agency": "Department of the Air Force",
         "department": "Department of Defense",
-        "total": 6564100596,
-        "count": 59
+        "total": 6562347823,
+        "count": 58
       },
       {
         "agency": "Defense Information Systems Agency",
@@ -936,14 +936,14 @@
       {
         "agency": "Missile Defense Agency",
         "department": "Department of Defense",
-        "total": 46463020,
-        "count": 4
+        "total": 48453612,
+        "count": 5
       },
       {
         "agency": "Defense Contract Management Agency",
         "department": "Department of Defense",
-        "total": 21298181,
-        "count": 9
+        "total": 19307589,
+        "count": 8
       },
       {
         "agency": "Department of the Army",
@@ -1372,6 +1372,69 @@
     "lastUpdated": "2027-01-01"
   },
   {
+    "company": "restor3d",
+    "totalGovValue": "$591K",
+    "contractCount": 20,
+    "agencies": [
+      "Department of Veterans Affairs"
+    ],
+    "total": 591472,
+    "buyers": [
+      {
+        "agency": "Department of Veterans Affairs",
+        "department": "Department of Veterans Affairs",
+        "total": 591472,
+        "count": 20
+      }
+    ],
+    "signedAs": [
+      ""
+    ],
+    "largest": [
+      {
+        "amount": 46137.24,
+        "signedAs": "",
+        "agency": "Department of Veterans Affairs",
+        "description": "NSC surgical implant left total ankle replacement",
+        "date": "2026-01-06",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_36C26326P0184_3600_-NONE-_-NONE-"
+      },
+      {
+        "amount": 40234.66,
+        "signedAs": "",
+        "agency": "Department of Veterans Affairs",
+        "description": "Surgical implants-procured under 38 u.s.c. 8123",
+        "date": "2026-08-27",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_36C24826P1247_3600_-NONE-_-NONE-"
+      },
+      {
+        "amount": 39018.43,
+        "signedAs": "",
+        "agency": "Department of Veterans Affairs",
+        "description": "Post op surgical implants",
+        "date": "2026-12-04",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_36C24827P0159_3600_-NONE-_-NONE-"
+      },
+      {
+        "amount": 37860.83,
+        "signedAs": "",
+        "agency": "Department of Veterans Affairs",
+        "description": "Prosthetic order - implant items",
+        "date": "2026-07-30",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_36C24226P0856_3600_-NONE-_-NONE-"
+      },
+      {
+        "amount": 32199.01,
+        "signedAs": "",
+        "agency": "Department of Veterans Affairs",
+        "description": "Surgical implants",
+        "date": "2026-03-05",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_36C24226P0452_3600_-NONE-_-NONE-"
+      }
+    ],
+    "lastUpdated": "2027-01-01"
+  },
+  {
     "company": "Redwire",
     "totalGovValue": "$71M+",
     "contractCount": 20,
@@ -1460,69 +1523,6 @@
         "description": "The purpose of this effort is to procure VXE30 stalker unmanned aircraft systems (UAS) and associated hardware and services in support of latvia FMS case lg-p-lav.",
         "date": "2026-09-01",
         "url": "https://www.usaspending.gov/award/CONT_AWD_N0001926P1009_9700_-NONE-_-NONE-"
-      }
-    ],
-    "lastUpdated": "2027-01-01"
-  },
-  {
-    "company": "restor3d",
-    "totalGovValue": "$569K",
-    "contractCount": 19,
-    "agencies": [
-      "Department of Veterans Affairs"
-    ],
-    "total": 569477,
-    "buyers": [
-      {
-        "agency": "Department of Veterans Affairs",
-        "department": "Department of Veterans Affairs",
-        "total": 569477,
-        "count": 19
-      }
-    ],
-    "signedAs": [
-      ""
-    ],
-    "largest": [
-      {
-        "amount": 46137.24,
-        "signedAs": "",
-        "agency": "Department of Veterans Affairs",
-        "description": "NSC surgical implant left total ankle replacement",
-        "date": "2026-01-06",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_36C26326P0184_3600_-NONE-_-NONE-"
-      },
-      {
-        "amount": 40234.66,
-        "signedAs": "",
-        "agency": "Department of Veterans Affairs",
-        "description": "Surgical implants-procured under 38 u.s.c. 8123",
-        "date": "2026-08-27",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_36C24826P1247_3600_-NONE-_-NONE-"
-      },
-      {
-        "amount": 39018.43,
-        "signedAs": "",
-        "agency": "Department of Veterans Affairs",
-        "description": "Post op surgical implants",
-        "date": "2026-12-04",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_36C24827P0159_3600_-NONE-_-NONE-"
-      },
-      {
-        "amount": 37860.83,
-        "signedAs": "",
-        "agency": "Department of Veterans Affairs",
-        "description": "Prosthetic order - implant items",
-        "date": "2026-07-30",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_36C24226P0856_3600_-NONE-_-NONE-"
-      },
-      {
-        "amount": 32199.01,
-        "signedAs": "",
-        "agency": "Department of Veterans Affairs",
-        "description": "Surgical implants",
-        "date": "2026-03-05",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_36C24226P0452_3600_-NONE-_-NONE-"
       }
     ],
     "lastUpdated": "2027-01-01"
@@ -2308,18 +2308,18 @@
   },
   {
     "company": "Advanced Space",
-    "totalGovValue": "$89M+",
+    "totalGovValue": "$90M+",
     "contractCount": 13,
     "agencies": [
       "National Aeronautics and Space Administration",
       "Department of Defense"
     ],
-    "total": 89558660,
+    "total": 90451408,
     "buyers": [
       {
         "agency": "National Aeronautics and Space Administration",
         "department": "National Aeronautics and Space Administration",
-        "total": 85747626,
+        "total": 86640374,
         "count": 10
       },
       {
@@ -2342,7 +2342,7 @@
         "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC24CA188_8000_-NONE-_-NONE-"
       },
       {
-        "amount": 3738676.0,
+        "amount": 4631424.0,
         "signedAs": "",
         "agency": "National Aeronautics and Space Administration",
         "description": "SBIR phase III mission design analysis for exploration systems",
@@ -6423,6 +6423,128 @@
     "lastUpdated": "2027-01-01"
   },
   {
+    "company": "Seasats",
+    "totalGovValue": "$21M+",
+    "contractCount": 4,
+    "agencies": [
+      "Department of Defense"
+    ],
+    "total": 21397867,
+    "buyers": [
+      {
+        "agency": "Department of the Navy",
+        "department": "Department of Defense",
+        "total": 21397867,
+        "count": 4
+      }
+    ],
+    "signedAs": [
+      "SeaSatellites"
+    ],
+    "largest": [
+      {
+        "amount": 13779917.08,
+        "signedAs": "SeaSatellites",
+        "agency": "Department of the Navy",
+        "description": "The united states marine corps requires a small unmanned maritime vessel capable of persistent intelligence surveillance and reconnaissance collection in open ocean, coastal littorals and inland water",
+        "date": "2025-09-29",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_N6523625FE227_9700_N6523625D1020_9700"
+      },
+      {
+        "amount": 6048950.87,
+        "signedAs": "SeaSatellites",
+        "agency": "Department of the Navy",
+        "description": "The united states marine corps requires a small unmanned maritime vessel capable of persistent intelligence surveillance and reconnaissance collection in open ocean, coastal littorals and inland water",
+        "date": "2026-08-19",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_N6523626FE350_9700_N6523625D1020_9700"
+      },
+      {
+        "amount": 1339906.3,
+        "signedAs": "SeaSatellites",
+        "agency": "Department of the Navy",
+        "description": "This is a cots procurement for five (5) lightfish autonomous surface vessels (ASV) in three (3) different configurations, component spares, and command and control (C2) data licenses for a national PR",
+        "date": "2026-08-07",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_N6600126P6274_9700_-NONE-_-NONE-"
+      },
+      {
+        "amount": 229093.0,
+        "signedAs": "SeaSatellites",
+        "agency": "Department of the Navy",
+        "description": "Autonomous surface vessel system from seasatellites, inc. In support of national security-related testing and operational experiment.",
+        "date": "2026-06-18",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_N6600126P6169_9700_-NONE-_-NONE-"
+      }
+    ],
+    "lastUpdated": "2027-01-01"
+  },
+  {
+    "company": "Chaos Industries",
+    "totalGovValue": "$21M+",
+    "contractCount": 4,
+    "agencies": [
+      "Department of Defense"
+    ],
+    "total": 21235081,
+    "buyers": [
+      {
+        "agency": "Department of the Air Force",
+        "department": "Department of Defense",
+        "total": 14292714,
+        "count": 2
+      },
+      {
+        "agency": "Department of the Army",
+        "department": "Department of Defense",
+        "total": 6941867,
+        "count": 1
+      },
+      {
+        "agency": "Missile Defense Agency",
+        "department": "Department of Defense",
+        "total": 500,
+        "count": 1
+      }
+    ],
+    "signedAs": [
+      "CHAOS 1"
+    ],
+    "largest": [
+      {
+        "amount": 13076524.21,
+        "signedAs": "CHAOS 1",
+        "agency": "Department of the Air Force",
+        "description": "Advanced multi-static radar capability",
+        "date": "2024-04-18",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA864924P0424_9700_-NONE-_-NONE-"
+      },
+      {
+        "amount": 6941866.82,
+        "signedAs": "CHAOS 1",
+        "agency": "Department of the Army",
+        "description": "Chaos vanquish prime bistatic radar system to provide deep sensing / early warning capability for point defense in centcom.",
+        "date": "2026-09-01",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_W912CH26PA018_9700_-NONE-_-NONE-"
+      },
+      {
+        "amount": 1216190.0,
+        "signedAs": "CHAOS 1",
+        "agency": "Department of the Air Force",
+        "description": "Griffin - passive, expeditionary air defense radar",
+        "date": "2025-07-28",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA864925P0336_9700_-NONE-_-NONE-"
+      },
+      {
+        "amount": 500.0,
+        "signedAs": "CHAOS 1",
+        "agency": "Missile Defense Agency",
+        "description": "Scalable homeland innovative enterprise layered defense (SHIELD) initial order.",
+        "date": "2026-01-21",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FG189_9700_HQ085926DG165_9700"
+      }
+    ],
+    "lastUpdated": "2027-01-01"
+  },
+  {
     "company": "Astranis",
     "totalGovValue": "$15M+",
     "contractCount": 4,
@@ -7303,6 +7425,80 @@
     "lastUpdated": "2027-01-01"
   },
   {
+    "company": "Cape",
+    "totalGovValue": "$14M+",
+    "contractCount": 4,
+    "agencies": [
+      "Department of Defense",
+      "Department of the Interior"
+    ],
+    "total": 14697475,
+    "buyers": [
+      {
+        "agency": "Department of the Air Force",
+        "department": "Department of Defense",
+        "total": 13076729,
+        "count": 1
+      },
+      {
+        "agency": "Departmental Offices",
+        "department": "Department of the Interior",
+        "total": 1499546,
+        "count": 1
+      },
+      {
+        "agency": "Department of the Army",
+        "department": "Department of Defense",
+        "total": 78000,
+        "count": 1
+      },
+      {
+        "agency": "Department of the Navy",
+        "department": "Department of Defense",
+        "total": 43200,
+        "count": 1
+      }
+    ],
+    "signedAs": [
+      "Private Tech Inc"
+    ],
+    "largest": [
+      {
+        "amount": 13076728.77,
+        "signedAs": "Private Tech Inc",
+        "agency": "Department of the Air Force",
+        "description": "Cape - STRATFI, sequential SBIR phase II",
+        "date": "2025-09-30",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA877125C0006_9700_-NONE-_-NONE-"
+      },
+      {
+        "amount": 1499546.0,
+        "signedAs": "Private Tech Inc",
+        "agency": "Departmental Offices",
+        "description": "Censorship evasion strategies on 5G mobile networks to enable secure cell services in contested environments",
+        "date": "2026-02-04",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_140D0426C0035_1406_-NONE-_-NONE-"
+      },
+      {
+        "amount": 78000.0,
+        "signedAs": "Private Tech Inc",
+        "agency": "Department of the Army",
+        "description": "Wireless devices with 6 month service",
+        "date": "2025-12-09",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_W50S9C26FA001_9700_47QTCA25D004Y_4732"
+      },
+      {
+        "amount": 43200.0,
+        "signedAs": "Private Tech Inc",
+        "agency": "Department of the Navy",
+        "description": "Cape phones - 12 months for 12 lines, up to 15gb/mo high-speed data.",
+        "date": "2026-09-04",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_M6740026F0048_9700_47QTCA25D004Y_4732"
+      }
+    ],
+    "lastUpdated": "2027-01-01"
+  },
+  {
     "company": "Gallatin AI",
     "totalGovValue": "$3M+",
     "contractCount": 4,
@@ -7628,202 +7824,6 @@
         "description": "Anura soldier enhancement program - research and development",
         "date": "2026-06-22",
         "url": "https://www.usaspending.gov/award/CONT_AWD_W912CG26PA010_9700_-NONE-_-NONE-"
-      }
-    ],
-    "lastUpdated": "2027-01-01"
-  },
-  {
-    "company": "Chaos Industries",
-    "totalGovValue": "$21M+",
-    "contractCount": 4,
-    "agencies": [
-      "Department of Defense"
-    ],
-    "total": 21235081,
-    "buyers": [
-      {
-        "agency": "Department of the Air Force",
-        "department": "Department of Defense",
-        "total": 14292714,
-        "count": 2
-      },
-      {
-        "agency": "Department of the Army",
-        "department": "Department of Defense",
-        "total": 6941867,
-        "count": 1
-      },
-      {
-        "agency": "Missile Defense Agency",
-        "department": "Department of Defense",
-        "total": 500,
-        "count": 1
-      }
-    ],
-    "signedAs": [
-      "CHAOS 1"
-    ],
-    "largest": [
-      {
-        "amount": 13076524.21,
-        "signedAs": "CHAOS 1",
-        "agency": "Department of the Air Force",
-        "description": "Advanced multi-static radar capability",
-        "date": "2024-04-18",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_FA864924P0424_9700_-NONE-_-NONE-"
-      },
-      {
-        "amount": 6941866.82,
-        "signedAs": "CHAOS 1",
-        "agency": "Department of the Army",
-        "description": "Chaos vanquish prime bistatic radar system to provide deep sensing / early warning capability for point defense in centcom.",
-        "date": "2026-09-01",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_W912CH26PA018_9700_-NONE-_-NONE-"
-      },
-      {
-        "amount": 1216190.0,
-        "signedAs": "CHAOS 1",
-        "agency": "Department of the Air Force",
-        "description": "Griffin - passive, expeditionary air defense radar",
-        "date": "2025-07-28",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_FA864925P0336_9700_-NONE-_-NONE-"
-      },
-      {
-        "amount": 500.0,
-        "signedAs": "CHAOS 1",
-        "agency": "Missile Defense Agency",
-        "description": "Scalable homeland innovative enterprise layered defense (SHIELD) initial order.",
-        "date": "2026-01-21",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_HQ085926FG189_9700_HQ085926DG165_9700"
-      }
-    ],
-    "lastUpdated": "2027-01-01"
-  },
-  {
-    "company": "Cape",
-    "totalGovValue": "$14M+",
-    "contractCount": 4,
-    "agencies": [
-      "Department of Defense",
-      "Department of the Interior"
-    ],
-    "total": 14697475,
-    "buyers": [
-      {
-        "agency": "Department of the Air Force",
-        "department": "Department of Defense",
-        "total": 13076729,
-        "count": 1
-      },
-      {
-        "agency": "Departmental Offices",
-        "department": "Department of the Interior",
-        "total": 1499546,
-        "count": 1
-      },
-      {
-        "agency": "Department of the Army",
-        "department": "Department of Defense",
-        "total": 78000,
-        "count": 1
-      },
-      {
-        "agency": "Department of the Navy",
-        "department": "Department of Defense",
-        "total": 43200,
-        "count": 1
-      }
-    ],
-    "signedAs": [
-      "Private Tech Inc"
-    ],
-    "largest": [
-      {
-        "amount": 13076728.77,
-        "signedAs": "Private Tech Inc",
-        "agency": "Department of the Air Force",
-        "description": "Cape - STRATFI, sequential SBIR phase II",
-        "date": "2025-09-30",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_FA877125C0006_9700_-NONE-_-NONE-"
-      },
-      {
-        "amount": 1499546.0,
-        "signedAs": "Private Tech Inc",
-        "agency": "Departmental Offices",
-        "description": "Censorship evasion strategies on 5G mobile networks to enable secure cell services in contested environments",
-        "date": "2026-02-04",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_140D0426C0035_1406_-NONE-_-NONE-"
-      },
-      {
-        "amount": 78000.0,
-        "signedAs": "Private Tech Inc",
-        "agency": "Department of the Army",
-        "description": "Wireless devices with 6 month service",
-        "date": "2025-12-09",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_W50S9C26FA001_9700_47QTCA25D004Y_4732"
-      },
-      {
-        "amount": 43200.0,
-        "signedAs": "Private Tech Inc",
-        "agency": "Department of the Navy",
-        "description": "Cape phones - 12 months for 12 lines, up to 15gb/mo high-speed data.",
-        "date": "2026-09-04",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_M6740026F0048_9700_47QTCA25D004Y_4732"
-      }
-    ],
-    "lastUpdated": "2027-01-01"
-  },
-  {
-    "company": "Seasats",
-    "totalGovValue": "$21M+",
-    "contractCount": 4,
-    "agencies": [
-      "Department of Defense"
-    ],
-    "total": 21397867,
-    "buyers": [
-      {
-        "agency": "Department of the Navy",
-        "department": "Department of Defense",
-        "total": 21397867,
-        "count": 4
-      }
-    ],
-    "signedAs": [
-      "SeaSatellites"
-    ],
-    "largest": [
-      {
-        "amount": 13779917.08,
-        "signedAs": "SeaSatellites",
-        "agency": "Department of the Navy",
-        "description": "The united states marine corps requires a small unmanned maritime vessel capable of persistent intelligence surveillance and reconnaissance collection in open ocean, coastal littorals and inland water",
-        "date": "2025-09-29",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_N6523625FE227_9700_N6523625D1020_9700"
-      },
-      {
-        "amount": 6048950.87,
-        "signedAs": "SeaSatellites",
-        "agency": "Department of the Navy",
-        "description": "The united states marine corps requires a small unmanned maritime vessel capable of persistent intelligence surveillance and reconnaissance collection in open ocean, coastal littorals and inland water",
-        "date": "2026-08-19",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_N6523626FE350_9700_N6523625D1020_9700"
-      },
-      {
-        "amount": 1339906.3,
-        "signedAs": "SeaSatellites",
-        "agency": "Department of the Navy",
-        "description": "This is a cots procurement for five (5) lightfish autonomous surface vessels (ASV) in three (3) different configurations, component spares, and command and control (C2) data licenses for a national PR",
-        "date": "2026-08-07",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_N6600126P6274_9700_-NONE-_-NONE-"
-      },
-      {
-        "amount": 229093.0,
-        "signedAs": "SeaSatellites",
-        "agency": "Department of the Navy",
-        "description": "Autonomous surface vessel system from seasatellites, inc. In support of national security-related testing and operational experiment.",
-        "date": "2026-06-18",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_N6600126P6169_9700_-NONE-_-NONE-"
       }
     ],
     "lastUpdated": "2027-01-01"
@@ -13089,6 +13089,37 @@
     "lastUpdated": "2027-01-01"
   },
   {
+    "company": "RISE Robotics",
+    "totalGovValue": "$4M+",
+    "contractCount": 1,
+    "agencies": [
+      "Department of Defense"
+    ],
+    "total": 4749910,
+    "buyers": [
+      {
+        "agency": "Department of the Air Force",
+        "department": "Department of Defense",
+        "total": 4749910,
+        "count": 1
+      }
+    ],
+    "signedAs": [
+      "Liftwave"
+    ],
+    "largest": [
+      {
+        "amount": 4749909.82,
+        "signedAs": "Liftwave",
+        "agency": "Department of the Air Force",
+        "description": "SBIR phase II TACFI -super jammer vehicle arm integration-",
+        "date": "2026-02-03",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA680026P0002_9700_-NONE-_-NONE-"
+      }
+    ],
+    "lastUpdated": "2027-01-01"
+  },
+  {
     "company": "Voyant Photonics",
     "totalGovValue": "$1M+",
     "contractCount": 1,
@@ -13771,6 +13802,37 @@
     "lastUpdated": "2027-01-01"
   },
   {
+    "company": "Vermeer",
+    "totalGovValue": "$699K",
+    "contractCount": 1,
+    "agencies": [
+      "Department of Defense"
+    ],
+    "total": 699112,
+    "buyers": [
+      {
+        "agency": "Department of the Air Force",
+        "department": "Department of Defense",
+        "total": 699112,
+        "count": 1
+      }
+    ],
+    "signedAs": [
+      "AeroCine Ventures"
+    ],
+    "largest": [
+      {
+        "amount": 699112.0,
+        "signedAs": "AeroCine Ventures",
+        "agency": "Department of the Air Force",
+        "description": "Edge AI change detection on UAS",
+        "date": "2021-06-07",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA864921P0915_9700_-NONE-_-NONE-"
+      }
+    ],
+    "lastUpdated": "2027-01-01"
+  },
+  {
     "company": "Ethos Space",
     "totalGovValue": "$148K",
     "contractCount": 1,
@@ -14422,6 +14484,37 @@
     "lastUpdated": "2027-01-01"
   },
   {
+    "company": "Coco Robotics",
+    "totalGovValue": "$55K",
+    "contractCount": 1,
+    "agencies": [
+      "Department of Veterans Affairs"
+    ],
+    "total": 54756,
+    "buyers": [
+      {
+        "agency": "Department of Veterans Affairs",
+        "department": "Department of Veterans Affairs",
+        "total": 54756,
+        "count": 1
+      }
+    ],
+    "signedAs": [
+      "Cyan Robotics"
+    ],
+    "largest": [
+      {
+        "amount": 54756.0,
+        "signedAs": "Cyan Robotics",
+        "agency": "Department of Veterans Affairs",
+        "description": "Medication robot",
+        "date": "2026-09-28",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_36C26226P1584_3600_-NONE-_-NONE-"
+      }
+    ],
+    "lastUpdated": "2027-01-01"
+  },
+  {
     "company": "Easy Aerial",
     "totalGovValue": "$161K",
     "contractCount": 1,
@@ -14918,6 +15011,37 @@
     "lastUpdated": "2027-01-01"
   },
   {
+    "company": "NLM Photonics",
+    "totalGovValue": "$1M+",
+    "contractCount": 1,
+    "agencies": [
+      "Department of Defense"
+    ],
+    "total": 1800000,
+    "buyers": [
+      {
+        "agency": "Department of the Air Force",
+        "department": "Department of Defense",
+        "total": 1800000,
+        "count": 1
+      }
+    ],
+    "signedAs": [
+      "Nonlinear Materials"
+    ],
+    "largest": [
+      {
+        "amount": 1800000.0,
+        "signedAs": "Nonlinear Materials",
+        "agency": "Department of the Air Force",
+        "description": "STTR PH II proposal f2-17465 towards PDK availability for silicon organic hybrid modulators on aim photonics 300 mm silicon photonics platform",
+        "date": "2024-05-22",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_FA864924P0527_9700_-NONE-_-NONE-"
+      }
+    ],
+    "lastUpdated": "2027-01-01"
+  },
+  {
     "company": "Lucidean",
     "totalGovValue": "$1M+",
     "contractCount": 1,
@@ -14944,6 +15068,37 @@
         "description": "Small business technology transfer program, phase II, non-personnel services contract for performance of a research and development effort \"cryogenic optical links for digital sensor transmission and",
         "date": "2025-05-16",
         "url": "https://www.usaspending.gov/award/CONT_AWD_W56KGU25C0013_9700_-NONE-_-NONE-"
+      }
+    ],
+    "lastUpdated": "2027-01-01"
+  },
+  {
+    "company": "Solarcore",
+    "totalGovValue": "$48K",
+    "contractCount": 1,
+    "agencies": [
+      "National Aeronautics and Space Administration"
+    ],
+    "total": 47500,
+    "buyers": [
+      {
+        "agency": "National Aeronautics and Space Administration",
+        "department": "National Aeronautics and Space Administration",
+        "total": 47500,
+        "count": 1
+      }
+    ],
+    "signedAs": [
+      "Lukla"
+    ],
+    "largest": [
+      {
+        "amount": 47500.0,
+        "signedAs": "Lukla",
+        "agency": "National Aeronautics and Space Administration",
+        "description": "Solarcore textile (0.8mm thick polymer aerogel-infused non-woven nomex/kevlar)",
+        "date": "2026-07-29",
+        "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC26P1140_8000_-NONE-_-NONE-"
       }
     ],
     "lastUpdated": "2027-01-01"
@@ -15347,161 +15502,6 @@
         "description": "Small business innovation research phase i, topic a254-p039: xtech search 9 SBIR finalist open topic competition. Proposal a254-p039-2108: mycelium yielded advanced infield ration point-of-need (myair",
         "date": "2026-03-30",
         "url": "https://www.usaspending.gov/award/CONT_AWD_W5170126CA070_9700_-NONE-_-NONE-"
-      }
-    ],
-    "lastUpdated": "2027-01-01"
-  },
-  {
-    "company": "RISE Robotics",
-    "totalGovValue": "$4M+",
-    "contractCount": 1,
-    "agencies": [
-      "Department of Defense"
-    ],
-    "total": 4749910,
-    "buyers": [
-      {
-        "agency": "Department of the Air Force",
-        "department": "Department of Defense",
-        "total": 4749910,
-        "count": 1
-      }
-    ],
-    "signedAs": [
-      "Liftwave"
-    ],
-    "largest": [
-      {
-        "amount": 4749909.82,
-        "signedAs": "Liftwave",
-        "agency": "Department of the Air Force",
-        "description": "SBIR phase II TACFI -super jammer vehicle arm integration-",
-        "date": "2026-02-03",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_FA680026P0002_9700_-NONE-_-NONE-"
-      }
-    ],
-    "lastUpdated": "2027-01-01"
-  },
-  {
-    "company": "Vermeer",
-    "totalGovValue": "$699K",
-    "contractCount": 1,
-    "agencies": [
-      "Department of Defense"
-    ],
-    "total": 699112,
-    "buyers": [
-      {
-        "agency": "Department of the Air Force",
-        "department": "Department of Defense",
-        "total": 699112,
-        "count": 1
-      }
-    ],
-    "signedAs": [
-      "AeroCine Ventures"
-    ],
-    "largest": [
-      {
-        "amount": 699112.0,
-        "signedAs": "AeroCine Ventures",
-        "agency": "Department of the Air Force",
-        "description": "Edge AI change detection on UAS",
-        "date": "2021-06-07",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_FA864921P0915_9700_-NONE-_-NONE-"
-      }
-    ],
-    "lastUpdated": "2027-01-01"
-  },
-  {
-    "company": "Coco Robotics",
-    "totalGovValue": "$55K",
-    "contractCount": 1,
-    "agencies": [
-      "Department of Veterans Affairs"
-    ],
-    "total": 54756,
-    "buyers": [
-      {
-        "agency": "Department of Veterans Affairs",
-        "department": "Department of Veterans Affairs",
-        "total": 54756,
-        "count": 1
-      }
-    ],
-    "signedAs": [
-      "Cyan Robotics"
-    ],
-    "largest": [
-      {
-        "amount": 54756.0,
-        "signedAs": "Cyan Robotics",
-        "agency": "Department of Veterans Affairs",
-        "description": "Medication robot",
-        "date": "2026-09-28",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_36C26226P1584_3600_-NONE-_-NONE-"
-      }
-    ],
-    "lastUpdated": "2027-01-01"
-  },
-  {
-    "company": "NLM Photonics",
-    "totalGovValue": "$1M+",
-    "contractCount": 1,
-    "agencies": [
-      "Department of Defense"
-    ],
-    "total": 1800000,
-    "buyers": [
-      {
-        "agency": "Department of the Air Force",
-        "department": "Department of Defense",
-        "total": 1800000,
-        "count": 1
-      }
-    ],
-    "signedAs": [
-      "Nonlinear Materials"
-    ],
-    "largest": [
-      {
-        "amount": 1800000.0,
-        "signedAs": "Nonlinear Materials",
-        "agency": "Department of the Air Force",
-        "description": "STTR PH II proposal f2-17465 towards PDK availability for silicon organic hybrid modulators on aim photonics 300 mm silicon photonics platform",
-        "date": "2024-05-22",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_FA864924P0527_9700_-NONE-_-NONE-"
-      }
-    ],
-    "lastUpdated": "2027-01-01"
-  },
-  {
-    "company": "Solarcore",
-    "totalGovValue": "$48K",
-    "contractCount": 1,
-    "agencies": [
-      "National Aeronautics and Space Administration"
-    ],
-    "total": 47500,
-    "buyers": [
-      {
-        "agency": "National Aeronautics and Space Administration",
-        "department": "National Aeronautics and Space Administration",
-        "total": 47500,
-        "count": 1
-      }
-    ],
-    "signedAs": [
-      "Lukla"
-    ],
-    "largest": [
-      {
-        "amount": 47500.0,
-        "signedAs": "Lukla",
-        "agency": "National Aeronautics and Space Administration",
-        "description": "Solarcore textile (0.8mm thick polymer aerogel-infused non-woven nomex/kevlar)",
-        "date": "2026-07-29",
-        "url": "https://www.usaspending.gov/award/CONT_AWD_80NSSC26P1140_8000_-NONE-_-NONE-"
       }
     ],
     "lastUpdated": "2027-01-01"

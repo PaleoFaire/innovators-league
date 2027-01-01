@@ -1,6 +1,9 @@
 // Auto-updated SEC Form 4 insider transactions
-// Last updated: 2026-12-31 14:26:04 UTC
+// Last updated: 2027-01-01 15:03:06 UTC
 const INSIDER_TRANSACTIONS = [
+  { ticker: "BETA", company: "BETA Technologies", date: "2026-12-31", insider: "Clark Kyle", title: "SEE REMARKS", type: "Sale", shares: 15000, price: 15.21, value: 228160 },
+  { ticker: "BETA", company: "BETA Technologies", date: "2026-12-31", insider: "Clark Kyle", title: "SEE REMARKS", type: "Sale", shares: 15000, price: 14.78, value: 221760 },
+  { ticker: "BETA", company: "BETA Technologies", date: "2026-12-31", insider: "Clark Kyle", title: "SEE REMARKS", type: "Sale", shares: 15000, price: 14.66, value: 219910 },
   { ticker: "FRVO", company: "Fervo Energy", date: "2026-12-30", insider: "Gradl Christian", title: "SVP, GeoBlock Factory", type: "Sale", shares: 27766, price: 16.80, value: 466469 },
   { ticker: "SATL", company: "Satellogic", date: "2026-12-30", insider: "Kennedy Kelly J.", title: "", type: "Sale", shares: 40000, price: 2.62, value: 104800 },
   { ticker: "FRNM", company: "Freenome", date: "2026-12-30", insider: "Elliott Aaron Matthew", title: "Chief Executive Officer", type: "Sale", shares: 13318, price: 10.30, value: 137166 },
@@ -28,7 +31,4 @@ const INSIDER_TRANSACTIONS = [
   { ticker: "BETA", company: "BETA Technologies", date: "2026-12-28", insider: "Clark Kyle", title: "SEE REMARKS", type: "Sale", shares: 15000, price: 15.89, value: 238364 },
   { ticker: "BETA", company: "BETA Technologies", date: "2026-12-28", insider: "Clark Kyle", title: "SEE REMARKS", type: "Sale", shares: 15000, price: 15.61, value: 234122 },
   { ticker: "SPCX", company: "SpaceX", date: "2026-12-23", insider: "Shotwell Gwynne", title: "President and COO", type: "Sale", shares: 41768, price: 151.66, value: 6334535 },
-  { ticker: "SPCX", company: "SpaceX", date: "2026-12-23", insider: "Shotwell Gwynne", title: "President and COO", type: "Sale", shares: 71902, price: 152.19, value: 10942765 },
-  { ticker: "SPCX", company: "SpaceX", date: "2026-12-23", insider: "Shotwell Gwynne", title: "President and COO", type: "Sale", shares: 3200, price: 153.22, value: 490304 },
-  { ticker: "SPCX", company: "SpaceX", date: "2026-12-23", insider: "Shotwell Gwynne", title: "President and COO", type: "Sale", shares: 2500, price: 154.56, value: 386400 },
 ];

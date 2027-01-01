@@ -79,6 +79,17 @@
   {
     "company": "Quantum Space",
     "ticker": "QSPC",
+    "form": "SCHEDULE 13G",
+    "items": "",
+    "date": "2026-12-31",
+    "description": "xslSCHEDULE_13G_X02/primary_doc.xml",
+    "accessionNumber": "0001011438-26-000772",
+    "url": "https://www.sec.gov/Archives/edgar/data/2145371/000101143826000772/xslSCHEDULE_13G_X02/primary_doc.xml",
+    "isIPO": false
+  },
+  {
+    "company": "Quantum Space",
+    "ticker": "QSPC",
     "form": "S-1",
     "items": "",
     "date": "2026-12-21",
@@ -1441,17 +1452,6 @@
     "isIPO": false
   },
   {
-    "company": "Rocket Lab",
-    "ticker": "RKLB",
-    "form": "4",
-    "items": "",
-    "date": "2026-10-02",
-    "description": "xslF345X06/edgardoc.xml",
-    "accessionNumber": "0002001011-26-000143",
-    "url": "https://www.sec.gov/Archives/edgar/data/1819994/000200101126000143/xslF345X06/edgardoc.xml",
-    "isIPO": false
-  },
-  {
     "company": "Firefly Aerospace",
     "ticker": "FLY",
     "form": "4",
@@ -1559,17 +1559,6 @@
     "description": "fly-20260930.htm",
     "accessionNumber": "0001193125-26-415543",
     "url": "https://www.sec.gov/Archives/edgar/data/1860160/000119312526415543/fly-20260930.htm",
-    "isIPO": false
-  },
-  {
-    "company": "Firefly Aerospace",
-    "ticker": "FLY",
-    "form": "4",
-    "items": "",
-    "date": "2026-10-02",
-    "description": "xslF345X06/ownership.xml",
-    "accessionNumber": "0001193125-26-412788",
-    "url": "https://www.sec.gov/Archives/edgar/data/1860160/000119312526412788/xslF345X06/ownership.xml",
     "isIPO": false
   },
   {
@@ -2354,17 +2343,6 @@
     "isIPO": false
   },
   {
-    "company": "Joby Aviation",
-    "ticker": "JOBY",
-    "form": "4",
-    "items": "",
-    "date": "2026-10-02",
-    "description": "xslF345X06/wk-form4_1790972256.xml",
-    "accessionNumber": "0001819848-26-000474",
-    "url": "https://www.sec.gov/Archives/edgar/data/1819848/000181984826000474/xslF345X06/wk-form4_1790972256.xml",
-    "isIPO": false
-  },
-  {
     "company": "Cerebras",
     "ticker": "CBRS",
     "form": "4",
@@ -2527,17 +2505,6 @@
     "description": "xslF345X06/wk-form4_1791319899.xml",
     "accessionNumber": "0001628280-26-065256",
     "url": "https://www.sec.gov/Archives/edgar/data/2021728/000162828026065256/xslF345X06/wk-form4_1791319899.xml",
-    "isIPO": false
-  },
-  {
-    "company": "Cerebras",
-    "ticker": "CBRS",
-    "form": "4",
-    "items": "",
-    "date": "2026-10-02",
-    "description": "xslF345X06/ownership.xml",
-    "accessionNumber": "0001193125-26-412337",
-    "url": "https://www.sec.gov/Archives/edgar/data/2021728/000119312526412337/xslF345X06/ownership.xml",
     "isIPO": false
   },
   {
@@ -3113,28 +3080,6 @@
     "isIPO": false
   },
   {
-    "company": "NuScale Power",
-    "ticker": "SMR",
-    "form": "4",
-    "items": "",
-    "date": "2026-10-02",
-    "description": "xslF345X06/wk-form4_1790971958.xml",
-    "accessionNumber": "0001194751-26-000006",
-    "url": "https://www.sec.gov/Archives/edgar/data/1822966/000119475126000006/xslF345X06/wk-form4_1790971958.xml",
-    "isIPO": false
-  },
-  {
-    "company": "NuScale Power",
-    "ticker": "SMR",
-    "form": "4",
-    "items": "",
-    "date": "2026-10-02",
-    "description": "xslF345X06/wk-form4_1790971909.xml",
-    "accessionNumber": "0001197571-26-000002",
-    "url": "https://www.sec.gov/Archives/edgar/data/1822966/000119757126000002/xslF345X06/wk-form4_1790971909.xml",
-    "isIPO": false
-  },
-  {
     "company": "Nano Nuclear Energy",
     "ticker": "NNE",
     "form": "4",
@@ -3333,17 +3278,6 @@
     "isIPO": false
   },
   {
-    "company": "Nano Nuclear Energy",
-    "ticker": "NNE",
-    "form": "8-K",
-    "items": "1.01,3.02,7.01,9.01",
-    "date": "2026-10-02",
-    "description": "form8-k.htm",
-    "accessionNumber": "0001493152-26-045534",
-    "url": "https://www.sec.gov/Archives/edgar/data/1923891/000149315226045534/form8-k.htm",
-    "isIPO": false
-  },
-  {
     "company": "Planet Labs",
     "ticker": "PL",
     "form": "4",
@@ -3473,17 +3407,6 @@
     "description": "xslF345X06/ownership.xml",
     "accessionNumber": "0002058452-26-000009",
     "url": "https://www.sec.gov/Archives/edgar/data/1836833/000205845226000009/xslF345X06/ownership.xml",
-    "isIPO": false
-  },
-  {
-    "company": "Planet Labs",
-    "ticker": "PL",
-    "form": "4",
-    "items": "",
-    "date": "2026-10-02",
-    "description": "xslF345X06/ownership.xml",
-    "accessionNumber": "0001836833-26-000046",
-    "url": "https://www.sec.gov/Archives/edgar/data/1836833/000183683326000046/xslF345X06/ownership.xml",
     "isIPO": false
   },
   {
@@ -3773,28 +3696,6 @@
     "isIPO": false
   },
   {
-    "company": "Recursion Pharmaceuticals",
-    "ticker": "RXRX",
-    "form": "4",
-    "items": "",
-    "date": "2026-10-02",
-    "description": "xslF345X06/wk-form4_1790979462.xml",
-    "accessionNumber": "0001601830-26-000116",
-    "url": "https://www.sec.gov/Archives/edgar/data/1601830/000160183026000116/xslF345X06/wk-form4_1790979462.xml",
-    "isIPO": false
-  },
-  {
-    "company": "Recursion Pharmaceuticals",
-    "ticker": "RXRX",
-    "form": "4",
-    "items": "",
-    "date": "2026-10-02",
-    "description": "xslF345X06/wk-form4_1790979423.xml",
-    "accessionNumber": "0001601830-26-000115",
-    "url": "https://www.sec.gov/Archives/edgar/data/1601830/000160183026000115/xslF345X06/wk-form4_1790979423.xml",
-    "isIPO": false
-  },
-  {
     "company": "Eikon Therapeutics",
     "ticker": "EIKN",
     "form": "10-Q",
@@ -3968,17 +3869,6 @@
     "description": "achr-20261109.htm",
     "accessionNumber": "0001824502-26-000087",
     "url": "https://www.sec.gov/Archives/edgar/data/1824502/000182450226000087/achr-20261109.htm",
-    "isIPO": false
-  },
-  {
-    "company": "Archer Aviation",
-    "ticker": "ACHR",
-    "form": "8-K",
-    "items": "7.01",
-    "date": "2026-10-02",
-    "description": "achr-20260929.htm",
-    "accessionNumber": "0001824502-26-000078",
-    "url": "https://www.sec.gov/Archives/edgar/data/1824502/000182450226000078/achr-20260929.htm",
     "isIPO": false
   },
   {
@@ -4807,28 +4697,6 @@
     "isIPO": false
   },
   {
-    "company": "Vertical Aerospace",
-    "ticker": "EVTL",
-    "form": "4",
-    "items": "",
-    "date": "2026-10-02",
-    "description": "xslF345X06/tm2626834-1_4seq1.xml",
-    "accessionNumber": "0001104659-26-113437",
-    "url": "https://www.sec.gov/Archives/edgar/data/1867102/000110465926113437/xslF345X06/tm2626834-1_4seq1.xml",
-    "isIPO": false
-  },
-  {
-    "company": "Vertical Aerospace",
-    "ticker": "EVTL",
-    "form": "6-K",
-    "items": "",
-    "date": "2026-10-02",
-    "description": "tm2625635d1_6k.htm",
-    "accessionNumber": "0001104659-26-113318",
-    "url": "https://www.sec.gov/Archives/edgar/data/1867102/000110465926113318/tm2625635d1_6k.htm",
-    "isIPO": false
-  },
-  {
     "company": "Pasqal",
     "ticker": "PSQL",
     "form": "SCHEDULE 13D",
@@ -5079,17 +4947,6 @@
     "description": "d177718d6k.htm",
     "accessionNumber": "0001193125-26-414493",
     "url": "https://www.sec.gov/Archives/edgar/data/2113060/000119312526414493/d177718d6k.htm",
-    "isIPO": false
-  },
-  {
-    "company": "IQM Quantum Computers",
-    "ticker": "IQMX",
-    "form": "6-K",
-    "items": "",
-    "date": "2026-10-02",
-    "description": "d104807d6k.htm",
-    "accessionNumber": "0001193125-26-411337",
-    "url": "https://www.sec.gov/Archives/edgar/data/2113060/000119312526411337/d104807d6k.htm",
     "isIPO": false
   },
   {
@@ -6083,17 +5940,6 @@
     "isIPO": false
   },
   {
-    "company": "Deep Isolation",
-    "ticker": "DBHL",
-    "form": "8-K",
-    "items": "7.01,9.01",
-    "date": "2026-10-02",
-    "description": "ea0307514-8k_deep.htm",
-    "accessionNumber": "0001213900-26-106187",
-    "url": "https://www.sec.gov/Archives/edgar/data/1918080/000121390026106187/ea0307514-8k_deep.htm",
-    "isIPO": false
-  },
-  {
     "company": "D-Wave Quantum",
     "ticker": "QBTS",
     "form": "4",
@@ -6663,6 +6509,17 @@
     "description": "xslF345X06/wk-form4_1793831512.xml",
     "accessionNumber": "0001628280-26-070304",
     "url": "https://www.sec.gov/Archives/edgar/data/2007825/000162828026070304/xslF345X06/wk-form4_1793831512.xml",
+    "isIPO": false
+  },
+  {
+    "company": "Elroy Air",
+    "ticker": "ELRY",
+    "form": "S-1",
+    "items": "",
+    "date": "2026-12-31",
+    "description": "ea0316084-01.htm",
+    "accessionNumber": "0001213900-26-134665",
+    "url": "https://www.sec.gov/Archives/edgar/data/2088805/000121390026134665/ea0316084-01.htm",
     "isIPO": false
   },
   {
@@ -8569,17 +8426,6 @@
     "isIPO": false
   },
   {
-    "company": "Credo Semiconductor",
-    "ticker": "CRDO",
-    "form": "4",
-    "items": "",
-    "date": "2026-10-02",
-    "description": "xslF345X06/wk-form4_1790974671.xml",
-    "accessionNumber": "0001628280-26-064627",
-    "url": "https://www.sec.gov/Archives/edgar/data/1807794/000162828026064627/xslF345X06/wk-form4_1790974671.xml",
-    "isIPO": false
-  },
-  {
     "company": "Iambic Therapeutics",
     "ticker": "IAM",
     "form": "8-K",
@@ -9031,17 +8877,6 @@
     "isIPO": false
   },
   {
-    "company": "HawkEye 360",
-    "ticker": "HAWK",
-    "form": "4",
-    "items": "",
-    "date": "2026-10-02",
-    "description": "xslF345X06/form4-10022026_081016.xml",
-    "accessionNumber": "0002127288-26-000008",
-    "url": "https://www.sec.gov/Archives/edgar/data/1750704/000212728826000008/xslF345X06/form4-10022026_081016.xml",
-    "isIPO": false
-  },
-  {
     "company": "Nth Cycle",
     "ticker": "NTH",
     "form": "S-1",
@@ -9438,17 +9273,6 @@
     "isIPO": false
   },
   {
-    "company": "Velo3D",
-    "ticker": "VELO",
-    "form": "8-K",
-    "items": "1.01,5.02,9.01",
-    "date": "2026-10-02",
-    "description": "velo-20260928.htm",
-    "accessionNumber": "0001193125-26-412304",
-    "url": "https://www.sec.gov/Archives/edgar/data/1825079/000119312526412304/velo-20260928.htm",
-    "isIPO": false
-  },
-  {
     "company": "Merlin",
     "ticker": "MRLN",
     "form": "4",
@@ -9589,6 +9413,17 @@
     "description": "xslSCHEDULE_13G_X02/primary_doc.xml",
     "accessionNumber": "0002012383-26-003950",
     "url": "https://www.sec.gov/Archives/edgar/data/2086587/000201238326003950/xslSCHEDULE_13G_X02/primary_doc.xml",
+    "isIPO": false
+  },
+  {
+    "company": "BETA Technologies",
+    "ticker": "BETA",
+    "form": "4",
+    "items": "",
+    "date": "2026-12-31",
+    "description": "xslF345X06/ownership.xml",
+    "accessionNumber": "0001193125-26-516501",
+    "url": "https://www.sec.gov/Archives/edgar/data/1784570/000119312526516501/xslF345X06/ownership.xml",
     "isIPO": false
   },
   {

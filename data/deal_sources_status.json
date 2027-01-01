@@ -1,15 +1,15 @@
 {
-  "generated_at": "2027-01-01T08:24:21+00:00",
+  "generated_at": "2027-01-01T15:00:25+00:00",
   "window": {
-    "since": "2026-12-25T08:24:05.536440+00:00",
-    "until": "2027-01-01T08:24:05.536440+00:00"
+    "since": "2026-12-25T15:00:09.389048+00:00",
+    "until": "2027-01-01T15:00:09.389048+00:00"
   },
   "sources": [
     {
       "source": "news_raw.json",
       "kind": "news",
-      "items": 3,
-      "funding": 3,
+      "items": 4,
+      "funding": 4,
       "error": null
     },
     {
@@ -29,15 +29,15 @@
     {
       "source": "Pulse 2.0",
       "kind": "wordpress",
-      "items": 153,
-      "funding": 102,
+      "items": 187,
+      "funding": 118,
       "error": null
     },
     {
       "source": "AI Insider",
       "kind": "wordpress",
-      "items": 38,
-      "funding": 29,
+      "items": 39,
+      "funding": 30,
       "error": null
     },
     {
@@ -50,15 +50,15 @@
     {
       "source": "SpaceNews",
       "kind": "wordpress",
-      "items": 23,
-      "funding": 5,
+      "items": 24,
+      "funding": 6,
       "error": null
     },
     {
       "source": "Payload",
       "kind": "wordpress",
       "items": 5,
-      "funding": 1,
+      "funding": 0,
       "error": null
     },
     {
@@ -139,16 +139,9 @@
       "error": null
     },
     {
-      "source": "Silicon Canals",
-      "kind": "wordpress",
-      "items": 0,
-      "funding": 0,
-      "error": "HTTPError: 403 Client Error: Forbidden for url: https://siliconcanals.com/wp-json/wp/v2/posts?after=2026-12-24T08%3A24%3A05&before=2027-01-02T08%3A24%3A05&per_page=100&page=1&orderby=date&order=desc&_fields=date_gmt%2Clink%2Ctitle%2Cexcerpt"
-    },
-    {
       "source": "SpaceWatch Global",
       "kind": "wordpress",
-      "items": 16,
+      "items": 17,
       "funding": 2,
       "error": null
     },

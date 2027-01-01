@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T08:24:05.133Z",
+ "generated_at": "2027-01-01T14:43:43.963Z",
  "sources": [
   {
    "source": "TechCrunch",
@@ -22,7 +22,7 @@
   {
    "source": "MIT Tech Review",
    "items": 10,
-   "newest": "2026-12-31",
+   "newest": "2027-01-01",
    "error": null
   },
   {
@@ -34,7 +34,7 @@
   {
    "source": "The Verge",
    "items": 10,
-   "newest": "2026-12-31",
+   "newest": "2027-01-01",
    "error": null
   },
   {
@@ -76,7 +76,7 @@
   {
    "source": "War on the Rocks",
    "items": 100,
-   "newest": "2026-12-31",
+   "newest": "2027-01-01",
    "error": null
   },
   {
@@ -148,7 +148,7 @@
   {
    "source": "Payload",
    "items": 13,
-   "newest": "2026-12-31",
+   "newest": "2027-01-01",
    "error": null
   },
   {
@@ -176,10 +176,22 @@
    "error": null
   },
   {
-   "source": "FlightGlobal",
-   "items": 0,
-   "newest": null,
-   "error": "HTTP 403"
+   "source": "AVweb",
+   "items": 10,
+   "newest": "2026-12-31",
+   "error": null
+  },
+  {
+   "source": "FLYING",
+   "items": 10,
+   "newest": "2027-01-01",
+   "error": null
+  },
+  {
+   "source": "The Air Current",
+   "items": 10,
+   "newest": "2026-12-30",
+   "error": null
   },
   {
    "source": "eVTOL Insights",
@@ -195,7 +207,7 @@
   },
   {
    "source": "World Nuclear News",
-   "items": 27,
+   "items": 22,
    "newest": "2026-12-31",
    "error": null
   },
@@ -262,7 +274,7 @@
   {
    "source": "EE Times",
    "items": 10,
-   "newest": "2026-12-31",
+   "newest": "2027-01-01",
    "error": null
   },
   {
@@ -286,7 +298,7 @@
   {
    "source": "Inside Quantum Technology",
    "items": 10,
-   "newest": "2026-12-31",
+   "newest": "2027-01-01",
    "error": null
   },
   {
@@ -376,7 +388,7 @@
   {
    "source": "Axios",
    "items": 100,
-   "newest": "2026-12-31",
+   "newest": "2027-01-01",
    "error": null
   },
   {
@@ -390,12 +402,6 @@
    "items": 24,
    "newest": "2026-12-31",
    "error": null
-  },
-  {
-   "source": "Tech.eu",
-   "items": 0,
-   "newest": null,
-   "error": "HTTP 403"
   },
   {
    "source": "Globes",
@@ -496,7 +502,7 @@
   {
    "source": "SpaceWatch Global",
    "items": 20,
-   "newest": "2026-12-31",
+   "newest": "2027-01-01",
    "error": null
   }
  ]

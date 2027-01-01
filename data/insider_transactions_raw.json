@@ -2398,28 +2398,6 @@
     "value": 64000.0
   },
   {
-    "ticker": "SMR",
-    "company": "NuScale Power",
-    "date": "2026-10-02",
-    "insider": "BOECKMANN ALAN L",
-    "title": "",
-    "transaction_type": "Grant",
-    "shares": 4509,
-    "price": 0.0,
-    "value": 0.0
-  },
-  {
-    "ticker": "SMR",
-    "company": "NuScale Power",
-    "date": "2026-10-02",
-    "insider": "KRESA KENT",
-    "title": "",
-    "transaction_type": "Grant",
-    "shares": 3338,
-    "price": 0.0,
-    "value": 0.0
-  },
-  {
     "ticker": "NNE",
     "company": "Nano Nuclear Energy",
     "date": "2026-12-28",
@@ -7328,6 +7306,39 @@
   {
     "ticker": "BETA",
     "company": "BETA Technologies",
+    "date": "2026-12-31",
+    "insider": "Clark Kyle",
+    "title": "SEE REMARKS",
+    "transaction_type": "Sale",
+    "shares": 15000,
+    "price": 15.2107,
+    "value": 228160.5
+  },
+  {
+    "ticker": "BETA",
+    "company": "BETA Technologies",
+    "date": "2026-12-31",
+    "insider": "Clark Kyle",
+    "title": "SEE REMARKS",
+    "transaction_type": "Sale",
+    "shares": 15000,
+    "price": 14.784,
+    "value": 221760.0
+  },
+  {
+    "ticker": "BETA",
+    "company": "BETA Technologies",
+    "date": "2026-12-31",
+    "insider": "Clark Kyle",
+    "title": "SEE REMARKS",
+    "transaction_type": "Sale",
+    "shares": 15000,
+    "price": 14.6607,
+    "value": 219910.5
+  },
+  {
+    "ticker": "BETA",
+    "company": "BETA Technologies",
     "date": "2026-12-28",
     "insider": "Clark Kyle",
     "title": "SEE REMARKS",
@@ -7434,28 +7445,6 @@
     "shares": 15000,
     "price": 14.509,
     "value": 217635.0
-  },
-  {
-    "ticker": "BETA",
-    "company": "BETA Technologies",
-    "date": "2026-12-14",
-    "insider": "Clark Kyle",
-    "title": "SEE REMARKS",
-    "transaction_type": "Sale",
-    "shares": 15000,
-    "price": 17.2129,
-    "value": 258193.50000000003
-  },
-  {
-    "ticker": "BETA",
-    "company": "BETA Technologies",
-    "date": "2026-12-14",
-    "insider": "Clark Kyle",
-    "title": "SEE REMARKS",
-    "transaction_type": "Sale",
-    "shares": 15000,
-    "price": 16.6432,
-    "value": 249648.0
   },
   {
     "ticker": "QSI",
