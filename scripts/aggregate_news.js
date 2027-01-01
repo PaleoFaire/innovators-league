@@ -92,7 +92,6 @@ const RSS_FEEDS = [
   { name: 'Axios', url: 'https://api.axios.com/feed/', category: 'tech' },
   { name: 'Semafor', url: 'https://www.semafor.com/rss.xml', category: 'tech' },
   { name: 'Sifted', url: 'https://sifted.eu/feed', category: 'startups' },
-  { name: 'Tech.eu', url: 'https://tech.eu/feed/', category: 'startups' },
 
   // Israel, Korea, China, India, Britain, the Nordics and European biotech and space: raises there were being missed
   { name: 'Globes', url: 'https://en.globes.co.il/WebService/Rss/RssFeeder.asmx/FeederNode?iID=1725', category: 'startups' },

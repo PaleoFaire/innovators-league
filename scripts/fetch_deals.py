@@ -100,7 +100,6 @@ WP_SOURCES = [
     ("Silicon Republic", "https://www.siliconrepublic.com/wp-json/wp/v2/posts", False),
     ("BetaKit", "https://betakit.com/wp-json/wp/v2/posts", False),
     ("Startup Daily", "https://www.startupdaily.net/wp-json/wp/v2/posts", False),
-    ("Silicon Canals", "https://siliconcanals.com/wp-json/wp/v2/posts", False),
     ("SpaceWatch Global", "https://spacewatch.global/wp-json/wp/v2/posts", False),
     ("European Spaceflight", "https://europeanspaceflight.com/wp-json/wp/v2/posts", False),
 ]
