@@ -1043,11 +1043,11 @@
     "note": "DE inc, Pasadena CA. Form D/D-A 2022-2026."
   },
   "Carbon Robotics": {
-    "cik": "",
-    "confidence": "None",
-    "edgarName": "",
-    "hasFormD": false,
-    "note": "Carbon Robotics Inc. (CIK 1680119) is another company; removed 30 Dec 2026"
+    "cik": "0001763479",
+    "confidence": "High",
+    "edgarName": "CARBON AUTONOMOUS ROBOTIC SYSTEMS INC.",
+    "hasFormD": true,
+    "note": "Legal name from its own page; a founder is named on the filing. Carbon Robotics Inc. (CIK 1680119) is another company"
   },
   "CarbonCapture Inc.": {
     "cik": "",
@@ -7978,5 +7978,96 @@
     "edgarName": "Virtual Incision Corp",
     "hasFormD": true,
     "note": "James Alecxih is named on its Form D; confirmed 30 Dec 2026"
+  },
+  "Antaris": {
+    "cik": "0001992691",
+    "confidence": "High",
+    "edgarName": "Antaris, Inc.",
+    "hasFormD": true,
+    "note": "Legal name from its own page; a founder is named on the filing"
+  },
+  "Fulcrum Autonomy": {
+    "cik": "0002009770",
+    "confidence": "High",
+    "edgarName": "BBG Aerosystems Inc.",
+    "hasFormD": true,
+    "note": "Legal name from its own page; a founder is named on the filing"
+  },
+  "Efficient Computer": {
+    "cik": "0002002716",
+    "confidence": "High",
+    "edgarName": "EfficientAI Corp",
+    "hasFormD": true,
+    "note": "Legal name from its own page; a founder is named on the filing"
+  },
+  "Sanctuary AI": {
+    "cik": "0001900513",
+    "confidence": "High",
+    "edgarName": "Sanctuary Cognitive Systems Corp",
+    "hasFormD": true,
+    "note": "Legal name from its own page; a founder is named on the filing"
+  },
+  "Texture Energy": {
+    "cik": "0001988123",
+    "confidence": "High",
+    "edgarName": "Texture Corp.",
+    "hasFormD": true,
+    "note": "Legal name from its own page; a founder is named on the filing"
+  },
+  "Avatar Robotics": {
+    "cik": "0002105674",
+    "confidence": "High",
+    "edgarName": "Avatar Systems, Inc.",
+    "hasFormD": true,
+    "note": "Legal name from its own page; a founder is named on the filing"
+  },
+  "Vaulted Deep": {
+    "cik": "0001993665",
+    "confidence": "High",
+    "edgarName": "CARBON REMOVAL CO., INC.",
+    "hasFormD": true,
+    "note": "Legal name from its own page; a founder is named on the filing"
+  },
+  "Tesser Atomics": {
+    "cik": "0002147858",
+    "confidence": "High",
+    "edgarName": "TMNTec, Inc.",
+    "hasFormD": true,
+    "note": "Legal name from its own page; a founder is named on the filing"
+  },
+  "NLM Photonics": {
+    "cik": "0001764677",
+    "confidence": "High",
+    "edgarName": "Nonlinear Materials Corp",
+    "hasFormD": true,
+    "note": "Legal name from its own page; a founder is named on the filing"
+  },
+  "ChipAgents": {
+    "cik": "0002032488",
+    "confidence": "High",
+    "edgarName": "Alpha Design AI, Inc.",
+    "hasFormD": true,
+    "note": "Legal name from its own page; a founder is named on the filing"
+  },
+  "Guidewheel": {
+    "cik": "0001938632",
+    "confidence": "High",
+    "edgarName": "Safi Analytics PBC",
+    "hasFormD": true,
+    "note": "Legal name from its own page; a founder is named on the filing"
+  },
+  "Viridi": {
+    "cik": "0001731563",
+    "confidence": "High",
+    "edgarName": "Viridi Parente, Inc.",
+    "hasFormD": true,
+    "note": "Legal name from its own page; a founder is named on the filing"
+  },
+  "Qolab": {
+    "cik": "0002024359",
+    "confidence": "High",
+    "edgarName": "Qolab, Inc.",
+    "hasFormD": true,
+    "note": "Legal name from its own page; a founder is named on the filing"
   }
 }

@@ -1,12 +1,12 @@
 // Auto-generated Form D + SAFE exempt-offering filings
 // Source: SEC EDGAR (public) — full-text search + daily index
-// Last updated: 2027-01-01 09:17:17 UTC
-// Total: 316 filings across 247 companies
+// Last updated: 2027-01-01 09:31:47 UTC
+// Total: 333 filings across 259 companies
 const FORM_D_FILINGS = {
-  "generated_at": "2027-01-01T09:17:17.126207+00:00",
+  "generated_at": "2027-01-01T09:31:47.879677+00:00",
   "source": "SEC EDGAR Form D (full-text search + daily index)",
   "lookback_days": 60,
-  "total_filings": 316,
+  "total_filings": 333,
   "filings": [
     {
       "match_method": "cik",
@@ -2083,6 +2083,29 @@ const FORM_D_FILINGS = {
     },
     {
       "match_method": "cik",
+      "match_evidence": "filer CIK 2147858 == our recorded CIK",
+      "company": "Tesser Atomics",
+      "issuer_name": "TMNTec, Inc.",
+      "form": "D",
+      "filed_date": "2026-10-02",
+      "cik": "2147858",
+      "accession": "0001123292-26-001339",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/2147858/000112329226001339/primary_doc.xml",
+      "offering_amount": "Indefinite",
+      "amount_sold": "5125000",
+      "amount_remaining": "Indefinite",
+      "securities_type": "Equity",
+      "related_persons": [
+        "Per Peterson",
+        "Christopher Payne",
+        "Marissa Peterson",
+        "Rachel Slaybaugh"
+      ],
+      "is_safe": false,
+      "source": "edgar-quarterly-list"
+    },
+    {
+      "match_method": "cik",
       "match_evidence": "filer CIK 1975623 == our recorded CIK",
       "company": "CScale",
       "issuer_name": "CScale, Inc.",
@@ -2672,6 +2695,53 @@ const FORM_D_FILINGS = {
     },
     {
       "match_method": "cik",
+      "match_evidence": "filer CIK 1764677 == our recorded CIK",
+      "company": "NLM Photonics",
+      "issuer_name": "Nonlinear Materials Corp",
+      "form": "D",
+      "filed_date": "2026-08-27",
+      "cik": "1764677",
+      "accession": "0001764677-26-000003",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/1764677/000176467726000003/primary_doc.xml",
+      "offering_amount": "13000000",
+      "amount_sold": "9499991",
+      "amount_remaining": "3500009",
+      "securities_type": "Equity",
+      "related_persons": [
+        "Brad Booth",
+        "Lewis Johnson",
+        "Frank Balas",
+        "Andrew Grenville",
+        "David Weekes"
+      ],
+      "is_safe": false,
+      "source": "edgar-quarterly-list"
+    },
+    {
+      "match_method": "cik",
+      "match_evidence": "filer CIK 1764677 == our recorded CIK",
+      "company": "NLM Photonics",
+      "issuer_name": "Nonlinear Materials Corp",
+      "form": "D",
+      "filed_date": "2026-08-27",
+      "cik": "1764677",
+      "accession": "0001764677-26-000004",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/1764677/000176467726000004/primary_doc.xml",
+      "offering_amount": "1000000",
+      "amount_sold": "1000000",
+      "amount_remaining": "0",
+      "securities_type": "Equity",
+      "related_persons": [
+        "Brad Booth",
+        "Lewis Johnson",
+        "Frank Balas",
+        "Andrew Grenville"
+      ],
+      "is_safe": false,
+      "source": "edgar-quarterly-list"
+    },
+    {
+      "match_method": "cik",
       "match_evidence": "filer CIK 1751463 == our recorded CIK",
       "company": "ICON",
       "issuer_name": "ICON Technology, Inc.",
@@ -2791,6 +2861,31 @@ const FORM_D_FILINGS = {
         "Hoosiweng Ow",
         "Danielle Rapson",
         "Dan Leff"
+      ],
+      "is_safe": false,
+      "source": "edgar-quarterly-list"
+    },
+    {
+      "match_method": "cik",
+      "match_evidence": "filer CIK 2002716 == our recorded CIK",
+      "company": "Efficient Computer",
+      "issuer_name": "EfficientAI Corp",
+      "form": "D",
+      "filed_date": "2026-08-24",
+      "cik": "2002716",
+      "accession": "0002002716-26-000001",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/2002716/000200271626000001/primary_doc.xml",
+      "offering_amount": "103074664",
+      "amount_sold": "93074666",
+      "amount_remaining": "9999998",
+      "securities_type": "Equity",
+      "related_persons": [
+        "Brandon Lucia",
+        "Alexander Hawkinson",
+        "Greg Reichow",
+        "Nathan Beckmann",
+        "Peter Zhou",
+        "Andrew Marks"
       ],
       "is_safe": false,
       "source": "edgar-quarterly-list"
@@ -3276,6 +3371,31 @@ const FORM_D_FILINGS = {
     },
     {
       "match_method": "cik",
+      "match_evidence": "filer CIK 2032488 == our recorded CIK",
+      "company": "ChipAgents",
+      "issuer_name": "Alpha Design AI, Inc.",
+      "form": "D",
+      "filed_date": "2026-07-29",
+      "cik": "2032488",
+      "accession": "0001231919-26-000810",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/2032488/000123191926000810/primary_doc.xml",
+      "offering_amount": "59999917",
+      "amount_sold": "59820856",
+      "amount_remaining": "179061",
+      "securities_type": "Equity",
+      "related_persons": [
+        "Wang Yang",
+        "Lance Co Ting Keh",
+        "Ivan Bercovich",
+        "John Bowers",
+        "Wen Hsieh",
+        "Daisy Cai"
+      ],
+      "is_safe": false,
+      "source": "edgar-quarterly-list"
+    },
+    {
+      "match_method": "cik",
       "match_evidence": "filer CIK 1998786 == our recorded CIK",
       "company": "Antares",
       "issuer_name": "Antares Nuclear, Inc.",
@@ -3599,6 +3719,28 @@ const FORM_D_FILINGS = {
         "David Johnson",
         "Adrien Gaidon",
         "Colin Beirne"
+      ],
+      "is_safe": false,
+      "source": "edgar-quarterly-list"
+    },
+    {
+      "match_method": "cik",
+      "match_evidence": "filer CIK 2024359 == our recorded CIK",
+      "company": "Qolab",
+      "issuer_name": "Qolab, Inc.",
+      "form": "D",
+      "filed_date": "2026-07-15",
+      "cik": "2024359",
+      "accession": "0002024359-26-000003",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/2024359/000202435926000003/primary_doc.xml",
+      "offering_amount": "50096469",
+      "amount_sold": "44147466",
+      "amount_remaining": "5949003",
+      "securities_type": "Equity",
+      "related_persons": [
+        "Michael Kim",
+        "Alan Ho",
+        "Robert McDermott"
       ],
       "is_safe": false,
       "source": "edgar-quarterly-list"
@@ -4136,6 +4278,30 @@ const FORM_D_FILINGS = {
         "Bilal Zuberi",
         "Tyler Rowe",
         "Guy Filippelli"
+      ],
+      "is_safe": false,
+      "source": "edgar-quarterly-list"
+    },
+    {
+      "match_method": "cik",
+      "match_evidence": "filer CIK 1988123 == our recorded CIK",
+      "company": "Texture Energy",
+      "issuer_name": "Texture Corp.",
+      "form": "D",
+      "filed_date": "2026-06-12",
+      "cik": "1988123",
+      "accession": "0001988123-26-000001",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/1988123/000198812326000001/primary_doc.xml",
+      "offering_amount": "12500000",
+      "amount_sold": "12469994",
+      "amount_remaining": "30006",
+      "securities_type": "Equity",
+      "related_persons": [
+        "Sanjiv Sanghavi",
+        "Victor Quinn",
+        "Nicholas Brown",
+        "Rick Zullo",
+        "Kareem Dabbagh"
       ],
       "is_safe": false,
       "source": "edgar-quarterly-list"
@@ -4748,6 +4914,54 @@ const FORM_D_FILINGS = {
     },
     {
       "match_method": "cik",
+      "match_evidence": "filer CIK 2032488 == our recorded CIK",
+      "company": "ChipAgents",
+      "issuer_name": "Alpha Design AI, Inc.",
+      "form": "D",
+      "filed_date": "2026-05-11",
+      "cik": "2032488",
+      "accession": "0001231919-26-000470",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/2032488/000123191926000470/primary_doc.xml",
+      "offering_amount": "21022474",
+      "amount_sold": "21022474",
+      "amount_remaining": "0",
+      "securities_type": "Equity",
+      "related_persons": [
+        "Yang Wang",
+        "Lance Co Ting Keh",
+        "Wen Hsieh",
+        "John Bowers",
+        "Ivan Bercovich"
+      ],
+      "is_safe": false,
+      "source": "edgar-quarterly-list"
+    },
+    {
+      "match_method": "cik",
+      "match_evidence": "filer CIK 2032488 == our recorded CIK",
+      "company": "ChipAgents",
+      "issuer_name": "Alpha Design AI, Inc.",
+      "form": "D",
+      "filed_date": "2026-05-11",
+      "cik": "2032488",
+      "accession": "0001231919-26-000471",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/2032488/000123191926000471/primary_doc.xml",
+      "offering_amount": "49999237",
+      "amount_sold": "49999237",
+      "amount_remaining": "0",
+      "securities_type": "Equity",
+      "related_persons": [
+        "Yang Wang",
+        "Lance Co Ting Keh",
+        "Wen Hsieh",
+        "John Bowers",
+        "Ivan Bercovich"
+      ],
+      "is_safe": false,
+      "source": "edgar-quarterly-list"
+    },
+    {
+      "match_method": "cik",
       "match_evidence": "filer CIK 2130284 == our recorded CIK",
       "company": "Federated Biologics",
       "issuer_name": "Federated Biologics Inc.",
@@ -5095,6 +5309,32 @@ const FORM_D_FILINGS = {
         "Colm O'Brien",
         "Jamie Wedderburn",
         "Erin Price-Wright"
+      ],
+      "is_safe": false,
+      "source": "edgar-quarterly-list"
+    },
+    {
+      "match_method": "cik",
+      "match_evidence": "filer CIK 1900513 == our recorded CIK",
+      "company": "Sanctuary AI",
+      "issuer_name": "Sanctuary Cognitive Systems Corp",
+      "form": "D",
+      "filed_date": "2026-04-20",
+      "cik": "1900513",
+      "accession": "0000912282-26-000625",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/1900513/000091228226000625/primary_doc.xml",
+      "offering_amount": "1546414",
+      "amount_sold": "1546414",
+      "amount_remaining": "0",
+      "securities_type": "Equity",
+      "related_persons": [
+        "Olivia Norton",
+        "James Wells",
+        "Ajay Agrawal",
+        "Mark Evans",
+        "Martin Reed",
+        "John Watson",
+        "Daniel Friedmann"
       ],
       "is_safe": false,
       "source": "edgar-quarterly-list"
@@ -5788,6 +6028,28 @@ const FORM_D_FILINGS = {
     },
     {
       "match_method": "cik",
+      "match_evidence": "filer CIK 1992691 == our recorded CIK",
+      "company": "Antaris",
+      "issuer_name": "Antaris, Inc.",
+      "form": "D",
+      "filed_date": "2026-03-31",
+      "cik": "1992691",
+      "accession": "0001992691-26-000001",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/1992691/000199269126000001/primary_doc.xml",
+      "offering_amount": "28050894",
+      "amount_sold": "12701363",
+      "amount_remaining": "15349531",
+      "securities_type": "Equity",
+      "related_persons": [
+        "Thomas Barton",
+        "Karthikeyan Govindhasamy",
+        "Gaurav Manglik"
+      ],
+      "is_safe": false,
+      "source": "edgar-quarterly-list"
+    },
+    {
+      "match_method": "cik",
       "match_evidence": "filer CIK 2118171 == our recorded CIK",
       "company": "Portal Space Systems",
       "issuer_name": "Portal Space Systems Inc.",
@@ -6416,6 +6678,79 @@ const FORM_D_FILINGS = {
     },
     {
       "match_method": "cik",
+      "match_evidence": "filer CIK 2009770 == our recorded CIK",
+      "company": "Fulcrum Autonomy",
+      "issuer_name": "BBG Aerosystems Inc.",
+      "form": "D",
+      "filed_date": "2026-02-20",
+      "cik": "2009770",
+      "accession": "0002009770-26-000002",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/2009770/000200977026000002/primary_doc.xml",
+      "offering_amount": "3250009",
+      "amount_sold": "3250009",
+      "amount_remaining": "0",
+      "securities_type": "Equity",
+      "related_persons": [
+        "Edward Bozeman III",
+        "William Harvey",
+        "Joseph Musselman",
+        "Bradley Gresham"
+      ],
+      "is_safe": false,
+      "source": "edgar-quarterly-list"
+    },
+    {
+      "match_method": "cik",
+      "match_evidence": "filer CIK 2009770 == our recorded CIK",
+      "company": "Fulcrum Autonomy",
+      "issuer_name": "BBG Aerosystems Inc.",
+      "form": "D/A",
+      "filed_date": "2026-02-20",
+      "cik": "2009770",
+      "accession": "0002009770-26-000001",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/2009770/000200977026000001/primary_doc.xml",
+      "offering_amount": "6999886",
+      "amount_sold": "3749752",
+      "amount_remaining": "3250134",
+      "securities_type": "Equity",
+      "related_persons": [
+        "Edward Bozeman III",
+        "William Harvey",
+        "Joseph Musselman",
+        "Bradley Gresham"
+      ],
+      "is_safe": false,
+      "source": "edgar-quarterly-list"
+    },
+    {
+      "match_method": "cik",
+      "match_evidence": "filer CIK 1731563 == our recorded CIK",
+      "company": "Viridi",
+      "issuer_name": "Viridi Parente, Inc.",
+      "form": "D",
+      "filed_date": "2026-02-19",
+      "cik": "1731563",
+      "accession": "0000891839-26-000061",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/1731563/000089183926000061/primary_doc.xml",
+      "offering_amount": "40000000",
+      "amount_sold": "20000000",
+      "amount_remaining": "20000000",
+      "securities_type": "Debt",
+      "related_persons": [
+        "Jon Williams",
+        "David Bovenzi",
+        "Matthew Enstice",
+        "Joseph Williams",
+        "Rod Samples",
+        "Thomas Bonadio",
+        "Daniel DiPofi",
+        "Larry Montani"
+      ],
+      "is_safe": false,
+      "source": "edgar-quarterly-list"
+    },
+    {
+      "match_method": "cik",
       "match_evidence": "filer CIK 1918102 == our recorded CIK",
       "company": "Deep Fission",
       "issuer_name": "DEEP FISSION, INC.",
@@ -6493,6 +6828,27 @@ const FORM_D_FILINGS = {
         "Tony Beams"
       ],
       "is_safe": false,
+      "source": "edgar-quarterly-list"
+    },
+    {
+      "match_method": "cik",
+      "match_evidence": "filer CIK 2105674 == our recorded CIK",
+      "company": "Avatar Robotics",
+      "issuer_name": "Avatar Systems, Inc.",
+      "form": "D",
+      "filed_date": "2026-02-06",
+      "cik": "2105674",
+      "accession": "0001231919-26-000119",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/2105674/000123191926000119/primary_doc.xml",
+      "offering_amount": "6009998",
+      "amount_sold": "6009998",
+      "amount_remaining": "0",
+      "securities_type": "Equity",
+      "related_persons": [
+        "Colin Webb II",
+        "Brannon Jones"
+      ],
+      "is_safe": true,
       "source": "edgar-quarterly-list"
     },
     {
@@ -6701,6 +7057,31 @@ const FORM_D_FILINGS = {
         "Aaron Jacobson",
         "Tommy Hendrix",
         "Dave Alberga"
+      ],
+      "is_safe": false,
+      "source": "edgar-quarterly-list"
+    },
+    {
+      "match_method": "cik",
+      "match_evidence": "filer CIK 1993665 == our recorded CIK",
+      "company": "Vaulted Deep",
+      "issuer_name": "CARBON REMOVAL CO., INC.",
+      "form": "D",
+      "filed_date": "2026-01-23",
+      "cik": "1993665",
+      "accession": "0001993665-26-000001",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/1993665/000199366526000001/primary_doc.xml",
+      "offering_amount": "7699999",
+      "amount_sold": "7699999",
+      "amount_remaining": "0",
+      "securities_type": "Debt",
+      "related_persons": [
+        "Julia Reichelstein",
+        "Omar Abou-Sayed",
+        "Steve Cole",
+        "Ryan Orbuch",
+        "David Hayes",
+        "Matthew Eggers"
       ],
       "is_safe": false,
       "source": "edgar-quarterly-list"
@@ -7512,6 +7893,30 @@ const FORM_D_FILINGS = {
         "RAYMOND THOMAS III",
         "TREVOR SMITH",
         "JAMES SLIDER"
+      ],
+      "is_safe": false,
+      "source": "edgar-quarterly-list"
+    },
+    {
+      "match_method": "cik",
+      "match_evidence": "filer CIK 2002716 == our recorded CIK",
+      "company": "Efficient Computer",
+      "issuer_name": "EfficientAI Corp",
+      "form": "D",
+      "filed_date": "2025-12-03",
+      "cik": "2002716",
+      "accession": "0002002716-25-000002",
+      "filing_url": "https://www.sec.gov/Archives/edgar/data/2002716/000200271625000002/primary_doc.xml",
+      "offering_amount": "60749936",
+      "amount_sold": "53749959",
+      "amount_remaining": "6999977",
+      "securities_type": "Equity",
+      "related_persons": [
+        "Brandon Lucia",
+        "Alexander Hawkinson",
+        "Greg Reichow",
+        "Nathan Beckmann",
+        "Peter Zhou"
       ],
       "is_safe": false,
       "source": "edgar-quarterly-list"
