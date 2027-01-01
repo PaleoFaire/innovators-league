@@ -182,6 +182,15 @@
    "last_contract": "2026-03"
   },
   {
+   "company": "Cape",
+   "bucket": "Defence",
+   "score": 45.0,
+   "roles": 0,
+   "in_hiring_panel": false,
+   "last_capital": "2026-07",
+   "last_contract": "2026-09"
+  },
+  {
    "company": "Glimpse",
    "bucket": "Power & Grid",
    "score": 45.0,
@@ -197,6 +206,15 @@
    "roles": 0,
    "in_hiring_panel": false,
    "last_capital": "2026-04",
+   "last_contract": "2026-09"
+  },
+  {
+   "company": "Chaos Industries",
+   "bucket": "Defence",
+   "score": 44.3,
+   "roles": 119,
+   "in_hiring_panel": true,
+   "last_capital": null,
    "last_contract": "2026-09"
   },
   {
@@ -432,24 +450,6 @@
    "in_hiring_panel": true,
    "last_capital": null,
    "last_contract": "2025-01"
-  },
-  {
-   "company": "Chaos Industries",
-   "bucket": "Defence",
-   "score": 32.3,
-   "roles": 119,
-   "in_hiring_panel": true,
-   "last_capital": null,
-   "last_contract": null
-  },
-  {
-   "company": "Formic",
-   "bucket": "Autonomy & Robotics",
-   "score": 29.5,
-   "roles": 37,
-   "in_hiring_panel": true,
-   "last_capital": "2026-10",
-   "last_contract": null
   }
  ]
 }

@@ -200,6 +200,15 @@
    "last_contract": "2026-10"
   },
   {
+   "company": "Cape",
+   "bucket": "Defence",
+   "score": 58.4,
+   "roles": 26,
+   "in_hiring_panel": true,
+   "last_capital": "2026-07",
+   "last_contract": "2026-09"
+  },
+  {
    "company": "Furientis",
    "bucket": "Defence",
    "score": 58.1,
@@ -380,6 +389,15 @@
    "last_contract": "2026-09"
   },
   {
+   "company": "Coco Robotics",
+   "bucket": "Autonomy & Robotics",
+   "score": 50.8,
+   "roles": 16,
+   "in_hiring_panel": true,
+   "last_capital": null,
+   "last_contract": "2026-09"
+  },
+  {
    "company": "TerraFirma",
    "bucket": "Manufacturing & Materials",
    "score": 50.7,
@@ -432,24 +450,6 @@
    "in_hiring_panel": true,
    "last_capital": "2026-10",
    "last_contract": null
-  },
-  {
-   "company": "Valar Atomics",
-   "bucket": "Nuclear",
-   "score": 48.5,
-   "roles": 151,
-   "in_hiring_panel": true,
-   "last_capital": "2026-08",
-   "last_contract": null
-  },
-  {
-   "company": "Tomorrow.io",
-   "bucket": "Space & Aerospace",
-   "score": 48.2,
-   "roles": 20,
-   "in_hiring_panel": true,
-   "last_capital": "2026-05",
-   "last_contract": "2026-08"
   }
  ]
 }

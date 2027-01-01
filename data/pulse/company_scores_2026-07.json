@@ -254,6 +254,15 @@
    "last_contract": "2026-08"
   },
   {
+   "company": "Cape",
+   "bucket": "Defence",
+   "score": 37.0,
+   "roles": 0,
+   "in_hiring_panel": false,
+   "last_capital": "2026-07",
+   "last_contract": "2026-09"
+  },
+  {
    "company": "Formic",
    "bucket": "Autonomy & Robotics",
    "score": 36.9,
@@ -261,6 +270,15 @@
    "in_hiring_panel": true,
    "last_capital": "2026-10",
    "last_contract": null
+  },
+  {
+   "company": "Seasats",
+   "bucket": "Autonomy & Robotics",
+   "score": 35.0,
+   "roles": 0,
+   "in_hiring_panel": false,
+   "last_capital": "2026-03",
+   "last_contract": "2026-08"
   },
   {
    "company": "Critical Loop",
@@ -431,24 +449,6 @@
    "roles": 0,
    "in_hiring_panel": false,
    "last_capital": "2026-12",
-   "last_contract": "2026-09"
-  },
-  {
-   "company": "K2 Space",
-   "bucket": "Space & Aerospace",
-   "score": 29.0,
-   "roles": 0,
-   "in_hiring_panel": false,
-   "last_capital": "2026-07",
-   "last_contract": "2026-08"
-  },
-  {
-   "company": "Reveal Technology",
-   "bucket": "Defence",
-   "score": 29.0,
-   "roles": 0,
-   "in_hiring_panel": false,
-   "last_capital": "2026-07",
    "last_contract": "2026-09"
   }
  ]

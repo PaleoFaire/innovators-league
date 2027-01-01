@@ -187,5 +187,14 @@
   "on": "2026-12-02",
   "method": "1.2",
   "reason": "recomputed under method v1.2 (first print v1.2): 2 board check(s) held out; dedupe by posting id; US-only universe"
+ },
+ {
+  "key": "2026-11:54.9",
+  "month": "2026-11",
+  "first_print": 54.8,
+  "revised": 54.9,
+  "on": "2027-01-01",
+  "method": "1.3",
+  "reason": "recomputed under method v1.3 (first print v1.2): 0 board check(s) held out; dedupe by posting id; US-only universe"
  }
 ]

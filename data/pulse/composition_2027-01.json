@@ -1,0 +1,58 @@
+{
+ "month": "2027-01",
+ "by_bucket": {
+  "Autonomy & Robotics": 91,
+  "Space & Aerospace": 91,
+  "Defence": 86,
+  "Power & Grid": 81,
+  "Nuclear": 25,
+  "Manufacturing & Materials": 84,
+  "Chips & Quantum": 48
+ },
+ "by_stage": {
+  "Series A": 140,
+  "Series B": 95,
+  "Seed": 92,
+  "Series C": 60,
+  "Undisclosed": 33,
+  "Series D": 28,
+  "Series E": 11,
+  "Growth": 11,
+  "Late Stage": 8,
+  "Pre-Seed": 7,
+  "Series G": 6,
+  "Private": 5,
+  "Series F": 4,
+  "Series H": 2,
+  "Seed + SAFE": 1,
+  "Series A+": 1,
+  "Series B+": 1,
+  "Series B-2": 1
+ },
+ "by_founded": {
+  "2024": 65,
+  "2022": 53,
+  "2023": 50,
+  "2025": 46,
+  "2021": 43,
+  "2020": 41,
+  "unkn": 35,
+  "2017": 35,
+  "2018": 29,
+  "2019": 29,
+  "2016": 21,
+  "2026": 14
+ },
+ "by_state": {
+  "CA": 259,
+  "TX": 43,
+  "MA": 38,
+  "CO": 27,
+  "WA": 25,
+  "NY": 22,
+  "VA": 19,
+  "PA": 8,
+  "DC": 8,
+  "MI": 7
+ }
+}

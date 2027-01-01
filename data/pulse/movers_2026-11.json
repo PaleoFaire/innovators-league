@@ -26,14 +26,6 @@
    "change_pct": 118.8
   },
   {
-   "company": "Quantum Space",
-   "bucket": "Space & Aerospace",
-   "roles_prev": 26,
-   "roles_now": 56,
-   "change": 30,
-   "change_pct": 115.4
-  },
-  {
    "company": "Scout Space",
    "bucket": "Space & Aerospace",
    "roles_prev": 9,
@@ -80,6 +72,14 @@
    "roles_now": 14,
    "change": 5,
    "change_pct": 55.6
+  },
+  {
+   "company": "Lightmatter",
+   "bucket": "Chips & Quantum",
+   "roles_prev": 58,
+   "roles_now": 89,
+   "change": 31,
+   "change_pct": 53.4
   }
  ],
  "down": [
@@ -137,9 +137,7 @@
   "Heron Power",
   "Kairos Power",
   "Maven Robotics",
-  "Ocean Infinity",
   "Podium Automation",
-  "Quantum Space",
   "Quindar",
   "Saronic",
   "Skydio"

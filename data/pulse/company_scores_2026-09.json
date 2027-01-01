@@ -236,6 +236,15 @@
    "last_contract": "2026-09"
   },
   {
+   "company": "Cape",
+   "bucket": "Defence",
+   "score": 45.0,
+   "roles": 0,
+   "in_hiring_panel": false,
+   "last_capital": "2026-07",
+   "last_contract": "2026-09"
+  },
+  {
    "company": "Interlune",
    "bucket": "Space & Aerospace",
    "score": 45.0,
@@ -441,15 +450,6 @@
    "in_hiring_panel": false,
    "last_capital": "2026-05",
    "last_contract": "2026-09"
-  },
-  {
-   "company": "Reliable Robotics",
-   "bucket": "Space & Aerospace",
-   "score": 35.0,
-   "roles": 0,
-   "in_hiring_panel": false,
-   "last_capital": "2026-10",
-   "last_contract": "2026-07"
   }
  ]
 }

@@ -236,6 +236,15 @@
    "last_contract": "2025-10"
   },
   {
+   "company": "Chaos Industries",
+   "bucket": "Defence",
+   "score": 41.5,
+   "roles": 148,
+   "in_hiring_panel": true,
+   "last_capital": null,
+   "last_contract": "2026-09"
+  },
+  {
    "company": "Quaise Energy",
    "bucket": "Power & Grid",
    "score": 39.5,
@@ -344,6 +353,15 @@
    "last_contract": "2026-08"
   },
   {
+   "company": "Cape",
+   "bucket": "Defence",
+   "score": 37.0,
+   "roles": 0,
+   "in_hiring_panel": false,
+   "last_capital": "2026-07",
+   "last_contract": "2026-09"
+  },
+  {
    "company": "Glimpse",
    "bucket": "Power & Grid",
    "score": 37.0,
@@ -432,24 +450,6 @@
    "in_hiring_panel": false,
    "last_capital": "2026-09",
    "last_contract": "2026-04"
-  },
-  {
-   "company": "Icarus",
-   "bucket": "Defence",
-   "score": 32.3,
-   "roles": 12,
-   "in_hiring_panel": true,
-   "last_capital": "2026-11",
-   "last_contract": null
-  },
-  {
-   "company": "Hubble Network",
-   "bucket": "Space & Aerospace",
-   "score": 31.4,
-   "roles": 9,
-   "in_hiring_panel": true,
-   "last_capital": "2026-09",
-   "last_contract": "2026-09"
   }
  ]
 }

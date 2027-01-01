@@ -4,7 +4,7 @@
   {
    "company": "Forterra",
    "bucket": "Defence",
-   "score": 81.8,
+   "score": 81.9,
    "roles": 66,
    "in_hiring_panel": true,
    "last_capital": "2026-11",
@@ -13,7 +13,7 @@
   {
    "company": "Interlune",
    "bucket": "Space & Aerospace",
-   "score": 75.4,
+   "score": 75.5,
    "roles": 5,
    "in_hiring_panel": true,
    "last_capital": "2026-11",
@@ -31,7 +31,7 @@
   {
    "company": "Reliable Robotics",
    "bucket": "Space & Aerospace",
-   "score": 69.2,
+   "score": 69.3,
    "roles": 74,
    "in_hiring_panel": true,
    "last_capital": "2026-10",
@@ -40,7 +40,7 @@
   {
    "company": "Gallatin AI",
    "bucket": "Defence",
-   "score": 68.2,
+   "score": 68.1,
    "roles": 26,
    "in_hiring_panel": true,
    "last_capital": "2026-10",
@@ -83,6 +83,15 @@
    "last_contract": null
   },
   {
+   "company": "EraDrive",
+   "bucket": "Space & Aerospace",
+   "score": 63.7,
+   "roles": 5,
+   "in_hiring_panel": true,
+   "last_capital": "2026-12",
+   "last_contract": "2026-09"
+  },
+  {
    "company": "Orbital Operations",
    "bucket": "Space & Aerospace",
    "score": 63.6,
@@ -92,18 +101,9 @@
    "last_contract": "2026-09"
   },
   {
-   "company": "EraDrive",
-   "bucket": "Space & Aerospace",
-   "score": 63.6,
-   "roles": 5,
-   "in_hiring_panel": true,
-   "last_capital": "2026-12",
-   "last_contract": "2026-09"
-  },
-  {
    "company": "Voya Energy",
    "bucket": "Power & Grid",
-   "score": 63.2,
+   "score": 63.3,
    "roles": 7,
    "in_hiring_panel": true,
    "last_capital": "2026-08",
@@ -112,7 +112,7 @@
   {
    "company": "Whisper Aero",
    "bucket": "Space & Aerospace",
-   "score": 63.1,
+   "score": 63.2,
    "roles": 11,
    "in_hiring_panel": true,
    "last_capital": "2026-09",
@@ -139,7 +139,7 @@
   {
    "company": "Icarus",
    "bucket": "Defence",
-   "score": 61.1,
+   "score": 61.2,
    "roles": 30,
    "in_hiring_panel": true,
    "last_capital": "2026-11",
@@ -148,7 +148,7 @@
   {
    "company": "Tiberius Aerospace",
    "bucket": "Defence",
-   "score": 61.0,
+   "score": 61.1,
    "roles": 24,
    "in_hiring_panel": true,
    "last_capital": "2026-11",
@@ -193,7 +193,7 @@
   {
    "company": "Katalyst Space",
    "bucket": "Space & Aerospace",
-   "score": 60.3,
+   "score": 60.2,
    "roles": 30,
    "in_hiring_panel": true,
    "last_capital": "2026-06",
@@ -202,7 +202,7 @@
   {
    "company": "Rainmaker",
    "bucket": "Autonomy & Robotics",
-   "score": 59.9,
+   "score": 60.0,
    "roles": 25,
    "in_hiring_panel": true,
    "last_capital": "2026-09",
@@ -211,7 +211,7 @@
   {
    "company": "Skydio",
    "bucket": "Defence",
-   "score": 59.3,
+   "score": 59.4,
    "roles": 183,
    "in_hiring_panel": true,
    "last_capital": "2026-11",
@@ -229,7 +229,7 @@
   {
    "company": "Star Catcher",
    "bucket": "Space & Aerospace",
-   "score": 58.7,
+   "score": 58.6,
    "roles": 43,
    "in_hiring_panel": true,
    "last_capital": "2026-06",
@@ -247,7 +247,7 @@
   {
    "company": "Tenstorrent",
    "bucket": "Chips & Quantum",
-   "score": 57.3,
+   "score": 57.4,
    "roles": 153,
    "in_hiring_panel": true,
    "last_capital": "2026-10",
@@ -256,7 +256,7 @@
   {
    "company": "Gravitics",
    "bucket": "Space & Aerospace",
-   "score": 57.2,
+   "score": 57.3,
    "roles": 19,
    "in_hiring_panel": true,
    "last_capital": "2026-09",
@@ -274,7 +274,7 @@
   {
    "company": "Urban Sky",
    "bucket": "Space & Aerospace",
-   "score": 56.6,
+   "score": 56.7,
    "roles": 14,
    "in_hiring_panel": true,
    "last_capital": null,
@@ -317,9 +317,18 @@
    "last_contract": "2026-09"
   },
   {
+   "company": "Coco Robotics",
+   "bucket": "Autonomy & Robotics",
+   "score": 55.6,
+   "roles": 8,
+   "in_hiring_panel": true,
+   "last_capital": null,
+   "last_contract": "2026-09"
+  },
+  {
    "company": "Phoenix Tailings",
    "bucket": "Manufacturing & Materials",
-   "score": 55.3,
+   "score": 55.4,
    "roles": 21,
    "in_hiring_panel": true,
    "last_capital": "2026-03",
@@ -382,7 +391,7 @@
   {
    "company": "Auterion",
    "bucket": "Defence",
-   "score": 52.1,
+   "score": 52.2,
    "roles": 29,
    "in_hiring_panel": true,
    "last_capital": "2026-12",
@@ -418,7 +427,7 @@
   {
    "company": "Epsilon3",
    "bucket": "Space & Aerospace",
-   "score": 51.0,
+   "score": 51.1,
    "roles": 2,
    "in_hiring_panel": true,
    "last_capital": null,
@@ -427,7 +436,7 @@
   {
    "company": "Furientis",
    "bucket": "Defence",
-   "score": 50.9,
+   "score": 50.8,
    "roles": 26,
    "in_hiring_panel": true,
    "last_capital": "2026-10",
@@ -441,15 +450,6 @@
    "in_hiring_panel": true,
    "last_capital": null,
    "last_contract": "2026-09"
-  },
-  {
-   "company": "Re:Build Manufacturing",
-   "bucket": "Manufacturing & Materials",
-   "score": 49.9,
-   "roles": 138,
-   "in_hiring_panel": true,
-   "last_capital": "2026-10",
-   "last_contract": null
   }
  ]
 }
