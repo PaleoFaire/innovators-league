@@ -1,64 +1,64 @@
 {
-  "generated_at": "2026-12-31T14:22:59+00:00",
+  "generated_at": "2027-01-01T08:24:21+00:00",
   "window": {
-    "since": "2026-12-28T14:22:39.641789+00:00",
-    "until": "2026-12-31T14:22:39.641789+00:00"
+    "since": "2026-12-25T08:24:05.536440+00:00",
+    "until": "2027-01-01T08:24:05.536440+00:00"
   },
   "sources": [
     {
       "source": "news_raw.json",
       "kind": "news",
-      "items": 0,
-      "funding": 0,
+      "items": 3,
+      "funding": 3,
       "error": null
     },
     {
       "source": "TechCrunch",
       "kind": "wordpress",
-      "items": 23,
+      "items": 46,
       "funding": 4,
       "error": null
     },
     {
       "source": "Crunchbase News",
       "kind": "wordpress",
-      "items": 2,
-      "funding": 2,
+      "items": 3,
+      "funding": 3,
       "error": null
     },
     {
       "source": "Pulse 2.0",
       "kind": "wordpress",
-      "items": 77,
-      "funding": 54,
+      "items": 153,
+      "funding": 102,
       "error": null
     },
     {
       "source": "AI Insider",
       "kind": "wordpress",
-      "items": 29,
-      "funding": 23,
+      "items": 38,
+      "funding": 29,
       "error": null
     },
     {
       "source": "The Quantum Insider",
       "kind": "wordpress",
-      "items": 9,
-      "funding": 3,
+      "items": 13,
+      "funding": 5,
       "error": null
     },
     {
       "source": "SpaceNews",
       "kind": "wordpress",
-      "items": 15,
-      "funding": 3,
+      "items": 23,
+      "funding": 5,
       "error": null
     },
     {
       "source": "Payload",
       "kind": "wordpress",
-      "items": 3,
-      "funding": 0,
+      "items": 5,
+      "funding": 1,
       "error": null
     },
     {
@@ -71,37 +71,30 @@
     {
       "source": "DefenseScoop",
       "kind": "wordpress",
-      "items": 3,
-      "funding": 0,
+      "items": 4,
+      "funding": 1,
       "error": null
     },
     {
       "source": "Robotics & Automation News",
       "kind": "wordpress",
-      "items": 35,
+      "items": 36,
       "funding": 8,
       "error": null
     },
     {
       "source": "DroneLife",
       "kind": "wordpress",
-      "items": 11,
-      "funding": 6,
+      "items": 16,
+      "funding": 8,
       "error": null
     },
     {
       "source": "ESG News",
       "kind": "wordpress",
-      "items": 127,
-      "funding": 57,
+      "items": 223,
+      "funding": 83,
       "error": null
-    },
-    {
-      "source": "ImpactAlpha",
-      "kind": "wordpress",
-      "items": 0,
-      "funding": 0,
-      "error": "HTTPError: 403 Client Error: Forbidden for url: https://impactalpha.com/wp-json/wp/v2/posts?after=2026-12-27T14%3A22%3A39&before=2027-01-01T14%3A22%3A39&per_page=100&page=1&orderby=date&order=desc&_fields=date_gmt%2Clink%2Ctitle%2Cexcerpt"
     },
     {
       "source": "MedCity News",
@@ -113,15 +106,15 @@
     {
       "source": "HIT Consultant",
       "kind": "wordpress",
-      "items": 11,
+      "items": 15,
       "funding": 2,
       "error": null
     },
     {
       "source": "AlleyWatch",
       "kind": "wordpress",
-      "items": 2,
-      "funding": 1,
+      "items": 4,
+      "funding": 2,
       "error": null
     },
     {
@@ -134,8 +127,8 @@
     {
       "source": "BetaKit",
       "kind": "wordpress",
-      "items": 6,
-      "funding": 0,
+      "items": 9,
+      "funding": 2,
       "error": null
     },
     {
@@ -146,23 +139,44 @@
       "error": null
     },
     {
+      "source": "Silicon Canals",
+      "kind": "wordpress",
+      "items": 0,
+      "funding": 0,
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://siliconcanals.com/wp-json/wp/v2/posts?after=2026-12-24T08%3A24%3A05&before=2027-01-02T08%3A24%3A05&per_page=100&page=1&orderby=date&order=desc&_fields=date_gmt%2Clink%2Ctitle%2Cexcerpt"
+    },
+    {
+      "source": "SpaceWatch Global",
+      "kind": "wordpress",
+      "items": 16,
+      "funding": 2,
+      "error": null
+    },
+    {
+      "source": "European Spaceflight",
+      "kind": "wordpress",
+      "items": 7,
+      "funding": 2,
+      "error": null
+    },
+    {
       "source": "PR Newswire VC",
       "kind": "prnewswire",
-      "items": 8,
-      "funding": 4,
+      "items": 9,
+      "funding": 5,
       "error": null
     },
     {
       "source": "Crunchbase News RSS",
       "kind": "rss",
-      "items": 2,
-      "funding": 2,
+      "items": 3,
+      "funding": 3,
       "error": null
     },
     {
       "source": "TechCrunch Startups RSS",
       "kind": "rss",
-      "items": 9,
+      "items": 15,
       "funding": 3,
       "error": null
     },

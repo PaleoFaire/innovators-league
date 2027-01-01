@@ -50768,6 +50768,7 @@ const WATCHLIST_COLUMNS = [
 // Auto-generated real-time signals
 // Auto-generated real-time signals
 // Auto-generated real-time signals
+// Auto-generated real-time signals
 // Last updated: 2027-01-01
 const COMPANY_SIGNALS = [
   { id: 1, type: "news", company: "ICEYE", headline: "Italian Regulator Resumes Review of ICEYE’s €2 Billion Avio Takeover Bid", source: "European Spaceflight", time: "Jan 1", impact: "high", unread: true },
