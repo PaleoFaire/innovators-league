@@ -1,7 +1,7 @@
 {
- "read": "2026-12-29",
+ "read": "2027-01-01",
  "since": "2020-01-01",
- "contracts": 1613,
+ "contracts": 1616,
  "rows": [
   {
    "contractor": "Lockheed Martin Corporation",
@@ -18,9 +18,9 @@
   {
    "contractor": "The Johns Hopkins University Applied Physics Laboratory LLC",
    "company": null,
-   "total": 948378423,
-   "contracts": 233,
-   "latest": "2026-09-18",
+   "total": 949079791,
+   "contracts": 234,
+   "latest": "2026-09-30",
    "largest": {
     "amount": 231362494,
     "about": "DARPA research program support services",
@@ -54,7 +54,7 @@
   {
    "contractor": "Northrop Grumman Systems Corporation",
    "company": null,
-   "total": 596508785,
+   "total": 598354340,
    "contracts": 54,
    "latest": "2025-01-13",
    "largest": {
@@ -198,7 +198,7 @@
   {
    "contractor": "BAE Systems Information & Electronic Systems Integration Inc",
    "company": null,
-   "total": 140348827,
+   "total": 140748827,
    "contracts": 11,
    "latest": "2026-02-01",
    "largest": {
@@ -210,8 +210,8 @@
   {
    "contractor": "Two Six Labs, LLC",
    "company": null,
-   "total": 134254164,
-   "contracts": 11,
+   "total": 139993738,
+   "contracts": 12,
    "latest": "2025-08-01",
    "largest": {
     "amount": 33968048,
@@ -282,7 +282,7 @@
   {
    "contractor": "Four Points Technology, L.L.C.",
    "company": null,
-   "total": 95749198,
+   "total": 96795728,
    "contracts": 5,
    "latest": "2024-08-01",
    "largest": {
@@ -402,9 +402,9 @@
   {
    "contractor": "University of Maryland, College Park",
    "company": null,
-   "total": 67722566,
-   "contracts": 34,
-   "latest": "2026-03-13",
+   "total": 68194156,
+   "contracts": 35,
+   "latest": "2026-10-01",
    "largest": {
     "amount": 8696382,
     "about": "Quantum benchmarking initiative (QBI) effort under the university of Maryland (UMD) applied research laboratory for intelligence and security (ARLIS) university affiliate research center (UARC) suppor",
@@ -448,6 +448,18 @@
    }
   },
   {
+   "contractor": "Systems Planning and Analysis, Inc.",
+   "company": null,
+   "total": 54268211,
+   "contracts": 19,
+   "latest": "2026-10-19",
+   "largest": {
+    "amount": 22997226,
+    "about": "Information innovation office (I2O) program support services",
+    "url": "https://www.usaspending.gov/award/CONT_AWD_HR001125FE063_9700_HR001124D0106_9700"
+   }
+  },
+  {
    "contractor": "University of Washington",
    "company": null,
    "total": 53375683,
@@ -460,18 +472,6 @@
    }
   },
   {
-   "contractor": "The Pennsylvania State University",
-   "company": null,
-   "total": 52954565,
-   "contracts": 5,
-   "latest": "2025-01-31",
-   "largest": {
-    "amount": 20881354,
-    "about": "Advance innovation in modeling and simulation II (aims II)",
-    "url": "https://www.usaspending.gov/award/CONT_AWD_HR001125C0307_9700_-NONE-_-NONE-"
-   }
-  },
-  {
    "contractor": "Teledyne Scientific & Imaging, LLC",
    "company": null,
    "total": 52946652,
@@ -481,18 +481,6 @@
     "amount": 15089557,
     "about": "Electronics for g-band arrays (ELGAR) - develop the integration technologies needed to create compact, high-performance RF electronics,enable communication and sensing systems at g-band frequencies.",
     "url": "https://www.usaspending.gov/award/CONT_AWD_HR001122C0122_9700_-NONE-_-NONE-"
-   }
-  },
-  {
-   "contractor": "Systems Planning and Analysis, Inc.",
-   "company": null,
-   "total": 50402752,
-   "contracts": 18,
-   "latest": "2025-12-01",
-   "largest": {
-    "amount": 22997226,
-    "about": "Information innovation office (I2O) program support services",
-    "url": "https://www.usaspending.gov/award/CONT_AWD_HR001125FE063_9700_HR001124D0106_9700"
    }
   },
   {
@@ -553,6 +541,18 @@
     "amount": 23217167,
     "about": "Signature management using operational knowledge and environments (SMOKE) phase i and II",
     "url": "https://www.usaspending.gov/award/CONT_AWD_HR001123C0035_9700_-NONE-_-NONE-"
+   }
+  },
+  {
+   "contractor": "The Pennsylvania State University",
+   "company": null,
+   "total": 45763030,
+   "contracts": 4,
+   "latest": "2025-01-31",
+   "largest": {
+    "amount": 20881354,
+    "about": "Advance innovation in modeling and simulation II (aims II)",
+    "url": "https://www.usaspending.gov/award/CONT_AWD_HR001125C0307_9700_-NONE-_-NONE-"
    }
   },
   {
@@ -688,8 +688,8 @@
    }
   },
   {
-   "contractor": "Carnegie Robotics LLC",
-   "company": null,
+   "contractor": "Carnegie Robotics",
+   "company": "Carnegie Robotics",
    "total": 32196216,
    "contracts": 1,
    "latest": "2022-06-03",
@@ -988,6 +988,18 @@
    }
   },
   {
+   "contractor": "Toyon Research Corporation",
+   "company": null,
+   "total": 19278704,
+   "contracts": 3,
+   "latest": "2025-12-22",
+   "largest": {
+    "amount": 10000000,
+    "about": "Multi-wave adaptation through phased learning (MAPL) for air combat",
+    "url": "https://www.usaspending.gov/award/CONT_AWD_HR001126CE034_9700_-NONE-_-NONE-"
+   }
+  },
+  {
    "contractor": "Spirit Aerosystems Inc",
    "company": null,
    "total": 18236202,
@@ -1000,18 +1012,6 @@
    }
   },
   {
-   "contractor": "GE Vernova Operations LLC",
-   "company": null,
-   "total": 17655793,
-   "contracts": 2,
-   "latest": "2024-11-20",
-   "largest": {
-    "amount": 14313301,
-    "about": "Atmospheric water extraction (AWE)",
-    "url": "https://www.usaspending.gov/award/CONT_AWD_HR001121C0020_9700_-NONE-_-NONE-"
-   }
-  },
-  {
    "contractor": "Rockwell Collins, Inc.",
    "company": null,
    "total": 17300252,
@@ -1021,18 +1021,6 @@
     "amount": 6499690,
     "about": "Rockwell collins, inc. DARPA/i2o case TA6 phase i. Rci will first evaluate case technologies aboard and experimental open research platform, the air force research laboratory (AFRL) unmanned systems a",
     "url": "https://www.usaspending.gov/award/CONT_AWD_HR001118C0031_9700_-NONE-_-NONE-"
-   }
-  },
-  {
-   "contractor": "Toyon Research Corporation",
-   "company": null,
-   "total": 17278704,
-   "contracts": 3,
-   "latest": "2025-12-22",
-   "largest": {
-    "amount": 10000000,
-    "about": "Multi-wave adaptation through phased learning (MAPL) for air combat",
-    "url": "https://www.usaspending.gov/award/CONT_AWD_HR001126CE034_9700_-NONE-_-NONE-"
    }
   },
   {
@@ -1180,6 +1168,18 @@
    }
   },
   {
+   "contractor": "GE Vernova Operations LLC",
+   "company": null,
+   "total": 14313301,
+   "contracts": 1,
+   "latest": "2020-11-16",
+   "largest": {
+    "amount": 14313301,
+    "about": "Atmospheric water extraction (AWE)",
+    "url": "https://www.usaspending.gov/award/CONT_AWD_HR001121C0020_9700_-NONE-_-NONE-"
+   }
+  },
+  {
    "contractor": "Punch Cyber Corp",
    "company": null,
    "total": 14068269,
@@ -1228,6 +1228,18 @@
    }
   },
   {
+   "contractor": "World Wide Technology LLC",
+   "company": null,
+   "total": 13072192,
+   "contracts": 1,
+   "latest": "2024-11-20",
+   "largest": {
+    "amount": 13072192,
+    "about": "Value added reseller of commercial off the shelf information technology equipment",
+    "url": "https://www.usaspending.gov/award/CONT_AWD_HR001125F0456_9700_NNG15SC55B_8000"
+   }
+  },
+  {
    "contractor": "Old Harbor Solutions LLC",
    "company": null,
    "total": 12943580,
@@ -1261,18 +1273,6 @@
     "amount": 12426062,
     "about": "Services iaw SOW (BASE)",
     "url": "https://www.usaspending.gov/award/CONT_AWD_N6600124C0031_9700_-NONE-_-NONE-"
-   }
-  },
-  {
-   "contractor": "World Wide Technology LLC",
-   "company": null,
-   "total": 12230630,
-   "contracts": 1,
-   "latest": "2024-11-20",
-   "largest": {
-    "amount": 12230630,
-    "about": "Value added reseller of commercial off the shelf information technology equipment",
-    "url": "https://www.usaspending.gov/award/CONT_AWD_HR001125F0456_9700_NNG15SC55B_8000"
    }
   },
   {
@@ -1480,8 +1480,8 @@
    }
   },
   {
-   "contractor": "Ecovative LLC",
-   "company": null,
+   "contractor": "Ecovative",
+   "company": "Ecovative",
    "total": 9395538,
    "contracts": 1,
    "latest": "2017-06-20",
@@ -1948,8 +1948,8 @@
    }
   },
   {
-   "contractor": "Ozark Integrated Circuits Inc",
-   "company": null,
+   "contractor": "Ozark Integrated Circuits",
+   "company": "Ozark Integrated Circuits",
    "total": 5588096,
    "contracts": 1,
    "latest": "2024-03-01",
@@ -2029,18 +2029,6 @@
     "amount": 5220763,
     "about": "Advanced propulsor, experimental (APEX)",
     "url": "https://www.usaspending.gov/award/CONT_AWD_HR001123C0055_9700_-NONE-_-NONE-"
-   }
-  },
-  {
-   "contractor": "Accelint Ai, LLC",
-   "company": null,
-   "total": 5081450,
-   "contracts": 3,
-   "latest": "2024-09-27",
-   "largest": {
-    "amount": 4184052,
-    "about": "Objective prediction of team effectiveness via models of performance outcomes (op tempo)phase 1 (BASE)",
-    "url": "https://www.usaspending.gov/award/CONT_AWD_HR001124C0497_9700_-NONE-_-NONE-"
    }
   },
   {
@@ -2164,6 +2152,18 @@
    }
   },
   {
+   "contractor": "Capital Factory Properties LLC",
+   "company": null,
+   "total": 4806015,
+   "contracts": 52,
+   "latest": "2026-09-28",
+   "largest": {
+    "amount": 341876,
+    "about": "Commercial accelerators support services",
+    "url": "https://www.usaspending.gov/award/CONT_AWD_HR001126FE048_9700_HR001124A0005_9700"
+   }
+  },
+  {
    "contractor": "Dynamic Object Language Labs, Inc.",
    "company": null,
    "total": 4749592,
@@ -2173,18 +2173,6 @@
     "amount": 4399592,
     "about": "Artificial social intelligence for successful teams (ASIST) program",
     "url": "https://www.usaspending.gov/award/CONT_AWD_HR001120C0035_9700_-NONE-_-NONE-"
-   }
-  },
-  {
-   "contractor": "Capital Factory Properties LLC",
-   "company": null,
-   "total": 4702955,
-   "contracts": 51,
-   "latest": "2026-09-14",
-   "largest": {
-    "amount": 341876,
-    "about": "Commercial accelerators support services",
-    "url": "https://www.usaspending.gov/award/CONT_AWD_HR001126FE048_9700_HR001124A0005_9700"
    }
   },
   {
@@ -2257,6 +2245,18 @@
     "amount": 4400087,
     "about": "Habitus comparative evaluation dso office-wide baa - phase 1",
     "url": "https://www.usaspending.gov/award/CONT_AWD_HR001122C0059_9700_-NONE-_-NONE-"
+   }
+  },
+  {
+   "contractor": "Oceancomm Incorporated",
+   "company": null,
+   "total": 4199880,
+   "contracts": 2,
+   "latest": "2024-09-30",
+   "largest": {
+    "amount": 2950000,
+    "about": "Developing a video-streaming and protocol switching on improved sdam hardware, that offers support for both the low-level and high-performance.",
+    "url": "https://www.usaspending.gov/award/CONT_AWD_HR001124C0510_9700_-NONE-_-NONE-"
    }
   },
   {
@@ -2521,18 +2521,6 @@
     "amount": 2964996,
     "about": "Cmo contract support services",
     "url": "https://www.usaspending.gov/award/CONT_AWD_0001_9700_HR001116A0001_9700"
-   }
-  },
-  {
-   "contractor": "Oceancomm Incorporated",
-   "company": null,
-   "total": 3049880,
-   "contracts": 2,
-   "latest": "2024-09-30",
-   "largest": {
-    "amount": 1800000,
-    "about": "Developing a video-streaming and protocol switching on improved sdam hardware, that offers support for both the low-level and high-performance.",
-    "url": "https://www.usaspending.gov/award/CONT_AWD_HR001124C0510_9700_-NONE-_-NONE-"
    }
   },
   {
@@ -3328,6 +3316,18 @@
    }
   },
   {
+   "contractor": "Amazon Web Services, Inc.",
+   "company": null,
+   "total": 1507564,
+   "contracts": 1,
+   "latest": "2026-07-29",
+   "largest": {
+    "amount": 1507564,
+    "about": "Technical office cloud credits - amazon web services, inc.",
+    "url": "https://www.usaspending.gov/award/CONT_AWD_HR001126FE072_9700_47QTCA19D000C_4732"
+   }
+  },
+  {
    "contractor": "N.P. Photonics, Inc.",
    "company": null,
    "total": 1500000,
@@ -3868,6 +3868,18 @@
    }
   },
   {
+   "contractor": "Accelint Ai, LLC",
+   "company": null,
+   "total": 897398,
+   "contracts": 2,
+   "latest": "2020-03-31",
+   "largest": {
+    "amount": 448880,
+    "about": "Offensive swarm-enabled tactics (OFFSET) sprint 3. Countering adversary swarms requires new technology that extracts the swarm's intent by evaluating its tactics and constructs efficient counter actio",
+    "url": "https://www.usaspending.gov/award/CONT_AWD_HR001119C0058_9700_-NONE-_-NONE-"
+   }
+  },
+  {
    "contractor": "Modern Technology Solutions, Inc.",
    "company": null,
    "total": 891992,
@@ -3973,18 +3985,6 @@
     "amount": 766000,
     "about": "Asam: an adaptive simple acoustic modem (phase II)",
     "url": "https://www.usaspending.gov/award/CONT_AWD_HR001121C0179_9700_-NONE-_-NONE-"
-   }
-  },
-  {
-   "contractor": "Amazon Web Services, Inc.",
-   "company": null,
-   "total": 755000,
-   "contracts": 1,
-   "latest": "2026-07-29",
-   "largest": {
-    "amount": 755000,
-    "about": "Technical office cloud credits - amazon web services, inc.",
-    "url": "https://www.usaspending.gov/award/CONT_AWD_HR001126FE072_9700_47QTCA19D000C_4732"
    }
   },
   {
@@ -5809,6 +5809,18 @@
     "amount": 149565,
     "about": "Omnisig for spectrum monitoring and awareness in real-time (SMART)",
     "url": "https://www.usaspending.gov/award/CONT_AWD_HR001125PE008_9700_-NONE-_-NONE-"
+   }
+  },
+  {
+   "contractor": "Kalocyte Inc",
+   "company": null,
+   "total": 149492,
+   "contracts": 1,
+   "latest": "2026-10-23",
+   "largest": {
+    "amount": 149492,
+    "about": "Hboc enhanced resuscitation option (HERO) - functional biocompatibility",
+    "url": "https://www.usaspending.gov/award/CONT_AWD_HR001127PE005_9700_-NONE-_-NONE-"
    }
   },
   {

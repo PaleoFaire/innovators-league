@@ -1,4 +1,4 @@
-// ClinicalTrials.gov, read 2026-12-29. Written by scripts/fetch_clinical_trials.py
+// ClinicalTrials.gov, read 2027-01-01. Written by scripts/fetch_clinical_trials.py
 const CLINICAL_TRIALS = [
  {
   "company": "Neuralink",
@@ -95,24 +95,6 @@ const CLINICAL_TRIALS = [
  },
  {
   "company": "Biolinq",
-  "nctId": "NCT07995858",
-  "title": "A Real-World Study of GLP-1 RA Treatment Persistence in Patients Using Semagultide Tablets for Weight Management With Biolinq Shine™",
-  "status": "RECRUITING",
-  "whyStopped": "",
-  "phase": "",
-  "startDate": "2026-12-01",
-  "completionDate": "2027-08",
-  "firstPosted": "2026-12-15",
-  "lastUpdated": "2026-12-15",
-  "enrollment": 300,
-  "conditions": [
-   "Obesity"
-  ],
-  "sponsor": "Biolinq Inc.",
-  "url": "https://clinicaltrials.gov/study/NCT07995858"
- },
- {
-  "company": "Biolinq",
   "nctId": "NCT07995845",
   "title": "A Real-World Study of GLP-1 RA Treatment Persistence in Patients With Non-insulin Treated T2Ds Using Biolinq Shine™",
   "status": "RECRUITING",
@@ -128,6 +110,24 @@ const CLINICAL_TRIALS = [
   ],
   "sponsor": "Biolinq Inc.",
   "url": "https://clinicaltrials.gov/study/NCT07995845"
+ },
+ {
+  "company": "Biolinq",
+  "nctId": "NCT07995858",
+  "title": "A Real-World Study of GLP-1 RA Treatment Persistence in Patients Using Semagultide Tablets for Weight Management With Biolinq Shine™",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2026-12-01",
+  "completionDate": "2027-08",
+  "firstPosted": "2026-12-15",
+  "lastUpdated": "2026-12-15",
+  "enrollment": 300,
+  "conditions": [
+   "Obesity"
+  ],
+  "sponsor": "Biolinq Inc.",
+  "url": "https://clinicaltrials.gov/study/NCT07995858"
  },
  {
   "company": "Recursion Pharmaceuticals",
@@ -379,26 +379,6 @@ const CLINICAL_TRIALS = [
  },
  {
   "company": "HistoSonics",
-  "nctId": "NCT04572633",
-  "title": "The HistoSonics System for Treatment of Primary and Metastatic Liver Tumors Using Histotripsy",
-  "status": "ACTIVE_NOT_RECRUITING",
-  "whyStopped": "",
-  "phase": "",
-  "startDate": "2021-01-27",
-  "completionDate": "2023-01-09",
-  "firstPosted": "2020-10-01",
-  "lastUpdated": "2026-11-25",
-  "enrollment": 47,
-  "conditions": [
-   "Liver Neoplasms",
-   "Hepatocellular Carcinoma",
-   "Liver Metastases"
-  ],
-  "sponsor": "HistoSonics, Inc.",
-  "url": "https://clinicaltrials.gov/study/NCT04572633"
- },
- {
-  "company": "HistoSonics",
   "nctId": "NCT04573881",
   "title": "The HistoSonics System for Treatment of Primary and Metastatic Liver Tumors Using Histotripsy (#HOPE4LIVER EU/UK)",
   "status": "ACTIVE_NOT_RECRUITING",
@@ -416,6 +396,26 @@ const CLINICAL_TRIALS = [
   ],
   "sponsor": "HistoSonics, Inc.",
   "url": "https://clinicaltrials.gov/study/NCT04573881"
+ },
+ {
+  "company": "HistoSonics",
+  "nctId": "NCT04572633",
+  "title": "The HistoSonics System for Treatment of Primary and Metastatic Liver Tumors Using Histotripsy",
+  "status": "ACTIVE_NOT_RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2021-01-27",
+  "completionDate": "2023-01-09",
+  "firstPosted": "2020-10-01",
+  "lastUpdated": "2026-11-25",
+  "enrollment": 47,
+  "conditions": [
+   "Liver Neoplasms",
+   "Hepatocellular Carcinoma",
+   "Liver Metastases"
+  ],
+  "sponsor": "HistoSonics, Inc.",
+  "url": "https://clinicaltrials.gov/study/NCT04572633"
  },
  {
   "company": "Neuralink",
@@ -699,6 +699,46 @@ const CLINICAL_TRIALS = [
   "url": "https://clinicaltrials.gov/study/NCT07751042"
  },
  {
+  "company": "restor3d",
+  "nctId": "NCT07563803",
+  "title": "The restor3d Outcomes Registry",
+  "status": "RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2026-10-15",
+  "completionDate": "2032-10-15",
+  "firstPosted": "2026-05-04",
+  "lastUpdated": "2026-10-27",
+  "enrollment": 2250,
+  "conditions": [
+   "Joint Replacement",
+   "Arthropathy"
+  ],
+  "sponsor": "Restor3D",
+  "url": "https://clinicaltrials.gov/study/NCT07563803"
+ },
+ {
+  "company": "Virtual Incision",
+  "nctId": "NCT04703829",
+  "title": "Virtual Incision Robotically Assisted Surgical Device Use in Minimally Invasive Colectomy",
+  "status": "ACTIVE_NOT_RECRUITING",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2021-08-09",
+  "completionDate": "2023-02-15",
+  "firstPosted": "2021-01-11",
+  "lastUpdated": "2026-10-27",
+  "enrollment": 30,
+  "conditions": [
+   "Colon Cancer",
+   "Colon Polyp",
+   "Diverticular Diseases",
+   "Inflammatory Bowel Diseases"
+  ],
+  "sponsor": "Virtual Incision Corporation",
+  "url": "https://clinicaltrials.gov/study/NCT04703829"
+ },
+ {
   "company": "Alto Neuroscience",
   "nctId": "NCT05922878",
   "title": "Study of ALTO-300 in MDD",
@@ -897,6 +937,25 @@ const CLINICAL_TRIALS = [
   "url": "https://clinicaltrials.gov/study/NCT06697301"
  },
  {
+  "company": "Virtual Incision",
+  "nctId": "NCT06856707",
+  "title": "MIRA Registry Study: Post Market Surveillance Using the MIRA Surgical System",
+  "status": "ENROLLING_BY_INVITATION",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2025-04-30",
+  "completionDate": "2028-05-28",
+  "firstPosted": "2025-03-04",
+  "lastUpdated": "2026-10-05",
+  "enrollment": 100,
+  "conditions": [
+   "Colon Procedures",
+   "Bowel Resection"
+  ],
+  "sponsor": "Virtual Incision Corporation",
+  "url": "https://clinicaltrials.gov/study/NCT06856707"
+ },
+ {
   "company": "TISSIUM",
   "nctId": "NCT07756489",
   "title": "SECURE Post-Market Study",
@@ -1067,24 +1126,6 @@ const CLINICAL_TRIALS = [
  },
  {
   "company": "Science Corporation",
-  "nctId": "NCT03392324",
-  "title": "PRIMA US-Feasibility Study in Atrophic Dry AMD",
-  "status": "COMPLETED",
-  "whyStopped": "",
-  "phase": "",
-  "startDate": "2018-04-26",
-  "completionDate": "2026-05-20",
-  "firstPosted": "2018-01-05",
-  "lastUpdated": "2026-08-17",
-  "enrollment": 5,
-  "conditions": [
-   "Dry Age-related Macular Degeneration"
-  ],
-  "sponsor": "Science Corporation",
-  "url": "https://clinicaltrials.gov/study/NCT03392324"
- },
- {
-  "company": "Science Corporation",
   "nctId": "NCT07266584",
   "title": "Restoration of Central Vision With PRIMA in Patients With Photoreceptor Degeneration",
   "status": "RECRUITING",
@@ -1102,6 +1143,24 @@ const CLINICAL_TRIALS = [
   ],
   "sponsor": "Science Corporation",
   "url": "https://clinicaltrials.gov/study/NCT07266584"
+ },
+ {
+  "company": "Science Corporation",
+  "nctId": "NCT03392324",
+  "title": "PRIMA US-Feasibility Study in Atrophic Dry AMD",
+  "status": "COMPLETED",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2018-04-26",
+  "completionDate": "2026-05-20",
+  "firstPosted": "2018-01-05",
+  "lastUpdated": "2026-08-17",
+  "enrollment": 5,
+  "conditions": [
+   "Dry Age-related Macular Degeneration"
+  ],
+  "sponsor": "Science Corporation",
+  "url": "https://clinicaltrials.gov/study/NCT03392324"
  },
  {
   "company": "Visby Medical",
@@ -1461,6 +1520,26 @@ const CLINICAL_TRIALS = [
   ],
   "sponsor": "Mendaera, Inc",
   "url": "https://clinicaltrials.gov/study/NCT07358351"
+ },
+ {
+  "company": "restor3d",
+  "nctId": "NCT06311331",
+  "title": "Prospective Evaluation of Clinical and Radiographic Outcomes Following Total Talus Replacement (PROCLAIM)",
+  "status": "ENROLLING_BY_INVITATION",
+  "whyStopped": "",
+  "phase": "",
+  "startDate": "2024-11-06",
+  "completionDate": "2031-11",
+  "firstPosted": "2024-03-15",
+  "lastUpdated": "2026-01-08",
+  "enrollment": 50,
+  "conditions": [
+   "Avascular Necrosis of the Talus",
+   "Talar Osteochondral Defect of Ankle",
+   "Talar Dysfunction"
+  ],
+  "sponsor": "Restor3D",
+  "url": "https://clinicaltrials.gov/study/NCT06311331"
  },
  {
   "company": "Alto Neuroscience",

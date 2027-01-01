@@ -1,5 +1,13 @@
-// Federal grants by company, from USAspending.gov, read 2026-12-29. Written by scripts/fetch_usaspending.py --grants
+// Federal grants by company, from USAspending.gov, read 2027-01-01. Written by scripts/fetch_usaspending.py --grants
 const FEDERAL_GRANTS = [
+ {
+  "company": "American Battery Technology Company",
+  "count": 4,
+  "total": 217616321,
+  "agencies": [
+   "Department of Energy"
+  ]
+ },
  {
   "company": "Group14",
   "count": 1,
@@ -97,6 +105,22 @@ const FEDERAL_GRANTS = [
   ]
  },
  {
+  "company": "Niron Magnetics",
+  "count": 2,
+  "total": 22349182,
+  "agencies": [
+   "Department of Energy"
+  ]
+ },
+ {
+  "company": "Ion Storage Systems",
+  "count": 2,
+  "total": 21350000,
+  "agencies": [
+   "Department of Energy"
+  ]
+ },
+ {
   "company": "Magrathea Metals",
   "count": 2,
   "total": 20745264,
@@ -139,11 +163,37 @@ const FEDERAL_GRANTS = [
   ]
  },
  {
+  "company": "Princeton NuEnergy",
+  "count": 2,
+  "total": 13260000,
+  "agencies": [
+   "Department of Energy"
+  ]
+ },
+ {
+  "company": "Arzeda",
+  "count": 4,
+  "total": 12498694,
+  "agencies": [
+   "National Science Foundation",
+   "Department of Energy"
+  ]
+ },
+ {
   "company": "Ampaire",
   "count": 2,
   "total": 11439154,
   "agencies": [
    "Department of Energy"
+  ]
+ },
+ {
+  "company": "VRC Metal Systems",
+  "count": 3,
+  "total": 10453967,
+  "agencies": [
+   "Department of Energy",
+   "Department of the Army"
   ]
  },
  {
@@ -271,9 +321,25 @@ const FEDERAL_GRANTS = [
   ]
  },
  {
+  "company": "Ozark Integrated Circuits",
+  "count": 3,
+  "total": 4061672,
+  "agencies": [
+   "Department of Energy"
+  ]
+ },
+ {
   "company": "Deep Isolation",
   "count": 2,
   "total": 4032084,
+  "agencies": [
+   "Department of Energy"
+  ]
+ },
+ {
+  "company": "SEEQC",
+  "count": 5,
+  "total": 4010928,
   "agencies": [
    "Department of Energy"
   ]
@@ -467,6 +533,14 @@ const FEDERAL_GRANTS = [
   ]
  },
  {
+  "company": "BETA Technologies",
+  "count": 1,
+  "total": 1793110,
+  "agencies": [
+   "Department of Energy"
+  ]
+ },
+ {
   "company": "Noble Gas Systems",
   "count": 1,
   "total": 1662885,
@@ -587,6 +661,14 @@ const FEDERAL_GRANTS = [
   ]
  },
  {
+  "company": "Apricity Robotics",
+  "count": 1,
+  "total": 1199999,
+  "agencies": [
+   "National Science Foundation"
+  ]
+ },
+ {
   "company": "Fourth Power",
   "count": 1,
   "total": 1134716,
@@ -627,11 +709,35 @@ const FEDERAL_GRANTS = [
   ]
  },
  {
+  "company": "Paragon Space Development",
+  "count": 1,
+  "total": 691739,
+  "agencies": [
+   "National Aeronautics and Space Administration"
+  ]
+ },
+ {
+  "company": "UbiQD",
+  "count": 1,
+  "total": 650000,
+  "agencies": [
+   "National Institute of Food and Agriculture"
+  ]
+ },
+ {
   "company": "Overland AI",
   "count": 1,
   "total": 528827,
   "agencies": [
    "Department of the Army"
+  ]
+ },
+ {
+  "company": "Terrestrial Energy",
+  "count": 1,
+  "total": 500000,
+  "agencies": [
+   "Department of Energy"
   ]
  },
  {
@@ -728,6 +834,14 @@ const FEDERAL_GRANTS = [
   "total": 224850,
   "agencies": [
    "National Aeronautics and Space Administration"
+  ]
+ },
+ {
+  "company": "Claros Technologies",
+  "count": 1,
+  "total": 205764,
+  "agencies": [
+   "Department of Energy"
   ]
  },
  {
