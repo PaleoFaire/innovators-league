@@ -42933,6 +42933,7 @@ const FUNDING_TRACKER = [
   { company: "Opentrons", totalRaised: "~$320M", lastRound: "Series E", lastRoundAmount: "$40M", lastRoundDate: "2026-10", valuation: "", leadInvestors: ["Avego"] },
   { company: "Lilac Solutions", totalRaised: "$315M", lastRound: "Share sale", lastRoundAmount: "$34.4M", lastRoundDate: "2026-06", valuation: "", leadInvestors: [] },
   { company: "Tractian", totalRaised: "~$310M", lastRound: "Series D", lastRoundAmount: "", lastRoundDate: "2026-12", valuation: "$1.4B", leadInvestors: ["Sapphire Ventures", "M&G Investments"] },
+  { company: "Amogy", totalRaised: "$300M+", lastRound: "Series C", lastRoundAmount: "$20M", lastRoundDate: "2026-10", valuation: "$700M", leadInvestors: ["Export-Import Bank of Korea"] },
   { company: "Cambridge Aerospace", totalRaised: "$300M", lastRound: "Series C", lastRoundAmount: "$300M", lastRoundDate: "2026-08", valuation: "$3.4B", leadInvestors: ["DFJ Growth"] },
   { company: "Dexterity", totalRaised: "~$300M", lastRound: "Share sale", lastRoundAmount: "$104.9M", lastRoundDate: "2026-08", valuation: "$1.65B", leadInvestors: [] },
   { company: "Hubble Network", totalRaised: "$300M", lastRound: "Series C", lastRoundAmount: "$200M", lastRoundDate: "2026-09", valuation: "$1.6B", leadInvestors: ["Smith Point Capital"] },
@@ -44301,6 +44302,7 @@ const DEAL_TRACKER = [
   { company: "Medical Microinstruments", investor: "BioStar Capital", amount: "$125M", round: "Series D", date: "2026-10", valuation: "", leadOrParticipant: "lead", headline: "Verified 30 Dec 2026: MedCity News", source_url: "https://medcitynews.com/2026/11/mmi-raises-125m-to-expand-robotic-microsurgery-and-explore-new-treatments/" },
   { company: "Medical Microinstruments", investor: "S3 Ventures", amount: "$125M", round: "Series D", date: "2026-10", valuation: "", leadOrParticipant: "participant" },
   { company: "Medical Microinstruments", investor: "Angelini Ventures", amount: "$125M", round: "Series D", date: "2026-10", valuation: "", leadOrParticipant: "participant" },
+  { company: "Amogy", investor: "Export-Import Bank of Korea", amount: "$20M", round: "Series C", date: "2026-10", valuation: "", leadOrParticipant: "lead", headline: "Verified 1 Jan 2027: SBS Biz (first money in a $200M round still being raised)", source_url: "https://biz.sbs.co.kr/amp/article/20000342199" },
   { company: "Varda Space Industries", investor: "Lux Capital", amount: "$251M", round: "Series D", date: "2026-09", valuation: "$1.6B", leadOrParticipant: "lead", headline: "Verified 30 Dec 2026: Payload", source_url: "https://payloadspace.com/varda-raises-251m-series-d/", reported: "2026-09-30" },
   { company: "Varda Space Industries", investor: "Natural Capital", amount: "$251M", round: "Series D", date: "2026-09", valuation: "$1.6B", leadOrParticipant: "lead" },
   { company: "Varda Space Industries", investor: "1.6B. Founders Fund", amount: "$251M", round: "Series D", date: "2026-09", valuation: "$1.6B", leadOrParticipant: "participant" },
@@ -44515,7 +44517,7 @@ const DEAL_TRACKER = [
   { company: "Lyte", investor: "Maverick Silicon", amount: "$165M", round: "Series C", date: "2026-09", valuation: "$1.6B", leadOrParticipant: "lead", headline: "Verified 30 Dec 2026: Crunchbase News", source_url: "https://news.crunchbase.com/venture/robotics-ai-startup-lyte-seriesc-raise-maverick/", reported: "2026-09-02" },
   { company: "Lyte", investor: "Fidelity Management & Research Company", amount: "$165M", round: "Series C", date: "2026-09", valuation: "$1.6B", leadOrParticipant: "participant" },
   { company: "Helogen", investor: "RRE Ventures", amount: "", round: "Funding Round", date: "2026-09", valuation: "", leadOrParticipant: "lead", headline: "Verified 30 Dec 2026: Company release", source_url: "https://signalnewsstlouis.com/press-releases/71374/helogen-announces-october-missions-to-advance-commercial-manufacturing-in-orbit-and-establish-first-regulatory-pathway/", reported: "2026-09-01" },
-  { company: "fab2", investor: "Fundomo", amount: "$500M", round: "Series A", date: "2026-09", valuation: "$3.7B", leadOrParticipant: "lead", headline: "Verified 1 Oct 2026: fab2 announcement (Sep 2026)" },
+  { company: "fab2", investor: "Fundomo", amount: "$500M", round: "Series A", date: "2026-09", valuation: "$3.7B", leadOrParticipant: "lead", headline: "Verified 1 Jan 2027: Dealroom", source_url: "https://dealroom.co/news/149546-atomicsemi-raises-500m-series-a-to-mass-produce-chip-factories/" },
   { company: "Watney Robotics", investor: "Valor Atreides AI Fund", amount: "$80M", round: "Series A", date: "2026-09", valuation: "", leadOrParticipant: "lead", headline: "Verified 30 Dec 2026: Company release", source_url: "https://watney.com/media/introducing-watney" },
   { company: "Watney Robotics", investor: "Hummingbird Ventures", amount: "$80M", round: "Series A", date: "2026-09", valuation: "", leadOrParticipant: "lead" },
   { company: "Persona AI", investor: "Undisclosed", amount: "$65.4M", round: "Funding Round", date: "2026-09", valuation: "", leadOrParticipant: "lead", headline: "Verified 30 Dec 2026: SEC filing", source_url: "https://www.sec.gov/Archives/edgar/data/2107493/000210749326000002/primary_doc.xml" },
@@ -50685,6 +50687,8 @@ const WATCHLIST_COLUMNS = [
 // Last updated: 2026-11-01
 // Auto-generated real-time signals
 // Last updated: 2026-11-02
+// Auto-generated real-time signals
+// Auto-generated real-time signals
 // Auto-generated real-time signals
 // Auto-generated real-time signals
 // Auto-generated real-time signals
