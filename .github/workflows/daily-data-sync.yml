@@ -92,6 +92,7 @@ jobs:
           path: |
             data/news_raw.json
             data/news_signals_auto.js
+            data/news_sources_status.json
           retention-days: 7
 
   merge-and-commit:

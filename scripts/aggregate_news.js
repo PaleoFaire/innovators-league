@@ -13,89 +13,127 @@ const path = require('path');
 // Import the master company list (450+ companies with aliases)
 const { MASTER_COMPANY_LIST, mentionsCompany, nameAppearsIn, getAllSearchTerms, getStats } = require('./company_master_list.js');
 
-// RSS feeds to monitor — 33 feeds for global frontier tech coverage
+// News sites read every day, each through the feed the site itself offers. What
+// each one returned is saved to data/news_sources_status.json, so a site that
+// moves or stops answering is noticed. A site that refuses is left out.
 const RSS_FEEDS = [
-  // ─── Tech General ───
+  // Technology
   { name: 'TechCrunch', url: 'https://techcrunch.com/feed/', category: 'tech' },
-  { name: 'VentureBeat AI', url: 'https://venturebeat.com/category/ai/feed/', category: 'ai' },
   { name: 'Ars Technica', url: 'https://feeds.arstechnica.com/arstechnica/technology-lab', category: 'tech' },
   { name: 'Wired', url: 'https://www.wired.com/feed/rss', category: 'tech' },
   { name: 'MIT Tech Review', url: 'https://www.technologyreview.com/feed/', category: 'tech' },
   { name: 'IEEE Spectrum', url: 'https://spectrum.ieee.org/feeds/feed.rss', category: 'tech' },
-  { name: 'The Verge Tech', url: 'https://www.theverge.com/rss/tech/index.xml', category: 'tech' },
-
-  // ─── Defense & Security ───
-  { name: 'Defense News', url: 'https://www.defensenews.com/arc/outboundfeeds/rss/', category: 'defense' },
+  { name: 'The Verge', url: 'https://www.theverge.com/rss/index.xml', category: 'tech' },
+  { name: 'GeekWire', url: 'https://www.geekwire.com/feed/', category: 'tech' },
+  { name: 'Next Big Future', url: 'https://www.nextbigfuture.com/feed', category: 'tech' },
+  { name: 'CNBC Technology', url: 'https://www.cnbc.com/id/19854910/device/rss/rss.html', category: 'tech' },
+  // Defense
+  { name: 'Defense News', url: 'https://www.defensenews.com/feed/', category: 'defense' },
   { name: 'Breaking Defense', url: 'https://breakingdefense.com/feed/', category: 'defense' },
   { name: 'Defense One', url: 'https://www.defenseone.com/rss/all/', category: 'defense' },
   { name: 'War on the Rocks', url: 'https://warontherocks.com/feed/', category: 'defense' },
-
-  // ─── Space ───
+  { name: 'DefenseScoop', url: 'https://defensescoop.com/feed/', category: 'defense' },
+  { name: 'Defense Daily', url: 'https://www.defensedaily.com/feed/', category: 'defense' },
+  { name: 'Inside Defense', url: 'https://insidedefense.com/rss.xml', category: 'defense' },
+  { name: 'Air & Space Forces Magazine', url: 'https://www.airandspaceforces.com/feed/', category: 'defense' },
+  { name: 'USNI News', url: 'https://news.usni.org/feed', category: 'defense' },
+  { name: 'Naval News', url: 'https://www.navalnews.com/feed/', category: 'defense' },
+  { name: 'The War Zone', url: 'https://www.twz.com/feed', category: 'defense' },
+  { name: 'C4ISRNET', url: 'https://www.c4isrnet.com/feed/', category: 'defense' },
+  { name: 'Tectonic', url: 'https://www.tectonicdefense.com/feed/', category: 'defense' },
+  { name: 'DroneXL', url: 'https://dronexl.co/feed.xml', category: 'defense' },
+  // Space and aircraft
   { name: 'SpaceNews', url: 'https://spacenews.com/feed/', category: 'space' },
-  { name: 'Ars Technica Space', url: 'https://feeds.arstechnica.com/arstechnica/science', category: 'space' },
-  { name: 'ESA News', url: 'https://www.esa.int/rssfeed/Our_Activities/Space_News', category: 'space' },
+  { name: 'Payload', url: 'https://payloadspace.com/feed/', category: 'space' },
+  { name: 'NASASpaceflight', url: 'https://www.nasaspaceflight.com/feed/', category: 'space' },
+  { name: 'Ars Technica Space', url: 'https://arstechnica.com/space/feed/', category: 'space' },
+  { name: 'ESA News', url: 'https://www.esa.int/rss/latest-news-homepage.rss', category: 'space' },
   { name: 'NASA Breaking News', url: 'https://www.nasa.gov/rss/dyn/breaking_news.rss', category: 'space' },
-
-  // ─── Energy & Climate ───
-  { name: 'Canary Media', url: 'https://www.canarymedia.com/feed', category: 'energy' },
-  { name: 'CleanTechnica', url: 'https://cleantechnica.com/feed/', category: 'energy' },
-  { name: 'Nuclear Newswire', url: 'https://www.ans.org/news/rss/', category: 'nuclear' },
-  { name: 'World Nuclear News', url: 'https://world-nuclear-news.org/feed', category: 'nuclear' },
+  { name: 'FlightGlobal', url: 'https://www.flightglobal.com/feed/', category: 'aviation' },
+  { name: 'eVTOL Insights', url: 'https://evtolinsights.com/feed/', category: 'aviation' },
+  // Nuclear and energy
+  { name: 'Nuclear Newswire', url: 'https://www.ans.org/news/feed/', category: 'nuclear' },
+  { name: 'World Nuclear News', url: 'https://www.world-nuclear-news.org/rss', category: 'nuclear' },
+  { name: 'NucNet', url: 'https://www.nucnet.org/feed.rss', category: 'nuclear' },
+  { name: 'Fusion Industry Association', url: 'https://www.fusionindustryassociation.org/feed/', category: 'nuclear' },
+  { name: 'POWER Magazine', url: 'https://www.powermag.com/feed/', category: 'energy' },
   { name: 'Utility Dive', url: 'https://www.utilitydive.com/feeds/news/', category: 'energy' },
-
-  // ─── Startups & VC ───
+  { name: 'Canary Media', url: 'https://www.canarymedia.com/rss.rss', category: 'energy' },
+  { name: 'Heatmap', url: 'https://heatmap.news/feeds/feed.rss', category: 'energy' },
+  { name: 'Latitude Media', url: 'https://www.latitudemedia.com/feed/', category: 'energy' },
+  { name: 'Energy-Storage.news', url: 'https://www.energy-storage.news/feed/', category: 'energy' },
+  { name: 'CleanTechnica', url: 'https://cleantechnica.com/feed/', category: 'energy' },
+  { name: 'Electrek', url: 'https://electrek.co/feed/', category: 'autonomous' },
+  // Chips, computing and quantum
+  { name: 'EE Times', url: 'https://www.eetimes.com/feed/', category: 'chips' },
+  { name: 'Semiconductor Engineering', url: 'https://semiengineering.com/feed/', category: 'chips' },
+  { name: 'Data Center Knowledge', url: 'https://www.datacenterknowledge.com/rss.xml', category: 'chips' },
+  { name: 'The Quantum Insider', url: 'https://thequantuminsider.com/feed/', category: 'quantum' },
+  { name: 'Inside Quantum Technology', url: 'https://www.insidequantumtechnology.com/feed/', category: 'quantum' },
+  // Robots, factories, materials and ships
+  { name: 'The Robot Report', url: 'https://www.therobotreport.com/feed/', category: 'robotics' },
+  { name: 'Robotics & Automation News', url: 'https://roboticsandautomationnews.com/feed/', category: 'robotics' },
+  { name: '3D Printing Industry', url: 'https://3dprintingindustry.com/feed/', category: 'manufacturing' },
+  { name: 'Manufacturing Dive', url: 'https://www.manufacturingdive.com/feeds/news/', category: 'manufacturing' },
+  { name: 'Construction Dive', url: 'https://www.constructiondive.com/feeds/news/', category: 'manufacturing' },
+  { name: 'Mining Technology', url: 'https://www.mining-technology.com/feed/', category: 'materials' },
+  { name: 'C&EN', url: 'https://cen.acs.org/feeds/rss/latestnews.xml', category: 'materials' },
+  { name: 'gCaptain', url: 'https://gcaptain.com/feed/', category: 'maritime' },
+  { name: 'The Maritime Executive', url: 'https://maritime-executive.com/articles.rss', category: 'maritime' },
+  // Biotech and medicine
+  { name: 'STAT News', url: 'https://www.statnews.com/feed/', category: 'biotech' },
+  { name: 'BioPharma Dive', url: 'https://www.biopharmadive.com/feeds/news/', category: 'biotech' },
+  { name: 'MedTech Dive', url: 'https://www.medtechdive.com/feeds/news/', category: 'biotech' },
+  { name: 'GEN', url: 'https://www.genengnews.com/feed/', category: 'biotech' },
+  // Money, and news from Europe and Asia
   { name: 'Crunchbase News', url: 'https://news.crunchbase.com/feed/', category: 'funding' },
-
-  // ─── Future Tech ───
-  { name: 'Next Big Future', url: 'https://www.nextbigfuture.com/feed', category: 'tech' },
-
-  // ─── European Tech & Startups ───
+  { name: 'Axios', url: 'https://api.axios.com/feed/', category: 'tech' },
+  { name: 'Semafor', url: 'https://www.semafor.com/rss.xml', category: 'tech' },
   { name: 'Sifted', url: 'https://sifted.eu/feed', category: 'startups' },
   { name: 'Tech.eu', url: 'https://tech.eu/feed/', category: 'startups' },
-
-  // ─── Global / Wire Services ───
-  { name: 'Reuters Technology', url: 'https://www.reuters.com/technology/rss', category: 'tech' },
-
-  // ─── Biotech & Life Sciences ───
-  { name: 'STAT News', url: 'https://www.statnews.com/feed/', category: 'biotech' },
-  { name: 'Endpoints News', url: 'https://endpts.com/feed/', category: 'biotech' },
-  { name: 'FierceBiotech', url: 'https://www.fiercebiotech.com/rss/xml', category: 'biotech' },
-
-  // ─── Robotics & Autonomous ───
-  { name: 'The Robot Report', url: 'https://www.therobotreport.com/feed/', category: 'robotics' },
-  { name: 'Electrek', url: 'https://electrek.co/feed/', category: 'autonomous' },
-
-  // ─── Quantum Computing ───
-  { name: 'Inside Quantum Technology', url: 'https://www.insidequantumtechnology.com/feed/', category: 'quantum' },
-
-  // ─── Asia & Emerging Markets ───
-  { name: 'TechNode Global', url: 'https://technode.global/feed/', category: 'tech' },
 ];
 
 // Companies are now tracked via MASTER_COMPANY_LIST (690+ companies with aliases)
-// 33 RSS feeds covering defense, space, nuclear, biotech, robotics, quantum, EU, and Asia
 
-// Simple XML parser for RSS
+// Text as a reader should see it: codes such as &#8217; turned into characters,
+// tags and angle brackets taken out.
+const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', rsquo: '\u2019', lsquo: '\u2018', ldquo: '\u201c', rdquo: '\u201d', ndash: '\u2013', mdash: '\u2014', hellip: '\u2026', eacute: '\u00e9', uuml: '\u00fc', ouml: '\u00f6', auml: '\u00e4' };
+function plain(s) {
+  const code = (n) => { try { return String.fromCodePoint(n); } catch (e) { return ''; } };
+  const decode = (x) => x
+    .replace(/&#x([0-9a-f]+);/gi, (m, h) => code(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (m, d) => code(Number(d)))
+    .replace(/&([a-z]+);/gi, (m, n) => (n.toLowerCase() in ENTITIES ? ENTITIES[n.toLowerCase()] : m));
+  return decode(decode(String(s || ''))).replace(/<[^>]*>/g, ' ').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim();
+}
+
+// Simple parser for the two feed formats in use: RSS (<item>) and Atom (<entry>)
 function parseRSS(xml) {
   const items = [];
-  const itemRegex = /<item>([\s\S]*?)<\/item>/g;
+  const itemRegex = /<(item|entry)(?:\s[^>]*)?>([\s\S]*?)<\/\1>/g;
   let match;
 
   while ((match = itemRegex.exec(xml)) !== null) {
-    const itemXml = match[1];
+    const itemXml = match[2];
 
     const getTag = (tag) => {
-      const regex = new RegExp(`<${tag}[^>]*><!\\[CDATA\\[([\\s\\S]*?)\\]\\]><\\/${tag}>|<${tag}[^>]*>([\\s\\S]*?)<\\/${tag}>`);
+      const regex = new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${tag}>`);
       const m = itemXml.match(regex);
-      return m ? (m[1] || m[2] || '').trim() : '';
+      return m ? m[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').trim() : '';
+    };
+    const href = () => {
+      const links = itemXml.match(/<link\s[^>]*>/g) || [];
+      const best = links.find(l => /rel=["']alternate["']/.test(l)) || links.find(l => !/rel=/.test(l)) || links[0] || '';
+      const m = best.match(/href=["']([^"']+)["']/);
+      return m ? m[1] : '';
     };
 
     items.push({
-      title: getTag('title'),
-      link: getTag('link'),
-      description: getTag('description').replace(/<[^>]*>/g, '').substring(0, 300),
-      pubDate: getTag('pubDate'),
-      category: getTag('category')
+      title: plain(getTag('title')),
+      link: plain(getTag('link') || href()),
+      description: plain(getTag('description') || getTag('summary') || getTag('content')).substring(0, 300),
+      pubDate: getTag('pubDate') || getTag('published') || getTag('updated') || getTag('dc:date'),
+      category: plain(getTag('category'))
     });
   }
 
@@ -103,7 +141,7 @@ function parseRSS(xml) {
 }
 
 // Fetch a single RSS feed
-function fetchFeed(feed) {
+function fetchFeed(feed, hops = 0) {
   return new Promise((resolve, reject) => {
     const url = new URL(feed.url);
     const client = url.protocol === 'https:' ? https : http;
@@ -112,25 +150,29 @@ function fetchFeed(feed) {
       hostname: url.hostname,
       path: url.pathname + url.search,
       headers: {
-        'User-Agent': 'InnovatorsLeague-Bot/1.0 (https://innovatorsleague.com)',
+        'User-Agent': 'InnovatorsLeague-Bot/1.0 (https://paleofaire.github.io/innovators-league/)',
         'Accept': 'application/rss+xml, application/xml, text/xml'
       },
-      timeout: 10000
+      timeout: 20000
     };
 
     const req = client.get(options, (res) => {
-      // Handle redirects
+      // Handle redirects, including those that give only a path
       if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
-        const newFeed = { ...feed, url: res.headers.location };
-        fetchFeed(newFeed).then(resolve).catch(reject);
+        res.resume();
+        if (hops >= 5) { reject(new Error('Too many redirects')); return; }
+        const newFeed = { ...feed, url: new URL(res.headers.location, feed.url).href };
+        fetchFeed(newFeed, hops + 1).then(resolve).catch(reject);
         return;
       }
 
       if (res.statusCode !== 200) {
+        res.resume();
         reject(new Error(`HTTP ${res.statusCode}`));
         return;
       }
 
+      res.setEncoding('utf8');
       let data = '';
       res.on('data', chunk => data += chunk);
       res.on('end', () => {
@@ -173,28 +215,16 @@ function getAllMatchedCompanies(article) {
   return mentionsCompany(text);
 }
 
-// Categorize article type
+// Categorize article type. Whole words only: "reactor" holds "cto" and "SpaceX" holds "spac".
 function categorizeArticle(article) {
   const text = `${article.title} ${article.description}`.toLowerCase();
 
-  if (text.includes('raise') || text.includes('funding') || text.includes('series') || text.includes('valuation')) {
-    return 'funding';
-  }
-  if (text.includes('contract') || text.includes('award') || text.includes('pentagon') || text.includes('dod')) {
-    return 'contract';
-  }
-  if (text.includes('patent') || text.includes('invention')) {
-    return 'patent';
-  }
-  if (text.includes('hire') || text.includes('appoint') || text.includes('ceo') || text.includes('cto')) {
-    return 'hire';
-  }
-  if (text.includes('ipo') || text.includes('public') || text.includes('spac')) {
-    return 'ipo';
-  }
-  if (text.includes('launch') || text.includes('test') || text.includes('milestone')) {
-    return 'milestone';
-  }
+  if (/\b(raises?|raised|raising|funding|valuation|series [a-k])\b/.test(text)) return 'funding';
+  if (/\b(contracts?|awards?|awarded|pentagon|dod|idiq)\b/.test(text)) return 'contract';
+  if (/\b(patents?|patented|invention)\b/.test(text)) return 'patent';
+  if (/\b(hires?|hired|appoints?|appointed|names? new|ceo|cto)\b/.test(text)) return 'hire';
+  if (/\b(ipo|spac|goes public|going public|go public|public listing|lists on)\b/.test(text)) return 'ipo';
+  if (/\b(launch(es|ed)?|tests?|tested|milestones?|first flight|criticality)\b/.test(text)) return 'milestone';
   return 'news';
 }
 
@@ -242,39 +272,29 @@ function isFrontierTechRelevant(article) {
   return relevantTerms.some(t => text.includes(t));
 }
 
-// Estimate impact level — Round 6: stricter HIGH bar requiring business+frontier signal
+// Impact, read from the headline: HIGH = a company event that matters by itself
+// (money raised, billions, a sale, a listing, a contract won, a regulator's yes);
+// MEDIUM = a smaller one.
 function estimateImpact(article) {
-  const text = `${article.title || ''} ${article.description || ''}`.toLowerCase();
   const title = (article.title || '').toLowerCase();
-
-  // Business-significance signals (focus on TITLE for accuracy)
-  const businessSig = /(files? for ipo|\bipo\b|raises? \$|raised \$|acquired|acquisition|billion|\$\d+b|series [c-z]|major contract|wins? contract|fda approval|breakthrough designation|phase (?:3|iii))/i.test(title);
-
-  // HIGH: real business event in headline + frontier-tech topic
-  if (businessSig && isFrontierTechRelevant(article)) {
-    return 'high';
-  }
-
-  // MEDIUM: smaller signals
-  if (/(million|series [ab]|partnership|expansion|\$\d+m|launches|static fire|first flight|milestone)/i.test(title)) {
-    if (isFrontierTechRelevant(article)) return 'medium';
-  }
-
+  if (!isFrontierTechRelevant(article)) return 'low';
+  const money = '[$€£]\\s?\\d[\\d.,]*\\s?';
+  const billions = new RegExp(`${money}(b|bn|billion)\\b`).test(title);
+  const millions = new RegExp(`${money}(m|mn|million)\\b`).test(title);
+  const raised = (billions || millions) && /\b(raises?|raised|secures?|lands?|closes?|bags?|nabs?|scores?|round|series [a-k])\b/.test(title);
+  if (billions || raised
+    || /\b(files? for ipo|ipo|goes public|acquires?|acquired|acquisitions?|merger|to buy|series [b-k])\b/.test(title)
+    || /\b(wins?|won|awarded)\b.*\b(contract|order|deal)\b/.test(title)
+    || /\b(fda|faa|fcc|nrc)\b.*\b(approv\w+|clears?|cleared|authoriz\w+|licen[cs]es?|permits?|certif\w+)\b/.test(title)
+    || /\b(breakthrough designation|phase (3|iii)|criticality|first orbital)\b/.test(title)) return 'high';
+  if (millions || /\b(partnership|partners|expansion|expands?|launch(es|ed)?|static fire|first flight|milestone|opens?|orders?|contract|deal|factory|plant|delivers?|series a)\b/.test(title)) return 'medium';
   return 'low';
 }
 
-// Format relative time
+// The day a story ran. A plain date: "1h ago" would still say so tomorrow.
 function formatRelativeTime(dateStr) {
   const date = new Date(dateStr);
-  const now = new Date();
-  const diffMs = now - date;
-  const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
-  const diffDays = Math.floor(diffHours / 24);
-
-  if (diffHours < 1) return 'Just now';
-  if (diffHours < 24) return `${diffHours}h ago`;
-  if (diffDays < 7) return `${diffDays}d ago`;
-  return date.toLocaleDateString();
+  return isNaN(date) ? '' : date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 }
 
 async function main() {
@@ -288,21 +308,40 @@ async function main() {
   console.log(`Date: ${new Date().toISOString()}`);
   console.log('='.repeat(60));
 
-  const allArticles = [];
-  const errors = [];
-
-  // Fetch all feeds
-  for (const feed of RSS_FEEDS) {
-    try {
-      console.log(`Fetching: ${feed.name}...`);
-      const articles = await fetchFeed(feed);
-      console.log(`  Found ${articles.length} articles`);
-      allArticles.push(...articles);
-    } catch (e) {
-      console.log(`  Error: ${e.message}`);
-      errors.push({ feed: feed.name, error: e.message });
+  // Every site once, eight at a time
+  const results = new Array(RSS_FEEDS.length);
+  let next = 0;
+  const worker = async () => {
+    while (next < RSS_FEEDS.length) {
+      const i = next++;
+      try {
+        results[i] = { articles: await fetchFeed(RSS_FEEDS[i]), error: null };
+      } catch (e) {
+        results[i] = { articles: [], error: e.message };
+      }
     }
-  }
+  };
+  await Promise.all(Array.from({ length: 8 }, worker));
+
+  // Stories of the past 30 days; the same story from two feeds counts once
+  const allArticles = [];
+  const seenLinks = new Set();
+  const oldest = Date.now() - 30 * 86400000;
+  const sources = RSS_FEEDS.map((feed, i) => {
+    const { articles, error } = results[i];
+    const days = articles.map(a => new Date(a.pubDate).getTime()).filter(d => !isNaN(d) && d < Date.now() + 86400000);
+    const newest = days.length ? new Date(Math.max(...days)).toISOString().slice(0, 10) : null;
+    console.log(`  ${feed.name}: ${error ? 'Error: ' + error : articles.length + ' articles, newest ' + newest}`);
+    for (const a of articles) {
+      const when = new Date(a.pubDate).getTime();
+      const key = a.link.split('?')[0].replace(/\/$/, '');
+      const head = a.title.toLowerCase();
+      if (!a.title || !key || seenLinks.has(key) || seenLinks.has(head) || (!isNaN(when) && when < oldest)) continue;
+      seenLinks.add(key).add(head);
+      allArticles.push(a);
+    }
+    return { source: feed.name, items: articles.length, newest, error };
+  });
 
   console.log(`\nTotal articles fetched: ${allArticles.length}`);
 
@@ -359,8 +398,17 @@ async function main() {
     JSON.stringify(relevantArticles, null, 2)
   );
 
-  // Generate signals format for COMPANY_SIGNALS
-  const signals = relevantArticles.slice(0, 20).map((article, index) => ({
+  fs.writeFileSync(
+    path.join(dataDir, 'news_sources_status.json'),
+    JSON.stringify({ generated_at: new Date().toISOString(), sources }, null, 1)
+  );
+
+  // Generate signals format for COMPANY_SIGNALS: the newest 60, three a company at most
+  // and only companies a reader can open on the site
+  const inDatabase = new Set(Array.from(fs.readFileSync(path.join(__dirname, '..', 'data.js'), 'utf8').matchAll(/^\s+"?name"?: "([^"]+)",?$/gm), m => m[1]));
+  const perCompany = {};
+  const shown = relevantArticles.filter(a => inDatabase.has(a.matchedCompany)).filter(a => (perCompany[a.matchedCompany] = (perCompany[a.matchedCompany] || 0) + 1) <= 3);
+  const signals = shown.slice(0, 60).map((article, index) => ({
     id: Date.now() + index,
     type: article.type,
     company: article.matchedCompany,

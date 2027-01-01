@@ -6,7 +6,7 @@ Merges with existing DEAL_TRACKER to keep historical data.
 
 Sources (each read for the last LOOKBACK_DAYS days):
   - news_raw.json (from aggregate_news.js — funding-type articles)
-  - TechCrunch, Crunchbase News and sixteen trade papers, every post, through
+  - TechCrunch, Crunchbase News and fifteen trade papers, every post, through
     their WordPress APIs, including each round in Crunchbase's weekly
     biggest-rounds roundup
   - PR Newswire's venture-capital list
@@ -94,7 +94,6 @@ WP_SOURCES = [
     ("Robotics & Automation News", "https://roboticsandautomationnews.com/wp-json/wp/v2/posts", False),
     ("DroneLife", "https://dronelife.com/wp-json/wp/v2/posts", False),
     ("ESG News", "https://esgnews.com/wp-json/wp/v2/posts", False),
-    ("ImpactAlpha", "https://impactalpha.com/wp-json/wp/v2/posts", False),
     ("MedCity News", "https://medcitynews.com/wp-json/wp/v2/posts", False),
     ("HIT Consultant", "https://hitconsultant.net/wp-json/wp/v2/posts", False),
     ("AlleyWatch", "https://www.alleywatch.com/wp-json/wp/v2/posts", False),

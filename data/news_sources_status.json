@@ -1,0 +1,401 @@
+{
+ "generated_at": "2027-01-01T05:48:52.734Z",
+ "sources": [
+  {
+   "source": "TechCrunch",
+   "items": 20,
+   "newest": "2027-01-01",
+   "error": null
+  },
+  {
+   "source": "Ars Technica",
+   "items": 20,
+   "newest": "2026-12-28",
+   "error": null
+  },
+  {
+   "source": "Wired",
+   "items": 50,
+   "newest": "2026-12-31",
+   "error": null
+  },
+  {
+   "source": "MIT Tech Review",
+   "items": 10,
+   "newest": "2026-12-31",
+   "error": null
+  },
+  {
+   "source": "IEEE Spectrum",
+   "items": 30,
+   "newest": "2026-12-31",
+   "error": null
+  },
+  {
+   "source": "The Verge",
+   "items": 10,
+   "newest": "2026-12-31",
+   "error": null
+  },
+  {
+   "source": "GeekWire",
+   "items": 35,
+   "newest": "2027-01-01",
+   "error": null
+  },
+  {
+   "source": "Next Big Future",
+   "items": 11,
+   "newest": "2027-01-01",
+   "error": null
+  },
+  {
+   "source": "CNBC Technology",
+   "items": 30,
+   "newest": "2027-01-01",
+   "error": null
+  },
+  {
+   "source": "Defense News",
+   "items": 10,
+   "newest": "2026-12-31",
+   "error": null
+  },
+  {
+   "source": "Breaking Defense",
+   "items": 15,
+   "newest": "2026-12-31",
+   "error": null
+  },
+  {
+   "source": "Defense One",
+   "items": 23,
+   "newest": "2026-12-30",
+   "error": null
+  },
+  {
+   "source": "War on the Rocks",
+   "items": 100,
+   "newest": "2026-12-31",
+   "error": null
+  },
+  {
+   "source": "DefenseScoop",
+   "items": 10,
+   "newest": "2026-12-31",
+   "error": null
+  },
+  {
+   "source": "Defense Daily",
+   "items": 50,
+   "newest": "2026-12-31",
+   "error": null
+  },
+  {
+   "source": "Inside Defense",
+   "items": 10,
+   "newest": "2026-12-31",
+   "error": null
+  },
+  {
+   "source": "Air & Space Forces Magazine",
+   "items": 9,
+   "newest": "2026-12-29",
+   "error": null
+  },
+  {
+   "source": "USNI News",
+   "items": 30,
+   "newest": "2026-12-31",
+   "error": null
+  },
+  {
+   "source": "Naval News",
+   "items": 10,
+   "newest": "2026-12-31",
+   "error": null
+  },
+  {
+   "source": "The War Zone",
+   "items": 20,
+   "newest": "2026-12-31",
+   "error": null
+  },
+  {
+   "source": "C4ISRNET",
+   "items": 10,
+   "newest": "2026-12-31",
+   "error": null
+  },
+  {
+   "source": "Tectonic",
+   "items": 10,
+   "newest": "2026-12-23",
+   "error": null
+  },
+  {
+   "source": "DroneXL",
+   "items": 30,
+   "newest": "2027-01-01",
+   "error": null
+  },
+  {
+   "source": "SpaceNews",
+   "items": 8,
+   "newest": "2026-12-22",
+   "error": null
+  },
+  {
+   "source": "Payload",
+   "items": 13,
+   "newest": "2026-12-31",
+   "error": null
+  },
+  {
+   "source": "NASASpaceflight",
+   "items": 10,
+   "newest": "2026-12-31",
+   "error": null
+  },
+  {
+   "source": "Ars Technica Space",
+   "items": 20,
+   "newest": "2026-12-24",
+   "error": null
+  },
+  {
+   "source": "ESA News",
+   "items": 15,
+   "newest": "2026-12-31",
+   "error": null
+  },
+  {
+   "source": "NASA Breaking News",
+   "items": 10,
+   "newest": "2027-01-01",
+   "error": null
+  },
+  {
+   "source": "FlightGlobal",
+   "items": 10,
+   "newest": "2026-12-31",
+   "error": null
+  },
+  {
+   "source": "eVTOL Insights",
+   "items": 12,
+   "newest": "2026-12-31",
+   "error": null
+  },
+  {
+   "source": "Nuclear Newswire",
+   "items": 50,
+   "newest": "2026-12-23",
+   "error": null
+  },
+  {
+   "source": "World Nuclear News",
+   "items": 27,
+   "newest": "2026-12-31",
+   "error": null
+  },
+  {
+   "source": "NucNet",
+   "items": 15,
+   "newest": "2026-12-30",
+   "error": null
+  },
+  {
+   "source": "Fusion Industry Association",
+   "items": 10,
+   "newest": "2026-12-17",
+   "error": null
+  },
+  {
+   "source": "POWER Magazine",
+   "items": 10,
+   "newest": "2026-12-31",
+   "error": null
+  },
+  {
+   "source": "Utility Dive",
+   "items": 10,
+   "newest": "2026-12-24",
+   "error": null
+  },
+  {
+   "source": "Canary Media",
+   "items": 100,
+   "newest": "2026-12-31",
+   "error": null
+  },
+  {
+   "source": "Heatmap",
+   "items": 30,
+   "newest": "2026-12-30",
+   "error": null
+  },
+  {
+   "source": "Latitude Media",
+   "items": 10,
+   "newest": "2026-12-30",
+   "error": null
+  },
+  {
+   "source": "Energy-Storage.news",
+   "items": 300,
+   "newest": "2026-12-24",
+   "error": null
+  },
+  {
+   "source": "CleanTechnica",
+   "items": 45,
+   "newest": "2027-01-01",
+   "error": null
+  },
+  {
+   "source": "Electrek",
+   "items": 150,
+   "newest": "2027-01-01",
+   "error": null
+  },
+  {
+   "source": "EE Times",
+   "items": 10,
+   "newest": "2026-12-31",
+   "error": null
+  },
+  {
+   "source": "Semiconductor Engineering",
+   "items": 10,
+   "newest": "2026-12-31",
+   "error": null
+  },
+  {
+   "source": "Data Center Knowledge",
+   "items": 50,
+   "newest": "2026-12-29",
+   "error": null
+  },
+  {
+   "source": "The Quantum Insider",
+   "items": 10,
+   "newest": "2026-12-31",
+   "error": null
+  },
+  {
+   "source": "Inside Quantum Technology",
+   "items": 10,
+   "newest": "2026-12-31",
+   "error": null
+  },
+  {
+   "source": "The Robot Report",
+   "items": 15,
+   "newest": "2026-12-31",
+   "error": null
+  },
+  {
+   "source": "Robotics & Automation News",
+   "items": 15,
+   "newest": "2027-01-01",
+   "error": null
+  },
+  {
+   "source": "3D Printing Industry",
+   "items": 10,
+   "newest": "2026-12-31",
+   "error": null
+  },
+  {
+   "source": "Manufacturing Dive",
+   "items": 10,
+   "newest": "2026-12-23",
+   "error": null
+  },
+  {
+   "source": "Construction Dive",
+   "items": 10,
+   "newest": "2026-12-23",
+   "error": null
+  },
+  {
+   "source": "Mining Technology",
+   "items": 10,
+   "newest": "2026-12-31",
+   "error": null
+  },
+  {
+   "source": "C&EN",
+   "items": 393,
+   "newest": "2026-12-31",
+   "error": null
+  },
+  {
+   "source": "gCaptain",
+   "items": 12,
+   "newest": "2026-12-31",
+   "error": null
+  },
+  {
+   "source": "The Maritime Executive",
+   "items": 88,
+   "newest": "2027-01-01",
+   "error": null
+  },
+  {
+   "source": "STAT News",
+   "items": 20,
+   "newest": "2026-12-31",
+   "error": null
+  },
+  {
+   "source": "BioPharma Dive",
+   "items": 10,
+   "newest": "2026-12-23",
+   "error": null
+  },
+  {
+   "source": "MedTech Dive",
+   "items": 10,
+   "newest": "2026-12-23",
+   "error": null
+  },
+  {
+   "source": "GEN",
+   "items": 10,
+   "newest": "2026-12-21",
+   "error": null
+  },
+  {
+   "source": "Crunchbase News",
+   "items": 10,
+   "newest": "2026-12-30",
+   "error": null
+  },
+  {
+   "source": "Axios",
+   "items": 100,
+   "newest": "2026-12-31",
+   "error": null
+  },
+  {
+   "source": "Semafor",
+   "items": 138,
+   "newest": "2026-12-31",
+   "error": null
+  },
+  {
+   "source": "Sifted",
+   "items": 24,
+   "newest": "2026-12-31",
+   "error": null
+  },
+  {
+   "source": "Tech.eu",
+   "items": 20,
+   "newest": "2026-12-30",
+   "error": null
+  }
+ ]
+}

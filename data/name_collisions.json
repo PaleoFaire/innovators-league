@@ -53,6 +53,10 @@
     "Xona Space Systems": ["Xona Space", "Xona"]
   },
   "context_guards": {
+    "Osmo": {
+      "not_if": "\\bDJI\\b|Osmo (Nano|Pocket|Action|Mobile|360)",
+      "note": "Ours gives computers a sense of smell (osmo.ai); DJI sells cameras called Osmo."
+    },
     "inVia Robotics": {
       "not_if": "financ|\\bSMEs?\\b|small business",
       "note": "Ours makes warehouse robots; INVIA is a finance tool for small firms."
@@ -173,7 +177,7 @@
       "note": "Ours sells X-ray CT battery inspection (glimp.se); the a16z-backed Glimpse automates retail deductions."
     },
     "Integrate": {
-      "not_if": "marketing|marketers|\\bB2B\\b|demand gen|lead gen|advertis",
+      "not_if": "marketing|marketers|\\bB2B\\b|demand gen|lead gen|advertis|\\b(to|will|and|must|can) integrate\\b",
       "note": "Ours is the classified project-management platform (integrate.co); Integrate the B2B marketing company has its own rounds."
     },
     "Halo": {
@@ -207,6 +211,7 @@
     },
     "AIR": {
       "only_if": "eVTOL|aircraft|aviation|flying|flights?\\b|cargo|drones?\\b|FAA|airev",
+      "not_if": "\\bair (force|traffic|national guard|defen[cs]e|mobility|combat|canada|india|france|products|wing|base)",
       "note": "Ours is the eVTOL maker AIR (airev.aero); an AI-agent security startup called Air raised in 2026."
     },
     "ATLAS": {
