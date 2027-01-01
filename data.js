@@ -42734,6 +42734,8 @@ const COMPANIES = [
     founded: 2026,
     fundingStage: "Series A",
     totalRaised: "~$147M",
+    valuation: "$1B",
+    valuationAsOf: "Series A, Sep 2026",
     website: "https://www.tar.com",
     investors: ["Spark Capital (lead, Series A)", "Buckley Ventures", "Align Fund"],
     tags: ["off-grid power", "data centers", "solar", "batteries"],
