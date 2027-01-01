@@ -1,0 +1,47 @@
+name: News and Raises
+
+# The Daily Data Sync reads the news at 06:00 UTC. Busy sites list only their last 10 to 20 stories, less than a
+# day's worth, so one read a day misses stories. These two runs follow the US morning, when most raises are
+# announced, and the US evening.
+on:
+  schedule:
+    - cron: '40 14 * * *'
+    - cron: '40 23 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: news-and-raises
+  cancel-in-progress: false
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests
+      - name: Read, rebuild, commit (starts again from main if another job got there first)
+        run: |
+          git config user.name "TIL Data Bot"
+          git config user.email "bot@innovatorsleague.com"
+          for attempt in 1 2 3; do
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            bash scripts/read_news_and_raises.sh
+            git add data.js data/
+            if git diff --staged --quiet; then echo "Nothing new."; exit 0; fi
+            git commit -q -m "📰 News and raises $(date -u '+%Y-%m-%d %H:%M')"
+            if git push -q origin HEAD:main; then echo "Pushed on attempt $attempt"; exit 0; fi
+            sleep $((attempt * 20))
+          done
+          echo "::error::could not push after 3 attempts"
+          exit 1

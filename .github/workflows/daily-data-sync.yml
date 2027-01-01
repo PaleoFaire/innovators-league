@@ -142,6 +142,9 @@ jobs:
       - name: Extract deal flow from news
         run: python scripts/fetch_deals.py
 
+      - name: Look back a year for companies just added
+        run: python scripts/lookback_new_companies.py --limit 60 || echo "::warning::the look-back for new companies failed"
+
       - name: Detect IPO pipeline (SEC S-1 filings)
         run: python scripts/fetch_ipo_pipeline.py
 

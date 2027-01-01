@@ -1828,6 +1828,47 @@ const MASTER_COMPANY_LIST = [
 // ═══════════════════════════════════════════════════════════════════════════
 
 /**
+ * Other ways the press writes a name: "Quantum Systems" for Quantum-Systems, "Alice and Bob" for Alice & Bob,
+ * either name in "Air (formerly Govini)". The same rule is in scripts/fetch_deals.py (spellings).
+ */
+function spellings(name) {
+  const base = name.replace(/\s*\([^)]*\)/g, '').trim();
+  const forms = [base, base.replace(/-/g, ' '), base.replace(/ & /g, ' and '), base.replace(/\b(Inc|Co|Corp)\.$/, '$1'),
+    ...[...name.matchAll(/\(([^)]+)\)/g)].map(m => m[1].replace(/^(formerly|now|ex-)\s*/, '').trim())];
+  return [...new Set(forms)].filter(f => f !== name && f.replace(/[\W_]/g, '').length >= 6 && !/^[A-Z]-? ?[Ss]pace$/.test(f));
+}
+
+// Words that may follow a company's own name ("Antares Nuclear" is Antares), as in scripts/fetch_deals.py.
+const CORP_SUFFIX = new Set(('inc corp corporation co company technologies technology tech labs lab industries systems space aerospace '
+  + 'robotics ai energy bio biosciences therapeutics defense dynamics computing power group holdings ltd limited gmbh sa ag plc llc hq heavy nuclear').split(' '));
+function coreName(name) {
+  const words = name.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean);
+  if (words[0] === 'the') words.shift();
+  while (words.length > 1 && CORP_SUFFIX.has(words[words.length - 1])) words.pop();
+  return words.join('');
+}
+
+// Short names that are everyday words: "Shield" alone is not Shield AI, "Earth" is not Earth AI. The full name still counts.
+const EVERYDAY = new Set(('shield chaos relativity impulse observable figure field mammoth airship reveal array beacon agility atomic avalanche '
+  + 'arbor endurance bronco overland primer planet outpost gecko carbon colossal sublime inversion earth vertical skeleton rainbow terrestrial '
+  + 'bedrock multiply collaborative built parallel rapid surge dusty parry steady').split(' '));
+
+// Only a spelling of the company's own name counts as the company. The list also carries topics and products
+// ("defense software", "inspection drones"): on 1 January 2027 they had put 62 of 159 news tags on companies
+// the story never named. A spelling two companies share names neither.
+{
+  let also = {};
+  try { also = require('../data/name_collisions.json').also_called || {}; } catch (e) { /* browser */ }
+  const owners = new Map(MASTER_COMPANY_LIST.map(c => [c.name.toLowerCase(), new Set([c.name])]));
+  for (const c of MASTER_COMPANY_LIST) {
+    const kept = c.aliases.filter(a => a.length >= 5 && /[A-Z0-9]/.test(a[0]) && coreName(a) === coreName(c.name) && !EVERYDAY.has(a.toLowerCase()));
+    c.aliases = [...new Set([...kept, ...(also[c.name] || []), ...spellings(c.name)])];
+    for (const a of c.aliases) owners.set(a.toLowerCase(), (owners.get(a.toLowerCase()) || new Set()).add(c.name));
+  }
+  for (const c of MASTER_COMPANY_LIST) c.aliases = c.aliases.filter(a => owners.get(a.toLowerCase()).size === 1);
+}
+
+/**
  * Get all search terms (company names + aliases) for news matching
  */
 function getAllSearchTerms() {
@@ -2017,7 +2058,14 @@ function mentionsCompany(text) {
 
     // Check aliases — require 8+ chars and not in blocklist, use word boundaries
     for (const alias of company.aliases) {
-      if (alias.length < 8) continue;
+      if (!/\s/.test(alias)) {                                // one word: the same rule as for a one-word name
+        if (nameAppearsIn(text, alias)) {
+          matches.push(company);
+          seen.add(company.name);
+          break;
+        }
+        continue;
+      }
       if (GENERIC_ALIAS_BLOCKLIST.has(alias.toLowerCase())) continue;
 
       const lowerAlias = alias.toLowerCase();

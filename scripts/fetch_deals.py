@@ -57,7 +57,7 @@ HEADERS = {
 # DEAL_TRACKER is matched and skipped. Kept short because a deal row cut by
 # hand comes back while its story is inside the window; a misattribution is
 # blocked for good in data/name_collisions.json.
-LOOKBACK_DAYS = 3
+LOOKBACK_DAYS = 7                     # a week, so a few failed runs leave no gap
 
 # RSS backstop. Until Dec 2026 this list was the whole feed, and by then four
 # of its seven feeds were dead: the Daily Data Sync of 15 Dec 2026 logged
@@ -100,6 +100,9 @@ WP_SOURCES = [
     ("Silicon Republic", "https://www.siliconrepublic.com/wp-json/wp/v2/posts", False),
     ("BetaKit", "https://betakit.com/wp-json/wp/v2/posts", False),
     ("Startup Daily", "https://www.startupdaily.net/wp-json/wp/v2/posts", False),
+    ("Silicon Canals", "https://siliconcanals.com/wp-json/wp/v2/posts", False),
+    ("SpaceWatch Global", "https://spacewatch.global/wp-json/wp/v2/posts", False),
+    ("European Spaceflight", "https://europeanspaceflight.com/wp-json/wp/v2/posts", False),
 ]
 # Papers whose plain "$" is their own country's dollar.
 HOME_DOLLAR = {"BetaKit": "C$", "Startup Daily": "A$"}
@@ -274,6 +277,16 @@ def _db_key(name):
     return _squash(re.sub(r'\s*\([^)]*\)', '', name or ''))
 
 
+def spellings(name):
+    """Other ways the press writes a name: "Quantum Systems" for Quantum-Systems, "Alice and Bob" for
+    Alice & Bob, either name in "Air (formerly Govini)". Three Quantum-Systems rounds were missed for
+    want of this. The same rule is in scripts/company_master_list.js, for the news reader."""
+    base = re.sub(r"\s*\([^)]*\)", "", name).strip()
+    forms = [base, base.replace("-", " "), base.replace(" & ", " and "), re.sub(r"\b(Inc|Co|Corp)\.$", r"\1", base)]
+    forms += [re.sub(r"^(formerly|now|ex-)\s*", "", x).strip() for x in re.findall(r"\(([^)]+)\)", name)]
+    return [f for f in dict.fromkeys(forms) if f != name and len(re.sub(r"[\W_]", "", f)) >= 6 and not re.fullmatch(r"[A-Z]-? ?[Ss]pace", f)]
+
+
 def init_matcher(data_js=DATA_JS_PATH, collisions=NAME_COLLISIONS_PATH):
     """Load everything match_company() and the deal guards read."""
     global COMPANY_ALIASES, DB_COMPANIES, _DB_BY_KEY, _ALIAS_BY_KEY, CONTEXT_GUARDS, DIFFERENT, COMMON_WORDS
@@ -281,6 +294,9 @@ def init_matcher(data_js=DATA_JS_PATH, collisions=NAME_COLLISIONS_PATH):
     former = {_db_key(n): {f.lower() for f in r["former"]} for n, r in DB_COMPANIES.items() if r.get("former")}
     COMPANY_ALIASES = load_company_aliases(former)
     COMPANY_ALIASES.update({a: c for a, c in load_also_called(collisions).items() if a not in COMPANY_ALIASES})
+    for n in DB_COMPANIES:
+        for form in spellings(n):
+            COMPANY_ALIASES.setdefault(form.lower(), n)
     _DB_BY_KEY = {}
     # Exact names first, then names without their parenthetical, so a bare key
     # always belongs to the company that is literally called that: "air" is
@@ -1206,6 +1222,10 @@ _RAISED = re.compile(r"\b(?:rais(?:es|ed)|series [a-k]|(?:pre-)?seed|led by|valu
 # "Spain Invests EUR 9.75M in Nu Quantum", "US defence invests $73 million in Diraq"
 _A_STATE_INVESTS = re.compile(r"^\W*(?:the )?(?:U\.?S\.?|UK|EU|Spain|Germany|France|Italy|Canada|Australia|Japan|South Korea|India|Israel|Denmark|Sweden|Finland|Norway|Poland|Ireland|Austria|Switzerland|Netherlands|"
                               r"Taiwan|Singapore|Britain|Scotland|Wales|Pentagon|Army|Navy|Air Force)(?:'s)?(?:\s+(?:government|defen[cs]e|state|ministry|department)(?: \w+){0,3})?\s+(?:to )?(?:invests?|puts?|pours?|commits?|awards?|grants?)\b", re.I)
+# "secured £10 million from ESA", "€4.6 Million Funding Support from Business Finland": an agency's money, not a sale of shares
+_FROM_AN_AGENCY = re.compile(r"[$€£]\s?\d[\d.,]*\s*(?:m|mn|million|bn|billion)?\b[^.;]{0,45}\bfrom (?:the )?(?:ESA|European Space Agency|UK Space Agency|"
+                             r"NASA|DARPA|AFWERX|SpaceWERX|Innovate UK|Business Finland|Enterprise Ireland|(?:U\.?S\.? )?(?:Department|Dept\.?) of|"
+                             r"(?:U\.?S\.? )?(?:Army|Navy|Air Force|Space Force)|European (?:Commission|Union)|EU\b)", re.I)
 _PROMISED = re.compile(r"\bcommitments?\b", re.I)
 
 
@@ -1216,7 +1236,7 @@ def _not_a_round(title):
         return "talk of a raise, not a round yet"
     if _BORROWED.search(title):
         return "part or all of it is borrowed: split it by hand" if _SHARES.search(title) else "borrowed money"
-    if _A_STATE_INVESTS.search(title) or (_STATE_MONEY.search(title) and not _RAISED.search(title)):
+    if _A_STATE_INVESTS.search(title) or _FROM_AN_AGENCY.search(title) or (_STATE_MONEY.search(title) and not _RAISED.search(title)):
         return "a contract or public money"
     if _PROMISED.search(title):
         return "money promised, not paid in yet"
@@ -1253,6 +1273,10 @@ def extract_deal_from_article(article):
     # the summary but announce no round by the company named.
     if not (_FUNDING_VERB.search(title) or _COLON_SUM.search(title) or _INVESTS_IN.search(title)):
         return None
+    # "Defense Physical AI Roundup: Carnegie Robotics Wins $605.7M Contract as Auterion Raises $150M": several companies
+    # in one headline, and the sum may be any of theirs. Crunchbase's weekly list is split into rounds before this.
+    if re.search(r"\b(?:round-?up|digest|week in review|funding news)\b[^:]{0,20}:", title, re.I) and not article.get("roundup"):
+        return None
     rejected = []
     company = _backed_company(title, desc, rejected) or match_company(title, desc, rejected)
     if not company:
@@ -1270,7 +1294,7 @@ def extract_deal_from_article(article):
     rec = _db_record(company)
     if DB_COMPANIES and not rec:
         return None
-    why = _not_a_round(title)
+    why = _not_a_round(title) or ("a contract or public money" if _FROM_AN_AGENCY.search(desc[:400]) else None)
     if why:
         return _skip(why, company, title, link, day)
 

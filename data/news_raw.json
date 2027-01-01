@@ -1,5 +1,24 @@
 [
   {
+    "title": "Italian Regulator Resumes Review of ICEYE’s €2 Billion Avio Takeover Bid",
+    "link": "https://europeanspaceflight.com/italian-regulator-resumes-review-of-iceyes-e2-billion-avio-takeover-bid/",
+    "description": "The Italian financial markets regulator CONSOB has resumed its review of Finnish satellite operator ICEYE’s €2.05 billion bid to acquire Italian rocket builder Avio following a 15-day suspension. In a 30 December announcement, ICEYE confirmed that “CONSOB has ordered the resumption of the above revi",
+    "pubDate": "Fri, 01 Jan 2027 06:00:51 +0000",
+    "category": "Business",
+    "source": "European Spaceflight",
+    "feedCategory": "startups",
+    "matchedCompany": "ICEYE",
+    "matchedCompanies": [
+      "ICEYE"
+    ],
+    "sectors": [
+      "space"
+    ],
+    "type": "news",
+    "impact": "high",
+    "time": "Jan 1"
+  },
+  {
     "title": "SpaceX Grok 5 Specializes in Science, Chip Design, Engineering and Coding",
     "link": "https://www.nextbigfuture.com/2026/12/spacex-grok-5-specializes-in-science-chip-design-engineering-and-coding.html",
     "description": "Grok specializes in recursive improvement, cybersecurity and finance while Claude is better engineering, chip design, hardware design and science. People keep saying Grok 5 is distilled from Anthropic It very clearly isn’t It scores very different in different domains on GDPx Vibes are also differen",
@@ -10,15 +29,32 @@
     "matchedCompany": "SpaceX",
     "matchedCompanies": [
       "SpaceX",
-      "Galvanick",
       "Anthropic"
     ],
     "sectors": [
       "space",
-      "defense",
       "ai"
     ],
     "type": "news",
+    "impact": "low",
+    "time": "Jan 1"
+  },
+  {
+    "title": "ADA Space Rolls Out Nine Computing Satellites for Group 04 of Its Star-Compute Program",
+    "link": "https://pandaily.com/ada-space-star-compute-group-04-nine-computing-satellites-rollout",
+    "description": "ADA Space says nine computing satellites for Group 04 of its Star-Compute program, including SenseTime Tianquan-1 and Tianquan-2, rolled out in Taizhou ahead of launch.",
+    "pubDate": "Fri, 01 Jan 2027 01:40:38 GMT",
+    "category": "",
+    "source": "Pandaily",
+    "feedCategory": "startups",
+    "matchedCompany": "Ada",
+    "matchedCompanies": [
+      "Ada"
+    ],
+    "sectors": [
+      "ai"
+    ],
+    "type": "milestone",
     "impact": "low",
     "time": "Jan 1"
   },
@@ -32,12 +68,10 @@
     "feedCategory": "robotics",
     "matchedCompany": "All3",
     "matchedCompanies": [
-      "All3",
-      "Terran Robotics"
+      "All3"
     ],
     "sectors": [
-      "construction",
-      "robotics"
+      "construction"
     ],
     "type": "milestone",
     "impact": "medium",
@@ -53,13 +87,10 @@
     "feedCategory": "tech",
     "matchedCompany": "Starcloud",
     "matchedCompanies": [
-      "Starcloud",
-      "Astera Labs",
-      "Rebellions"
+      "Starcloud"
     ],
     "sectors": [
-      "space",
-      "chips"
+      "space"
     ],
     "type": "milestone",
     "impact": "high",
@@ -75,14 +106,10 @@
     "feedCategory": "tech",
     "matchedCompany": "SpaceX",
     "matchedCompanies": [
-      "SpaceX",
-      "Agility Robotics",
-      "Apptronik",
-      "1X Technologies"
+      "SpaceX"
     ],
     "sectors": [
-      "space",
-      "robotics"
+      "space"
     ],
     "type": "news",
     "impact": "low",
@@ -165,6 +192,25 @@
     "time": "Dec 31"
   },
   {
+    "title": "The Space Forge Pridwen Heat Shield Begins Deploying in Orbit Despite Mechanical Setback",
+    "link": "https://spacewatch.global/2026/12/the-space-forge-pridwen-heat-shield-begins-deploying-in-orbit-despite-mechanical-setback/",
+    "description": "Space Forge's Pridwen deployable heat shield has begun opening aboard the company's ForgeStar-1 satellite in low Earth orbit. Designed to protect returning spacecraft from extreme reentry temperatures, Pridwen uses a high-temperature material that dissipates heat through radiation rather than the ab",
+    "pubDate": "Thu, 31 Dec 2026 07:00:00 +0000",
+    "category": "News",
+    "source": "SpaceWatch Global",
+    "feedCategory": "startups",
+    "matchedCompany": "Space Forge",
+    "matchedCompanies": [
+      "Space Forge"
+    ],
+    "sectors": [
+      "space"
+    ],
+    "type": "news",
+    "impact": "low",
+    "time": "Dec 31"
+  },
+  {
     "title": "SpaceX Making a Starship Every 6 Days – Paced for 60 in 2027",
     "link": "https://www.nextbigfuture.com/2026/12/spacex-making-a-starship-every-6-days-paced-for-60-in-2027.html",
     "description": "SpaceX’s employee #1, Tom Mueller, reveals the SpaceX is building a Starship about every six days. It is the most amazing factory he has ever seen. “He took us up inside to look at where the header tanks are, where all the propulsion components are, where they mount all the COPVs and how they tool .",
@@ -174,14 +220,10 @@
     "feedCategory": "tech",
     "matchedCompany": "SpaceX",
     "matchedCompanies": [
-      "SpaceX",
-      "Mach Industries",
-      "Firehawk Defense",
-      "Ursa Major Technologies"
+      "SpaceX"
     ],
     "sectors": [
-      "space",
-      "defense"
+      "space"
     ],
     "type": "news",
     "impact": "low",
@@ -294,12 +336,10 @@
     "feedCategory": "tech",
     "matchedCompany": "OpenAI",
     "matchedCompanies": [
-      "OpenAI",
-      "Vertical Aerospace"
+      "OpenAI"
     ],
     "sectors": [
-      "ai",
-      "transportation"
+      "ai"
     ],
     "type": "news",
     "impact": "low",
@@ -384,6 +424,64 @@
     "time": "Dec 30"
   },
   {
+    "title": "SpaceX Proposes Starlink for the Moon, a 605-Lunar Communications Satellite Network called Lunarlink",
+    "link": "https://spacewatch.global/2026/12/spacex-proposes-starlink-for-the-moon-a-605-lunar-communications-satellite-network-called-lunarlink/",
+    "description": "SpaceX has applied to the US Federal Communications Commission for approval to deploy Lunarlink, a proposed 605-satellite network designed to provide communications between Earth and the Moon, as well as for spacecraft traveling between them.",
+    "pubDate": "Wed, 30 Dec 2026 07:00:00 +0000",
+    "category": "Frontiers News",
+    "source": "SpaceWatch Global",
+    "feedCategory": "startups",
+    "matchedCompany": "SpaceX",
+    "matchedCompanies": [
+      "SpaceX"
+    ],
+    "sectors": [
+      "space"
+    ],
+    "type": "news",
+    "impact": "low",
+    "time": "Dec 30"
+  },
+  {
+    "title": "Firefly’s Solux Vision System Selected for the Lunar Outpost Pegasus Lunar Rover",
+    "link": "https://spacewatch.global/2026/12/fireflys-solux-vision-system-selected-for-the-lunar-outpost-pegasus-lunar-rover/",
+    "description": "Firefly Aerospace's Solux Vision System will support navigation aboard the Lunar Outpost Pegasus Lunar Terrain Vehicle, bringing the company's lunar-proven technology into NASA's Artemis surface exploration program, following the latter's selection of the former's space-proven vision system.",
+    "pubDate": "Wed, 30 Dec 2026 07:00:00 +0000",
+    "category": "Frontiers News",
+    "source": "SpaceWatch Global",
+    "feedCategory": "startups",
+    "matchedCompany": "Lunar Outpost",
+    "matchedCompanies": [
+      "Lunar Outpost",
+      "Firefly Aerospace"
+    ],
+    "sectors": [
+      "space"
+    ],
+    "type": "news",
+    "impact": "low",
+    "time": "Dec 30"
+  },
+  {
+    "title": "OpenAI’s Skydive has a Chinese challenger. Is talking the new clicking?",
+    "link": "https://technode.com/2026/12/30/openais-skydive-has-a-chinese-challenger-is-talking-the-new-clicking/",
+    "description": "On Dec. 14, OpenAI introduced Skydive, allowing users to control computers through voice or text in real time. Two days later, Chinese AI hardware startup CyboPal unveiled a similar experimental desktop assistant, PauliBot. “The industry is changing so fast that waiting another month might have been",
+    "pubDate": "Wed, 30 Dec 2026 02:52:36 +0000",
+    "category": "Heavy Hitters",
+    "source": "TechNode",
+    "feedCategory": "startups",
+    "matchedCompany": "OpenAI",
+    "matchedCompanies": [
+      "OpenAI"
+    ],
+    "sectors": [
+      "ai"
+    ],
+    "type": "news",
+    "impact": "low",
+    "time": "Dec 30"
+  },
+  {
     "title": "Claude users are canceling in fury over Anthropic's hidden tracking tool",
     "link": "https://www.axios.com/2026/12/29/anthropic-backlash-claude-secret-tracking-tool",
     "description": "Anthropic's race to keep its powerful AI models out of the wrong hands is raising significant privacy and surveillance concerns and undermining the trust it's built with some of its most loyal customers. Why it matters: AI companies are gaining unprecedented access to their customers' computers righ",
@@ -393,15 +491,10 @@
     "feedCategory": "tech",
     "matchedCompany": "Anthropic",
     "matchedCompanies": [
-      "Anthropic",
-      "Asylon Robotics",
-      "Daylight Computer",
-      "ideaForge"
+      "Anthropic"
     ],
     "sectors": [
-      "ai",
-      "autonomous",
-      "consumer"
+      "ai"
     ],
     "type": "funding",
     "impact": "low",
@@ -484,6 +577,27 @@
     "time": "Dec 29"
   },
   {
+    "title": "Spectralx unveils Seashell maritime concealment system",
+    "link": "https://en.globes.co.il/en/article-1001569491#utm_source=RSS",
+    "description": "The Israeli defense-tech company has expanded its concealment systems and operations into the maritime domain.",
+    "pubDate": "Tue, 29 Dec 2026 16:42:02 GMT",
+    "category": "Aerospace & defense",
+    "source": "Globes",
+    "feedCategory": "startups",
+    "matchedCompany": "SpectralX",
+    "matchedCompanies": [
+      "SpectralX",
+      "H Company"
+    ],
+    "sectors": [
+      "defense",
+      "ai"
+    ],
+    "type": "news",
+    "impact": "low",
+    "time": "Dec 29"
+  },
+  {
     "title": "Cyber stocks are up on Alphabet's AI breach — plus, our next moves on Anthropic, SpaceX",
     "link": "https://www.cnbc.com/investingclub/2026/12/29/cyber-stocks-up-on-alphabet-ai-breach-next-moves-on-anthropic-spacex.html",
     "description": "The Investing Club holds its \"Morning Meeting\" every weekday at 10:20 a.m. ET.",
@@ -505,6 +619,82 @@
     "time": "Dec 29"
   },
   {
+    "title": "NeuralSat Contracts EnduroSat for First Orbital Relay and Computing Satellite",
+    "link": "https://spacewatch.global/2026/12/neuralsat-contracts-endurosat-for-first-orbital-relay-and-computing-satellite/",
+    "description": "NeuralSat has contracted EnduroSat to provide the satellite platform and mission services for Neuron-0, the first node in its planned orbital data relay and computing network. The satellite will mark the first step toward NeuralSat's planned 72-satellite network, which the company targets for full d",
+    "pubDate": "Tue, 29 Dec 2026 07:00:00 +0000",
+    "category": "News",
+    "source": "SpaceWatch Global",
+    "feedCategory": "startups",
+    "matchedCompany": "Endurosat",
+    "matchedCompanies": [
+      "Endurosat"
+    ],
+    "sectors": [
+      "space"
+    ],
+    "type": "contract",
+    "impact": "high",
+    "time": "Dec 29"
+  },
+  {
+    "title": "US defense-tech giant Shield AI hiring in Israel",
+    "link": "https://en.globes.co.il/en/article-1001569207#utm_source=RSS",
+    "description": "The company has developed drones with the Hivemind operating system, a smart AI-based navigation, maneuvering and assault system.",
+    "pubDate": "Mon, 28 Dec 2026 08:26:18 GMT",
+    "category": "Aerospace & defense",
+    "source": "Globes",
+    "feedCategory": "startups",
+    "matchedCompany": "Shield AI",
+    "matchedCompanies": [
+      "Shield AI"
+    ],
+    "sectors": [
+      "defense"
+    ],
+    "type": "news",
+    "impact": "low",
+    "time": "Dec 28"
+  },
+  {
+    "title": "Ant Group bars Anthropic from using its AI model as Chinese platforms restrict Claude",
+    "link": "https://technode.com/2026/12/28/ant-group-bars-anthropic-from-using-its-ai-model-as-chinese-platforms-restrict-claude/",
+    "description": "Ant Group’s AI research team inclusionAI has introduced a licensing restriction explicitly prohibiting Anthropic and its affiliates from using its RefineICL-2 model and related materials to train or evaluate AI systems. The modified license, dubbed “MIT + NO CLAUDE,” covers the original source code,",
+    "pubDate": "Mon, 28 Dec 2026 08:07:25 +0000",
+    "category": "News Feed",
+    "source": "TechNode",
+    "feedCategory": "startups",
+    "matchedCompany": "Anthropic",
+    "matchedCompanies": [
+      "Anthropic"
+    ],
+    "sectors": [
+      "ai"
+    ],
+    "type": "news",
+    "impact": "low",
+    "time": "Dec 28"
+  },
+  {
+    "title": "Defence-tech startup UNMANND raises $5 Mn led by Accel, Speciale Invest",
+    "link": "https://entrackr.com/snippets/defence-tech-startup-unmannd-raises-5-mn-led-by-accel-speciale-invest-12956252",
+    "description": "Bengaluru-based defence-tech startup UNMANND has raised $5 million in a seed funding round led by existing investors Accel and Speciale Invest. The latest round takes its total funding to approximately $7 million. The startup had previously raised $2 million in a pre-seed round co-led by Accel and S",
+    "pubDate": "Mon, 28 Dec 2026 12:50:08 +0530",
+    "category": "Snippets",
+    "source": "Entrackr",
+    "feedCategory": "startups",
+    "matchedCompany": "UNMANND",
+    "matchedCompanies": [
+      "UNMANND"
+    ],
+    "sectors": [
+      "defense"
+    ],
+    "type": "funding",
+    "impact": "high",
+    "time": "Dec 28"
+  },
+  {
     "title": "SpaceX Is Building Data Centers Faster Than Anyone — Are They Helping Or Hurting The Climate?",
     "link": "https://cleantechnica.com/2026/12/26/spacex-is-building-data-centers-faster-than-anyone-are-they-helping-or-hurting-the-climate/",
     "description": "SpaceX has become the biggest builder of AI data centers in the country, and maybe the world. It started with xAI’s Colossus in Memphis, and in less than three years the buildout has spread into Mississippi, down to Starbase in Texas, and out to the Arizona desert, with solar-powered data ... [conti",
@@ -515,7 +705,6 @@
     "matchedCompany": "SpaceX",
     "matchedCompanies": [
       "SpaceX",
-      "Crusoe Energy",
       "xAI"
     ],
     "sectors": [
@@ -670,8 +859,7 @@
     "feedCategory": "defense",
     "matchedCompany": "Fire Point",
     "matchedCompanies": [
-      "Fire Point",
-      "Delian Alliance Industries"
+      "Fire Point"
     ],
     "sectors": [
       "defense"
@@ -709,8 +897,7 @@
     "feedCategory": "tech",
     "matchedCompany": "SpaceX",
     "matchedCompanies": [
-      "SpaceX",
-      "Astro Mechanica"
+      "SpaceX"
     ],
     "sectors": [
       "space"
@@ -729,13 +916,50 @@
     "feedCategory": "tech",
     "matchedCompany": "Anthropic",
     "matchedCompanies": [
-      "Anthropic",
-      "Kolena"
+      "Anthropic"
     ],
     "sectors": [
       "ai"
     ],
     "type": "news",
+    "impact": "low",
+    "time": "Dec 23"
+  },
+  {
+    "title": "SpaceX Successfully Recovers Both Starship Stages in Landmark Flight 16",
+    "link": "https://spacewatch.global/2026/12/spacex-successfully-recovers-both-starship-stages-in-landmark-flight-16/",
+    "description": "SpaceX has completed the 16th test flight of its Starship launch system, successfully recovering both the Super Heavy booster and Starship upper stage in a single mission for the first time. The mission launched from the company's Starbase facility in Texas on 21 December 2026, with the booster retu",
+    "pubDate": "Wed, 23 Dec 2026 07:00:00 +0000",
+    "category": "Frontiers News",
+    "source": "SpaceWatch Global",
+    "feedCategory": "startups",
+    "matchedCompany": "SpaceX",
+    "matchedCompanies": [
+      "SpaceX"
+    ],
+    "sectors": [
+      "space"
+    ],
+    "type": "milestone",
+    "impact": "low",
+    "time": "Dec 23"
+  },
+  {
+    "title": "PLD Space Completes Key MIURA 5 Engine and Integrated Stage Tests",
+    "link": "https://europeanspaceflight.com/pld-space-completes-key-miura-5-engine-and-integrated-stage-tests/",
+    "description": "Spanish rocket builder PLD Space has completed a 120-second hot fire test of its TEPREL-C rocket engine and a wet dress rehearsal of an integrated MIURA 5 first stage. The company confirmed it is still working toward an inaugural flight in the first half of 2027. In a 22 December statement to Europe",
+    "pubDate": "Wed, 23 Dec 2026 06:00:13 +0000",
+    "category": "Launch",
+    "source": "European Spaceflight",
+    "feedCategory": "startups",
+    "matchedCompany": "PLD Space",
+    "matchedCompanies": [
+      "PLD Space"
+    ],
+    "sectors": [
+      "space"
+    ],
+    "type": "milestone",
     "impact": "low",
     "time": "Dec 23"
   },
@@ -806,13 +1030,10 @@
     "feedCategory": "defense",
     "matchedCompany": "Covenant",
     "matchedCompanies": [
-      "Covenant",
-      "Palantir",
-      "Firestorm Labs"
+      "Covenant"
     ],
     "sectors": [
-      "defense",
-      "ai"
+      "defense"
     ],
     "type": "news",
     "impact": "medium",
@@ -847,9 +1068,7 @@
     "feedCategory": "tech",
     "matchedCompany": "Anthropic",
     "matchedCompanies": [
-      "Anthropic",
-      "OpenAI",
-      "Mistral AI"
+      "Anthropic"
     ],
     "sectors": [
       "ai"
@@ -906,12 +1125,10 @@
     "feedCategory": "nuclear",
     "matchedCompany": "Oklo",
     "matchedCompanies": [
-      "Oklo",
-      "AMP Robotics"
+      "Oklo"
     ],
     "sectors": [
-      "nuclear",
-      "robotics"
+      "nuclear"
     ],
     "type": "news",
     "impact": "medium",
@@ -927,12 +1144,10 @@
     "feedCategory": "manufacturing",
     "matchedCompany": "Rocket Lab",
     "matchedCompanies": [
-      "Rocket Lab",
-      "Amca"
+      "Rocket Lab"
     ],
     "sectors": [
-      "space",
-      "robotics"
+      "space"
     ],
     "type": "news",
     "impact": "high",
@@ -949,8 +1164,7 @@
     "matchedCompany": "Anthropic",
     "matchedCompanies": [
       "Anthropic",
-      "OpenAI",
-      "Mistral AI"
+      "OpenAI"
     ],
     "sectors": [
       "ai"
@@ -969,8 +1183,7 @@
     "feedCategory": "nuclear",
     "matchedCompany": "X-Energy",
     "matchedCompanies": [
-      "X-Energy",
-      "Standard Nuclear"
+      "X-Energy"
     ],
     "sectors": [
       "nuclear"
@@ -989,15 +1202,10 @@
     "feedCategory": "tech",
     "matchedCompany": "OpenAI",
     "matchedCompanies": [
-      "OpenAI",
-      "Cape",
-      "Percepto",
-      "ideaForge"
+      "OpenAI"
     ],
     "sectors": [
-      "ai",
-      "climate",
-      "autonomous"
+      "ai"
     ],
     "type": "news",
     "impact": "low",
@@ -1051,12 +1259,10 @@
     "feedCategory": "autonomous",
     "matchedCompany": "Oxa",
     "matchedCompanies": [
-      "Oxa",
-      "Elodin"
+      "Oxa"
     ],
     "sectors": [
-      "autonomous",
-      "infrastructure"
+      "autonomous"
     ],
     "type": "news",
     "impact": "low",
@@ -1148,16 +1354,10 @@
     "feedCategory": "manufacturing",
     "matchedCompany": "Path Robotics",
     "matchedCompanies": [
-      "Path Robotics",
-      "Hadrian",
-      "AnySignal",
-      "Elodin",
-      "Orbital Composites"
+      "Path Robotics"
     ],
     "sectors": [
-      "robotics",
-      "space",
-      "infrastructure"
+      "robotics"
     ],
     "type": "news",
     "impact": "medium",
@@ -1173,8 +1373,7 @@
     "feedCategory": "space",
     "matchedCompany": "SpaceX",
     "matchedCompanies": [
-      "SpaceX",
-      "AST SpaceMobile"
+      "SpaceX"
     ],
     "sectors": [
       "space"
@@ -1193,17 +1392,10 @@
     "feedCategory": "aviation",
     "matchedCompany": "Vertical Aerospace",
     "matchedCompanies": [
-      "Vertical Aerospace",
-      "Hadrian",
-      "AnySignal",
-      "Elodin",
-      "Orbital Composites"
+      "Vertical Aerospace"
     ],
     "sectors": [
-      "transportation",
-      "robotics",
-      "space",
-      "infrastructure"
+      "transportation"
     ],
     "type": "news",
     "impact": "low",
@@ -1219,17 +1411,10 @@
     "feedCategory": "defense",
     "matchedCompany": "Saronic",
     "matchedCompanies": [
-      "Saronic",
-      "Andrenam",
-      "Navier",
-      "Saildrone",
-      "FleetZero",
-      "Tekever"
+      "Saronic"
     ],
     "sectors": [
-      "defense",
-      "transportation",
-      "autonomous"
+      "defense"
     ],
     "type": "news",
     "impact": "low",
@@ -1245,12 +1430,10 @@
     "feedCategory": "autonomous",
     "matchedCompany": "Waymo",
     "matchedCompanies": [
-      "Waymo",
-      "Zoox"
+      "Waymo"
     ],
     "sectors": [
-      "ai",
-      "transportation"
+      "ai"
     ],
     "type": "news",
     "impact": "low",
@@ -1304,13 +1487,10 @@
     "feedCategory": "autonomous",
     "matchedCompany": "Candela",
     "matchedCompanies": [
-      "Candela",
-      "Navier",
-      "Ridevalo"
+      "Candela"
     ],
     "sectors": [
-      "transportation",
-      "autonomous"
+      "transportation"
     ],
     "type": "funding",
     "impact": "high",
@@ -1412,6 +1592,25 @@
     "time": "Dec 14"
   },
   {
+    "title": "Rivan Industries raises $100m Series B to scale synthetic gas production",
+    "link": "https://www.uktech.news/climate-tech/rivan-industries-raises-100m-series-b-to-scale-synthetic-gas-production-20261209",
+    "description": "London-based synthetic fuels startup Rivan Industries has raised $100m in a Series B funding round led by Ribbit Capital. Hummingbird also joined the round, alongside existing investors Plural and IQ Capital. It takes the company’s total funding to $147m and comes eight months after its $34m Series ",
+    "pubDate": "Wed, 09 Dec 2026 15:08:57 +0000",
+    "category": "Climate Tech",
+    "source": "UKTN",
+    "feedCategory": "startups",
+    "matchedCompany": "Rivan",
+    "matchedCompanies": [
+      "Rivan"
+    ],
+    "sectors": [
+      "climate"
+    ],
+    "type": "funding",
+    "impact": "high",
+    "time": "Dec 9"
+  },
+  {
     "title": "SpaceX Approval Boosts the Push for Orbital Data Centers",
     "link": "https://www.datacenterknowledge.com/edge-data-centers/spacex-approval-boosts-the-push-for-orbital-data-centers",
     "description": "The Starmind authorization could spur investment in orbital computing, with early commercial opportunities centered on processing satellite data before tackling larger workloads.",
@@ -1421,8 +1620,7 @@
     "feedCategory": "chips",
     "matchedCompany": "SpaceX",
     "matchedCompanies": [
-      "SpaceX",
-      "Starcloud"
+      "SpaceX"
     ],
     "sectors": [
       "space"
@@ -1460,12 +1658,10 @@
     "feedCategory": "energy",
     "matchedCompany": "Group14",
     "matchedCompanies": [
-      "Group14",
-      "Advano"
+      "Group14"
     ],
     "sectors": [
-      "climate",
-      "energy"
+      "climate"
     ],
     "type": "news",
     "impact": "low",

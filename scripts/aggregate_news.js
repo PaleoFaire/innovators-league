@@ -91,6 +91,25 @@ const RSS_FEEDS = [
   { name: 'Semafor', url: 'https://www.semafor.com/rss.xml', category: 'tech' },
   { name: 'Sifted', url: 'https://sifted.eu/feed', category: 'startups' },
   { name: 'Tech.eu', url: 'https://tech.eu/feed/', category: 'startups' },
+
+  // Israel, Korea, China, India, Britain, the Nordics and European biotech and space: raises there were being missed
+  { name: 'Globes', url: 'https://en.globes.co.il/WebService/Rss/RssFeeder.asmx/FeederNode?iID=1725', category: 'startups' },
+  { name: 'BioSpace', url: 'https://www.biospace.com/all-news.rss', category: 'startups' },
+  { name: 'Fortune', url: 'https://fortune.com/feed/', category: 'startups' },
+  { name: 'BusinessKorea', url: 'https://www.businesskorea.co.kr/rss/allArticle.xml', category: 'startups' },
+  { name: 'The Korea Herald', url: 'https://www.koreaherald.com/rss/newsAll', category: 'startups' },
+  { name: 'Pandaily', url: 'https://pandaily.com/feed/', category: 'startups' },
+  { name: 'TechNode', url: 'https://technode.com/feed/', category: 'startups' },
+  { name: 'Entrackr', url: 'https://entrackr.com/rss', category: 'startups' },
+  { name: 'UKTN', url: 'https://www.uktech.news/feed', category: 'startups' },
+  { name: 'BusinessCloud', url: 'https://businesscloud.co.uk/feed/', category: 'startups' },
+  { name: 'Maddyness UK', url: 'https://www.maddyness.com/uk/feed/', category: 'startups' },
+  { name: 'ArcticStartup', url: 'https://arcticstartup.com/feed/', category: 'startups' },
+  { name: 'Silicon Canals', url: 'https://siliconcanals.com/feed/', category: 'startups' },
+  { name: 'Labiotech', url: 'https://www.labiotech.eu/feed/', category: 'startups' },
+  { name: 'EE News Europe', url: 'https://www.eenewseurope.com/en/feed/', category: 'startups' },
+  { name: 'European Spaceflight', url: 'https://europeanspaceflight.com/feed/', category: 'startups' },
+  { name: 'SpaceWatch Global', url: 'https://spacewatch.global/feed/', category: 'startups' },
 ];
 
 // Companies are now tracked via MASTER_COMPANY_LIST (690+ companies with aliases)
@@ -343,7 +362,20 @@ async function main() {
     return { source: feed.name, items: articles.length, newest, error };
   });
 
-  console.log(`\nTotal articles fetched: ${allArticles.length}`);
+  // Stories read on earlier runs stay for 14 days. A busy feed holds less than a day's stories, so without this
+  // a story could come and go between two runs. They go through the matching below again, so a later rule applies.
+  const fetched = allArticles.length;
+  try {
+    for (const a of JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'news_raw.json'), 'utf8'))) {
+      const key = (a.link || '').split('?')[0].replace(/\/$/, '');
+      const head = (a.title || '').toLowerCase();
+      if (!key || !head || seenLinks.has(key) || seenLinks.has(head) || !(new Date(a.pubDate).getTime() > Date.now() - 14 * 86400000)) continue;
+      seenLinks.add(key).add(head);
+      allArticles.push(a);
+    }
+  } catch (e) { /* no earlier file */ }
+
+  console.log(`\nTotal articles: ${fetched} fetched, ${allArticles.length - fetched} kept from earlier runs`);
 
   // Filter for tracked companies + apply quality gates
   const relevantArticles = [];
