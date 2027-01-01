@@ -42973,7 +42973,7 @@ const FUNDING_TRACKER = [
   { company: "Avicena", totalRaised: "~$220M", lastRound: "Series C", lastRoundAmount: "$100M+", lastRoundDate: "2026-11", valuation: "", leadInvestors: ["InterVest"] },
   { company: "Emerald AI", totalRaised: "$220M+", lastRound: "Series A", lastRoundAmount: "$150M", lastRoundDate: "2026-08", valuation: "$1.05B", leadInvestors: ["Energize Capital", "DCVC", "Energy Impact Partners"] },
   { company: "D-Orbit", totalRaised: "$219M+", lastRound: "Series D", lastRoundAmount: "$53M", lastRoundDate: "2026-01", valuation: "", leadInvestors: ["Azimut Group"] },
-  { company: "Startorus Fusion", totalRaised: "~$216M", lastRound: "Series A+", lastRoundAmount: "~$73M", lastRoundDate: "2026-05", valuation: "$1B+", leadInvestors: [] },
+  { company: "Startorus Fusion", totalRaised: "~$216M", lastRound: "Series A+", lastRoundAmount: "~$73M", lastRoundDate: "2026-05", valuation: "$1B+", leadInvestors: ["Shanghai Science & Technology Venture Capital Group", "Shanghai Future-oriented Industries Fund"] },
   { company: "Quandela", totalRaised: "€200M+", lastRound: "Funding Round", lastRoundAmount: "€130M", lastRoundDate: "2026-12", valuation: "", leadInvestors: [] },
   { company: "TISSIUM", totalRaised: "€200M", lastRound: "Series D2", lastRoundAmount: "€30M", lastRoundDate: "2026-06", valuation: "", leadInvestors: [] },
   { company: "Ansa Biotechnologies", totalRaised: "$211M", lastRound: "Series C", lastRoundAmount: "$71.5M", lastRoundDate: "2026-11", valuation: "", leadInvestors: ["Blue Water Life Science Advisors"] },
@@ -46199,6 +46199,8 @@ const DEAL_TRACKER = [
   { company: "Cocoon Carbon", investor: "The Venture Collective", amount: "$15M", round: "Series A", date: "2026-01", valuation: "", leadOrParticipant: "participant" },
   { company: "Daylight Computer", investor: "Undisclosed", amount: "$31.7M", round: "Share sale", date: "2026-01", valuation: "", leadOrParticipant: "lead", headline: "Verified 30 Dec 2026: SEC filing", source_url: "https://www.sec.gov/Archives/edgar/data/2029037/000202903726000003/primary_doc.xml" },
   { company: "Gravitics", investor: "Undisclosed", amount: "$28.6M", round: "Share sale", date: "2026-01", valuation: "", leadOrParticipant: "lead", headline: "Verified 30 Dec 2026: SEC filing", source_url: "https://www.sec.gov/Archives/edgar/data/1957517/000195751726000005/primary_doc.xml" },
+  { company: "Startorus Fusion", investor: "Shanghai Science & Technology Venture Capital Group", amount: "$143M", round: "Series A", date: "2026-01", valuation: "", leadOrParticipant: "lead", headline: "Verified 1 Jan 2027: Jiemian (1 billion yuan)", source_url: "https://en.jiemian.com/article/13880264.html" },
+  { company: "Startorus Fusion", investor: "Shanghai Future-oriented Industries Fund", amount: "$143M", round: "Series A", date: "2026-01", valuation: "", leadOrParticipant: "lead" },
   { company: "LuxWall", investor: "Undisclosed", amount: "$77M", round: "Share sale", date: "2025-12", valuation: "", leadOrParticipant: "lead", headline: "Verified 30 Dec 2026: SEC filing", source_url: "https://www.sec.gov/Archives/edgar/data/1931489/000193148925000002/primary_doc.xml", reported: "2025-12-29" },
   { company: "Radiant", investor: "Draper Associates", amount: "$300M", round: "Series D", date: "2025-12", valuation: "$1.8B", leadOrParticipant: "lead", headline: "Verified 30 Dec 2026: Pulse 2.0", source_url: "https://pulse2.com/radiant-over-300-million-funding/", reported: "2025-12-26" },
   { company: "Radiant", investor: "Boost VC", amount: "$300M", round: "Series D", date: "2025-12", valuation: "$1.8B", leadOrParticipant: "lead" },
@@ -50683,6 +50685,7 @@ const WATCHLIST_COLUMNS = [
 // Last updated: 2026-11-01
 // Auto-generated real-time signals
 // Last updated: 2026-11-02
+// Auto-generated real-time signals
 // Auto-generated real-time signals
 // Auto-generated real-time signals
 // Auto-generated real-time signals

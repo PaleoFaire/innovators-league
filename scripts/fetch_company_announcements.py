@@ -51,13 +51,15 @@ Usage
   python3 scripts/fetch_company_announcements.py --scope all
   python3 scripts/fetch_company_announcements.py --company Neros
   python3 scripts/fetch_company_announcements.py --limit 50
+  python3 scripts/fetch_company_announcements.py --scope rest --workers 8
 
-Cadence: daily.
+Cadence: the most closely followed companies daily, all the others once a week.
 """
 
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import json
 import re
 import subprocess
@@ -75,6 +77,7 @@ DATA_JS = ROOT / "data.js"
 JSON_OUT = DATA_DIR / "company_announcements_auto.json"
 JS_OUT = DATA_DIR / "company_announcements_auto.js"
 QUEUE_OUT = DATA_DIR / "funding_review_queue.json"
+WEEKLY_OUT = DATA_DIR / "company_newsrooms_weekly.json"
 
 USER_AGENT = "InnovatorsLeague-Bot/1.0 (+https://paleofaire.github.io/innovators-league/; research)"
 TIMEOUT = 12
@@ -432,7 +435,10 @@ def check_company(company: dict) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--scope", choices=["il30", "hot", "all"], default="hot")
+    ap.add_argument("--scope", choices=["il30", "hot", "rest", "all"], default="hot",
+                    help="hot = read daily; rest = every other company, read weekly")
+    ap.add_argument("--workers", type=int, default=1,
+                    help="companies read side by side; each is a different website, so no site is asked any faster")
     ap.add_argument("--company", help="check a single company by exact name")
     ap.add_argument("--limit", type=int, default=0, help="cap companies checked")
     args = ap.parse_args()
@@ -447,7 +453,7 @@ def main() -> int:
         targets = [by_name[args.company]]
     elif args.scope == "il30":
         targets = [by_name[n] for n in il30 if n in by_name]
-    elif args.scope == "hot":
+    elif args.scope in ("hot", "rest"):
         # IL30 plus every company the database itself marks as running hot —
         # signal:"hot" or a $1B+ valuation. Found the hard way: Generalist AI
         # ($2B, signal hot) shipped GEN-1.5 on 2026-08-19 and the watcher never
@@ -465,6 +471,8 @@ def main() -> int:
             if c["name"] not in names and c.get("website") and is_hot(c):
                 names.add(c["name"])
                 targets.append(c)
+        if args.scope == "rest":
+            targets = [c for c in companies if c.get("website") and c["name"] not in names]
     else:
         targets = [c for c in companies if c.get("website")]
     if args.limit:
@@ -473,16 +481,24 @@ def main() -> int:
     log(f"First-party funding watcher — {len(targets)} companies ({args.scope})")
     log("=" * 62)
 
+    def read(c):
+        try:
+            rec = check_company(c)
+        except Exception as e:  # one odd page must not stop the other thousand
+            log(f"  {c['name']}: {type(e).__name__} {str(e)[:80]}")
+            rec = {"company": c["name"], "website": c.get("website", ""), "source_type": "none", "hits": []}
+        time.sleep(POLITE_DELAY)
+        return rec
+
     results, new_rounds = [], []
-    for i, c in enumerate(targets, 1):
-        rec = check_company(c)
+    pool = ThreadPoolExecutor(max(1, args.workers))
+    for i, (c, rec) in enumerate(zip(targets, pool.map(read, targets)), 1):
         results.append(rec)
         flagged = [h for h in rec["hits"] if h["looks_new"]]
         new_rounds.extend({**h, "company": rec["company"], "website": rec["website"]} for h in flagged)
         mark = "!" if flagged else ("." if rec["hits"] else " ")
         log(f"  [{i:>3}/{len(targets)}] {mark} {rec['company']:<32} "
             f"{rec['source_type'] or '-':<5} hits={len(rec['hits'])}")
-        time.sleep(POLITE_DELAY)
 
     generated = datetime.now(timezone.utc)
     payload = {
@@ -495,11 +511,21 @@ def main() -> int:
         "results": results,
     }
     DATA_DIR.mkdir(exist_ok=True)
-    JSON_OUT.write_text(json.dumps(payload, indent=2))
-    JS_OUT.write_text(
-        f"// Last updated: {generated.strftime('%Y-%m-%d %H:%M:%S')} UTC\n"
-        f"window.COMPANY_ANNOUNCEMENTS_AUTO = {json.dumps(payload)};\n"
-    )
+    if args.scope == "rest" and not args.company:
+        # The weekly sweep keeps its own short record, so it never overwrites the daily one.
+        WEEKLY_OUT.write_text(json.dumps({
+            **{k: payload[k] for k in ("generated_at", "scope", "companies_checked", "with_feed", "total_hits", "new_rounds")},
+            "read": sum(1 for r in results if r["source_type"] in ("feed", "page")),
+            "not_read": sorted(r["company"] for r in results if r["source_type"] not in ("feed", "page")),
+            "recent": [{"company": r["company"], **{k: h[k] for k in ("title", "date", "link", "round", "amount", "valuation", "looks_new")}}
+                       for r in results for h in r["hits"] if h["looks_new"] or (h["age_days"] is not None and h["age_days"] <= 45)],
+        }, indent=1))
+    else:
+        JSON_OUT.write_text(json.dumps(payload, indent=2))
+        JS_OUT.write_text(
+            f"// Last updated: {generated.strftime('%Y-%m-%d %H:%M:%S')} UTC\n"
+            f"window.COMPANY_ANNOUNCEMENTS_AUTO = {json.dumps(payload)};\n"
+        )
 
     # Merge into the review queue, keyed so a repeat run does not re-add.
     queue = []

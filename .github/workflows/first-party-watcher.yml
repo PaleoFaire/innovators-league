@@ -7,19 +7,23 @@ name: First-Party Funding Watcher
 
 on:
   schedule:
-    - cron: '40 6 * * *'      # daily, after Daily Data Sync (06:00) settles
+    - cron: '40 6 * * *'      # daily, after Daily Data Sync (06:00) settles: the most closely followed companies
+    - cron: '40 15 * * 0'     # Sundays: every other company in the database
   workflow_dispatch:
     inputs:
       scope:
-        description: 'il30 or all'
+        description: 'hot (the daily list), rest (every other company), il30 or all'
         required: false
-        default: 'il30'
+        default: 'hot'
 
 # Without this the job's GITHUB_TOKEN is read-only and every push 403s,
 # which is exactly how the first scheduled run failed. Every other workflow
 # in this repo declares the same thing.
 permissions:
   contents: write
+
+env:
+  SCOPE: ${{ github.event.inputs.scope || (github.event.schedule == '40 15 * * 0' && 'rest') || 'hot' }}
 
 concurrency:
   group: first-party-watcher
@@ -41,8 +45,7 @@ jobs:
 
       - name: Poll company newsrooms
         run: |
-          python3 scripts/fetch_company_announcements.py \
-            --scope "${{ github.event.inputs.scope || 'hot' }}"
+          python3 scripts/fetch_company_announcements.py --scope "$SCOPE" --workers 8
 
       - name: Configure Git
         run: |
@@ -58,13 +61,13 @@ jobs:
               if git stash list | grep -q .; then
                 git stash drop 2>/dev/null || true
                 git diff --name-only --diff-filter=U | xargs -r git checkout HEAD --
-                python3 scripts/fetch_company_announcements.py \
-                  --scope "${{ github.event.inputs.scope || 'hot' }}"
+                python3 scripts/fetch_company_announcements.py --scope "$SCOPE" --workers 8
               fi
             fi
             git add data/company_announcements_auto.json \
                     data/company_announcements_auto.js \
                     data/funding_review_queue.json 2>/dev/null || true
+            git add data/company_newsrooms_weekly.json 2>/dev/null || true
             if git diff --staged --quiet; then
               echo "No changes to commit."; exit 0
             fi
