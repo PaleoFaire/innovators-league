@@ -961,9 +961,11 @@ _SMALL_WORDS = {'a', 'an', 'the', 'and', 'or', 'but', 'nor', 'of', 'in', 'on', '
 def _is_title_case(title):
     """'Neros Raises $250M Series C At $2.5B Valuation': capitals carry no signal."""
     words = [w for w in re.findall(r"(?<![\w$.])[A-Za-z][\w'’.-]*", title) if w.lower() not in _SMALL_WORDS]
-    if words and not words[0][0].isupper():
+    small = bool(words) and not words[0][0].isupper()
+    if small:
         words = words[1:]                    # "memQ Raises $10 Million": the brand's own small letter
-    return len(words) >= 2 and sum(w[0].isupper() for w in words) >= 0.8 * len(words)
+    least = 1 if small else 2                # "iPronics Raises $125M" has one other word to go by
+    return len(words) >= least and sum(w[0].isupper() for w in words) >= 0.8 * len(words)
 
 
 def _find_verb(title):

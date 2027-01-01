@@ -53,6 +53,28 @@
     "Xona Space Systems": ["Xona Space", "Xona"]
   },
   "context_guards": {
+    "TAR": {
+      "not_if": "tar sands|coal tar|pine tar",
+      "only_if": "off-?grid|data cent|behind-the-meter|Spark Capital|solar|Austin",
+      "note": "Ours builds off-grid power plants for data centers (tar.com); the word also opens headlines about tar sands."
+    },
+    "RIFT": {
+      "not_if": "crypto|bitcoin|blockchain|gaming",
+      "only_if": "\\biron\\b|fuel|industrial heat|Eindhoven|Dutch|Netherlands|PGGM",
+      "note": "Ours makes heat from iron powder (ironfueltechnology.com)."
+    },
+    "Maritime Robotics": {
+      "not_if": "maritime robotics (start-?up|firm|company|maker|specialist|venture|developer|sector|industry|market)",
+      "note": "Ours is the Trondheim maker of uncrewed boats (maritimerobotics.com); headlines use the same words for any firm that builds boat robots."
+    },
+    "Nuclear Turbines": {
+      "not_if": "nuclear turbines (start-?up|firm|company|maker|supplier|business|unit|sector|market)",
+      "note": "Ours is the Manchester reactor start-up (nuclearturbines.com); headlines use the same words for any turbine in a nuclear plant."
+    },
+    "Ore Energy": {
+      "not_if": "iron ore energy",
+      "note": "Ours makes iron-air batteries (oreenergy.com)."
+    },
     "Osmo": {
       "not_if": "\\bDJI\\b|Osmo (Nano|Pocket|Action|Mobile|360)",
       "note": "Ours gives computers a sense of smell (osmo.ai); DJI sells cameras called Osmo."
@@ -678,6 +700,8 @@
     "Monolith",
     "Pairwise",
     "Torus",
-    "Viridi"
+    "Viridi",
+    "RIFT",
+    "TAR"
   ]
 }

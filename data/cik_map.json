@@ -1029,11 +1029,11 @@
     "note": "Swedish electric-boat maker; EDGAR Candela hits (Candela Corp/Medical lasers MA, Candela Capital LPs) are all unrelated."
   },
   "Cape": {
-    "cik": "",
-    "confidence": "None",
-    "edgarName": "",
-    "hasFormD": false,
-    "note": "No plausible EDGAR entity for cape.co (Arlington, VA)"
+    "cik": "0001979903",
+    "confidence": "High",
+    "edgarName": "PRIVATE TECH INC.",
+    "hasFormD": true,
+    "note": "Files as Private Tech Inc. (its privacy policy: dba Cape); John Doyle signs"
   },
   "Captura": {
     "cik": "0001960098",
@@ -5960,6 +5960,13 @@
     "edgarName": "Ursa Space Systems Inc.",
     "hasFormD": true,
     "note": ""
+  },
+  "Vecna Robotics": {
+    "cik": "0001750649",
+    "confidence": "High",
+    "edgarName": "Vecna Robotics, Inc.",
+    "hasFormD": true,
+    "note": "Waltham, MA; Daniel Theobald is a director, Craig Malloy signed in 2022"
   },
   "VEIR": {
     "cik": "1800077",

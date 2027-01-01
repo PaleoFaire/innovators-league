@@ -7,8 +7,8 @@
  * python3 scripts/sync_master_list.py (--check reports drift).
  *
  * Coverage: 100% of companies in data.js
- * Total companies: 1729
- * Last updated: 2026-12-30
+ * Total companies: 1752
+ * Last updated: 2027-01-01
  * 
  * Each company has:
  *   - name: Official company name
@@ -1821,6 +1821,30 @@ const MASTER_COMPANY_LIST = [
   // ─── 30 Dec 2026 sync: data.js companies the list lacked (scripts/sync_master_list.py) ───
   { name: "OBSIDIA Semiconductors", aliases: ["OBSIDIASemiconductors"], sector: "chips", ticker: null },
   { name: "Tobe Energy", aliases: ["TobeEnergy"], sector: "climate", ticker: null },
+  // ─── 01 Jan 2027 sync: data.js companies the list lacked (scripts/sync_master_list.py) ───
+  { name: "Airbound", aliases: [], sector: "autonomous", ticker: null },
+  { name: "AttoTude", aliases: [], sector: "chips", ticker: null },
+  { name: "Ethernovia", aliases: [], sector: "chips", ticker: null },
+  { name: "iPronics", aliases: [], sector: "chips", ticker: null },
+  { name: "GA Drilling", aliases: ["GADrilling"], sector: "climate", ticker: null },
+  { name: "Ore Energy", aliases: ["OreEnergy"], sector: "climate", ticker: null },
+  { name: "RIFT", aliases: [], sector: "climate", ticker: null },
+  { name: "TAR", aliases: [], sector: "climate", ticker: null },
+  { name: "Greenjets", aliases: [], sector: "defense", ticker: null },
+  { name: "Nuclear Turbines", aliases: ["NuclearTurbines"], sector: "nuclear", ticker: null },
+  { name: "Maritime Robotics", aliases: ["MaritimeRobotics"], sector: "ocean", ticker: null },
+  { name: "Equal1", aliases: [], sector: "quantum", ticker: null },
+  { name: "Qolab", aliases: [], sector: "quantum", ticker: null },
+  { name: "Universal Quantum", aliases: ["UniversalQuantum"], sector: "quantum", ticker: null },
+  { name: "RoboForce", aliases: [], sector: "robotics", ticker: null },
+  { name: "Theker", aliases: [], sector: "robotics", ticker: null },
+  { name: "Vecna Robotics", aliases: ["VecnaRobotics"], sector: "robotics", ticker: null },
+  { name: "Antaris", aliases: [], sector: "space", ticker: null },
+  { name: "ElevationSpace", aliases: [], sector: "space", ticker: null },
+  { name: "Interstellar Technologies", aliases: ["InterstellarTechnologies"], sector: "space", ticker: null },
+  { name: "SWISSto12", aliases: [], sector: "space", ticker: null },
+  { name: "SatVu", aliases: [], sector: "space", ticker: null },
+  { name: "Unastella", aliases: [], sector: "space", ticker: null },
 ];
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -1986,14 +2010,19 @@ function guardAllows(name, text) {
  * the common word ("until 2030", "a span of") or inside another word, which
  * the old substring test allowed ("devastating" -> Vast). One that is also an
  * ordinary word must not follow another capitalised word ("European Union",
- * "Black Lives Matter"). Longer names match on word boundaries in any case.
+ * "Black Lives Matter"). A longer name matches on word boundaries and starts with
+ * a capital, or is written the way its owner writes it: "nuclear turbines in
+ * Poland" is not Nuclear Turbines, and "a tech company" is not H Company.
  */
 function nameAppearsIn(text, name) {
   const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const re = new RegExp('(?<![A-Za-z0-9])' + escaped + '(?![A-Za-z0-9])', 'gi');
-  if (/\s/.test(name.trim())) return re.test(text);
-  const common = COMMON_WORD_NAMES.has(name.toLowerCase());
   let m;
+  if (/\s/.test(name.trim())) {
+    while ((m = re.exec(text)) !== null) if (!/^[a-z]/.test(m[0]) || m[0] === name) return true;
+    return false;
+  }
+  const common = COMMON_WORD_NAMES.has(name.toLowerCase());
   while ((m = re.exec(text)) !== null) {
     const w = m[0];
     const cased = /^[A-Z]/.test(w) ||
@@ -2050,7 +2079,7 @@ function mentionsCompany(text) {
           continue;
         }
       }
-    } else if (lowerText.includes(lowerName)) {
+    } else if (lowerText.includes(lowerName) && nameAppearsIn(text, company.name)) {
       matches.push(company);
       seen.add(company.name);
       continue;
@@ -2071,8 +2100,7 @@ function mentionsCompany(text) {
       const lowerAlias = alias.toLowerCase();
       if (lowerText.includes(lowerAlias)) {
         // Word-boundary check to avoid partial matches
-        const aliasRegex = new RegExp('\\b' + lowerAlias.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b', 'i');
-        if (aliasRegex.test(text)) {
+        if (nameAppearsIn(text, alias)) {
           matches.push(company);
           seen.add(company.name);
           break;

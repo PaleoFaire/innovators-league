@@ -284,6 +284,9 @@ def test_title_case_headlines():
         assert company(t) in ("Neros", "Hadrian"), (t, company(t))
     d = deal("Neros Raises $250 Million Series C")
     check(d and (d["company"], d["amount"], d["round"]), ("Neros", "$250M", "Series C"), "'$250 Million'")
+    # A name that starts with a small letter, in the shortest headline there is.
+    for t in ("iPronics Raises $125M", "fab2 Raises $5M", "memQ Raises $10 Million"):
+        check(company(t), t.split()[0], t)
     # Title Case still keeps a longer proper noun whole.
     check(company("Mara Kamara's Startup Raises $3M"), None, "Title Case Mara Kamara")
 
@@ -352,13 +355,21 @@ def test_context_guards_for_namesakes():
               "Privateer Holdings raises $100 million in biggest private cannabis round ever",
               "Electra raises $115M for hybrid-electric aircraft",
               "ASI startup raises $10M for superintelligence",
-              "Impulse Dynamics raises $158M to commercialize heart failure device"):
+              "Impulse Dynamics raises $158M to commercialize heart failure device",
+              "Tar sands producer raises $400M",
+              "Rift raises $8M for crypto swaps",
+              "Iron ore energy firm raises $50M",
+              "Maritime Robotics Startup Blue Water Raises $50 Million"):
         check(company(t), None, t)
     for t, want in (("Tempo raises $40M for thermal batteries", "Tempo"),
                     ("Halo raises $20M to scale laser wafering of silicon carbide", "Halo"),
                     ("Multiply Labs Raises $20M in Series A Funding", "Multiply Labs"),   # full name
                     ("Electra raises $186M to make clean iron", "Electra"),
-                    ("US startup Impulse raises $300 million to enhance in-space mobility", "Impulse Space")):
+                    ("US startup Impulse raises $300 million to enhance in-space mobility", "Impulse Space"),
+                    ("TAR raises $120m at a $1bn valuation to build off-grid power for AI", "TAR"),
+                    ("Eindhoven's RIFT secures €11M in Series A round", "RIFT"),
+                    ("Maritime Robotics Raises €28 Million For Autonomous Sea Drones", "Maritime Robotics"),
+                    ("Maritime robotics startup Ulysses raises $38M", "Ulysses Robotics")):
         check(company(t), want, t)
 
 
