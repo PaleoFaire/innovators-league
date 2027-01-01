@@ -49,7 +49,9 @@ const RSS_FEEDS = [
   { name: 'Ars Technica Space', url: 'https://arstechnica.com/space/feed/', category: 'space' },
   { name: 'ESA News', url: 'https://www.esa.int/rss/latest-news-homepage.rss', category: 'space' },
   { name: 'NASA Breaking News', url: 'https://www.nasa.gov/rss/dyn/breaking_news.rss', category: 'space' },
-  { name: 'FlightGlobal', url: 'https://www.flightglobal.com/feed/', category: 'aviation' },
+  { name: 'AVweb', url: 'https://avweb.com/feed/', category: 'aviation' },
+  { name: 'FLYING', url: 'https://www.flyingmag.com/feed/', category: 'aviation' },
+  { name: 'The Air Current', url: 'https://theaircurrent.com/feed/', category: 'aviation' },
   { name: 'eVTOL Insights', url: 'https://evtolinsights.com/feed/', category: 'aviation' },
   // Nuclear and energy
   { name: 'Nuclear Newswire', url: 'https://www.ans.org/news/feed/', category: 'nuclear' },
