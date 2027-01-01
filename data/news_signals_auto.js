@@ -1,8 +1,19 @@
 // Auto-generated news signals
-// Last updated: 2027-01-01T14:43:44.014Z
+// Last updated: 2027-01-01T21:28:14.959Z
 const COMPANY_SIGNALS_AUTO = [
   {
-    "id": 1798814624014,
+    "id": 1798838894959,
+    "type": "news",
+    "company": "Shield AI",
+    "headline": "Shield AI Says Hivemind Fired Fury's AIM-120, Not Whether It Hit",
+    "source": "DroneXL",
+    "time": "Jan 1",
+    "impact": "low",
+    "unread": true,
+    "link": "https://dronexl.co/2027/01/01/shield-ai-hivemind-yfq-44a-fury-aim-120-live-target-drone/"
+  },
+  {
+    "id": 1798838894960,
     "type": "news",
     "company": "ICEYE",
     "headline": "Italian Regulator Resumes Review of ICEYE’s €2 Billion Avio Takeover Bid",
@@ -13,7 +24,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://europeanspaceflight.com/italian-regulator-resumes-review-of-iceyes-e2-billion-avio-takeover-bid/"
   },
   {
-    "id": 1798814624015,
+    "id": 1798838894961,
     "type": "news",
     "company": "SpaceX",
     "headline": "SpaceX Grok 5 Specializes in Science, Chip Design, Engineering and Coding",
@@ -24,7 +35,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://www.nextbigfuture.com/2026/12/spacex-grok-5-specializes-in-science-chip-design-engineering-and-coding.html"
   },
   {
-    "id": 1798814624016,
+    "id": 1798838894962,
     "type": "milestone",
     "company": "All3",
     "headline": "All3 launches ambitious bid to industrialise construction through robotics",
@@ -35,7 +46,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://roboticsandautomationnews.com/2027/01/01/all3-launches-with-a-plan-that-could-make-2027-the-year-robots-take-over-the-construction-industry/109611/"
   },
   {
-    "id": 1798814624017,
+    "id": 1798838894963,
     "type": "milestone",
     "company": "Starcloud",
     "headline": "FCC authorizes Starcloud to send 88,000 data center satellites into orbit",
@@ -46,18 +57,18 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://www.geekwire.com/2026/fcc-authorizes-starcloud-88000-data-center-satellites/"
   },
   {
-    "id": 1798814624018,
+    "id": 1798838894964,
     "type": "news",
     "company": "SpaceX",
     "headline": "Tesla and SpaceX Ending 2026 With Optimus Gen 3 Reveal",
     "source": "Next Big Future",
     "time": "Dec 31",
     "impact": "low",
-    "unread": true,
+    "unread": false,
     "link": "https://www.nextbigfuture.com/2026/12/tesla-and-spacex-ending-2026-with-optimus-gen-3-reveal.html"
   },
   {
-    "id": 1798814624019,
+    "id": 1798838894965,
     "type": "news",
     "company": "SpaceX",
     "headline": "Slowed by SpaceX, jammed by Russia: Ukraine and allies need a Starlink satellite substitute fast",
@@ -68,7 +79,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://www.defensenews.com/global/europe/2026/12/31/slowed-by-spacex-jammed-by-russia-ukraine-and-allies-need-a-starlink-satellite-substitute-fast/"
   },
   {
-    "id": 1798814624020,
+    "id": 1798838894966,
     "type": "contract",
     "company": "Teradar",
     "headline": "Army Pays Teradar $11.5M to Build Drone Sensors It Says Beat Radar",
@@ -79,18 +90,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://dronexl.co/2026/12/31/army-teradar-11-5-million-terahertz-drone-sensors-vpats/"
   },
   {
-    "id": 1798814624021,
-    "type": "news",
-    "company": "Integrate",
-    "headline": "Integrate aims to break down development silos from the bottom up",
-    "source": "Inside Defense",
-    "time": "Dec 31",
-    "impact": "low",
-    "unread": false,
-    "link": "https://insidedefense.com/daily-news/integrate-aims-break-down-development-silos-bottom"
-  },
-  {
-    "id": 1798814624022,
+    "id": 1798838894967,
     "type": "news",
     "company": "Zipline",
     "headline": "Zipline Mocha Cost $10.81 in Houston. DoorDash Would Be About $18",
@@ -101,7 +101,18 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://dronexl.co/2026/12/31/houston-drone-delivery-price-zipline-wing-amazon/"
   },
   {
-    "id": 1798814624023,
+    "id": 1798838894968,
+    "type": "news",
+    "company": "Integrate",
+    "headline": "Integrate aims to break down development silos from the bottom up",
+    "source": "Inside Defense",
+    "time": "Dec 31",
+    "impact": "low",
+    "unread": false,
+    "link": "https://insidedefense.com/daily-news/integrate-aims-break-down-development-silos-bottom"
+  },
+  {
+    "id": 1798838894969,
     "type": "news",
     "company": "Space Forge",
     "headline": "The Space Forge Pridwen Heat Shield Begins Deploying in Orbit Despite Mechanical Setback",
@@ -112,7 +123,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://spacewatch.global/2026/12/the-space-forge-pridwen-heat-shield-begins-deploying-in-orbit-despite-mechanical-setback/"
   },
   {
-    "id": 1798814624024,
+    "id": 1798838894970,
     "type": "news",
     "company": "Skydio",
     "headline": "Benton County's $1.7M Skydio F10 Deal Starts in 2028, Mostly Software",
@@ -123,7 +134,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://dronexl.co/2026/12/30/benton-county-skydio-f10-axon-1-7-million-2028/"
   },
   {
-    "id": 1798814624025,
+    "id": 1798838894971,
     "type": "contract",
     "company": "Epirus",
     "headline": "Epirus looks to deploy more HPMs to Middle East",
@@ -134,7 +145,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://insidedefense.com/daily-news/epirus-looks-deploy-more-hpms-middle-east"
   },
   {
-    "id": 1798814624026,
+    "id": 1798838894972,
     "type": "patent",
     "company": "Skydio",
     "headline": "DroneBooth Patent Puts DJI and Skydio Docks Where There’s No Power",
@@ -145,7 +156,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://dronexl.co/2026/12/30/flying-lion-dronebooth-patent-dji-dock-skydio-dock-off-grid/"
   },
   {
-    "id": 1798814624027,
+    "id": 1798838894973,
     "type": "news",
     "company": "ICEYE",
     "headline": "Europe’s 2026 defense winners include BAE, Saab, ICEYE; FCAS collapses",
@@ -156,7 +167,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://www.defensenews.com/global/europe/2026/12/30/europes-2026-defense-winners-include-bae-saab-iceye-fcas-collapses/"
   },
   {
-    "id": 1798814624028,
+    "id": 1798838894974,
     "type": "news",
     "company": "Lunar Outpost",
     "headline": "Firefly’s Solux Vision System Selected for the Lunar Outpost Pegasus Lunar Rover",
@@ -167,7 +178,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://spacewatch.global/2026/12/fireflys-solux-vision-system-selected-for-the-lunar-outpost-pegasus-lunar-rover/"
   },
   {
-    "id": 1798814624029,
+    "id": 1798838894975,
     "type": "funding",
     "company": "Foundry Robotics",
     "headline": "Foundry Robotics secures $40 million in debt financing to expand autonomous manufacturing",
@@ -178,7 +189,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://roboticsandautomationnews.com/2026/12/29/foundry-robotics-secures-40-million-in-debt-financing-to-expand-autonomous-manufacturing/109493/"
   },
   {
-    "id": 1798814624030,
+    "id": 1798838894976,
     "type": "news",
     "company": "SpectralX",
     "headline": "Spectralx unveils Seashell maritime concealment system",
@@ -189,7 +200,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://en.globes.co.il/en/article-1001569491#utm_source=RSS"
   },
   {
-    "id": 1798814624031,
+    "id": 1798838894977,
     "type": "contract",
     "company": "Endurosat",
     "headline": "NeuralSat Contracts EnduroSat for First Orbital Relay and Computing Satellite",
@@ -200,7 +211,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://spacewatch.global/2026/12/neuralsat-contracts-endurosat-for-first-orbital-relay-and-computing-satellite/"
   },
   {
-    "id": 1798814624032,
+    "id": 1798838894978,
     "type": "news",
     "company": "Shield AI",
     "headline": "US defense-tech giant Shield AI hiring in Israel",
@@ -211,7 +222,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://en.globes.co.il/en/article-1001569207#utm_source=RSS"
   },
   {
-    "id": 1798814624033,
+    "id": 1798838894979,
     "type": "funding",
     "company": "UNMANND",
     "headline": "Defence-tech startup UNMANND raises $5 Mn led by Accel, Speciale Invest",
@@ -222,7 +233,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://entrackr.com/snippets/defence-tech-startup-unmannd-raises-5-mn-led-by-accel-speciale-invest-12956252"
   },
   {
-    "id": 1798814624034,
+    "id": 1798838894980,
     "type": "news",
     "company": "X-Energy",
     "headline": "Vistra, Amazon eye 960-MW X-energy SMR deployment in Pennsylvania",
@@ -233,7 +244,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://www.utilitydive.com/news/vistra-amazon-eye-960-mw-x-energy-smr-deployment-in-pennsylvania/886568/"
   },
   {
-    "id": 1798814624035,
+    "id": 1798838894981,
     "type": "hire",
     "company": "Fire Point",
     "headline": "A Q + A with Fire Point CEO Iryna Terekh",
@@ -244,7 +255,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://www.tectonicdefense.com/a-q-a-with-fire-point-ceo-iryna-terekh/"
   },
   {
-    "id": 1798814624036,
+    "id": 1798838894982,
     "type": "funding",
     "company": "Foundry Robotics",
     "headline": "Exclusive: Foundry Robotics Secures $40M from Palmer Luckey’s Erebor",
@@ -255,7 +266,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://www.tectonicdefense.com/exclusive-foundry-robotics-secures-40m-from-palmer-luckeys-erebor/"
   },
   {
-    "id": 1798814624037,
+    "id": 1798838894983,
     "type": "milestone",
     "company": "PLD Space",
     "headline": "PLD Space Completes Key MIURA 5 Engine and Integrated Stage Tests",
@@ -266,7 +277,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://europeanspaceflight.com/pld-space-completes-key-miura-5-engine-and-integrated-stage-tests/"
   },
   {
-    "id": 1798814624038,
+    "id": 1798838894984,
     "type": "news",
     "company": "Covenant",
     "headline": "Covenant Inks Cruise Missile Deal With the German Military",
@@ -277,7 +288,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://www.tectonicdefense.com/covenant-inks-cruise-missile-deal-with-the-german-military/"
   },
   {
-    "id": 1798814624039,
+    "id": 1798838894985,
     "type": "news",
     "company": "X-Energy",
     "headline": "X-energy to explore siting Xe-100 plants in Pennsylvania, western U.S.",
@@ -288,7 +299,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://www.ans.org/news/2026-12-21/article-8690/xenergy-to-explore-siting-xe100-plants-in-pennsylvania-western-us/"
   },
   {
-    "id": 1798814624040,
+    "id": 1798838894986,
     "type": "news",
     "company": "Oklo",
     "headline": "Oklo and Lightbridge expand MOU to cover fuel recycling, testing",
@@ -299,7 +310,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://www.ans.org/news/2026-12-21/article-8680/oklo-and-lightbridge-expand-mou-to-cover-fuel-recycling-testing/"
   },
   {
-    "id": 1798814624041,
+    "id": 1798838894987,
     "type": "news",
     "company": "Rocket Lab",
     "headline": "Cerberus, Rocket Lab complete space entity acquisitions",
@@ -310,7 +321,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://www.manufacturingdive.com/news/airbus-cerberus-rocket-lab-iridium-communications-mda-space-acquisitions/886409/"
   },
   {
-    "id": 1798814624042,
+    "id": 1798838894988,
     "type": "news",
     "company": "X-Energy",
     "headline": "Amazon, Vistra, X-energy announce Pennsylvania SMR project",
@@ -321,7 +332,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://www.world-nuclear-news.org/articles/amazon-vistra-x-energy-announce-pennsylvania-smr-project"
   },
   {
-    "id": 1798814624043,
+    "id": 1798838894989,
     "type": "news",
     "company": "Oxa",
     "headline": "Oxa NexSys physical AI becomes first to receive TÜV SÜD safety certification",
@@ -332,7 +343,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://electrek.co/2026/12/19/oxa-nexsys-physical-ai-becomes-first-to-receive-tuv-sud-safety-certification/"
   },
   {
-    "id": 1798814624044,
+    "id": 1798838894990,
     "type": "news",
     "company": "Helsing",
     "headline": "Helsing Secures 6,000-Drone Order for Ukraine, Per Report",
@@ -343,7 +354,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://www.tectonicdefense.com/helsing-secures-6000-drone-order-for-ukraine-per-report/"
   },
   {
-    "id": 1798814624045,
+    "id": 1798838894991,
     "type": "news",
     "company": "Path Robotics",
     "headline": "US Steel to invest $475M at Indiana plant; Path Robotics to add 750 jobs",
@@ -354,18 +365,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://www.manufacturingdive.com/news/us-steel-gary-indiana-degasser-path-robotics-ge-aerospace-ohio-airbus/886290/"
   },
   {
-    "id": 1798814624046,
-    "type": "news",
-    "company": "Vertical Aerospace",
-    "headline": "Vertical Aerospace and ITA Airways to Explore Electric Air Services Across Italy",
-    "source": "eVTOL Insights",
-    "time": "Dec 18",
-    "impact": "low",
-    "unread": false,
-    "link": "https://evtolinsights.com/vertical-aerospace-and-ita-airways-to-explore-electric-air-services-across-italy/?utm_source=rss&utm_medium=rss&utm_campaign=vertical-aerospace-and-ita-airways-to-explore-electric-air-services-across-italy"
-  },
-  {
-    "id": 1798814624047,
+    "id": 1798838894992,
     "type": "news",
     "company": "Saronic",
     "headline": "Army Begins 90-Day Autonomous Cargo Mission With Saronic USV",
@@ -376,7 +376,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://www.defensedaily.com/army-begins-90-day-autonomous-cargo-mission-with-saronic-usv/army/"
   },
   {
-    "id": 1798814624048,
+    "id": 1798838894993,
     "type": "news",
     "company": "Waymo",
     "headline": "Tesla claims zero Robotaxi injuries, but Waymo’s rules would count two",
@@ -387,7 +387,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://electrek.co/2026/12/17/tesla-robotaxi-zero-injuries-waymo-safety-data/"
   },
   {
-    "id": 1798814624049,
+    "id": 1798838894994,
     "type": "news",
     "company": "Rocket Lab",
     "headline": "Rocket Lab Closes Iridium Acquisition With FCC Approval",
@@ -398,7 +398,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://www.defensedaily.com/rocket-lab-closes-iridium-acquisition-with-fcc-approval/business-financial/"
   },
   {
-    "id": 1798814624050,
+    "id": 1798838894995,
     "type": "contract",
     "company": "Atomic Industries",
     "headline": "Atomic Industries Scores $1.125B Conditional OSC Loan",
@@ -409,7 +409,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://www.tectonicdefense.com/atomic-industries-scores-1-125b-conditional-osc-loan/"
   },
   {
-    "id": 1798814624051,
+    "id": 1798838894996,
     "type": "funding",
     "company": "Candela",
     "headline": "Candela raises another €25 million to scale its flying electric ferries around the world",
@@ -420,7 +420,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://electrek.co/2026/12/17/candela-raises-another-e25-million-to-scale-its-flying-electric-ferries-around-the-world/"
   },
   {
-    "id": 1798814624052,
+    "id": 1798838894997,
     "type": "milestone",
     "company": "Radiant",
     "headline": "Radiant achieves initial criticality at DOME",
@@ -431,7 +431,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://www.ans.org/news/2026-12-17/article-8671/radiant-achieves-initial-criticality-at-dome/"
   },
   {
-    "id": 1798814624053,
+    "id": 1798838894998,
     "type": "news",
     "company": "York Space Systems",
     "headline": "York Space Systems Demonstrates Integrated Space-to-Ground Architecture for Unmanned Systems",
@@ -442,7 +442,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://www.defensedaily.com/york-space-systems-demonstrates-integrated-space-to-ground-architecture-for-unmanned-systems/unmanned-systems/"
   },
   {
-    "id": 1798814624054,
+    "id": 1798838894999,
     "type": "news",
     "company": "Agility Robotics",
     "headline": "Agility Robotics expects $183M in expenses in 2026, with “negligible” revenue",
@@ -453,7 +453,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://www.therobotreport.com/agility-robotics-expects-183m-in-expenses-in-2026-with-negligible-revenue/"
   },
   {
-    "id": 1798814624055,
+    "id": 1798838895000,
     "type": "news",
     "company": "General Matter",
     "headline": "General Matter to build manufacturing facility in Paducah",
@@ -464,7 +464,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://www.ans.org/news/2026-12-15/article-8663/general-matter-to-build-manufacturing-facility-in-paducah/"
   },
   {
-    "id": 1798814624056,
+    "id": 1798838895001,
     "type": "funding",
     "company": "Rivan",
     "headline": "Rivan Industries raises $100m Series B to scale synthetic gas production",
@@ -475,7 +475,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://www.uktech.news/climate-tech/rivan-industries-raises-100m-series-b-to-scale-synthetic-gas-production-20261209"
   },
   {
-    "id": 1798814624057,
+    "id": 1798838895002,
     "type": "milestone",
     "company": "TerraPower",
     "headline": "TerraPower's novel reactor is a big test for the nuclear revival",
@@ -486,7 +486,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://www.canarymedia.com/articles/nuclear/terrapower-novel-reactor-nuclear-revival"
   },
   {
-    "id": 1798814624058,
+    "id": 1798838895003,
     "type": "news",
     "company": "Group14",
     "headline": "US startup Group14 positions silicon carbon composite anodes for AI data centre stationary BESS applications",
@@ -497,7 +497,7 @@ const COMPANY_SIGNALS_AUTO = [
     "link": "https://www.energy-storage.news/us-startup-group14-positions-silicon-carbon-composite-anodes-for-ai-data-centre-stationary-bess-applications/"
   },
   {
-    "id": 1798814624059,
+    "id": 1798838895004,
     "type": "news",
     "company": "Verse",
     "headline": "Verse claims industry first as NVIDIA grid signal triggers dispatch of battery storage for AI data centre application",
