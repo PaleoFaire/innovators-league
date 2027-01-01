@@ -10875,7 +10875,6 @@ const COMPANIES = [
     tags: ["defense drones", "autonomous systems", "mission planning"],
     signal: "stealth",
     competitors: ["Shield AI", "Skydio"],
-    recentEvent: { type: "funding", text: "Raised $250M Funding Round", date: "2026-08" },
     thesisCluster: "autonomy-drone-military",
     techApproach: "Advanced autonomous aerial systems for defense and commercial applications using next-gen avionics and propulsion",
     addedDate: "2026-02"
