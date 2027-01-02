@@ -1,4 +1,4 @@
-// Federal Register, read 2027-01-01: 38 of 1977 entries since 2026-11-17. Written by scripts/fetch_federal_register.py
+// Federal Register, read 2027-01-02: 37 of 1942 entries since 2026-11-18. Written by scripts/fetch_federal_register.py
 const FEDERAL_REGISTER = [
  {
   "docNum": "2026-26597",
@@ -406,16 +406,5 @@ const FEDERAL_REGISTER = [
   "url": "https://www.federalregister.gov/documents/2026/11/19/2026-23611/exelon-corporation-v-pjm-interconnection-llc-notice-establishing-comment-period",
   "commentsClose": "",
   "summary": ""
- },
- {
-  "docNum": "2026-23355",
-  "title": "SMR, LLC; Palisades SMR, LLC; Pioneer Units 1 and 2; Receipt of Construction Permit Application",
-  "type": "Notice",
-  "date": "2026-11-17",
-  "agencies": "Nuclear Regulatory Commission",
-  "sectors": "Nuclear",
-  "url": "https://www.federalregister.gov/documents/2026/11/17/2026-23355/smr-llc-palisades-smr-llc-pioneer-units-1-and-2-receipt-of-construction-permit-application",
-  "commentsClose": "",
-  "summary": "The U.S. Nuclear Regulatory Commission (NRC) is providing public notice of receipt and availability each week, for four consecutive weeks, beginning November 10, 2026, of the second part of a phased construction permit application, from SMR, LLC, on behalf of Palisades SMR, LLC, a wholly-owned subsidiary of Holtec Inte"
  }
 ];

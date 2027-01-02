@@ -1,16 +1,5 @@
 [
  {
-  "kind": "trial",
-  "label": "Trial",
-  "company": "CMR Surgical",
-  "sector": "Biotech & Health",
-  "date": "2027-01-01",
-  "headline": "is due to finish a trial",
-  "detail": "Versius Paediatrics Study. All places filled, 150 patients.",
-  "source": "ClinicalTrials.gov",
-  "url": "https://clinicaltrials.gov/study/NCT06539442"
- },
- {
   "kind": "rule",
   "label": "Federal rule",
   "sector": "Climate & Energy",
@@ -2067,17 +2056,6 @@
   "sector": "Space & Aerospace",
   "date": "2027-12-31",
   "headline": "plans to launch FOO Fighter (F2) on Falcon 9 Block 5",
-  "detail": "Cape Canaveral SFS, FL, USA",
-  "source": "The Space Devs",
-  "when": "Second half of 2027"
- },
- {
-  "kind": "launch",
-  "label": "Launch",
-  "company": "SpaceX",
-  "sector": "Space & Aerospace",
-  "date": "2027-12-31",
-  "headline": "plans to launch GEO-KOMPSAT-3 on Falcon 9 Block 5",
   "detail": "Cape Canaveral SFS, FL, USA",
   "source": "The Space Devs",
   "when": "Second half of 2027"

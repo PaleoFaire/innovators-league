@@ -1,5 +1,5 @@
 // Auto-updated SEC filings from EDGAR
-// Last updated: 2027-01-01 14:43:41 UTC
+// Last updated: 2027-01-02 13:16:54 UTC
 const SEC_FILINGS_LIVE = [
   { company: "Quantum Space", form: "SCHEDULE 13G", date: "2026-12-31", description: "xslSCHEDULE_13G_X02/primary_doc.xml", isIPO: false, ticker: "QSPC", url: "https://www.sec.gov/Archives/edgar/data/2145371/000101143826000772/xslSCHEDULE_13G_X02/primary_doc.xml" },
   { company: "T1 Energy (formerly FREYR Battery)", form: "8-K", date: "2026-12-31", description: "ea0316935-8k_t1energy.htm", isIPO: false, ticker: "TE", url: "https://www.sec.gov/Archives/edgar/data/1992243/000121390026134216/ea0316935-8k_t1energy.htm" },

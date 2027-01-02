@@ -1,16 +1,5 @@
 [
  {
-  "date": "2026-11-02",
-  "when": "",
-  "outcome": "Launch Successful",
-  "vehicle": "Electron",
-  "payload": "The Sea God Surveys (iQPS Launch 9)",
-  "pad": "Rocket Lab Launch Complex 1A, Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
-  "provider": "Rocket Lab",
-  "trackedCompany": "Rocket Lab",
-  "owner": ""
- },
- {
   "date": "2026-11-03",
   "when": "",
   "outcome": "Launch Successful",
@@ -1005,7 +994,7 @@
   "when": "First quarter of 2027",
   "outcome": "",
   "vehicle": "LVM-3",
-  "payload": "Gaganyaan-1",
+  "payload": "Gaganyaan G1",
   "pad": "Satish Dhawan Space Centre Second Launch Pad, Satish Dhawan Space Centre, India",
   "provider": "Indian Space Research Organization",
   "trackedCompany": "",
@@ -1653,6 +1642,17 @@
   "date": "2027-12-31",
   "when": "Fourth quarter of 2027",
   "outcome": "",
+  "vehicle": "LVM-3",
+  "payload": "Gaganyaan G2",
+  "pad": "Satish Dhawan Space Centre Second Launch Pad, Satish Dhawan Space Centre, India",
+  "provider": "Indian Space Research Organization",
+  "trackedCompany": "",
+  "owner": ""
+ },
+ {
+  "date": "2027-12-31",
+  "when": "Fourth quarter of 2027",
+  "outcome": "",
   "vehicle": "New Glenn",
   "payload": "Blue Moon Pathfinder Mission 2 & VIPER",
   "pad": "Launch Complex 36A, Cape Canaveral SFS, FL, USA",
@@ -1699,17 +1699,6 @@
   "outcome": "",
   "vehicle": "Falcon 9 Block 5",
   "payload": "FOO Fighter (F2)",
-  "pad": "Cape Canaveral SFS, FL, USA",
-  "provider": "SpaceX",
-  "trackedCompany": "SpaceX",
-  "owner": ""
- },
- {
-  "date": "2027-12-31",
-  "when": "Second half of 2027",
-  "outcome": "",
-  "vehicle": "Falcon 9 Block 5",
-  "payload": "GEO-KOMPSAT-3",
   "pad": "Cape Canaveral SFS, FL, USA",
   "provider": "SpaceX",
   "trackedCompany": "SpaceX",

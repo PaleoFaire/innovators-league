@@ -1,15 +1,15 @@
 {
-  "generated_at": "2027-01-02T03:40:15+00:00",
+  "generated_at": "2027-01-02T13:41:19+00:00",
   "window": {
-    "since": "2026-12-26T03:40:00.652914+00:00",
-    "until": "2027-01-02T03:40:00.652914+00:00"
+    "since": "2026-12-26T13:41:05.199028+00:00",
+    "until": "2027-01-02T13:41:05.199028+00:00"
   },
   "sources": [
     {
       "source": "news_raw.json",
       "kind": "news",
-      "items": 5,
-      "funding": 5,
+      "items": 6,
+      "funding": 6,
       "error": null
     },
     {
@@ -29,21 +29,21 @@
     {
       "source": "Pulse 2.0",
       "kind": "wordpress",
-      "items": 165,
-      "funding": 105,
+      "items": 172,
+      "funding": 108,
       "error": null
     },
     {
       "source": "AI Insider",
       "kind": "wordpress",
-      "items": 39,
+      "items": 40,
       "funding": 30,
       "error": null
     },
     {
       "source": "The Quantum Insider",
       "kind": "wordpress",
-      "items": 14,
+      "items": 13,
       "funding": 5,
       "error": null
     },
@@ -85,15 +85,15 @@
     {
       "source": "DroneLife",
       "kind": "wordpress",
-      "items": 16,
-      "funding": 8,
+      "items": 15,
+      "funding": 7,
       "error": null
     },
     {
       "source": "ESG News",
       "kind": "wordpress",
-      "items": 223,
-      "funding": 83,
+      "items": 227,
+      "funding": 84,
       "error": null
     },
     {
@@ -148,8 +148,8 @@
     {
       "source": "European Spaceflight",
       "kind": "wordpress",
-      "items": 7,
-      "funding": 2,
+      "items": 8,
+      "funding": 3,
       "error": null
     },
     {

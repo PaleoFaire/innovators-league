@@ -1,5 +1,5 @@
 // Auto-updated SEC Form 4 insider transactions
-// Last updated: 2027-01-01 15:03:06 UTC
+// Last updated: 2027-01-02 13:44:04 UTC
 const INSIDER_TRANSACTIONS = [
   { ticker: "BETA", company: "BETA Technologies", date: "2026-12-31", insider: "Clark Kyle", title: "SEE REMARKS", type: "Sale", shares: 15000, price: 15.21, value: 228160 },
   { ticker: "BETA", company: "BETA Technologies", date: "2026-12-31", insider: "Clark Kyle", title: "SEE REMARKS", type: "Sale", shares: 15000, price: 14.78, value: 221760 },
