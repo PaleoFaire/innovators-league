@@ -17,7 +17,7 @@
     "Nuclear Energy": {
       "gainers": 5,
       "losers": 5,
-      "avg_change": -0.82,
+      "avg_change": -0.59,
       "count": 10
     },
     "AI & Software": {
@@ -63,9 +63,9 @@
       "count": 4
     },
     "Defense & Security": {
-      "gainers": 5,
-      "losers": 7,
-      "avg_change": -0.28,
+      "gainers": 4,
+      "losers": 8,
+      "avg_change": -0.92,
       "count": 12
     },
     "Housing & Construction": {
@@ -87,6 +87,11 @@
       9.01
     ],
     [
+      "DBHL",
+      "Deep Isolation",
+      8.7
+    ],
+    [
       "QSPC",
       "Quantum Space",
       8.31
@@ -95,11 +100,6 @@
       "6232.T",
       "ACSL",
       7.86
-    ],
-    [
-      "DBHL",
-      "Deep Isolation",
-      6.38
     ]
   ],
   "topLosers": [
@@ -129,7 +129,7 @@
       -15.19
     ]
   ],
-  "lastUpdated": "2027-01-01 02:22:29",
+  "lastUpdated": "2027-01-02 02:43:33",
   "sp500": {
     "priceDate": "2026-12-31",
     "oneYear": 5.9,

@@ -224,6 +224,17 @@
   "employer": "Air"
  },
  {
+  "company": "Airbound",
+  "platform": "ashby",
+  "slug": "airbound",
+  "verified": "2027-01-02",
+  "jobs_seen": 22,
+  "evidence": "embed https://www.airbound.com/careers",
+  "added": "2027-01-02",
+  "employer": "Airbound",
+  "employer_site": "airbound.com"
+ },
+ {
   "company": "Aircapture",
   "platform": "greenhouse",
   "slug": "aircapture",
@@ -924,6 +935,16 @@
   "added": "2026-10-15",
   "employer": "Lab37",
   "confirmed": "2026-12-28: postings say \"Atoms accepts applications\"; Lab37 is its robotics unit"
+ },
+ {
+  "company": "AttoTude",
+  "platform": "greenhouse",
+  "slug": "attotude",
+  "verified": "2027-01-02",
+  "jobs_seen": 16,
+  "evidence": "embed https://www.attotude.com/",
+  "added": "2027-01-02",
+  "employer": "AttoTude"
  },
  {
   "company": "Augury",
@@ -2623,6 +2644,17 @@
   "employer_site": "epsilon3.io"
  },
  {
+  "company": "Equal1",
+  "platform": "ashby",
+  "slug": "equal1",
+  "verified": "2027-01-02",
+  "jobs_seen": 13,
+  "evidence": "domain-slug ashby:equal1",
+  "added": "2027-01-02",
+  "employer": "Equal1",
+  "employer_site": "equal1.com"
+ },
+ {
   "company": "Equilibrium Energy",
   "platform": "greenhouse",
   "slug": "equilibriumenergy",
@@ -2682,6 +2714,17 @@
   "added": "2026-10-15",
   "employer": "Etched",
   "employer_site": "etched.com"
+ },
+ {
+  "company": "Ethernovia",
+  "platform": "greenhouse",
+  "slug": "ethernovia",
+  "verified": "2027-01-02",
+  "jobs_seen": 26,
+  "evidence": "link https://www.ethernovia.com/careers/",
+  "added": "2027-01-02",
+  "employer": "Ethernovia, Inc.",
+  "employer_site": "ethernovia.com"
  },
  {
   "company": "EUV Tech",
@@ -3330,6 +3373,17 @@
   "added": "2026-10-15",
   "employer": "GrayMatter Robotics",
   "employer_site": "graymatter-robotics.com"
+ },
+ {
+  "company": "Greenjets",
+  "platform": "teamtailor",
+  "slug": "careers.greenjets.com",
+  "verified": "2027-01-02",
+  "jobs_seen": 13,
+  "evidence": "embed https://careers.greenjets.com/",
+  "added": "2027-01-02",
+  "employer": "Greenjets",
+  "employer_site": "greenjets.com"
  },
  {
   "company": "Grid Aero",
@@ -5405,6 +5459,16 @@
   "added": "2026-10-15"
  },
  {
+  "company": "Ore Energy",
+  "platform": "personio",
+  "slug": "ore-energy",
+  "verified": "2027-01-02",
+  "jobs_seen": 4,
+  "evidence": "link https://www.oreenergy.com/careers",
+  "added": "2027-01-02",
+  "employer": "Jobs at Ore Energy B.V."
+ },
+ {
   "company": "Osaro",
   "platform": "lever",
   "slug": "osaro",
@@ -6552,6 +6616,16 @@
   "employer_site": "ricursive.com"
  },
  {
+  "company": "RIFT",
+  "platform": "recruitee",
+  "slug": "rift",
+  "verified": "2027-01-02",
+  "jobs_seen": 3,
+  "evidence": "link https://www.ironfueltechnology.com/",
+  "added": "2027-01-02",
+  "employer": "RIFT Development B.V."
+ },
+ {
   "company": "Rigetti Computing",
   "platform": "lever",
   "slug": "rigetti",
@@ -6604,6 +6678,16 @@
   "added": "2026-10-15",
   "employer": "RobCo",
   "employer_site": "rob.co"
+ },
+ {
+  "company": "RoboForce",
+  "platform": "greenhouse",
+  "slug": "roboforce",
+  "verified": "2027-01-02",
+  "jobs_seen": 17,
+  "evidence": "link https://www.roboforce.ai/careers",
+  "added": "2027-01-02",
+  "employer": "RoboForce"
  },
  {
   "company": "Robust.AI",
@@ -6749,6 +6833,16 @@
   "jobs_seen": 21,
   "evidence": "link https://satellogic.com/company/careers/",
   "added": "2026-10-15"
+ },
+ {
+  "company": "SatVu",
+  "platform": "workable",
+  "slug": "satellitevu",
+  "verified": "2027-01-02",
+  "jobs_seen": 1,
+  "evidence": "link https://www.satellitevu.com/careers",
+  "added": "2027-01-02",
+  "employer": "SatVu"
  },
  {
   "company": "Scale AI",
@@ -7672,6 +7766,17 @@
   "employer_site": "tandempv.com"
  },
  {
+  "company": "TAR",
+  "platform": "ashby",
+  "slug": "tar",
+  "verified": "2027-01-02",
+  "jobs_seen": 39,
+  "evidence": "link https://www.tar.com/",
+  "added": "2027-01-02",
+  "employer": "TAR",
+  "employer_site": "tar.com"
+ },
+ {
   "company": "Tekever",
   "platform": "teamtailor",
   "slug": "careers.tekever.com",
@@ -8117,6 +8222,16 @@
   "added": "2026-10-15",
   "employer": "Union Technologies",
   "employer_site": "union.tech"
+ },
+ {
+  "company": "Universal Quantum",
+  "platform": "workable",
+  "slug": "universalquantum",
+  "verified": "2027-01-02",
+  "jobs_seen": 42,
+  "evidence": "link https://universalquantum.com/working-here",
+  "added": "2027-01-02",
+  "employer": "Universal Quantum"
  },
  {
   "company": "Unlimited Industries",
@@ -8729,8 +8844,8 @@
   "company": "X-Energy",
   "platform": "workday",
   "slug": "xenergy.wd5/X-energyUS",
-  "verified": "2026-10-15",
-  "jobs_seen": 116,
+  "verified": "2027-01-02",
+  "jobs_seen": 88,
   "evidence": "link https://x-energy.com/careers",
   "added": "2026-10-15",
   "employer_site": "x-energy.com"
