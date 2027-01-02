@@ -60,6 +60,17 @@
   "held": "2026-12-28"
  },
  {
+  "company": "Clairity Technology",
+  "platform": "ashby",
+  "slug": "clairity",
+  "employer": "Clairity, Inc.",
+  "employer_site": "clairity.com",
+  "evidence": "domain-slug ashby:clairity",
+  "reason": "board's website is clairity.com, the company's is clairitytech.com",
+  "status": "review",
+  "held": "2027-01-02"
+ },
+ {
   "company": "ClearSpace",
   "platform": "greenhouse",
   "slug": "clear",
@@ -259,6 +270,15 @@
   "reason": "board only says 'Pairwise'; no link to the company's website",
   "status": "review",
   "held": "2026-12-30"
+ },
+ {
+  "company": "Parallax",
+  "platform": "rippling",
+  "slug": "parallax",
+  "evidence": "domain-slug rippling:parallax",
+  "reason": "board names no employer; no link to the company's website",
+  "status": "review",
+  "held": "2027-01-02"
  },
  {
   "company": "Primer AI",
