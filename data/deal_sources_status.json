@@ -1,21 +1,21 @@
 {
-  "generated_at": "2027-01-01T21:28:31+00:00",
+  "generated_at": "2027-01-02T03:40:15+00:00",
   "window": {
-    "since": "2026-12-25T21:28:15.248039+00:00",
-    "until": "2027-01-01T21:28:15.248039+00:00"
+    "since": "2026-12-26T03:40:00.652914+00:00",
+    "until": "2027-01-02T03:40:00.652914+00:00"
   },
   "sources": [
     {
       "source": "news_raw.json",
       "kind": "news",
-      "items": 4,
-      "funding": 4,
+      "items": 5,
+      "funding": 5,
       "error": null
     },
     {
       "source": "TechCrunch",
       "kind": "wordpress",
-      "items": 48,
+      "items": 46,
       "funding": 4,
       "error": null
     },
@@ -29,8 +29,8 @@
     {
       "source": "Pulse 2.0",
       "kind": "wordpress",
-      "items": 185,
-      "funding": 117,
+      "items": 165,
+      "funding": 105,
       "error": null
     },
     {
@@ -155,9 +155,9 @@
     {
       "source": "PR Newswire VC",
       "kind": "prnewswire",
-      "items": 0,
-      "funding": 0,
-      "error": "HTTPError: 403 Client Error: Forbidden for url: https://www.prnewswire.com/news-releases/financial-services-latest-news/venture-capital-list/?page=1&pagesize=100"
+      "items": 9,
+      "funding": 5,
+      "error": null
     },
     {
       "source": "Crunchbase News RSS",
@@ -169,7 +169,7 @@
     {
       "source": "TechCrunch Startups RSS",
       "kind": "rss",
-      "items": 15,
+      "items": 14,
       "funding": 3,
       "error": null
     },

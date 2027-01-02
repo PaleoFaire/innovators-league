@@ -1,5 +1,103 @@
 [
   {
+    "title": "Alice & Bob cuts estimate for breaking RSA-2048 to 1,388 logical qubits from 1,432",
+    "link": "https://siliconcanals.com/alice-bob-rsa-2048-logical-qubits/",
+    "description": "A preprint from the Paris company trims the theoretical cost of breaking RSA-2048, with 16 per cent fewer operations, but assumes an error-free quantum computer that does not exist.",
+    "pubDate": "Sat, 02 Jan 2027 02:04:40 +0000",
+    "category": "AI & Deep Tech",
+    "source": "Silicon Canals",
+    "feedCategory": "startups",
+    "matchedCompany": "Alice & Bob",
+    "matchedCompanies": [
+      "Alice & Bob"
+    ],
+    "sectors": [
+      "quantum"
+    ],
+    "type": "news",
+    "impact": "low",
+    "time": "Jan 2"
+  },
+  {
+    "title": "SpaceX Likely to Buy Vercel – Get Better Coding",
+    "link": "https://www.nextbigfuture.com/2027/01/spacex-likely-to-buy-vercel-get-better-coding.html",
+    "description": "Grok 5 is the brain that writes the code. SpaceX has Grok Build which is the tool developers sit in while they build. Millions of developers press a button on Vercel and their app is suddenly live for the whole world. Vercel makes Next.js, the framework a huge share of the web is built on. ... Read ",
+    "pubDate": "Sat, 02 Jan 2027 01:59:51 +0000",
+    "category": "Artificial intelligence",
+    "source": "Next Big Future",
+    "feedCategory": "tech",
+    "matchedCompany": "SpaceX",
+    "matchedCompanies": [
+      "SpaceX"
+    ],
+    "sectors": [
+      "space"
+    ],
+    "type": "news",
+    "impact": "high",
+    "time": "Jan 2"
+  },
+  {
+    "title": "The Pentagon gave SpaceX a no-bid deal worth up to $2.84 billion. Eight days later, Elon Musk got a seat on its future-of-war panel",
+    "link": "https://fortune.com/article/spacex-pentagon-no-bid-deal-elon-musk-project-meridian/",
+    "description": "Only $20 million is committed so far, and the public record doesn’t say what the military is buying.",
+    "pubDate": "Fri, 01 Jan 2027 23:07:39 +0000",
+    "category": "Big Tech",
+    "source": "Fortune",
+    "feedCategory": "startups",
+    "matchedCompany": "SpaceX",
+    "matchedCompanies": [
+      "SpaceX"
+    ],
+    "sectors": [
+      "space"
+    ],
+    "type": "contract",
+    "impact": "high",
+    "time": "Jan 1"
+  },
+  {
+    "title": "Hochul gives OpenAI, Google and Musk’s SpaceX 72 hours to report AI disasters—but most of the law’s triggers require the damage to be done first",
+    "link": "https://fortune.com/article/hochul-raise-act-ai-safety-72-hours-openai-google-spacex/",
+    "description": "Anthropic, Google, Meta, Microsoft, OpenAI and SpaceX are on New York’s new AI registry. Their individual incident reports won’t be made public.",
+    "pubDate": "Fri, 01 Jan 2027 22:37:00 +0000",
+    "category": "AI",
+    "source": "Fortune",
+    "feedCategory": "startups",
+    "matchedCompany": "SpaceX",
+    "matchedCompanies": [
+      "SpaceX",
+      "Anthropic",
+      "OpenAI"
+    ],
+    "sectors": [
+      "space",
+      "ai"
+    ],
+    "type": "news",
+    "impact": "low",
+    "time": "Jan 1"
+  },
+  {
+    "title": "Blue Origin’s $10B round drove more than half the growth in U.S. venture funding in Q4",
+    "link": "https://www.geekwire.com/2027/blue-origins-10b-round-drove-more-than-half-the-growth-in-u-s-venture-funding-in-q4/",
+    "description": "Blue Origin, Jeff Bezos' space company, raised $10 billion in the fourth quarter, accounting for more than half of the growth in U.S. startup funding from a year earlier, PitchBook data shows. U.S. startups raised a record $618.5 billion in 2026, with AI companies taking 80%. Read More",
+    "pubDate": "Fri, 01 Jan 2027 21:31:56 +0000",
+    "category": "Space",
+    "source": "GeekWire",
+    "feedCategory": "tech",
+    "matchedCompany": "Blue Origin",
+    "matchedCompanies": [
+      "Blue Origin"
+    ],
+    "sectors": [
+      "space"
+    ],
+    "type": "funding",
+    "impact": "high",
+    "time": "Jan 1"
+  },
+  {
     "title": "Shield AI Says Hivemind Fired Fury's AIM-120, Not Whether It Hit",
     "link": "https://dronexl.co/2027/01/01/shield-ai-hivemind-yfq-44a-fury-aim-120-live-target-drone/",
     "description": "Shield AI says its Hivemind software flew Anduril's YFQ-44A Fury through the Dec. 9 AIM-120 shot at a live target drone. Nobody has said it hit.",
@@ -78,7 +176,7 @@
     "time": "Jan 1"
   },
   {
-    "title": "SpaceX Grok 5 Specializes in Science, Chip Design, Engineering and Coding",
+    "title": "SpaceX Grok 5 Specializes in Recursive improvement, cybersecurity and finance",
     "link": "https://www.nextbigfuture.com/2026/12/spacex-grok-5-specializes-in-science-chip-design-engineering-and-coding.html",
     "description": "Grok specializes in recursive improvement, cybersecurity and finance while Claude is better engineering, chip design, hardware design and science. People keep saying Grok 5 is distilled from Anthropic It very clearly isn’t It scores very different in different domains on GDPx Vibes are also differen",
     "pubDate": "Fri, 01 Jan 2027 03:56:00 +0000",
@@ -213,25 +311,6 @@
     "time": "Dec 31"
   },
   {
-    "title": "Zipline Mocha Cost $10.81 in Houston. DoorDash Would Be About $18",
-    "link": "https://dronexl.co/2026/12/31/houston-drone-delivery-price-zipline-wing-amazon/",
-    "description": "An iced mocha by Zipline drone near Cypress cost $10.81 against about $18 by DoorDash driver, in a Houston that now has Wing, Zipline and Amazon drones.",
-    "pubDate": "Thu, 31 Dec 2026 16:00:00 GMT",
-    "category": "Drone Delivery",
-    "source": "DroneXL",
-    "feedCategory": "defense",
-    "matchedCompany": "Zipline",
-    "matchedCompanies": [
-      "Zipline"
-    ],
-    "sectors": [
-      "autonomous"
-    ],
-    "type": "news",
-    "impact": "low",
-    "time": "Dec 31"
-  },
-  {
     "title": "Integrate aims to break down development silos from the bottom up",
     "link": "https://insidedefense.com/daily-news/integrate-aims-break-down-development-silos-bottom",
     "description": "Seattle-based startup Integrate believes it can help break down silos within Defense Department development programs by targeting a very basic but less-thought-of barrier -- program management software. Integrate’s platform is designed as a one-stop shop for planning, tracking and updating programs,",
@@ -245,6 +324,25 @@
     ],
     "sectors": [
       "defense"
+    ],
+    "type": "news",
+    "impact": "low",
+    "time": "Dec 31"
+  },
+  {
+    "title": "Zipline Mocha Cost $10.81 in Houston. DoorDash Would Be About $18",
+    "link": "https://dronexl.co/2026/12/31/houston-drone-delivery-price-zipline-wing-amazon/",
+    "description": "An iced mocha by Zipline drone near Cypress cost $10.81 against about $18 by DoorDash driver, in a Houston that now has Wing, Zipline and Amazon drones.",
+    "pubDate": "Thu, 31 Dec 2026 16:00:00 GMT",
+    "category": "Drone Delivery",
+    "source": "DroneXL",
+    "feedCategory": "defense",
+    "matchedCompany": "Zipline",
+    "matchedCompanies": [
+      "Zipline"
+    ],
+    "sectors": [
+      "autonomous"
     ],
     "type": "news",
     "impact": "low",
@@ -1418,6 +1516,25 @@
     ],
     "type": "news",
     "impact": "medium",
+    "time": "Dec 18"
+  },
+  {
+    "title": "Vertical Aerospace and ITA Airways to Explore Electric Air Services Across Italy",
+    "link": "https://evtolinsights.com/vertical-aerospace-and-ita-airways-to-explore-electric-air-services-across-italy/?utm_source=rss&utm_medium=rss&utm_campaign=vertical-aerospace-and-ita-airways-to-explore-electric-air-services-across-italy",
+    "description": "Vertical Aerospace and ITA Airways have signed a memorandum of understanding to assess potential electric and hybrid-electric air mobility services The post Vertical Aerospace and ITA Airways to Explore Electric Air Services Across Italy appeared first on eVTOL Insights . The post Vertical Aerospace",
+    "pubDate": "Fri, 18 Dec 2026 11:23:13 +0000",
+    "category": "Featured",
+    "source": "eVTOL Insights",
+    "feedCategory": "aviation",
+    "matchedCompany": "Vertical Aerospace",
+    "matchedCompanies": [
+      "Vertical Aerospace"
+    ],
+    "sectors": [
+      "transportation"
+    ],
+    "type": "news",
+    "impact": "low",
     "time": "Dec 18"
   },
   {

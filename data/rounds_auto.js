@@ -1,5 +1,5 @@
 // Written by scripts/build_rounds.js from DEAL_TRACKER in data.js. Do not edit by hand.
-const ROUNDS = {"asOf":"2027-01-01","since":"2025-12","rounds":[
+const ROUNDS = {"asOf":"2027-01-02","since":"2025-12","rounds":[
 {"company":"Deployable Energy","slug":"deployable-energy","sector":"Nuclear Energy","date":"2026-12","round":"Share sale","stage":"Other","usd":40100000,"text":"$40.1M","leads":[],"day":"2026-12-28","url":"https://www.sec.gov/Archives/edgar/data/2170949/000217094926000001/primary_doc.xml","source":"SEC filing"},
 {"company":"UNMANND","slug":"unmannd","sector":"Defense & Security","date":"2026-12","round":"Seed","stage":"Seed","usd":5000000,"text":"$5M","leads":[["Accel","accel"],["Speciale Invest","speciale invest"]],"day":"2026-12-28","plain":1,"url":"https://analyticsindiamag.com/ai-news/unmannd-secures-5-mn-to-scale-its-drone-defence-systems","source":"Analytics India Magazine"},
 {"company":"AliciaBots","slug":"aliciabots","sector":"Ocean & Maritime","date":"2026-12","round":"Series A","stage":"Series A","usd":10000000,"text":"$10M","leads":[["SWEN Capital Partners","swen capital partners"]],"day":"2026-12-24","plain":1,"others":[["Schaeffler","schaeffler"]],"url":"https://dealroom.co/news/184858-aliciabots-raises-10m-to-scale-ship-cleaning-robots-in-greece/","source":"Dealroom"},
